@@ -22,6 +22,13 @@ namespace forge::x86 {
                 return (--cursor)->second;
             }
 
+            uint32_t tableAddress(const Step &lea, const InstructionOperands &ops) const;
+            RelativeTable checkedBound(const Step &cmp, unsigned width, const Step &guard,
+                                       const Step &load, uint32_t tableRva) const;
+            void checkFrameIndex(const Step &cmp, const Step &reload,
+                                 const InstructionOperands &ops,
+                                 JumpTableReader::ReachingLea reachingLea) const;
+
           private:
             std::map<uint32_t, Step>::const_iterator first, cursor;
             const Step &jump;
@@ -30,6 +37,36 @@ namespace forge::x86 {
         constexpr StringLiteral unknown =
             "unsupported control transfer: unrecognized relative jump-table dispatch";
         constexpr unsigned unsignedAbove = 7;
+
+        bool above(const Step &guard) {
+            return (guard.opcode == "JCC_1" || guard.opcode == "JCC_4") &&
+                   guard.inst.getOperand(1).getImm() == unsignedAbove;
+        }
+
+        uint32_t Prefix::tableAddress(const Step &lea, const InstructionOperands &ops) const {
+            const auto table = ops.ripRva(lea, 1);
+            if (!table || *table < 0 || *table > UINT32_MAX) {
+                jump.reject(FailureCode::UnsupportedControlFlow,
+                            "unresolved relative jump-table base");
+            }
+
+            ops.decodeAddress(lea, 1, false);
+            return static_cast<uint32_t>(*table);
+        }
+
+        RelativeTable Prefix::checkedBound(const Step &cmp, unsigned width, const Step &guard,
+                                           const Step &load, uint32_t tableRva) const {
+            const auto imm = cmp.inst.getOperand(cmp.inst.getNumOperands() - 1).getImm();
+            const auto bound = static_cast<uint64_t>(imm) & maskTrailingOnes<uint64_t>(width);
+
+            if (bound >= maxTableEntries) {
+                jump.reject(FailureCode::UnsupportedControlFlow,
+                            "relative table at " + hex(tableRva) + ": index bound " + Twine(bound) +
+                                " exceeds recovery budget");
+            }
+
+            return {cmp.rva, guard.rva, load.rva, tableRva, static_cast<unsigned>(bound) + 1};
+        }
 
         RelativeTable boundedTable(Prefix &prefix, const Step &jump,
                                    const InstructionOperands &operands, unsigned index,
@@ -54,24 +91,115 @@ namespace forge::x86 {
             const auto &cmp = prefix.take(unbounded);
             const auto op = integerInstruction(cmp.opcode);
 
-            if ((guard->opcode != "JCC_1" && guard->opcode != "JCC_4") ||
-                guard->inst.getOperand(1).getImm() != unsignedAbove || !op || op->op != Op::Cmp ||
-                op->width != width ||
+            if (!above(*guard) || !op || op->op != Op::Cmp || op->width != width ||
                 (op->form != Form::Immediate && op->form != Form::Accumulator) ||
                 operands.destination(cmp, *op).index != index) {
                 jump.reject(FailureCode::UnsupportedControlFlow, unbounded);
             }
 
-            const auto imm = cmp.inst.getOperand(cmp.inst.getNumOperands() - 1).getImm();
-            const auto bound = static_cast<uint64_t>(imm) & maskTrailingOnes<uint64_t>(width);
+            return prefix.checkedBound(cmp, width, *guard, load, tableRva);
+        }
 
-            if (bound >= maxTableEntries) {
-                jump.reject(FailureCode::UnsupportedControlFlow,
-                            "relative table at " + hex(tableRva) + ": index bound " + Twine(bound) +
-                                " exceeds recovery budget");
+        RelativeTable heldTable(Prefix &prefix, const Step &jump, const Step &load,
+                                const Step &copy, const InstructionOperands &ops,
+                                JumpTableReader::ReachingLea reachingLea) {
+            const auto &guard = prefix.take(unknown);
+            const auto &cmp = prefix.take(unknown);
+            const auto &base = load.inst.getOperand(1);
+            const auto index = ops.reg(load, load.inst.getOperand(3), 64).index;
+            // Require a dword self-copy on the in-range edge. An earlier call's
+            // result and the CMP alone say nothing about the upper index bits.
+            if ((copy.opcode != "MOV32rr" && copy.opcode != "MOV32rr_REV") || !above(guard) ||
+                cmp.opcode != "CMP32ri8" ||
+                ops.reg(cmp, cmp.inst.getOperand(0), 32).index != index ||
+                ops.reg(copy, copy.inst.getOperand(0), 32).index != index ||
+                ops.reg(copy, copy.inst.getOperand(1), 32).index != index ||
+                load.inst.getOperand(0).getReg() != load.inst.getOperand(3).getReg() ||
+                !nonvolatile(ops.reg(load, base, 64).index)) {
+                jump.reject(FailureCode::UnsupportedControlFlow, unknown);
             }
 
-            return {cmp.rva, guard->rva, load.rva, tableRva, static_cast<unsigned>(bound) + 1};
+            const auto *lea = reachingLea(cmp, base);
+            if (!lea) {
+                jump.reject(FailureCode::UnsupportedControlFlow,
+                            "unproven reaching relative jump-table base");
+            }
+
+            return prefix.checkedBound(cmp, 32, guard, load, prefix.tableAddress(*lea, ops));
+        }
+
+        void Prefix::checkFrameIndex(const Step &cmp, const Step &reload,
+                                     const InstructionOperands &ops,
+                                     JumpTableReader::ReachingLea reachingLea) const {
+            constexpr StringLiteral failure = "unproven frame-relative jump-table index";
+            const auto slot = ops.decodeAddress(cmp, 0, true);
+            const auto read = ops.decodeAddress(reload, 1, true);
+            // Only JA intervenes. Neither the dword nor its address can change on
+            // the fallthrough, and discovery excludes every alternate entry.
+            if (!slot.base || slot.base->index != framePointer.index || slot.index || !read.base ||
+                read.base->index != framePointer.index || read.index ||
+                read.displacement != slot.displacement || read.scale != 1 || slot.scale != 1) {
+                jump.reject(FailureCode::UnsupportedControlFlow, failure);
+            }
+
+            const auto *frame = reachingLea(cmp, cmp.inst.getOperand(0));
+            if (!frame) {
+                jump.reject(FailureCode::UnsupportedControlFlow, failure);
+            }
+
+            const auto origin = ops.decodeAddress(*frame, 1, false);
+            const uint64_t depth = 0 - slot.displacement;
+            if (!origin.base || origin.base->index != rspIndex || origin.index ||
+                origin.scale != 1 || origin.displacement > INT32_MAX || depth < 4 ||
+                depth > origin.displacement) {
+                jump.reject(FailureCode::UnsupportedControlFlow, failure);
+            }
+        }
+
+        RelativeTable frameTable(Prefix &prefix, const Step &jump, const Step &add,
+                                 const Step &second, const InstructionOperands &ops,
+                                 JumpTableReader::ReachingLea reachingLea) {
+            const auto &extend = prefix.take(unknown);
+            const auto &load = prefix.take(unknown);
+            const auto &first = prefix.take(unknown);
+            const auto &scale = prefix.take(unknown);
+            const auto &reload = prefix.take(unknown);
+            const auto &guard = prefix.take(unknown);
+            const auto &cmp = prefix.take(unknown);
+
+            if (extend.opcode != "CDQE" || load.opcode != "MOV32rm" || first.opcode != "LEA64r" ||
+                scale.opcode != "LEA64r" || reload.opcode != "MOV32rm" || !above(guard) ||
+                cmp.opcode != "CMP32mi8") {
+                jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+            }
+
+            // CDQE fixes the accumulator role. The first LEA overwrites the index
+            // only after scaling, and the second reuses the now-dead offset register.
+            const auto target = jump.inst.getOperand(0).getReg();
+            const auto offset = scale.inst.getOperand(0).getReg();
+            const auto scaled = ops.decodeAddress(scale, 1, false);
+            const auto address = ops.decodeAddress(load, 1, true);
+            if (ops.reg(jump, jump.inst.getOperand(0), 64).index != 0 ||
+                ops.reg(reload, reload.inst.getOperand(0), 32).index != 0 ||
+                ops.reg(load, load.inst.getOperand(0), 32).index != 0 || offset == target ||
+                ops.reg(scale, scale.inst.getOperand(0), 64).index == rspIndex || scaled.base ||
+                !scaled.index || scaled.index->index != 0 || scaled.scale != 4 ||
+                scaled.displacement || first.inst.getOperand(0).getReg() != target ||
+                load.inst.getOperand(1).getReg() != offset ||
+                load.inst.getOperand(3).getReg() != target || address.scale != 1 ||
+                address.displacement || second.inst.getOperand(0).getReg() != offset ||
+                add.inst.getOperand(2).getReg() != offset) {
+                jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+            }
+
+            const auto table = prefix.tableAddress(first, ops);
+            if (table != prefix.tableAddress(second, ops)) {
+                jump.reject(FailureCode::UnsupportedControlFlow,
+                            "relative jump-table bases differ");
+            }
+
+            prefix.checkFrameIndex(cmp, reload, ops, reachingLea);
+            return prefix.checkedBound(cmp, 32, guard, load, table);
         }
     } // namespace
 
@@ -86,38 +214,47 @@ namespace forge::x86 {
     }
 
     RelativeTable JumpTableReader::recognize(const std::map<uint32_t, Step> &decoded,
-                                             const Step &jump) const {
+                                             const Step &jump, ReachingLea reachingLea) const {
         Prefix prefix(decoded, jump);
         const auto &add = prefix.take(unknown);
         const auto &load = prefix.take(unknown);
-        const auto &lea = prefix.take(unknown);
         const auto target = jump.inst.getOperand(0).getReg();
 
         if ((add.opcode != "ADD64rr" && add.opcode != "ADD64rr_REV") ||
-            load.opcode != "MOVSX64rm32" || lea.opcode != "LEA64r") {
+            add.inst.getOperand(0).getReg() != target ||
+            add.inst.getOperand(1).getReg() != target) {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
-        const auto base = lea.inst.getOperand(0).getReg();
+        if (load.opcode == "LEA64r") {
+            return frameTable(prefix, jump, add, load, operands, reachingLea);
+        }
+
+        if (load.opcode != "MOVSX64rm32") {
+            jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+        }
+
+        const auto base = load.inst.getOperand(1).getReg();
         const auto &address = operands.decodeAddress(load, 1, true);
 
-        if (base == target || add.inst.getOperand(0).getReg() != target ||
-            add.inst.getOperand(2).getReg() != base || load.inst.getOperand(0).getReg() != target ||
-            load.inst.getOperand(1).getReg() != base || !address.index ||
+        if (base == target || add.inst.getOperand(2).getReg() != base ||
+            load.inst.getOperand(0).getReg() != target || !address.base || !address.index ||
             load.inst.getOperand(3).getReg() == base || address.scale != 4 ||
             address.displacement != 0) {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
-        const auto table = operands.ripRva(lea, 1);
-
-        if (!table || *table < 0 || *table > UINT32_MAX) {
-            jump.reject(FailureCode::UnsupportedControlFlow, "unresolved relative jump-table base");
+        const auto &lea = prefix.take(unknown);
+        if (lea.opcode != "LEA64r") {
+            return heldTable(prefix, jump, load, lea, operands, reachingLea);
         }
 
-        operands.decodeAddress(lea, 1, false);
+        if (lea.inst.getOperand(0).getReg() != base) {
+            jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+        }
+
         return boundedTable(prefix, jump, operands, address.index->index, load,
-                            static_cast<uint32_t>(*table));
+                            prefix.tableAddress(lea, operands));
     }
 
     SmallVector<uint32_t, 2> JumpTableReader::targets(const Step &jump, RelativeTable table,

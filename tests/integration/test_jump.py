@@ -39,6 +39,101 @@ class JumpTables(GuestExecution):
                                       (0x4000000000000002, 43)]:
                     self.expect(exe, index, 42, result)
 
+    def check_switch(self, name, cases):
+        root = self.exports[name]
+        ir = self.work / f"{name}.ll"
+        for base in (self.image_base, self.image_base + 0x3210000):
+            ir.write_bytes(run(os.environ["FORGE_TEST_LIFT_CONTRACT"], "--emit-rebased", IMAGE,
+                               hex(root), hex(base)))
+            for exe in self.compile_variants(ir):
+                for index, expected in cases:
+                    self.expect(exe, index, 42, expected)
+
+    def test_frame_switch(self):
+        # Negative displacements set carry on ADD. The case consumes that flag.
+        self.check_switch("frame_switch", [(0, 38), (1, 61), (2, 38), (3, 95),
+                                           (-1, 95), (0x100000001, 61)])
+
+    def test_frame_switch_refusals(self):
+        root = self.exports["frame_switch"]
+        start = self.layout.file_offset(root)
+        jump = root + 55
+        self.assertEqual(self.original[start+16:start+25], bytes.fromhex("83 7d f8 02 77 35 8b 45 f8"))
+        for offset, patch, reason in [
+                (5, "48 8d 6b 20 90", "frame-relative"),  # Not RSP-derived.
+                (13, "83 7d f8 02 77 38 89 55 f8", "unrecognized"),  # Store after JA.
+                (19, "ff", "budget"),
+                (20, "7f", "unrecognized"),
+                (24, "fc", "frame-relative"),  # Different dword.
+                (28, "45", "unrecognized"),  # Scale two.
+                (42, "42", "unrecognized"),  # Extra scale on the load.
+                (43, "90 90", "unrecognized"),  # No CDQE.
+                (48, "00", "bases differ"),
+                (54, "c8", "unrecognized"),
+                (57, "31 ed eb d3", "address definition lost")]:  # Late EBP write and backedge.
+            with self.subTest(offset=offset):
+                self.rejects(root, jump, [(start+offset, bytes.fromhex(patch))], reason)
+
+        table = self.layout.u32(self.headers[".jtframe"] + 12)
+        for dest, reason, code in [(root+22, "bypasses proof", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+                                   (root+41, "enters an instruction", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (self.exports["entry"], "outside validated function",
+                                    "LIFT_UNSUPPORTED_CONTROL_FLOW")]:
+            edits = [(self.layout.file_offset(table), struct.pack("<i", dest-table))]
+            self.rejects(root, jump, edits, reason, target=dest, code=code)
+
+    def test_held_switch(self):
+        self.check_switch("held_switch", [(0, 74), (1, 17), (2, 74), (3, 17),
+                                          (4, 81), (-1, 81), (-2, 81), (0x100000003, 17)])
+
+    def test_held_switch_bad_return(self):
+        start = self.layout.file_offset(self.exports["held_switch"])
+        data = bytearray(self.original)
+        # The loop's second call is resumed only after its body is discovered.
+        helper = start + 43 + struct.unpack_from("<i", data, start+39)[0]
+        self.assertEqual(data[helper:helper+3], b"\x90\x90\xc3")
+        data[helper:helper+2] = b"\x31\xff"  # XOR EDI, EDI.
+        image = self.work / "bad-return.exe"
+        image.write_bytes(data)
+        for exe in self.variants("held_switch", image=image):
+            self.expect(exe, 1, 0, 17)
+            self.trap(exe, [(3, 0)])
+
+    def test_held_switch_refusals(self):
+        root = self.exports["held_switch"]
+        start = self.layout.file_offset(root)
+        jump = root + 36
+        self.assertEqual(self.original[start+27:start+38], bytes.fromhex("89 c0 48 63 04 87 48 01 f8 ff e0"))
+        for offset, patch, reason in [
+                (5, "bf 00 00 00 00 90 90", "unproven reaching"),  # Narrow producer.
+                (21, "05", "bypasses proof"),  # JE to the self-copy.
+                (23, "f9", "unrecognized"),  # Compare another register.
+                (25, "7f", "unrecognized"),  # Signed guard.
+                (27, "90 90", "unrecognized"),
+                (27, "89 c8", "unrecognized"),
+                (29, "48 8b 04 87", "unrecognized"),  # Pointer instead of rel32.
+                (32, "47", "unrecognized"),  # Wrong scale.
+                (35, "f0", "unrecognized"),  # Different ADD base.
+                (43, "48 8d 3d 00 00 00 00", "address definition lost"),  # Conflicting LEA.
+                (43, "40 b7 01", "address definition lost"),  # Partial DIL write.
+                (43, "f3 48 ab", "address definition lost"),  # Implicit RDI update by REP STOSQ.
+                (43, "31 ff", "address definition lost"),  # EDI clobber after resumed call.
+                (43, "eb 25", "address definition lost")]:  # Overlong predecessor path.
+            with self.subTest(offset=offset, patch=patch):
+                self.rejects(root, jump, [(start+offset, bytes.fromhex(patch))], reason)
+
+        # A volatile RDX cannot carry the same definition through CALL.
+        self.rejects(root, jump, [(start+7, b"\x15"), (start+32, b"\x82"),
+                                 (start+35, b"\xd0")], "unrecognized")
+        header = self.headers[".jtheld"]
+        table = self.layout.u32(header+12)
+        self.rejects(root, jump, [(header+36, struct.pack("<I", self.layout.u32(header+36) | 0x80000000))],
+                     "stable, read-only")
+        self.rejects(root, jump, [(self.layout.directories+12*8, struct.pack("<II", table, 4))],
+                     "loader-written")
+        self.rejects(root, jump, [(self.layout.file_offset(table), struct.pack("<i", root+29-table))],
+                     "bypasses proof", target=root+29)
+
     def test_unexpected_runtime_target_traps(self):
         ir = self.work / "mismatch.ll"
         run(FORGE, "lift", IMAGE, "--rva", hex(self.exports["entry"]),

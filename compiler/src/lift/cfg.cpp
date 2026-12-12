@@ -267,6 +267,7 @@ namespace forge::x86 {
             struct TableEdges {
                 RelativeTable proof;
                 SmallVector<uint32_t, 2> targets;
+                std::optional<uint32_t> producer;
             };
 
             std::map<uint32_t, TableEdges> resolved;
@@ -276,6 +277,8 @@ namespace forge::x86 {
             std::set<uint32_t> unresolved;
             unsigned tableEntries = 0;
             void resolve(uint32_t site);
+            const Step *reachingLea(const Step &use, const MCOperand &operand) const;
+            bool lostDefinition(const TableEdges &edges) const;
             std::optional<uint32_t> tableBypass(uint32_t site, const RelativeTable &proof) const;
             std::optional<uint32_t> registerBypass(uint32_t producer, uint32_t call) const;
             std::optional<uint32_t> unprovenRegisterImport() const;
@@ -325,7 +328,7 @@ namespace forge::x86 {
             auto &leader = found->second;
             leader.explicitEntry |= explicitEntry;
 
-            if ((registerImports || inputs) && explicitEntry) {
+            if ((registerImports || inputs || tables) && explicitEntry) {
                 branchPredecessors.emplace(target, s.rva);
             }
 
@@ -691,9 +694,68 @@ namespace forge::x86 {
             throw;
         }
 
+        const Step *Discovery::reachingLea(const Step &use, const MCOperand &operand) const {
+            const auto &regs = *dis.getContext().getRegisterInfo();
+            const auto view = InstructionOperands(regs, 0).reg(use, operand, 64);
+            const auto reg = operand.getReg();
+            const Step *producer = nullptr;
+            std::set<uint32_t> visited;
+            std::vector<uint32_t> work{use.rva};
+            const auto visit = [&](const Step &step) {
+                if (step.opcode == "LEA64r" && step.inst.getOperand(0).getReg() == reg) {
+                    const bool agrees = !producer || producer == &step;
+                    producer = &step;
+                    return agrees;
+                }
+
+                if (clobbersRegister(step, reg, view, info, regs)) {
+                    return false;
+                }
+
+                work.push_back(step.rva);
+                return true;
+            };
+
+            // A loop may carry a definition, but cannot supply one by itself. Every
+            // incoming path must end at the same LEA before entry or any alias write.
+            constexpr size_t maxProofInstructions = 1024;
+            while (!work.empty()) {
+                const auto pc = work.back();
+                work.pop_back();
+                if (!visited.insert(pc).second) {
+                    continue;
+                }
+
+                if (visited.size() > maxProofInstructions ||
+                    !visitPredecessors(decoded, branchPredecessors, pc, false, visit)) {
+                    return nullptr;
+                }
+            }
+
+            return producer;
+        }
+
+        bool Discovery::lostDefinition(const TableEdges &edges) const {
+            if (!edges.producer) {
+                return false;
+            }
+
+            const auto &lea = decoded.at(*edges.producer);
+            return reachingLea(decoded.at(edges.proof.compareRva), lea.inst.getOperand(0)) != &lea;
+        }
+
         void Discovery::resolve(uint32_t site) {
             const auto &jump = decoded.at(site);
-            auto proof = tables->recognize(decoded, jump);
+            std::optional<uint32_t> producer;
+            const auto definition = [&](const Step &compare, const MCOperand &operand) {
+                const auto *lea = reachingLea(compare, operand);
+                if (lea) {
+                    producer = lea->rva;
+                }
+
+                return lea;
+            };
+            auto proof = tables->recognize(decoded, jump, definition);
             constexpr unsigned maxFunctionEntries = 4096;
 
             if (proof.count > maxFunctionEntries - tableEntries) {
@@ -703,8 +765,8 @@ namespace forge::x86 {
 
             tableEntries += proof.count;
             auto targets = tables->targets(jump, proof, {begin, end});
-            auto &edges =
-                resolved.emplace(site, TableEdges{proof, std::move(targets)}).first->second;
+            auto &edges = resolved.emplace(site, TableEdges{proof, std::move(targets), producer})
+                              .first->second;
 
             for (unsigned i = 0; i < edges.targets.size(); ++i) {
                 schedule(jump, edges.targets[i], true, i);
@@ -762,7 +824,7 @@ namespace forge::x86 {
             }
 
             return llvm::any_of(resolved, [&](const auto &table) {
-                return tableBypass(table.first, table.second.proof).has_value();
+                return tableBypass(table.first, table.second.proof) || lostDefinition(table.second);
             });
         }
 
@@ -793,6 +855,12 @@ namespace forge::x86 {
                                                 ": unproven bounds: edge bypasses proof at " +
                                                 hex(*alternate),
                                             *alternate);
+                }
+
+                if (lostDefinition(edges)) {
+                    decoded.at(site).reject(FailureCode::UnsupportedControlFlow,
+                                            edges.proof.describe() +
+                                                ": address definition lost on an incoming path");
                 }
             }
         }
