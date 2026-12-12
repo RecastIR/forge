@@ -151,25 +151,39 @@ func (s *survey) connect(i int, row *site) {
 		return
 	}
 	row.edge = "unknown"
-	if strings.Contains(row.asm, "[rip") && (strings.Contains(row.asm, "<__imp_") || strings.HasSuffix(row.asm, "<fthunk>")) {
-		row.edge = "IAT"
+	if strings.Contains(row.asm, "[rip") {
+		s.pointer(row, row.asm, 0)
 		return
 	}
 	if row.op != "CALL64r" || i == 0 {
 		return
 	}
-	prev := s.rows[i-1].asm
-	if !strings.HasPrefix(prev, "mov "+f[1]+", qword ptr [rip") {
-		return
+	prev := s.rows[i-1]
+	if strings.HasPrefix(prev.asm, "mov "+f[1]+", qword ptr [rip") {
+		s.pointer(row, prev.asm, prev.rva)
 	}
-	if strings.Contains(prev, "<__imp__errno>") || strings.Contains(prev, "<__imp__stricmp>") {
-		row.edge = fmt.Sprintf("IAT-load@%#x", s.rows[i-1].rva)
-	}
-	if strings.Contains(prev, "<__imp___acrt_iob_func>") {
-		_, addr, _ := strings.Cut(prev, "# ")
-		cell := number(strings.Fields(addr)[0], 0) - s.base
+}
+
+// Symbol spellings alone are ambiguous. MinGW's __imp___acrt_iob_func
+// names a writable image pointer outside the loader's IAT in these PEs.
+func (s *survey) inIAT(cell int) bool {
+	table := s.file.OptionalHeader.(*pe.OptionalHeader64).DataDirectory[pe.IMAGE_DIRECTORY_ENTRY_IAT]
+	delta := cell - int(table.VirtualAddress)
+	return delta >= 0 && delta%8 == 0 && delta <= int(table.Size)-8
+}
+
+func (s *survey) pointer(row *site, asm string, load int) {
+	_, addr, ok := strings.Cut(asm, "# ")
+	require(ok && len(strings.Fields(addr)) > 0, asm)
+	cell := number(strings.Fields(addr)[0], 0) - s.base
+	if s.inIAT(cell) {
+		row.edge = "IAT"
+		if load != 0 {
+			row.edge = fmt.Sprintf("IAT-load@%#x", load)
+		}
+	} else if strings.Contains(asm, "<__imp___acrt_iob_func>") {
 		target := int(binary.LittleEndian.Uint64(s.at(cell, 8))) - s.base
-		require(s.byRVA[target] != nil, prev)
+		require(s.byRVA[target] != nil, asm)
 		row.edge = "initial-iob"
 		row.targets = []int{target}
 	}

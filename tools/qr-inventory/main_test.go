@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"debug/pe"
+	"testing"
+)
 
 func TestTraversal(t *testing.T) {
 	s := survey{byRVA: map[int]*site{
@@ -33,5 +36,14 @@ func TestRejectMissingTarget(t *testing.T) {
 	s := survey{byRVA: map[int]*site{}}
 	if err := s.walk([]int{1}); err == nil {
 		t.Error("accepted missing site")
+	}
+}
+
+func TestImagePointerOutsideIAT(t *testing.T) {
+	header := new(pe.OptionalHeader64)
+	header.DataDirectory[pe.IMAGE_DIRECTORY_ENTRY_IAT] = pe.DataDirectory{VirtualAddress: 0x252a0, Size: 0x260}
+	s := survey{file: &pe.File{OptionalHeader: header}}
+	if s.inIAT(0x18170) || s.inIAT(0x25500) || s.inIAT(0x252a1) || !s.inIAT(0x253b0) {
+		t.Error("incorrect Release IAT extent")
 	}
 }
