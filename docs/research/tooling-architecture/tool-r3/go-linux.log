@@ -1,0 +1,119 @@
++ git rev-parse HEAD
+44ac5e660c915f4dc245ecc05c236c764a4af807
++ go version
+go version go1.27.4 linux/amd64
+++ gofmt -l ctest-session internal/ctestsession
++ test -z ''
++ sh -n sealed-ctest.sh
++ go test -count=1 -buildvcs=false -mod=readonly ./...
+ok  	github.com/RecastIR/forge/tools/backing-storage	0.045s
+ok  	github.com/RecastIR/forge/tools/block-recovery	8.847s
+ok  	github.com/RecastIR/forge/tools/compilation-units	4.417s
+ok  	github.com/RecastIR/forge/tools/ctest-junit	0.060s
+?   	github.com/RecastIR/forge/tools/ctest-session	[no test files]
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	2.549s
+ok  	github.com/RecastIR/forge/tools/internal/research	0.010s
+?   	github.com/RecastIR/forge/tools/region-cache	[no test files]
+ok  	github.com/RecastIR/forge/tools/shared-scalar	5.567s
++ go vet -buildvcs=false -mod=readonly ./...
++ go test -count=1 -race -buildvcs=false -mod=readonly ./...
+ok  	github.com/RecastIR/forge/tools/backing-storage	1.073s
+ok  	github.com/RecastIR/forge/tools/block-recovery	15.829s
+ok  	github.com/RecastIR/forge/tools/compilation-units	10.937s
+ok  	github.com/RecastIR/forge/tools/ctest-junit	1.171s
+?   	github.com/RecastIR/forge/tools/ctest-session	[no test files]
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	3.221s
+ok  	github.com/RecastIR/forge/tools/internal/research	1.066s
+?   	github.com/RecastIR/forge/tools/region-cache	[no test files]
+ok  	github.com/RecastIR/forge/tools/shared-scalar	18.675s
++ for test in ScanReport Mandatory Lift Receipt
++ pkg=ctest-junit
++ '[' ScanReport = Receipt ']'
++ go test -buildvcs=false -mod=readonly -run '^$' -parallel=2 -fuzz '^FuzzScanReport$' -fuzztime=15s ./ctest-junit
+fuzz: elapsed: 0s, gathering baseline coverage: 0/7 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 7/7 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 7257 (2418/sec), new interesting: 20 (total: 27)
+fuzz: elapsed: 6s, execs: 28302 (7011/sec), new interesting: 55 (total: 62)
+fuzz: elapsed: 9s, execs: 50433 (7384/sec), new interesting: 74 (total: 81)
+fuzz: elapsed: 12s, execs: 59762 (3107/sec), new interesting: 88 (total: 95)
+fuzz: elapsed: 15s, execs: 59762 (0/sec), new interesting: 88 (total: 95)
+fuzz: elapsed: 16s, execs: 59762 (0/sec), new interesting: 88 (total: 95)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	16.028s
++ for test in ScanReport Mandatory Lift Receipt
++ pkg=ctest-junit
++ '[' Mandatory = Receipt ']'
++ go test -buildvcs=false -mod=readonly -run '^$' -parallel=2 -fuzz '^FuzzMandatory$' -fuzztime=15s ./ctest-junit
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 17469 (5821/sec), new interesting: 36 (total: 38)
+fuzz: elapsed: 6s, execs: 36957 (6496/sec), new interesting: 38 (total: 40)
+fuzz: elapsed: 9s, execs: 64013 (9021/sec), new interesting: 45 (total: 47)
+fuzz: elapsed: 12s, execs: 72580 (2854/sec), new interesting: 46 (total: 48)
+fuzz: elapsed: 15s, execs: 98024 (8486/sec), new interesting: 47 (total: 49)
+fuzz: elapsed: 16s, execs: 98024 (0/sec), new interesting: 47 (total: 49)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	16.020s
++ for test in ScanReport Mandatory Lift Receipt
++ pkg=ctest-junit
++ '[' Lift = Receipt ']'
++ go test -buildvcs=false -mod=readonly -run '^$' -parallel=2 -fuzz '^FuzzLift$' -fuzztime=15s ./ctest-junit
+fuzz: elapsed: 0s, gathering baseline coverage: 0/4 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 4/4 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 27512 (9162/sec), new interesting: 61 (total: 65)
+fuzz: elapsed: 6s, execs: 59767 (10759/sec), new interesting: 76 (total: 80)
+fuzz: elapsed: 9s, execs: 89641 (9950/sec), new interesting: 82 (total: 86)
+fuzz: elapsed: 12s, execs: 112009 (7462/sec), new interesting: 90 (total: 94)
+fuzz: elapsed: 15s, execs: 124613 (4202/sec), new interesting: 90 (total: 94)
+fuzz: elapsed: 16s, execs: 124613 (0/sec), new interesting: 90 (total: 94)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	15.728s
++ for test in ScanReport Mandatory Lift Receipt
++ pkg=ctest-junit
++ '[' Receipt = Receipt ']'
++ pkg=internal/ctestsession
++ go test -buildvcs=false -mod=readonly -run '^$' -parallel=2 -fuzz '^FuzzReceipt$' -fuzztime=15s ./internal/ctestsession
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 54402 (18125/sec), new interesting: 121 (total: 124)
+fuzz: elapsed: 6s, execs: 122351 (22637/sec), new interesting: 171 (total: 174)
+fuzz: elapsed: 9s, execs: 184281 (20662/sec), new interesting: 186 (total: 189)
+fuzz: elapsed: 12s, execs: 262318 (26014/sec), new interesting: 209 (total: 212)
+fuzz: elapsed: 15s, execs: 326181 (21283/sec), new interesting: 245 (total: 248)
+fuzz: elapsed: 15s, execs: 326181 (0/sec), new interesting: 245 (total: 248)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	15.183s
++ for os in linux darwin
++ for arch in amd64 arm64
++ CGO_ENABLED=0
++ GOOS=linux
++ GOARCH=amd64
++ go build -trimpath -buildvcs=false -mod=readonly -o /workspace/linux-amd64/ ./ctest-session ./ctest-junit
++ file /workspace/linux-amd64/ctest-junit /workspace/linux-amd64/ctest-session
+/workspace/linux-amd64/ctest-junit:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=p2u1Mu7zZfXf-3QbYPqK/NKOuOfwZ5OR093zbI6y7/s8xoa-6pHQu3N5U2FUxG/lFnrMtwFVSArTPcOy7CF, BuildID[sha1]=2dbc9305eae09400232c9c933700abc2ecb58bcc, with debug_info, not stripped
+/workspace/linux-amd64/ctest-session: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=TONAj-rP-UYg48hVQr5e/ENM0Mvv1D2U6HacpITff/38ufBNASumelBPrJdxjw/JqkqO1VvYi7VyUpfl3gZ, BuildID[sha1]=0ad8f49f84e0fe42dee0abe75ed57ee23267fa00, with debug_info, not stripped
++ for arch in amd64 arm64
++ CGO_ENABLED=0
++ GOOS=linux
++ GOARCH=arm64
++ go build -trimpath -buildvcs=false -mod=readonly -o /workspace/linux-arm64/ ./ctest-session ./ctest-junit
++ file /workspace/linux-arm64/ctest-junit /workspace/linux-arm64/ctest-session
+/workspace/linux-arm64/ctest-junit:   ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=76pk20PPoPGI2XpKzZv_/WRF5IqyrmGGkksBRgQ_V/BHn6rCO_IEc1x7-SO61E/JUTPuLdxfNWpNsm7NxAZ, BuildID[sha1]=56b6cc191fa8c77d7beb9d1390e05f8f1572b73d, with debug_info, not stripped
+/workspace/linux-arm64/ctest-session: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=-NXIzIjyuqhQDw9OVU9P/bYgMqzIE0aWpeoYBkI_p/1c5kkubNzaiNyFzzEeQr/KLipjdu-AL7gNEPH1ml1, BuildID[sha1]=da2e683fd22a96114bbea8e2fcc1b638d350cdd0, with debug_info, not stripped
++ for os in linux darwin
++ for arch in amd64 arm64
++ CGO_ENABLED=0
++ GOOS=darwin
++ GOARCH=amd64
++ go build -trimpath -buildvcs=false -mod=readonly -o /workspace/darwin-amd64/ ./ctest-session ./ctest-junit
++ file /workspace/darwin-amd64/ctest-junit /workspace/darwin-amd64/ctest-session
+/workspace/darwin-amd64/ctest-junit:   Mach-O 64-bit x86_64 executable, flags:<|DYLDLINK|PIE>
+/workspace/darwin-amd64/ctest-session: Mach-O 64-bit x86_64 executable, flags:<|DYLDLINK|PIE>
++ for arch in amd64 arm64
++ CGO_ENABLED=0
++ GOOS=darwin
++ GOARCH=arm64
++ go build -trimpath -buildvcs=false -mod=readonly -o /workspace/darwin-arm64/ ./ctest-session ./ctest-junit
++ file /workspace/darwin-arm64/ctest-junit /workspace/darwin-arm64/ctest-session
+/workspace/darwin-arm64/ctest-junit:   Mach-O 64-bit arm64 executable, flags:<|DYLDLINK|PIE>
+/workspace/darwin-arm64/ctest-session: Mach-O 64-bit arm64 executable, flags:<|DYLDLINK|PIE>

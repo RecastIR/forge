@@ -1,0 +1,1319 @@
+{
+ "main": "137e807786a8c94cd017415fd80c4fbf3cadbdb3",
+ "original": 54,
+ "former_discrepancies": 38,
+ "additional": 74,
+ "results": [
+  {
+   "preset": "dev",
+   "case": "original",
+   "status": 0,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "output_missing",
+   "status": 1,
+   "xml": "533fa45bf33d99110369698c66a22a40b2c6c4eb41ca78b316a35dba5eb822a5",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "receipt_tail",
+   "status": 1,
+   "xml": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "wrong_run",
+   "status": 1,
+   "xml": "85ed97667e20e3c61c7abf016528fbb69a295107093367a631f2eafd228accae",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "wrong_command",
+   "status": 1,
+   "xml": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "wrong_preset",
+   "status": 1,
+   "xml": "73e137cb7fc1672c8ae6add52fc2efa3c032c8f03e94418c035c2e2f37013804",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "duration",
+   "status": 1,
+   "xml": "5da8bb47808fc479e4744ab3d021c0515d75f8fc1d8a806aac912890be66f3f4",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95.001s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95.001s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "interval",
+   "status": 1,
+   "xml": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "second_stdout",
+   "status": 1,
+   "xml": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "second_stderr",
+   "status": 1,
+   "xml": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "late_truncation",
+   "status": 1,
+   "xml": "8913d67c09f31eb01321657f81264dfae875913e6100067edf6a936b2f9f4c87",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "split_truncation",
+   "status": 1,
+   "xml": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "truncated_stdout",
+   "status": 1,
+   "xml": "fea28e69468e7d6e0c2fe0ef317e75ae39a2ade8e942b2785419750c44f060c1",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "truncated_stderr",
+   "status": 1,
+   "xml": "7b32d5c39370de10eac3fb6e3307b42fe911e7c76859a8bde05b3f25dfa12647",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "configured_command",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "7bf505b0409757c60526ec4588f04b02b1ac955f5db48d0dedf7fc72cecc829f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "configured_lock",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing_configuration",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "9496219299d0c244de2da5c964a6a2ac23824bc49a2df5051a9eef0bf0c37f24",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: dev: configured CTest inventory differs from the required suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "extra_observation",
+   "status": 1,
+   "xml": "66215c235f7ad214d34bb88c51faf986de2af0deb56cadd845fcc9fbf985ed25",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "mandatory_failure",
+   "status": 1,
+   "xml": "aa4d768931fcceed7810a70a007788ff3929fbde313116d2821f4ec9db64e84d",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "mandatory_duplicate",
+   "status": 1,
+   "xml": "079527462493b6d2dffc153091831bd4281570df0c3e230e009ec609959b01be",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s, guest_process 30.1353s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s, guest_process 30.1353s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "mandatory_skip",
+   "status": 1,
+   "xml": "dc0894bad48370c76a24ceb0c5d00a4545c66038ea22e780b4c7a075ee0c66c4",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing_workspace_observations",
+   "status": 1,
+   "xml": "66da1f8487308095bf3ecb23f575f67560f0a340b9d948f08d02f7cac5b46bd1",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: workspace_observations. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing_workspace_reference",
+   "status": 1,
+   "xml": "5142e5f621e7a9c36df68d9356e25ab8c07823ef50028bf0e082a53d5cc02477",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: workspace_reference. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing_guest_process_managed",
+   "status": 1,
+   "xml": "633262364a601d3e768ede9f1fff0420b7dd3d7107dd4f57ac1d559fe4dca191",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s\nRequired CTest oracles did not pass exactly once: guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing_entry_lifecycle_evidence",
+   "status": 1,
+   "xml": "ba3656c4badaaa27443f0caede1ca86b613207661fece216b3582738042c6ce4",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing_from_both",
+   "status": 1,
+   "xml": "ba3656c4badaaa27443f0caede1ca86b613207661fece216b3582738042c6ce4",
+   "inventory": "eb915110e7710a271f8b6c83ff302493b8055e795a65417dbc191d0fc36ac521",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: dev: configured CTest inventory differs from the required suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "nonmandatory_skipped",
+   "status": 1,
+   "xml": "ba48e584a38a11f42cdaa80d6b0218dc948ac0c6620788e72c4859310e0d9474",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "nonmandatory_failure",
+   "status": 1,
+   "xml": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "nonmandatory_duplicate",
+   "status": 1,
+   "xml": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "overlap",
+   "status": 1,
+   "xml": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "managed_watchdog",
+   "status": 1,
+   "xml": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 65.001s\nRequired CTest oracles did not pass exactly once: guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 65.001s\n"
+  },
+  {
+   "preset": "sanitize",
+   "case": "original",
+   "status": 0,
+   "xml": "7d525ce739ef5962798daf476a1f95007e2b507fd5973b7caffa948ef9ab50bc",
+   "inventory": "86bc02bf8016eb17eb1d55ce08c3aa410f84dc66823de31f8d4145ad49efa9d1",
+   "stdout": "",
+   "stderr": "- guest_process process 57.877s (target 75s), managed 32.784s (target 50s), combined 90.661s (target 125s), observed owner span 587.616s, inter-group gap 497.373s, fixture 12.4171s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 57.877s (target 75s), managed 32.784s (target 50s), combined 90.661s (target 125s), observed owner span 587.616s, inter-group gap 497.373s, fixture 12.4171s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "sanitize",
+   "case": "missing_sanitizer",
+   "status": 1,
+   "xml": "7d525ce739ef5962798daf476a1f95007e2b507fd5973b7caffa948ef9ab50bc",
+   "inventory": "a1cec0e570f6e8e77c0aab2cbeff0572d0ba0b0840af39c455d7ae40fadd9a00",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 12.4171s, guest_process 57.8766s, guest_process_managed 32.7841s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 12.4171s, guest_process 57.8766s, guest_process_managed 32.7841s\n"
+  },
+  {
+   "preset": "release",
+   "case": "original",
+   "status": 0,
+   "xml": "4af326444a2a7beb00c729666cb7951d8294d5d38de8459f5a9cfb1890bc026f",
+   "inventory": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+   "stdout": "",
+   "stderr": "- guest_process process 24.109s (target 45s), observed owner span 23.898s, inter-group gap 0.000s, fixture 9.51431s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 24.109s (target 45s), observed owner span 23.898s, inter-group gap 0.000s, fixture 9.51431s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "release",
+   "case": "output_missing",
+   "status": 1,
+   "xml": "333af64e7d772d91f064418b16ffa5ddda066fa4622a401e50adf926dcf7891f",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "receipt_tail",
+   "status": 1,
+   "xml": "22876dfecc4dbdacc4a6330e0e722ea030286d87c4a3accbacd71d7c16f8fa9c",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "wrong_run",
+   "status": 1,
+   "xml": "ea069c8aed615dc55e40db32a7af2353771feddd8d54618afa16108c7e2879bc",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "wrong_command",
+   "status": 1,
+   "xml": "38c46bdb9a53ec1cc17eaa03260c51611bd905f65d156c617d0dcf8d98f2b7f7",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "wrong_preset",
+   "status": 1,
+   "xml": "d66e7beaf90bf9ebb4238bf3b9cc061d651d9d784e2976b53e4f0951d2dd14c2",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "duration",
+   "status": 1,
+   "xml": "986b8d247e614d2ddc88b4351ebf2fe50ef47f34d9b467099ae86496816a53f6",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 95.001s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 95.001s\n"
+  },
+  {
+   "preset": "release",
+   "case": "interval",
+   "status": 1,
+   "xml": "54d60a73be7ae36edcb0a52001ff472ab0039c15f6f6d6cb5652229032cc43a6",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "second_stdout",
+   "status": 1,
+   "xml": "a198574f909c2093a78f7cd10aa1a38dc196639efe96aab6fabd282892e36b8a",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "second_stderr",
+   "status": 1,
+   "xml": "a71334b5d0f3101eef3000b864f83b6a4a254c260d9bac810d23d33d802639ab",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "late_truncation",
+   "status": 1,
+   "xml": "9a241fcb5441c4b6adb27bb491c92dbe92825c71efe8d54ad6e13dd0119cd305",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "split_truncation",
+   "status": 1,
+   "xml": "0589c9e92f9c7ae11d23111278d958a9034ba25b6ed8d177cab6b9c57f12cc6a",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "truncated_stdout",
+   "status": 1,
+   "xml": "74658f9f3c6a16fb9f9a9b8bd78fae038a0e2e1081a3e43b4e33e2a7d53b8bed",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "truncated_stderr",
+   "status": 1,
+   "xml": "50ca8e80cccf832ced49c547a73afcade8d141193f99f7bf5833a1f544bcad66",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "configured_command",
+   "status": 1,
+   "xml": "ac16bb56c334ac54650bb793eb3a117be3c92f0dcdfa3ace474e118a29da8ce4",
+   "inventory": "d982b446a648e75fdec83e7dc1d1bab545e8678c035e625c45258fa8a604c897",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "configured_lock",
+   "status": 1,
+   "xml": "ac16bb56c334ac54650bb793eb3a117be3c92f0dcdfa3ace474e118a29da8ce4",
+   "inventory": "0b21d9c5336dbd493bb7cceb5eb15f5130b58673ae2fd5a1fa665b17b85f36ab",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "missing_configuration",
+   "status": 1,
+   "xml": "ac16bb56c334ac54650bb793eb3a117be3c92f0dcdfa3ace474e118a29da8ce4",
+   "inventory": "62cb765da8fb94ae83210e2e1c4a3e556c62becf5f64ea38385b30c59bcf640b",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: release: configured CTest inventory differs from the required suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "extra_observation",
+   "status": 1,
+   "xml": "a4abefd3b4d7a0608c89f21e4a40279386ebfea3179d9323ec370171f2e31d93",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "mandatory_failure",
+   "status": 1,
+   "xml": "deee984bb3d9a2fb13299d0f7a4ef59ec6c370f6d9b3efc8bc0408684b207dca",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "mandatory_duplicate",
+   "status": 1,
+   "xml": "04acc3f98dd64eb4b38c5ab6937a530d0abec22a65cad8a2a3a789ee055c6d88",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "release",
+   "case": "mandatory_skip",
+   "status": 1,
+   "xml": "3031b33c469999292ed7783f198329ab10b364cef701d59cdb03174ce05c7970",
+   "inventory": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-start_ns-True",
+   "status": 1,
+   "xml": "0bf7e53e1669ccd6b33c5e60fbe6bd8a76325531b7b81be13b47232fe6be085e",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-start_ns-None",
+   "status": 1,
+   "xml": "7954ee4f1607be11e8b5164bf1b378f584b20699cd7aa2e072bb4e62726e6043",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-start_ns-1.0",
+   "status": 1,
+   "xml": "70305903f76a5d108c5dc0372073176cb4d9e94ce2dd932d0e64b308861565b0",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-end_ns-0",
+   "status": 1,
+   "xml": "31c67649c94974614afc15b86b7143284001347d951abb6db6cf7a6df74afc88",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-run-",
+   "status": 1,
+   "xml": "f59df7fa62190713ca75d76dd7d2c6e12da7134982fb45557ac4ed9dc54cb191",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-run-42",
+   "status": 1,
+   "xml": "2d133a4264b52a4fbfc7eaad284db3cf8875050d97f450cb7f26e53f2c0022e3",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-command-None",
+   "status": 1,
+   "xml": "2eae87168532360f068d4f2465d593a49b081e79a5992347d2bd8b228c56f61a",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-artifact-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "status": 1,
+   "xml": "77059825be9d2bd87741e5e8fd451a52c2a82a491180164322839eea89d630f3",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-preset-False",
+   "status": 1,
+   "xml": "aeb37102ce7251092514ec11eb430cf6a0e114f7f3d3c16fc6ab83b9b1b8573b",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal-additional-field",
+   "status": 1,
+   "xml": "40e2f19637cd7b7fc9e0f20c04a31b1fb36e7c71eb9da19dfd816af34d798929",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "method",
+   "status": 1,
+   "xml": "7211aea4710e17ddda9b874658bf46767894f2f5e4665f6bf8ec67d32811b23e",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "terminal",
+   "status": 1,
+   "xml": "469808995d8aae2a9abe94d5affd4cffb6c3ec14eadebb3626b25fa8bad537a2",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "repeat",
+   "status": 1,
+   "xml": "4a4e5c0e587bc0a664c6dfbb7770745d63bdd12099d0e1372655c47d573911b7",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "malformed",
+   "status": 1,
+   "xml": "6c416f9f583c1c3190f6ccc0598bf5411ef38825605111e55711fde5d109f81d",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "reordered",
+   "status": 1,
+   "xml": "72224210feda3f7b1e68fd12964c98eadc7e5f846647bd9bd811b1568b2b2fd3",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "missing-key",
+   "status": 1,
+   "xml": "f2d6661e91e6aeca668201e5e7c03efe73f8dac80bcf45337bdbcd174669c299",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "duplicate-key",
+   "status": 1,
+   "xml": "d0c0ce00cc75e6eff382834b25b712bc26ec16bc62516d12aeb08e2c88a83d20",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "summary-digest",
+   "status": 1,
+   "xml": "246ceb4dae3db359cdc8806bae7aad37d7013d9e5c7ce427c85eb37d5e619d8d",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "method-count",
+   "status": 1,
+   "xml": "164a0708668dbf53371c513d768ffa5fae3c7489198704d13413e51f2a64d5e1",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "method-order",
+   "status": 1,
+   "xml": "4d1e0e0908ae136fe93bae8af46e8593a0e62a7dd37d9e2da8b37c9a068592fa",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "unicode-lines",
+   "status": 0,
+   "xml": "bee84f7a45fd05f8f3747f3643bcb65df5d2c3f5c0a00220d0b844573fea1251",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-95",
+   "status": 0,
+   "xml": "0c0ee96fda34a1172a2b2fba61c5151d27b7a51a44173291c170b919f644f239",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 95.000s (target 75s, review), managed 22.553s (target 50s), combined 117.553s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 95.000s (target 75s, review), managed 22.553s (target 50s), combined 117.553s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-95.000001",
+   "status": 1,
+   "xml": "376899ef34653696533000b47a68679c9f4002bcfe108f7a3e32788868fc8f54",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95.000001s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95.000001s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-75.001",
+   "status": 0,
+   "xml": "8924b5ad54d0abca74cb0cc5b8b9ef2e7d9642d1748eb368c90210dc4f6e4996",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 75.001s (target 75s, review), managed 22.553s (target 50s), combined 97.554s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 75.001s (target 75s, review), managed 22.553s (target 50s), combined 97.554s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-NaN",
+   "status": 1,
+   "xml": "c6f94287300e60c2719f11e644cc745e3b49149e16b01f68eae903f36c000d07",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process NaNs, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process NaNs, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-Inf",
+   "status": 1,
+   "xml": "9a98f1cbb7be14fa7cc0e43488c24258014727243b239b40f0889acbb395d59a",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process Infs, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process Infs, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-0",
+   "status": 1,
+   "xml": "657c362d46e8f73450381c0cfcac5e4c652038e33bcde5fe05956b419584a2da",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 0s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 0s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds--1",
+   "status": 1,
+   "xml": "833cf92b1d965bdb4d8dd3a9551599c209d2b760986efc88ae887b42158a7f70",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process -1s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process -1s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-9_4",
+   "status": 0,
+   "xml": "31270ad99029d528c19043a4d1501917aa42d51f5d86ae952c97485054ac5048",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 94.000s (target 75s, review), managed 22.553s (target 50s), combined 116.553s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 94.000s (target 75s, review), managed 22.553s (target 50s), combined 116.553s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds- \uff17\uff15 ",
+   "status": 0,
+   "xml": "adb728abdbd0ddd154d8d8c4ef2d0b0bd0d002b1e9549a1c08955e089fe7aa79",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 75.000s (target 75s), managed 22.553s (target 50s), combined 97.553s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 75.000s (target 75s), managed 22.553s (target 50s), combined 97.553s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "seconds-\ud803\udd47\ud803\udd45",
+   "status": 1,
+   "xml": "8a7ae37cf569229bdba354f07ca657dc77e2d9ddb47540c69d481148903dfd6e",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process \ud803\udd47\ud803\udd45s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process \ud803\udd47\ud803\udd45s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "huge-touching--1",
+   "status": 0,
+   "xml": "847471e085ba334c15a671da74c50fd2a58c93dde5fb55289e98a35ed8ce1a2c",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 95.000s (target 75s, review), managed 65.000s (target 50s, review), combined 160.000s (target 125s, review), observed owner span 96.010s, inter-group gap 0.000s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 95.000s (target 75s, review), managed 65.000s (target 50s, review), combined 160.000s (target 125s, review), observed owner span 96.010s, inter-group gap 0.000s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "huge-touching-0",
+   "status": 0,
+   "xml": "849120416c149bbd1a115f0b20b64995c99cafb960a3ee9ca19e9eaba5d61974",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 95.000s (target 75s, review), managed 65.000s (target 50s, review), combined 160.000s (target 125s, review), observed owner span 96.010s, inter-group gap 0.000s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 95.000s (target 75s, review), managed 65.000s (target 50s, review), combined 160.000s (target 125s, review), observed owner span 96.010s, inter-group gap 0.000s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "huge-touching-1",
+   "status": 1,
+   "xml": "e55a58147912f9c288b9c09bfc43cbbbf547091c0347407d6dd46557e76671ee",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95s, guest_process_managed 65s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95s, guest_process_managed 65s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "mixed",
+   "status": 1,
+   "xml": "39d0394e69118b580a7fabdd1d79b290851b60c7b4cda68b4845031db6b77443",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: cli, guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "mixed-alias",
+   "status": 1,
+   "xml": "f542229862ff5eacada5c7c9fdb87c25625ccd7b8348b0240dbc10dcdd1bc583",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: cli, guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "mixed-truncation",
+   "status": 1,
+   "xml": "5d6979f75e6a838b719792363d3bcba3626d8bd3e52a42dfc6b9d7fedbf7e497",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: truncated CTest system-out\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "split-stderr",
+   "status": 1,
+   "xml": "4e147b96112a047d31cac657518381c0e718aa07bf27f455ff239e5b0d6bd146",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "late-stderr",
+   "status": 1,
+   "xml": "1eb70cb36fc2e7dec5a21acdf88bc796d805cc42bd64e3fab6df842de86d7e77",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "error-marker",
+   "status": 1,
+   "xml": "7f2d85b3c29107fe8cec6812e38ee500e24fee22a8441c4a74cb56b719743606",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "empty-name",
+   "status": 1,
+   "xml": "88d014bf2254c1486c170df6a7b4500e095fe6367e279431ddfbacea2789a1ae",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "lift",
+   "status": 1,
+   "xml": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "double-missing",
+   "status": 1,
+   "xml": "488b7641116ec29da9d08e951dce9f2679aa757d25c833255a179f59f364cb10",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: workspace_reference, cli. Activate the documented build-tools environment before running the native gate.\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "duplicate-config",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "78002b083ada8ac39fe62bb78ef8466f3eb22ee7870b435bd46b0aa3a52612fe",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: dev: configured CTest inventory differs from the required suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "extra-config",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "42ee56f85ad0e0c13d799c939cb4cd7f50652ae8c749e257a471c52bd3006151",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: dev: configured CTest inventory differs from the required suite\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "fixture",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "4b156948dfbb3e926fe6f3c727b27b6e28652c31d900f5d58e458a24195a9d1d",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "dependency",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "071d300d62ba920f8f66dd37d290a05a3dbae491eb686ee4f91a6b91cdd1e623",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "alias",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "2b1f495c57f7d2cc718679c04fd1e0f4a36bce0c1de6993feee0fd4d8c414202",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: invalid guest_process group selection or budget\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "timeout",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "329f7bf7f662f5e4956e15f7e625455c328ac8e342bae8b1bd7f68616c2c0784",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "float-timeout",
+   "status": 0,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "nan-timeout",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "3d7e2c63d62a9f37df784a8ad3263a1c79bcd125f680ffc263eb223f277ec982",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "inf-timeout",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "9d3d3ab2a520b9393c405e8da1bef59be598313f79aa24867d61cd36d7a45146",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "skip-code",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "ab8bb2b193e969cd357e5b55aa02a41519b6fe45ec49b50a3e8c6593eccf5d16",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "working-dir",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "97f98ab502bb9a3a3ea3653fa8acf505a682c5e9a5b45afb26b94933e1e2b17c",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "lift-lock",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "f37305734dc0e26786e784db4c56efb8a654651fd705f90743c6ceb74d2d5465",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: lift_general: invalid lift command, fixture, scheduling or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "null-config",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "827c5f17bc55bf0878fdac62885fa8bcab8cfde22941b340a421c0c15aaef5e4",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "absent-config",
+   "status": 0,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "8fecd74fc44045546f8d01c23d68bcf9d13e9de059f6a40394cd68c23188bd10",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "null-command",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "7fe426312011ed4e8cdd4499469a830fd72aace4fcc498d711927b947a185f4e",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: 'NoneType' object is not iterable\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "sdk",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "0d8394de57e4434f1d7ae580771ca615eaac216f628c332e4eeedeb3a884aa11",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "architecture",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "0343e30fd1223cb3f7758d25080135755aefad7fffa18f94e0c53e5a70c9d1a0",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "unicode-command",
+   "status": 0,
+   "xml": "610023f81e69f92b6fe6cddbba8cbfcc8e7336f3d3b2ae510afb6294c68e6b89",
+   "inventory": "d385fdf46769dac5feb35fbb1c56c82062e0207ee0ae419b40ce3842fd0bbe4f",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "lexical",
+   "status": 0,
+   "xml": "508cae2ad07c3bf509a0dd7fe2a56b799779865c66f77ab4e340e5d95981d172",
+   "inventory": "fca83f8801e9a70ac8b3b6f3560ca80f2810c4d48519405acfd21fd89f0f55c6",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "product",
+   "status": 1,
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "8eea5ea286a40bee2cca5bde2f8d3a0f9cb9f139e3718af07afcc8fcb9f49228",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "foreign-run",
+   "status": 1,
+   "xml": "2907f93d3005185a28223d1fdc9ba086ed4546af4743581e3584c6fae970ec88",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "integer-4299",
+   "status": 0,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "4532cf1ec6909efba0e466c375bce5212d892836ec8eae9d644b9a42bcce8764",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "integer--4299",
+   "status": 0,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "3bf09d83c84d82b6402f9becfd31ba8daaf108e6e0d2b26c5d81c62ecde9e4dd",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "integer-4300",
+   "status": 0,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "a04447c02d52e38a0cd4a18efba32fb6721fe8b2fec09d5c338334127f54cc6f",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "integer--4300",
+   "status": 0,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "fb503b288f4ffedf993d001891cf16c70b107ed3bad0f5f61a082db5f746beed",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "integer-4301",
+   "status": 1,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "d47946cc38de29c2d1b2c8b0dca49315879540bb0f4c873cf5232f339fdc4fb6",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "integer--4301",
+   "status": 1,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "f75f6340acc37de2e24849ad85d083d91fd0c57b7ccc0478384f66adb0a81970",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "method-negative-zero",
+   "status": 0,
+   "xml": "708591bfbcb2922b966b0242bcd7b1f0b50bdc5925e8d0e62535ac5acc2f828d",
+   "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "summary": "existing\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  {
+   "preset": "dev",
+   "case": "duplicate-json",
+   "status": 1,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "2bacc0d5d32ccb65b764a04ad9876cab0af2782476158cf26b95a13cf1c0f67a",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: duplicate process inventory key\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "no-tests",
+   "status": 1,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: 'tests'\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  },
+  {
+   "preset": "dev",
+   "case": "bad-json",
+   "status": 1,
+   "xml": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "9ec66f53401ff5025d24efa4e6363d35ec6321b482da01d254de85bfb9a68acf",
+   "stdout": "",
+   "stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: Expecting value: line 1 column 11 (char 10)\n",
+   "summary": "existing\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n"
+  }
+ ],
+ "summary_failures": [
+  {
+   "case": "original",
+   "python": "Traceback (most recent call last):\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 186, in <module>\n    summarize(cases, seconds, receipts)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 139, in summarize\n    stage_note(message)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 120, in stage_note\n    with open(os.environ[\"GITHUB_STEP_SUMMARY\"], \"a\") as stream:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpwoe09iug'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 188, in <module>\n    failed_summary(cases)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 147, in failed_summary\n    stage_note(\"- Native CTest incomplete. Recorded times may include forced cleanup. \" + \", \".join(times))\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 120, in stage_note\n    with open(os.environ[\"GITHUB_STEP_SUMMARY\"], \"a\") as stream:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpwoe09iug'\n",
+   "go": "IsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpwoe09iug'\n\nDuring handling of the above exception, another exception occurred:\n\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpwoe09iug'\n",
+   "status": 1
+  },
+  {
+   "case": "output_missing",
+   "python": "Traceback (most recent call last):\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 191, in <module>\n    failed_summary(cases)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 147, in failed_summary\n    stage_note(\"- Native CTest incomplete. Recorded times may include forced cleanup. \" + \", \".join(times))\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 120, in stage_note\n    with open(os.environ[\"GITHUB_STEP_SUMMARY\"], \"a\") as stream:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpwoe09iug'\n",
+   "go": "IsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpwoe09iug'\n",
+   "status": 1
+  }
+ ],
+ "revision": "c74154c1af48c7c5cc424d8e493471093f97a9b9",
+ "worker": "ebdd7e54ced0214c5487ec7dee036c99148d8ce76441d5193155206ba3f89bd3",
+ "bare_results_equal": true,
+ "bare_summary_failures": [
+  {
+   "case": "original",
+   "python": "Traceback (most recent call last):\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 186, in <module>\n    summarize(cases, seconds, receipts)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 139, in summarize\n    stage_note(message)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 120, in stage_note\n    with open(os.environ[\"GITHUB_STEP_SUMMARY\"], \"a\") as stream:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmphk_htyus'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 188, in <module>\n    failed_summary(cases)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 147, in failed_summary\n    stage_note(\"- Native CTest incomplete. Recorded times may include forced cleanup. \" + \", \".join(times))\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 120, in stage_note\n    with open(os.environ[\"GITHUB_STEP_SUMMARY\"], \"a\") as stream:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmphk_htyus'\n",
+   "go": "IsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmphk_htyus'\n\nDuring handling of the above exception, another exception occurred:\n\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmphk_htyus'\n",
+   "status": 1
+  },
+  {
+   "case": "output_missing",
+   "python": "Traceback (most recent call last):\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 191, in <module>\n    failed_summary(cases)\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 147, in failed_summary\n    stage_note(\"- Native CTest incomplete. Recorded times may include forced cleanup. \" + \", \".join(times))\n  File \"/Users/timofeivoronov/.codex/worktrees/tool-r4-i/forge/tools/native_oracles.py\", line 120, in stage_note\n    with open(os.environ[\"GITHUB_STEP_SUMMARY\"], \"a\") as stream:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmphk_htyus'\n",
+   "go": "IsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmphk_htyus'\n",
+   "status": 1
+  }
+ ]
+}

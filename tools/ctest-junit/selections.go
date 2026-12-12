@@ -6,17 +6,14 @@ import (
 	"fmt"
 	"slices"
 	"sync"
+
+	"github.com/RecastIR/forge/tools/internal/ctestadmission"
 )
 
 //go:embed selections.json
 var embeddedSelections []byte
 
-type selections struct {
-	Native   []string `json:"native"`
-	Release  []string `json:"release"`
-	Behavior []string `json:"behavior"`
-	Groups   []string `json:"lift_groups"`
-}
+type selections = ctestadmission.Selection
 
 var policySelections = sync.OnceValues(func() (selections, error) {
 	return decodeSelections(embeddedSelections)

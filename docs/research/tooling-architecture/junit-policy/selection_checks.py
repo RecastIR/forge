@@ -138,12 +138,15 @@ def packaging(binary, expected, root, work):
 
     go = work / "go"
     shutil.copy2(ROOT / "tools/go.mod", work)
+    shutil.copy2(ROOT / "tools/go.sum", work)
+    for name in ("internal/ctestreport", "internal/ctestinput", "internal/ctestadmission", "vendor"):
+        shutil.copytree(ROOT / "tools" / name, work / name)
     go.mkdir()
     for path in (ROOT / "tools/ctest-junit").glob("*.go"):
         if not path.name.endswith("_test.go"):
             shutil.copy2(path, go)
     invalid_binary = work / "invalid"
-    build = ("go", "build", "-mod=readonly", "-trimpath", "-buildvcs=false", "-o", invalid_binary, "./go")
+    build = ("go", "build", "-mod=vendor", "-trimpath", "-buildvcs=false", "-o", invalid_binary, "./go")
     missing = run(*build, cwd=work, check=False)
     if missing.returncode == 0 or b"selections.json" not in missing.stderr:
         raise ValueError(f"missing embed did not prevent build: {missing}")
@@ -183,7 +186,7 @@ def packaging(binary, expected, root, work):
     original = "json.RejectUnknownMembers(true)"
     assert_equal(source.count(original), 1)
     decoder.write_text(source.replace(original, "json.RejectUnknownMembers(false)"))
-    mutant = run("go", "test", "-mod=readonly", "-run", "^TestSelectionControls/unknown_field$", "./go",
+    mutant = run("go", "test", "-mod=vendor", "-run", "^TestSelectionControls/unknown_field$", "./go",
                  cwd=work, check=False)
     if mutant.returncode != 1 or b"accepted=true, want false" not in mutant.stdout:
         raise ValueError(f"Go control did not reject an unknown-field mutant: {mutant}")

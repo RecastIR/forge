@@ -1,4 +1,4 @@
-package main
+package ctestadmission
 
 import (
 	"encoding/json/jsontext"
@@ -11,6 +11,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/RecastIR/forge/tools/internal/ctestinput"
 )
 
 // Decimal strings keep Python's exact integers, including counts above uint64.
@@ -83,7 +85,7 @@ func (cases *orderedCases) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	return err
 }
 
-func (selection selections) decodeInventory(raw []byte) (liftInventory, error) {
+func (selection Selection) decodeInventory(raw []byte) (liftInventory, error) {
 	var groups liftInventory
 	if err := json.Unmarshal(raw, &groups); err != nil {
 		return nil, err
@@ -106,9 +108,18 @@ func (selection selections) decodeInventory(raw []byte) (liftInventory, error) {
 	return groups, nil
 }
 
-func (selection selections) loadInventory(root string) (liftInventory, error) {
+func (selection Selection) loadInventory(root string, bounded bool) (liftInventory, error) {
 	path := filepath.Join(root, "tests", "integration", "lift-inventory.json")
-	data, err := os.ReadFile(path)
+	var data []byte
+	var err error
+	if bounded {
+		data, err = ctestinput.Read(path, maxCanonicalBytes)
+		if err == nil {
+			err = checkJSON(data, 32, "lift inventory")
+		}
+	} else {
+		data, err = os.ReadFile(path)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -206,6 +217,23 @@ func checkRecord(group string, cases orderedCases, index int, raw string) error 
 	}
 	if _, err := d.ReadToken(); err != io.EOF {
 		return errors.New("trailing record data")
+	}
+	return nil
+}
+
+// Historical lift checks retain their original unbounded interface.
+func boundLift(text string) error {
+	for line := range strings.FieldsFuncSeq(text, liftLineBreak) {
+		raw, ok := strings.CutPrefix(line, liftPrefix)
+		if !ok {
+			continue
+		}
+		if len(raw) > maxRecordBytes {
+			return fmt.Errorf("%w: lift record exceeds %d bytes", errLimit, maxRecordBytes)
+		}
+		if err := checkJSON([]byte(raw), 32, "lift record"); errors.Is(err, errLimit) {
+			return err
+		}
 	}
 	return nil
 }

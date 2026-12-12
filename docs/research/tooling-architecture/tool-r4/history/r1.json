@@ -1,0 +1,180 @@
+{
+ "lifecycle": {
+  "no tools on PATH": [
+   0,
+   ""
+  ],
+  "incorrect expected digest": [
+   70,
+   "receipt mismatch"
+  ],
+  "incomplete publication": [
+   70,
+   "receipt mismatch"
+  ],
+  "malformed trusted receipt": [
+   70,
+   "jsontext: unexpected EOF after offset 1"
+  ],
+  "missing artifact": [
+   70,
+   "worker mismatch"
+  ],
+  "substituted executable": [
+   70,
+   "worker mismatch"
+  ],
+  "additional source baseline": [
+   0,
+   ""
+  ],
+  "same size source changed": [
+   70,
+   "changed input: /private/tmp/forge-r4-lab/tmpino3y9x3/inputs/policy.go"
+  ],
+  "new assembly": [
+   70,
+   "input membership changed"
+  ],
+  "deleted source": [
+   70,
+   "input membership changed"
+  ],
+  "alias": [
+   70,
+   "changed input: /private/tmp/forge-r4-lab/tmpino3y9x3/inputs/policy.go"
+  ],
+  "changed Inode": [
+   70,
+   "checkout identity"
+  ],
+  "changed Target": [
+   70,
+   "inapplicable session"
+  ],
+  "changed Version": [
+   70,
+   "inapplicable session"
+  ],
+  "changed revision": [
+   70,
+   "changed input: /Users/timofeivoronov/Work/src/github.com/RecastIR/forge/.git/worktrees/forge6/HEAD"
+  ],
+  "writer excluded through exec": true,
+  "writer reacquired after interruption": true
+ },
+ "omissions": {
+  "second_stdout": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "5c7d66e03fd335b694f5f00e106bae7c425ce0f22a1120846bf709c93ab78f25",
+   "xml": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "second_stderr": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "a3dcdfcd7cf0c440b49ae1d067989716d50ced3190ad0dbb35bfa593700b778a",
+   "xml": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "receipt_tail": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "f3a4367c7096e523c13e2e343cc5170f349b8a631c82af9604b1f9279d4e9b15",
+   "xml": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "managed_watchdog": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "f9580af55182aa428f5f39d65580bc74c1867c391fb8d85c5c02be359158a2e7",
+   "xml": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "overlap": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "0c2c104523a2d204aaad0505a75456553b09865646d449cdee55e793dd19fce3",
+   "xml": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "interval": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "77150fa882a114518995b4f082feb4e642761d1901a7dae0a11df6dd90c2d313",
+   "xml": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "method": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "e1609ee7d093441a04b6399c5c61def00cb3025ff656cfecd6cd6532a2015a6b",
+   "xml": "7211aea4710e17ddda9b874658bf46767894f2f5e4665f6bf8ec67d32811b23e",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "terminal": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "6dbd884a6ab554b8fbe1894429ad140262b1d19b5c1cd172c3cb5117cd99278f",
+   "xml": "469808995d8aae2a9abe94d5affd4cffb6c3ec14eadebb3626b25fa8bad537a2",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "artifact": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "7f7bae526b9f7eae937b7ba4c48e74e1c696f4385fa93e7d6301f27f322d48ae",
+   "xml": "d9f512e8b828b0d099ac806f8014a95bee4de5a34252fefc2876fd6964b7575c",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "configured_lock": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "ff4a92bd954e1e8da18c95e4f16005d00ef1e9eb7d104e6ce5c161dc06986b51",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772"
+  },
+  "fixture": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "c8782799a7c403eef651dde722f18681ffd06be0c23a7b2356c7ab03b28891a6",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "9452baa44b4b55f031cef7dcb978df8d63206b43a49b72cf24700319aede76ed"
+  },
+  "wrong_command": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "0898bf65e4330f902aaa06137629e75e63c7e1d0a059d09bde64239b1a3b8c57",
+   "xml": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "split_truncation": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "7fc17a46014a7ad87135ff1365cdeca836b500cc6f655dbb542512b70e228949",
+   "xml": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "nonmandatory_failure": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "2b4cdf430ae50673091a4bbd785925c047482ca6aff8e417b52808b6ab1b70c7",
+   "xml": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "nonmandatory_duplicate": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "662dd795850808b4a73377455b4c8ec7b5aea35132986b2d73ed7256c23cd62c",
+   "xml": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "lift": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "b71f78121e22a9fbb72b56dfddd67544428b795849ee83c08524ba138b4be6cf",
+   "xml": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  }
+ }
+}

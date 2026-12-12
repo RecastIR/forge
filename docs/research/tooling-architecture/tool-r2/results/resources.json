@@ -1,0 +1,181 @@
+{
+ "authenticated": {
+  "a1_cpu2_dev": {
+   "attributes": 8,
+   "cases": 86,
+   "depth": 3,
+   "document": 756093,
+   "streams": 1,
+   "text": 332618,
+   "value": 36
+  },
+  "a1_cpu2_release": {
+   "attributes": 8,
+   "cases": 7,
+   "depth": 3,
+   "document": 347372,
+   "streams": 1,
+   "text": 332811,
+   "value": 25
+  },
+  "a1_cpu2_sanitize": {
+   "attributes": 8,
+   "cases": 86,
+   "depth": 3,
+   "document": 756477,
+   "streams": 1,
+   "text": 332674,
+   "value": 36
+  },
+  "dev": {
+   "attributes": 8,
+   "cases": 89,
+   "depth": 3,
+   "document": 950401,
+   "streams": 1,
+   "text": 464163,
+   "value": 36
+  },
+  "release": {
+   "attributes": 8,
+   "cases": 7,
+   "depth": 3,
+   "document": 478593,
+   "streams": 1,
+   "text": 464033,
+   "value": 25
+  },
+  "sanitize": {
+   "attributes": 8,
+   "cases": 89,
+   "depth": 3,
+   "document": 951056,
+   "streams": 1,
+   "text": 464488,
+   "value": 36
+  }
+ },
+ "stress": {
+  "attribute": {
+   "allocated": 16787752,
+   "allocs": 16,
+   "attrs": 1,
+   "bytes": 16777240,
+   "cases": 1,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 36932,
+   "streams": 0,
+   "text": 0,
+   "values": 16777217,
+   "wall_ns": 65936410
+  },
+  "attributes": {
+   "allocated": 1504840,
+   "allocs": 8325,
+   "attrs": 4096,
+   "bytes": 35772,
+   "cases": 1,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 5060,
+   "streams": 0,
+   "text": 0,
+   "values": 0,
+   "wall_ns": 1091811
+  },
+  "broken_text": {
+   "allocated": 87256040,
+   "allocs": 50,
+   "bytes": 16777247,
+   "code": "malformed_xml",
+   "offset": 25,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 84804,
+   "wall_ns": 93519392
+  },
+  "cdata": {
+   "allocated": 87255864,
+   "allocs": 45,
+   "attrs": 0,
+   "bytes": 16777282,
+   "cases": 1,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 84808,
+   "streams": 1,
+   "text": 16777217,
+   "values": 0,
+   "wall_ns": 102229567
+  },
+  "cdata_late": {
+   "allocated": 87255952,
+   "allocs": 49,
+   "bytes": 16777283,
+   "code": "malformed_xml",
+   "offset": 16777282,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 84936,
+   "wall_ns": 80834110
+  },
+  "depth": {
+   "allocated": 15164816,
+   "allocs": 73,
+   "attrs": 0,
+   "bytes": 229387,
+   "cases": 1,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 14788,
+   "streams": 0,
+   "text": 0,
+   "values": 0,
+   "wall_ns": 11389787
+  },
+  "empty": {
+   "allocated": 28625992,
+   "allocs": 100174,
+   "attrs": 0,
+   "bytes": 1300028,
+   "cases": 1,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 22656,
+   "streams": 100000,
+   "text": 0,
+   "values": 0,
+   "wall_ns": 40024033
+  },
+  "large": {
+   "allocated": 87255864,
+   "allocs": 45,
+   "attrs": 0,
+   "bytes": 16777270,
+   "cases": 1,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 84548,
+   "streams": 1,
+   "text": 16777217,
+   "values": 0,
+   "wall_ns": 127688346
+  },
+  "large_late": {
+   "allocated": 87255952,
+   "allocs": 49,
+   "bytes": 16777271,
+   "code": "malformed_xml",
+   "offset": 16777270,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 84676,
+   "wall_ns": 79074527
+  },
+  "occurrences": {
+   "allocated": 34519608,
+   "allocs": 170,
+   "attrs": 0,
+   "bytes": 1100007,
+   "cases": 100000,
+   "rss_KiB": 114112,
+   "small_parent_rss_KiB": 26564,
+   "streams": 0,
+   "text": 0,
+   "values": 0,
+   "wall_ns": 35792136
+  }
+ }
+}

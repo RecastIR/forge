@@ -1,0 +1,75 @@
+3.045347 68231011
+        3.05 real         0.21 user         0.09 sys
+             7913472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 669  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  60  messages sent
+               16198  messages received
+                   0  signals received
+                1449  voluntary context switches
+                 115  involuntary context switches
+          2306479477  instructions retired
+          1028448507  cycles elapsed
+             4637080  peak memory footprint
+91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4  go.tar.gz
+        0.21 real         0.19 user         0.01 sys
+             7241728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 646  page reclaims
+                   4  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  30  voluntary context switches
+                  35  involuntary context switches
+          2318781885  instructions retired
+           728742630  cycles elapsed
+             4784440  peak memory footprint
+        2.52 real         0.34 user         1.93 sys
+             4259840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 428  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 506  voluntary context switches
+                 994  involuntary context switches
+         21361229249  instructions retired
+          7535872159  cycles elapsed
+             2736368  peak memory footprint
+d4f87582b3289f95d5913feeda16a0682e6ec9ac37b48a600b32b00fb58b1b81  go/bin/go
+        0.06 real         0.05 user         0.00 sys
+             7307264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 650  page reclaims
+                   4  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  14  involuntary context switches
+           627179432  instructions retired
+           197989767  cycles elapsed
+             4849976  peak memory footprint

@@ -1,0 +1,70 @@
+{
+  "sha": "5dd4d5718283af9f5621ff8b6ad5a69cc523ca77",
+  "integrated": "1cc33fb916ac36853261f6abcadfb2fb3136cd81",
+  "unicorn": "2.1.4",
+  "structural": {
+    "exit": 0,
+    "validation_failures": 0,
+    "changes_requiring_review": 0,
+    "forms": {
+      "stale": 29,
+      "unqualified": 2,
+      "unknown": 1
+    },
+    "contracts": {
+      "changed": 29
+    },
+    "source_drift": {
+      "source:Makefile": 29,
+      "source:tests/differential/test_coverage.py": 29,
+      "source:tests/integration/lift_inventory.py": 29,
+      "source:tools/native_oracles.py": 29
+    },
+    "links": 36,
+    "linked_forms": 29,
+    "contracts_sha256": "6161ca1cd3773117f078182d7d9735661baf18507a09b92bd78dabfd831ecd1c",
+    "historical_pilot": "not-run"
+  },
+  "historical": {
+    "exit": 0,
+    "validation_failures": 0,
+    "changes_requiring_review": 0,
+    "forms": {
+      "stale": 31,
+      "unknown": 1
+    },
+    "contracts": {
+      "changed": 29
+    },
+    "source_drift": {
+      "source:Makefile": 29,
+      "source:tests/differential/test_coverage.py": 29,
+      "source:tests/integration/lift_inventory.py": 29,
+      "source:tools/native_oracles.py": 29
+    },
+    "links": 36,
+    "linked_forms": 29,
+    "contracts_sha256": "6161ca1cd3773117f078182d7d9735661baf18507a09b92bd78dabfd831ecd1c",
+    "historical_pilot": "validated"
+  },
+  "coverage": {
+    "exit": 1,
+    "methods": 59,
+    "passed": 51,
+    "skips": 0,
+    "failing_methods": 8,
+    "failing_assertions": 9,
+    "exact_archive_match": true,
+    "assertions_sha256": "4e965aed2a9b38fca696528159c8fb163a993edb9cd14884cd3baaa1dbe52f68"
+  },
+  "evidence": {
+    "exit": 1,
+    "methods": 66,
+    "passed": 62,
+    "skips": 0,
+    "failing_methods": 4,
+    "failing_assertions": 4,
+    "exact_archive_match": true,
+    "assertions_sha256": "7cbe3c1226a98d3eba6caa27e6384ba5df447841111c29bfe59a9581e39090f1"
+  }
+}

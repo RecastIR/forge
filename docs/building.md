@@ -283,11 +283,11 @@ existing tool requirements. [Evidence and replay](research/shared-scalar-memory/
 
 ## Provision the CTest JUnit reader
 
-`make tools-ctest-junit` explicitly builds the native Go reader and prints a
-session receipt path for opt-in comparisons. Python retains all gate and
-producer decisions. Use that path and the published executable for verified
-reuse in the same checkout. See the pinned distribution, receipt and launch
-commands in the [provisioning guide](research/tooling-architecture/junit-integration/provisioning.md).
+The combined Go CTest reader is available for [sealed shadow sessions](research/tooling-architecture/tool-r4/README.md)
+only. The previous `make tools-ctest-junit`, `verify` and `run` entry points
+report this restriction. Replay [mutable v2](research/tooling-architecture/junit-integration/provisioning.md)
+in a separate checkout at `3e7fca9a113c5dadccb4b7405dcc48244a5f7440` with
+its matching receipt and compiler. Python retains the active gate.
 
 ## Lint compilation databases
 

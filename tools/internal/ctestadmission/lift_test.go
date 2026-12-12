@@ -1,4 +1,4 @@
-package main
+package ctestadmission
 
 import (
 	"fmt"
@@ -10,7 +10,7 @@ const sampleInventory = `{"lift_general":{"z":{"operations":{"x":1},"subtests":[
 "lift_cyclic_state":{"s":{"operations":{},"subtests":[]}},"lift_writable_code":{"w":{"operations":{},"subtests":[]}}}`
 
 func TestInventoryOrderAndValidity(t *testing.T) {
-	selection := mustSelections(t)
+	selection := Selection{Groups: []string{"lift_general", "lift_cyclic_state", "lift_writable_code"}}
 	groups, err := selection.decodeInventory([]byte(sampleInventory))
 	if err != nil {
 		t.Fatal(err)
