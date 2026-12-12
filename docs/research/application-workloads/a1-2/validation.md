@@ -1,5 +1,8 @@
 # Local replay and validation
 
+This record covers the local preparation before allocation. The subsequent
+[hosted attempt](attempt-1/README.md) has separate producers and replay instructions.
+
 ## Reopen the retained bytes
 
 Run from the repository root on Linux, with Python 3.12. [inputs.zip](evidence/inputs.zip)

@@ -1,19 +1,21 @@
 # A1.2 · Upstream zlib Adler-32
 
-**Prepared for review. Independent Windows x64 and macOS ARM64 execution is pending.**
-The Linux host reproduced both PEs, verified the original selected graphs and generated four ARM64 objects.
-Four additional Linux x64 products ran the ten cases each and matched the frozen observations.
-The qualifying comparison has **0/20 Windows records, 0/40 native ARM64 records and 0/40 same-PE matches**.
-No hosted allocation has been initiated.
+**A1.2 is incomplete.** [Run 49000183321, attempt 1](attempt-1/README.md) captured
+all 20 Windows records. Debug baseline and LLVM default&lt;O2&gt; matched the Debug
+Windows reference and frozen expectations in **20 of 40 required comparisons**.
+The Windows Release receipt recorded zero elapsed seconds. The approved gate
+rejected it before the native Release lift, leaving 20 comparisons unrun.
+The single authorized allocation is consumed.
 
-[Reproduction and checks](validation.md) · [Proposed allocation](campaign.md) · [Exact identities](evidence/preparation.json) · [Checksums](evidence/SHA256SUMS)
+[Hosted evidence and replay](attempt-1/README.md) · [Local validation](validation.md) · [Original allocation](campaign.md) · [Local identities](evidence/preparation.json) · [Local checksums](evidence/SHA256SUMS)
 
 ## Provenance
 
 Inspected main and local compiler/runtime sources were `8ad875fa00ec1c9030191f0a828325993e09a683` after PR #106.
 The clean local preparation, supplemental execution and adverse controls used
 `f49afd461c0dfc5c7c7c534b1b2975b706fc1495`, tree `7001a0aa3dcbd184479ad87289dd79258d3c3a6c`.
-Publication of this report does not change those producer identities.
+Hosted execution used `ea26179c76d35920ccb9a9a9a366bdcfcf223830`, the workflow-only
+child of approved PR #113 head `1e8f2e2e89cce9c417be0751856dc3f819fb3bfe`.
 
 [CI.6 run 48956426210, attempt 2](../../compilation-validation/ci6c3/attempt-2/README.md)
 tested `4229677841f8036888e3594e48a7541e592ee59c`, tree `41d735b66dd9d28c2e242dfd32341422ffd52e62`.
@@ -43,10 +45,10 @@ the nine Debug memory sites. Whole-image CRT and TLS remain outside the lifted c
 
 | PE | Product | Static ARM64 object SHA-256 prefix | Linux x64 checks / elapsed seconds | Windows | macOS vs Windows |
 |---|---|---|---|---|---|
-| Debug | baseline | `9e5680a380da` | 10/10 · 0.01471 | pending | pending |
-| Debug | default&lt;O2&gt; | `a88c562ca575` | 10/10 · 0.01905 | same Debug reference | pending |
-| Release | baseline | `2ef0dbec5016` | 10/10 · 0.01313 | pending | pending |
-| Release | default&lt;O2&gt; | `e6ebdd9b5aac` | 10/10 · 0.01425 | same Release reference | pending |
+| Debug | baseline | `9e5680a380da` | 10/10 · 0.01471 | 10/10 admitted | 10/10 matched |
+| Debug | default&lt;O2&gt; | `a88c562ca575` | 10/10 · 0.01905 | same Debug reference | 10/10 matched |
+| Release | baseline | `2ef0dbec5016` | 10/10 · 0.01313 | 10/10 raw, receipt rejected | unrun |
+| Release | default&lt;O2&gt; | `e6ebdd9b5aac` | 10/10 · 0.01425 | same rejected receipt | unrun |
 
 Each supplemental stream contained 111,950 bytes, SHA-256 `84c2aa4158e003ddab13febee007b7de9add7f5dc9f543460cce66379556cd00`.
 Cases 8 and 9 each returned checksum 835101582. All four processes exited zero with empty stderr
@@ -64,7 +66,8 @@ Each Linux product retained one registration for ten full initializations. The o
 initialization activation before checked entry, kept the actual full64 return, and used a fresh
 activation for readback. The raw WSV1 snapshots preserve the reserved byte, which is checked
 outside A1V1. Detach, thread destruction, instance destruction, direct reap and empty group
-were confirmed. Windows Job and Darwin process settlement still require actual captures.
+were confirmed. Both Windows Job owners and both executed Darwin process groups also
+settled. See the [hosted lifecycle evidence](attempt-1/README.md#memory-and-resource-safety).
 
-Any eventual result is bounded to these PEs, ten inputs and selected computation. No new
+The native results cover only the Debug PE, ten inputs and selected computation. No new
 instruction qualification, loader or CRT capability, general zlib compatibility or performance claim follows.

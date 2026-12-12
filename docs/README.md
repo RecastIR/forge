@@ -110,5 +110,5 @@ and remaining proposed composition.
 - [A1.CPU.1 exact immediate multiply candidate](research/application-workloads/a1-cpu1/README.md) records instruction semantics, CPU-D9 obligations, contract successors and the immutable zlib re-inventory.
 
 - [A1.EXEC.1 qualification closure](research/application-workloads/a1-exec1/qualification-closure.md) records accepted fixture observations under CI.6.
-- [A1.2 upstream Adler-32 execution candidate](research/application-workloads/a1-2/README.md) records frozen PE reproduction, checked Linux observations and the pending Windows/macOS comparison.
+- [A1.2 upstream Adler-32 execution](research/application-workloads/a1-2/README.md) records both Windows captures, 20 matching Debug ARM64 comparisons and the Release receipt rejection.
 - [A1.CPU.2 exact memory-operand candidate](research/application-workloads/a1-cpu2/README.md) records five instruction claims, checked-memory controls, proposed successors and the frozen workload classifier closure.

@@ -1,4 +1,10 @@
-# One proposed allocation · authorization outstanding
+# Original A1.2 allocation · consumed
+
+[Attempt 1](attempt-1/README.md) used this allocation and failed at Release
+receipt admission. The following is the original proposal as reviewed at
+`1e8f2e2e89cce9c417be0751856dc3f819fb3bfe`. There is no remaining authorization.
+
+## Reviewed proposal
 
 [The review template](campaign.yml.in) is outside the workflow directory. No trigger
 branch or active workflow is part of this publication. The application occupies one development
