@@ -1,0 +1,121 @@
+go version go1.27.4 darwin/arm64
+ok  	github.com/RecastIR/forge/tools/backing-storage	0.455s
+ok  	github.com/RecastIR/forge/tools/block-recovery	9.562s
+ok  	github.com/RecastIR/forge/tools/compilation-units	1.719s
+ok  	github.com/RecastIR/forge/tools/ctest-junit	0.611s
+?   	github.com/RecastIR/forge/tools/ctest-session	[no test files]
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	0.391s
+ok  	github.com/RecastIR/forge/tools/internal/ctestinput	0.293s
+ok  	github.com/RecastIR/forge/tools/internal/ctestreport	0.771s
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	2.173s
+ok  	github.com/RecastIR/forge/tools/internal/research	0.334s
+?   	github.com/RecastIR/forge/tools/region-cache	[no test files]
+ok  	github.com/RecastIR/forge/tools/shared-scalar	4.820s
+ok  	github.com/RecastIR/forge/tools/backing-storage	3.690s
+ok  	github.com/RecastIR/forge/tools/block-recovery	18.054s
+ok  	github.com/RecastIR/forge/tools/compilation-units	10.659s
+ok  	github.com/RecastIR/forge/tools/ctest-junit	3.884s
+?   	github.com/RecastIR/forge/tools/ctest-session	[no test files]
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	4.509s
+ok  	github.com/RecastIR/forge/tools/internal/ctestinput	2.828s
+ok  	github.com/RecastIR/forge/tools/internal/ctestreport	3.668s
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	4.254s
+ok  	github.com/RecastIR/forge/tools/internal/research	2.725s
+?   	github.com/RecastIR/forge/tools/region-cache	[no test files]
+ok  	github.com/RecastIR/forge/tools/shared-scalar	21.644s
+ctest-junit:ScanReport
+fuzz: elapsed: 0s, gathering baseline coverage: 0/147 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 147/147 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 17232 (5737/sec), new interesting: 8 (total: 155)
+fuzz: elapsed: 6s, execs: 17232 (0/sec), new interesting: 8 (total: 155)
+fuzz: elapsed: 9s, execs: 17232 (0/sec), new interesting: 8 (total: 155)
+fuzz: elapsed: 12s, execs: 17232 (0/sec), new interesting: 8 (total: 155)
+fuzz: elapsed: 15s, execs: 17232 (0/sec), new interesting: 8 (total: 155)
+fuzz: elapsed: 16s, execs: 17232 (0/sec), new interesting: 8 (total: 155)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	16.275s
+ctest-junit:Mandatory
+fuzz: elapsed: 0s, gathering baseline coverage: 0/97 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 97/97 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 16741 (5566/sec), new interesting: 20 (total: 117)
+fuzz: elapsed: 6s, execs: 16741 (0/sec), new interesting: 20 (total: 117)
+fuzz: elapsed: 9s, execs: 16741 (0/sec), new interesting: 20 (total: 117)
+fuzz: elapsed: 12s, execs: 16741 (0/sec), new interesting: 20 (total: 117)
+fuzz: elapsed: 15s, execs: 16741 (0/sec), new interesting: 20 (total: 117)
+fuzz: elapsed: 16s, execs: 16741 (0/sec), new interesting: 20 (total: 117)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	17.797s
+internal/ctestadmission:Lift
+fuzz: elapsed: 0s, gathering baseline coverage: 0/186 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 186/186 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 81925 (27284/sec), new interesting: 13 (total: 199)
+fuzz: elapsed: 6s, execs: 176110 (31422/sec), new interesting: 29 (total: 215)
+fuzz: elapsed: 9s, execs: 283081 (35646/sec), new interesting: 34 (total: 220)
+fuzz: elapsed: 12s, execs: 331846 (16255/sec), new interesting: 39 (total: 225)
+fuzz: elapsed: 15s, execs: 331846 (0/sec), new interesting: 39 (total: 225)
+fuzz: elapsed: 16s, execs: 331846 (0/sec), new interesting: 39 (total: 225)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	16.560s
+internal/ctestadmission:ConfiguredInventory
+fuzz: elapsed: 0s, gathering baseline coverage: 0/5 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 5/5 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 3573 (1190/sec), new interesting: 4 (total: 9)
+fuzz: elapsed: 6s, execs: 3573 (0/sec), new interesting: 4 (total: 9)
+fuzz: elapsed: 9s, execs: 3573 (0/sec), new interesting: 4 (total: 9)
+fuzz: elapsed: 12s, execs: 3573 (0/sec), new interesting: 4 (total: 9)
+fuzz: elapsed: 15s, execs: 3573 (0/sec), new interesting: 4 (total: 9)
+fuzz: elapsed: 16s, execs: 3573 (0/sec), new interesting: 4 (total: 9)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	16.230s
+internal/ctestreport:Admission
+fuzz: elapsed: 0s, gathering baseline coverage: 0/89 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 89/89 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 76540 (25505/sec), new interesting: 23 (total: 112)
+fuzz: elapsed: 6s, execs: 76540 (0/sec), new interesting: 23 (total: 112)
+fuzz: elapsed: 9s, execs: 76540 (0/sec), new interesting: 23 (total: 112)
+fuzz: elapsed: 12s, execs: 76540 (0/sec), new interesting: 23 (total: 112)
+fuzz: elapsed: 15s, execs: 76540 (0/sec), new interesting: 23 (total: 112)
+fuzz: elapsed: 16s, execs: 76540 (0/sec), new interesting: 23 (total: 112)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestreport	16.229s
+internal/ctestsession:Receipt
+fuzz: elapsed: 0s, gathering baseline coverage: 0/345 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 345/345 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 187670 (62535/sec), new interesting: 19 (total: 364)
+fuzz: elapsed: 6s, execs: 372217 (61516/sec), new interesting: 31 (total: 376)
+fuzz: elapsed: 9s, execs: 573636 (67140/sec), new interesting: 42 (total: 387)
+fuzz: elapsed: 12s, execs: 726352 (50915/sec), new interesting: 48 (total: 393)
+fuzz: elapsed: 15s, execs: 825455 (33031/sec), new interesting: 53 (total: 398)
+fuzz: elapsed: 16s, execs: 825455 (0/sec), new interesting: 53 (total: 398)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	16.269s
+/private/tmp/forge-r4-lab/shared-scalar: go1.27.4
+	path	github.com/RecastIR/forge/tools/shared-scalar
+	mod	github.com/RecastIR/forge/tools	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+/private/tmp/forge-r4-lab/compilation-units: go1.27.4
+	path	github.com/RecastIR/forge/tools/compilation-units
+	mod	github.com/RecastIR/forge/tools	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+/private/tmp/forge-r4-lab/block-recovery: go1.27.4
+	path	github.com/RecastIR/forge/tools/block-recovery
+	mod	github.com/RecastIR/forge/tools	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
