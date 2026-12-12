@@ -26,7 +26,12 @@ against their recorded identities. The three later A1.CPU.2 members retain
 their separate archive and tested producer. No historical producer is
 reinterpreted as the shadow executable.
 
-## Proposed transition, subject to separate approval
+## TOOL.2d handoff
+
+D04 is accepted and F1 is closed. TOOL.2c.1 is complete. The transition
+sequence below is ready for separate review. Native qualification, hosted
+CI allocation and authority cutover each require separate authorization.
+[Maintainer decision](inventory-failures.md#maintainer-decision)
 
 1. Refresh integrated main and inventory every active caller. Verify D01
    against each supported CTest version, host and configuration, including
@@ -35,8 +40,9 @@ reinterpreted as the shadow executable.
    stderr retention, Python exception handlers and aggregate results.
    Compare exit 1 and exit 3 handling, empty stdout on rejection and the
    different policy and evidence precedence for name, stream and inventory
-   failures. D04 requires explicit acceptance before this review proceeds
-   to an authority change. [Inventory controls](inventory-failures.md)
+   failures against the accepted D04 contract. Resolve each active caller's
+   compatibility requirements before proposing an authority change.
+   [Inventory controls](inventory-failures.md)
 
 2. Review the consumer categories independently.
 

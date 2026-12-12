@@ -1,11 +1,29 @@
 # TOOL.2c.1 lift-inventory failure semantics
 
-D04 is proposed and pending explicit maintainer acceptance. The reviewed
-Go implementation satisfied the proposed contract on the local controls.
-F1 remains open pending the decision. [Candidate contract](contract.md#d04--canonical-inventory-failure-classification) ·
+D04 is accepted and F1 is closed for TOOL.2c.1.
+[Accepted contract](contract.md#d04--canonical-inventory-failure-classification) ·
 [Draft PR #110](https://github.com/RecastIR/forge/pull/110)
 
-## Reproduction and disposition
+## Maintainer decision
+
+On December 11, 2026, the maintainer recorded this acceptance in the
+TOOL.2c.1 task conversation.
+
+> I explicitly accept D04 as scoped at revision `949fe24eb07a82e5da01dc2e31c998524a550eb3`.
+
+The acceptance covers the existing shadow Go implementation, strict
+inventory validation, lazy acquisition, typed `lift_inventory` diagnostics, exit 3,
+empty stdout and the operation-specific diagnostic precedence reproduced
+below. It covers the observed intentional differences from pinned Python,
+including the inventory count types Python admits. The accepted revision
+preserves the original historical observations and Python remains the sole
+active qualification and producer-admission authority.
+
+The TOOL.2d handoff is ready for separate review. Native qualification,
+hosted CI allocation and active authority cutover still require separate
+authorization. [TOOL.2d handoff](cutover.md)
+
+## Reproduction
 
 The comparison used Go policy from
 `f2557a9f8df0a95bfc80c18c3d748aebd843b8aa` on integrated base
@@ -18,6 +36,8 @@ historical Release report. The CTest configuration used by the separate
 Python producer check came from the CI.5 Dev archive. The record identifies
 the archive members, report and inventory SHA-256 values, exact edits,
 exit status, diagnostics, stdout publication and missing-oracle lists.
+The case-by-case record retains the pre-acceptance observation labels
+from the reviewed revision. The decision above records their disposition.
 [Case-by-case results](inventory-equivalence.json)
 
 The pinned Python module loaded the disposable inventory beside its verified

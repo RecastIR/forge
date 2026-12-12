@@ -83,9 +83,9 @@ Preserve exact success, filter, missing-oracle and truncation CLI bytes.
 
 ## D04 — Canonical inventory failure classification
 
-**Proposed, pending explicit maintainer acceptance.** The canonical lift
-inventory is qualification configuration. When an operation reaches a
-selected lift group with exactly one successful testcase, acquire and
+**Accepted for the shadow candidate at `949fe24eb07a82e5da01dc2e31c998524a550eb3`.**
+The canonical lift inventory is qualification configuration. When an
+operation reaches a selected lift group with exactly one successful testcase, acquire and
 validate the canonical inventory as a whole. The first eligible group
 loads the file and subsequent groups share the validated inventory for
 that invocation.
@@ -104,6 +104,7 @@ Evidence checks names and streams before missing oracles. An earlier
 name or stream defect can win and still leaves stdout empty. For both
 paths, the [reproductions](inventory-failures.md) specify the differences
 from Python for inaccessible files, malformed definitions and compound
-failures. Any acceptance applies to the shadow candidate and those
-reproduced differences. TOOL.2d must review caller expectations before
-changing qualification authority.
+failures. The maintainer accepted those reproduced differences and the
+existing Go implementation. TOOL.2d must review caller expectations
+before changing qualification authority.
+[Maintainer decision](inventory-failures.md#maintainer-decision)
