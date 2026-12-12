@@ -106,6 +106,278 @@ namespace = runpy.run_path("tools/provision_ctest_junit.py")
 g = namespace["main"].__globals__
 """ + code + "\nraise SystemExit(g['main']())")
 
+    def filter(self, receipt=None, binary=None):
+        return (WRAPPER, "run", "--receipt", str(receipt or self.receipt),
+                "--executable", str(binary or self.binary), "--",
+                "--policy", "--suite", "release", "--ctest-regex")
+
+    def run_patch(self, code):
+        return self.harness(f"g['sys'].argv = {list(self.filter())!r}\n" + code)
+
+    def test_run_without_go_and_revalidation_with_go(self):
+        self.assertEqual(self.initial["schema_version"], 2)
+        self.assertRegex(self.initial["quick_sha256"], r"^[0-9a-f]{64}$")
+        self.edit("tools/ctest-junit/parse_test.go", lambda data: data + b"\n// test only\n")
+        forbid = """
+real_run = g['subprocess'].run
+def no_go(args, **kwargs):
+    if Path(args[0]).name == 'go':
+        raise AssertionError(f"unexpected compiler launch: {args}")
+    return real_run(args, **kwargs)
+g['subprocess'].run = no_go
+"""
+        expected = self.invoke(self.binary, *self.filter()[-4:])
+        self.assertEqual(expected.returncode, 0, expected)
+        for _ in range(3):
+            result = self.run_patch(forbid)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected.stdout, ""))
+        result = self.harness(f"g['sys'].argv = {list(self.filter()[:6])!r}\ng['sys'].argv[1] = 'verify'\n" + """
+real_go = g['go']
+def observe(driver, env, args, *rest, **kw):
+    print(args[0], file=g['sys'].stderr)
+    return real_go(driver, env, args, *rest, **kw)
+g['go'] = observe
+""")
+        self.assertEqual((result.returncode, result.stderr.splitlines()), (0, ["mod", "list"]))
+
+    def test_run_directory_and_content_changes(self):
+        for name, extra in (
+            ("tools/ctest-junit/extra.go", b"package main\n"),
+            ("tools/ctest-junit/extra.h", b"// header\n"),
+            ("tools/ctest-junit/extra.s", b"// assembly\n"),
+            ("tools/ctest-junit/extra.syso", b"object"),
+            ("tools/ctest-junit/default.pgo", b"profile"),
+            ("tools/go.sum", b""),
+        ):
+            path = self.repo / name
+            with self.subTest(name=name):
+                path.write_bytes(extra)
+                try:
+                    self.assert_failure(self.invoke(*self.filter()), "stale_inputs")
+                finally:
+                    path.unlink()
+        for name, extra, reason in (
+            (MAIN, b"//go:build never_enabled\n\n", "stale_inputs"),
+            ("tools/go.mod", b"require example.invalid/extra v1.0.0\n", "stale_inputs"),
+            (CANONICAL, b" ", "selection_drift"),
+            ("tests/integration/ctest_selections.py", b"# changed\n", "stale_inputs"),
+            ("tools/native_oracles.py", b"# changed\n", "stale_inputs"),
+            ("tests/integration/lift_inventory.py", b"# changed\n", "stale_inputs"),
+            ("tools/build-ctest-junit.sh", b"# changed\n", "stale_inputs"),
+            ("tools/provision_ctest_junit.py", b"# changed\n", "stale_inputs"),
+        ):
+            with self.subTest(name=name):
+                path = self.repo / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(extra + original if name == MAIN else original + extra)
+                    self.assert_failure(self.invoke(*self.filter()), reason)
+                finally:
+                    path.write_bytes(original)
+        source = self.repo / MAIN
+        for destination in (self.repo / "removed", source.with_name("renamed.go")):
+            source.rename(destination)
+            try:
+                self.assert_failure(self.invoke(*self.filter()), "stale_inputs")
+            finally:
+                destination.rename(source)
+        ignored = source.with_name("ignored.go")
+        self.addCleanup(ignored.unlink)
+        ignored.write_text("//go:build never_enabled\n\npackage main\n")
+        self.assertEqual(self.invoke(*self.filter()).returncode, 0)
+        ignored.write_text("package main\n")
+        self.assert_failure(self.invoke(*self.filter()), "stale_inputs")
+
+    def test_supported_local_dependency_and_wildcard(self):
+        repo = Path(self.temp.name) / "complex"
+        create_checkout(repo)
+        root = repo / "build"
+        binary = root / "tools/bin/ctest-junit"
+        initial = self.invoke(cwd=repo, env={"BUILD_ROOT": str(root)})
+        self.assertEqual(initial.returncode, 0, initial)
+        package = repo / "tools/ctest-junit"
+        helper = repo / "tools/local/helper.go"
+        helper.parent.mkdir()
+        helper.write_text("package local\nconst Name = 1\n")
+        (package / "extra.go").write_text('''package main
+import (
+    "embed"
+    "github.com/RecastIR/forge/tools/local"
+)
+var _ = local.Name
+//go:embed data/*
+var data embed.FS
+''')
+        data = package / "data"
+        data.mkdir()
+        first = data / "first"
+        first.write_bytes(b"one")
+        self.assert_failure(self.invoke(*self.filter(initial.stdout.strip(), binary), cwd=repo), "stale_inputs")
+        built = self.invoke(cwd=repo, env={"BUILD_ROOT": str(root)})
+        self.assertEqual(built.returncode, 0, built)
+        receipt = Path(built.stdout.strip())
+        self.assertIsNone(json.loads(receipt.read_bytes())["quick_sha256"])
+        args = self.filter(receipt, binary)
+        self.assertEqual(self.invoke(*args, cwd=repo).returncode, 0)
+        for path in (helper, first, data / "second", helper.with_name("new.go")):
+            with self.subTest(path=path):
+                old = path.read_bytes() if path.exists() else None
+                path.write_bytes((old or b"package local\n") + b"\n")
+                self.assert_failure(self.invoke(*args, cwd=repo), "stale_inputs")
+                if old is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(old)
+
+    def test_independent_manifest_and_identity_mutations(self):
+        import hashlib
+
+        original = self.receipt.read_bytes()
+        self.addCleanup(self.receipt.write_bytes, original)
+        for field, name in (("compilation", MAIN), ("cross_language", "tools/native_oracles.py"),
+                            ("provisioning", "tools/build-ctest-junit.sh")):
+            with self.subTest(omitted=name):
+                record = json.loads(original)
+                del record["inputs"][field][name]
+                self.receipt.write_text(json.dumps(record))
+                self.assert_failure(self.invoke(*self.filter()), "invalid_receipt")
+                # Even a matching fingerprint must not make a truncated list authoritative.
+                payload = json.dumps(record["inputs"], sort_keys=True, separators=(",", ":")) + "\n"
+                record["quick_sha256"] = hashlib.sha256(payload.encode()).hexdigest()
+                self.receipt.write_text(json.dumps(record))
+                self.assert_failure(self.invoke(*self.filter()), "stale_inputs")
+        for field, value, reason in (
+            ("session", "e" * 32, "invalid_receipt"),
+            ("quick_sha256", "f" * 64, "invalid_receipt"),
+            ("target", {"os": "linux", "arch": "386"}, "incompatible_session"),
+            ("toolchain", self.initial["toolchain"] | {"go": "/missing/bin/go"}, "missing_toolchain"),
+            ("executable", self.initial["executable"] | {"sha256": "0" * 64}, "stale_executable"),
+        ):
+            self.receipt.write_text(json.dumps(self.initial | {field: value}))
+            self.assert_failure(self.invoke(*self.filter()), reason)
+        self.receipt.write_bytes(original)
+        contents = self.binary.read_bytes()
+        self.addCleanup(self.binary.write_bytes, contents)
+        self.binary.write_bytes(b"#!/bin/sh\necho substituted\n")
+        self.assert_failure(self.invoke(*self.filter()), "stale_executable")
+        # A weakened digest comparison must be caught by the same rejection assertion.
+        mutant = self.run_patch(f"""
+real_hash = g['sha256']
+g['sha256'] = lambda p: {self.initial['executable']['sha256']!r} if p.name == 'ctest-junit' else real_hash(p)
+""")
+        self.assertEqual((mutant.returncode, mutant.stdout), (0, "substituted\n"))
+        with self.assertRaises(AssertionError):
+            self.assert_failure(mutant, "stale_executable")
+
+    def test_unchanged_size_and_times_and_missing_compiler(self):
+        path = self.repo / MAIN
+        info = path.stat()
+        self.edit(MAIN, lambda data: data.replace(b"// ctest-junit", b"// CTest-JUnit", 1))
+        os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+        self.assertEqual((path.stat().st_size, path.stat().st_mtime_ns), (info.st_size, info.st_mtime_ns))
+        self.assert_failure(self.invoke(*self.filter()), "stale_inputs")
+        self.assert_failure(self.run_patch("""
+g['selected_go'] = lambda value: Path('/missing/driver')
+"""), "incompatible_session")
+
+    def test_drift_between_consumption_checks(self):
+        self.edit(MAIN, lambda raw: raw)
+        result = self.run_patch("""
+scan = g['quick_inputs']
+def drift():
+    before = scan()
+    with Path('tools/ctest-junit/main.go').open('ab') as file:
+        file.write(b'\\n// changed during verification\\n')
+    return before
+g['quick_inputs'] = drift
+""")
+        self.assert_failure(result, "stale_inputs")
+        self.assertIn("inputs changed during session validation", result.stderr)
+
+    def test_interrupted_receipt_publication(self):
+        existing = set(self.receipt.parent.iterdir())
+        result = self.harness("""
+rename = os.replace
+def interrupt(src, dst):
+    if dst.parent.name == 'receipts':
+        os._exit(86)
+    return rename(src, dst)
+os.replace = interrupt
+""")
+        self.assertEqual((result.returncode, result.stdout), (86, ""))
+        leftovers = set(self.receipt.parent.iterdir()) - existing
+        self.assertEqual(len(leftovers), 1)
+        staged = leftovers.pop()
+        self.addCleanup(staged.unlink)
+        self.assertTrue(staged.name.startswith(".receipt-"))
+        self.assert_failure(self.verify(staged), "invalid_receipt")
+        self.assert_valid()
+
+    def test_two_consumers_block_real_replacement_until_both_exit(self):
+        from contextlib import ExitStack
+
+        marker = self.repo / "writer waiting"
+        previous = self.binary.stat().st_ino
+        with ExitStack() as stack:
+            children = []
+            for index in range(2):
+                fifo = self.repo / f"waiting-{index}"
+                os.mkfifo(fifo)
+                stack.callback(fifo.unlink)
+                args = [*self.filter()[:7], "--", fifo]
+                reader = stack.enter_context(subprocess.Popen(args, cwd=self.repo, env=self.env,
+                                                              stdout=subprocess.PIPE, stderr=subprocess.PIPE))
+                stack.callback(reader.kill)
+                for _ in range(1000):
+                    try:
+                        pipe = os.open(fifo, os.O_WRONLY | os.O_NONBLOCK)
+                        break
+                    except OSError as error:
+                        if error.errno != errno.ENXIO or reader.poll() is not None:
+                            raise
+                        time.sleep(0.01)
+                else:
+                    self.fail("reader could not open report under shared lock")
+                children.append((reader, stack.enter_context(os.fdopen(pipe, "wb"))))
+            code = """
+import runpy
+from pathlib import Path
+g = runpy.run_path("tools/provision_ctest_junit.py")["main"].__globals__
+lock = g["fcntl"].flock
+def observe(fd, operation):
+    if operation == g["fcntl"].LOCK_EX:
+        Path("writer waiting").touch()
+    return lock(fd, operation)
+g["fcntl"].flock = observe
+raise SystemExit(g["main"]())
+"""
+            writer = stack.enter_context(subprocess.Popen([sys.executable, "-I", "-B", "-c", code],
+                                                          cwd=self.repo, env=self.env, stdout=subprocess.PIPE,
+                                                          stderr=subprocess.PIPE, text=True))
+            stack.callback(writer.kill)
+            for _ in range(3000):
+                if marker.exists() or writer.poll() is not None:
+                    break
+                time.sleep(0.01)
+            self.assertTrue(marker.exists())
+            for reader, pipe in children:
+                self.assertIsNone(writer.poll())
+                self.assertEqual(self.binary.stat().st_ino, previous)
+                with (self.state / "lock").open("rb") as lock:
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                pipe.write(b"<testsuite/>")
+                pipe.close()
+                out, err = reader.communicate(timeout=10)
+                self.assertEqual(reader.returncode, 0, err)
+                self.assertEqual(json.loads(out)["cases"], [])
+            output, err = writer.communicate(timeout=60)
+            self.assertEqual(writer.returncode, 0, err)
+            self.assertNotEqual(previous, self.binary.stat().st_ino)
+            self.assert_valid(Path(output.strip()))
+            with (self.state / "lock").open("rb") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
     def test_valid_repeated_use_without_build(self):
         before = self.binary.stat()
         for _ in range(3):
@@ -128,14 +400,22 @@ g['platform'].machine = lambda: 'sparc'
 
     def test_missing_incorrect_and_unverified_toolchain(self):
         self.assert_failure(self.invoke(env={"FORGE_CTEST_JUNIT_GO": "/nonexistent/go"}), "missing_toolchain")
-        fake = Path(self.temp.name) / "go"
-        fake.write_text("#!/bin/sh\necho 'go version go1.27.3 linux/amd64'\n")
-        fake.chmod(0o700)
-        self.assert_failure(self.invoke(env={"FORGE_CTEST_JUNIT_GO": str(fake)}), "incorrect_toolchain")
-        arch = self.initial["host"]["arch"]
-        os_name = self.initial["host"]["os"]
-        fake.write_text(f"#!/bin/sh\necho 'go version go1.27.4 {os_name}/{arch}'\n")
-        self.assert_failure(self.invoke(env={"FORGE_CTEST_JUNIT_GO": str(fake)}), "unverified_distribution")
+        fake = Path(self.temp.name) / "bin/go"
+        fake.parent.mkdir()
+        marker = self.repo / "driver-ran"
+        for version in ("go1.27.3", "go1.27.4"):
+            host = self.initial["host"]
+            fake.write_text(f"#!/bin/sh\ntouch driver-ran\necho 'go version {version} {host['os']}/{host['arch']}'\n")
+            fake.chmod(0o700)
+            self.assert_failure(self.invoke(env={"FORGE_CTEST_JUNIT_GO": str(fake)}), "unverified_distribution")
+            self.assertFalse(marker.exists())
+        self.assert_failure(self.harness("""
+real = g['command']
+def mismatch(args, code, **kwargs):
+    result = real(args, code, **kwargs)
+    return result.replace('go1.27.4', 'go1.27.3') if args[1] == 'version' else result
+g['command'] = mismatch
+"""), "incorrect_toolchain")
         incomplete = Path(self.temp.name) / "incomplete official distribution/bin/go"
         incomplete.parent.mkdir(parents=True)
         shutil.copy2(GO, incomplete)

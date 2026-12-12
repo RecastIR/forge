@@ -2,7 +2,7 @@
 
 **[TOOL-D13 through TOOL-D18 accepted with a sequencing amendment](decisions.md)** at [`0b5643d1d2a078a91acd0b8614d20b6bd30e8a12`](https://github.com/RecastIR/forge/commit/0b5643d1d2a078a91acd0b8614d20b6bd30e8a12). Python remains the only active native-oracle and producer-admission authority. This package runs portable experiments. It changes no production entry point, workflow, association, baseline, mandatory dependency or test selection.
 
-See [TOOL.2d.2s implementation and validation](selection.md) for the candidate built after this design review.
+The combined candidate adds [shared selections](selection.md), [opt-in provisioning](provisioning.md) and [consumption reassessment](boundary.md). See the [2b.1 measurements, controls and open decisions](boundary-validation.md).
 
 ## Review summary
 

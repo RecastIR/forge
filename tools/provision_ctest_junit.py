@@ -9,16 +9,13 @@ import os
 from pathlib import Path
 import platform
 import re
-import runpy
 import shutil
 import signal
 import stat
 import subprocess
 import sys
-import tarfile
 import tempfile
 import time
-import uuid
 
 REPO = Path(__file__).resolve().parents[1]
 MODULE = "github.com/RecastIR/forge/tools"
@@ -84,6 +81,8 @@ def tree_digest(entries):
 
 def archive_identity(path):
     """Reproduce the tree identity directly from an already checksum-verified archive."""
+    import tarfile
+
     entries = []
     driver = None
     with tarfile.open(path, "r|gz") as archive:
@@ -177,23 +176,25 @@ def go_environment(driver, os_name, arch, cache=None, temp=None):
     return env
 
 
-def verify_go(driver, pin, distribution, os_name, arch, *, verify_tree):
+def verify_driver(driver, pin, distribution):
+    if driver.name != "go" or driver.parent.name != "bin" or sha256(driver) != distribution["driver_sha256"]:
+        raise ProvisionError("unverified_distribution", f"{driver} does not match the official {pin} driver")
+
+
+def verify_go(driver, pin, distribution, os_name, arch):
+    verify_driver(driver, pin, distribution)
+    if install_identity(driver.parent.parent) != distribution["tree_sha256"]:
+        raise ProvisionError("unverified_distribution", f"Go installation at {driver.parent.parent} differs from the official release")
     env = go_environment(driver, os_name, arch)
     version = command([driver, "version"], "incorrect_toolchain", env=env).strip()
     expected = f"go version {pin} {os_name}/{arch}"
     if version != expected:
         raise ProvisionError("incorrect_toolchain", f"expected {expected!r}, found {version!r}")
-    if driver.name != "go" or driver.parent.name != "bin" or sha256(driver) != distribution["driver_sha256"]:
-        raise ProvisionError("unverified_distribution", f"{driver} does not match the official {pin} driver")
-    if verify_tree and install_identity(driver.parent.parent) != distribution["tree_sha256"]:
-        raise ProvisionError("unverified_distribution", f"Go installation at {driver.parent.parent} differs from the official release")
 
 
-def plain_directory(path):
-    try:
-        path.mkdir()
-    except FileExistsError:
-        pass
+def plain_directory(path, *, create=True):
+    if create:
+        path.mkdir(exist_ok=True)
     if not stat.S_ISDIR(path.lstat().st_mode):
         raise ProvisionError("invalid_build_root", f"expected a build-owned directory at {path}")
 
@@ -288,12 +289,8 @@ class BuildRoot:
         try:
             if build:
                 self.path.mkdir(parents=True, exist_ok=True)
-                for path in (self.path, self.tools, self.state):
-                    plain_directory(path)
-            else:
-                for path in (self.path, self.tools, self.state):
-                    if not stat.S_ISDIR(path.lstat().st_mode):
-                        raise ProvisionError("invalid_build_root", f"expected an owned directory at {path}")
+            for path in (self.path, self.tools, self.state):
+                plain_directory(path, create=build)
             lock = self.state / "lock"
             flags = os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK | (os.O_CREAT if build else 0)
             descriptor = os.open(lock, flags, 0o600)
@@ -310,13 +307,8 @@ class BuildRoot:
                 atomic_json(marker, self.owner, ".checkout-")
             if not regular(marker) or parse_json(marker.read_text(encoding="utf-8")) != self.owner:
                 raise ProvisionError("incompatible_session", f"{self.path} belongs to a different checkout or has invalid ownership")
-            if build:
-                for path in (self.bin, self.receipts, self.temp):
-                    plain_directory(path)
-            else:
-                for path in (self.bin, self.receipts, self.temp):
-                    if not stat.S_ISDIR(path.lstat().st_mode):
-                        raise ProvisionError("invalid_build_root", f"expected an owned directory at {path}")
+            for path in (self.bin, self.receipts, self.temp):
+                plain_directory(path, create=build)
             yield descriptor
         finally:
             os.close(descriptor)
@@ -353,6 +345,38 @@ def file_manifest(paths):
     return result
 
 
+def module_files():
+    paths = {"tools/go.mod"}
+    if os.path.lexists(REPO / "tools/go.sum"):
+        paths.add("tools/go.sum")
+    return paths
+
+
+def manifest(paths):
+    compiled = file_manifest(paths)
+    return dict(compilation=compiled, selection_sha256=compiled[SELECTION],
+                cross_language=file_manifest(CROSS_LANGUAGE), provisioning=file_manifest(IMPLEMENTATION))
+
+
+def quick_inputs():
+    # Only for one package with a single literal embed. Re-enumerate independently
+    # of the receipt. Let Go decide applicability for any ambiguous directory.
+    paths = module_files()
+    for path in (REPO / SELECTION).parent.iterdir():
+        mode = path.lstat().st_mode
+        if stat.S_ISDIR(mode) and path.name != "default.pgo":
+            continue
+        if not stat.S_ISREG(mode) or (path.suffix != ".go" and path != REPO / SELECTION):
+            return None
+        if not path.name.endswith("_test.go"):
+            paths.add(path.relative_to(REPO).as_posix())
+    return manifest(paths) if SELECTION in paths else None
+
+
+def fingerprint(inputs):
+    return hashlib.sha256(encoded(inputs)).hexdigest()
+
+
 def inputs(driver, env):
     metadata = parse_json(go(driver, env, ["mod", "edit", "-json"], "invalid_module"))
     if any(metadata.get(key) for key in ("Require", "Exclude", "Replace", "Tool")):
@@ -360,13 +384,18 @@ def inputs(driver, env):
     if not (REPO / SELECTION).is_file():
         raise ProvisionError("invalid_selection", f"missing canonical embed {SELECTION}")
     listing = go(driver, env, ["list", "-deps", "-json", *FLAGS, "./ctest-junit"], "source_discovery")
-    paths = {"tools/go.mod"}
-    if os.path.lexists(REPO / "tools/go.sum"):
-        paths.add("tools/go.sum")
+    paths = module_files()
+    # The pinned driver selects this profile automatically outside GoFiles.
+    profile = "tools/ctest-junit/default.pgo"
+    if os.path.lexists(REPO / profile):
+        paths.add(profile)
+    literal_only = True
     embedded = set()
     for item in package_objects(listing):
         if item.get("Standard"):
             continue
+        if item["ImportPath"] != PACKAGE or item.get("EmbedPatterns") != [Path(SELECTION).name]:
+            literal_only = False
         module = item.get("Module", {})
         directory = Path(item["Dir"])
         if not module.get("Main") or module.get("Path") != MODULE or not directory.is_relative_to(REPO / "tools"):
@@ -380,9 +409,9 @@ def inputs(driver, env):
                 embedded.update(names)
     if SELECTION not in embedded:
         raise ProvisionError("invalid_selection", f"go list did not report {SELECTION} in {PACKAGE} EmbedFiles")
-    compiled = file_manifest(paths)
-    return dict(compilation=compiled, selection_sha256=compiled[SELECTION],
-                cross_language=file_manifest(CROSS_LANGUAGE), provisioning=file_manifest(IMPLEMENTATION))
+    current = manifest(paths)
+    guard = fingerprint(current) if literal_only and quick_inputs() == current else None
+    return current, guard
 
 
 def executable_info(path, driver, env, pin, os_name, arch, *, destination=False):
@@ -412,6 +441,8 @@ def executable_info(path, driver, env, pin, os_name, arch, *, destination=False)
 
 
 def check_selection(path, digest):
+    import runpy
+
     try:
         runpy.run_path(str(REPO / LOADER))
     except (OSError, ValueError) as error:
@@ -436,7 +467,7 @@ def provision(root):
     pin, distribution = release(os_name, arch)
     driver = selected_go()
     with phase("toolchain"):
-        verify_go(driver, pin, distribution, os_name, arch, verify_tree=True)
+        verify_go(driver, pin, distribution, os_name, arch)
     with root.locked(build=True):
         cache = root.cache(pin, os_name, arch, distribution)
         env = go_environment(driver, os_name, arch, cache, root.temp)
@@ -448,7 +479,7 @@ def provision(root):
         destination()
         with phase("manifest_before"):
             revision = git("rev-parse", "HEAD")
-            before = inputs(driver, env)
+            before, guard = inputs(driver, env)
         staged = new_temp(root.bin, ".ctest-junit-")
         try:
             with phase("compile"):
@@ -458,12 +489,14 @@ def provision(root):
                     after = inputs(driver, env)
                 except (OSError, ProvisionError) as error:
                     raise ProvisionError("source_drift", f"inputs became unavailable during compilation: {error}") from error
-                if before != after or revision != git("rev-parse", "HEAD"):
+                if (before, guard) != after or revision != git("rev-parse", "HEAD"):
                     raise ProvisionError("source_drift", "build inputs changed during compilation; restore stable sources and rebuild")
             with phase("validate_executable"):
                 executable_info(staged, driver, env, pin, os_name, arch)
-                check_selection(staged, before["selection_sha256"])
                 binary_digest = sha256(staged)
+                check_selection(staged, before["selection_sha256"])
+                if binary_digest != sha256(staged):
+                    raise ProvisionError("invalid_executable", "staged executable changed during selection probe")
             destination()
             try:
                 with phase("publish_executable"):
@@ -473,10 +506,10 @@ def provision(root):
         finally:
             staged.unlink(missing_ok=True)
 
-        session = uuid.uuid4().hex
+        session = os.urandom(16).hex()
         receipt = root.receipts / f"{session}.json"
         host = {"os": os_name, "arch": arch}
-        record = dict(schema_version=1, state="published", session=session, build_root=str(root.path),
+        record = dict(schema_version=2, quick_sha256=guard, state="published", session=session, build_root=str(root.path),
                       checkout=root.owner | {"revision": revision}, host=host, target=host,
                       toolchain=dict(version=pin, go=str(driver), distribution=distribution),
                       flags=list(FLAGS), inputs=before, executable=dict(path=str(root.product), sha256=binary_digest))
@@ -507,10 +540,10 @@ def read_receipt(path):
         if not regular(path):
             raise ValueError("expected a regular receipt file")
         record = parse_json(path.read_text(encoding="utf-8"))
-        if not fields(record, "schema_version", "state", "session", "build_root", "checkout",
+        if not fields(record, "schema_version", "quick_sha256", "state", "session", "build_root", "checkout",
                       "host", "target", "toolchain", "flags", "inputs", "executable"):
             raise ValueError("unexpected receipt fields")
-        if type(record["schema_version"]) is not int or record["schema_version"] != 1 or record["state"] != "published":
+        if type(record["schema_version"]) is not int or record["schema_version"] != 2 or record["state"] != "published":
             raise ValueError("unsupported receipt version or publication state")
         session = record["session"]
         if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session) or path.name != f"{session}.json":
@@ -545,15 +578,15 @@ def read_receipt(path):
                 raise ValueError("expected a lowercase SHA-256")
         if manifest["compilation"].get(SELECTION) != manifest["selection_sha256"]:
             raise ValueError("canonical selection and compiler manifest disagree")
+        if record["quick_sha256"] is not None and record["quick_sha256"] != fingerprint(manifest):
+            raise ValueError("directory fingerprint disagrees with input manifest")
         return record
     except (OSError, UnicodeError, ValueError) as error:
         raise ProvisionError("invalid_receipt", f"{path}: {error}") from error
 
 
-def validate_session(root, receipt, executable, record):
+def validate_session(root, executable, record, *, run):
     hint = "run make tools-ctest-junit and use the new executable and receipt"
-    if receipt.parent != root.receipts or executable != root.product:
-        raise ProvisionError("incompatible_session", f"paths do not identify a session under {root.path}; {hint}")
     if record["build_root"] != str(root.path) or record["executable"]["path"] != str(executable):
         raise ProvisionError("incompatible_session", f"receipt does not bind the supplied executable; {hint}")
     revision = git("rev-parse", "HEAD")
@@ -575,12 +608,18 @@ def validate_session(root, receipt, executable, record):
         driver = selected_go(record["toolchain"]["go"])
         if str(driver) != record["toolchain"]["go"]:
             raise ProvisionError("incompatible_session", f"selected Go installation moved; {hint}")
-        verify_go(driver, pin, distribution, os_name, arch, verify_tree=False)
+        verify_driver(driver, pin, distribution)
         cache = root.state / "cache" / f"{pin}-{os_name}-{arch}-{distribution['tree_sha256']}"
         if not all(stat.S_ISDIR(path.lstat().st_mode) for path in (cache.parent, cache)):
             raise ProvisionError("invalid_build_root", f"expected owned Go cache at {cache}")
         try:
-            current = inputs(driver, go_environment(driver, os_name, arch, cache, root.temp))
+            if run and record["quick_sha256"] is not None:
+                current = quick_inputs()
+                if current == record["inputs"]:
+                    if quick_inputs() != current:
+                        raise ProvisionError("source_drift", "inputs changed during session validation")
+                    return
+            current, _ = inputs(driver, go_environment(driver, os_name, arch, cache, root.temp))
         except (OSError, ProvisionError) as error:
             raise ProvisionError("stale_inputs", f"cannot rediscover current build inputs ({error}); {hint}") from error
         previous = record["inputs"]
@@ -619,7 +658,7 @@ def main():
             os_name, arch = native_target()
             pin, distribution = release(os_name, arch)
             driver = selected_go()
-            verify_go(driver, pin, distribution, os_name, arch, verify_tree=True)
+            verify_go(driver, pin, distribution, os_name, arch)
             print(driver)
         elif options.action is None:
             root = BuildRoot(resolve_build_root(os.environ.get("BUILD_ROOT") or "build"))
@@ -636,7 +675,7 @@ def main():
             if not os.path.lexists(receipt):
                 raise ProvisionError("missing_receipt", f"no receipt at {receipt}; run make tools-ctest-junit")
             with root.locked(build=False) as descriptor:
-                validate_session(root, receipt, executable, read_receipt(receipt))
+                validate_session(root, executable, read_receipt(receipt), run=options.action == "run")
                 if options.action == "run":
                     os.set_inheritable(descriptor, True)
                     os.execv(executable, [str(executable), *options.args[1:]])

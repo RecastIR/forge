@@ -33,6 +33,7 @@ VERIFIER = "tools/provision_ctest_junit.py"
 DISTRIBUTIONS = "tools/ctest-junit-go-distributions.json"
 PROVISION = ACTIONS + "ctest-junit-provision/action.yml"
 PROVISION_TEST = "tests/integration/test_ctest_junit_provisioning.py"
+PROVISION_REVIEW = "633a533ff57ff335d38abb880dd3b5ffdaf7641c"
 SELECTION_REVIEW = "950b4851fb4257b49e20fdb727b8e31665799d6b"
 LOADER = "tests/integration/ctest_selections.py"
 TRIAL_TEST = "tests/integration/test_qualify_native_ctest.py"
@@ -68,6 +69,10 @@ def proposal(base, baseline_checkout, receipt):
         prior["verify_path"](base, path)
     assert_equal(prior["shared_scalar"](base), footprint["shared_scalar_inputs"])
     previous = json.loads(prior["base_file"](SELECTION_REVIEW, HERE.relative_to(ROOT).as_posix() + "/transitions.json"))
+    reviewed = json.loads(prior["base_file"](PROVISION_REVIEW, HERE.relative_to(ROOT).as_posix() + "/transitions.json"))
+    assert_equal(reviewed["base"], base)
+    assert_equal(reviewed["tool2d2s"], previous["tool2d2s"])
+    prior_build = reviewed["tool2d2b"]["implementation_sources"]
     reviewed_sources = previous["tool2d2s"]["implementation_sources"]
     amendments = {GO + "main.go", POLICY + "footprint.py"}
     provision_sources = {BUILDER, VERIFIER, DISTRIBUTIONS, PROVISION, PROVISION_TEST,
@@ -82,15 +87,23 @@ def proposal(base, baseline_checkout, receipt):
     def identities(path):
         return dict(base_sha256=REPLAY.digest(prior["base_file"](base, path)) if path in tracked else None,
                     tool2d2s_sha256=reviewed_sources.get(path, {}).get("tool2d2s_sha256"),
-                    tool2d2b_sha256=REPLAY.digest((ROOT / path).read_bytes()))
+                    tool2d2b_sha256=prior_build.get(path, {}).get("tool2d2b_sha256"),
+                    tool2d2b1_sha256=REPLAY.digest((ROOT / path).read_bytes()))
 
     assert_equal(set(reviewed_sources), set(IMPLEMENTED + CONTROLS))
     implementation = {path: identities(path) for path in sorted(provision_sources)}
+    for path, original in prior_build.items():
+        assert_equal(original["tool2d2b_sha256"], REPLAY.digest(prior["base_file"](PROVISION_REVIEW, path)))
+    for path, current in implementation.items():
+        if path not in (PROVISION_TEST, BUILDER, VERIFIER):
+            assert_equal(current["tool2d2b1_sha256"], current["tool2d2b_sha256"])
+    assert_equal(set(record["inputs"]["provisioning"]), {BUILDER, DISTRIBUTIONS, VERIFIER})
+    assert_equal(set(record["inputs"]["cross_language"]), {LOADER, LIFT, ORACLE})
     for path, original in reviewed_sources.items():
         current = identities(path)
         assert_equal({key: current[key] for key in original}, original)
         if path not in amendments:
-            assert_equal(current["tool2d2b_sha256"], original["tool2d2s_sha256"])
+            assert_equal(current["tool2d2b1_sha256"], original["tool2d2s_sha256"])
     assert_equal(dynamic_inputs(base, candidate_action_changes={path: implementation[path] for path in (NATIVE, PRESETS)}),
                  footprint["dynamic_inputs"])
     contracts = {o["id"]: o for o in data["observation_contracts"]}
@@ -102,20 +115,22 @@ def proposal(base, baseline_checkout, receipt):
     new_drift = {}
     for name, contract in active.items():
         expected = [{"identity": "source:" + path, "reviewed": digest,
-                     "current": implementation[path]["tool2d2b_sha256"]}
+                     "current": implementation[path]["tool2d2b1_sha256"]}
                     for path, digest in sorted(contract["sources"].items()) if path in implementation]
         new_drift[name] = expected
         assert_equal(sorted(changed[name], key=lambda item: item["identity"]),
                      sorted(previous_rows[name]["tool2d2s_changed_identities"] + expected,
                             key=lambda item: item["identity"]))
 
+    reviewed_drift = {row["selected"]: row["tool2d2b_changed_identities"] for row in reviewed["contracts"]}
+    assert_equal(new_drift, reviewed_drift)
     memory = managed_owner()
     managed_closures = {}
     candidate_managed_closures = {}
     for attr in ("LEGACY_SOURCE_PATHS", "PRE_HOST_SOURCE_PATHS", "PRE_EXEC_SOURCE_PATHS", "SOURCE_PATHS"):
         sources = {path: implementation[path]["base_sha256"] if path in implementation
                    else prior["verify_path"](base, path) for path in sorted(set(getattr(memory, attr)))}
-        candidate = {path: implementation[path]["tool2d2b_sha256"] if path in implementation
+        candidate = {path: implementation[path]["tool2d2b1_sha256"] if path in implementation
                      else digest for path, digest in sources.items()}
         for closure, values in ((managed_closures, sources), (candidate_managed_closures, candidate)):
             closure[attr] = dict(count=len(values), sha256=REPLAY.digest(
@@ -162,7 +177,8 @@ def proposal(base, baseline_checkout, receipt):
             digest = prior["verify_path"](base, path)
         bindings[path] = dict(selected_count=sum(path in c["sources"] for c in active.values()),
                               base_sha256=digest, tool2d2s_sha256=reviewed_sources.get(path, {}).get("tool2d2s_sha256"),
-                              tool2d2b_sha256=implementation.get(path, {}).get("tool2d2b_sha256"))
+                              tool2d2b_sha256=prior_build.get(path, {}).get("tool2d2b_sha256"),
+                              tool2d2b1_sha256=implementation.get(path, {}).get("tool2d2b1_sha256"))
 
     rows = []
     projected = set()
@@ -206,11 +222,16 @@ def proposal(base, baseline_checkout, receipt):
                 applicability="Only this integrated base. Recompute for any drift. No fresh execution or support claim.",
                 stages={"tool2d2": stage}, independent_reviews=reviews,
                 tool2d2s=previous["tool2d2s"],
-                tool2d2b=dict(status="implemented, candidate source identities only",
+                tool2d2b=reviewed["tool2d2b"],
+                tool2d2b1=dict(status="candidate consumption amendment, no authority transition",
+                             reviewed_provisioning=PROVISION_REVIEW,
+                             receipt_schema=record["schema_version"],
+                             quick_sha256=record["quick_sha256"],
                              selected_contracts=len(rows),
                              affected_forms=len({form for row in rows for form in row["forms"]}),
                              projected_distinct_source_paths=len(projected),
-                             selected_contracts_with_additional_source_drift=sum(bool(items) for items in new_drift.values()),
+                             selected_contracts_with_new_drift_since_2b=sum(
+                                 items != reviewed_drift[name] for name, items in new_drift.items()),
                              implementation_sources=implementation,
                              observed_build_target=record["target"], compiler_inputs=production,
                              cross_language_inputs=record["inputs"]["cross_language"],
