@@ -4,12 +4,14 @@
 #include "lift/guarded_call.h"
 #include "lift/integer.h"
 #include "lift/jump_table.h"
+#include "lift/memory.h"
 #include "lift/operands.h"
 #include "pe/image.h"
 
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
 #include "llvm/MC/MCInstrInfo.h"
+#include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/Support/Endian.h"
 
 #include <algorithm>
@@ -229,17 +231,29 @@ namespace forge::x86 {
                   registerImports(registerImports), branches(branches), inputs(inputs) {
                 leaders.emplace(begin, Leader{begin, true, {}});
                 pending.push_back(begin);
+
+                if (registerImports) {
+                    const auto &regs = *dis.getContext().getRegisterInfo();
+                    const auto name = registerName(rspIndex);
+
+                    for (unsigned i = 1; i < regs.getNumRegs(); ++i) {
+                        if (name == regs.getName(i)) {
+                            rsp = i;
+                            break;
+                        }
+                    }
+                }
             }
 
             const std::map<uint32_t, Step> &steps() const { return decoded; }
 
-            bool advance(CallFlow classify);
+            bool advance(CallFlow classify, const ImportContext *imports);
             void resume(uint32_t instruction);
             void refreshCallInputs(uint32_t site);
             void validateInputPaths();
-            bool hasBypassedProof() const;
+            bool hasBypassedProof(const ImportContext &imports) const;
             void visitBlockEdges(BlockEdgeVisitor visit) const;
-            ControlFlowGraph finish();
+            ControlFlowGraph finish(const ImportContext *imports);
 
           private:
             StringRef bytes;
@@ -263,6 +277,10 @@ namespace forge::x86 {
             void invalidateBranch(uint32_t entry);
             bool returned = false;
             std::map<uint32_t, Step> decoded;
+            MCRegister rsp;
+            std::optional<uint16_t> frameAfter(const Step &step) const;
+            std::optional<uint16_t> incomingFrame(uint32_t rva) const;
+            void mergeFrame(const Step &source, uint32_t target);
 
             struct TableEdges {
                 RelativeTable proof;
@@ -281,8 +299,14 @@ namespace forge::x86 {
             bool lostDefinition(const TableEdges &edges) const;
             std::optional<uint32_t> tableBypass(uint32_t site, const RelativeTable &proof) const;
             std::optional<uint32_t> registerBypass(uint32_t producer, uint32_t call) const;
-            std::optional<uint32_t> unprovenRegisterImport() const;
-            void validateGuards() const;
+
+            struct LostImport {
+                uint32_t site;
+                const char *reason;
+            };
+
+            std::optional<LostImport> unprovenRegisterImport(const ImportContext &imports) const;
+            void validateGuards(const ImportContext *imports) const;
 
             using TableOrigin = std::pair<uint32_t, unsigned>; // Dispatch RVA, entry index.
 
@@ -297,9 +321,9 @@ namespace forge::x86 {
             std::set<uint32_t> boundedCalls;
             void schedule(const Step &s, int64_t address, bool explicitEntry,
                           std::optional<unsigned> index = {});
-            std::optional<int64_t> registerTarget(Step &call);
-            void recordEdges(Step &s, CallFlow classify);
-            void trace(uint32_t start, CallFlow classify);
+            std::optional<int64_t> registerTarget(Step &call, const ImportContext *imports);
+            void recordEdges(Step &s, CallFlow classify, const ImportContext *imports);
+            void trace(uint32_t start, CallFlow classify, const ImportContext *imports);
             [[noreturn]] void rejectTableTarget(TableOrigin origin, const Twine &reason) const;
             std::optional<TableOrigin> overlapOrigin(std::optional<TableOrigin> origin,
                                                      uint32_t instruction) const;
@@ -308,6 +332,107 @@ namespace forge::x86 {
             void visitSuccessors(const Step &step, BlockEdgeVisitor visit) const;
             void annotate(InspectionError &error) const;
         };
+
+        std::optional<uint16_t> Discovery::frameAfter(const Step &step) const {
+            // On an actual returning edge the checked CALL/RET restores RSP. This says
+            // nothing about writes to the caller's frame or the target's returnability.
+            if (!step.frameDepth || info.get(step.inst.getOpcode()).isCall()) {
+                return step.frameDepth;
+            }
+
+            int64_t allocation = 0;
+
+            if (const auto stack = stackInstruction(step.opcode)) {
+                if (*stack != StackOp::PushRegister && *stack != StackOp::PushImmediate) {
+                    return {};
+                }
+
+                allocation = 8;
+            } else {
+                const auto &regs = *dis.getContext().getRegisterInfo();
+
+                if (!clobbersRegister(step, rsp, stackPointer, info, regs)) {
+                    return step.frameDepth;
+                }
+
+                const auto &inst = step.inst;
+
+                if ((step.opcode != "SUB64ri8" && step.opcode != "SUB64ri32") ||
+                    inst.getNumOperands() != 3 || !inst.getOperand(0).isReg() ||
+                    inst.getOperand(0).getReg() != rsp || !inst.getOperand(1).isReg() ||
+                    inst.getOperand(1).getReg() != rsp || !inst.getOperand(2).isImm()) {
+                    return {};
+                }
+
+                allocation = inst.getOperand(2).getImm();
+            }
+
+            static_assert(GuestMemory::capacity <= UINT16_MAX);
+
+            if (allocation < 0 || allocation > int64_t{GuestMemory::capacity} - *step.frameDepth) {
+                return {};
+            }
+
+            return static_cast<uint16_t>(*step.frameDepth + allocation);
+        }
+
+        std::optional<uint16_t> Discovery::incomingFrame(uint32_t rva) const {
+            std::optional<uint16_t> depth;
+
+            if (rva == begin) {
+                depth = 0;
+            }
+
+            const auto agrees = [&](const Step &predecessor) {
+                const auto incoming = frameAfter(predecessor);
+
+                if (!incoming || (depth && depth != incoming)) {
+                    return false;
+                }
+
+                depth = incoming;
+                return true;
+            };
+
+            if (!visitPredecessors(decoded, branchPredecessors, rva, true, agrees)) {
+                return {};
+            }
+
+            return depth;
+        }
+
+        // Discovery only adds edges. A known depth can become unknown exactly once.
+        // Undecoded successors will meet their incoming paths when first traced.
+        void Discovery::mergeFrame(const Step &source, uint32_t target) {
+            if (!rsp) {
+                return;
+            }
+
+            SmallVector<Step *, 8> work;
+            const auto merge = [&](const Step &from, uint32_t to) {
+                const auto found = decoded.find(to);
+
+                if (found == decoded.end() || !found->second.frameDepth ||
+                    found->second.frameDepth == frameAfter(from)) {
+                    return;
+                }
+
+                found->second.frameDepth.reset();
+                work.push_back(&found->second);
+            };
+
+            merge(source, target);
+
+            while (!work.empty()) {
+                const auto &step = *work.pop_back_val();
+
+                if (step.flow == Flow::Fallthrough) {
+                    merge(step, step.next);
+                } else if (step.flow != Flow::Indirect || resolved.contains(step.rva)) {
+                    visitSuccessors(step, merge);
+                }
+            }
+        }
 
         void Discovery::schedule(const Step &s, int64_t address, bool explicitEntry,
                                  std::optional<unsigned> index) {
@@ -341,6 +466,8 @@ namespace forge::x86 {
             }
 
             invalidateBranch(target);
+            mergeFrame(s, target);
+
             if (inserted) {
                 pending.push_back(target);
             }
@@ -400,7 +527,7 @@ namespace forge::x86 {
                           reason, target);
         }
 
-        std::optional<int64_t> Discovery::registerTarget(Step &call) {
+        std::optional<int64_t> Discovery::registerTarget(Step &call, const ImportContext *imports) {
             const auto &regs = *dis.getContext().getRegisterInfo();
             const InstructionOperands operands(regs, 0);
             // Only the current block can supply a direct LEA. Later branch or table
@@ -421,9 +548,17 @@ namespace forge::x86 {
 
             if (registerImports && (!lea || producer->second.inst.getOperand(0).getReg() !=
                                                 call.inst.getOperand(0).getReg())) {
-                call.registerImportSlot =
-                    reachingImportSlot(decoded, branchPredecessors, call, info, regs);
-                if (call.registerImportSlot) {
+                const auto proof =
+                    reachingImportSlot(decoded, branchPredecessors, call, info, regs, *imports,
+                                       static_cast<uint32_t>(registerImportCalls.size()));
+
+                if (proof.failure) {
+                    call.reject(FailureCode::UnsupportedControlFlow,
+                                Twine("saved import: ") + proof.failure);
+                }
+
+                if (proof.target) {
+                    call.registerImport = proof.target;
                     registerImportCalls.push_back(call.rva);
                     return {};
                 }
@@ -589,9 +724,9 @@ namespace forge::x86 {
             provedBranches.erase(site);
         }
 
-        void Discovery::recordEdges(Step &s, CallFlow classify) {
+        void Discovery::recordEdges(Step &s, CallFlow classify, const ImportContext *imports) {
             if (s.isRegisterCall()) {
-                const auto target = registerTarget(s);
+                const auto target = registerTarget(s, imports);
                 if (s.tableCandidate != Step::TableCandidate::None) {
                     boundedCalls.insert(s.rva);
                     s.flow = Flow::TerminalCall;
@@ -635,10 +770,15 @@ namespace forge::x86 {
             }
         }
 
-        void Discovery::trace(uint32_t start, CallFlow classify) try {
+        void Discovery::trace(uint32_t start, CallFlow classify, const ImportContext *imports) try {
             for (auto rva = start; rva < end;) {
                 auto after = decoded.lower_bound(rva);
+
                 if (after != decoded.end() && after->first == rva) {
+                    if (rva != start) {
+                        mergeFrame(std::prev(after)->second, rva);
+                    }
+
                     return;
                 }
 
@@ -669,8 +809,16 @@ namespace forge::x86 {
                     validateLeaf(s, s.flow);
                 }
 
-                auto &step = decoded.emplace_hint(after, rva, std::move(s))->second;
-                recordEdges(step, classify);
+                const auto current = decoded.emplace_hint(after, rva, std::move(s));
+                auto &step = current->second;
+
+                if (rsp) {
+                    step.frameDepth = rva == start || std::prev(leader)->first == rva
+                                          ? incomingFrame(rva)
+                                          : frameAfter(std::prev(current)->second);
+                }
+
+                recordEdges(step, classify, imports);
 
                 if (step.flow != Flow::Fallthrough) {
                     return;
@@ -797,23 +945,26 @@ namespace forge::x86 {
             return {};
         }
 
-        std::optional<uint32_t> Discovery::unprovenRegisterImport() const {
+        std::optional<Discovery::LostImport>
+        Discovery::unprovenRegisterImport(const ImportContext &imports) const {
             // An edge discovered after the first visit can carry a different definition,
             // including through a resumed guest call or a newly resolved jump table.
             for (auto site : registerImportCalls) {
                 const auto &call = decoded.at(site);
-                if (reachingImportSlot(decoded, branchPredecessors, call, info,
-                                       *dis.getContext().getRegisterInfo()) !=
-                    call.registerImportSlot) {
-                    return site;
+                const auto proof = reachingImportSlot(decoded, branchPredecessors, call, info,
+                                                      *dis.getContext().getRegisterInfo(), imports,
+                                                      call.registerImport->order);
+
+                if (proof.target != call.registerImport) {
+                    return LostImport{site, proof.failure};
                 }
             }
 
             return {};
         }
 
-        bool Discovery::hasBypassedProof() const {
-            if (unprovenRegisterImport()) {
+        bool Discovery::hasBypassedProof(const ImportContext &imports) const {
+            if (unprovenRegisterImport(imports)) {
                 return true;
             }
 
@@ -828,13 +979,21 @@ namespace forge::x86 {
             });
         }
 
-        void Discovery::validateGuards() const {
-            if (auto site = unprovenRegisterImport()) {
-                const auto &call = decoded.at(*site);
+        void Discovery::validateGuards(const ImportContext *imports) const {
+            if (auto lost = imports ? unprovenRegisterImport(*imports) : std::nullopt) {
+                const auto &call = decoded.at(lost->site);
+
+                if (call.registerImport->frameOffset) {
+                    call.reject(FailureCode::UnsupportedControlFlow,
+                                Twine("saved import lost on an incoming path: ") +
+                                    (lost->reason ? lost->reason : "changed definition"),
+                                {}, call.registerImport->slot);
+                }
+
                 call.reject(
                     FailureCode::UnsupportedControlFlow,
                     "register call does not retain the same IAT load on every incoming path", {},
-                    call.registerImportSlot);
+                    call.registerImport->slot);
             }
 
             for (const auto &[producer, call] : registerProofs) {
@@ -901,6 +1060,11 @@ namespace forge::x86 {
 
                 for (;;) {
                     auto &step = block.steps.emplace_back(std::move(it->second));
+                    // The frame fixed point and dependency order belong to this attempt.
+                    step.frameDepth.reset();
+                    if (step.registerImport) {
+                        step.registerImport->order = 0;
+                    }
                     block.exit = step.flow;
                     if (block.exit != Flow::Fallthrough) {
                         break;
@@ -933,7 +1097,7 @@ namespace forge::x86 {
             return graph;
         }
 
-        bool Discovery::advance(CallFlow classify) try {
+        bool Discovery::advance(CallFlow classify, const ImportContext *imports) try {
             if (bytes.size() > maxFunctionBytes) {
                 throw InspectionError(hex(begin) +
                                           ": experimental lift limit is 64 KiB per function",
@@ -965,7 +1129,7 @@ namespace forge::x86 {
 
                 const auto start = pending.back();
                 pending.pop_back();
-                trace(start, classify);
+                trace(start, classify, imports);
             }
 
             return returned;
@@ -990,14 +1154,15 @@ namespace forge::x86 {
 
             call.flow = Flow::Fallthrough;
             invalidateBranch(call.next);
+            mergeFrame(call, call.next);
 
             if (call.next < end && !decoded.contains(call.next)) {
                 pending.push_back(call.next);
             }
         }
 
-        ControlFlowGraph Discovery::finish() try {
-            validateGuards();
+        ControlFlowGraph Discovery::finish(const ImportContext *imports) try {
+            validateGuards(imports);
             return partition();
         } catch (InspectionError &error) {
             annotate(error);
@@ -1018,7 +1183,9 @@ namespace forge::x86 {
 
     RecordedCFG::~RecordedCFG() = default;
 
-    bool RecordedCFG::advance(CallFlow classify) { return state->advance(classify); }
+    bool RecordedCFG::advance(CallFlow classify, const ImportContext &imports) {
+        return state->advance(classify, &imports);
+    }
 
     void RecordedCFG::validateInputPaths() { state->validateInputPaths(); }
 
@@ -1032,15 +1199,19 @@ namespace forge::x86 {
         state->visitBlockEdges(visit);
     }
 
-    bool RecordedCFG::hasBypassedProof() const { return state->hasBypassedProof(); }
+    bool RecordedCFG::hasBypassedProof(const ImportContext &imports) const {
+        return state->hasBypassedProof(imports);
+    }
 
-    ControlFlowGraph RecordedCFG::finish() { return state->finish(); }
+    ControlFlowGraph RecordedCFG::finish(const ImportContext &imports) {
+        return state->finish(&imports);
+    }
 
     ControlFlowGraph discoverCFG(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                                  const MCInstrInfo &info, LeafStepCheck validateLeaf) {
         Discovery discovery(bytes, begin, dis, info, validateLeaf, nullptr, false, nullptr,
                             nullptr);
-        discovery.advance({});
-        return discovery.finish();
+        discovery.advance({}, nullptr);
+        return discovery.finish(nullptr);
     }
 } // namespace forge::x86

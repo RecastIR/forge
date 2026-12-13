@@ -1,13 +1,20 @@
 #include "lift/recovery.h"
 #include "analysis/analysis.h"
 #include "forge/guest_range.h"
+#include "lift/asm_info.h"
 #include "lift/group_analysis.h"
+#include "lift/guarded_call.h"
+#include "lift/import_preservation.h"
 #include "lift/memory.h"
 #include "lift/operands.h"
 
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/StringExtras.h"
+#include "llvm/MC/MCContext.h"
+#include "llvm/MC/MCDisassembler/MCDisassembler.h"
+#include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
+#include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
@@ -75,6 +82,196 @@ namespace {
                   !GuestRange::fromOffset({UINT64_MAX - 4}, 5, 1) &&
                   !GuestRange::fromOffset({UINT64_MAX - 4}, 3, 3),
               "guest range accepted an empty span or a wrapping start or last byte");
+    }
+
+    void checkImportPreservation() {
+        using namespace win64;
+        using x86::importPreservationFailure;
+
+        const auto refusal = [](const ServiceBinding &binding, int64_t offset, bool managed,
+                                llvm::StringRef reason) {
+            const auto *failure = importPreservationFailure(binding, offset, managed);
+
+            if (!failure || reason != failure) {
+                throw std::runtime_error("expected refusal '" + reason.str() + "', got " +
+                                         (failure ? failure : "preservation"));
+            }
+        };
+
+        check(!importPreservationFailure(crtStricmp, 56, true),
+              "managed comparison should preserve a disjoint save on every return");
+        refusal(crtStricmp, 56, false, "unproved managed errno disjointness");
+        refusal(getLastError, 56, true, "unknown returning service effects");
+        refusal(crtStrcmp, 56, true, "unknown returning service effects");
+        refusal(crtMemcpy, 56, true, "service may write through an output argument");
+        refusal(exitProcess, 56, true, "invalid returning service binding");
+
+        auto invalid = crtStricmp;
+        invalid.callback = Callback::Registration;
+        refusal(invalid, 56, true, "invalid returning service binding");
+        invalid = crtStricmp;
+        invalid.requirement = Requirement::Instance;
+        refusal(invalid, 56, true, "invalid returning service binding");
+        invalid = crtStricmp;
+        invalid.returningEffects = static_cast<ReturningEffects>(255);
+        refusal(invalid, 56, true, "invalid returning service binding");
+
+        // Proof-only declarations isolate ABI overlap from unknown service effects.
+        static constexpr std::array arguments{byteString, byteString, byteString, byteString,
+                                              byteString, byteString, byteString, byteString};
+        auto readOnly = withReturningEffects({"fixture.dll", "strings", "fixture_strings",
+                                              arguments, Value::I32, LastError::Preserve},
+                                             ReturningEffects::ReadOnlyInputs);
+        refusal(readOnly, INT64_MIN, false, "invalid saved stack interval");
+        refusal(readOnly, INT64_MAX, false, "invalid saved stack interval");
+        refusal(readOnly, -16, false, "invalid saved stack interval");
+
+        for (const auto start : {-15, -8, -1}) {
+            refusal(readOnly, start, false, "saved import overlaps return-address push");
+        }
+
+        for (const auto start : {0, 24, 31}) {
+            refusal(readOnly, start, false, "saved import overlaps home area");
+        }
+
+        for (const auto start : {32, 56, 63}) {
+            refusal(readOnly, start, false, "saved import overlaps outgoing stack arguments");
+        }
+
+        check(!importPreservationFailure(readOnly, 64, false),
+              "save adjacent to the eighth argument should be disjoint");
+        readOnly.arguments = readOnly.arguments.first(5);
+        refusal(readOnly, 39, false, "saved import overlaps outgoing stack arguments");
+        check(!importPreservationFailure(readOnly, 40, false),
+              "save adjacent to the fifth argument should be disjoint");
+        readOnly.arguments = readOnly.arguments.first(2);
+        check(!importPreservationFailure(readOnly, 32, false),
+              "register inputs require only the home area");
+    }
+
+    struct SavedPaths {
+        unsigned padding = 0;
+        unsigned tableEntries = 0;
+        bool backedge = false;
+        bool orphan = false;
+        bool afterReload = false;
+        bool direct = false;
+    };
+
+    // Decode real operands but supply predecessor multiplicity and frame coordinates
+    // directly. An unreachable predecessor cycle cannot arise in a published CFG.
+    x86::ImportProof savedProof(const llvm::MCDisassembler &decoder, const llvm::MCInstrInfo &info,
+                                SavedPaths paths) {
+        std::map<uint32_t, x86::Step> decoded;
+        std::multimap<uint32_t, uint32_t> branches;
+        uint32_t next = 0x1000;
+        const auto append = [&](llvm::StringRef bytes, x86::Flow flow = x86::Flow::Fallthrough) {
+            llvm::MCInst inst;
+            uint64_t size = 0;
+            const auto rva = next;
+            check(decoder.getInstruction(inst, size, llvm::arrayRefFromStringRef(bytes), rva,
+                                         llvm::nulls()) == llvm::MCDisassembler::Success &&
+                      size == bytes.size(),
+                  "saved-import control decode failed");
+            next += static_cast<uint32_t>(size);
+            x86::Step step{rva, next, inst, info.getName(inst.getOpcode()), bytes, flow};
+            step.frameDepth = decoded.empty() ? 0 : 72;
+            decoded.emplace(rva, std::move(step));
+            return rva;
+        };
+
+        append("\x48\x83\xec\x48");                                 // SUB RSP, 72
+        append(llvm::StringRef("\x48\x8b\x05\xf5\x0f\x00\x00", 7)); // MOV RAX, [RIP -> 0x2000]
+        append("\x48\x89\x44\x24\x38");                             // MOV [RSP+56], RAX
+
+        for (unsigned i = 0; i < paths.padding; ++i) {
+            append("\x90");
+        }
+
+        const auto reload = [&] { append("\x48\x8b\x44\x24\x38"); }; // MOV RAX, [RSP+56]
+
+        if (paths.afterReload) {
+            reload();
+        }
+
+        if (paths.tableEntries || paths.orphan) {
+            const auto jump = append("\xff\xe1", x86::Flow::Indirect); // JMP RCX
+
+            if (paths.backedge) {
+                // The initial store dominates this loop and supplies its definition.
+                branches.emplace(jump, jump);
+            }
+
+            if (paths.orphan) {
+                // Only the synthetic JNE reaches itself. Its fallthrough still reaches
+                // the reload alongside any independent, grounded dispatch edges.
+                const auto loop = append("\x75\xfe", x86::Flow::Conditional);
+                branches.emplace(loop, loop);
+            }
+
+            for (unsigned i = 0; i < paths.tableEntries; ++i) {
+                branches.emplace(next, jump);
+            }
+        }
+
+        if (!paths.afterReload && !paths.direct) {
+            reload();
+        }
+
+        const auto call = append("\xff\xd0");
+        const x86::CallResolutions resolutions;
+        const x86::ImportContext imports{resolutions, win64::services, false};
+        return x86::reachingImportSlot(decoded, branches, decoded.at(call), info,
+                                       *decoder.getContext().getRegisterInfo(), imports, 1);
+    }
+
+    void checkSavedProofLimits(const RecoveredFunctionGroup &group) {
+        // The live group initialized the X86 target and owns the register metadata.
+        const llvm::Triple triple("x86_64-pc-windows-msvc");
+        std::string error;
+        const auto *target = llvm::TargetRegistry::lookupTarget(triple, error);
+        check(target != nullptr, "X86 target unavailable");
+        std::unique_ptr<llvm::MCInstrInfo> info(target->createMCInstrInfo());
+        std::unique_ptr<llvm::MCSubtargetInfo> sub(
+            target->createMCSubtargetInfo(triple, "generic", ""));
+        const llvm::MCTargetOptions options;
+        auto assembly = x86::createAsmInfo(*target, group.registers(), triple, options);
+        check(info && sub && assembly, "saved-import decoder metadata unavailable");
+        llvm::MCContext context(triple, *assembly, group.registers(), *sub);
+        std::unique_ptr<llvm::MCDisassembler> decoder(target->createMCDisassembler(*sub, context));
+        check(decoder != nullptr, "saved-import decoder unavailable");
+
+        const auto expect = [&](SavedPaths paths, llvm::StringRef reason = {}) {
+            const auto proof = savedProof(*decoder, *info, paths);
+
+            if (reason.empty()) {
+                const auto offset = paths.direct ? std::nullopt : std::optional{-16};
+                check(!proof.failure && proof.target && proof.target->slot == 0x2000 &&
+                          proof.target->frameOffset == offset,
+                      "saved-import limit lost its slot or frame evidence");
+            } else if (proof.target || !proof.failure || reason != proof.failure) {
+                throw std::runtime_error("expected saved-import refusal '" + reason.str() +
+                                         "', got " + (proof.failure ? proof.failure : "success"));
+            }
+        };
+
+        // CALL, reload and store are three states. The final RIP load costs one
+        // edge but no additional state. Parallel arms all revisit the same jump.
+        expect({.padding = 253});
+        expect({.padding = 254}, "state budget exhausted");
+        expect({.padding = 256}, "state budget exhausted");
+        expect({.tableEntries = 253});
+        expect({.tableEntries = 254}, "edge budget exhausted");
+
+        // The target-register phase shares the saved proof budget, including
+        // when the 257th edge precedes the first sight of the stack reload.
+        expect({.tableEntries = 253, .afterReload = true});
+        expect({.tableEntries = 254, .afterReload = true}, "edge budget exhausted");
+        expect({.tableEntries = 257, .afterReload = true}, "edge budget exhausted");
+        expect({.tableEntries = 257, .direct = true});
+        expect({.tableEntries = 1, .backedge = true});
+        expect({.backedge = true, .orphan = true}, "cyclic definition");
+        expect({.tableEntries = 1, .backedge = true, .orphan = true}, "cyclic definition");
     }
 
     uint32_t exportedRva(const AnalyzedImage &analysis, llvm::StringRef name) {
@@ -791,6 +988,14 @@ namespace {
         check(slot && &target->descriptor == &slot->descriptor &&
                   &repeat->external()->descriptor == &target->descriptor,
               "the recovered groups do not share the image-owned descriptor");
+
+        const x86::CallResolutions resolved{{site, *target}};
+        const x86::ImportContext unique{resolved, win64::services, false};
+        const std::array duplicates{target->binding, target->binding};
+        const x86::ImportContext ambiguous{resolved, duplicates, false};
+        check(unique.binding(site) == &target->binding && !unique.binding(site + 1) &&
+                  !ambiguous.binding(site),
+              "service effects require a resolved site and an unambiguous catalogue identity");
     }
 
     void checkTerminalGuestCall(const fs::path &path) {
@@ -1292,6 +1497,7 @@ int main(int argc, char **argv) try {
     check(argc == 12, "expected stack, leaves, jump, indirect, last-error, noreturn, CRT, "
                       "bounded-call, forward-call, call-input limits and cursor-call fixtures");
     checkGuestRanges();
+    checkImportPreservation();
     checkImportSnapshot(argv[5]);
     checkTerminalGuestCall(argv[6]);
     checkInitializerTables(argv[7]);
@@ -1312,6 +1518,7 @@ int main(int argc, char **argv) try {
 
     // Destruction of an independent decoder must leave the first group's borrows intact.
     checkRepeatedCalls(analysis, first);
+    checkSavedProofLimits(first);
     checkEntryContracts(first);
     checkTailTransfer(analysis);
     checkSelfRecursion(analysis);

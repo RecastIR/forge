@@ -189,21 +189,24 @@ namespace forge::x86 {
 
         // A guest call needs an entry here only if its target failed admission. Replay that
         // error at publication so earlier call sites remain available to diagnostics.
-        using CallResolutions =
-            std::map<uint32_t,
-                     std::variant<ExternalCallTarget, BoundedTableCall, std::exception_ptr>>;
-
         struct FunctionDiscovery {
             FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
                               const MCInstrInfo &instructions, JumpTableReader &tables,
                               bool registerImports, BranchEvaluator &branches,
-                              CallInputAnalysis &inputs)
+                              CallInputAnalysis &inputs,
+                              std::span<const win64::ServiceBinding> services)
                 : code(code), cfg(code.bytes, rva, dis, instructions, tables, registerImports,
-                                  branches, inputs) {}
+                                  branches, inputs),
+                  services(services) {}
 
             MappedRange code;
             RecordedCFG cfg;
             CallResolutions resolutions;
+            std::span<const win64::ServiceBinding> services;
+            bool inheritedFrame = false;
+
+            ImportContext imports() const { return {resolutions, services, inheritedFrame}; }
+
             // Keep the admitted table even when its current loop fails. A resumed call
             // can expose more of the graph before the ordered call scan replays the error.
             std::map<uint32_t, std::exception_ptr> loopFailures;
@@ -244,7 +247,8 @@ namespace forge::x86 {
                     return std::holds_alternative<std::exception_ptr>(site.second);
                 };
 
-                return failure || llvm::any_of(resolutions, failedCall) || cfg.hasBypassedProof();
+                return failure || llvm::any_of(resolutions, failedCall) ||
+                       cfg.hasBypassedProof(imports());
             }
         };
 
@@ -431,7 +435,7 @@ namespace forge::x86 {
 
         void GroupDiscovery::stage(uint32_t rva, MappedRange code) {
             staging.try_emplace(rva, rva, code, dis, instructions, tables,
-                                mode == RecoveryMode::PeEntry, branches, inputs);
+                                mode == RecoveryMode::PeEntry, branches, inputs, services);
             ready.insert(rva);
         }
 
@@ -496,6 +500,18 @@ namespace forge::x86 {
                     leafCandidates.insert(address);
                 } else if (!known) {
                     stage(address, code->code);
+                }
+            }
+
+            // A tail transfer inherits a live RSP. A later initializer can even
+            // target a body whose guards are already final.
+            if (tail && mode == RecoveryMode::PeEntry) {
+                if (const auto body = staging.find(address); body != staging.end()) {
+                    body->second.inheritedFrame = true;
+                } else if (const auto published = functions.find(address);
+                           published != functions.end() && published->second.requiresFreshFrame) {
+                    step.reject(FailureCode::UnsupportedControlFlow,
+                                "tail target requires a fresh saved-import frame", address);
                 }
             }
 
@@ -594,11 +610,11 @@ namespace forge::x86 {
                     (step.isMemoryCall() && !operands.ripRva(step, 0))) {
                     return tableFlow(rva, active, step);
                 }
-                return step.isMemoryCall() || step.isDirectImportJump() || step.registerImportSlot
+                return step.isMemoryCall() || step.isDirectImportJump() || step.registerImport
                            ? importFlow(rva, active, step)
                            : guestCallFlow(rva, step, target);
             };
-            const bool returned = active.cfg.advance(classify);
+            const bool returned = active.cfg.advance(classify, active.imports());
             active.validateTableLoops(rva, operands);
             return returned;
         } catch (const InspectionError &) {
@@ -933,7 +949,11 @@ namespace forge::x86 {
 
         Flow GroupDiscovery::importFlow(uint32_t rva, FunctionDiscovery &caller, const Step &step) {
             try {
-                auto slot = step.registerImportSlot;
+                std::optional<uint32_t> slot;
+                if (step.registerImport) {
+                    slot = step.registerImport->slot;
+                }
+
                 if (!slot) {
                     const auto target = operands.ripRva(step, 0);
                     if (!target || !std::in_range<uint32_t>(*target)) {
@@ -947,7 +967,7 @@ namespace forge::x86 {
 
                 const auto imported = bindImport(rva, caller.code, step, *slot);
                 caller.resolutions.emplace(step.rva, imported);
-                if (onImportBinding && (step.isDirectImportJump() || step.registerImportSlot)) {
+                if (onImportBinding && (step.isDirectImportJump() || step.registerImport)) {
                     onImportBinding(rva, step, imported);
                 }
 
@@ -976,7 +996,7 @@ namespace forge::x86 {
                 const auto found = resolutions.find(step.rva);
                 if (found != resolutions.end() &&
                     (step.isMemoryCall() || step.isDirectImportJump() ||
-                     step.tableCandidate != Step::TableCandidate::None || step.registerImportSlot ||
+                     step.tableCandidate != Step::TableCandidate::None || step.registerImport ||
                      std::holds_alternative<ExternalCallTarget>(found->second))) {
                     auto &resolution = found->second;
 
@@ -1019,6 +1039,8 @@ namespace forge::x86 {
                         throw error;
                     }
 
+                    caller.requiresFreshFrame |=
+                        step.registerImport && step.registerImport->frameOffset;
                     publishImport(caller, block, step, service, initializers);
                     continue;
                 }
@@ -1323,7 +1345,7 @@ namespace forge::x86 {
                     }
 
                     function.mayReturn = state.mayReturn;
-                    function.graph = state.cfg.finish();
+                    function.graph = state.cfg.finish(state.imports());
 
                     for (const auto &[site, error] : state.loopFailures) {
                         state.resolutions.at(site) = error;
@@ -1414,6 +1436,26 @@ namespace forge::x86 {
         if (!context.importSlot && (!context.tailJump || context.instructionRva == instruction)) {
             external()->annotate(context);
         }
+    }
+
+    const win64::ServiceBinding *ImportContext::binding(uint32_t site) const {
+        const auto found = resolutions.find(site);
+        if (found == resolutions.end()) {
+            return nullptr;
+        }
+
+        const auto *external = std::get_if<ExternalCallTarget>(&found->second);
+        if (!external) {
+            return nullptr;
+        }
+
+        // Ordinary lookup finds the first match. Preservation additionally needs
+        // an unambiguous declaration, including with a caller-supplied catalogue.
+        const auto &selected = external->binding;
+        const auto sameIdentity = [&](const auto &service) {
+            return service.dll == selected.dll && service.name == selected.name;
+        };
+        return std::ranges::count_if(services, sameIdentity) == 1 ? &selected : nullptr;
     }
 
     const win64::ServiceBinding *findService(std::span<const win64::ServiceBinding> services,

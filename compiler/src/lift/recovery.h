@@ -150,6 +150,19 @@ namespace forge::x86 {
         void annotate(FailureContext &context) const;
     };
 
+    using CallResolutions =
+        std::map<uint32_t, std::variant<ExternalCallTarget, BoundedTableCall, std::exception_ptr>>;
+
+    // Borrowed only during a CFG operation. Guest calls and deferred failures supply
+    // no service effects, even when discovery follows the continuation.
+    struct ImportContext {
+        const CallResolutions &resolutions;
+        std::span<const win64::ServiceBinding> services;
+        bool inheritedFrame;
+
+        const win64::ServiceBinding *binding(uint32_t site) const;
+    };
+
     // Called synchronously during discovery, before ordered publication of the caller.
     using ImportBindingObserver =
         llvm::function_ref<void(uint32_t caller, const Step &, const ExternalCallTarget &)>;
@@ -212,6 +225,7 @@ namespace forge::x86 {
         // caller.
         const ResolvedCallSite *callbackSource = nullptr;
         bool mayReturn = false;
+        bool requiresFreshFrame = false;
         bool receivesRegistrationOrigin = false;
         // For an inferred leaf this is the bounded decode window. Only graph steps claim bytes.
         MappedRange code;

@@ -19,6 +19,15 @@ namespace llvm {
 namespace forge::x86 {
     class JumpTableReader;
     class CallInputAnalysis;
+    struct ImportContext;
+
+    struct RegisterImport {
+        uint32_t slot;
+        // A dependency must precede its consumer in the attempt's proof order.
+        uint32_t order;
+        std::optional<int32_t> frameOffset;
+        bool operator==(const RegisterImport &) const = default;
+    };
 
     enum class Flow : uint8_t {
         Fallthrough,
@@ -42,14 +51,18 @@ namespace forge::x86 {
         llvm::StringRef bytes;  // Borrows the analyzed image.
         Flow flow = Flow::Fallthrough;
         std::optional<GuardedPointerCall> guardedPointerCall = {};
-        // A full-width RIP-relative load reaches this register on every incoming path.
+        // Every incoming path carries the same original RIP-relative slot.
         // Recovery separately validates ownership and binds the indicated IAT slot.
-        std::optional<uint32_t> registerImportSlot = {};
+        std::optional<RegisterImport> registerImport = {};
 
         // Provisional until the complete loop and every incoming edge validate.
         enum class TableCandidate { None, Forward, Cursor };
         TableCandidate tableCandidate = TableCandidate::None;
         std::optional<BranchProof> branchProof = {};
+
+        // PE-entry discovery only. Bytes below the function's incoming RSP before this
+        // instruction. Unknown on unsupported adjustments or conflicting incoming paths.
+        std::optional<uint16_t> frameDepth = {};
 
         bool admitsTaken() const { return !branchProof || branchProof->taken; }
 
@@ -130,7 +143,7 @@ namespace forge::x86 {
                     const llvm::MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
                     BranchEvaluator &branches, CallInputAnalysis &inputs);
         ~RecordedCFG();
-        bool advance(CallFlow classify);
+        bool advance(CallFlow classify, const ImportContext &imports);
         void resume(uint32_t instruction);
         void refreshCallInputs(uint32_t site);
         void validateInputPaths();
@@ -138,8 +151,8 @@ namespace forge::x86 {
         const std::map<uint32_t, Step> &steps() const && = delete;
         // Visit the current block exits after advance() drains the pending paths.
         void visitBlockEdges(BlockEdgeVisitor visit) const;
-        bool hasBypassedProof() const;
-        ControlFlowGraph finish();
+        bool hasBypassedProof(const ImportContext &imports) const;
+        ControlFlowGraph finish(const ImportContext &imports);
 
       private:
         struct State;
