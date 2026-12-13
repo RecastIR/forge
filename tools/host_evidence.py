@@ -13,6 +13,7 @@ from native_oracles import BEHAVIOR_TESTS, REQUIRED, configured_commands, missin
 from lift_inventory import validate_configuration
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cmake"))
+from build_guard import reject_unowned
 from ci_host import LLVM_ARCHIVE_SHA256, LLVM_VERSION, output, validate_host
 from lint_scope import unique_keys
 
@@ -125,6 +126,13 @@ NATIVE_PRODUCTS = ("forge", "recovery_contract", "lift_contract")
 
 
 def record(role, folder):
+    reject_unowned(folder / "producer.json")
+    if role == "presets":
+        for path in PRESET_PRODUCTS.values():
+            reject_unowned(path)
+    else:
+        build = Path("build") / role
+        reject_unowned(build)
     folder.mkdir(parents=True, exist_ok=True)
     host = read(Path(os.environ["RUNNER_TEMP"]) / "forge-host.json")
     report = dict(host=host, role=role, run_id=os.environ["FORGE_TEST_RUN_ID"],
@@ -138,12 +146,10 @@ def record(role, folder):
         report.update(stages=stages, lint=os.environ["LINT_OUTCOME"],
                       products={k: macho(Path(v)) for k, v in PRESET_PRODUCTS.items() if stages.get(k) == "success"})
     else:
-        build = Path("build") / role
         inventory = subprocess.check_output(["ctest", "--test-dir", str(build), "-C", "Debug", "--show-only=json-v1"])
         if json.loads(inventory, object_pairs_hook=unique_keys)["tests"] != read(folder / "inventory.json")["tests"]:
             raise ValueError("native CTest inventory changed after preflight")
-        if (build / "guest-process.active").exists():
-            raise ValueError("unsettled guest process owner")
+        reject_unowned(build)
         report["archives"] = {name: hashlib.sha256((build / name).read_bytes()).hexdigest()
                               for name in ("libforge_runtime.a", "libforge_startup.a")}
         report["products"] = {name: macho(build / (name if name == "forge" else f"tests/{name}"))

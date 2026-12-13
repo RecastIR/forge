@@ -21,6 +21,8 @@ type handoff struct {
 	PID                              int
 	Token, Directory, Preset, Config string
 	Argv                             []string
+	BuildNS                          []int64
+	Interpreter                      string
 	Environment                      map[string]string
 }
 
@@ -164,6 +166,11 @@ func (o Owner) startMake(ctx context.Context, l Live, p plan) (*makeProcess, err
 		link.Close()
 		close(m.done)
 	}()
+	if _, err = fmt.Fprintln(m.link, l.Revision, l.ManagedKey); err != nil {
+		m.link.Close()
+		<-m.done
+		return nil, err
+	}
 	return m, nil
 }
 

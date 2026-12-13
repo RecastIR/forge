@@ -55,6 +55,9 @@ func liveStage(args []string, stdout, stderr io.Writer) int {
 			return 70
 		}
 		syscall.CloseOnExec(fd)
+	} else if args[0] == "--live-stage" {
+		fmt.Fprintln(stderr, "sealed session required for application stage")
+		return 70
 	}
 	job, err := cteststage.ParseLive(args, os.Stdin)
 	if err != nil {

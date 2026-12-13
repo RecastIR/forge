@@ -1,0 +1,41 @@
+"""Exclude private CTest roots and unsettled configurations from ordinary callers."""
+from pathlib import Path
+import sys
+
+
+MARKERS = (".forge-ctest-managed", ".ctest-unsettled", "guest-process.active")
+
+
+def reject_unowned(path):
+    """Check both the requested location and its physical target before use.
+
+    Missing components are allowed for newly created outputs. Any marker, even a
+    dangling symlink, reserves its entire subtree. This grants no live ownership.
+    """
+    try:
+        requested = Path(path).absolute()
+        physical = requested.resolve()
+        for directory in dict.fromkeys((requested, *requested.parents, physical, *physical.parents)):
+            for name in MARKERS:
+                marker = directory / name
+                try:
+                    marker.lstat()
+                except FileNotFoundError:
+                    continue
+                except NotADirectoryError:
+                    # A selected product or output file has no children.
+                    if directory in (requested, physical):
+                        break
+                    raise
+                raise ValueError(f"Managed or unsettled build ({marker}). Preserve it and use a fresh BUILD_ROOT.")
+    except (OSError, RuntimeError) as error:
+        raise ValueError(f"Cannot establish build ownership for {path}: {error}") from error
+
+
+if __name__ == "__main__":
+    try:
+        for argument in sys.argv[1:]:
+            if argument:
+                reject_unowned(argument)
+    except ValueError as error:
+        sys.exit(f"Forge: {error}")

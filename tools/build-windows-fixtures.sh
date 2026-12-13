@@ -16,6 +16,7 @@ cd "$repo"
 suite="$repo/tests/differential"
 root=${BUILD_ROOT:-build}
 output="$root/fixtures/windows-x64"
+python3 -B cmake/build_guard.py "$output" "$root/tmp"
 if git -C "$repo" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     tracked=$(git -C "$repo" ls-files -- 'tests/differential/*.exe' 'tests/differential/*SHA256SUMS')
     if [ -n "$tracked" ]; then

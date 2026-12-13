@@ -965,6 +965,8 @@ class StageOrchestrationTests(unittest.TestCase):
         repo = Path(tmp.name)
         tools = repo / "tools"
         tools.mkdir()
+        (repo / "cmake").mkdir()
+        shutil.copy2(diff.SUITE.parents[1] / "cmake/build_guard.py", repo / "cmake")
         for name in ("test-forge.sh", "native_oracles.py"):
             shutil.copy2(diff.SUITE.parents[1] / "tools" / name, tools / name)
         integration = repo / "tests/integration"
@@ -1165,14 +1167,17 @@ printf 'compare|%s|%s\n' "$CMAKE_GENERATOR" "$*" >> "$TRACE"
 test "${FAIL_DEBUG:-}:$*" != "yes:--all --record-tools --jobs 4 --config debug --forge $BUILD_ROOT/sanitize/forge"
 """,
                 tools / "python3": """#!/bin/sh
+if test "$2" = cmake/build_guard.py; then exec "$PYTHON" "$@"; fi
 printf 'python|%s|%s\n' "${CMAKE_GENERATOR:-}" "$*" >> "$TRACE"
 """,
             }
             for path, contents in stubs.items():
                 path.write_text(contents)
                 path.chmod(0o755)
+            (repo / "cmake").mkdir()
+            shutil.copy2(diff.SUITE.parents[1] / "cmake/build_guard.py", repo / "cmake")
             trace = repo / "calls"
-            env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", FORGE_TEST_RUN_ID="local",
+            env = dict(os.environ, PYTHON=sys.executable, PATH=f"{tools}:{os.environ['PATH']}", FORGE_TEST_RUN_ID="local",
                        BUILD_ROOT="build", TRACE=str(trace), FORGE_DIFF_JOBS="4", GITHUB_ACTIONS="false",
                        GITHUB_OUTPUT="", GITHUB_STEP_SUMMARY="", FORGE_CI_TIMING_FILE="")
             env.pop("CMAKE_GENERATOR", None)

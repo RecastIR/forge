@@ -4,6 +4,7 @@ set -eu
 list=$1
 dest=$2
 test -s "$list"
+python3 -B cmake/build_guard.py build/dev/fixtures/Debug "$dest"
 mkdir "$dest"
 while IFS= read -r pe; do
     cp "build/dev/fixtures/Debug/$pe" "$dest/"

@@ -10,6 +10,8 @@ from manifests import unique_keys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "reference"))
 from artifacts import file_sha256
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
+from build_guard import reject_unowned
 
 TOOL_NAMES = ("forge", "recovery_contract", "lift_contract")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -28,6 +30,7 @@ def native_tools(forge):
     paths = (forge, recovery_contract(forge), lift_contract(forge))
     digests = {}
     for name, path in zip(TOOL_NAMES, paths):
+        reject_unowned(path)
         if not path.is_file() or not os.access(path, os.X_OK):
             raise ValueError(f"missing or non-executable {name}: {path}")
         digests[name] = file_sha256(path)

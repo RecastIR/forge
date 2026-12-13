@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 )
@@ -22,11 +23,35 @@ const (
 	processInventory = "tests/integration/process-inventory.json"
 )
 
-var guarded = []string{
-	"tools", reviewedContract, "cmake/workflow.py", "Makefile", "CMakePresets.json",
-	"docs/research/tooling-architecture/tool-r6/handoff.py",
-	"tests/integration/ctest_selections.py", "tests/integration/lift_inventory.py",
-	"tests/integration/lift-inventory.json", processInventory,
+// Project inputs used by the native presets, including test runners outside
+// tests/. Retained qualification captures stay with their independent readers.
+var application = []string{
+	"Makefile", "CMakeLists.txt", "CMakePresets.json", "cmake", "cli", "compiler", "runtime", "tests",
+	"conan", "conan.lock", "conanfile.py", "requirements-build.txt", "tools", ".github",
+	".gitignore", ".clang-format", ".clang-tidy",
+	"docs/research/evidence_revisions.py", "docs/research/test_evidence_revisions.py",
+	"docs/research/compilation-backend-lifetimes", "docs/research/compilation-scalability",
+	"docs/research/guest-instruction-qualification", "docs/research/multi-image-reference-qualification",
+	"docs/research/runtime-leaf-qualification", "docs/research/runtime-component-sourcing",
+	"docs/research/reference-process-reliability", "docs/research/entry-lifecycle",
+	"docs/research/cpu3d-sequences", "docs/research/cpu3e-memory-events", "docs/research/cpu3f-scalability",
+}
+
+const historicalHandoff = "docs/research/tooling-architecture/tool-r6/handoff.py"
+
+var guarded = slices.Concat(application, []string{reviewedContract, historicalHandoff})
+
+// Supply the expected application projection independently of the job input.
+// Keep the private launcher dependency-free.
+func (c checkout) applicationSHA() string {
+	var lines []string
+	for name, digest := range c.Sources {
+		if digest != "" && name != reviewedContract && name != historicalHandoff {
+			lines = append(lines, name+"\x00"+digest+"\n")
+		}
+	}
+	slices.Sort(lines)
+	return sum([]byte(strings.Join(lines, "")))
 }
 
 type identity struct {

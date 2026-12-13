@@ -151,8 +151,9 @@ func (j Job) Run(cap Capability, args []string) error {
 	}
 	defer lock.Close()
 	start = phase("acquire", start)
-	if len(args) > 0 && args[0] == "--live-stage" {
-		if len(args) != 9 || args[1] != "--scope" || (args[2] != "native" && args[2] != "dev" && args[2] != "sanitize" && args[2] != "release") ||
+	liveStage := len(args) > 0 && (args[0] == "--live-stage" || args[0] == "--fixture-stage")
+	if liveStage {
+		if (len(args) != 9 && !(len(args) == 10 && args[9] == "--registration-only")) || args[1] != "--scope" || (args[2] != "native" && args[2] != "dev" && args[2] != "sanitize" && args[2] != "release") ||
 			args[3] != "--run-id" || args[4] == "" || args[5] != "--evidence" || !strings.HasPrefix(args[6], "/") ||
 			args[7] != "--revision" || args[8] != j.Revision {
 			return fmt.Errorf("incompatible live stage")
@@ -173,7 +174,10 @@ func (j Job) Run(cap Capability, args []string) error {
 		return errno
 	}
 	env := os.Environ()
-	if len(args) > 0 && args[0] == "--live-stage" {
+	if liveStage {
+		if err = os.Setenv("FORGE_SEALED_SOURCE_SHA", r.Source.applicationSHA()); err != nil {
+			return err
+		}
 		// The worker retains the session, external programs must not inherit it.
 		if err = os.Setenv("FORGE_SEALED_LOCK_FD", fmt.Sprint(lock.Fd())); err != nil {
 			return err

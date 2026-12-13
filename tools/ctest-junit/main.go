@@ -120,7 +120,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		_, err := fmt.Fprintf(stdout, "%x\n", sha256.Sum256(embeddedSelections))
 		return writeErr(err, "")
 	}
-	if len(args) > 0 && args[0] == "--live-stage" {
+	if len(args) > 0 && (args[0] == "--live-stage" || args[0] == "--fixture-stage") {
 		return liveStage(args, stdout, stderr)
 	}
 	if len(args) > 0 && args[0] == "--replay-stage" {

@@ -13,6 +13,9 @@ import sys
 import tempfile
 import time
 
+from build_guard import reject_unowned
+from ctest_owner import CLAIM, Handoff, initialize, vacant
+
 
 SOURCE = Path(__file__).resolve().parents[1]
 ROOT = Path(os.environ.get("BUILD_ROOT") or SOURCE / "build").resolve()
@@ -245,7 +248,7 @@ def provision(action, name, generator, configs, directory, identity):
             raise
 
 
-def workflow(action, name, configs, directory, identity):
+def workflow(action, name, configs, directory, identity, descriptor, live):
     config = ENV.get("CONFIG") or configs[0]
     cache = directory / "CMakeCache.txt"
     if name == "lint" and action in ("test", "fixtures"):
@@ -273,8 +276,10 @@ def workflow(action, name, configs, directory, identity):
     for key in ("LLVM_DIR", "LLVM_CONFIG", "BUILD_TESTING"):
         if ENV.get(key):
             args.append(f"-D{key}={ENV[key]}")
+    started = time.monotonic_ns()
     run("cmake", "--preset", name, "-B", directory, *args, f"-DFORGE_BUILD_ROOT={ROOT}",
         timing=f"{name} {config} CMake configure")
+    timings = [time.monotonic_ns() - started]
     if action == "configure":
         return
     standard = directory == SOURCE / "build" / name
@@ -285,11 +290,20 @@ def workflow(action, name, configs, directory, identity):
     if action != "fixtures":
         # An explicit bare --parallel overrides CMAKE_BUILD_PARALLEL_LEVEL for Makefiles.
         parallel = [] if ENV.get("CMAKE_BUILD_PARALLEL_LEVEL") else ["--parallel"]
+        started = time.monotonic_ns()
         run(*build, "--config", config, *parallel, timing=f"{name} {config} build")
+        timings.append(time.monotonic_ns() - started)
     if action in ("test", "sanitize", "fixtures"):
         test = ["ctest", "--preset", name] if standard else [
             "ctest", "--test-dir", directory, "--output-on-failure", "--no-tests=error"]
         args = ["-R", "^fixtures$"] if action == "fixtures" else shlex.split(ENV.get("CTEST_ARGS", ""))
+        if live:
+            after, values = read_identity(directory)
+            validate_identity(directory, after, values, name, identity["GENERATOR"], configs)
+            if after != identity or values.get("FORGE_CONFIGURED_PRESET") != name or values.get("BUILD_TESTING") != "ON":
+                raise ValueError("Incomplete managed configuration")
+            return live.transfer(SOURCE, descriptor, directory, name, config, [*test, "-C", config, *args], timings,
+                                 values.get("Python3_EXECUTABLE") or values.get("_Python3_EXECUTABLE", ""))
         if action == "test" and NATIVE_GATE:
             sys.path.insert(0, str(SOURCE / "tools"))
             from native_oracles import preflight
@@ -304,13 +318,33 @@ def workflow(action, name, configs, directory, identity):
 def main(action):
     presets = {p["name"]: p for p in json.loads((SOURCE / "CMakePresets.json").read_text())["configurePresets"]}
     exact = ENV.get("BUILD_DIR")
-    selection = None if exact else requested(action, None, presets)
+    selection = requested(action, None, presets) if not exact or "FORGE_LIVE_HANDOFF" in ENV or action == "provision-managed" else None
     directory = Path(exact).resolve() if exact else (ROOT / selection[0]).resolve()
     if any(same_directory(directory, root) for root in (SOURCE, SOURCE / "build", ROOT)):
         raise ValueError(f"{directory} is the source or output root. Select a configuration directory, "
                          "for example make provision PRESET=dev followed by make configure PRESET=dev.")
+    managed = action == "provision-managed"
+    token = ENV.pop("FORGE_LIVE_HANDOFF", None)
+    live = None
+    if managed or token is not None:
+        if (not selection or selection[0] not in ("dev", "sanitize", "release")
+                or directory != ROOT / selection[0] or (exact and Path(exact) != directory)
+                or (ENV.get("BUILD_ROOT") and Path(ENV["BUILD_ROOT"]) != ROOT)):
+            raise ValueError("Expected an exact managed preset directory")
+        if managed:
+            if token is not None:
+                raise ValueError("Unexpected live handoff")
+            initialize(SOURCE, ROOT, directory, ENV.pop("FORGE_CTEST_REVISION", ""))
+            action = "provision"
+        else:
+            if not token or action != "test" or NATIVE_GATE != selection[0]:
+                raise ValueError("Wrong managed invocation")
+            live = Handoff(token)
+    else:
+        reject_unowned(directory)
     external_lint = action == "lint" and ENV.get("LINT_DATABASE")
     if external_lint:
+        reject_unowned(ENV["LINT_DATABASE"])
         ENV.setdefault("FORGE_LINT_SCOPE", "full")
         identity, cache = read_identity(directory) if exact else ({}, {})
         selection = selection or requested(action, identity.get("PRESET"), presets)
@@ -336,16 +370,26 @@ def main(action):
     descriptor = os.open(directory, os.O_RDONLY)
     try:
         # Serialize selection with generation/configuration at this exact location.
-        fcntl.flock(descriptor, fcntl.LOCK_EX)
-        if (directory / "guest-process.active").exists():
-            raise ValueError("Unsettled guest process operation. Preserve this build and select a fresh BUILD_DIR.")
+        fcntl.flock(descriptor, fcntl.LOCK_EX | (fcntl.LOCK_NB if live else 0))
+        if not os.path.samestat(os.fstat(descriptor), directory.stat()):
+            raise ValueError("Replaced build directory")
+        if live:
+            live.authorize(SOURCE, directory, descriptor)
+        elif managed:
+            vacant(directory / "guest-process.active")
+            with (directory / CLAIM).open("x") as claim:
+                claim.write("provision")
+        else:
+            reject_unowned(directory)
         identity, cache = read_identity(directory)
         name, generator, configs = selection or requested(action, identity.get("PRESET"), presets)
         validate_identity(directory, identity, cache, name, generator, configs)
         if action == "provision":
             provision(action, name, generator, configs, directory, identity)
+            if managed:
+                (directory / CLAIM).unlink()
         else:
-            workflow(action, name, configs, directory, identity)
+            workflow(action, name, configs, directory, identity, descriptor, live)
     finally:
         os.close(descriptor)
 

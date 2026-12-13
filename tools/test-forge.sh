@@ -29,6 +29,12 @@ case ${BUILD_ROOT:-build} in
     *) BUILD_ROOT="$repo/${BUILD_ROOT:-build}" ;;
 esac
 export BUILD_ROOT
+# The incumbent shell can write before Make. Reject private roots and borrowed
+# outputs here too, including an exact BUILD_DIR passed through the environment.
+ordinary_build() {
+    python3 -B cmake/build_guard.py "$BUILD_ROOT" "${BUILD_DIR:-}" "$@"
+}
+ordinary_build "${GITHUB_OUTPUT:-}" "${GITHUB_STEP_SUMMARY:-}" "${FORGE_CI_TIMING_FILE:-}"
 export FORGE_TEST_RUN_ID="${FORGE_TEST_RUN_ID:-$(python3 -c 'import uuid; print(uuid.uuid4())')}"
 stage() (
     name=$1
@@ -87,10 +93,7 @@ native_tests() (
     export FORGE_TEST_PROVISIONING=1
     result="$BUILD_ROOT/$preset/required-tests.xml"
     export FORGE_CI_TIMING_FILE="$BUILD_ROOT/$preset/stages.tsv"
-    if test -e "$BUILD_ROOT/$preset/guest-process.active"; then
-        echo "Unsettled guest process owner. Preserve this build and use a fresh BUILD_ROOT." >&2
-        exit 1
-    fi
+    ordinary_build "$BUILD_ROOT/$preset" "$FORGE_CI_TIMING_FILE" "$result" "${FORGE_MEMORY_EVENT_EVIDENCE:-}" || exit "$?"
     mkdir -p "$BUILD_ROOT/$preset"
     printf 'stage\tseconds\texit_code\n' > "$FORGE_CI_TIMING_FILE"
     # A fresh result is necessary even when reusing a configured build tree.
@@ -120,10 +123,7 @@ release_tests() (
     unset FORGE_MEMORY_EVENT_CONFIGURATION FORGE_MEMORY_EVENT_EVIDENCE
     export FORGE_NATIVE_GATE=release
     result="$BUILD_ROOT/release/required-tests.xml"
-    if test -e "$BUILD_ROOT/release/guest-process.active"; then
-        echo "Unsettled guest process owner. Preserve this build and use a fresh BUILD_ROOT." >&2
-        exit 1
-    fi
+    ordinary_build "$BUILD_ROOT/release" "$result" || exit "$?"
     mkdir -p "$BUILD_ROOT/release" || exit "$?"
     if test -f "$result"; then unlink "$result" || exit "$?"; fi
     selection=$(python3 -B tools/native_oracles.py --suite release --ctest-regex) || exit "$?"
@@ -164,11 +164,11 @@ case "$1" in
     else
         status=1
     fi
-    if test "${FORGE_XCODE_PROVISION:-success}" = success; then
+    if test "${FORGE_XCODE_PROVISION:-success}" = success && ordinary_build "$BUILD_ROOT/xcode"; then
         CMAKE_ARGS="$xcode_args" stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$' || status=1
         test -x "$BUILD_ROOT/xcode/Debug/forge" || status=1
-        if stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release; then
-            stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$' || status=1
+        if ordinary_build "$BUILD_ROOT/xcode" && stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release; then
+            ordinary_build "$BUILD_ROOT/xcode" && stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$' || status=1
             test -x "$BUILD_ROOT/xcode/Release/forge" || status=1
         else
             status=1
@@ -186,6 +186,7 @@ case "$1" in
     stage capture ./tools/run-windows-references.sh --all
     stage wine_tests python3 -B "$suite/reference/test_wine.py" ;;
 --executable-reference)
+    ordinary_build "$BUILD_ROOT/dev/fixtures/Debug"
     stage executable_reference python3 -B "$repo/tests/integration/test_executable.py" reference \
         "$BUILD_ROOT/dev/fixtures/Debug" ;;
 --differential-debug | --differential-release | --differential-negative)

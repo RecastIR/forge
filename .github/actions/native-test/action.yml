@@ -22,6 +22,7 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: |
+        python3 -B cmake/build_guard.py "build/$PRESET"
         for receipt in required-tests.xml inventory.json producer.json; do
           rm -f "build/$PRESET/$receipt"
         done
@@ -44,15 +45,7 @@ runs:
         echo "- $PRESET CTest workers: $CTEST_PARALLEL_LEVEL" >> "$GITHUB_STEP_SUMMARY"
         /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
           ./tools/test-forge.sh "--native-$PRESET"
-    - name: Preserve the configured inventory after a CTest failure
-      if: ${{ failure() && steps.verify.outcome == 'failure' }}
-      shell: bash
-      env:
-        PRESET: ${{ inputs.preset }}
-      run: |
-        if test -s "build/$PRESET/required-tests.xml" && ! test -s "build/$PRESET/inventory.json"; then
-          ctest --test-dir "build/$PRESET" -C Debug --show-only=json-v1 > "build/$PRESET/inventory.json"
-        fi
+    # Only the original, pre-execution inventory can accompany the report.
     - name: Record tested native products and CTest inventory
       shell: bash
       env:
@@ -82,6 +75,7 @@ runs:
       shell: bash
       run: |
         binary="build/$PRESET/forge"
+        python3 -B cmake/build_guard.py "$binary" "build/$PRESET/tests" "$RUNNER_TEMP/tested-$PRESET.tgz"
         tar -czf "$RUNNER_TEMP/tested-$PRESET.tgz" "$binary" \
           "build/$PRESET/tests/recovery_contract" "build/$PRESET/tests/lift_contract"
         tools=$(python3 -B tests/differential/evidence.py "$binary")

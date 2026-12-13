@@ -15,24 +15,21 @@ import (
 	"syscall"
 )
 
-const LiveUsage = "ctest-junit --live-stage --scope dev|sanitize|native|release --run-id ID --evidence DIR --revision SHA"
-const (
-	handoffPath    = "docs/research/tooling-architecture/tool-r6/handoff.py"
-	stagedWorkflow = "b16f502c59d37fa28a7030d742a595347f681e7827ec5d2f053f294f45aae8b0"
-	maxEnvelope    = 1 << 20
-)
+const LiveUsage = "ctest-junit --live-stage --scope dev|sanitize|native|release --run-id ID --evidence DIR --revision SHA [--registration-only]"
+const maxEnvelope = 1 << 20
 
 // Trusted job inputs, selected before the sealed entry sanitizes its own
 // environment. There are no caller-supplied child commands or outcomes.
 type LiveRequest struct {
-	Source, SourceSHA, ReleaseFilter string
-	Environment                      map[string]string
+	Source, SourceSHA, ReleaseFilter, ManagedKey string
+	Environment                                  map[string]string
 }
 
 type Live struct {
 	Config
 	LiveRequest
-	Revision, BuildRoot string
+	Revision, BuildRoot       string
+	RegistrationOnly, Fixture bool
 }
 
 func digestFile(path string, limit int64) (string, error) {
@@ -74,15 +71,19 @@ func physicalDir(path string) (os.FileInfo, error) {
 	return st, nil
 }
 
-// The job authenticates the fixture projection separately from the sealed
-// checkout. Only the standard build subtree is mutable inside this projection.
+// Production requires the exact source digest supplied by the independent
+// launcher. Controlled fixtures have their own invocation and must still use
+// the authenticated Make recipe, endpoint and preset definitions.
 func (l Live) verifySource() error {
 	if _, err := physicalDir(l.Source); err != nil {
 		return err
 	}
-	expected := map[string]string{"cmake/workflow.py": stagedWorkflow}
-	for file, original := range map[string]string{"Makefile": "Makefile", "CMakePresets.json": "CMakePresets.json", "cmake/handoff.py": handoffPath} {
-		sum, err := digestFile(original, maxEnvelope)
+	expected := map[string]string{}
+	if !l.Fixture && (l.SourceSHA == "" || l.SourceSHA != os.Getenv("FORGE_SEALED_SOURCE_SHA")) {
+		return errors.New("application projection differs from sealed revision")
+	}
+	for _, file := range []string{"Makefile", "CMakePresets.json", "cmake/workflow.py", "cmake/ctest_owner.py", "cmake/build_guard.py"} {
+		sum, err := digestFile(file, maxEnvelope)
 		if err != nil {
 			return err
 		}
@@ -100,10 +101,10 @@ func (l Live) verifySource() error {
 			return nil
 		}
 		rel, _ := filepath.Rel(l.Source, path)
-		if strings.ContainsAny(rel, "\r\n") || len(lines) >= 4096 {
+		if strings.ContainsAny(rel, "\r\n") || len(lines) >= 8192 {
 			return errors.New("unsupported staged source")
 		}
-		digest, err := digestFile(path, 16<<20)
+		digest, err := digestFile(path, 64<<20)
 		if err != nil {
 			return err
 		}
@@ -128,7 +129,12 @@ func (l Live) verifySource() error {
 
 func ParseLive(args []string, input io.Reader) (Live, error) {
 	var l Live
-	if len(args) != 9 || args[0] != "--live-stage" || args[7] != "--revision" || len(args[8]) != 40 || strings.Trim(args[8], "0123456789abcdef") != "" {
+	if len(args) == 10 && args[9] == "--registration-only" {
+		l.RegistrationOnly = true
+		args = args[:9]
+	}
+	l.Fixture = len(args) > 0 && args[0] == "--fixture-stage"
+	if len(args) != 9 || (!l.Fixture && args[0] != "--live-stage") || args[7] != "--revision" || len(args[8]) != 40 || strings.Trim(args[8], "0123456789abcdef") != "" {
 		return l, errors.New(LiveUsage)
 	}
 	l.Revision = args[8]
@@ -136,7 +142,15 @@ func ParseLive(args []string, input io.Reader) (Live, error) {
 	if err != nil || len(raw) > maxEnvelope || json.Unmarshal(raw, &l.LiveRequest, json.RejectUnknownMembers(true)) != nil || l.Environment == nil {
 		return l, errors.New("invalid live job description")
 	}
+	if len(l.ManagedKey) != 64 || strings.Trim(l.ManagedKey, "0123456789abcdef") != "" {
+		return l, errors.New("invalid managed root key")
+	}
 	env := l.Environment
+	for _, key := range []string{"MAKEFLAGS", "GNUMAKEFLAGS", "MAKEFILES", "MFLAGS", "FORGE_LIVE_HANDOFF", "FORGE_CTEST_REVISION", "FORGE_SEALED_LOCK_FD", "FORGE_SEALED_SOURCE_SHA"} {
+		if _, ok := env[key]; ok {
+			return l, fmt.Errorf("reserved live environment: %s", key)
+		}
+	}
 	if env["CTEST_ARGS"] != "" {
 		return l, errors.New("unexpected CTest arguments, repeat or rerun request")
 	}
@@ -189,6 +203,9 @@ func ParseLive(args []string, input io.Reader) (Live, error) {
 			return l, errors.New("publication aliases build or source")
 		}
 	}
+	if strings.HasPrefix(l.Source+"/", root+"/") || strings.HasPrefix(cwd+"/", root+"/") || strings.HasPrefix(cwd+"/", l.Source+"/") {
+		return l, errors.New("invalid nested root")
+	}
 	return l, l.verifySource()
 }
 
@@ -211,6 +228,13 @@ func (l Live) plan(preset string) (plan, error) {
 	p.directory, err = physicalDir(p.dir)
 	if err != nil {
 		return p, err
+	}
+	for _, base := range []string{l.BuildRoot, p.dir} {
+		for _, marker := range []string{"guest-process.active", ".ctest-unsettled"} {
+			if err = absent(base + "/" + marker); err != nil {
+				return p, err
+			}
+		}
 	}
 	p.token, err = RunIdentity("")
 	if err != nil {

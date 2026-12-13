@@ -22,6 +22,7 @@ import startup
 from caller_tables import recovery_contract
 from calculate_driver_cases import CASES as CALCULATE_INPUTS
 from evidence import lift_contract, stage_inputs
+from build_guard import reject_unowned
 
 CASE = "arithmetic/add_i64"
 WEIGHTED = "arithmetic/weighted_pair_i64"
@@ -1186,6 +1187,8 @@ def main():
     args, tests = parser.parse_known_args()
     if args.record_suite and tests:
         parser.error("--record-suite requires the entire negative suite")
+    reject_unowned(args.forge)
+    reject_unowned(OUTPUT)
     NativeDifferentialTests.forge = args.forge.resolve()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with (OUTPUT.parent / ".negative-tests.lock").open("a+b") as lock:
