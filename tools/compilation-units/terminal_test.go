@@ -308,6 +308,16 @@ func TestTerminalReplay(t *testing.T) {
 
 func TestTerminalCapture(t *testing.T) {
 	c := testCapture(t)
+	// This deliberately failed, unbound precondition is a receipt fixture.
+	// Keep it independent of Git availability in the minimal Linux image.
+	// Neither this PATH nor these bytes participate in producer preparation.
+	bin := t.TempDir()
+	script := []byte("#!/bin/sh\nprintf 'terminal fixture\\n'\n")
+	if err := os.WriteFile(filepath.Join(bin, "git"), script, 0700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+
 	calls := 0
 	c.ops.exit = func(int) (*termination, error) {
 		calls++
@@ -325,6 +335,10 @@ func TestTerminalCapture(t *testing.T) {
 		t.Fatal("failed to retain contradiction")
 	}
 	row := &c.report.Commands[0]
+	data, err := os.ReadFile(filepath.Join(c.output, row.Stdout.Path))
+	if err != nil || string(data) != "terminal fixture\n" || row.Streams != "partial" || !containsStep(*row, "absent") {
+		t.Fatalf("missing partial evidence: %q %v", data, err)
+	}
 	original := *row
 	for _, id := range []string{"C16-honest", "C14-final", "C15-passed", "C15-concealed"} {
 		t.Run(id, func(t *testing.T) {

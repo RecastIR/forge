@@ -66,14 +66,14 @@ func substitute(s, old, new string) string {
 	return strings.Replace(s, old, new, 1)
 }
 
-func run(dir string, limit time.Duration, args []string, expected int) string {
+func run(dir string, limit time.Duration, args []string, expected int) (string, int) {
 	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
 	cmd.Dir = dir
 	data, err := cmd.CombinedOutput()
 	require(ctx.Err() == nil && cmd.ProcessState != nil && cmd.ProcessState.ExitCode() == expected, "%v: %v\n%s", args, err, data)
-	return string(data)
+	return string(data), cmd.ProcessState.ExitCode()
 }
 
 func exercise(pkg, work string, v variant) map[string]any {
@@ -106,20 +106,21 @@ func exercise(pkg, work string, v variant) map[string]any {
 	if v.test == "TestTerminalReplay" {
 		prefix = "replay-boundary="
 	}
-	output := run(pkg, 20*time.Second, test, expected)
+	output, actual := run(pkg, 20*time.Second, test, expected)
 	marker := prefix + v.subtest + " " + v.observed
 	require(strings.Count(output, prefix) == 1 && strings.Contains(output, marker+"\n") &&
 		strings.Contains(output, "--- "+verdict+": "+v.test+"/"+v.subtest+" ") &&
 		strings.Contains(output, v.diagnostic) && !strings.Contains(output, "panic:"), "%s missed required observation %q or diagnostic %q\n%s", v.name, marker, v.diagnostic, output)
 	return map[string]any{"build": build, "run": test, "binary_sha256": fmt.Sprintf("%x", sha256.Sum256(read(binary))),
-		"expected_exit": expected, "exit": expected, "expected_boundary": marker, "expected_diagnostic": v.diagnostic, "output": output}
+		"expected_exit": expected, "exit": actual, "expected_boundary": marker, "expected_diagnostic": v.diagnostic, "output": output}
 }
 
 func main() {
 	root, err := os.Getwd()
 	require(err == nil, "%v", err)
 	pkg := filepath.Join(root, "tools/compilation-units")
-	version := strings.TrimSpace(run(pkg, 10*time.Second, []string{"go", "version"}, 0))
+	rawVersion, _ := run(pkg, 10*time.Second, []string{"go", "version"}, 0)
+	version := strings.TrimSpace(rawVersion)
 	require(version == "go version go1.27.4 darwin/arm64", "unexpected compiler %q", version)
 	work, err := os.MkdirTemp(filepath.Join(root, "build/tmp"), "terminal-overlays-")
 	require(err == nil, "%v", err)
