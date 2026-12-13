@@ -271,3 +271,41 @@ held_switch:
     .long .Lheld_shared-.Lheld_table, .Lheld_repeat-.Lheld_table
 .section .drectve
 .ascii " -export:held_switch"
+
+# The two incoming paths may disagree about the upper half of RAX.
+.text
+.globl register_switch
+.seh_proc register_switch
+register_switch:
+    .seh_endprologue
+    movq %rcx, %rax
+    testq %rdx, %rdx
+    jne .Lregister_guard
+    movl %ecx, %eax
+.Lregister_guard:
+    cmpl $3, %eax
+    ja .Lregister_default
+    movl %eax, %eax
+    leaq (,%rax,4), %rdx
+    leaq .Lregister_table(%rip), %rax
+    movl (%rdx,%rax), %eax
+    cltq
+    leaq .Lregister_table(%rip), %rdx
+    addq %rdx, %rax
+    jmp *%rax
+.Lregister_shared:
+    movl $26, %eax
+    adcq $0, %rax  # At index 3 CMP clears carry, but ADD sets it.
+    ret
+.Lregister_va:
+    ret
+.Lregister_default:
+    movl $81, %eax
+    ret
+.seh_endproc
+.section .jtreg,"dr"
+.Lregister_table:
+    .long .Lregister_shared-.Lregister_table, .Lregister_va-.Lregister_table
+    .long .Lregister_default-.Lregister_table, .Lregister_shared-.Lregister_table
+.section .drectve
+.ascii " -export:register_switch"
