@@ -3,7 +3,7 @@
     "compiler/src/lift/guarded_call.cpp": "0d1a10cbca33c3c21cedb8c8231f40cebc59afe3c7475d7cad0aa4c2c5dbf731",
     "compiler/src/lift/cfg.cpp": "a903355fb523db33a1f8ac11e2c7ee51d8a0b0b26d5ea69eb07427295297d548",
     "compiler/src/lift/import_preservation.h": "4c7e276b0fd68d9fd6d9b87102f3855a1f8a7123469be8eeb018e9bbb651a792",
-    "tests/unit/recovery.cpp": "f6e329e00022b60e6c79c4419817b78700d75afc3bcee2003335e768ef1c3e39",
+    "tests/unit/recovery.cpp": "39cc628fa0434f35b0319a2334f46474abec20bb0a6df180a207bee86d802241",
     "tests/fixtures/executable-saved-import.s": "7ba39d70f8ca3cf88debe0c89721e9b3c06843ab772644de153e7f0601d359a6",
     "tests/integration/saved_import.py": "381dadb33331c968b75a15bd946ab5f454c9c1908229701ad0493e65837e89e5"
   },

@@ -59,7 +59,8 @@ cmp "$d/omissions.json" build/tmp/rec2b1/omit/result.json
 ```
 
 The runner reads the generated compile flags, contract link line and CTest
-fixture arguments. It compiles the unmodified contract, walk and CFG once
+fixture arguments. Set `BUILD_ROOT` to the parent of `dev` for an isolated
+build. It compiles the unmodified contract, walk and CFG once
 and replaces one exact source fragment per variant. Both consumers of the
 inline effects helper are recompiled for each header change. The explicit
 objects precede the unchanged core archive. All variants use the same

@@ -13,7 +13,9 @@ The reviewed base is `827e96d753a96bbbc25a75735c802431c7b38947` (tree
 `1a8e011a2ca33e5c1f74166d0cd1848b9e563124`). Its implementation child
 `b03f906a72a9ff3a88a61bc03363995ef9c6e0f7` (tree
 `7917673a349a3efe98b76540f3105c47eb43132b`) changes seven compiler
-files and five test files. The draft PR records the
+files and five test files. The test-only follow-up
+`3b7f059c8ee17b8b659736cfe2dbaedc1b993f5c` adjusts one malformed input
+in that same unit suite. The draft PR records the
 immutable head of `codex/a2-rec2b1-saved-import`, fetched GitHub test merge
 and integration tree outside the commit they identify. Check the published
 branch and PR head against that candidate. Preserve the event, base, head,

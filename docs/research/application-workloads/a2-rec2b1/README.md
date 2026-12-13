@@ -1,8 +1,10 @@
 # A2.REC.2b.1 · Stack-saved import recovery
 
 The candidate extends PE-entry register CALL recovery at integrated base
-`827e96d753a96bbbc25a75735c802431c7b38947`. The implementation and maintained
-tests are at `b03f906a72a9ff3a88a61bc03363995ef9c6e0f7`. Independent review
+`827e96d753a96bbbc25a75735c802431c7b38947`. Production code is at
+`b03f906a72a9ff3a88a61bc03363995ef9c6e0f7`. The final test revision
+`3b7f059c8ee17b8b659736cfe2dbaedc1b993f5c` supplies a malformed declaration
+as its underlying byte in a negative unit case. Independent review
 and hosted qualification remain outstanding.
 
 **Release reached the ordinary binder at all 13 saved sites.** Recovery

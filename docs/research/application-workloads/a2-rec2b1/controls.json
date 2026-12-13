@@ -8,9 +8,9 @@
     "test_imports.py": "c9399ad3d09a4e5283e5ceaf02762efaf7820b8a0b9e8f10cde368e2bbf4c9e1",
     "test_executable.py": "7f39a0ffbf6d290d495e8354e31ca3f55ed1cf2e26ce301b67d1cf0486d9e6f3",
     "stricmp_fixture.py": "6644fbe72520379fe0d0edf31786132ee7bc6fa0534868bac2cb492b2b5bdeed",
-    "forge": "a4f6554f831e5370ad6ff58a5be57266a2f8d3df97d2ccf18f322f4ebc8366af",
-    "recovery_contract": "34e1c72821dbb5b8686cfe48d3699fcbba95ef5dd4311455b783bbe1fa569185",
-    "executable_contract": "0842ca6c0b3ae3649c04d991225ad76b83dd9b620ab47b00c88c52989979c8db"
+    "forge": "46f62919d24ac5b00792e24c43b2b0a08a28a0ab87aabbb94904eb36e9d617e0",
+    "recovery_contract": "bb53b79db8ef8f61f48a15fa79748e97d44a05a5486dc83c158578fc54ad061e",
+    "executable_contract": "055fad944af1c8efeb93034679b020c4eda1ffe4b227b25a3f0553386a214b57"
   },
   "executable_contract_bases": [
     "0x140000000",
