@@ -1,10 +1,10 @@
 # Returning-service effects and the legacy comparison
 
 The [runtime contract](../../../runtime-architecture.md#returning-service-effects)
-includes the errno amendment accepted for A2.CRT.1b. The implementation
-declares the effect. Independent review of this declaration against the
-implementation remains a prerequisite to certification. No compiler
-analysis consumes it.
+includes the errno amendment accepted for A2.CRT.1b. A2.CRT.1c accepted
+the implementation and its declaration for managed execution at
+`7c949ee04479f457a87716c8d2975cf1d6be36f3`. Compiler consumption and
+saved-pointer recovery require separate authorization.
 
 ## Accepted architecture
 

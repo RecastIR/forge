@@ -1,6 +1,6 @@
 # Qualification stages
 
-**Stage 1 only was authorized and completed.** The [evidence and replay](stage1/README.md)
+**Stage 1 completed.** The [evidence and replay](stage1/README.md)
 cover the first attempt of one Windows Server 2022 AMD64 job. The
 [isolated workflow](stage1/stage1.yml) is archived for inspection.
 Do not repeat it. Keep the draft unmerged and use `[skip ci]` on
@@ -23,13 +23,15 @@ adopting any expected behavior. Stop on drift, timeout, inconsistent
 locale, unexpected outcome or missing evidence. No automatic fallback to
 Wine, UCRT, reconstructed values or a second attempt.
 
-## Stage 2 · Proposed ordinary PR attempt, unauthorized
+## Stage 2 · Authorized ordinary PR attempt
 
-After independent implementation review and separate authorization,
-propose **one** ordinary `pull_request` attempt using the unchanged
-[workflow](../../../../.github/workflows/ci.yml). Current publication
-must select zero runs. Do not repeat Stage 1, add a native campaign,
-dispatch the mixed-input supplement, rerun A1 or execute qrencode.
+A2.CRT.1c authorized **one** ordinary `pull_request` attempt after
+implementation review. The [campaign record](hosted/README.md) gives its
+disposition and replay instructions. The reviewed
+[workflow](../../../../.github/workflows/ci.yml) defines the launch.
+Evidence publication uses `[skip ci]`. This authorization covers the
+ordinary PR attempt. Stage 1, the mixed-input supplement, fresh A1
+execution, and qrencode execution remain outside its scope.
 
 Require the [native comparisons](implementation.md) **in addition to**
 all existing claims. The [ordinary action](../../../../.github/actions/native-test/action.yml)
