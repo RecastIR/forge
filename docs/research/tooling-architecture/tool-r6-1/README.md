@@ -1,8 +1,20 @@
 # TOOL.R6.1 · Exact Python registration for process tests
 
-**Candidate for independent review.** [Selecting Python](../../../building.md#python-and-conan) · [Original R6 investigation](../tool-r6/interpreter.md) · [Qualification impact](qualification.md) · [Reproduction](replay.md)
+**Accepted for grouped CTest interpreter registration.**
+
+[Selecting Python](../../../building.md#python-and-conan) · [Original R6 investigation](../tool-r6/interpreter.md) · [Qualification impact](qualification.md) · [Reproduction](replay.md)
 
 The common candidate `926f4cf63af4954e0714babbeea0f9800341889c` includes [R6 implementation `7c2784c`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) and acceptance `5061a06ab4d19ac355ed034a204ee886ee0ddeb0`. The acceptance and common candidate share tree `94ffffe8c4139d11cedcac0de01c26eb5952a617`. Refreshed main `02fd39b6a05bc034179c6054aa9e26334de2f6ac` was already an ancestor. No reconciliation change was needed.
+
+## Maintainer acceptance
+
+On December 12, 2026, the maintainer accepted [TOOL.R6.1 at `5f4b7e0113c5ec768c197cf4f1af12dcf8af851d`](https://github.com/RecastIR/forge/commit/5f4b7e0113c5ec768c197cf4f1af12dcf8af851d) in [PR #123](https://github.com/RecastIR/forge/pull/123). Acceptance covers the [nested fixture correction and scoped configure-time check](#changes), reuse of the producer's existing `command_digest()` implementation, and the demonstrated [compatibility results](#local-registration-results) and [negative controls](#sensitivity-and-limitations).
+
+The maintainer accepted the failed-reconfiguration limitation. A failed attempt can leave old CTest files beside a changed cache. **Require successful configuration before execution**, including a successful reconfigure after any failure. Preserve exact lexical command binding and the unchanged, independent runtime checks by the producer and consumer. A successful probe cannot guarantee that the launch environment will stay the same.
+
+The maintainer accepted the [402-path prospective qualification assessment](qualification.md). Preserve all [13 inherited assertion failures and their attribution](qualification.md#regression-attribution), the additional changes in source identity for `tests/CMakeLists.txt` and `tests/integration/test_process_inventory.py`, and all historical qualification records at their original identities. The [integration handoff](qualification.md#toolr7-handoff) requires the probe and its dependencies in the applicable production source closure. Production qualification remains open.
+
+Python and the independent verification owners retain authority. This acceptance authorizes no production Go authority transition, hosted allocation, successor activation or merge into main.
 
 ## Why the original registration failed
 
