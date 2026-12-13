@@ -251,6 +251,15 @@ deliberately. Start new builds in the named subdirectories. Relocating a
 configured cache retains absolute paths to its former location. The nested
 workflows can run alongside the old files.
 
+### Private CTest build roots
+
+Keep developer configurations separate from [managed CTest jobs](research/tooling-architecture/tool-r7/README.md#quarantine-contract).
+Direct CMake and CTest commands in this guide apply to ordinary configurations only.
+A managed reservation excludes ordinary Make, cleanup and evidence writers.
+If `guest-process.active` or `.ctest-unsettled` remains, preserve the entire
+affected build for inspection and choose a fresh root. Never clear the marker
+to retry an interrupted operation. Direct tools can write before project checks.
+
 ## Offline shared-scalar validation
 
 Install the exact **Go 1.27.4** distribution for your host from the

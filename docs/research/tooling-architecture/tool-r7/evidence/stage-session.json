@@ -1,0 +1,1509 @@
+{
+ "admissions": 128,
+ "bootstrap": {
+  "cpu_s": 17.136229,
+  "rss_bytes": 281395200,
+  "wall_ns": 8853959250
+ },
+ "compiler_and_cache_removed": true,
+ "controls": {
+  "fixture_signal": -15,
+  "output": 5,
+  "override_refusal": 70,
+  "pending_worker_signal": -15,
+  "retirement_refusal": 70,
+  "stages": [
+   "debug=success",
+   "dev_oracles=success",
+   "sanitize=success",
+   "sanitize_oracles=success"
+  ],
+  "stderr": 5,
+  "stdout": 5,
+  "summary": 1,
+  "timing": 5,
+  "workers": 2
+ },
+ "corpus": [
+  {
+   "case": "dev",
+   "comparison": "stage parity",
+   "diagnostics": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=success\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n- dev_oracles took Ns (exit 0)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t0\n"
+   },
+   "python": 0,
+   "worker": 0
+  },
+  {
+   "case": "sanitize",
+   "comparison": "stage parity",
+   "diagnostics": "- guest_process process 57.877s (target 75s), managed 32.784s (target 50s), combined 90.661s (target 125s), observed owner span 587.616s, inter-group gap 497.373s, fixture 12.4171s. Forced cleanup excluded.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=sanitize",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/sanitize/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "86bc02bf8016eb17eb1d55ce08c3aa410f84dc66823de31f8d4145ad49efa9d1",
+    "preset": "sanitize",
+    "report_sha256": "7d525ce739ef5962798daf476a1f95007e2b507fd5973b7caffa948ef9ab50bc",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 7.3
+     },
+     {
+      "exit": 0,
+      "seconds": 537.0
+     },
+     {
+      "exit": 0,
+      "seconds": 1245.0
+     }
+    ]
+   },
+   "publication": {
+    "output": "sanitize=success\nsanitize_oracles=success\n",
+    "summary": "- sanitize Debug CMake configure took 7.3s (exit 0)\n- sanitize Debug build took 537.0s (exit 0)\n- sanitize Debug CTest took 1245.0s (exit 0)\n- sanitize took Ns (exit 0)\n- guest_process process 57.877s (target 75s), managed 32.784s (target 50s), combined 90.661s (target 125s), observed owner span 587.616s, inter-group gap 497.373s, fixture 12.4171s. Forced cleanup excluded.\n- sanitize_oracles took Ns (exit 0)\n",
+    "timing": "stage\tseconds\texit_code\nsanitize Debug CMake configure\t7.3\t0\nsanitize Debug build\t537.0\t0\nsanitize Debug CTest\t1245.0\t0\nsanitize\tN\t0\nsanitize_oracles\tN\t0\n"
+   },
+   "python": 0,
+   "worker": 0
+  },
+  {
+   "case": "release",
+   "comparison": "stage parity",
+   "diagnostics": "- guest_process process 24.109s (target 45s), observed owner span 23.898s, inter-group gap 0.000s, fixture 9.51431s. Forced cleanup excluded.\n",
+   "independent_continuation": true,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=release",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/release/required-tests.xml\" -R \"^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+    "preset": "release",
+    "release_filter": "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$",
+    "report_sha256": "4af326444a2a7beb00c729666cb7951d8294d5d38de8459f5a9cfb1890bc026f",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 7.6
+     },
+     {
+      "exit": 0,
+      "seconds": 522.6
+     },
+     {
+      "exit": 0,
+      "seconds": 70.5
+     }
+    ]
+   },
+   "publication": {
+    "output": "release=success\n",
+    "summary": "- release Release CMake configure took 7.6s (exit 0)\n- release Release build took 522.6s (exit 0)\n- release Release CTest took 70.5s (exit 0)\n- guest_process process 24.109s (target 45s), observed owner span 23.898s, inter-group gap 0.000s, fixture 9.51431s. Forced cleanup excluded.\n- release took Ns (exit 0)\n",
+    "timing": "release Release CMake configure\t7.6\t0\nrelease Release build\t522.6\t0\nrelease Release CTest\t70.5\t0\nrelease\tN\t0\n"
+   },
+   "python": 0,
+   "worker": 0
+  },
+  {
+   "case": "timeout",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 14.5194s, guest_process 120.035s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=sanitize",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/sanitize/required-tests.xml\""
+    ],
+    "make_exit": 2,
+    "preflight_sha256": "",
+    "preset": "sanitize",
+    "report_sha256": "5205b9ca368ab5e07bb0c36fd510c14fcc125fd0c5eefe7f1c6f478b6e49e214",
+    "run_id": "48892092174-1-a66d5a486ebdea96298818480818c5423e80acfa",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 8.6
+     },
+     {
+      "exit": 0,
+      "seconds": 659.8
+     },
+     {
+      "exit": 8,
+      "seconds": 1383.0
+     }
+    ]
+   },
+   "publication": {
+    "output": "sanitize=failure\n",
+    "summary": "- sanitize Debug CMake configure took 8.6s (exit 0)\n- sanitize Debug build took 659.8s (exit 0)\n- sanitize Debug CTest took 1383.0s (exit 8)\n- sanitize took Ns (exit 2)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 14.5194s, guest_process 120.035s\n",
+    "timing": "stage\tseconds\texit_code\nsanitize Debug CMake configure\t8.6\t0\nsanitize Debug build\t659.8\t0\nsanitize Debug CTest\t1383.0\t8\nsanitize\tN\t2\n"
+   },
+   "python": 2,
+   "worker": 2
+  },
+  {
+   "case": "make-pass",
+   "comparison": "stage parity",
+   "diagnostics": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 42,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 42)\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t42\n"
+   },
+   "python": 42,
+   "worker": 42
+  },
+  {
+   "case": "make-empty",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"unbound_report\",\"message\":\"no fresh report for this operation\",\"path\":\"$SHADOW/capture/dev/required-tests.xml\"}\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 42,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 42)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t42\n"
+   },
+   "python": 42,
+   "worker": 42
+  },
+  {
+   "case": "make-invalid",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 42,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "e600d1038c8536bfbc29bf6bd85f12cde13ae6213600b2df7f7ce4b9c2541053",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 42)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t42\n"
+   },
+   "python": 42,
+   "worker": 42
+  },
+  {
+   "case": "missing",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"unbound_report\",\"message\":\"no fresh report for this operation\",\"path\":\"$SHADOW/capture/dev/required-tests.xml\"}\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- dev_oracles took Ns (exit 3)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t3\n"
+   },
+   "python": 1,
+   "worker": 3
+  },
+  {
+   "case": "stale",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"unbound_report\",\"message\":\"no fresh report for this operation\",\"path\":\"$SHADOW/capture/dev/required-tests.xml\"}\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- dev_oracles took Ns (exit 3)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t3\n"
+   },
+   "python": 1,
+   "worker": 3
+  },
+  {
+   "case": "postflight",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: missing original configured CTest inventory\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 0,
+   "worker": 1
+  },
+  {
+   "case": "changed-capture",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: changed preflight inventory\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 0,
+   "worker": 1
+  },
+  {
+   "case": "no-capture",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: missing original configured CTest inventory\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "wrong-root",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: configured inventory belongs to another build directory\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build-other",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build-other/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 0,
+   "worker": 1
+  },
+  {
+   "case": "marker",
+   "comparison": "stage parity",
+   "diagnostics": "Unsettled guest process owner. Preserve this build and use a fresh BUILD_ROOT.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "",
+    "summary": "",
+    "timing": ""
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "matched",
+   "comparison": "stage parity",
+   "diagnostics": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\" --timeout 900"
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=success\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n- dev_oracles took Ns (exit 0)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t0\n"
+   },
+   "python": 0,
+   "worker": 0
+  },
+  {
+   "case": "ctest",
+   "comparison": "stage parity",
+   "diagnostics": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 2,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 8,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 8)\n- debug took Ns (exit 2)\n- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t8\ndebug\tN\t2\n"
+   },
+   "python": 2,
+   "worker": 2
+  },
+  {
+   "case": "terminal-preset-False",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+    "preset": "dev",
+    "report_sha256": "aeb37102ce7251092514ec11eb430cf6a0e114f7f3d3c16fc6ab83b9b1b8573b",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "split-stderr",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+    "preset": "dev",
+    "report_sha256": "4e147b96112a047d31cac657518381c0e718aa07bf27f455ff239e5b0d6bd146",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "late-stderr",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+    "preset": "dev",
+    "report_sha256": "1eb70cb36fc2e7dec5a21acdf88bc796d805cc42bd64e3fab6df842de86d7e77",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "lift",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+    "preset": "dev",
+    "report_sha256": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "double-missing",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: workspace_reference, cli. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+    "preset": "dev",
+    "report_sha256": "488b7641116ec29da9d08e951dce9f2679aa757d25c833255a179f59f364cb10",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "fixture",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "4b156948dfbb3e926fe6f3c727b27b6e28652c31d900f5d58e458a24195a9d1d",
+    "preset": "dev",
+    "report_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "dependency",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "071d300d62ba920f8f66dd37d290a05a3dbae491eb686ee4f91a6b91cdd1e623",
+    "preset": "dev",
+    "report_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "alias",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: invalid guest_process group selection or budget\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "2b1f495c57f7d2cc718679c04fd1e0f4a36bce0c1de6993feee0fd4d8c414202",
+    "preset": "dev",
+    "report_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "working-dir",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "97f98ab502bb9a3a3ea3653fa8acf505a682c5e9a5b45afb26b94933e1e2b17c",
+    "preset": "dev",
+    "report_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "foreign-run",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f",
+    "preset": "dev",
+    "report_sha256": "2907f93d3005185a28223d1fdc9ba086ed4546af4743581e3584c6fae970ec88",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "dev-failed-cli",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "21f6a9e7a85d994f83ac61b377e54179e68f8c7d45ae53328b0ecc515480203b",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "dev-failed-backend_lifetime",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "b680c89960e7dd76393a9f8b324fc9575dd68a8589e257faec953b7f02bd8cf3",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "release-make",
+   "comparison": "stage parity",
+   "diagnostics": "",
+   "independent_continuation": true,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=release",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/release/required-tests.xml\" -R \"^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$\""
+    ],
+    "make_exit": 42,
+    "preflight_sha256": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+    "preset": "release",
+    "release_filter": "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$",
+    "report_sha256": "4af326444a2a7beb00c729666cb7951d8294d5d38de8459f5a9cfb1890bc026f",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 7.6
+     },
+     {
+      "exit": 0,
+      "seconds": 522.6
+     },
+     {
+      "exit": 0,
+      "seconds": 70.5
+     }
+    ]
+   },
+   "publication": {
+    "output": "release=failure\n",
+    "summary": "- release Release CMake configure took 7.6s (exit 0)\n- release Release build took 522.6s (exit 0)\n- release Release CTest took 70.5s (exit 0)\n- release took Ns (exit 42)\n",
+    "timing": "release Release CMake configure\t7.6\t0\nrelease Release build\t522.6\t0\nrelease Release CTest\t70.5\t0\nrelease\tN\t42\n"
+   },
+   "python": 1,
+   "worker": 42
+  },
+  {
+   "case": "release-failed-cli",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": true,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=release",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/release/required-tests.xml\" -R \"^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+    "preset": "release",
+    "release_filter": "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$",
+    "report_sha256": "69ad59bf4f71891fdb08c67d6f909b643f93414cd8d48e5523ee10b12ff11367",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 7.6
+     },
+     {
+      "exit": 0,
+      "seconds": 522.6
+     },
+     {
+      "exit": 0,
+      "seconds": 70.5
+     }
+    ]
+   },
+   "publication": {
+    "output": "release=failure\n",
+    "summary": "- release Release CMake configure took 7.6s (exit 0)\n- release Release build took 522.6s (exit 0)\n- release Release CTest took 70.5s (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\n- release took Ns (exit 1)\n",
+    "timing": "release Release CMake configure\t7.6\t0\nrelease Release build\t522.6\t0\nrelease Release CTest\t70.5\t0\nrelease\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "wrong_preset",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+    "preset": "dev",
+    "report_sha256": "73e137cb7fc1672c8ae6add52fc2efa3c032c8f03e94418c035c2e2f37013804",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "late_truncation",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+    "preset": "dev",
+    "report_sha256": "8913d67c09f31eb01321657f81264dfae875913e6100067edf6a936b2f9f4c87",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "split_truncation",
+   "comparison": "stage parity",
+   "diagnostics": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+    "preset": "dev",
+    "report_sha256": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\n- dev_oracles took Ns (exit 1)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t1\n"
+   },
+   "python": 1,
+   "worker": 1
+  },
+  {
+   "case": "over-limit",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "{\"schema_version\":1,\"kind\":\"resource_limit\",\"code\":\"resource_limit\",\"message\":\"testcase occurrences exceed limit of 4096\",\"path\":\"$SHADOW/capture/dev/required-tests.xml\",\"byte_offset\":45059}\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "06f26b77a73dea93fd5227620af7a4dd3cb831ca9e994c76c99ef48a5cdff0dc",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- dev_oracles took Ns (exit 3)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t3\n"
+   },
+   "python": 1,
+   "worker": 3
+  },
+  {
+   "case": "changed-report",
+   "comparison": "typed or stronger binding",
+   "diagnostics": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"report_identity\",\"message\":\"changed completed report\",\"path\":\"$SHADOW/capture/dev/required-tests.xml\"}\n",
+   "independent_continuation": false,
+   "input": {
+    "build_root": "/Users/runner/work/forge/forge/build",
+    "make_args": [
+     "make",
+     "test",
+     "PRESET=dev",
+     "BUILD_TESTING=ON",
+     "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"/Users/runner/work/forge/forge/build/dev/required-tests.xml\""
+    ],
+    "make_exit": 0,
+    "preflight_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "preset": "dev",
+    "report_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c",
+    "steps": [
+     {
+      "exit": 0,
+      "seconds": 12.7
+     },
+     {
+      "exit": 0,
+      "seconds": 557.5
+     },
+     {
+      "exit": 0,
+      "seconds": 614.1
+     }
+    ]
+   },
+   "publication": {
+    "output": "debug=success\ndev_oracles=failure\n",
+    "summary": "- dev Debug CMake configure took 12.7s (exit 0)\n- dev Debug build took 557.5s (exit 0)\n- dev Debug CTest took 614.1s (exit 0)\n- debug took Ns (exit 0)\n- dev_oracles took Ns (exit 3)\n",
+    "timing": "stage\tseconds\texit_code\ndev Debug CMake configure\t12.7\t0\ndev Debug build\t557.5\t0\ndev Debug CTest\t614.1\t0\ndebug\tN\t0\ndev_oracles\tN\t3\n"
+   },
+   "python": 0,
+   "worker": 3
+  }
+ ],
+ "establish": {
+  "cpu_s": 7.311622,
+  "rss_bytes": 137035776,
+  "wall_ns": 4327585458
+ },
+ "receipt_sha256": "3e7ae0ec4840d2a250ab67b41533b1bb7079378d36fe1cce2977ee675d1bd598",
+ "retire": {
+  "cpu_s": 0.010818999999999999,
+  "rss_bytes": 8159232,
+  "wall_ns": 43196709
+ },
+ "revision": "0014d157241911dc6d6cdfbc2c086740317f889f",
+ "summary_failures": 2,
+ "worker": "ce0d8e7eebf4934536f4cdce90a1fb4b83e2158fe6b21d6ffc3c81763d5b5cd7"
+}

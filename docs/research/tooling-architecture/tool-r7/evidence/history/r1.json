@@ -1,0 +1,180 @@
+{
+ "lifecycle": {
+  "no tools on PATH": [
+   0,
+   ""
+  ],
+  "incorrect expected digest": [
+   70,
+   "receipt mismatch"
+  ],
+  "incomplete publication": [
+   70,
+   "receipt mismatch"
+  ],
+  "malformed trusted receipt": [
+   70,
+   "jsontext: unexpected EOF after offset 1"
+  ],
+  "missing artifact": [
+   70,
+   "worker mismatch"
+  ],
+  "substituted executable": [
+   70,
+   "worker mismatch"
+  ],
+  "additional source baseline": [
+   0,
+   ""
+  ],
+  "same size source changed": [
+   70,
+   "changed input: $OUT/tmp/tmprqw1q8lj/inputs/policy.go"
+  ],
+  "new assembly": [
+   70,
+   "input membership changed"
+  ],
+  "deleted source": [
+   70,
+   "input membership changed"
+  ],
+  "alias": [
+   70,
+   "changed input: $OUT/tmp/tmprqw1q8lj/inputs/policy.go"
+  ],
+  "changed Inode": [
+   70,
+   "checkout identity"
+  ],
+  "changed Target": [
+   70,
+   "inapplicable session"
+  ],
+  "changed Version": [
+   70,
+   "inapplicable session"
+  ],
+  "changed revision": [
+   70,
+   "changed input: $HOME/Work/src/github.com/RecastIR/forge/.git/worktrees/forge11/HEAD"
+  ],
+  "writer excluded through exec": true,
+  "writer reacquired after interruption": true
+ },
+ "omissions": {
+  "second_stdout": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "6714a6a3690125261ed4d0b30295dcc463c759377f9cc69a5ccf7532c74cb551",
+   "xml": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "second_stderr": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "4f4de8b29003d7936ef65a65fc8a0487fce985d12068be664224329baa4dc56b",
+   "xml": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "receipt_tail": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "6b76839ccbd0f7e47ebc0a7c92e2db3f16c72d59803b90d6c987e380eaa9d0b1",
+   "xml": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "managed_watchdog": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "998275d9fe12db06452ee5cacca2a242189ab60c2661a797f8d332d543ad2227",
+   "xml": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "overlap": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "16689e9729801f13831c0f719be8def89a7a55d50bf8bd24d0397b314d171a9a",
+   "xml": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "interval": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "f138da49111638b7b81a08a6541da05fbae9eff33185cd9ef1e6847bd430f04b",
+   "xml": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "method": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "51445d438c3e377a4c9226a725af53d9ec4f1945a39fedb7e50400e17fa56517",
+   "xml": "7211aea4710e17ddda9b874658bf46767894f2f5e4665f6bf8ec67d32811b23e",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "terminal": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "52209a7d21df0104d2f76bf343afe814d6657bf862630712a7559bd70a4bf694",
+   "xml": "469808995d8aae2a9abe94d5affd4cffb6c3ec14eadebb3626b25fa8bad537a2",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "artifact": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "942a4220880fcb7c20394ccd32926d12840942648c3e12d133f92aa7c4a971d1",
+   "xml": "d9f512e8b828b0d099ac806f8014a95bee4de5a34252fefc2876fd6964b7575c",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "configured_lock": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "a52152d7685bdfee19bcd7a94be3ff104ee2ef2901bb4de6f4c7c36892573b59",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772"
+  },
+  "fixture": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "3306bdd9871b32fe252e342b5f0ae7b3eb2fe204d18b7d6a5f0a19e63dbba34d",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "9452baa44b4b55f031cef7dcb978df8d63206b43a49b72cf24700319aede76ed"
+  },
+  "wrong_command": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "3e1e6466521f823aba8c617962d6bf25c3db99f04cb13b300b339ab2f9f0a505",
+   "xml": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "split_truncation": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "6373e669637c04944b270d64da524f570b254d8d2248317221879d386a9809d7",
+   "xml": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "nonmandatory_failure": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "7c13d2ec3b9ade367cccccbab691c5b767529d2ea7e03cf09a2a26144e581aa6",
+   "xml": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "nonmandatory_duplicate": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "bc1cc6b6ec9bc64d391999fc8fa4dcd778d2779733600d3ae9e38f12bc79fce8",
+   "xml": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "lift": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "280abc5761780e1f131c821ead36fa7ede341d90bae96db7d36495ae348a6892",
+   "xml": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  }
+ }
+}

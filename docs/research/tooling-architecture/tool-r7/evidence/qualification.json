@@ -1,0 +1,1080 @@
+{
+ "active_count": 134,
+ "count": 1919,
+ "direct": {
+  ".github/actions/native-test/action.yml": [
+   "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+   "5808015a601f8e6d606c6e71a8fe73c9518eab2888317826b82d6db12eb5e735"
+  ],
+  "Makefile": [
+   "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+   "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+  ],
+  "cmake/workflow.py": [
+   "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+   "3b9232ed38b71cf5521b9b7330f2843bb38047fbdfc098773df264bfe43f1b70"
+  ],
+  "tests/CMakeLists.txt": [
+   "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+   "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9"
+  ],
+  "tests/differential/compare_hosts.py": [
+   "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+   "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+  ],
+  "tests/differential/coverage_report.py": [
+   "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+   "b40c64e01a3a1ab72dec970989349272434660a196c5cdac04b4c13abaca673f"
+  ],
+  "tests/differential/differential.py": [
+   "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+   "4db928b838a7f270736f252539cdb8fc65a8ce53324325299f8d752ed75889e2"
+  ],
+  "tests/differential/evidence.py": [
+   "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+   "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+  ],
+  "tests/differential/test_coverage.py": [
+   "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+   "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+  ],
+  "tests/differential/test_native_differential.py": [
+   "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+   "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+  ],
+  "tests/integration/lift_inventory.py": [
+   "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+   "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+  ],
+  "tests/integration/test_process_inventory.py": [
+   "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+   "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+  ],
+  "tools/host_evidence.py": [
+   "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+   "43a831cee0836c440dd68c4e46d485e9c846f90d4607fe73d65918ed893b5cf2"
+  ],
+  "tools/native_oracles.py": [
+   "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+   "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+  ],
+  "tools/qualify-native-ctest.py": [
+   "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+   "ec107783fd7f033e75930316bf3b75a7da82d24fcadf7fd48b3a4a62ec73b99f"
+  ],
+  "tools/test-forge.sh": [
+   "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+   "04eccf6d46a19be3c5b8ab0c5ff434143c381306b8e5bd77274a9188b45403a4"
+  ]
+ },
+ "form_links": 36,
+ "groups": [
+  {
+   "contracts": [
+    "ordinary.arithmetic.flag_add.ci6c1.v1",
+    "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+    "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+    "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+    "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+    "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+    "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+    "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+    "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+    "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+    "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+    "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+    "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+    "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+    "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+    "ordinary.arithmetic.sequence_join.ci6c1.v1",
+    "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+    "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+    "ordinary.arithmetic.shift_dword.ci6c1.v1"
+   ],
+   "direct": [
+    ".github/actions/native-test/action.yml",
+    "Makefile",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt",
+    "tests/differential/compare_hosts.py",
+    "tests/differential/coverage_report.py",
+    "tests/differential/differential.py",
+    "tests/differential/evidence.py",
+    "tests/differential/test_coverage.py",
+    "tests/differential/test_native_differential.py",
+    "tests/integration/lift_inventory.py",
+    "tests/integration/test_process_inventory.py",
+    "tools/host_evidence.py",
+    "tools/native_oracles.py",
+    "tools/qualify-native-ctest.py",
+    "tools/test-forge.sh"
+   ]
+  },
+  {
+   "contracts": [
+    "managed.crossing-rejection.ci6c1.v1",
+    "managed.exact-width.ci6c1.v1",
+    "managed.memory-and32mi.ci6c1.v1",
+    "managed.memory-cmp32mi.ci6c1.v1",
+    "managed.memory-cmp32mr.ci6c1.v1",
+    "managed.memory-cmp64mi32.ci6c1.v1",
+    "managed.memory-or32rm.ci6c1.v1",
+    "managed.prior-store.ci6c1.v1",
+    "managed.rep-progress.ci6c1.v1",
+    "managed.scalar-faults.ci6c1.v1"
+   ],
+   "direct": [
+    ".github/actions/native-test/action.yml",
+    "Makefile",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt",
+    "tests/differential/compare_hosts.py",
+    "tests/differential/coverage_report.py",
+    "tests/differential/test_coverage.py",
+    "tests/integration/lift_inventory.py",
+    "tests/integration/test_process_inventory.py",
+    "tools/host_evidence.py",
+    "tools/native_oracles.py",
+    "tools/qualify-native-ctest.py",
+    "tools/test-forge.sh"
+   ]
+  }
+ ],
+ "guard": {
+  "application_sha256": "04843d7cb03d2ef18b79ea868330efd57854d5bcbaa793d14b4f88ef3553573e",
+  "entries": 2064,
+  "files": 1800,
+  "sha256": "0ecfd713611f516f9ae549c41076e3267ac05a4e549522f64d8c7dbe8bda515d"
+ },
+ "historical": {
+  "changes_requiring_review": [],
+  "contracts": {
+   "changed": 29
+  },
+  "forms": {
+   "stale": 31,
+   "unknown": 1
+  },
+  "mode": "historical-and-current",
+  "pilot": "validated",
+  "validation_failures": []
+ },
+ "incoming": {
+  "compiler/src/lift/jump_table.cpp": [
+   "a9490c721b1ab1c4a7b4ed06cd081f9e27f3f2f5c8b526cf78d43795b1544779",
+   "f0e0de3e4401eb8b645f9d32e1fdb43104f9351309c6a92a8cc63d6884e47b70"
+  ],
+  "tests/fixtures/jump.s": [
+   "2ee8b7b933e0f844a28a38c018bdef35901570694a55834276a2f735105fb27a",
+   "290769a40c2b2ec9824983ade4af4697d1bb79e3b9000f8e57fa467eff1635b7"
+  ],
+  "tests/integration/test_jump.py": [
+   "db4927b2d3b1cea66e722affbe77d34271afd8e35c5783b5edbf7f22f801687f",
+   "cdb14b71d51770d207e4f2e0510547be402fdb412740f601a42b365678d2ca30"
+  ],
+  "tests/unit/recovery.cpp": [
+   "81faceaa3945459a6532c1a2a933788564074eafd634152e19b9295c4ef3cbae",
+   "0fb9717b28cb41b4dc84c069db800a949e2aa97c9da4c53ed858df51aed43b53"
+  ]
+ },
+ "inherited": "docs/research/tooling-architecture/tool-r6-1/evidence/qualification.json",
+ "new_direct": [
+  ".github/actions/native-test/action.yml",
+  "cmake/workflow.py",
+  "tests/differential/compare_hosts.py",
+  "tests/differential/coverage_report.py",
+  "tests/differential/differential.py",
+  "tests/differential/evidence.py",
+  "tests/differential/test_native_differential.py",
+  "tools/host_evidence.py",
+  "tools/qualify-native-ctest.py",
+  "tools/test-forge.sh"
+ ],
+ "outside_guard": {
+  "docs/research/tooling-architecture/junit-corpus/replay.py": "885bf9ed4825ef4065d8cc771df562a4b1451b33ffd2340d48bc8a3fc7cdc0f9",
+  "docs/research/tooling-architecture/junit-integration/adapter.py": "7441e7fd4a497e3371c46d4236ffe49198de59f5ad193d5ad07baa7c38139394",
+  "docs/research/tooling-architecture/junit-integration/bench.py": "b085a9abc58f1af983fab722d9ceea454a6028a57c7306c067112fac1a5fbd0d",
+  "docs/research/tooling-architecture/junit-integration/build_check.py": "2e708e966d3736030fd9aff85985d8501d6e88e0dd6d0b6cdc314d1d863e7cfd",
+  "docs/research/tooling-architecture/junit-integration/builds.go": "47837262df639a811fbfc32805038966dcfc52166506bdef9e17359f2828fc4f",
+  "docs/research/tooling-architecture/junit-integration/current.json": "bf146978460237cbd2819730daf81b3de8073611e20206703b9cebf4d2cae4ab",
+  "docs/research/tooling-architecture/junit-integration/current.py": "9fcbf0eb0d8236775115d46e25bf7d623cf0b3d5156c38b92f3f21a78c7bd963",
+  "docs/research/tooling-architecture/junit-integration/measure_boundary.py": "f6ee8bb98efa9deb31446fd8f5c8824bc2d1fea5cc0e58c81dffff0f81f189a1",
+  "docs/research/tooling-architecture/junit-integration/measure_provisioning.py": "1ee3d085a10367b44d8b6d1f74fb5ee6822ec584c7cab5482afd6ebfd69af1e0",
+  "docs/research/tooling-architecture/junit-integration/profile_use.py": "fd6ab09562fc0f1f4f1c08e9bcb7eca9c0895461564a23eeaf3d6b7d0650978a",
+  "docs/research/tooling-architecture/junit-integration/proposal.py": "78d43786647a62890a1b1b449f2f1c6f486ed53c32f2d11f0e5b8bf073afb984",
+  "docs/research/tooling-architecture/junit-integration/reports.py": "e7ee37c95962c9fc223fcdc91741b000748b776890e81ae4239d0faf35051881",
+  "docs/research/tooling-architecture/junit-integration/test_probe.py": "4a984df58246afbc0094f9e47541e7f9d5269dfe0b5c61b18933c084dd06e684",
+  "docs/research/tooling-architecture/junit-policy/compare.py": "2ec8981c49b19e48a16051977cd4d2f522c7460e307747801344ca5dfc5323bd",
+  "docs/research/tooling-architecture/junit-policy/controls.py": "ae72021fc69db1259fb7498bb25047f16b7666ee84a7ff121426152d4c1e355f",
+  "docs/research/tooling-architecture/junit-policy/footprint.py": "ad987b9ffbbcb319338f7596a0ee7baed7dd1a65562b3710a0e596517471578e",
+  "docs/research/tooling-architecture/junit-policy/inventory_controls.py": "886f8ddbf0760c72250b5b3fa31498e026938b819f238e05bb3e25b7d3ae4e60",
+  "docs/research/tooling-architecture/junit-policy/mutations.py": "e3e713d9d82c1bc195ed05ab4aa47f40855ac86c82e7dd3e74609271f2295c53",
+  "docs/research/tooling-architecture/junit-policy/resources.py": "95a46ff6ce4cf06876f956e4b7a62ee02cab4f156b28bf839bb4e274e2022446",
+  "docs/research/tooling-architecture/junit-policy/selection_checks.py": "dbde0a87cb9406cb010b55412423142f7ba83d6a01c6b58e08cac73267a9e8a9",
+  "docs/research/tooling-architecture/junit-policy/selections.py": "22ce334720d3b0faaa7f9d690d2415a116acc815a351ce7c55a4cc44483d2f93",
+  "docs/research/tooling-architecture/junit-reader/applicability.py": "c44ab8a325fcd336c9ecff00405b90612c03eff895e839952d07786b3cc8cae4",
+  "docs/research/tooling-architecture/junit-reader/measure.py": "fd8b79861daa09da4931219e635d5d935bf6f49081ea92d9ed9e9d67161d916a",
+  "docs/research/tooling-architecture/junit-reader/reference_facts.py": "3086462af9284703ab47fd2f273cc1e843764468f8b13d369b593400f769fc59",
+  "docs/research/tooling-architecture/junit-reader/validate.py": "2c671eef65cf6299131f7009dfb4c999d44ab2f90cf59c6231cc1cc06f616b25",
+  "docs/research/tooling-architecture/tool-r1/baseline.py": "9587776ee4afa116b4c58557813c02b09e3f21b7fdb5d4dad53a3a9b7ecbf490",
+  "docs/research/tooling-architecture/tool-r1/build.py": "4fa8f618c100f73f6d6359929ccc562ee28edbf422e70c6d9d4bdf1b425f82fd",
+  "docs/research/tooling-architecture/tool-r1/builds.py": "011bb9640730ae1eb429ad44d0e7bcf5e7d26dfaba8e9649d5f9a5e085e705cf",
+  "docs/research/tooling-architecture/tool-r1/campaign.py": "2b61dfee4b1316855d09ab9a91b3606ab50e6487773de7f63c4e862dd0e127e1",
+  "docs/research/tooling-architecture/tool-r1/check.py": "f40ff96a7941cc75b8aafe8d21d1cdb6ba441c96a034ecb2218a95c40fbe5f13",
+  "docs/research/tooling-architecture/tool-r1/compact.py": "fdecd4c5d56bddd4bfc79ce30e0b87303bbcb3a31b2f31b04419fcc1d08b1071",
+  "docs/research/tooling-architecture/tool-r1/controls.py": "9f1a5f3963e54a0325b21782ae72665796356c7627515d4ea8ad8c633cfa742a",
+  "docs/research/tooling-architecture/tool-r1/gate/admission_test.go": "88a1e3af0aa96982a020cb5d5e061b06cc4a26ec40a255a7429e86c37e61a328",
+  "docs/research/tooling-architecture/tool-r1/gate/admit.go": "e10380664f6bdb34533563251fcaa1be1c6b9532bf84244d691bdf9fc072c4b1",
+  "docs/research/tooling-architecture/tool-r1/gate/config.go": "a651a0ec60bf36698dd40d6d4263562eb939c48775b20a0e27c74dc8f1755466",
+  "docs/research/tooling-architecture/tool-r1/gate/process.go": "86c84671f2c1e1252f364104060ac29b9ebee0e5afd34fe0a52173c39dfa5e6e",
+  "docs/research/tooling-architecture/tool-r1/inprocess.py": "8d1f5005a0737cc389e09a093ccd308eafaa7dd4f5f44dfe5d27c33f57de3f26",
+  "docs/research/tooling-architecture/tool-r1/inputs.py": "b8fd61986d0730d6f7346d4ee3168efc3eedd171ca7abaf68ac9e51a37131b2f",
+  "docs/research/tooling-architecture/tool-r1/inventory.py": "607831bfe41308aa8031b29e67745ec59137b62441b97d30c9780c33f91d6011",
+  "docs/research/tooling-architecture/tool-r1/repeat.py": "e32d6ce1e7b6a340a799e3571baae6676eafb8e2438fcd857e14f3a7ab52cc3a",
+  "docs/research/tooling-architecture/tool-r1/session/go.mod": "b6a1d4aa24a00885b1f58493ea887580cc15f12c9e7cd54304279867c586236b",
+  "docs/research/tooling-architecture/tool-r1/session/main.go": "fc4b2260334f654091a1e34433c3e4104707caa081fea4b906ea037f81681033",
+  "docs/research/tooling-architecture/tool-r1/stage.py": "6a870601b3598d188ece9fe26040265be944eff7f43f47f8cccdcac0762a8370",
+  "docs/research/tooling-architecture/tool-r1/summarize.py": "22dcb6938b7351944b5e04c9655e7b5e7d3a15328704dcf3d6b85b35608b26c0",
+  "docs/research/tooling-architecture/tool-r1/validation.py": "7a2b3f50f657d225ba9d09c4c51aa7c0b79ab4dfbfd29cfcad5db3530e00b9a9",
+  "docs/research/tooling-architecture/tool-r1/xml/adapters/facts.go": "8e89246b20ff1afe024958471c2b5b037d362e03b1116ee90c2486f9e5671046",
+  "docs/research/tooling-architecture/tool-r1/xml/adapters/helium.go": "9644f5a71696e0248aeeefdbcce11e11117e5be41be0a7cdfeddd7d682e7ffce",
+  "docs/research/tooling-architecture/tool-r1/xml/adapters/stdlib.go": "0c4ac63c71f1de8d3ee67e8c4f58abacd1a9182191915daf83293a5089376565",
+  "docs/research/tooling-architecture/tool-r1/xml/adapters/xmltext.go": "b7d549722fbc7c2746a266188e4a40656be02d58cce525be361f20803a7bf3ff",
+  "docs/research/tooling-architecture/tool-r1/xml/experiment.py": "6bff0fb5267ce471871c47c05dd8ded0cc00769c152e079abcad2a38c0536bab",
+  "docs/research/tooling-architecture/tool-r1/xml/go.mod": "d9608eaed9539d8b9e9d5ebf6b4c38f69664134839a47c14438bd75e89174c1a",
+  "docs/research/tooling-architecture/tool-r1/xml/go.sum": "6f7b1436b3d1830f85b1567ca35987e1cb6fee947f840a57aaa4090c33ae5901",
+  "docs/research/tooling-architecture/tool-r1/xml/legacy.py": "bcb8748cc71f4d620f679fe445fe38d32b21050b834042dde085951722f27d13",
+  "docs/research/tooling-architecture/tool-r1/xml/rss.go": "bad847f2b353adaf8330c2dec15bcfeb86995da05d138e137c4b8962362bd105",
+  "docs/research/tooling-architecture/tool-r1/xml/screen.go": "d97e1ed984f8337024f0b14a9475821e73c36afea708bd5230b5c058d865a2e2",
+  "docs/research/tooling-architecture/tool-r1/xml/supplement.py": "cd9c1d2ec29bc7461698f5afada200c52db77f189fad3aa2aa652b1c31f54584",
+  "docs/research/tooling-architecture/tool-r1/xml/testdata/legacy_test.go": "aa7d40b9a221a9c10e81cf98fad46fac50352fc3572f560cacd1c4def52bb38c",
+  "docs/research/tooling-architecture/tool-r1/xml/testdata/profile_test.go": "13603e3ef1e8fea8562141f5905be89a42f794aa1afef68b9c08e424aa4ef23a",
+  "docs/research/tooling-architecture/tool-r1/xml/testdata/streams_test.go": "95496bf52ee94a3cfad58a382dec3bacef63ab9c72cd6240b418b9906143a76b",
+  "docs/research/tooling-architecture/tool-r2/diagnostics.py": "7aa4041ad4d3c2ed3c5b068d98405277455bf81473d78e7e232a17b183627bd3",
+  "docs/research/tooling-architecture/tool-r2/historical.py": "53f95d6ceaf419d96f25508e4cfaeae2468e0c4f33a5928fe74b2566b0716d0d",
+  "docs/research/tooling-architecture/tool-r2/impact.py": "c16ad6aac696749f36564b64562e49abf102d6305f7b843ede230884c9ff5ff6",
+  "docs/research/tooling-architecture/tool-r2/inputs_test.py": "559b822e0ffdd2b0452ecc93be8c0832101285fe0e41c0ef31814c0a0bd6a6d4",
+  "docs/research/tooling-architecture/tool-r2/lab.py": "1cd89797701d82769fc9d3e1e95a1730042e35624ccea4ce4fbe1bad120a5ee8",
+  "docs/research/tooling-architecture/tool-r2/measure.py": "9c26afcce4e52efd4d987d2d03ffeb860d3d5add1cd7e12c316139e6a3f53bf4",
+  "docs/research/tooling-architecture/tool-r2/name_profile.py": "b3d1a751e11bad671d17c6173765a278c9065172acae8cf1524b188363189858",
+  "docs/research/tooling-architecture/tool-r2/offline.py": "d5ab1a91a2a57e88739fb0641c45736856f85ed80fd04abaa89b6da5fd3eff3e",
+  "docs/research/tooling-architecture/tool-r2/omissions.py": "9b3d95b0f2282eb917f4ba085307bc5b973b6be6172982f8447b5b0293eae3f0",
+  "docs/research/tooling-architecture/tool-r2/stress.py": "6a6aed63d1b5fa8973af808b4965a34e935187e1bbc36f650fa18e1ffbae829d",
+  "docs/research/tooling-architecture/tool-r2/testdata/ordered_test.go": "bce333d0f42dbec1b4f2cfdd515f544fe89cc40a67df35f07e7760c0b3f06cb0",
+  "docs/research/tooling-architecture/tool-r2/testdata/sample_test.go": "3cb6b3fd13df383af5513483a20916f7b7cd5f891d5bc3bc46df62ff20f50856",
+  "docs/research/tooling-architecture/tool-r2/testdata/stress.go": "4356daaca22d4ac3e7de114a48eaf89be98144301d0c9ab5cb7c48ad40c184df",
+  "docs/research/tooling-architecture/tool-r3/assess.py": "a8167ebd71e356412869cc2e4ea3750d2eca1e59039d17cb55029d7be8007f0b",
+  "docs/research/tooling-architecture/tool-r3/calls.py": "578441e631fd78f0d0843ee614ee7137af0dd0067382b8820552acfee7638ff9",
+  "docs/research/tooling-architecture/tool-r3/controls.py": "3bc766ea91c96710b24d03c5d7498f3cad0291b2cb5f2eb6f7918c61a20537ef",
+  "docs/research/tooling-architecture/tool-r3/measure.py": "a666f293ab4b471f9d74362219594fb49faf61c5c810f1f77efb230e18810772",
+  "docs/research/tooling-architecture/tool-r4/assess.py": "b8bef75ad22251c5c481d92a5ec4f4cbbd35c5c3461e984469f8c31d5a42df9c",
+  "docs/research/tooling-architecture/tool-r4/campaign.py": "c4c9243c63f86d3029b20b072a7bde0e61c39fdbf939343aa97f06cbb91e655f",
+  "docs/research/tooling-architecture/tool-r4/corpus.py": "67c1723c040c9513d89f9f96899745f610cdd1fd63b1c805b964f5b7cdee22f4",
+  "docs/research/tooling-architecture/tool-r4/deny.py": "badf6d021c493c1af1a2e66f5dadc4129a1c961e6f566e9b2db079f4fe0da388",
+  "docs/research/tooling-architecture/tool-r4/history.py": "e0684be80614e68bce19a27373c52108319a7dff823a699b882f0f625ec4442e",
+  "docs/research/tooling-architecture/tool-r4/lifecycle.py": "ab9b4d5ff57d95f9428d3de67696ab51f1c233d9780c4c775529a10866332104",
+  "docs/research/tooling-architecture/tool-r4/offline.py": "ebf3320c3579a11b041d23412ea84740647e5f3111215eef3741ec128c56e217",
+  "docs/research/tooling-architecture/tool-r4/omissions.py": "84711c035731420c67f7cd92beab3b7c7c2424c7952a5f67e978dea17388ca36",
+  "docs/research/tooling-architecture/tool-r4/resource_omissions.py": "ad4fdeac16efa9c83081d34d940cf113b9716da21dd4d363106dd582f938d6d1",
+  "docs/research/tooling-architecture/tool-r4/resource_probe.go": "0dfb07ff0bc0ee0be87feb3c63c31b40cdd5ca0dc5db2b6543c780f9eb4f61e6",
+  "docs/research/tooling-architecture/tool-r4/resources.py": "ee8e26833a76fe5d317a96ca9fbb40c5d43b7e242d4900a83a6d4c2b27e6541e",
+  "docs/research/tooling-architecture/tool-r5/assessment.py": "942bcdbcc0f77d1cd2c19852a3d260beff9ea4ca81ff0f18db469f04e70e040e",
+  "docs/research/tooling-architecture/tool-r5/environment.py": "e205bb1d58eb8568b6824b37b3f334bca8032e70dd5b1f8979b909783bd96fa1",
+  "docs/research/tooling-architecture/tool-r5/measure.py": "7a4f110461e91d613bbb5a7a141f3d396c180d4e5be5f9d2c9467265f3776885",
+  "docs/research/tooling-architecture/tool-r5/omit.py": "b308628e23cfc6bbc7dd3fd55514e659d25c50042d5cd777c4a8297991f1de13",
+  "docs/research/tooling-architecture/tool-r5/preflight.py": "9a0f4150068139ae745a4fb657e4c5e502d2d6fd49f68b80645bd5864bb27fa9",
+  "docs/research/tooling-architecture/tool-r5/session.py": "4ffd7b17a4060b77329e4f2f3ea7cb9ad9f1fdcc978a04ce10f561f5ae12cfaf",
+  "docs/research/tooling-architecture/tool-r5/stages.py": "354695809ec1ff09fd343f764dd30dfd5b3812f37c68d2523d45c681167c76a9",
+  "docs/research/tooling-architecture/tool-r6-1/assessment.py": "4fa943bd3dbab327e2c51b572951efde6d0fff48194c09336298a1cf49278148",
+  "docs/research/tooling-architecture/tool-r6-1/registration.py": "2160f24001fd86acd54fa344ab70e7ba2d53e4a6310727f1abfd3c25416c1dad",
+  "docs/research/tooling-architecture/tool-r6/assessment.py": "5d261426941a192a8c8b72b48f08b5bae8db187c5f1ceb00dd7f91fc2e3e2ef8",
+  "docs/research/tooling-architecture/tool-r6/boundaries.py": "a93cb1f04c53966e85d929ccb34779b1fc8e237bf5b43e1b8459186959338309",
+  "docs/research/tooling-architecture/tool-r6/controls.py": "edfbfea8ba316d9e30bb951ca74493953971c7f1477731c5934e1c79d3691c81",
+  "docs/research/tooling-architecture/tool-r6/fixtures.py": "9c0939189a85c6ab879de6af171c5df928f055bd0fbf179215801adf4d3c3125",
+  "docs/research/tooling-architecture/tool-r6/interpreter.py": "1d22f4487bc79708f55dcb16f354e23f21a3d02c522bcd534cf6c04113ca0b7f",
+  "docs/research/tooling-architecture/tool-r6/lab.py": "1cdfc9d5066678b5eb0bf8ca56056be8e6500249f474e4a9519cf0c972ead8d8",
+  "docs/research/tooling-architecture/tool-r6/live_corpus.py": "828fce17d7e3555b774f71bcf0013827e14f9c2a72f892845f5135a8895a7687",
+  "docs/research/tooling-architecture/tool-r6/measure.py": "3cbffa0923ecc375f42128c7547ddb5de452a397dd30b11ce1db85766c9b60b9",
+  "docs/research/tooling-architecture/tool-r6/replay.sh": "8cd65d6c7044da26f3a4a663460bc58ff8be3847f2c84c297da89719d7a928e3",
+  "docs/research/tooling-architecture/tool-r7/assessment.py": "2707f9322f224b3e80c954e59be4b629f3eee57a8b7ec063db31e5357b42a711",
+  "docs/research/tooling-architecture/tool-r7/build_inputs.py": "f1a9f9a67f68037ba5c8172b9c19aad5a48133dff08188044874e5401d903cd9",
+  "docs/research/tooling-architecture/tool-r7/checks.sh": "2bbd157be11a4f65d9bd319ac82bd83cdc00544b0f6d7fdac799b3dfcc7bef7e",
+  "docs/research/tooling-architecture/tool-r7/costs.py": "5e2bf7fe74de216c130f8d4fdf0a335d90ea2475aeaa321a4a11044c701b2d7d",
+  "docs/research/tooling-architecture/tool-r7/descriptors.py": "07ab1cd1167bc52a6d0c2738d50de83c092b4503543addf31038065abb812b44",
+  "docs/research/tooling-architecture/tool-r7/graph_test.go": "cf5cf3fab78bdde14dafca5787f5925218a2bd60412c43e140a98a4da202e615",
+  "docs/research/tooling-architecture/tool-r7/historical.sh": "80c112730f91223fb68c59a7b446415b0ee549c7fdccbe85a5d8a20bde028b53",
+  "docs/research/tooling-architecture/tool-r7/interpreter.py": "95529acb288c76089eed37458305555d9a6b97dbfb339c4c4e53065247314541",
+  "docs/research/tooling-architecture/tool-r7/lab.py": "3a633c489599f2ad61361586ce8631b59e260596a1e83f44e0b664376bbd2932",
+  "docs/research/tooling-architecture/tool-r7/omissions.py": "9cc787a222bc9ef5216097c7eb439e1e2ae400c3afa33f0b46629297468ac973",
+  "docs/research/tooling-architecture/tool-r7/records.py": "64bb4d31d45f0579ca2c90d09cb88db1532ac9ae27a36bd2f71a18c25fb5b1e4",
+  "docs/research/tooling-architecture/tool-r7/registration.py": "e1f9fee1552a6c34bcf3c40ab0c194d499e8457ec045f6de7c04c38ee4887d56",
+  "docs/research/tooling-architecture/tool-r7/replay.py": "08216e60eadc3214777f080a271845a929b4df827a9e409325bd43da4d532083",
+  "docs/research/tooling-architecture/tool-r7/reuse.py": "aa45b024cb1409f9e760b525876b73714c2e2ea8ad115ffd725649431022285a"
+ },
+ "owners": {
+  "LEGACY_SOURCE_PATHS": {
+   "from_main": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [],
+   "r7": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 19,
+     "sha256": "d6073ad489f0a7a47ec8c3fad30cca9e1735a0eb635ae5b83ecddeb246f4868d"
+    },
+    "main": {
+     "count": 19,
+     "sha256": "41b74287fdf7e96067a315680be53fa56621e6955111c779b7153e26a60ba480"
+    },
+    "r7": {
+     "count": 19,
+     "sha256": "f07a1f53828a9c2dc64e88353c41fd952c9a659a3d4558f2d0b352db0020f819"
+    },
+    "reconciled": {
+     "count": 19,
+     "sha256": "d6073ad489f0a7a47ec8c3fad30cca9e1735a0eb635ae5b83ecddeb246f4868d"
+    }
+   }
+  },
+  "PRE_EXEC_SOURCE_PATHS": {
+   "from_main": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [],
+   "r7": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 30,
+     "sha256": "c0e793966feec90c21bfdb2a9c1dc2a304d599750070aaaaba1788e083701ef0"
+    },
+    "main": {
+     "count": 30,
+     "sha256": "a79a0bdd1ce28d532c265a03bb3256996646105494c880062e362a949503fd09"
+    },
+    "r7": {
+     "count": 30,
+     "sha256": "fad0ddc3972072fb066a28cb8c6f1d090369755b5d060a13d9cd82d46e4b6744"
+    },
+    "reconciled": {
+     "count": 30,
+     "sha256": "c0e793966feec90c21bfdb2a9c1dc2a304d599750070aaaaba1788e083701ef0"
+    }
+   }
+  },
+  "PRE_HOST_SOURCE_PATHS": {
+   "from_main": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [],
+   "r7": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 26,
+     "sha256": "c8d37f7c870296c9f13ae89bcd86071fd65efbc68503a2ff37d42e577488d87d"
+    },
+    "main": {
+     "count": 26,
+     "sha256": "ac05e523c9edd09669182cd0237d81904d106ea0f1ecb642f3414d22bf286a09"
+    },
+    "r7": {
+     "count": 26,
+     "sha256": "01bcac494d48576542cc22759f095ed6b26998c502790ec77b3e9a41ae28c566"
+    },
+    "reconciled": {
+     "count": 26,
+     "sha256": "c8d37f7c870296c9f13ae89bcd86071fd65efbc68503a2ff37d42e577488d87d"
+    }
+   }
+  },
+  "PRE_SPLIT_SOURCE_PATHS": {
+   "from_main": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [],
+   "r7": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 31,
+     "sha256": "3db4c1bd5712c3d4b37e63c2512996eabb2efa743d2348fe8e0e24c3320c4ffb"
+    },
+    "main": {
+     "count": 31,
+     "sha256": "26d6e8804e6449f0289174233a4031a09a1227814f69cd63d2a6aaee8dad6c9d"
+    },
+    "r7": {
+     "count": 31,
+     "sha256": "e9840e314cdc048c755f121be044139fd2323619fbb0d67d4fbf9dc89308dea2"
+    },
+    "reconciled": {
+     "count": 31,
+     "sha256": "3db4c1bd5712c3d4b37e63c2512996eabb2efa743d2348fe8e0e24c3320c4ffb"
+    }
+   }
+  },
+  "SOURCE_PATHS": {
+   "from_main": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [],
+   "r7": [
+    ".github/actions/native-test/action.yml",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 34,
+     "sha256": "109ee6220710027b7f14a5b2603f9d116e8f15afe1589d7134fc607fbff6a0b9"
+    },
+    "main": {
+     "count": 34,
+     "sha256": "b2a08e14227ed7253fb2a00b3b885eb445f837fe6789576c1c430c491c3ad583"
+    },
+    "r7": {
+     "count": 34,
+     "sha256": "e622555c620c8893f63babf06565e584a2921a3b94aa23b9d907459561fd75d7"
+    },
+    "reconciled": {
+     "count": 34,
+     "sha256": "109ee6220710027b7f14a5b2603f9d116e8f15afe1589d7134fc607fbff6a0b9"
+    }
+   }
+  },
+  "block-recovery": {
+   "from_main": [
+    "tools/go.mod"
+   ],
+   "incoming": [],
+   "r7": [],
+   "revisions": {
+    "base": {
+     "count": 21,
+     "sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b"
+    },
+    "main": {
+     "count": 21,
+     "sha256": "b14b8bd5dcaf402729d2984dc253eef9f43a99b5b773604c5d05997dcd9d6221"
+    },
+    "r7": {
+     "count": 21,
+     "sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b"
+    },
+    "reconciled": {
+     "count": 21,
+     "sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b"
+    }
+   }
+  },
+  "compilation-units": {
+   "from_main": [
+    "tools/go.mod"
+   ],
+   "incoming": [],
+   "r7": [],
+   "revisions": {
+    "base": {
+     "count": 20,
+     "sha256": "fe6e70e103e8ac44c85801e8bc8a8dacb3b0e35f9c7317adc8efebddb85124db"
+    },
+    "main": {
+     "count": 20,
+     "sha256": "6680089e4922157b3c3c4b9e8e5a6ebfea6c0eb6e064b248ac960e059c4f75d4"
+    },
+    "r7": {
+     "count": 20,
+     "sha256": "fe6e70e103e8ac44c85801e8bc8a8dacb3b0e35f9c7317adc8efebddb85124db"
+    },
+    "reconciled": {
+     "count": 20,
+     "sha256": "fe6e70e103e8ac44c85801e8bc8a8dacb3b0e35f9c7317adc8efebddb85124db"
+    }
+   }
+  },
+  "docs/research/compilation-backend-lifetimes/capture_contract.py": {
+   "from_main": [
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [
+    "compiler/src/lift/jump_table.cpp"
+   ],
+   "r7": [
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 147,
+     "sha256": "d8fc5d9cbf6c585879f09e991beb2f931b93cd73acfd639458e9b43d81556a16"
+    },
+    "main": {
+     "count": 147,
+     "sha256": "99bf28eaf0e00045a7b17c0fd4650e772f04a59e68e0c67dd7b82cb3d5460dd2"
+    },
+    "r7": {
+     "count": 149,
+     "sha256": "a755a15b1d7b25530e46e611660f527ecdef2243f186d714013fea62b2a8ca19"
+    },
+    "reconciled": {
+     "count": 147,
+     "sha256": "eb1541104dcfb5712a5ea0f916f59561d218eb2a84cf67978dc173c5e84d0515"
+    }
+   }
+  },
+  "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": {
+   "from_main": [
+    "Makefile",
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [
+    "compiler/src/lift/jump_table.cpp"
+   ],
+   "r7": [
+    "Makefile",
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 222,
+     "sha256": "93b18182fe70c79f65476588890bfb2692f278a127d529e1d788fcba19f31dc8"
+    },
+    "main": {
+     "count": 222,
+     "sha256": "e6afe1348b27828be95f656114d0a55ad650f080c5c8c83c062f0afa9aef20da"
+    },
+    "r7": {
+     "count": 224,
+     "sha256": "1cbb59b8b46bae6c0847e5fb2ac8372cb351a29938c24411499462203ef28167"
+    },
+    "reconciled": {
+     "count": 222,
+     "sha256": "6f082a4ad61fe4bf09b0bd8e973a1246c6f398fb746a93c557ecb57c2d23d008"
+    }
+   }
+  },
+  "native_differential": {
+   "from_main": [
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [],
+   "r7": [
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 102,
+     "sha256": "19bcdb48a6af9ab353405651cc6bcf80d67007fd88aae13b60b2b7e6d9514c2e"
+    },
+    "main": {
+     "count": 102,
+     "sha256": "1e109fcc288b5c454f67fef02da3a5b85302994b543facdacd528b5fff0e1aca"
+    },
+    "r7": {
+     "count": 102,
+     "sha256": "2ac780bce4b3a42f0fa5102f679e773eacc9257cc8b9c5a4a21644a51ddde4fb"
+    },
+    "reconciled": {
+     "count": 102,
+     "sha256": "19bcdb48a6af9ab353405651cc6bcf80d67007fd88aae13b60b2b7e6d9514c2e"
+    }
+   }
+  },
+  "pilot": {
+   "from_main": [
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt",
+    "tests/differential/compare_hosts.py",
+    "tests/differential/coverage_report.py",
+    "tests/differential/differential.py",
+    "tests/differential/evidence.py",
+    "tests/differential/test_coverage.py",
+    "tests/differential/test_native_differential.py",
+    "tests/integration/ctest_selections.py",
+    "tests/integration/lift_inventory.py",
+    "tests/integration/probe_process_interpreter.py",
+    "tests/integration/test_build_guard.py",
+    "tests/integration/test_ctest_junit_provisioning.py",
+    "tests/integration/test_process_inventory.py",
+    "tools/host_evidence.py"
+   ],
+   "incoming": [
+    "compiler/src/lift/jump_table.cpp",
+    "tests/fixtures/jump.s",
+    "tests/integration/test_jump.py",
+    "tests/unit/recovery.cpp"
+   ],
+   "r7": [
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt",
+    "tests/differential/compare_hosts.py",
+    "tests/differential/coverage_report.py",
+    "tests/differential/differential.py",
+    "tests/differential/evidence.py",
+    "tests/differential/test_coverage.py",
+    "tests/differential/test_native_differential.py",
+    "tests/integration/test_build_guard.py",
+    "tools/host_evidence.py"
+   ],
+   "revisions": {
+    "base": {
+     "count": 842,
+     "sha256": "dbe825365e197833e3d7d3e8bd84472e6dec0f08cb7e7b2f93392ad99ac37745"
+    },
+    "main": {
+     "count": 839,
+     "sha256": "404dedf0ef56694860ff3f0ae9f59cc4b66248b085ae51e8918063e998f478a5"
+    },
+    "r7": {
+     "count": 845,
+     "sha256": "f610ad1ea7b6603f87841df97b748bc721eb9c3b206822685248189521b3b32a"
+    },
+    "reconciled": {
+     "count": 842,
+     "sha256": "74b29301f9ea31fd06feabbb4cca42540dc655c0cf5762410cdbb904c50a23d8"
+    }
+   }
+  },
+  "shared_scalar": {
+   "from_main": [
+    "tools/go.mod"
+   ],
+   "incoming": [],
+   "r7": [],
+   "revisions": {
+    "base": {
+     "count": 21,
+     "sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a"
+    },
+    "main": {
+     "count": 21,
+     "sha256": "6478e53c06c58032e9d50e6875d3d7790c72722f9f0e2e25090543dceb8b8724"
+    },
+    "r7": {
+     "count": 21,
+     "sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a"
+    },
+    "reconciled": {
+     "count": 21,
+     "sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a"
+    }
+   }
+  },
+  "tests/benchmarks/compilation/verify.py": {
+   "from_main": [
+    "Makefile",
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt"
+   ],
+   "incoming": [
+    "compiler/src/lift/jump_table.cpp"
+   ],
+   "r7": [
+    "Makefile",
+    "cmake/build_guard.py",
+    "cmake/ctest_owner.py",
+    "cmake/workflow.py",
+    "tests/CMakeLists.txt"
+   ],
+   "revisions": {
+    "base": {
+     "count": 195,
+     "sha256": "3e01564d88114f4196d6be9d16f9797ce9fa4e134cb028dfdcfb6a890a044f23"
+    },
+    "main": {
+     "count": 195,
+     "sha256": "ab58d9c89d307104ce72c827fb41bf3b76bde9c1e1e6b5fcc36baeb4318006c1"
+    },
+    "r7": {
+     "count": 197,
+     "sha256": "8e07c0d5fc62ee103df92942078cddeb5e8230001cc12b906655cc23d003e99f"
+    },
+    "reconciled": {
+     "count": 195,
+     "sha256": "50318c7900362def8abeada5872877b9e41b2dd0bab885d8eae6b6126130ef8c"
+    }
+   }
+  }
+ },
+ "previous_sha256": "30ae6f70c1611343e67319e03ce13b640368cfb569a7914252f3a0667322d090",
+ "protected": {
+  "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+  "docs/research/compilation-validation/ci5/local-validation.zip": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb",
+  "docs/research/compilation-validation/ci5/ordinary-48582123207.zip": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2",
+  "docs/research/tooling-architecture/junit-corpus/README.md": "006f2a1afcc9b4dec1d17e3e93754dd8dda497001507457ccf73c87a0deb7b71",
+  "docs/research/tooling-architecture/junit-corpus/cases.json": "d317a1b10969f549ada742493fbbb1305c2a0f7b2e370862846f32cc5d893304",
+  "docs/research/tooling-architecture/junit-corpus/empty.xml": "160869d23a0759d0bb99b5e846b0e409507f02cbf60f7b58187d67100fddf50b",
+  "docs/research/tooling-architecture/junit-corpus/incomplete.xml": "ae27083d6e29f9eab78a254727d92b6d9382a28de4c5d614b481a607f96d0053",
+  "docs/research/tooling-architecture/junit-corpus/invalid-encoding.xml": "a992d6efcb9ac481f5520b79aedda76f9d35c98a578515a7894c0df79c9c383d",
+  "docs/research/tooling-architecture/junit-corpus/malformed.xml": "a5c1d5b89a5966152b3d32e5e17e2ed59165dbc29734c31ad2029bb5f51818e5",
+  "docs/research/tooling-architecture/junit-corpus/namespaced.xml": "fece7d4e5400c3adc788c7a552bbe8a6b8bfd040733b9cad0be512441f133d71",
+  "docs/research/tooling-architecture/junit-corpus/nested.xml": "7d6fe15bfe5cb2ecae7314e4aba3c1c2095e1ecfdb87c0f8f5d5a9c051123b4a",
+  "docs/research/tooling-architecture/junit-corpus/observations.json": "958f2ca870cc3ad089189a7cdc0b75107beefb007dacfc1eac8cfd4b8bd4f5b3",
+  "docs/research/tooling-architecture/junit-corpus/replay.py": "885bf9ed4825ef4065d8cc771df562a4b1451b33ffd2340d48bc8a3fc7cdc0f9",
+  "docs/research/tooling-architecture/junit-corpus/streams.xml": "05d993e1f4f071b07899104dd5abdb694ac8635437910fe942187e2fcc15aa6d",
+  "docs/research/tooling-architecture/junit-corpus/validation.md": "931dde80fb2e95be15c1e48a306c46f7dd1668f00463c4b4289305fa6b5c53ab",
+  "tests/differential/qualification-associations.json": "6e579bdbf614c4c73fe75d31184ca6c27bb0d9a63c9f4f1cfb8927053810f8a5",
+  "tests/differential/qualification-baseline.json": "ba491e096f8d1d12e06560000717494c62e418e227945c709ad39775238b7779"
+ },
+ "r7": {
+  ".github/actions/native-test/action.yml": [
+   "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+   "5808015a601f8e6d606c6e71a8fe73c9518eab2888317826b82d6db12eb5e735"
+  ],
+  ".github/actions/package-reference-inputs.sh": [
+   "32865e284666c63c081f392889ca7f1b315c17a8abc9969e99cd21c2ec78c35f",
+   "e492333bc6e5b431767313b4b2c0b3c4453a7bc699b11eb12d14caf22804e538"
+  ],
+  "Makefile": [
+   "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337",
+   "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+  ],
+  "cmake/build_guard.py": [
+   null,
+   "28c5f26c05c590d106c0f283d63e72b4b956723c40d9e51be32df3077c6f7a97"
+  ],
+  "cmake/ctest_owner.py": [
+   null,
+   "a0fffed27457e4d510bf99c0307a75bf5e0b9db2bedddae9c9820d4c3ee40710"
+  ],
+  "cmake/workflow.py": [
+   "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+   "3b9232ed38b71cf5521b9b7330f2843bb38047fbdfc098773df264bfe43f1b70"
+  ],
+  "tests/CMakeLists.txt": [
+   "7e8a14a95f20f675d0385b0c68527b50af47cf7475c9768f9808b56b855666f9",
+   "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9"
+  ],
+  "tests/differential/compare_hosts.py": [
+   "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+   "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+  ],
+  "tests/differential/coverage_report.py": [
+   "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+   "b40c64e01a3a1ab72dec970989349272434660a196c5cdac04b4c13abaca673f"
+  ],
+  "tests/differential/differential.py": [
+   "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+   "4db928b838a7f270736f252539cdb8fc65a8ce53324325299f8d752ed75889e2"
+  ],
+  "tests/differential/evidence.py": [
+   "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+   "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+  ],
+  "tests/differential/test_coverage.py": [
+   "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940",
+   "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+  ],
+  "tests/differential/test_native_differential.py": [
+   "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+   "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+  ],
+  "tests/integration/test_build_guard.py": [
+   null,
+   "e6082a2b11c7bcd7ff7ee301f94bcade6b14b225fb3f99c08857e9cc95f4e590"
+  ],
+  "tools/build-shared-scalar.sh": [
+   "4b95784be1f689ad8f7980b83d354caae1add6969189270788e14e54610c8f30",
+   "40b527058235a727c5cb2e218b65d22acf7afb737a6034524fc32e92072c5fd0"
+  ],
+  "tools/build-windows-fixtures.sh": [
+   "5287a16cd1ac9916485761ec0e860353b22ffd896ec0af0e9bcb33916f129f3b",
+   "7acf57e10e481b52fb7e8790065b2919dc050b3a339ea76e7efdcf40beac676f"
+  ],
+  "tools/ctest-junit/main.go": [
+   "5e4886523b9934af717fa314c0a633ba7c3ce445e0d33c17ce225ed45bf50b8d",
+   "e31bd26915b05a31187e47d519517dedc1e6944fe278b56de9ff3c124785fcb1"
+  ],
+  "tools/ctest-junit/stage.go": [
+   "55b09c66300260a4071c31727539d8f479c4e2b55d87d7ac332e626f0c145f5e",
+   "2e1ca5dee4c234f82fef96b9b7a9b212e005f0153bc6495d3661ff964e9b02e7"
+  ],
+  "tools/host_evidence.py": [
+   "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+   "43a831cee0836c440dd68c4e46d485e9c846f90d4607fe73d65918ed893b5cf2"
+  ],
+  "tools/internal/ctestadmission/config.go": [
+   "05214f34975ba0a84ae07989d2ee94fa332a198d02ab0a2aff9dd5cf4e7afcf0",
+   "64ce7ad24a0a42a5314e54fd79cb579229c2c7896c7ae7c980c2fc573dc20919"
+  ],
+  "tools/internal/ctestadmission/graph.go": [
+   null,
+   "018ad9da2f6b48ab59865283a90099ac8aafd4d69b0d80937637df25b1575f85"
+  ],
+  "tools/internal/ctestsession/lifetime.go": [
+   "f56b3073cb05c60ea7d8a50ce68ac946afbd11e6dc4fd2f01add276b54fe8d61",
+   "36c34b3c4d523fd64d2d6e80820619cece4d3dc167806f9ca545db65d8602421"
+  ],
+  "tools/internal/ctestsession/source.go": [
+   "8622fc3e651509de63a2d8c90d03f9dbe4b16559e1f81ff5abae5e9bbe6edf93",
+   "7b6e7b358969e343aa8e80e79e37a4be73c3239b1f349ba121c5dea366254719"
+  ],
+  "tools/internal/cteststage/handoff.go": [
+   "7c0c0ca3a92d6a9800244c47a13daf8c5e7dc664a87cf80a09a2a7d4be6b5ae6",
+   "073cbcecf4192589a90d71a10dad3c1e01271748a1f8b90d548bd17db09b8578"
+  ],
+  "tools/internal/cteststage/live.go": [
+   "9287841ebf21a754143237d085ffee8c6d13a19356bce2421998c1b1936c2864",
+   "9a0f1e997a468c616c9e1039891a1b8a7fb08b72311f70c2b34ca446e3a6f977"
+  ],
+  "tools/internal/cteststage/live_plan.go": [
+   "450a7bf936f6026bf086d16c0eac9be10c70b4b0c70bafc0a56dba5414e0c9ee",
+   "b9cc1b3f15a06c14b1209e0dff4aa029152e59537e6456f813488757519cf5fb"
+  ],
+  "tools/internal/cteststage/live_process.go": [
+   "c3eabf86cdf5b1ce45371fab2140629abaa6e5746e3f5033a387650e916cd3c2",
+   "12f1a211c2f4e65ac5679c1acfb4401865ff2a8eda31001e8482197d0f20c961"
+  ],
+  "tools/internal/cteststage/live_test.go": [
+   "14c686282edf28d67ce78bdea78ca48b2e4ea0d4ec35a35e16dccb16ffcd7dc1",
+   "ac633bec518e8327b25b682a6b96e9f5eafe1f6b55753d9c0f564f51e63a4c23"
+  ],
+  "tools/internal/cteststage/products.go": [
+   null,
+   "f191af758903f474e779ed4c55e44b78c3b94f13b6642b099ccab688eee4df9f"
+  ],
+  "tools/qualify-native-ctest.py": [
+   "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+   "ec107783fd7f033e75930316bf3b75a7da82d24fcadf7fd48b3a4a62ec73b99f"
+  ],
+  "tools/run-windows-references.sh": [
+   "72fb837d7a21a290f7f317b8d1391370c4fd8afa21232735f0f051d1f6fc4cb5",
+   "4d56f6dc7d8c3a83413f9e728f74ec8028676f2a167fdaf3f24f6e25b37f4cee"
+  ],
+  "tools/test-forge.sh": [
+   "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+   "04eccf6d46a19be3c5b8ab0c5ff434143c381306b8e5bd77274a9188b45403a4"
+  ]
+ },
+ "regression": {
+  "test_coverage": {
+   "base_and_r7_failures": [
+    {
+     "case": "test_cpu3c_named_claims_require_every_new_ordinary_configuration (__main__.HostedQualificationAcceptanceTests.test_cpu3c_named_claims_require_every_new_ordinary_configuration)",
+     "expression": "self.assertEqual(result, 0)",
+     "result": "AssertionError: 1 != 0"
+    },
+    {
+     "case": "test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases)",
+     "expression": "self.assertTrue(all(row[\"status\"] == \"unavailable\" for row in report[\"acceptance\"][\"claims\"]))",
+     "result": "AssertionError: False is not true"
+    },
+    {
+     "case": "test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base)",
+     "expression": "self.assertEqual(result, 0)",
+     "result": "AssertionError: 1 != 0"
+    },
+    {
+     "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='unavailable')",
+     "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+     "result": "AssertionError: 'stale' != 'unavailable'"
+    },
+    {
+     "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='missing')",
+     "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+     "result": "AssertionError: 'stale' != 'partial'"
+    },
+    {
+     "case": "test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report)",
+     "expression": "self.assertEqual(result, 0)",
+     "result": "AssertionError: 1 != 0"
+    },
+    {
+     "case": "test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim)",
+     "expression": "self.assertEqual(observation[\"status\"], \"qualified\")",
+     "result": "AssertionError: 'stale' != 'qualified'"
+    },
+    {
+     "case": "test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate (__main__.HostedQualificationAcceptanceTests.test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate)",
+     "expression": "self.assertEqual(result, 0)",
+     "result": "AssertionError: 1 != 0"
+    },
+    {
+     "case": "test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted)",
+     "expression": "self.assertEqual(len(report[\"acceptance\"][\"failures\"]), 2)",
+     "result": "AssertionError: 3 != 2"
+    }
+   ],
+   "ordered_methods_sha256": "bf9a582dcb5e89bf09c07d0137cb5a0c1f9708ad82cd0bd50304cddc49894a0d",
+   "runs": {
+    "base": {
+     "failing_assertions": 9,
+     "failing_methods": 8,
+     "log_sha256": "a0b8f9b1eb43038a1ea59ced2ef1a4354c85df749d8ae6cd402c872e4ca327b0",
+     "tests": 59
+    },
+    "main": {
+     "failing_assertions": 0,
+     "failing_methods": 0,
+     "log_sha256": "6cb2f4920d7f768e8cd0eff43fb2ff8f84f3f5768d6e88597aa07eb77bbea0b2",
+     "tests": 59
+    },
+    "r7": {
+     "failing_assertions": 9,
+     "failing_methods": 8,
+     "log_sha256": "8f4aade8cb251c4c552820a95e6a5247d1cfc4e832a2aa3812881f1460898103",
+     "tests": 59
+    }
+   }
+  },
+  "test_qualification_evidence": {
+   "base_and_r7_failures": [
+    {
+     "case": "test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)",
+     "expression": "self.assertEqual(forms[name][\"status\"], \"qualified\")",
+     "result": "AssertionError: 'stale' != 'qualified'"
+    },
+    {
+     "case": "test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims (__main__.HostedOrdinaryAssociationTests.test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims)",
+     "expression": "self.assertTrue(all(row[\"kind\"] == \"sequence\" and row[\"status\"] == \"qualified\" for row in sequences))",
+     "result": "AssertionError: False is not true"
+    },
+    {
+     "case": "test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)",
+     "expression": "self.assertEqual(len(qualified), 13)",
+     "result": "AssertionError: 0 != 13"
+    },
+    {
+     "case": "test_memory_instruction_requires_both_live_owners (__main__.HostedOrdinaryAssociationTests.test_memory_instruction_requires_both_live_owners)",
+     "expression": "self.assertEqual(passed[\"acceptance\"][\"status\"], \"passed\")",
+     "result": "AssertionError: 'failed' != 'passed'"
+    }
+   ],
+   "ordered_methods_sha256": "7ddc8f6eab9c14ca5f2a5e32efd38beda564681c15b84211061aa9a608d2085a",
+   "runs": {
+    "base": {
+     "failing_assertions": 4,
+     "failing_methods": 4,
+     "log_sha256": "892d2d12728e22747eb1390e4377a3a3e17c868e419f42f0019808b7771f9cad",
+     "tests": 66
+    },
+    "main": {
+     "failing_assertions": 0,
+     "failing_methods": 0,
+     "log_sha256": "88db3b8bcb46fa0752139e81b3931589f46ef0f4f8b4e348d16f9eefc8a0edd7",
+     "tests": 66
+    },
+    "r7": {
+     "failing_assertions": 4,
+     "failing_methods": 4,
+     "log_sha256": "85f51660c78b5dd11288d02077c15b08032b6d7a2bc12d93780b8d0cbb7b8244",
+     "tests": 66
+    }
+   }
+  }
+ },
+ "retained": 459,
+ "review": {
+  "docs/research/tooling-architecture/tool-r7/assessment.py": "2707f9322f224b3e80c954e59be4b629f3eee57a8b7ec063db31e5357b42a711",
+  "docs/research/tooling-architecture/tool-r7/build_inputs.py": "f1a9f9a67f68037ba5c8172b9c19aad5a48133dff08188044874e5401d903cd9",
+  "docs/research/tooling-architecture/tool-r7/checks.sh": "2bbd157be11a4f65d9bd319ac82bd83cdc00544b0f6d7fdac799b3dfcc7bef7e",
+  "docs/research/tooling-architecture/tool-r7/costs.py": "5e2bf7fe74de216c130f8d4fdf0a335d90ea2475aeaa321a4a11044c701b2d7d",
+  "docs/research/tooling-architecture/tool-r7/descriptors.py": "07ab1cd1167bc52a6d0c2738d50de83c092b4503543addf31038065abb812b44",
+  "docs/research/tooling-architecture/tool-r7/graph_test.go": "cf5cf3fab78bdde14dafca5787f5925218a2bd60412c43e140a98a4da202e615",
+  "docs/research/tooling-architecture/tool-r7/historical.sh": "80c112730f91223fb68c59a7b446415b0ee549c7fdccbe85a5d8a20bde028b53",
+  "docs/research/tooling-architecture/tool-r7/interpreter.py": "95529acb288c76089eed37458305555d9a6b97dbfb339c4c4e53065247314541",
+  "docs/research/tooling-architecture/tool-r7/lab.py": "3a633c489599f2ad61361586ce8631b59e260596a1e83f44e0b664376bbd2932",
+  "docs/research/tooling-architecture/tool-r7/omissions.py": "9cc787a222bc9ef5216097c7eb439e1e2ae400c3afa33f0b46629297468ac973",
+  "docs/research/tooling-architecture/tool-r7/records.py": "64bb4d31d45f0579ca2c90d09cb88db1532ac9ae27a36bd2f71a18c25fb5b1e4",
+  "docs/research/tooling-architecture/tool-r7/registration.py": "e1f9fee1552a6c34bcf3c40ab0c194d499e8457ec045f6de7c04c38ee4887d56",
+  "docs/research/tooling-architecture/tool-r7/replay.py": "08216e60eadc3214777f080a271845a929b4df827a9e409325bd43da4d532083",
+  "docs/research/tooling-architecture/tool-r7/reuse.py": "aa45b024cb1409f9e760b525876b73714c2e2ea8ad115ffd725649431022285a"
+ },
+ "revised_direct": [
+  "Makefile",
+  "tests/CMakeLists.txt",
+  "tests/differential/test_coverage.py"
+ ],
+ "revisions": {
+  "base": "356a63169d9c7c60c60078068fb8c69a6b99923c",
+  "main": "c2d0bf92e0e98f3f2ac95ba9e53e7fa93e548fc6",
+  "r7": "0014d157241911dc6d6cdfbc2c086740317f889f",
+  "reconciled": "34dcad2e1b13c1280f8babc14783b9f22aa2cb8a"
+ },
+ "sha256": "c114a39fa0e965aba1dc58e0f8642ef05b1b590b0fca0a5d655dfc1634a48732",
+ "structural": {
+  "changes_requiring_review": [],
+  "contracts": {
+   "changed": 29
+  },
+  "forms": {
+   "stale": 29,
+   "unknown": 1,
+   "unqualified": 2
+  },
+  "mode": "structural-only",
+  "pilot": "not-run",
+  "validation_failures": []
+ },
+ "successors": [],
+ "worker": {
+  "inputs": {
+   "Bootstrap": {
+    "files": 8,
+    "sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+    "standard_sha256": "cfe17cedac58220944c4bf0462afdb93c75e6b4cae31852421813196cb77bf20"
+   },
+   "Compilation": {
+    "files": 54,
+    "sha256": "b583c9f527ce2b4cf99aea64eb9e2b8e31ac0380f2c86236a59bab453fe1d8ab",
+    "standard_sha256": "b6315593c3330ba743011a50e9bbc4eb535aef76daed36b60f3abea19bff67e0"
+   },
+   "darwin/amd64": {
+    "files": 54,
+    "sha256": "b583c9f527ce2b4cf99aea64eb9e2b8e31ac0380f2c86236a59bab453fe1d8ab"
+   },
+   "darwin/arm64": {
+    "files": 54,
+    "sha256": "b583c9f527ce2b4cf99aea64eb9e2b8e31ac0380f2c86236a59bab453fe1d8ab"
+   },
+   "linux/amd64": {
+    "files": 54,
+    "sha256": "b583c9f527ce2b4cf99aea64eb9e2b8e31ac0380f2c86236a59bab453fe1d8ab"
+   },
+   "linux/arm64": {
+    "files": 54,
+    "sha256": "b583c9f527ce2b4cf99aea64eb9e2b8e31ac0380f2c86236a59bab453fe1d8ab"
+   }
+  },
+  "previous": "518c6680e20f1cfb3bdba37f5df0d72b4d4d348b8332a7dff217fc0fc9c1850a",
+  "records": {
+   "lifecycle.json": "b4637e31b717403af2f49c6a96179ab63d03e2c91367558aeee3316be0b80eed",
+   "live-guard.json": "94949035537f834a3191d3864408e0d7709ec515d9733cb55e310e4f04b8d355",
+   "offline.json": "aec85647d4a4e0ef35f650642bd1c46c025f08f5d1e9034cf5b08d6a2d1261be",
+   "stage-session.json": "182629885e9433dd06d976fc55bcbe0948a741c58bbf8fc74b0f0de90041a8dc"
+  },
+  "sha256": "ce0d8e7eebf4934536f4cdce90a1fb4b83e2158fe6b21d6ffc3c81763d5b5cd7"
+ }
+}

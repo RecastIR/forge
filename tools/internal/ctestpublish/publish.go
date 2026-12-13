@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"syscall"
 
 	"github.com/RecastIR/forge/tools/internal/ctestadmission"
@@ -29,8 +30,62 @@ func Failure(stderr io.Writer, status int, kind, code, message, path string, off
 	return status
 }
 
+// CheckDirectory checks a physical absolute publication directory, including
+// its ancestors. A dangling marker still reserves the directory.
+func CheckDirectory(dir string) error {
+	if !filepath.IsAbs(dir) {
+		return fmt.Errorf("expected absolute publication directory: %s", dir)
+	}
+	for ; dir != "/"; dir = filepath.Dir(dir) {
+		for _, name := range []string{".forge-ctest-managed", ".ctest-unsettled", "guest-process.active"} {
+			marker := filepath.Join(dir, name)
+			if _, err := os.Lstat(marker); !errors.Is(err, os.ErrNotExist) {
+				return fmt.Errorf("managed or unsettled publication directory: %s", marker)
+			}
+		}
+	}
+	return nil
+}
+
 func appendNote(path, note string) error {
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND|syscall.O_NONBLOCK, 0666)
+	// Direct admission has no outer stage to check the summary destination.
+	parent, _ := filepath.Split(path)
+	if parent == "" {
+		parent = "."
+	}
+	dir, err := filepath.EvalSymlinks(parent)
+	if err != nil {
+		return err
+	}
+	dir, err = filepath.Abs(dir)
+	if err != nil {
+		return err
+	}
+	if err = CheckDirectory(dir); err != nil {
+		return err
+	}
+	st, err := os.Lstat(path)
+	if err == nil && st.Mode()&os.ModeSymlink != 0 {
+		path, err = filepath.EvalSymlinks(path)
+		if err != nil {
+			return err
+		}
+		path, err = filepath.Abs(path)
+		if err != nil {
+			return err
+		}
+		if err = CheckDirectory(filepath.Dir(path)); err != nil {
+			return err
+		}
+		st, err = os.Lstat(path)
+	}
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	if err == nil && st.Mode().IsRegular() && st.Sys().(*syscall.Stat_t).Nlink != 1 {
+		return fmt.Errorf("multiply linked summary: %s", path)
+	}
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND|syscall.O_NONBLOCK|syscall.O_NOFOLLOW, 0666)
 	if err != nil {
 		return err
 	}

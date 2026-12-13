@@ -58,6 +58,12 @@ check_build_root() {
     # Compare directory identity so case aliases on Darwin cannot bypass the check.
     child=$build_root
     while [ "$child" != / ]; do
+        # Keep this offline launcher independent of Python.
+        for claim in .forge-ctest-managed .ctest-unsettled guest-process.active; do
+            if [ -e "$child/$claim" ] || [ -L "$child/$claim" ]; then
+                fail "Managed or unsettled build ($child/$claim). Preserve it and use a fresh BUILD_ROOT."
+            fi
+        done
         parent=${child%/*}
         parent=${parent:-/}
         if [ "$parent" -ef "$repo" ] || { [ -e "$parent/.git" ] &&

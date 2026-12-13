@@ -1,0 +1,16 @@
+=== RUN   TestApplicationCaptures
+=== RUN   TestApplicationCaptures/standard-dev
+=== RUN   TestApplicationCaptures/standard-sanitize
+=== RUN   TestApplicationCaptures/standard-release
+=== RUN   TestApplicationCaptures/explicit-dev
+=== RUN   TestApplicationCaptures/explicit-sanitize
+=== RUN   TestApplicationCaptures/explicit-release
+--- PASS: TestApplicationCaptures (0.05s)
+    --- PASS: TestApplicationCaptures/standard-dev (0.01s)
+    --- PASS: TestApplicationCaptures/standard-sanitize (0.01s)
+    --- PASS: TestApplicationCaptures/standard-release (0.01s)
+    --- PASS: TestApplicationCaptures/explicit-dev (0.01s)
+    --- PASS: TestApplicationCaptures/explicit-sanitize (0.01s)
+    --- PASS: TestApplicationCaptures/explicit-release (0.01s)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	0.313s

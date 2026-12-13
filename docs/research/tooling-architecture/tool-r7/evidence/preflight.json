@@ -1,0 +1,54 @@
+{
+ "dev": {
+  "registered": 89,
+  "original_sha256": "1c40c6cdf42640a4cb1ba8af72f2fab2bdb10dc2bed7c1c83090b39e382fc940",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "$OUT/tmp/tmpcipiva9t/build \u03c0 dev/products/required-tests.xml"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ },
+ "sanitize": {
+  "registered": 89,
+  "original_sha256": "a484c6b8c277609ba6b82501e8e531224360e303a0ee8873f3f96712bd541f8e",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "$OUT/tmp/tmpcipiva9t/build \u03c0 sanitize/products/required-tests.xml",
+   "--timeout",
+   "900"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ },
+ "release": {
+  "registered": 7,
+  "original_sha256": "9401b1ae0a061c5c0bda7f02d66ea28e3dcc15b68f339bdf2be6d9a023deebf2",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "$OUT/tmp/tmpcipiva9t/build \u03c0 release/products/required-tests.xml",
+   "-R",
+   "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ }
+}

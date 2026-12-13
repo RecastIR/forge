@@ -5,6 +5,19 @@ Run these commands from the repository root on Apple Silicon.
 
 ## Development checks
 
+The [opt-in build owner](research/tooling-architecture/tool-r7/README.md)
+uses separate private roots. The commands here use ordinary developer roots
+and retain the existing Python gate. Preserve any unsettled directory and its
+original reports. Retry only with a fresh root, including for direct CTest.
+
+Give each job its own publication paths outside other jobs’ reserved or
+unsettled trees. This includes `GITHUB_STEP_SUMMARY` when running
+`tools/run-differential.sh --config debug --all` or the coverage reporter
+directly. A protected summary stops the run before previous results are
+withdrawn. Choose a fresh, singly linked file. The
+[publication checks](research/tooling-architecture/tool-r7/f1.md)
+also cover physical aliases. A single-fixture run leaves the summary unused.
+
 ```sh
 make test CONFIG=Debug
 make provision PRESET=sanitize

@@ -1,0 +1,954 @@
+{
+ "tested": "0014d157241911dc6d6cdfbc2c086740317f889f",
+ "instrumented": "b535fcb6890f9018e3c7fe044df53f6221a53cba2c48dbecff01d3f0f084b3af",
+ "cases": {
+  "cancel-before": {
+   "status": 130,
+   "trace": [
+    "before",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 0,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": -9,
+   "child": null,
+   "failure": "context canceled\nwrite unix ->: use of closed network connection",
+   "quarantined": true,
+   "registered": false,
+   "fresh": "",
+   "inventory": ""
+  },
+  "cancel-inventory": {
+   "status": 130,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 0,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": -9,
+   "child": null,
+   "failure": "context canceled\nwrite unix ->: use of closed network connection",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "",
+   "inventory": "bd1a3689432a79fff976c350d7f9180a79ae9116d68275d3fd02e77c788f32f4"
+  },
+  "cancel-between": {
+   "status": 130,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 0,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": -9,
+   "child": null,
+   "failure": "context canceled\nwrite unix ->: use of closed network connection",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "",
+   "inventory": "f4d09cec56ea6d0c4ef43aa64b0f6de01fcaa712fa0887903fab0932a636fc91"
+  },
+  "cancel-after-make": {
+   "status": 130,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 89,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 0,
+   "child": 0,
+   "failure": "",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "6eb59deaa80f2c19098bc8d4f8a6d3c97627ff022b27f4a325bc3a30002d50c8",
+   "inventory": "a70ad77bcc6e0732f6ce0fc37c8e65b4cd8a879c4e636cd1f8dd2a4732a3414f"
+  },
+  "cancel-admission": {
+   "status": 130,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "admission"
+   ],
+   "parses": 1,
+   "tests": 89,
+   "output": [
+    "debug=success"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 0,
+   "child": 0,
+   "failure": "",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "91a97d1fc292e3e0b5f674ba82384680dddb2c6f91db39077fad2e74dcb1d875",
+   "inventory": "452dca4cacda4fac4459ae6544096a3c0677188f7bcfcc3c1dd1706030cd9cba"
+  },
+  "cancel-publication": {
+   "status": 130,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "admission",
+    "publishing",
+    "publication"
+   ],
+   "parses": 1,
+   "tests": 89,
+   "output": [
+    "debug=success"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 0,
+   "child": 0,
+   "failure": "",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "97d59adcb3d8ef67f8eefcceefdbd7debb8452136c0479d83f760f8fac1fd6e3",
+   "inventory": "8f61f46b3df3846dddb9b347a5ebf7b416782ec815e750a82e0f7cd59f93a8e6"
+  },
+  "interruption-signal": {
+   "excluded": true,
+   "status": 130,
+   "contender": 2,
+   "retry": 2,
+   "descendant_alive_after_owner": true,
+   "observed_descendant_exit": true,
+   "quarantined": true,
+   "output": [
+    "debug=failure"
+   ]
+  },
+  "interruption-python": {
+   "excluded": true,
+   "status": 2,
+   "contender": 2,
+   "retry": 2,
+   "descendant_alive_after_owner": true,
+   "observed_descendant_exit": true,
+   "quarantined": true,
+   "output": [
+    "debug=failure"
+   ]
+  },
+  "interruption-worker": {
+   "excluded": true,
+   "status": -9,
+   "contender": 2,
+   "retry": 2,
+   "descendant_alive_after_owner": true,
+   "observed_descendant_exit": true,
+   "quarantined": true,
+   "output": []
+  },
+  "interruption-ctest": {
+   "excluded": true,
+   "status": 2,
+   "contender": 2,
+   "retry": 2,
+   "descendant_alive_after_owner": true,
+   "observed_descendant_exit": true,
+   "quarantined": true,
+   "output": [
+    "debug=failure"
+   ]
+  },
+  "changed-inventory": {
+   "status": 2,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 0,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 2,
+   "child": null,
+   "failure": "missing or replaced $OUT/controls-0l5px56k/drift-inventory/build µ/dev/inventory.json",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "",
+   "inventory": "93306feea22c9c3013ec3ed5fb562bbfb00722b4b51b873ba850b06b9e684ca4"
+  },
+  "changed-graph": {
+   "status": 2,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 0,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 2,
+   "child": null,
+   "failure": "changed generated CTest registration",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "",
+   "inventory": "4cf5f12ec99231f28ca0020899adec73eba3e93b61d73bc53ffec44ef8d639d4"
+  },
+  "changed-missing": {
+   "status": 3,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "publishing",
+    "publication"
+   ],
+   "parses": 0,
+   "tests": 89,
+   "output": [
+    "debug=success",
+    "dev_oracles=failure"
+   ],
+   "inspection": null,
+   "oracle": 3,
+   "make": 0,
+   "child": 0,
+   "failure": "missing or replaced $OUT/controls-0l5px56k/drift-missing/build µ/dev/inventory.json",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "a5dd121a3c11d18d53aa100ae8489b08dfd3f51d547ddc64101d660af01b0f48",
+   "inventory": "b8997305b37748db1aae7cdfb45b9e03972d809966d2402f29942f882122a331"
+  },
+  "changed-xml": {
+   "status": 3,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "publishing",
+    "publication"
+   ],
+   "parses": 0,
+   "tests": 89,
+   "output": [
+    "debug=success",
+    "dev_oracles=failure"
+   ],
+   "inspection": null,
+   "oracle": 3,
+   "make": 0,
+   "child": 0,
+   "failure": "missing or replaced $OUT/controls-0l5px56k/drift-xml/build µ/dev/required-tests.xml",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "b36ed90aa6473799cb35ffd4011cbeb2d60bfffadc5f95f34482140f7db64712",
+   "inventory": "8506d02925f63148b38dfd19ed8058464641d8d7f61480a28a3baa3df5ee42be"
+  },
+  "changed-root": {
+   "status": 1,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 0,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 0,
+   "child": 0,
+   "failure": "",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "5993f51e3ae80b5c42b946bf36ec950ee1d27e7f33ed402111ab3ac939318d2c",
+   "inventory": "9744ddc2776d2110a35ac65c3dea904df2a1be9c3e83aea6db68806f42ac2c53"
+  },
+  "changed-timing": {
+   "status": 5,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "admission",
+    "publishing",
+    "publication"
+   ],
+   "parses": 1,
+   "tests": 89,
+   "output": [
+    "debug=success",
+    "dev_oracles=success"
+   ],
+   "inspection": null,
+   "oracle": 0,
+   "make": 0,
+   "child": 0,
+   "failure": "",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "d7a14fb7d3234c26448d5f30807ca22643a3f7321ef32c102db6b11cd76adf1d",
+   "inventory": "37259c8903134e9a6db79b82c5398f2cc29762f851a1ecc0905ca077410f02de"
+  },
+  "changed-summary": {
+   "status": 1,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "admission",
+    "publishing",
+    "publication"
+   ],
+   "parses": 1,
+   "tests": 89,
+   "output": [
+    "debug=success",
+    "dev_oracles=failure"
+   ],
+   "inspection": null,
+   "oracle": 1,
+   "make": 0,
+   "child": 0,
+   "failure": "",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "2494459ff45334fabcff9962e3bbe9d84a4f44df153f10fb22ae247d60b10919",
+   "inventory": "0ed85d9e822768e87832e5df46d4787a2ab3711ca8ba4afb465e09fa05254c93"
+  },
+  "failed-valid": {
+   "status": 2,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "admission",
+    "publishing",
+    "publication"
+   ],
+   "parses": 1,
+   "tests": 89,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": 0,
+   "oracle": null,
+   "make": 2,
+   "child": 8,
+   "failure": "exit status 8",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "0bd9719eddb186ad31e62b9268c5cd6505d8e6921b496f63efd00f16b80897f0",
+   "inventory": "db6137e4d983dcb4e317947ffc462c16abdb7515c5c1a901599ca3c340b0ddb3"
+  },
+  "failed-missing": {
+   "status": 2,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "publishing",
+    "publication"
+   ],
+   "parses": 0,
+   "tests": 89,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": 3,
+   "oracle": null,
+   "make": 2,
+   "child": 8,
+   "failure": "missing or replaced $OUT/controls-0l5px56k/failed-missing/build µ/dev/required-tests.xml",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "",
+   "inventory": "8ad17639400f7ba1b087072067c25699c9e37b7b0552cba3c5829d72f4337ddd"
+  },
+  "failed-incomplete": {
+   "status": 2,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make",
+    "admission",
+    "publishing",
+    "publication"
+   ],
+   "parses": 1,
+   "tests": 89,
+   "output": [
+    "debug=failure"
+   ],
+   "inspection": 4,
+   "oracle": null,
+   "make": 2,
+   "child": 8,
+   "failure": "exit status 8",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "d5d857dec0ad59dcc943a72c142ed6d4e2ad707e03786fa79458617d9b0ffad6",
+   "inventory": "22a6dfb0e11e08c8b2ff93c25c6a1570920dfec3bf0365a4811a03843cf65c3e"
+  },
+  "late-release": {
+   "status": 2,
+   "trace": [
+    "before",
+    "inventory",
+    "validate",
+    "between",
+    "executing",
+    "producer-done",
+    "before-ack",
+    "after-make"
+   ],
+   "parses": 0,
+   "tests": 7,
+   "output": [
+    "release=failure"
+   ],
+   "inspection": null,
+   "oracle": null,
+   "make": 2,
+   "child": 0,
+   "failure": "write unix ->: use of closed network connection",
+   "quarantined": true,
+   "registered": true,
+   "fresh": "e3a487ccfd43ceed4e7fe92b00dfd298eca17041621dd72a11f04fe5fda3a223",
+   "inventory": "542626712b8d10be38894253dd075cdbcb2cd5672f20b80acb1a2dcbbec580eb"
+  }
+ },
+ "omissions": {
+  "skip-preflight": {
+   "original": {
+    "status": 0,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=success"
+    ],
+    "inspection": null,
+    "oracle": 0,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": false,
+    "registered": true,
+    "fresh": "3bfa3ccdbabd945673cf6ec82d0e2ef7726b4ddddf914df50668ffdfb5554be9",
+    "inventory": "c1a4a1fcad727b2072f42b6379a8cd58b12af54a187ef2ee211dd48da95aa980"
+   },
+   "changed": {
+    "status": 3,
+    "trace": [
+     "before",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 3,
+    "make": 0,
+    "child": 0,
+    "failure": "missing or replaced ",
+    "quarantined": true,
+    "registered": false,
+    "fresh": "a0e2ef3d29ba00a4a4f5b5311d71f2c30e981b32776f7fc0191fe011399b5264",
+    "inventory": ""
+   },
+   "binary": "83fd1231390a50128a11fc45d69ace3d0feca1151a0cab62299667e7ce5dc0cb"
+  },
+  "execute-invalid": {
+   "original": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 2,
+    "child": null,
+    "failure": "guest_process: invalid scheduling, fixture or watchdog",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "",
+    "inventory": "2e6f9301fa68f632f57de8fa6c507ced86818231ae1e93a830f9b9e10ddcfe38"
+   },
+   "changed": {
+    "status": 1,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 1,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "bdfa54fb77037d7d000b5633cbcf0dbf0e39f3cb86119d980047951b0d940762",
+    "inventory": "4d183f611eda85638a1a608822cbac038579cc7e448da5f10c41e949d5aace5b"
+   },
+   "binary": "273dc3468ca127e8f8db2d0df5890f6ecd8f2159c0131aa3e89f6d3c41b6ee2c"
+  },
+  "postflight": {
+   "original": {
+    "status": 3,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 3,
+    "make": 0,
+    "child": 0,
+    "failure": "missing or replaced $OUT/controls-0l5px56k/original/postflight/build µ/dev/inventory.json",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "89e4265c61c3ae838a1909bfb0dbb775c0500cc0a3262c50c62dc91c857e45cb",
+    "inventory": "a92cb3e21b4f7da3707f166db1042be9354c3433d5ee9a446c0b4badc41f5904"
+   },
+   "changed": {
+    "status": 0,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=success"
+    ],
+    "inspection": null,
+    "oracle": 0,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": false,
+    "registered": true,
+    "fresh": "724c1c7917ac630c7a0364fa05ffb8e12693847a8c71b8568fae0b3beca47580",
+    "inventory": "562a8ef4925c7a9e9b58d91e7f69498438eba7f90aa02d465bbe878bc5ef716f"
+   },
+   "binary": "4d0ba3beb77be6a10ae2b05f15dacfdc9ad641dcf50a55ede5fd71a197689973"
+  },
+  "old-report": {
+   "original": {
+    "original": "e60763de1d2742eefa9f8a19f367d5bdacc418d4835d5ec5d725fbaaffab9add",
+    "observed": "",
+    "status": 3,
+    "tests": 178,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ]
+   },
+   "changed": {
+    "original": "7ef904f71a88329c3c43a4e23297e7cfa4e803944384512783bf914c6bc6f0a0",
+    "observed": "7ef904f71a88329c3c43a4e23297e7cfa4e803944384512783bf914c6bc6f0a0",
+    "status": 0,
+    "tests": 178,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ]
+   },
+   "binary": "45acd48ae83cdf4de32135e845b2756071333abc56734374dc655cec6c20ed2d"
+  },
+  "lose-status": {
+   "original": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": 1,
+    "oracle": null,
+    "make": 2,
+    "child": 8,
+    "failure": "exit status 8",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "fbfb2b15d2ec9c5b92424fdb3ce6879844f51c70d91c80375a845d0412d56dc0",
+    "inventory": "a0dae2f90fe5b94a3cb1cf6ea9e6d9f98f4871f28f9469971e35ca4821fe17be"
+   },
+   "changed": {
+    "status": 8,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": 1,
+    "oracle": null,
+    "make": 0,
+    "child": 8,
+    "failure": "exit status 8",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "6368d004a83ea9d18183e2c6e48b113c10a82469ca70fbfedda3ad4ac4105c1a",
+    "inventory": "b8037bcd1b71c64c0485c4f691993d777d87f3e9d49ac875365b27b2cf0a19a7"
+   },
+   "binary": "d5a0e1972d3bda986efab63c9ff80aa5128f81b664ffb55806901f3be72313bf"
+  },
+  "bypass-admission": {
+   "original": {
+    "status": 1,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 1,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "55d643dc70fff37310f0b6f5b39360cfc9b812618f3fb2f81a790237fd34b555",
+    "inventory": "7e0533e40cf46182fb6fcf037df8f638f42ca758dfc6a4ac5b2cba949a1dee7f"
+   },
+   "changed": {
+    "status": 0,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=success"
+    ],
+    "inspection": null,
+    "oracle": 0,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": false,
+    "registered": true,
+    "fresh": "9a1c6133c4fffb32260bbd68726d9e4cba440a6db537b5b34b8c846d4ed1cc89",
+    "inventory": "791740ede20afa2c89e52e14843e5210052fa289428124ac0af801ee88e509b1"
+   },
+   "binary": "c5d985803780000ab00823619ece0d7b5c8fb37ecdb0c9c99dd01fcc8ed9dd31"
+  },
+  "early-success": {
+   "original": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": 0,
+    "oracle": null,
+    "make": 2,
+    "child": 0,
+    "failure": "write unix ->: use of closed network connection",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "fb60d252b62782f0b6e5de3f1797a2eedb192cebb62ac2d37fe55c0c167c0cad",
+    "inventory": "61c7467ec0f70cc27148d3df47ca32a5068bd577bfb4f4518efd33b8e1a24084"
+   },
+   "changed": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "debug=failure"
+    ],
+    "inspection": 0,
+    "oracle": null,
+    "make": 2,
+    "child": 0,
+    "failure": "write unix ->: use of closed network connection",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "895eec5ee0df1a00652b3b375b2328e6d60c695d5e043c2babb6a8935b3e30b1",
+    "inventory": "5e5842f04f5b99181e4d59dce197887237bb4839444e457d22443b3b5e4f60a4"
+   },
+   "binary": "4a5efbd65095803a596f8e2eff9b75070f877db7174f5c464ff9b82f15ddbda6"
+  },
+  "unlock": {
+   "original": {
+    "excluded": true,
+    "child_waited": true,
+    "status": 0
+   },
+   "changed": {
+    "excluded": false,
+    "child_waited": true,
+    "status": 0
+   },
+   "binary": "5ffe19b1b2ec2023bcacb916fcc725603d9b28f1a7675c0d5d4768aea1a1c617"
+  }
+ }
+}

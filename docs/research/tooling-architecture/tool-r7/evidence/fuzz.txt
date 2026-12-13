@@ -1,0 +1,88 @@
+fuzz-Admission.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 54573 (18185/sec), new interesting: 79 (total: 82)
+fuzz: elapsed: 6s, execs: 54573 (0/sec), new interesting: 79 (total: 82)
+fuzz: elapsed: 9s, execs: 54573 (0/sec), new interesting: 79 (total: 82)
+fuzz: elapsed: 12s, execs: 54573 (0/sec), new interesting: 79 (total: 82)
+fuzz: elapsed: 15s, execs: 54573 (0/sec), new interesting: 79 (total: 82)
+fuzz: elapsed: 16s, execs: 54573 (0/sec), new interesting: 79 (total: 82)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestreport	16.201s
+fuzz-Completion.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 155470 (51823/sec), new interesting: 50 (total: 52)
+fuzz: elapsed: 6s, execs: 185754 (10095/sec), new interesting: 76 (total: 78)
+fuzz: elapsed: 9s, execs: 318914 (44372/sec), new interesting: 79 (total: 81)
+fuzz: elapsed: 12s, execs: 616388 (99157/sec), new interesting: 80 (total: 82)
+fuzz: elapsed: 15s, execs: 616388 (0/sec), new interesting: 80 (total: 82)
+fuzz: elapsed: 16s, execs: 616388 (0/sec), new interesting: 80 (total: 82)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/cteststage	16.223s
+fuzz-ConfiguredInventory.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 3133 (1044/sec), new interesting: 7 (total: 10)
+fuzz: elapsed: 6s, execs: 3133 (0/sec), new interesting: 7 (total: 10)
+fuzz: elapsed: 9s, execs: 3133 (0/sec), new interesting: 7 (total: 10)
+fuzz: elapsed: 12s, execs: 3133 (0/sec), new interesting: 7 (total: 10)
+fuzz: elapsed: 15s, execs: 3133 (0/sec), new interesting: 7 (total: 10)
+fuzz: elapsed: 16s, execs: 3133 (0/sec), new interesting: 7 (total: 10)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	16.208s
+fuzz-Lift.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/4 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 4/4 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 127126 (42361/sec), new interesting: 108 (total: 112)
+fuzz: elapsed: 6s, execs: 259606 (44160/sec), new interesting: 139 (total: 143)
+fuzz: elapsed: 9s, execs: 337143 (25853/sec), new interesting: 154 (total: 158)
+fuzz: elapsed: 12s, execs: 400668 (21169/sec), new interesting: 177 (total: 181)
+fuzz: elapsed: 15s, execs: 648540 (82653/sec), new interesting: 216 (total: 220)
+fuzz: elapsed: 16s, execs: 648540 (0/sec), new interesting: 216 (total: 220)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestadmission	16.240s
+fuzz-Live.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 18317 (6104/sec), new interesting: 55 (total: 57)
+fuzz: elapsed: 6s, execs: 177409 (53031/sec), new interesting: 89 (total: 91)
+fuzz: elapsed: 9s, execs: 177409 (0/sec), new interesting: 89 (total: 91)
+fuzz: elapsed: 12s, execs: 177409 (0/sec), new interesting: 89 (total: 91)
+fuzz: elapsed: 15s, execs: 177409 (0/sec), new interesting: 89 (total: 91)
+fuzz: elapsed: 16s, execs: 177409 (0/sec), new interesting: 89 (total: 91)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/cteststage	16.209s
+fuzz-Mandatory.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 60740 (20240/sec), new interesting: 87 (total: 89)
+fuzz: elapsed: 6s, execs: 60740 (0/sec), new interesting: 87 (total: 89)
+fuzz: elapsed: 9s, execs: 60740 (0/sec), new interesting: 87 (total: 89)
+fuzz: elapsed: 12s, execs: 60740 (0/sec), new interesting: 87 (total: 89)
+fuzz: elapsed: 15s, execs: 60740 (0/sec), new interesting: 87 (total: 89)
+fuzz: elapsed: 16s, execs: 60740 (0/sec), new interesting: 87 (total: 89)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	16.213s
+fuzz-Receipt.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 192383 (64106/sec), new interesting: 158 (total: 161)
+fuzz: elapsed: 6s, execs: 403803 (70473/sec), new interesting: 185 (total: 188)
+fuzz: elapsed: 9s, execs: 618821 (71696/sec), new interesting: 218 (total: 221)
+fuzz: elapsed: 12s, execs: 808243 (63132/sec), new interesting: 300 (total: 303)
+fuzz: elapsed: 15s, execs: 1000634 (64139/sec), new interesting: 311 (total: 314)
+fuzz: elapsed: 15s, execs: 1000634 (0/sec), new interesting: 311 (total: 314)
+PASS
+ok  	github.com/RecastIR/forge/tools/internal/ctestsession	15.317s
+fuzz-ScanReport.log
+fuzz: elapsed: 0s, gathering baseline coverage: 0/7 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 7/7 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 82596 (27522/sec), new interesting: 105 (total: 112)
+fuzz: elapsed: 6s, execs: 105113 (7506/sec), new interesting: 117 (total: 124)
+fuzz: elapsed: 9s, execs: 276067 (56985/sec), new interesting: 133 (total: 140)
+fuzz: elapsed: 12s, execs: 325961 (16631/sec), new interesting: 139 (total: 146)
+fuzz: elapsed: 15s, execs: 325961 (0/sec), new interesting: 139 (total: 146)
+fuzz: elapsed: 16s, execs: 325961 (0/sec), new interesting: 139 (total: 146)
+PASS
+ok  	github.com/RecastIR/forge/tools/ctest-junit	16.227s

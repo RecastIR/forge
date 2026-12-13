@@ -73,8 +73,13 @@ type observation struct {
 	Device, Inode                                            uint64
 	Owner, Workers                                           int
 	Executable, ExecutableSHA, EnvironmentSHA, GeneratedSHA  string
-	Make, Registration, Execution                            process
+	Make, FullRegistration, Registration, Execution          process
 	PreflightSHA, ReportSHA                                  string
+	FullSHA                                                  string
+	BuildNS                                                  []int64
+	Products                                                 map[string]product
+	RegistrationOnly, Fixture                                bool
+	SourceChecks                                             int64
 	Validation, Acquisition, Admission, Publication, Recheck int64
 	External, Status                                         int
 	Inspection, Oracle                                       *int
@@ -164,11 +169,11 @@ func (b *inventoryBuffer) Write(p []byte) (int, error) {
 
 type operation struct {
 	plan
-	live              Live
-	lock              *os.File
-	state             handoff
-	record            *observation
-	inventory, report evidenceFile
+	live                           Live
+	lock                           *os.File
+	state                          handoff
+	record                         *observation
+	inventory, report, full, claim evidenceFile
 }
 
 // Bind the CMake-generated registration files separately. A postflight
@@ -179,8 +184,7 @@ func generated(dir string) (string, error) {
 		if err != nil {
 			return err
 		}
-		switch d.Name() {
-		case "CTestTestfile.cmake", "CMakeCache.txt", "CTestCustom.cmake", "conan_toolchain.cmake":
+		if strings.HasPrefix(path, dir+"/generated/") && d.Type().IsRegular() || strings.HasSuffix(d.Name(), ".cmake") || d.Name() == "CMakeCache.txt" || d.Name() == "Makefile" || d.Name() == ".forge-ctest-managed" {
 			st, e := os.Lstat(path)
 			if e != nil {
 				return e
@@ -205,7 +209,18 @@ func (a *operation) check() error {
 	if err := a.verifyLock(a.lock); err != nil {
 		return err
 	}
-	if err := a.live.verifySource(); err != nil {
+	if err := a.checkSource(); err != nil {
+		return err
+	}
+	if err := a.claim.verify(); err != nil {
+		return err
+	}
+	if a.full.path != "" {
+		if err := a.full.verify(); err != nil {
+			return err
+		}
+	}
+	if err := a.verifyProducts(); err != nil {
 		return err
 	}
 	hash, err := generated(a.dir)
@@ -251,7 +266,16 @@ func (a *operation) preflight(ctx context.Context, o Owner) error {
 	if err := a.verifyHandoff(a.lock, a.state); err != nil {
 		return err
 	}
-	if err := a.live.verifySource(); err != nil {
+	if len(a.state.BuildNS) != 2 || a.state.BuildNS[0] <= 0 || a.state.BuildNS[1] <= 0 {
+		return errors.New("missing completed configure and build")
+	}
+	a.record.BuildNS = a.state.BuildNS
+	var err error
+	a.claim, err = bindFile(a.dir+"/.ctest-unsettled", 128)
+	if err != nil {
+		return err
+	}
+	if err := a.checkSource(); err != nil {
 		return err
 	}
 	if a.LocalCapture {
@@ -263,7 +287,7 @@ func (a *operation) preflight(ctx context.Context, o Owner) error {
 	if err := os.Mkdir(archive, 0700); err != nil {
 		return err
 	}
-	for _, file := range []string{"required-tests.xml", "inventory.json"} {
+	for _, file := range []string{"required-tests.xml", "inventory.json", "registered.json"} {
 		if err := prepare(a.dir+"/"+file, archive); err != nil {
 			return err
 		}
@@ -273,6 +297,22 @@ func (a *operation) preflight(ctx context.Context, o Owner) error {
 		return err
 	}
 	a.record.GeneratedSHA = generatedSHA
+	var full inventoryBuffer
+	if a.Gate == "release" && !a.live.Fixture {
+		args := append(slices.Clone(a.registration[:len(a.registration)-3]), "--show-only=json-v1")
+		if err := a.invoke(ctx, o, &a.record.FullRegistration, args, &full); err != nil {
+			return err
+		}
+		path := a.dir + "/registered.json"
+		a.record.FullSHA = fmt.Sprintf("%x", sha256.Sum256(full.data.Bytes()))
+		if err := writeNew(path, full.data.Bytes()); err != nil {
+			return err
+		}
+		a.full, err = bindFile(path, ctestadmission.MaxConfiguredBytes)
+		if err != nil || a.full.digest != a.record.FullSHA {
+			return errors.New("changed full inventory")
+		}
+	}
 	var raw inventoryBuffer
 	if err := a.invoke(ctx, o, &a.record.Registration, a.registration, &raw); err != nil {
 		return err
@@ -290,7 +330,23 @@ func (a *operation) preflight(ctx context.Context, o Owner) error {
 		return errors.New("changed original registration")
 	}
 	_, err = o.Selection.ValidateConfigured(raw.data.Bytes(), a.Gate, a.dir)
-	return err
+	if err != nil {
+		return err
+	}
+	if a.live.Fixture {
+		return a.products(nil)
+	}
+	data := raw.data.Bytes()
+	if a.Gate == "release" {
+		data = full.data.Bytes()
+	} else {
+		a.record.FullSHA = a.record.PreflightSHA
+	}
+	commands, err := o.Selection.ValidateGraph(data, raw.data.Bytes(), a.Gate, a.state.Interpreter)
+	if err != nil {
+		return err
+	}
+	return a.products(commands)
 }
 
 // Capture after Wait even on failure. Never replace the original execution

@@ -234,3 +234,26 @@ func FuzzLive(f *testing.F) {
 		_, _ = ParseLive([]string{"--live-stage", "--scope", "dev", "--run-id", "id", "--evidence", "/invalid", "--revision", strings.Repeat("a", 40)}, strings.NewReader(string(b)))
 	})
 }
+
+func TestIndependentOutput(t *testing.T) {
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	dest := dir + "/status"
+	if err := independentOutput(dest); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{".ctest-unsettled", "guest-process.active", ".forge-ctest-managed"} {
+		marker := dir + "/" + name
+		if err := os.Symlink("missing", marker); err != nil {
+			t.Fatal(err)
+		}
+		if independentOutput(dest) == nil {
+			t.Fatal("accepted reserved output", name)
+		}
+		if err := os.Remove(marker); err != nil {
+			t.Fatal(err)
+		}
+	}
+}

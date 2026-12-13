@@ -13,42 +13,47 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+
+	"github.com/RecastIR/forge/tools/internal/ctestpublish"
 )
 
-const LiveUsage = "ctest-junit --live-stage --scope dev|sanitize|native|release --run-id ID --evidence DIR --revision SHA"
-const (
-	handoffPath    = "docs/research/tooling-architecture/tool-r6/handoff.py"
-	stagedWorkflow = "b16f502c59d37fa28a7030d742a595347f681e7827ec5d2f053f294f45aae8b0"
-	maxEnvelope    = 1 << 20
-)
+const LiveUsage = "ctest-junit --live-stage --scope dev|sanitize|native|release --run-id ID --evidence DIR --revision SHA [--registration-only]"
+const maxEnvelope = 1 << 20
 
 // Trusted job inputs, selected before the sealed entry sanitizes its own
 // environment. There are no caller-supplied child commands or outcomes.
 type LiveRequest struct {
-	Source, SourceSHA, ReleaseFilter string
-	Environment                      map[string]string
+	Source, SourceSHA, ReleaseFilter, ManagedKey string
+	Environment                                  map[string]string
 }
 
 type Live struct {
 	Config
 	LiveRequest
-	Revision, BuildRoot string
+	Revision, BuildRoot       string
+	RegistrationOnly, Fixture bool
 }
 
 func digestFile(path string, limit int64) (string, error) {
+	return digestRegular(path, limit, true)
+}
+
+// System tool launchers may have hard links. Source, evidence and all private
+// build products require an unaliased regular file.
+func digestRegular(path string, limit int64, unique bool) (string, error) {
 	f, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
 	if err != nil {
 		return "", err
 	}
 	defer f.Close()
 	st, err := f.Stat()
-	if err != nil || !regular(st) || st.Size() > limit {
+	if err != nil || !st.Mode().IsRegular() || unique && !regular(st) || st.Size() > limit {
 		return "", fmt.Errorf("invalid or oversized file %s", path)
 	}
 	h := sha256.New()
 	n, err := io.Copy(h, io.LimitReader(f, limit+1))
 	after, e := os.Lstat(path)
-	if err != nil || e != nil || n != st.Size() || !same(st, after) {
+	if err != nil || e != nil || n != st.Size() || !os.SameFile(st, after) || st.Size() != after.Size() || st.ModTime() != after.ModTime() || unique && !regular(after) {
 		return "", fmt.Errorf("changed file %s", path)
 	}
 	return fmt.Sprintf("%x", h.Sum(nil)), nil
@@ -74,15 +79,19 @@ func physicalDir(path string) (os.FileInfo, error) {
 	return st, nil
 }
 
-// The job authenticates the fixture projection separately from the sealed
-// checkout. Only the standard build subtree is mutable inside this projection.
+// Production requires the exact source digest supplied by the independent
+// launcher. Controlled fixtures have their own invocation and must still use
+// the authenticated Make recipe, endpoint and preset definitions.
 func (l Live) verifySource() error {
 	if _, err := physicalDir(l.Source); err != nil {
 		return err
 	}
-	expected := map[string]string{"cmake/workflow.py": stagedWorkflow}
-	for file, original := range map[string]string{"Makefile": "Makefile", "CMakePresets.json": "CMakePresets.json", "cmake/handoff.py": handoffPath} {
-		sum, err := digestFile(original, maxEnvelope)
+	expected := map[string]string{}
+	if !l.Fixture && (l.SourceSHA == "" || l.SourceSHA != os.Getenv("FORGE_SEALED_SOURCE_SHA")) {
+		return errors.New("application projection differs from sealed revision")
+	}
+	for _, file := range []string{"Makefile", "CMakePresets.json", "cmake/workflow.py", "cmake/ctest_owner.py", "cmake/build_guard.py"} {
+		sum, err := digestFile(file, maxEnvelope)
 		if err != nil {
 			return err
 		}
@@ -100,10 +109,10 @@ func (l Live) verifySource() error {
 			return nil
 		}
 		rel, _ := filepath.Rel(l.Source, path)
-		if strings.ContainsAny(rel, "\r\n") || len(lines) >= 4096 {
+		if strings.ContainsAny(rel, "\r\n") || len(lines) >= 8192 {
 			return errors.New("unsupported staged source")
 		}
-		digest, err := digestFile(path, 16<<20)
+		digest, err := digestFile(path, 64<<20)
 		if err != nil {
 			return err
 		}
@@ -128,7 +137,12 @@ func (l Live) verifySource() error {
 
 func ParseLive(args []string, input io.Reader) (Live, error) {
 	var l Live
-	if len(args) != 9 || args[0] != "--live-stage" || args[7] != "--revision" || len(args[8]) != 40 || strings.Trim(args[8], "0123456789abcdef") != "" {
+	if len(args) == 10 && args[9] == "--registration-only" {
+		l.RegistrationOnly = true
+		args = args[:9]
+	}
+	l.Fixture = len(args) > 0 && args[0] == "--fixture-stage"
+	if len(args) != 9 || (!l.Fixture && args[0] != "--live-stage") || args[7] != "--revision" || len(args[8]) != 40 || strings.Trim(args[8], "0123456789abcdef") != "" {
 		return l, errors.New(LiveUsage)
 	}
 	l.Revision = args[8]
@@ -136,7 +150,19 @@ func ParseLive(args []string, input io.Reader) (Live, error) {
 	if err != nil || len(raw) > maxEnvelope || json.Unmarshal(raw, &l.LiveRequest, json.RejectUnknownMembers(true)) != nil || l.Environment == nil {
 		return l, errors.New("invalid live job description")
 	}
+	if len(l.ManagedKey) != 64 || strings.Trim(l.ManagedKey, "0123456789abcdef") != "" {
+		return l, errors.New("invalid managed root key")
+	}
+	if l.Fixture {
+		// Fixture authority cannot release a production claim.
+		l.ManagedKey = fmt.Sprintf("%x", sha256.Sum256([]byte("fixture/"+l.ManagedKey)))
+	}
 	env := l.Environment
+	for _, key := range []string{"MAKEFLAGS", "GNUMAKEFLAGS", "MAKEFILES", "MFLAGS", "FORGE_LIVE_HANDOFF", "FORGE_CTEST_REVISION", "FORGE_SEALED_LOCK_FD", "FORGE_SEALED_SOURCE_SHA"} {
+		if _, ok := env[key]; ok {
+			return l, fmt.Errorf("reserved live environment: %s", key)
+		}
+	}
 	if env["CTEST_ARGS"] != "" {
 		return l, errors.New("unexpected CTest arguments, repeat or rerun request")
 	}
@@ -148,6 +174,9 @@ func ParseLive(args []string, input io.Reader) (Live, error) {
 	l.Config, err = parseConfig(args[:7], func(k string) string { return env[k] })
 	if err != nil {
 		return l, err
+	}
+	if l.MemoryFile != "" && (l.MemoryFile == l.Summary || l.MemoryFile == l.GitHubOutput || l.MemoryFile == l.Timing || l.MemoryFile == l.Evidence || strings.HasPrefix(l.MemoryFile, l.Evidence+"/")) {
+		return l, errors.New("memory evidence overlaps stage publication")
 	}
 	if err = l.CheckPaths(); err != nil {
 		return l, err
@@ -184,12 +213,43 @@ func ParseLive(args []string, input io.Reader) (Live, error) {
 	if exact := env["BUILD_DIR"]; exact != "" && (l.Scope == "native" || exact != root+"/"+l.Scope) {
 		return l, errors.New("BUILD_DIR differs from selected configuration")
 	}
-	for _, out := range []string{l.Summary, l.GitHubOutput, l.Timing} {
+	for _, out := range []string{l.Summary, l.GitHubOutput, l.Timing, l.MemoryFile, l.Evidence} {
+		if out == "" {
+			continue
+		}
+		if err := independentOutput(out); err != nil {
+			return l, err
+		}
 		if out == root || strings.HasPrefix(out, root+"/") || out == l.Source || strings.HasPrefix(out, l.Source+"/") {
 			return l, errors.New("publication aliases build or source")
 		}
 	}
+	if strings.HasPrefix(l.Source+"/", root+"/") || strings.HasPrefix(cwd+"/", root+"/") || strings.HasPrefix(cwd+"/", l.Source+"/") {
+		return l, errors.New("invalid nested root")
+	}
 	return l, l.verifySource()
+}
+
+// Check other configurations too. An output must not borrow another
+// operation's cache, evidence or parent even when this operation owns its root.
+func independentOutput(path string) error {
+	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
+		return fmt.Errorf("invalid output %q", path)
+	}
+	dir := filepath.Dir(path)
+	if actual, err := filepath.EvalSymlinks(dir); err != nil || actual != dir {
+		return fmt.Errorf("indirect output parent %q", dir)
+	}
+	if st, err := os.Lstat(path); err == nil {
+		if st.IsDir() {
+			dir = path
+		} else if !regular(st) {
+			return fmt.Errorf("aliased output %q", path)
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return ctestpublish.CheckDirectory(dir)
 }
 
 type plan struct {
@@ -198,6 +258,26 @@ type plan struct {
 	registration, execution []string
 	env                     map[string]string
 	directory               os.FileInfo
+}
+
+// Check the request before creating even the private timing ledger. Python
+// independently validates the full physical binding under the original lock.
+func (l Live) authorized(p plan) error {
+	for _, dir := range []string{l.BuildRoot, p.dir} {
+		path := dir + "/.forge-ctest-managed"
+		var mark struct {
+			Owner    string `json:"owner"`
+			Revision string `json:"revision"`
+		}
+		if _, err := digestFile(path, 16384); err != nil {
+			return err
+		}
+		raw, err := os.ReadFile(path)
+		if err != nil || json.Unmarshal(raw, &mark) != nil || mark.Revision != l.Revision || mark.Owner != fmt.Sprintf("%x", sha256.Sum256([]byte(l.ManagedKey))) {
+			return fmt.Errorf("foreign managed build %q", dir)
+		}
+	}
+	return nil
 }
 
 func (l Live) plan(preset string) (plan, error) {
@@ -211,6 +291,13 @@ func (l Live) plan(preset string) (plan, error) {
 	p.directory, err = physicalDir(p.dir)
 	if err != nil {
 		return p, err
+	}
+	for _, base := range []string{l.BuildRoot, p.dir} {
+		for _, marker := range []string{"guest-process.active", ".ctest-unsettled"} {
+			if err = absent(base + "/" + marker); err != nil {
+				return p, err
+			}
+		}
 	}
 	p.token, err = RunIdentity("")
 	if err != nil {

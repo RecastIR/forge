@@ -1,0 +1,221 @@
+{
+ "revision": "0014d157241911dc6d6cdfbc2c086740317f889f",
+ "worker": "ce0d8e7eebf4934536f4cdce90a1fb4b83e2158fe6b21d6ffc3c81763d5b5cd7",
+ "checks": {
+  "ordinary-dev-configure": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-dev-build": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-dev-test": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-dev-fixtures": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-dev-clean": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-dev-provision": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-dev-update-lock": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "exact-dev": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "shell-dev": {
+   "exit": 1,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-configure": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-build": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-test": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-fixtures": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-clean": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-provision": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-sanitize-update-lock": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "exact-sanitize": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "shell-sanitize": {
+   "exit": 1,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-configure": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-build": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-test": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-fixtures": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-clean": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-provision": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "ordinary-release-update-lock": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "exact-release": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "shell-release": {
+   "exit": 1,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "sanitize": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "external-lint": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "reprovision": {
+   "exit": 2,
+   "diagnostic": "File exists",
+   "unchanged": true
+  },
+  "foreign-key": {
+   "exit": 2,
+   "diagnostic": "Foreign managed configuration",
+   "unchanged": true
+  },
+  "wrong-owner": {
+   "exit": 2,
+   "diagnostic": "foreign managed build \"$OUT/reuse-jzj8g_3o/first/build µ\"\n",
+   "unchanged": true
+  },
+  "changed-run": {
+   "exit": 2,
+   "diagnostic": "conflicting FORGE_TEST_RUN_ID\n",
+   "unchanged": true
+  },
+  "changed-revision": {
+   "exit": 2,
+   "diagnostic": "foreign managed build \"$OUT/reuse-jzj8g_3o/first/build µ\"\n",
+   "unchanged": true
+  },
+  "alias": {
+   "exit": 2,
+   "diagnostic": "Managed or unsettled build",
+   "unchanged": true
+  },
+  "borrowed-GITHUB_OUTPUT": {
+   "exit": 2,
+   "diagnostic": "unexpected evidence $OUT/reuse-jzj8g_3o/first/build µ/dev/.forge-ctest-managed\n",
+   "unchanged": true
+  },
+  "borrowed-GITHUB_STEP_SUMMARY": {
+   "exit": 2,
+   "diagnostic": "unexpected evidence $OUT/reuse-jzj8g_3o/first/build µ/dev/.forge-ctest-managed\n",
+   "unchanged": true
+  },
+  "borrowed-FORGE_MEMORY_EVENT_EVIDENCE": {
+   "exit": 2,
+   "diagnostic": "unexpected evidence $OUT/reuse-jzj8g_3o/first/build µ/dev/.forge-ctest-managed\n",
+   "unchanged": true
+  },
+  "borrowed-alias": {
+   "exit": 2,
+   "diagnostic": "indirect output directory: $OUT/reuse-jzj8g_3o/aliased/receipt\n",
+   "unchanged": true
+  },
+  "fixture-in-application": {
+   "exit": 2,
+   "diagnostic": "foreign managed build \"$OUT/reuse-jzj8g_3o/domain/build µ\"\n",
+   "unchanged": true
+  },
+  "guest-process.active": {
+   "exit": 2,
+   "diagnostic": "unexpected evidence $OUT/reuse-jzj8g_3o/first/build µ/dev/guest-process.active\n",
+   "unchanged": true
+  },
+  ".ctest-unsettled": {
+   "exit": 2,
+   "diagnostic": "unexpected evidence $OUT/reuse-jzj8g_3o/second/build µ/dev/.ctest-unsettled\n",
+   "unchanged": true
+  },
+  "replaced": {
+   "exit": 2,
+   "diagnostic": "Forge: Foreign managed configuration $OUT/reuse-jzj8g_3o/replacement/build µ/dev\nmake: *** [test] Error 1\nlive CTest: EOF\nwrite unix ->: write: broken pipe\n",
+   "unchanged": true
+  }
+ }
+}

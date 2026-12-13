@@ -23,6 +23,9 @@ from native_oracles import BEHAVIOR_TESTS, configured_commands, junit_evidence, 
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "cmake"))
+from build_guard import reject_publication, reject_unowned
+
 OFFLINE = ["/usr/bin/sandbox-exec", "-p", '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))']
 SANITIZER = re.compile(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer|runtime error:", re.IGNORECASE)
 TRIAL_TIMEOUT = 25 * 60
@@ -70,6 +73,8 @@ def ctest_command(build):
 
 
 def setup(build, evidence, preset, schedule):
+    reject_unowned(build)
+    reject_unowned(evidence)
     evidence.mkdir(parents=True)
     setup_dir = evidence / "setup"
     setup_dir.mkdir()
@@ -82,6 +87,7 @@ def setup(build, evidence, preset, schedule):
                          f"BUILD_DIR={build}"]
     with (setup_dir / "build.log").open("wb") as log:
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+    reject_unowned(build)
     inventory = json.loads(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
     configured_commands(inventory["tests"], preset)
     names = [test["name"] for test in inventory["tests"]]
@@ -276,9 +282,10 @@ def measure(build, evidence, round_id, order, profile=False):
     ctest_logs = build / "Testing" / "Temporary"
     for workers in order:
         trial = trial_dir(evidence, round_id, workers)
+        reject_unowned(ctest_logs)
+        reject_unowned(fixture_root)
+        reject_unowned(trial)
         trial.mkdir(parents=True)
-        if (build / "guest-process.active").exists():
-            raise RuntimeError("Unsettled guest process operation, preserve this build")
         current = json.loads(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
         commands = configured_commands(current["tests"], build.name)
         if commands != configured_commands(read_json(evidence / "setup/inventory.json")["tests"], build.name):
@@ -291,8 +298,8 @@ def measure(build, evidence, round_id, order, profile=False):
         measurements = run_ctest(build, trial, workers, profile)
         for log in ctest_logs.glob("Last*.log"):
             shutil.copyfile(log, trial / log.name)
-        if ((build / "guest-process.active").exists()
-                or measurements.get("cleanup", {}).get("after_settling") != [] or measurements.get("cleanup_error")):
+        reject_unowned(build)
+        if measurements.get("cleanup", {}).get("after_settling") != [] or measurements.get("cleanup_error"):
             raise RuntimeError(f"Could not verify clean subprocess exit. See {trial / 'resources.json'}")
         with (trial / "ctest.log").open(encoding="utf-8", errors="replace") as log:
             findings = "".join(line for line in log if SANITIZER.search(line))
@@ -474,6 +481,9 @@ def main():
     if build == evidence or build in evidence.parents:
         parser.error("keep evidence outside the preset's build directory")
     try:
+        reject_publication(evidence / "comparison.json")
+        if args.phase != "compare":
+            reject_unowned(build)
         if args.phase in (None, "setup"):
             schedule = trial_schedule(args.workers, args.repetitions)
             setup(build, evidence, args.preset, schedule)

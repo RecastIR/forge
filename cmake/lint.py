@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 
+from build_guard import reject_unowned
 from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
                         qualified_portable, unique_keys, verify_variants)
 from style import changed_sources, comparison_base, git, native, sources
@@ -290,6 +291,9 @@ def create_overlay(include, headers, folder):
 
 
 def main(include, tidy, database_flag, database, *translation_units):
+    evidence = os.environ.get("FORGE_LINT_EVIDENCE")
+    if evidence:
+        reject_unowned(evidence)
     system = platform.system()
     limit = worker_count(system, os.environ.get("FORGE_LINT_JOBS"))
     scope = os.environ.get("FORGE_LINT_SCOPE") or ("owned" if system == "Linux" and not translation_units else "full")
@@ -310,7 +314,6 @@ def main(include, tidy, database_flag, database, *translation_units):
     options = phase_options(changes)
     headers = [str(path.absolute()) for path in sources() if native(path) and path.suffix == ".h"]
     header_filter = "^(" + "|".join(map(re.escape, headers)) + ")$" if headers else "^$"
-    evidence = os.environ.get("FORGE_LINT_EVIDENCE")
     print(f"clang-tidy {scope} analysis on {system}: {len(units)} translation units, {limit} worker(s)", flush=True)
     with tempfile.TemporaryDirectory(prefix="forge-lint-") as temp:
         folder = Path(temp)

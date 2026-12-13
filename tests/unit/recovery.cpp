@@ -1347,6 +1347,7 @@ int main(int argc, char **argv) try {
     checkJumpTable(jumps, "frame_switch", {.count = 3, .duplicate = 2, .loadOpcode = "MOV32rm"});
     checkJumpTable(jumps, "held_switch",
                    {.count = 4, .duplicate = 2, .loadOpcode = "MOVSX64rm32", .calls = 2});
+    checkJumpTable(jumps, "register_switch", {.count = 4, .duplicate = 3, .loadOpcode = "MOV32rm"});
     const AnalyzedImage indirect(
         std::make_unique<ParsedImage>(InputFile(argv[4]), ParsePolicy::Inspection),
         DebugInfo::Omit);

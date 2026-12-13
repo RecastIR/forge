@@ -21,6 +21,7 @@ from test_native_differential import OUTPUT as NEGATIVE_OUTPUT, mandatory_tests
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
 from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
                         qualified_portable, verify_variants)
+from build_guard import reject_publication, reject_unowned
 from style import changed_sources, comparison_base
 from ci_host import LINUX_ANALYSIS_IMAGE, PRODUCTION, qualified_analysis_pair
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
@@ -810,6 +811,9 @@ def main():
     parser.add_argument("--imul-windows", type=Path, help="raw native Windows IMUL observation directory")
     parser.add_argument("--memory-operands-windows", type=Path, help="raw native Windows memory-operand observations")
     args = parser.parse_args()
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        reject_publication(step_summary)
     run_id = os.environ["FORGE_TEST_RUN_ID"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=diff.SUITE, text=True).strip()
     if args.jobs is not None:
@@ -829,6 +833,7 @@ def main():
         report = aggregate(run_id, revision, jobs, negative_output=NEGATIVE_OUTPUT)
     report["environment"] = "github-actions" if args.jobs is not None else "local"
     folder = diff.BUILD / "differential/coverage"
+    reject_unowned(folder)
     folder.mkdir(parents=True, exist_ok=True)
     qualification_path = args.qualification_report
     if qualification_path is None and args.require_qualified:
@@ -846,6 +851,7 @@ def main():
         try:
             require(qualification_path.resolve() != (folder / "coverage.json").resolve(),
                     "instruction qualification report must be separate from coverage.json")
+            reject_unowned(qualification_path)
             qualification_path.parent.mkdir(parents=True, exist_ok=True)
             diff.write_json(qualification_path, qualification)
         except (OSError, ValueError) as error:
@@ -853,8 +859,9 @@ def main():
             report["gate"] = "failed"
     diff.write_json(folder / "coverage.json", report)
     summary = markdown(report)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as stream:
+    if step_summary:
+        reject_publication(step_summary)
+        with Path(step_summary).open("a") as stream:
             stream.write(summary)
     print(summary)
     return int(report["gate"] != "passed")

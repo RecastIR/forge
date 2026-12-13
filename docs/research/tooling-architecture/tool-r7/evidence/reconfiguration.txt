@@ -1,0 +1,25 @@
+CMake Warning (author) at CMakeLists.txt:9 (file):
+  Given path:
+
+    $OUT/graph-dublhw2q/explicit/Forge π/build
+
+  does not refer to an existing path on disk.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Error at tests/CMakeLists.txt:770 (message):
+  Cannot establish exact Python command binding for guest_process.
+
+    Python3_EXECUTABLE=/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+    Probe status: 0
+    Probe output: sys.executable=/opt/homebrew/opt/python@3.12/bin/python3.12
+
+
+
+  The selected interpreter must report the same spelling and preserve the -B
+  command.  Reconfigure with a verified Python 3.12 venv using
+  -DPython3_EXECUTABLE="/path/to/venv/bin/python".
+
+
+make: *** [test] Error 1
+live CTest: EOF
+write unix ->: write: broken pipe

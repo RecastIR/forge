@@ -29,6 +29,8 @@ from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verifi
 import native
 import workspace
 from evidence import stage_inputs
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
+from build_guard import reject_publication, reject_unowned
 
 OUTPUT = BUILD / "differential/windows-x64"
 DEFAULT_FORGE = BUILD / "dev/forge"
@@ -608,6 +610,7 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             f"{time.process_time() - cpu_started:.2f}s Python CPU. {details} (summed across workers).")
     print(line)
     if full_suite and step_summary:
+        reject_publication(step_summary)
         with Path(step_summary).open("a") as stream:
             print(f"- {line}", file=stream)
 
@@ -631,6 +634,11 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
     if jobs < 1:
         raise ValueError("jobs must be positive")
     folder = output / config
+    reject_unowned(folder)
+    if fixture is None and step_summary:
+        reject_publication(step_summary)
+    if record_tools:
+        reject_unowned(forge)
     output.mkdir(parents=True, exist_ok=True)
     with (output / ("." + config + ".lock")).open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -721,6 +729,7 @@ def main(argv=None):
     parser.add_argument("--record-tools", action="store_true",
                         help="verify and record the tools used by the mandatory stage")
     options = parser.parse_args(argv)
+    reject_unowned(options.forge)
     return run(options.config, options.fixture, references=options.reference_root,
                binaries=options.binary_root, forge=options.forge.resolve(), jobs=options.jobs,
                step_summary=os.environ.get("GITHUB_STEP_SUMMARY"), record_tools=options.record_tools)

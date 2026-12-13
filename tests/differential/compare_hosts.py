@@ -8,6 +8,7 @@ import sys
 import coverage_report as coverage
 import differential as diff
 import host_evidence
+from build_guard import reject_unowned
 from native_oracles import junit_evidence
 
 
@@ -109,6 +110,8 @@ def comparable(result):
 
 
 def main():
+    reject_unowned(diff.BUILD / "compatibility")
+    reject_unowned(diff.BUILD / "compatibility-report.json")
     run = os.environ["FORGE_TEST_RUN_ID"]
     _, attempt, revision = run.split("-")
     roles = json.loads(os.environ["ROLES"])

@@ -1,0 +1,452 @@
+[
+  {
+    "case": "direct",
+    "sha256": "9d06f02c681810c86410f90dd3eb01e9128a60020eb10c9ea569da149f82eb9b",
+    "site": "0x101d",
+    "gate": "ready",
+    "current": "EXECUTABLE_READY",
+    "reason": "complete",
+    "proposed": "admit",
+    "baseline_O2": {
+      "0x140000000": [
+        42,
+        42
+      ],
+      "0x143210000": [
+        42,
+        42
+      ]
+    },
+    "mismatch_control_fault": {
+      "0x140000000": [
+        125,
+        125
+      ],
+      "0x143210000": [
+        125,
+        125
+      ]
+    },
+    "probe": [
+      "walk 4125 1 256 candidate 8336",
+      "walk 4125 1 256 candidate 8336"
+    ]
+  },
+  {
+    "case": "direct split",
+    "sha256": "bd4f2e44fbcdc7a33c462814597874bfe88a184ece7d81bf531847bba5c4f52d",
+    "site": "0x1032",
+    "gate": "ready",
+    "current": "EXECUTABLE_READY",
+    "reason": "complete",
+    "proposed": "admit",
+    "baseline_O2": {
+      "0x140000000": [
+        42,
+        42
+      ],
+      "0x143210000": [
+        42,
+        42
+      ]
+    },
+    "probe": [
+      "walk 4146 2 256 candidate 8336",
+      "walk 4146 3 256 candidate 8336"
+    ]
+  },
+  {
+    "case": "direct limit",
+    "sha256": "73cedffa9c4b070dd4cdc3d86ab089cb39b248e8f164960d4f4ad2a8c2ed91ca",
+    "site": "0x111c",
+    "gate": "ready",
+    "current": "EXECUTABLE_READY",
+    "reason": "complete",
+    "proposed": "admit",
+    "baseline_O2": {
+      "0x140000000": [
+        42,
+        42
+      ],
+      "0x143210000": [
+        42,
+        42
+      ]
+    },
+    "probe": [
+      "walk 4380 256 256 candidate 8336",
+      "walk 4380 256 256 candidate 8336"
+    ]
+  },
+  {
+    "case": "direct exhausted",
+    "sha256": "1213bbebf9c3d26d2c018b05f3fafad9198dd38ad9ca922d331e132dd6d282db",
+    "site": "0x111d",
+    "gate": "budget",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x111d: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4381 257 256 budget 0"
+    ]
+  },
+  {
+    "case": "direct split different",
+    "sha256": "92d6e2a3835e1a8b0398fc4014f97003cbb1799b4f3191b45f2004ea288045f3",
+    "site": "0x1032",
+    "gate": "late",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1032: CALL64r [ffd0]: register call does not retain the same IAT load on every incoming path",
+    "proposed": "reject",
+    "probe": [
+      "walk 4146 2 256 candidate 8336",
+      "walk 4146 3 256 unproved 8344"
+    ]
+  },
+  {
+    "case": "direct split resumed different",
+    "sha256": "e525b5fc1a8cf3b603434fbc4d781b8b79c5934923f74f02e2686b48b25a7517",
+    "site": "0x1037",
+    "gate": "late",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1037: CALL64r [ffd0]: register call does not retain the same IAT load on every incoming path",
+    "proposed": "reject",
+    "probe": [
+      "walk 4151 2 256 candidate 8336",
+      "walk 4151 3 256 unproved 8344"
+    ]
+  },
+  {
+    "case": "direct bad_slot",
+    "sha256": "02f020a496b6616ef6d108ed382698a8ffa46cdc9168361f7f7525966f12f184",
+    "site": "0x101d",
+    "gate": "ownership",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x101d: CALL64r [ffd0]: no complete validated IAT slot at 0x2091",
+    "proposed": "reject",
+    "probe": [
+      "walk 4125 1 256 candidate 8337",
+      "deferred 4125 0x101d: CALL64r [ffd0]: no complete validated IAT slot at 0x2091",
+      "walk 4125 1 256 candidate 8337"
+    ]
+  },
+  {
+    "case": "direct missing_binding",
+    "sha256": "7db02cc4163ae8d0b409455c1f2c0a8560dff69b8e099141aae71f2164cd991a",
+    "site": "0x1029",
+    "gate": "binding",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1029: CALL64r [ffd0]: unsupported import msvcrt.dll!_stricmp at IAT slot 0x20c0",
+    "proposed": "reject until bound",
+    "probe": [
+      "walk 4137 2 256 candidate 8384",
+      "deferred 4137 0x1029: CALL64r [ffd0]: unsupported import msvcrt.dll!_stricmp at IAT slot 0x20c0",
+      "walk 4137 2 256 candidate 8384"
+    ]
+  },
+  {
+    "case": "observe across",
+    "sha256": "e971133afe49345b051e0082ef22ef6075e9fb57391b512cf6f8eb64e03fc433",
+    "site": "0x1042",
+    "gate": "ready",
+    "current": "EXECUTABLE_READY",
+    "reason": "complete",
+    "proposed": "admit",
+    "baseline_O2": {
+      "0x140000000": [
+        42,
+        42
+      ],
+      "0x143210000": [
+        42,
+        42
+      ]
+    },
+    "probe": [
+      "walk 4130 2 256 candidate 8336",
+      "walk 4162 1 256 candidate 8336",
+      "walk 4130 2 256 candidate 8336",
+      "walk 4162 1 256 candidate 8336"
+    ]
+  },
+  {
+    "case": "observe output",
+    "sha256": "aea99287e7bf3c8414d3743e5bc2e4fa56256876621f2059679fa20cca157aa5",
+    "site": "0x1055",
+    "gate": "ready",
+    "current": "EXECUTABLE_READY",
+    "reason": "complete",
+    "proposed": "admit",
+    "baseline_O2": {
+      "0x140000000": [
+        42,
+        42
+      ],
+      "0x143210000": [
+        42,
+        42
+      ]
+    },
+    "probe": [
+      "walk 4181 1 256 candidate 8376",
+      "walk 4181 1 256 candidate 8376"
+    ]
+  },
+  {
+    "case": "saved",
+    "sha256": "0eda763cd4c0ebcaf12c93ac07807ad89c769b6e2de858b9bf53f4061523b197",
+    "site": "0x1027",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1027: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "admit",
+    "probe": [
+      "walk 4135 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "across",
+    "sha256": "ad9271e63c4d7391f69a43a4e4752a32dd3f3ffe07f7ee2a7f9f7b51a4679def",
+    "site": "0x102f",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102f: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "admit",
+    "probe": [
+      "walk 4130 2 256 candidate 8336",
+      "walk 4143 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "split",
+    "sha256": "64e998a747453308ffb6d78d81ad6850d3f1d69a527ed75c1e295d0d1008a197",
+    "site": "0x1041",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1041: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "admit",
+    "probe": [
+      "walk 4161 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "split terminal",
+    "sha256": "65f5ab691dbaca82d1af07f89c571c1dee2a9f8b2eb32c7a3f0d13d2cf3f9fe5",
+    "site": "0x103e",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x103e: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "admit",
+    "probe": [
+      "walk 4158 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "split bypass",
+    "sha256": "33cec3a11cc58df504aac4bc899524792de033612574b74ff1d5d883a40864e7",
+    "site": "0x1035",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1035: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4149 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "split different",
+    "sha256": "f7a63cac47cf1396c5ec55446457331a3d8f8749eb26b12746f99bb8deba5eb2",
+    "site": "0x1041",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1041: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4161 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "split resumed different",
+    "sha256": "38e351d10f8b8874b038df965346e327d3c809deb24efa2e0d5c24ece2149153",
+    "site": "0x1046",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1046: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4166 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "disjoint",
+    "sha256": "360c44034ed2eae95542ab6a9a294456fa2741e868039d167ce5bc4312bd5928",
+    "site": "0x1030",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1030: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "admit",
+    "probe": [
+      "walk 4144 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "narrow",
+    "sha256": "ce98f279197edeeef0ab4980f77eb665324b8db153b312b882324874f3093b86",
+    "site": "0x1026",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1026: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4134 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "partial",
+    "sha256": "b69029643d7aa7f0d6da80184b25c803ce0c36027eb32ed2177bc2ac7d59da0f",
+    "site": "0x102c",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102c: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4140 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "overlap",
+    "sha256": "c22edbf295e03c463547f207a2474dd723c968dd92179f8bd4b319b5062996ba",
+    "site": "0x102f",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102f: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4143 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "shifted",
+    "sha256": "128fd97d04f69db7ceecd5bb9f6743087bcd4bcd86cac72284d64c9c52804735",
+    "site": "0x102b",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102b: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4139 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "alias",
+    "sha256": "9a432ebb859d1bccf71402bf0b9714f95484a904f92cab41068e01b2d914c4e5",
+    "site": "0x103d",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x103d: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4157 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "output",
+    "sha256": "e2bb0f14573a29f3084580c3613cc0822874c27a41e607c1f41d57074b80ca3b",
+    "site": "0x1042",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1042: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4162 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "guest",
+    "sha256": "736cfc8c897e2409a4443481ed814c25b4169c13e4fcd2c5317a5317cc62e718",
+    "site": "0x102c",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102c: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4140 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "outgoing",
+    "sha256": "c6876eacc9648a42ffb2fdb674f8f7316c2ead0627df9a6507951a371bc17a68",
+    "site": "0x103c",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x103c: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4156 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "across shadow",
+    "sha256": "a5429bdec4c1fdae9b925660f8a321d9508d9fe5913b11927054b7dbba3e157d",
+    "site": "0x102f",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102f: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4130 2 256 candidate 8336",
+      "walk 4143 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "across return_slot",
+    "sha256": "10fc41062dc0f632b302bb2b1349aded30c9061f224cebe3924878b5f05c0af5",
+    "site": "0x102f",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102f: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4130 2 256 candidate 8336",
+      "walk 4143 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "exhausted",
+    "sha256": "cf5737745445ed93109db081a8fac578f5d150ad3445d7e20c9a2590b12e81b5",
+    "site": "0x1127",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1127: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject",
+    "probe": [
+      "walk 4391 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "saved missing_binding",
+    "sha256": "3609118b4377193d1669f4e9b91f8c2f6461b7b150d5f18b9b130d6d2532a7f6",
+    "site": "0x102e",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102e: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "prove slot, reject until bound",
+    "probe": [
+      "walk 4142 1 256 unproved 0"
+    ]
+  },
+  {
+    "case": "missing_binding unresolved",
+    "sha256": "92a8e5df361867a4a490fc90be1c31e3a7e6d2c5649c993b05112ca82cd012b7",
+    "site": "0x1036",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x1036: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "reject without effects",
+    "probe": [
+      "walk 4137 2 256 candidate 8384",
+      "deferred 4137 0x1029: CALL64r [ffd0]: unsupported import msvcrt.dll!_stricmp at IAT slot 0x20c0",
+      "walk 4150 1 256 unproved 0"
+    ]
+  }
+]

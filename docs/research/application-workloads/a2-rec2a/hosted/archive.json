@@ -1,0 +1,23 @@
+{
+  "bytes": 94879548,
+  "sha256": "0064afab4dc5bd9de5ca7ce41c4e885f9912241ccdbae0b111df3365ac37559d",
+  "files": 6086,
+  "manifest_sha256": "1034e2c3fdb79972aa24ba0e05b477d85f750dd07b995f9576773590dec7a5a2",
+  "parts": [
+    {
+      "path": "evidence.tar.xz.part-00",
+      "bytes": 47185920,
+      "sha256": "b519819ab8d1a28c2ea9bf61b71917619ced0e1a27f01e1e0f21f44e57525f2a"
+    },
+    {
+      "path": "evidence.tar.xz.part-01",
+      "bytes": 47185920,
+      "sha256": "c926318c46aad99812aeeb54c1ee87fdc3b0c6a18c7ed4c8ca8188e1912c5926"
+    },
+    {
+      "path": "evidence.tar.xz.part-02",
+      "bytes": 507708,
+      "sha256": "51949b118f31c2083711bab2ef6b7225c955199d5abf61c4b360af8acf1e2f5d"
+    }
+  ]
+}

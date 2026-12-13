@@ -32,6 +32,10 @@ func (o Owner) RunLive(ctx context.Context, l Live) int {
 			fmt.Fprintln(o.Stderr, err)
 			return 2
 		}
+		if err := l.authorized(p); err != nil {
+			fmt.Fprintln(o.Stderr, err)
+			return 2
+		}
 		if status := o.liveStage(ctx, l, p); status != 0 {
 			return status
 		}
@@ -60,7 +64,7 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 	}
 	stat := p.directory.Sys().(*syscall.Stat_t)
 	r := observation{Revision: l.Revision, SourceSHA: l.SourceSHA, Directory: p.dir, Preset: p.Gate, Config: p.config, RunID: l.RunID,
-		Device: uint64(stat.Dev), Inode: stat.Ino, Workers: p.Workers}
+		RegistrationOnly: l.RegistrationOnly, Fixture: l.Fixture, Device: uint64(stat.Dev), Inode: stat.Ino, Workers: p.Workers}
 	a := operation{plan: p, live: l, record: &r}
 	err := a.run(ctx, o)
 	if a.lock != nil {
@@ -79,7 +83,25 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 		pub.write(pub.Summary, fmt.Sprintf("- %s took %.1fs (exit %d)\n", label, elapsed, *e.Exit), false)
 		pub.write(pub.Timing, fmt.Sprintf("%s\t%.1f\t%d\n", label, elapsed, *e.Exit), false)
 	}
-	result := o.liveOutcome(ctx, &a, &pub, start, err)
+	var result Result
+	if l.RegistrationOnly {
+		result.External = r.Make.status()
+		result.Status = result.External
+		if ctx.Err() != nil {
+			result.Status = 130
+		} else if err == nil {
+			if check := a.check(); check != nil {
+				err = check
+				r.Failure = check.Error()
+			}
+		}
+		if err != nil && result.Status == 0 {
+			result.Status = 1
+		}
+		result = pub.finish(result, o.Stderr)
+	} else {
+		result = o.liveOutcome(ctx, &a, &pub, start, err)
+	}
 	r.Status, r.External, r.Inspection, r.Oracle = result.Status, result.External, result.Inspection, result.Oracle
 	// A lack of guest markers alone cannot settle an interrupted producer.
 	// Only the intact, normally completed path releases a claim.
@@ -88,14 +110,14 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 	}
 	if a.lock != nil {
 		r.Quarantined = true
-		if err == nil && ctx.Err() == nil && r.Execution.status() == 0 && r.Make.status() == 0 && a.checkEvidence() == nil {
-			if e := os.Remove(p.dir + "/.ctest-unsettled"); e == nil {
-				r.Quarantined = false
-			} else {
-				fmt.Fprintln(o.Stderr, e)
-			}
+		if err == nil && ctx.Err() == nil && r.Status == 0 && r.Make.status() == 0 {
+			// Real guest settlement requires independent evidence. Registration
+			// and bounded synthetic fixtures are the only releasable operations.
+			r.Quarantined = !(l.RegistrationOnly || l.Fixture && r.Execution.status() == 0 && a.checkEvidence() == nil)
 		}
 		if r.Quarantined && r.Status == 0 {
+			r.Failure = "settlement unverified, preserve this build and use a fresh root"
+			fmt.Fprintln(o.Stderr, r.Failure)
 			r.Status = 1
 		}
 	}
@@ -106,6 +128,21 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 	if e != nil {
 		fmt.Fprintln(o.Stderr, e)
 		if r.Status == 0 {
+			return 5
+		}
+	}
+	if e == nil && a.lock != nil && !r.Quarantined {
+		if ctx.Err() != nil {
+			return 130
+		}
+		if e = a.verifyLock(a.lock); e == nil {
+			e = a.claim.verify()
+		}
+		if e == nil {
+			e = os.Remove(p.dir + "/.ctest-unsettled")
+		}
+		if e != nil {
+			fmt.Fprintln(o.Stderr, e)
 			return 5
 		}
 	}
@@ -134,12 +171,20 @@ func (a *operation) run(ctx context.Context, o Owner) error {
 		raw, _ := json.Marshal(a.state.Environment, json.Deterministic(true))
 		r.EnvironmentSHA = fmt.Sprintf("%x", sha256.Sum256(raw))
 		err = a.preflight(child, o)
-		if err == nil {
-			err = a.execute(child, o)
+		if a.live.RegistrationOnly {
+			if err == nil {
+				err = a.check()
+			}
+		} else {
+			if err == nil {
+				err = a.execute(child, o)
+			}
 		}
 	}
 	status := 1
-	if r.Execution.Exit != nil {
+	if a.live.RegistrationOnly && err == nil {
+		status = 0
+	} else if r.Execution.Exit != nil {
 		status = *r.Execution.Exit
 	} else if r.Registration.Exit != nil && *r.Registration.Exit != 0 {
 		status = *r.Registration.Exit
