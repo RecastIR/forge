@@ -1,0 +1,131 @@
+{
+  "schema": "forge.stricmp.producer.v1",
+  "llvm": "23.1.5",
+  "commands": [
+    [
+      "llvm-config",
+      "--version"
+    ],
+    [
+      "llvm-dlltool",
+      "-m",
+      "i386:x86-64",
+      "-d",
+      "kernel32.def",
+      "-l",
+      "kernel32.lib"
+    ],
+    [
+      "llvm-dlltool",
+      "-m",
+      "i386:x86-64",
+      "-d",
+      "version.def",
+      "-l",
+      "version.lib"
+    ],
+    [
+      "clang",
+      "--target=x86_64-pc-windows-msvc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O1",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-funwind-tables",
+      "-Xclang",
+      "-mno-incremental-linker-compatible",
+      "-c",
+      "probe.c",
+      "-o",
+      "probe.obj"
+    ],
+    [
+      "lld-link",
+      "/nodefaultlib",
+      "/machine:x64",
+      "/subsystem:console",
+      "/entry:entry",
+      "/timestamp:0",
+      "/threads:1",
+      "/out:probe.exe",
+      "probe.obj",
+      "kernel32.lib",
+      "version.lib"
+    ],
+    [
+      "llvm-readobj",
+      "--file-headers",
+      "--coff-imports",
+      "probe.exe"
+    ],
+    [
+      "llvm-objdump",
+      "-d",
+      "probe.exe"
+    ]
+  ],
+  "tool_sha256": {
+    "clang": "a22ab66d53cf70dfee8544eabdeb36f075bf942861cb8d59f98a3fadc7a65c26",
+    "lld-link": "f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a",
+    "llvm-config": "73ec2189ce7b737638da6c05c0510aa686ea70c4638ef4eba02930b34f2b5c95",
+    "llvm-dlltool": "bba8c3eda89ce3f07ee38e3fd36e97bd0cb09b0a3450e87ff42adf8b62ccdeef",
+    "llvm-objdump": "b40f93e93bcb1fb6b5ca7b7beaf8c0006e78926eed63831f9db59589af72c62c",
+    "llvm-readobj": "f6fac4c8aa986e878b22eddbf57729fb7e9fd4174e817c25df593334cb36b63c"
+  },
+  "source_sha256": {
+    "build.py": "7c6f6d179f906a9f53debaa3f07afa2ca5b10a938e61025075fb27d2a44a7868",
+    "corpus.py": "df02af9376d78886372ec64d91409e4bc8df1cec523ae74307ca4f9aa5b876a3",
+    "probe.c": "64f6b341022fe9bebfaa737c413fb93b0d188f4b3315403dbfbce4533d383ad3"
+  },
+  "sha256": {
+    "corpus.h": "0e9fc9a88f8bdb3693a9d5dc57e88db7625a2e7c9b04f3c3648b0b7650e4d779",
+    "probe.obj": "9cd1e9506d02821b7379c00aa2f3f2ddf02340b23dedcf6da1f347f1f67a9651",
+    "probe.exe": "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27",
+    "imports.txt": "3f9bcafe4957306cb42b47361739b90d66e330462b9a539204d1e3c73e529fe7",
+    "disassembly.txt": "b3790902100ce8907ff491b2345bf0c1388158e2c0b837e3da787c55c600b704"
+  },
+  "groups": [
+    "startup",
+    "explicit-c",
+    "english-1252",
+    "null-left",
+    "null-right",
+    "inaccessible-left",
+    "inaccessible-right",
+    "null-both",
+    "unterminated-left",
+    "unterminated-right",
+    "mismatch-before-guard",
+    "handler-valid",
+    "handler-null"
+  ],
+  "valid": 2058,
+  "invalid": 8,
+  "imports": {
+    "kernel32": [
+      "LoadLibraryExW",
+      "GetProcAddress",
+      "GetModuleHandleExA",
+      "GetModuleFileNameW",
+      "VirtualAlloc",
+      "VirtualProtect",
+      "VirtualFree",
+      "GetEnvironmentVariableA",
+      "SetErrorMode",
+      "SetLastError",
+      "GetLastError",
+      "GetStdHandle",
+      "WriteFile",
+      "ExitProcess"
+    ],
+    "version": [
+      "GetFileVersionInfoSizeW",
+      "GetFileVersionInfoW",
+      "VerQueryValueW"
+    ]
+  }
+}

@@ -51,6 +51,9 @@ checks the second Debug switch and traces the next admission failure to the CRT 
 [Saved import-pointer investigation (A2.REC.2b)](research/application-workloads/a2-rec2b/README.md)
 identifies the missing service effects at the first `_stricmp` call and records opt-in recovery controls.
 
+[Legacy MSVCRT comparison (A2.CRT.1)](research/application-workloads/a2-crt1/README.md)
+prepares the Windows reference and proposes a whole-call preservation contract for `_stricmp`.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
