@@ -96,11 +96,13 @@ def observer(build, output, current):
     link = shlex.split((directory / "CMakeFiles/executable_contract.dir/link.txt").read_text())
     obj = "CMakeFiles/executable_contract.dir/unit/executable.cpp.o"
     require(link.count(obj) == 1 and link.count("../libforge_core.a") == 1, "link recipe")
+    cache = (build / "CMakeCache.txt").read_text().splitlines()
+    home, = [Path(line.split("=", 1)[1]) for line in cache if line.startswith("CMAKE_HOME_DIRECTORY:INTERNAL=")]
     objects = []
     for name in ("guarded_call", "cfg", "recovery", "trace"):
         source = HERE.parent / "a2-rec1/trace.cpp"
         if name != "trace":
-            original = build.parents[1] / f"compiler/src/lift/{name}.cpp"
+            original = home / f"compiler/src/lift/{name}.cpp"
             source = output.with_suffix(f".{name}.cpp")
             source.write_text(instrument(name, original.read_text(), current))
         objects.append(output.with_suffix(f".{name}.o"))

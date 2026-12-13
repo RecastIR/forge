@@ -1,6 +1,7 @@
 """Build single-omission observers under build/tmp and compare to ordinary recovery."""
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import shlex
@@ -10,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[4]
-DEV = ROOT / "build/dev"
+DEV = Path(os.environ.get("BUILD_ROOT", ROOT / "build")).resolve() / "dev"
 TEMP = ROOT / "build/tmp/rec2b1/omit"
 CORE = DEV / "compiler/CMakeFiles/forge_core.dir"
 TEST = DEV / "tests/CMakeFiles/recovery_contract.dir"
