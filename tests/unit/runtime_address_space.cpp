@@ -3,6 +3,7 @@
 #include "../support/address_space_test_access.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
+#include <forge/service_signature.h>
 
 #include <algorithm>
 #include <array>
@@ -1054,7 +1055,8 @@ namespace {
 
         // The service address range reserves guest addresses and lends no bytes.
         const auto &imports = only(records, AllocationKind::ImportAddresses);
-        REQUIRE(imports.image->count == 0 && !imports.image->regions && imports.size != 0);
+        REQUIRE(imports.image->count == 0 && !imports.image->regions &&
+                imports.size == std::size(forge::win64::services) * 16);
         REQUIRE(classified(imports, AllocationKind::ImportAddresses, occurrence,
                            ReleaseRule::Retirement));
 
@@ -1115,7 +1117,11 @@ namespace {
         REQUIRE(tib.size() == 3 && std::ranges::adjacent_find(tib) == tib.end());
         const auto *cell = space.backing(views[WindowsProcessState::errnoRow].backing);
         REQUIRE(cell->bytes == reinterpret_cast<const uint8_t *>(&windows.crtErrno) &&
-                cell->alignment == alignof(int32_t));
+                cell->size == 4 && cell->alignment == alignof(int32_t));
+        const auto &stack = viewAt(space, FORGE_RT_STACK_BASE);
+        REQUIRE(stack.backing != cell->id);
+        REQUIRE(parameters->base + parameters->size <= FORGE_RT_STACK_BASE ||
+                parameters->base >= FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE);
     }
 
     // The primary stack lends the private bytes of the execution context.

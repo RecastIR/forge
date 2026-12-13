@@ -1,3 +1,5 @@
+#include "../../core/instance.h"
+#include "../process_state.h"
 #include "../string_scan.h"
 
 #include <stdexcept>
@@ -30,9 +32,32 @@ namespace {
         return status;
     }
 
-    template <Argument arg>
+    // Validate the live managed occurrence and publish a null return's only
+    // guest write under one lock. Each subsequent read acquires its own lock.
+    forge_rt_status admitComparison(const ServiceInvocation &call, bool absent, int32_t &order) {
+        return forge::runtime::withInstance(call.instance, [&](auto &owner) {
+            const auto status = forge::runtime::checkPendingExecution(owner, call.thread);
+            if (status == FORGE_RT_OK && absent) {
+                owner.windows->crtErrno = 22;
+                order = INT32_MAX;
+            }
+
+            return status;
+        });
+    }
+
+    int32_t normalizedOrder(uint8_t left, uint8_t right) { return (left > right) - (left < right); }
+
+    int32_t foldedDifference(uint8_t left, uint8_t right) {
+        const auto fold = [](uint8_t byte) -> int32_t {
+            return byte >= 'A' && byte <= 'Z' ? byte + ('a' - 'A') : byte;
+        };
+        return fold(left) - fold(right);
+    }
+
+    template <Argument arg, class Order>
     forge_rt_status compare(const GuestBuffer<arg> &left, const GuestBuffer<arg> &right,
-                            uint64_t count, int32_t &result) {
+                            uint64_t count, int32_t &result, Order order) {
         for (uint64_t i = 0; i < count; ++i) {
             uint8_t a, b;
             auto status = left.readScalar(i, a);
@@ -47,8 +72,9 @@ namespace {
                 return status;
             }
 
-            if (!a || a != b) {
-                result = (a > b) - (a < b);
+            const auto difference = order(a, b);
+            if (!a || difference) {
+                result = difference;
                 return FORGE_RT_OK;
             }
         }
@@ -77,7 +103,31 @@ extern "C" forge_rt_status forge_rt_msvcrt_strcmp(forge_rt_instance *instance,
                        [&](ServiceInvocation &call, int32_t &order) {
                            const auto args = std::tie(left, right);
                            return compare(guestBuffer<crtStrcmp, 0>(call, args),
-                                          guestBuffer<crtStrcmp, 1>(call, args), UINT64_MAX, order);
+                                          guestBuffer<crtStrcmp, 1>(call, args), UINT64_MAX, order,
+                                          normalizedOrder);
+                       });
+}
+
+extern "C" forge_rt_status forge_rt_msvcrt_stricmp(forge_rt_instance *instance,
+                                                   forge_rt_thread_token thread, uint64_t left,
+                                                   uint64_t right, int32_t *result,
+                                                   forge_rt_memory_fault *fault) noexcept {
+    return checkedCall(instance, thread, result, fault,
+                       [&](ServiceInvocation &call, int32_t &order) {
+                           const auto args = std::tie(left, right);
+                           const auto first = guestBuffer<crtStricmp, 0>(call, args);
+                           const auto second = guestBuffer<crtStricmp, 1>(call, args);
+
+                           // Forge handles an absent argument before reading either input, even if
+                           // the other address is inaccessible. Publish only to the live
+                           // occurrence's cell.
+                           const bool absent = first.absent() || second.absent();
+                           const auto admitted = admitComparison(call, absent, order);
+                           if (admitted != FORGE_RT_OK || absent) {
+                               return admitted;
+                           }
+
+                           return compare(first, second, UINT64_MAX, order, foldedDifference);
                        });
 }
 
@@ -85,12 +135,12 @@ extern "C" forge_rt_status forge_rt_msvcrt_strncmp(forge_rt_instance *instance,
                                                    forge_rt_thread_token thread, uint64_t left,
                                                    uint64_t right, uint64_t count, int32_t *result,
                                                    forge_rt_memory_fault *fault) noexcept {
-    return checkedCall(instance, thread, result, fault,
-                       [&](ServiceInvocation &call, int32_t &order) {
-                           const auto args = std::tie(left, right, count);
-                           return compare(guestBuffer<crtStrncmp, 0>(call, args),
-                                          guestBuffer<crtStrncmp, 1>(call, args), count, order);
-                       });
+    return checkedCall(
+        instance, thread, result, fault, [&](ServiceInvocation &call, int32_t &order) {
+            const auto args = std::tie(left, right, count);
+            return compare(guestBuffer<crtStrncmp, 0>(call, args),
+                           guestBuffer<crtStrncmp, 1>(call, args), count, order, normalizedOrder);
+        });
 }
 
 extern "C" forge_rt_status forge_rt_msvcrt_memcpy(forge_rt_instance *instance,

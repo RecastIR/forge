@@ -42,6 +42,22 @@ class ServiceAbi(unittest.TestCase):
                         status = -signal.SIGTRAP if expected is None else 0
                         self.assertEqual((child.returncode, child.stdout), (status, expected or b""), child.stderr)
 
+    def test_legacy_stricmp(self):
+        import stricmp_comparison as legacy
+        with tempfile.TemporaryDirectory() as tmp:
+            groups, raw = legacy.observe(Path(tmp), RUNTIME, LINKER)
+
+        # Wrong signed result, errno, LastError, input, missing and extra rows.
+        state = legacy.STATE.size
+        first = legacy.GROUP.size + legacy.INDEX.size + state
+        after = first + legacy.OUTCOME.size
+        for offset in (first + 4, after, after + 4, after + 8, after + state - 1):
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                legacy.compare(groups, raw[:offset] + bytes([raw[offset] ^ 1]) + raw[offset + 1:])
+        for damaged in (raw[:-1], raw + b"X"):
+            with self.assertRaises(ValueError):
+                legacy.compare(groups, damaged)
+
     def test_registers_and_returns(self):
         for entry, answer in (("pair", -7 * 2**32 + 0xfffffffe), ("triple", 0x6000000000000000 - 4 + 21),
                               ("four", 0xfffffff9), ("echo_bits", -81985529216486896)):

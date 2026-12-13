@@ -155,7 +155,8 @@ namespace {
         std::array<forge_rt_section_protection, 2> sections{};
         forge_rt_function_import function{0x4000, {"kernel32.dll", "GetCommandLineA"}};
         forge_rt_data_import slot{0x4008, FORGE_RT_CRT_ACMDLN};
-        std::array<forge_rt_import, 11> imports{{{"msvcrt.dll", "__iob_func"},
+        std::array<forge_rt_import, 12> imports{{{"msvcrt.dll", "_stricmp"},
+                                                 {"msvcrt.dll", "__iob_func"},
                                                  {"msvcrt.dll", "memcpy"},
                                                  {"msvcrt.dll", "fwrite"},
                                                  {"msvcrt.dll", "__getmainargs"},
@@ -991,6 +992,38 @@ namespace {
         return differs(before, after);
     }
 
+    // The seeded errno bytes are "~^" and a NUL. A null peer permits precisely
+    // the four-byte replacement, even when that changes the other input.
+    template <bool absent> Observed compareErrno(forge_rt_execution *execution) {
+        auto fault = faultSentinel;
+        int32_t result = 73;
+        const auto cell =
+            execution->instance->windows->rows[forge::runtime::WindowsProcessState::errnoRow].start;
+        const auto status = forge_rt_msvcrt_stricmp(execution->instance, execution->thread, cell,
+                                                    absent ? 0 : cell + 1, &result, &fault);
+        return {status, {static_cast<uint32_t>(result)}, faultOf(fault)};
+    }
+
+    template <bool absent>
+    std::string comparisonEffects(const ServiceState &before, const ServiceState &after,
+                                  const Observed &observed, forge_rt_execution *execution) {
+        constexpr uint32_t result = absent ? INT32_MAX : '~' - '^';
+        if (observed != Observed{FORGE_RT_OK, {result}}) {
+            return mismatch("comparison", result, observed.values[0]);
+        }
+
+        auto expected = before;
+        if (absent) {
+            uint64_t cell = 0;
+            REQUIRE(forge_rt_msvcrt_errno(execution->instance, execution->thread, &cell) ==
+                    FORGE_RT_OK);
+            expected.crtErrno = 22;
+            put(expected, cell, 22, 4);
+        }
+
+        return differs(expected, after);
+    }
+
     void sweepServices() {
         const Failure exhausted{{FORGE_RT_RESOURCE_EXHAUSTED}};
         const ServiceCase services[]{
@@ -1029,6 +1062,8 @@ namespace {
              {exhausted}},
             {"DeleteCriticalSection", initializedSection, deleteSection, sectionDeleted, {}, true},
             {"checked read", nullptr, readImage, readTemplate, {}, true},
+            {"_stricmp", nullptr, compareErrno<false>, comparisonEffects<false>, {}, true},
+            {"_stricmp null", nullptr, compareErrno<true>, comparisonEffects<true>, {}, true},
         };
 
         for (const auto &service : services) {

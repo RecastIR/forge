@@ -284,6 +284,21 @@ class Imports(Case):
         struct.pack_into("<I", data, text + 36, self.layout.u32(text + 36) | 0x80000000)
         self.invoke_lift(data, reason="writable executable section .text", code="ENTRY_WRITABLE_CODE")
 
+    def test_legacy_comparison_requires_managed_entry(self):
+        slot = self.slots["GetLastError"]
+        data = self.patch(("ff15", slot), "c3")
+        name = self.layout.file_offset(self.layout.u32(self.descriptor + 12))
+        hint = self.layout.u32(self.layout.file_offset(self.lookup) + slot - self.iat)
+        start = self.layout.file_offset(hint) + 2
+        data[name:name+11] = b"msvcrt.dll\0"
+        for symbol, reason in (("_stricmp", "managed process artifact"), ("_stricmX", "unsupported import")):
+            with self.subTest(symbol=symbol):
+                data[start:start+9] = symbol.encode() + b"\0"
+                ctx = self.invoke_lift(data, "--signature", "i64(i64,i64)", "--checked-memory",
+                                       reason=reason, code="LIFT_UNSUPPORTED_CONTROL_FLOW",
+                                       symbol=symbol, name="msvcrt.dll")
+                self.assertEqual((ctx["instruction_rva"], ctx["iat_slot_rva"]), (hex(self.root), hex(slot)))
+
     def test_process_services_require_managed_entry(self):
         slot = self.slots["GetLastError"]
         hint = self.layout.u32(self.layout.file_offset(self.lookup) + slot - self.iat)

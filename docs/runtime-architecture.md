@@ -66,20 +66,31 @@ establish guest unwind or resumability.
 
 ### Returning service effects
 
-**Accepted design, pending implementation.** The shared service catalogue
-will own `ReturningEffects`. Its default `Unknown` provides no preservation
-guarantee. Explicit `ReadOnlyInputs` certification requires individual
-review of the binding, adapter and all reachable helpers. It covers only
-successful normal returns. Guest reads are limited to declared input
-extents. No guest write, mapped error-state change, pointer retention,
-callback, deferred work, guest allocation or guest synchronization is
-permitted. The bridge's private outputs and CALL mechanics are separate.
+[ServiceBinding](../runtime/include/forge/service_signature.h) owns
+`ReturningEffects`. The default `Unknown` supplies no preservation
+guarantee. The two explicit declarations describe every successful bridge
+return that resumes the guest, including a CRT error result.
 
-Count every outcome that can resume the guest with a published result,
-including a CRT error value. Faults, refused invocations and terminal
-transfers supply no return proof. Input direction alone establishes no
-whole-call guarantee. No binding is certified by this decision.
-[Review criteria and the legacy errno counterexample](research/application-workloads/a2-crt1/contract.md)
+| Declaration | Required inputs and scope | Possible guest writes |
+| --- | --- | --- |
+| `ReadOnlyInputs` | Checked nonoptional C strings, instance scope | None, including errno |
+| `ReadOnlyInputsExceptErrno` | Checked nullable C strings, managed process scope | Only the calling occurrence’s exact four-byte mapped errno cell, even if an argument overlaps it |
+
+Both require a fixed Windows x64 returning service with integer scalar
+result and preserved LastError. Guest reads stay within the declared
+inputs. Neither permits pointer retention, returned storage, guest
+callbacks or registration, deferred work, guest allocation or
+synchronization, or mapping, permission, stack-mark or backing changes.
+Private bridge outputs, runtime locking, CALL mechanics and register
+effects have separate owners.
+
+`withReturningEffects` rechecks the declaration at compile time.
+Certification requires individual review of the implementation and all
+reachable helpers. Argument direction alone supplies no guarantee.
+Faults, refused invocations, unresolved or unknown transfers and terminal
+outcomes supply no return proof. Only `_stricmp` opts in, pending independent
+review. Recovery does not consume the declaration.
+[Implementation audit and alias boundary](research/application-workloads/a2-crt1/contract.md)
 
 ### Runtime source ownership
 
@@ -450,7 +461,19 @@ The declared imports determine which startup inputs registration consumes. `_fmo
 
 The managed CRT heap exposes `malloc`, `calloc`, `free` and `_errno`. Allocations are 16-byte aligned and belong to one process. Free retires the mapping before releasing the backing. Zero-length allocations receive a distinct guest address. Failed or overflowing allocations return zero and set guest errno to `ENOMEM`. The initial process budget is 64 MiB including a 256-byte charge per allocation for metadata. Each block's bytes are also charged to the occurrence's guest commitment account. A request that its 16 GiB ceiling cannot admit also returns zero with `ENOMEM`. That ceiling is a core limit, independent of the CRT budget. [Commit ceiling](guest-memory-architecture.md#commit-ceiling) A `free` outside the set of live allocation starts reports an invalid argument. [CRT process ABI](../runtime/include/forge/msvcrt_process.h) · [Windows malloc contract](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/malloc)
 
-The byte-oriented MSVCRT adapters implement `strlen`, `strcmp`, `strncmp` and `memcpy` through the checked guest-memory interface. String comparisons use unsigned bytes and return −1, 0 or 1 at a mismatch, a terminator or the comparison limit, matching the pinned Wine 8 x64 reference. A zero-length operation can use null guest addresses. A nonempty copy checks the full source and destination before publication. A guest-memory fault leaves the destination and the service result unchanged. [CRT byte services](../runtime/src/compat/crt/msvcrt.cpp) · [Wine MSVCRT comparisons](https://github.com/wine-mirror/wine/blob/wine-8.0/dlls/msvcrt/string.c)
+The byte-oriented MSVCRT adapters implement `strlen`, `strcmp`, `strncmp` and `memcpy` through the checked guest-memory interface. `strcmp` and `strncmp` use unsigned bytes and return −1, 0 or 1 at a mismatch, a terminator or the comparison limit, matching the pinned Wine 8 x64 reference. A zero-length operation can use null guest addresses. A nonempty copy checks the full source and destination before publication. A guest-memory fault leaves the destination and the service result unchanged. [CRT byte services](../runtime/src/compat/crt/msvcrt.cpp) · [Wine MSVCRT comparisons](https://github.com/wine-mirror/wine/blob/wine-8.0/dlls/msvcrt/string.c)
+
+Managed legacy `msvcrt.dll!_stricmp` uses the observed C locale. It lowers
+ASCII A–Z, leaves all other unsigned bytes unchanged and returns the
+exact signed I32 difference at the first folded mismatch or zero at a
+common NUL. Valid comparisons preserve errno. Either null argument
+returns `INT_MAX` and sets mapped errno to 22. LastError is preserved.
+After managed invocation checks, Forge handles null before reading
+either string. Mixed null and unreadable inputs follow this **Forge
+policy**. Windows precedence is unobserved. Required inaccessible
+non-null bytes follow the checked guest fault contract. Locale changes,
+other locales and invalid-parameter handler dispatch are unsupported.
+[Windows evidence and native comparison](research/application-workloads/a2-crt1/README.md)
 
 ### Win32 startup information
 

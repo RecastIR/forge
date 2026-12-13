@@ -12,6 +12,8 @@ Process artifacts can publish read-only function IAT slots containing stable gue
 
 A managed guest can set, replace, or clear its process-wide top-level exception filter and retrieve the previous guest address. A guest fault still terminates execution. [Top-level exception filter registration](../docs/runtime-architecture.md#top-level-exception-filter-registration)
 
+Managed `msvcrt.dll!_stricmp` compares narrow strings under the fixed C locale and returns the exact folded byte difference. A null argument returns `INT_MAX` and sets the four-byte cell exposed by `_errno` to 22. Forge handles null before reading either string, including mixed null and unreadable inputs. [Scope and returning effects](../docs/runtime-architecture.md#returning-service-effects)
+
 Legacy MSVCRT's `__set_app_type(int)` selects the effective application type in the managed process. With console routing, `_amsg_exit(int)` reports a fatal CRT error through the process's captured stderr and returns a tagged guest exit with code 255 to the host. The standalone executable exits with the same status. A required GUI diagnostic produces a tagged unsupported result. [Fatal CRT diagnostics](../docs/runtime-architecture.md#fatal-crt-diagnostics)
 
 Legacy MSVCRT's `__setusermatherr` retains one opaque guest handler VA per managed process. Zero clears it. Registration preserves last error and errno and never calls the handler. [Math-error registration](../docs/runtime-architecture.md#legacy-msvcrt-math-error-handler-registration)
