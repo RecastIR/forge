@@ -1,0 +1,145 @@
+{
+ "second_stdout": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "2112faa08034be9b654d48c0097784fc7c3620dc239e470a6185d1913b28cb48",
+  "xml": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+  "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+ },
+ "second_stderr": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "db0391a51241558f6a3caa3319deef122da12b7a035c9f12f544bc3696555e3f",
+  "xml": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+  "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+ },
+ "receipt_tail": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "c6bb4b58bea1e2577eb46a27c96ee1a9197b0039145dc22a883ac075ba58aad1",
+  "xml": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+  "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+ },
+ "managed_watchdog": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "43bd68bd1f64ce5d9e02eb19cd6096890e971094acf0669205f553db965308bd",
+  "xml": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+  "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+ },
+ "overlap": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "aec0fc1c96502dbd927eb3a0d8d2507e985d7faaa0788b2b33546fa664004b52",
+  "xml": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+  "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+ },
+ "interval": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "4dbf06835542380c48f9c2012a6d4df62754a81c53bdf682f2b4384498d6cefd",
+  "xml": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+  "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+ },
+ "method": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "fa6bc606d9ce4a541bdfcf12417a316e8d91691602743c33e5f73a5dc005325e",
+  "xml": "7211aea4710e17ddda9b874658bf46767894f2f5e4665f6bf8ec67d32811b23e",
+  "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f"
+ },
+ "terminal": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "25d0901e77b6f9794f2a57aeac4635ae1ff6529e91d653a0b125b72c30e8bf26",
+  "xml": "469808995d8aae2a9abe94d5affd4cffb6c3ec14eadebb3626b25fa8bad537a2",
+  "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f"
+ },
+ "terminal-artifact-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "9c4e00eda05cd46f6329f84afcf46ee70474e49aed10b092468ac0bbf51a0aa9",
+  "xml": "77059825be9d2bd87741e5e8fd451a52c2a82a491180164322839eea89d630f3",
+  "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f"
+ },
+ "configured_lock": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "d98caa797d3175b0cadaf1c81dbdc37521ad55307dc075d6cf0bd3a2b2be3156",
+  "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+  "inventory": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772"
+ },
+ "fixture": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "21a147a7bac9ffabea579c8961d366dd15cea834a62e52800e93c1829e89507b",
+  "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+  "inventory": "4b156948dfbb3e926fe6f3c727b27b6e28652c31d900f5d58e458a24195a9d1d"
+ },
+ "wrong_command": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "4e6f979ff9cee6690d14aebb4244063597d4e3f9e502bebb7fc6083ca99b55aa",
+  "xml": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+  "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+ },
+ "split_truncation": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "637492c5d0797a29616498fb5b5def05faaab7a8d7c2e95e102d0fafc9eff2d6",
+  "xml": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+  "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+ },
+ "nonmandatory_failure": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "6f8f02b26f2dfba4360aab683d2ac03c6d7ccf207f4c019e92465b096e17f92d",
+  "xml": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+  "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+ },
+ "nonmandatory_duplicate": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "2959086963abd51c697eaec0e438a123915447c7ed7888716aa25ebf633bbd03",
+  "xml": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+  "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+ },
+ "lift": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "66ac52551e85718f22b00937435a8164adfa9994deeb5d14ebef0a6b235b626e",
+  "xml": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+  "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f"
+ },
+ "foreign-run": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "50716d09fc1b47035a3b5a15bd8522e4ecd6ac2632672e1e0e76a47f49cd1141",
+  "xml": "2907f93d3005185a28223d1fdc9ba086ed4546af4743581e3584c6fae970ec88",
+  "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f"
+ },
+ "summary-digest": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "28d372192b20e8237d066041dc0776d47d5df815e9a6b0ab90e60065f2ab91c0",
+  "xml": "246ceb4dae3db359cdc8806bae7aad37d7013d9e5c7ce427c85eb37d5e619d8d",
+  "inventory": "0f3f8e95c3b1f8d000c3d9d97a37f7338efafca63ebcdbc5ae1c8fbba2db0b4f"
+ },
+ "dependency": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "30f6bee850b4d8e1b4ffa5f80bf13e62c238bd291379a0b0b541a7f6a3a18005",
+  "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+  "inventory": "071d300d62ba920f8f66dd37d290a05a3dbae491eb686ee4f91a6b91cdd1e623"
+ },
+ "skip-code": {
+  "normal": 1,
+  "weakened": 0,
+  "executable": "ee5f0a16efbbb28178333020bc562193a997005309193791549755902a081e8d",
+  "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+  "inventory": "ab8bb2b193e969cd357e5b55aa02a41519b6fe45ec49b50a3e8c6593eccf5d16"
+ },
+ "r2-split": "TestOrderedTruncation rejected the compiled omission",
+ "r2-channel": "TestOrderedTruncation rejected the compiled omission",
+ "r2-stderr": "TestOrderedTruncation rejected the compiled omission"
+}

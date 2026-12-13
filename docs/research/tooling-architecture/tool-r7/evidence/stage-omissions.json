@@ -1,0 +1,37 @@
+{
+ "failure": {
+  "case": "make-pass",
+  "original": 42,
+  "weakened": 0,
+  "weakened_worker": "08ac9da11420a48cc842cfafad8d5502c000cbdfd3404e1e07ddbecbf259e833",
+  "output": "debug=failure\n"
+ },
+ "stale": {
+  "case": "changed-report",
+  "original": 3,
+  "weakened": 0,
+  "weakened_worker": "e4f2824779a6c63157e0faf8575605c0c1fc267f05d78144815d2033cacb9012",
+  "output": "debug=success\ndev_oracles=success\n"
+ },
+ "order": {
+  "case": "sanitize",
+  "original": 2,
+  "weakened": 2,
+  "weakened_worker": "3e7fc0f20c32420a396629634705f2140d3d7d557d2e95aa998033a59477364e",
+  "output": "sanitize=success\nsanitize_oracles=success\n"
+ },
+ "admission": {
+  "case": "dev-failed-cli",
+  "original": 1,
+  "weakened": 0,
+  "weakened_worker": "3244e8a7c3a52f8401c11b25a9b66523b4d4dbd9bbd6ebe372ced01feecccd39",
+  "output": "debug=success\ndev_oracles=success\n"
+ },
+ "preflight": {
+  "case": "changed-capture",
+  "original": 1,
+  "weakened": 0,
+  "weakened_worker": "26597905e2b49d70c5cb4677a8e7b576634fb6b3547620b3dcd48a764062a02d",
+  "output": "debug=success\ndev_oracles=success\n"
+ }
+}

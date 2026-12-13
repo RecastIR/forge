@@ -1,5 +1,10 @@
 # TOOL.0 · Repository tooling architecture
 
+[TOOL.R7](tool-r7/README.md) is a tracked build-owner candidate under review.
+It exercises registration on the application graph and execution on controlled
+fixtures. [Independent prerequisites](tool-r7/transition.md) remain open.
+Python retains production authority.
+
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
 The maintainer accepted [TOOL.R2](tool-r2/README.md#maintainer-acceptance) at [`90d2233`](https://github.com/RecastIR/forge/commit/90d22331b387d1d013e54bd738929e5f08fb7cd6) for subsequent candidate integration. [PR #116](https://github.com/RecastIR/forge/pull/116) is integrated on the common candidate. TOOL.R4 owns bounded admission.

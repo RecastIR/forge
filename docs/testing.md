@@ -5,6 +5,11 @@ Run these commands from the repository root on Apple Silicon.
 
 ## Development checks
 
+The [opt-in build owner](research/tooling-architecture/tool-r7/README.md)
+uses separate private roots. The commands here use ordinary developer roots
+and retain the existing Python gate. Preserve any unsettled directory and its
+original reports. Retry only with a fresh root, including for direct CTest.
+
 ```sh
 make test CONFIG=Debug
 make provision PRESET=sanitize

@@ -1,0 +1,1082 @@
+{
+ "sessions": {
+  "go": {
+   "revision": "0014d157241911dc6d6cdfbc2c086740317f889f",
+   "bootstrap": {
+    "wall_ns": 6362729791,
+    "cpu_s": 15.167414999999998,
+    "rss_bytes": 309084160
+   },
+   "establish": {
+    "wall_ns": 2562311125,
+    "cpu_s": 5.885446,
+    "rss_bytes": 137904128,
+    "sealed_ns": {
+     "source": 275372625,
+     "installation": 583511417,
+     "discovery": 159248041,
+     "compile": 747754209,
+     "post_build": 561169958,
+     "publication": 1254375
+    }
+   },
+   "worker": "ce0d8e7eebf4934536f4cdce90a1fb4b83e2158fe6b21d6ffc3c81763d5b5cd7",
+   "receipt_sha256": "ce1447225d90f37e804fe0c41bb859dda630e2b5f91d1b07f930c0171ae461d6",
+   "compiler_and_cache_removed": true,
+   "retire": {
+    "wall_ns": 44998458,
+    "cpu_s": 0.011751,
+    "rss_bytes": 7995392
+   }
+  },
+  "replay": {
+   "revision": "016ab9f7830195a8ef5ed9c9ee91b33e6c5a6ce9",
+   "bootstrap": {
+    "wall_ns": 6214153417,
+    "cpu_s": 15.173505,
+    "rss_bytes": 289406976
+   },
+   "establish": {
+    "wall_ns": 1951525958,
+    "cpu_s": 3.854071,
+    "rss_bytes": 110559232,
+    "sealed_ns": {
+     "source": 82657459,
+     "installation": 571108625,
+     "discovery": 150561875,
+     "compile": 536287375,
+     "post_build": 371043875,
+     "publication": 533833
+    }
+   },
+   "worker": "a17d5d5319700cf6dcab7ec04fc04c7f2c692964f5393d11bc36a46fbd09ad08",
+   "receipt_sha256": "46e508d588089471ef171e52b346b445c8d36b822f5d390181f9442964d2f289",
+   "compiler_and_cache_removed": true,
+   "retire": {
+    "wall_ns": 42414583,
+    "cpu_s": 0.010017,
+    "rss_bytes": 5636096
+   }
+  }
+ },
+ "trials": {
+  "dev": [
+   {
+    "python": {
+     "wall_ns": 868620291,
+     "cpu_s": 0.992983,
+     "rss_bytes": 27574272,
+     "tests": 89,
+     "xml_bytes": 34304,
+     "inventory_bytes": 75100
+    },
+    "go": {
+     "wall_ns": 1023531000,
+     "cpu_s": 1.132846,
+     "rss_bytes": 27623424,
+     "sealed_ns": {
+      "acquire": 1806167,
+      "applicability": 116142208,
+      "worker": 2853000
+     },
+     "phases_ns": {
+      "validation": 918292,
+      "acquisition": 140625,
+      "admission": 1424542,
+      "recheck": 12578250,
+      "publication": 455500,
+      "registration": 12033000,
+      "execution": 228812000,
+      "configure": 393270625,
+      "build": 94285708,
+      "source": 6420125
+     },
+     "tests": 89,
+     "xml_bytes": 34304,
+     "inventory_bytes": 74300
+    },
+    "replay": {
+     "wall_ns": 57022875,
+     "cpu_s": 0.023316999999999997,
+     "rss_bytes": 7798784,
+     "sealed_ns": {
+      "acquire": 448958,
+      "applicability": 8346042,
+      "worker": 2529875
+     }
+    }
+   },
+   {
+    "go": {
+     "wall_ns": 1016896958,
+     "cpu_s": 1.124206,
+     "rss_bytes": 27525120,
+     "sealed_ns": {
+      "acquire": 1765291,
+      "applicability": 115347667,
+      "worker": 2934792
+     },
+     "phases_ns": {
+      "validation": 1004000,
+      "acquisition": 111625,
+      "admission": 1331708,
+      "recheck": 13328916,
+      "publication": 372168,
+      "registration": 11698000,
+      "execution": 225794000,
+      "configure": 386592833,
+      "build": 98181125,
+      "source": 6148333
+     },
+     "tests": 89,
+     "xml_bytes": 34305,
+     "inventory_bytes": 74300
+    },
+    "python": {
+     "wall_ns": 867872416,
+     "cpu_s": 0.9987280000000001,
+     "rss_bytes": 27623424,
+     "tests": 89,
+     "xml_bytes": 34306,
+     "inventory_bytes": 75100
+    },
+    "replay": {
+     "wall_ns": 55802625,
+     "cpu_s": 0.02223,
+     "rss_bytes": 7634944,
+     "sealed_ns": {
+      "acquire": 473625,
+      "applicability": 7425375,
+      "worker": 2573500
+     }
+    }
+   },
+   {
+    "python": {
+     "wall_ns": 872337500,
+     "cpu_s": 0.998965,
+     "rss_bytes": 27475968,
+     "tests": 89,
+     "xml_bytes": 34303,
+     "inventory_bytes": 75100
+    },
+    "go": {
+     "wall_ns": 1033009750,
+     "cpu_s": 1.14418,
+     "rss_bytes": 27623424,
+     "sealed_ns": {
+      "acquire": 1791125,
+      "applicability": 115420958,
+      "worker": 2903625
+     },
+     "phases_ns": {
+      "validation": 913167,
+      "acquisition": 126250,
+      "admission": 1258917,
+      "recheck": 11862458,
+      "publication": 475292,
+      "registration": 10929000,
+      "execution": 231524000,
+      "configure": 395683208,
+      "build": 98109791,
+      "source": 6671667
+     },
+     "tests": 89,
+     "xml_bytes": 34301,
+     "inventory_bytes": 74300
+    },
+    "replay": {
+     "wall_ns": 55888125,
+     "cpu_s": 0.022217,
+     "rss_bytes": 7913472,
+     "sealed_ns": {
+      "acquire": 467208,
+      "applicability": 7413708,
+      "worker": 2503250
+     }
+    }
+   },
+   {
+    "go": {
+     "wall_ns": 1019761292,
+     "cpu_s": 1.1309099999999999,
+     "rss_bytes": 27541504,
+     "sealed_ns": {
+      "acquire": 1709833,
+      "applicability": 112936750,
+      "worker": 2985833
+     },
+     "phases_ns": {
+      "validation": 855833,
+      "acquisition": 116334,
+      "admission": 1395417,
+      "recheck": 12194875,
+      "publication": 465458,
+      "registration": 11727000,
+      "execution": 229320000,
+      "configure": 391277083,
+      "build": 98386916,
+      "source": 6149667
+     },
+     "tests": 89,
+     "xml_bytes": 34308,
+     "inventory_bytes": 74300
+    },
+    "python": {
+     "wall_ns": 864397417,
+     "cpu_s": 0.992297,
+     "rss_bytes": 27394048,
+     "tests": 89,
+     "xml_bytes": 34305,
+     "inventory_bytes": 75100
+    },
+    "replay": {
+     "wall_ns": 54253459,
+     "cpu_s": 0.021542,
+     "rss_bytes": 7913472,
+     "sealed_ns": {
+      "acquire": 443667,
+      "applicability": 7529167,
+      "worker": 2542875
+     }
+    }
+   },
+   {
+    "python": {
+     "wall_ns": 869133208,
+     "cpu_s": 0.99888,
+     "rss_bytes": 27508736,
+     "tests": 89,
+     "xml_bytes": 34300,
+     "inventory_bytes": 75100
+    },
+    "go": {
+     "wall_ns": 1024237375,
+     "cpu_s": 1.1324079999999999,
+     "rss_bytes": 27705344,
+     "sealed_ns": {
+      "acquire": 1730917,
+      "applicability": 115581750,
+      "worker": 2799083
+     },
+     "phases_ns": {
+      "validation": 916834,
+      "acquisition": 152666,
+      "admission": 1390167,
+      "recheck": 13045750,
+      "publication": 432208,
+      "registration": 11707000,
+      "execution": 228266000,
+      "configure": 392706083,
+      "build": 95335083,
+      "source": 6387291
+     },
+     "tests": 89,
+     "xml_bytes": 34302,
+     "inventory_bytes": 74300
+    },
+    "replay": {
+     "wall_ns": 56117666,
+     "cpu_s": 0.022662999999999996,
+     "rss_bytes": 7651328,
+     "sealed_ns": {
+      "acquire": 451458,
+      "applicability": 7406709,
+      "worker": 2601250
+     }
+    }
+   }
+  ],
+  "sanitize": [
+   {
+    "python": {
+     "wall_ns": 1460949416,
+     "cpu_s": 1.938316,
+     "rss_bytes": 40124416,
+     "tests": 89,
+     "xml_bytes": 34226,
+     "inventory_bytes": 76225
+    },
+    "go": {
+     "wall_ns": 1633529250,
+     "cpu_s": 2.0747929999999997,
+     "rss_bytes": 40583168,
+     "sealed_ns": {
+      "acquire": 1686750,
+      "applicability": 116002250,
+      "worker": 2945042
+     },
+     "phases_ns": {
+      "validation": 967875,
+      "acquisition": 125958,
+      "admission": 1285959,
+      "recheck": 12952416,
+      "publication": 457875,
+      "registration": 12134000,
+      "execution": 694994000,
+      "configure": 532300875,
+      "build": 97323250,
+      "source": 6295875
+     },
+     "tests": 89,
+     "xml_bytes": 34233,
+     "inventory_bytes": 75425
+    },
+    "replay": {
+     "wall_ns": 56484750,
+     "cpu_s": 0.023272,
+     "rss_bytes": 7847936,
+     "sealed_ns": {
+      "acquire": 452417,
+      "applicability": 7704208,
+      "worker": 2682375
+     }
+    }
+   },
+   {
+    "go": {
+     "wall_ns": 1639907083,
+     "cpu_s": 2.076498,
+     "rss_bytes": 40189952,
+     "sealed_ns": {
+      "acquire": 1646083,
+      "applicability": 119032959,
+      "worker": 2948041
+     },
+     "phases_ns": {
+      "validation": 904791,
+      "acquisition": 171750,
+      "admission": 1309917,
+      "recheck": 12239959,
+      "publication": 408749,
+      "registration": 11680000,
+      "execution": 691754000,
+      "configure": 541028750,
+      "build": 98118041,
+      "source": 6279124
+     },
+     "tests": 89,
+     "xml_bytes": 34234,
+     "inventory_bytes": 75425
+    },
+    "python": {
+     "wall_ns": 1468944250,
+     "cpu_s": 1.947349,
+     "rss_bytes": 40026112,
+     "tests": 89,
+     "xml_bytes": 34238,
+     "inventory_bytes": 76225
+    },
+    "replay": {
+     "wall_ns": 54791333,
+     "cpu_s": 0.022324,
+     "rss_bytes": 8028160,
+     "sealed_ns": {
+      "acquire": 465541,
+      "applicability": 7806750,
+      "worker": 2654542
+     }
+    }
+   },
+   {
+    "python": {
+     "wall_ns": 1460574375,
+     "cpu_s": 1.941728,
+     "rss_bytes": 40452096,
+     "tests": 89,
+     "xml_bytes": 34236,
+     "inventory_bytes": 76225
+    },
+    "go": {
+     "wall_ns": 1627747958,
+     "cpu_s": 2.066953,
+     "rss_bytes": 40042496,
+     "sealed_ns": {
+      "acquire": 1709250,
+      "applicability": 114585292,
+      "worker": 2827125
+     },
+     "phases_ns": {
+      "validation": 1018625,
+      "acquisition": 127500,
+      "admission": 1322709,
+      "recheck": 12008208,
+      "publication": 450124,
+      "registration": 11746000,
+      "execution": 691407000,
+      "configure": 537164667,
+      "build": 96245208,
+      "source": 6201416
+     },
+     "tests": 89,
+     "xml_bytes": 34231,
+     "inventory_bytes": 75425
+    },
+    "replay": {
+     "wall_ns": 56043666,
+     "cpu_s": 0.023101999999999998,
+     "rss_bytes": 8011776,
+     "sealed_ns": {
+      "acquire": 468458,
+      "applicability": 7522042,
+      "worker": 2563083
+     }
+    }
+   },
+   {
+    "go": {
+     "wall_ns": 1709509750,
+     "cpu_s": 2.189523,
+     "rss_bytes": 40370176,
+     "sealed_ns": {
+      "acquire": 1723167,
+      "applicability": 115564208,
+      "worker": 2942083
+     },
+     "phases_ns": {
+      "validation": 1036542,
+      "acquisition": 143416,
+      "admission": 1389458,
+      "recheck": 12265375,
+      "publication": 472083,
+      "registration": 11775000,
+      "execution": 732689000,
+      "configure": 564099292,
+      "build": 103436500,
+      "source": 6451751
+     },
+     "tests": 89,
+     "xml_bytes": 34227,
+     "inventory_bytes": 75425
+    },
+    "python": {
+     "wall_ns": 1480933416,
+     "cpu_s": 1.959797,
+     "rss_bytes": 40353792,
+     "tests": 89,
+     "xml_bytes": 34230,
+     "inventory_bytes": 76225
+    },
+    "replay": {
+     "wall_ns": 56285542,
+     "cpu_s": 0.022719,
+     "rss_bytes": 7618560,
+     "sealed_ns": {
+      "acquire": 489375,
+      "applicability": 7476583,
+      "worker": 2608708
+     }
+    }
+   },
+   {
+    "python": {
+     "wall_ns": 1486310708,
+     "cpu_s": 1.964572,
+     "rss_bytes": 40108032,
+     "tests": 89,
+     "xml_bytes": 34234,
+     "inventory_bytes": 76225
+    },
+    "go": {
+     "wall_ns": 1617812583,
+     "cpu_s": 2.067926,
+     "rss_bytes": 40271872,
+     "sealed_ns": {
+      "acquire": 1641708,
+      "applicability": 118745125,
+      "worker": 2911125
+     },
+     "phases_ns": {
+      "validation": 985791,
+      "acquisition": 119250,
+      "admission": 1299750,
+      "recheck": 12460875,
+      "publication": 421959,
+      "registration": 12727000,
+      "execution": 678316000,
+      "configure": 531792667,
+      "build": 96980792,
+      "source": 6112585
+     },
+     "tests": 89,
+     "xml_bytes": 34228,
+     "inventory_bytes": 75425
+    },
+    "replay": {
+     "wall_ns": 55540542,
+     "cpu_s": 0.022119,
+     "rss_bytes": 7733248,
+     "sealed_ns": {
+      "acquire": 487041,
+      "applicability": 7365250,
+      "worker": 2521042
+     }
+    }
+   }
+  ],
+  "release": [
+   {
+    "python": {
+     "wall_ns": 782967542,
+     "cpu_s": 0.735889,
+     "rss_bytes": 27181056,
+     "tests": 7,
+     "xml_bytes": 7968,
+     "inventory_bytes": 9122
+    },
+    "go": {
+     "wall_ns": 952127375,
+     "cpu_s": 0.878637,
+     "rss_bytes": 27557888,
+     "sealed_ns": {
+      "acquire": 1708959,
+      "applicability": 114253750,
+      "worker": 2977041
+     },
+     "filter": {
+      "wall_ns": 41278084,
+      "cpu_s": 0.038305,
+      "rss_bytes": 22265856
+     },
+     "phases_ns": {
+      "validation": 438666,
+      "acquisition": 93500,
+      "admission": 734000,
+      "recheck": 12467208,
+      "publication": 311750,
+      "registration": 9428000,
+      "execution": 108948000,
+      "configure": 396362625,
+      "build": 100872458,
+      "source": 5841458
+     },
+     "tests": 7,
+     "xml_bytes": 7968,
+     "inventory_bytes": 9014
+    },
+    "replay": {
+     "wall_ns": 55952459,
+     "cpu_s": 0.022161,
+     "rss_bytes": 7012352,
+     "sealed_ns": {
+      "acquire": 455000,
+      "applicability": 7643083,
+      "worker": 2470000
+     }
+    }
+   },
+   {
+    "go": {
+     "wall_ns": 954669000,
+     "cpu_s": 0.8796499999999999,
+     "rss_bytes": 27377664,
+     "sealed_ns": {
+      "acquire": 1701209,
+      "applicability": 116854791,
+      "worker": 2920625
+     },
+     "filter": {
+      "wall_ns": 39141125,
+      "cpu_s": 0.03655,
+      "rss_bytes": 22233088
+     },
+     "phases_ns": {
+      "validation": 473000,
+      "acquisition": 132041,
+      "admission": 695500,
+      "recheck": 11856708,
+      "publication": 284667,
+      "registration": 9325000,
+      "execution": 110732000,
+      "configure": 401585000,
+      "build": 99721000,
+      "source": 5874833
+     },
+     "tests": 7,
+     "xml_bytes": 7967,
+     "inventory_bytes": 9014
+    },
+    "python": {
+     "wall_ns": 781396917,
+     "cpu_s": 0.7316050000000001,
+     "rss_bytes": 27394048,
+     "tests": 7,
+     "xml_bytes": 7968,
+     "inventory_bytes": 9122
+    },
+    "replay": {
+     "wall_ns": 54609750,
+     "cpu_s": 0.021448,
+     "rss_bytes": 7094272,
+     "sealed_ns": {
+      "acquire": 553250,
+      "applicability": 7629667,
+      "worker": 2516750
+     }
+    }
+   },
+   {
+    "python": {
+     "wall_ns": 781538542,
+     "cpu_s": 0.73274,
+     "rss_bytes": 27328512,
+     "tests": 7,
+     "xml_bytes": 7967,
+     "inventory_bytes": 9122
+    },
+    "go": {
+     "wall_ns": 955900917,
+     "cpu_s": 0.886101,
+     "rss_bytes": 27557888,
+     "sealed_ns": {
+      "acquire": 1639542,
+      "applicability": 116464167,
+      "worker": 2849625
+     },
+     "filter": {
+      "wall_ns": 40404542,
+      "cpu_s": 0.037863,
+      "rss_bytes": 22331392
+     },
+     "phases_ns": {
+      "validation": 507166,
+      "acquisition": 113625,
+      "admission": 1324667,
+      "recheck": 12390500,
+      "publication": 288708,
+      "registration": 9170000,
+      "execution": 112229000,
+      "configure": 400782542,
+      "build": 97190166,
+      "source": 5605084
+     },
+     "tests": 7,
+     "xml_bytes": 7968,
+     "inventory_bytes": 9014
+    },
+    "replay": {
+     "wall_ns": 53387000,
+     "cpu_s": 0.02053,
+     "rss_bytes": 7012352,
+     "sealed_ns": {
+      "acquire": 477584,
+      "applicability": 7365333,
+      "worker": 2518583
+     }
+    }
+   },
+   {
+    "go": {
+     "wall_ns": 995130166,
+     "cpu_s": 0.9151529999999999,
+     "rss_bytes": 27508736,
+     "sealed_ns": {
+      "acquire": 1833083,
+      "applicability": 138881583,
+      "worker": 2833459
+     },
+     "filter": {
+      "wall_ns": 37960833,
+      "cpu_s": 0.035696,
+      "rss_bytes": 22151168
+     },
+     "phases_ns": {
+      "validation": 528250,
+      "acquisition": 111917,
+      "admission": 748292,
+      "recheck": 12286583,
+      "publication": 330750,
+      "registration": 10116000,
+      "execution": 117994000,
+      "configure": 397657125,
+      "build": 105837542,
+      "source": 6050666
+     },
+     "tests": 7,
+     "xml_bytes": 7964,
+     "inventory_bytes": 9014
+    },
+    "python": {
+     "wall_ns": 894026125,
+     "cpu_s": 0.822197,
+     "rss_bytes": 27688960,
+     "tests": 7,
+     "xml_bytes": 7967,
+     "inventory_bytes": 9122
+    },
+    "replay": {
+     "wall_ns": 55272208,
+     "cpu_s": 0.021473,
+     "rss_bytes": 6930432,
+     "sealed_ns": {
+      "acquire": 475125,
+      "applicability": 7433708,
+      "worker": 2479292
+     }
+    }
+   },
+   {
+    "python": {
+     "wall_ns": 801500667,
+     "cpu_s": 0.7510239999999999,
+     "rss_bytes": 27426816,
+     "tests": 7,
+     "xml_bytes": 7966,
+     "inventory_bytes": 9122
+    },
+    "go": {
+     "wall_ns": 1014470917,
+     "cpu_s": 0.9283699999999999,
+     "rss_bytes": 27770880,
+     "sealed_ns": {
+      "acquire": 1738083,
+      "applicability": 119785417,
+      "worker": 2896208
+     },
+     "filter": {
+      "wall_ns": 43291959,
+      "cpu_s": 0.040531,
+      "rss_bytes": 22249472
+     },
+     "phases_ns": {
+      "validation": 515458,
+      "acquisition": 100000,
+      "admission": 715375,
+      "recheck": 12201083,
+      "publication": 304834,
+      "registration": 10563000,
+      "execution": 133750000,
+      "configure": 410760291,
+      "build": 112645625,
+      "source": 6170291
+     },
+     "tests": 7,
+     "xml_bytes": 7967,
+     "inventory_bytes": 9014
+    },
+    "replay": {
+     "wall_ns": 60659625,
+     "cpu_s": 0.024093,
+     "rss_bytes": 6864896,
+     "sealed_ns": {
+      "acquire": 482667,
+      "applicability": 8745375,
+      "worker": 2614667
+     }
+    }
+   }
+  ]
+ },
+ "python_probes": {
+  "dev": [
+   {
+    "registration": 13629875,
+    "validation": 1476458,
+    "execution": 241817542,
+    "read_parse": 388459,
+    "policy": 3450750,
+    "summary": 162208,
+    "configure": 396990500,
+    "build": 102286083
+   },
+   {
+    "registration": 12973042,
+    "validation": 1641166,
+    "execution": 231304292,
+    "read_parse": 361708,
+    "policy": 3261875,
+    "summary": 213584,
+    "configure": 395590459,
+    "build": 97614375
+   },
+   {
+    "registration": 12935208,
+    "validation": 1476459,
+    "execution": 235069791,
+    "read_parse": 393959,
+    "policy": 3279791,
+    "summary": 150875,
+    "configure": 395690959,
+    "build": 101998833
+   },
+   {
+    "registration": 13913500,
+    "validation": 1479375,
+    "execution": 229689042,
+    "read_parse": 364958,
+    "policy": 2964042,
+    "summary": 118958,
+    "configure": 393195083,
+    "build": 98746292
+   },
+   {
+    "registration": 15140334,
+    "validation": 1480916,
+    "execution": 227755292,
+    "read_parse": 373666,
+    "policy": 3059917,
+    "summary": 171417,
+    "configure": 418507833,
+    "build": 117117334
+   }
+  ],
+  "sanitize": [
+   {
+    "registration": 13965541,
+    "validation": 1476542,
+    "execution": 696203458,
+    "read_parse": 392291,
+    "policy": 3259750,
+    "summary": 114167,
+    "configure": 538225125,
+    "build": 98253458
+   },
+   {
+    "registration": 14087583,
+    "validation": 1607500,
+    "execution": 756030209,
+    "read_parse": 390375,
+    "policy": 3135542,
+    "summary": 167875,
+    "configure": 541280708,
+    "build": 103249417
+   },
+   {
+    "registration": 13852042,
+    "validation": 1416958,
+    "execution": 703057750,
+    "read_parse": 396208,
+    "policy": 3189250,
+    "summary": 157459,
+    "configure": 545496167,
+    "build": 99029875
+   },
+   {
+    "registration": 13162542,
+    "validation": 1528542,
+    "execution": 693023291,
+    "read_parse": 367250,
+    "policy": 3374334,
+    "summary": 157541,
+    "configure": 530325209,
+    "build": 98141125
+   },
+   {
+    "registration": 19059500,
+    "validation": 1528166,
+    "execution": 704453959,
+    "read_parse": 373000,
+    "policy": 3154250,
+    "summary": 153542,
+    "configure": 552512625,
+    "build": 100077166
+   }
+  ],
+  "release": [
+   {
+    "registration": 10589667,
+    "validation": 702083,
+    "execution": 113874833,
+    "read_parse": 121625,
+    "policy": 1385417,
+    "summary": 150167,
+    "configure": 397641459,
+    "build": 100539041
+   },
+   {
+    "registration": 9779250,
+    "validation": 623750,
+    "execution": 114051583,
+    "read_parse": 121833,
+    "policy": 1319792,
+    "summary": 137833,
+    "configure": 398355333,
+    "build": 102034500
+   },
+   {
+    "registration": 10220542,
+    "validation": 645666,
+    "execution": 114053292,
+    "read_parse": 170916,
+    "policy": 1697834,
+    "summary": 185083,
+    "configure": 397061250,
+    "build": 98772458
+   },
+   {
+    "registration": 10929375,
+    "validation": 700542,
+    "execution": 113910833,
+    "read_parse": 126166,
+    "policy": 1372417,
+    "summary": 101292,
+    "configure": 397714042,
+    "build": 95902458
+   },
+   {
+    "registration": 10805583,
+    "validation": 598625,
+    "execution": 113345000,
+    "read_parse": 178791,
+    "policy": 1383334,
+    "summary": 139208,
+    "configure": 400190500,
+    "build": 98461917
+   }
+  ]
+ },
+ "launches": {
+  "dev": {
+   "python": {
+    "launcher": 1,
+    "dirname": 1,
+    "date": 6,
+    "python3": 1,
+    "uname": 1,
+    "shasum": 0,
+    "mkdir": 1,
+    "unlink": 1,
+    "mktemp": 1,
+    "make": 1,
+    "ctest": 2,
+    "tests": 89,
+    "workflow": 1,
+    "configure": 1,
+    "build": 1
+   },
+   "go": {
+    "launcher": 1,
+    "dirname": 0,
+    "date": 0,
+    "python3": 0,
+    "uname": 1,
+    "shasum": 1,
+    "mkdir": 0,
+    "unlink": 0,
+    "mktemp": 0,
+    "make": 1,
+    "ctest": 2,
+    "tests": 89,
+    "workflow": 1,
+    "configure": 1,
+    "build": 1,
+    "filter": 0
+   },
+   "replay": {
+    "launcher": 1,
+    "dirname": 0,
+    "date": 0,
+    "python3": 0,
+    "uname": 1,
+    "shasum": 1,
+    "mkdir": 0,
+    "unlink": 0,
+    "mktemp": 0,
+    "make": 0
+   }
+  },
+  "sanitize": {
+   "python": {
+    "launcher": 1,
+    "dirname": 1,
+    "date": 6,
+    "python3": 1,
+    "uname": 1,
+    "shasum": 0,
+    "mkdir": 1,
+    "unlink": 1,
+    "mktemp": 1,
+    "make": 1,
+    "ctest": 2,
+    "tests": 89,
+    "workflow": 1,
+    "configure": 1,
+    "build": 1
+   },
+   "go": {
+    "launcher": 1,
+    "dirname": 0,
+    "date": 0,
+    "python3": 0,
+    "uname": 1,
+    "shasum": 1,
+    "mkdir": 0,
+    "unlink": 0,
+    "mktemp": 0,
+    "make": 1,
+    "ctest": 2,
+    "tests": 89,
+    "workflow": 1,
+    "configure": 1,
+    "build": 1,
+    "filter": 0
+   },
+   "replay": {
+    "launcher": 1,
+    "dirname": 0,
+    "date": 0,
+    "python3": 0,
+    "uname": 1,
+    "shasum": 1,
+    "mkdir": 0,
+    "unlink": 0,
+    "mktemp": 0,
+    "make": 0
+   }
+  },
+  "release": {
+   "python": {
+    "launcher": 1,
+    "dirname": 1,
+    "date": 3,
+    "python3": 2,
+    "uname": 1,
+    "shasum": 0,
+    "mkdir": 1,
+    "unlink": 1,
+    "mktemp": 0,
+    "make": 1,
+    "ctest": 2,
+    "tests": 7,
+    "workflow": 1,
+    "configure": 1,
+    "build": 1
+   },
+   "go": {
+    "launcher": 1,
+    "dirname": 0,
+    "date": 0,
+    "python3": 0,
+    "uname": 1,
+    "shasum": 1,
+    "mkdir": 0,
+    "unlink": 0,
+    "mktemp": 0,
+    "make": 1,
+    "ctest": 2,
+    "tests": 7,
+    "workflow": 1,
+    "configure": 1,
+    "build": 1,
+    "filter": 1
+   },
+   "replay": {
+    "launcher": 1,
+    "dirname": 0,
+    "date": 0,
+    "python3": 0,
+    "uname": 1,
+    "shasum": 1,
+    "mkdir": 0,
+    "unlink": 0,
+    "mktemp": 0,
+    "make": 0
+   }
+  }
+ },
+ "thirty_shell_publications": {
+  "wall_ns": 258766166,
+  "cpu_s": 0.183002,
+  "rss_bytes": 2195456
+ }
+}

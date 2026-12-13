@@ -1,0 +1,56 @@
+{
+ "revision": "0014d157241911dc6d6cdfbc2c086740317f889f",
+ "bootstrap": {
+  "wall_ns": 11631052916,
+  "cpu_s": 17.952671000000002,
+  "rss_bytes": 310902784
+ },
+ "establish": {
+  "wall_ns": 4526324917,
+  "cpu_s": 7.393111,
+  "rss_bytes": 135626752
+ },
+ "worker": "ce0d8e7eebf4934536f4cdce90a1fb4b83e2158fe6b21d6ffc3c81763d5b5cd7",
+ "receipt_sha256": "6a5f0ee38bc91dbf792975dbe54de2a4477ced76b65699faf83e7e507ea0c2b1",
+ "compiler_and_cache_removed": true,
+ "retirement": {
+  "interrupted": -15,
+  "blocked_with_both_locks": true,
+  "reader_exit": 0,
+  "bad_receipt": 70,
+  "reservation_retained": true
+ },
+ "continuation": {
+  "combined": 1,
+  "release": 2,
+  "output": [
+   "release=failure",
+   "xcode_debug=success",
+   "xcode_release_build=success",
+   "xcode_release_ctest=success",
+   "layout=success"
+  ]
+ },
+ "descriptors": {
+  "worker": {
+   "configuration": 1,
+   "session": 1,
+   "sockets": 1
+  },
+  "ctest": {
+   "configuration": 0,
+   "session": 0,
+   "sockets": 0
+  },
+  "fixture": {
+   "configuration": 0,
+   "session": 0,
+   "sockets": 0
+  }
+ },
+ "retire": {
+  "wall_ns": 45601208,
+  "cpu_s": 0.011970999999999999,
+  "rss_bytes": 8028160
+ }
+}
