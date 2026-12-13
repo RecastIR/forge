@@ -233,6 +233,8 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
             "case identity or run ID mismatch")
     require((entry["status"], entry["scope"]) == (record["status"], record["scope"]),
             "suite and case disagree")
+    if record["status"] in ("passed", "behavioral_failure"):
+        validate_history(record)
     if record["status"] == "passed":
         require("cleanup" not in record, "successful case has contradictory command failure evidence")
     stages = field(record, "stages", dict)

@@ -96,7 +96,7 @@ def commands():
 def command_role(args):
     if len(args) > 1 and args[1] in ("inspect", "analyze", "lift"):
         return args[1]
-    if Path(args[0]).name == "cmake" and args[1] in ("--build", "-E"):
+    if len(args) > 1 and Path(args[0]).name == "cmake" and args[1] in ("--build", "-E"):
         return "build" if args[1] == "--build" else "configure"
     if Path(args[0]).name in ("cmake", "otool", "lipo", "llvm-objdump"):
         return "helper"
@@ -247,6 +247,10 @@ def failure_facts(error):
     while error is not None:
         cleanup = getattr(error, "cleanup", None)
         if cleanup is not None or isinstance(error, ExecutionFailure):
+            stop = current_stop.get()
+            if stop is not None and cleanup is not None and (
+                    not isinstance(cleanup, dict) or cleanup.get("status") not in ("confirmed", "not_applicable")):
+                stop.refuse()
             status = getattr(error, "status", None)
             if (isinstance(cleanup, dict) and cleanup.get("exit_observed") and "retirement" in cleanup
                     and cleanup.get("direct_reaped")):
@@ -492,6 +496,8 @@ class HarnessProjects:
             try:
                 project.build(source, harness, scratch, config, variant, evidence=work)
             except (OSError, ValueError) as error:
+                if unsettled():
+                    raise
                 for relative in intermediates:
                     product = scratch / relative
                     if product.is_file() and not product.is_symlink():

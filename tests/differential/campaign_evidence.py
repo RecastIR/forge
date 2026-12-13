@@ -43,7 +43,7 @@ def source_paths(*, historical=False, owned=True):
                   "docs/research/cpu3f-scalability/capture_campaign.py"))
     if owned and not historical:
         paths.update(("tests/differential/process_owner.py", "tests/benchmarks/compilation/profile_ownership.py",
-                      "tests/differential/retirement.py", "tools/trial_owner.py"))
+                      "tests/differential/retirement.py", "tools/trial_owner.py", "cmake/build_guard.py"))
     if not historical:
         paths.add(REFERENCE_STAGE_OWNER)
     return sorted(paths)

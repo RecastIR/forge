@@ -364,6 +364,32 @@ class WorkerBoundary(unittest.TestCase):
                 self.assertTrue(retirement.confirmed_cleanup(child.cleanup, 7))
         self.assertFalse((self.root / ".ctest-unsettled").exists())
 
+    def test_unsettled_products_stay_in_place(self):
+        ir = self.root / "input.ll"
+        ir.write_text("test")
+        projects = native.HarnessProjects(self.root / "projects")
+        destination = self.root / "output"
+        destination.mkdir()
+        product = Path("native/tests/lifted.o")
+        def interrupted(project, source, harness, work, *args, **kwargs):
+            (work / product).parent.mkdir(parents=True)
+            (work / product).write_bytes(b"partial")
+            native.current_stop.get().refuse()
+            raise ValueError("unconfirmed retirement")
+        with native.invocation(self.root), patch.object(native.SuiteBuild, "build", interrupted):
+            with self.assertRaisesRegex(ValueError, "unconfirmed retirement"):
+                projects.build(ir, "workspace", destination, "debug", "baseline")
+        self.assertFalse((destination / product).exists())
+        self.assertEqual((self.root / "projects/1/harness/workspace/baseline" / product).read_bytes(), b"partial")
+        self.assertFalse(projects.projects)
+
+    def test_failure_wrapper_cannot_bypass_refusal(self):
+        with native.invocation(self.root) as stop:
+            failed = native.CleanupFailure(dict(status="unconfirmed", returncode=0, errors=["EPERM"]))
+            native.failure_facts(failed)
+            with self.assertRaisesRegex(ValueError, "unsettled"):
+                stop.check()
+
     def test_replaced_reservation(self):
         marker = self.root / ".ctest-unsettled"
         with self.assertRaisesRegex(ValueError, "changed differential"):
