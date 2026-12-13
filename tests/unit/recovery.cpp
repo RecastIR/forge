@@ -20,6 +20,7 @@
 #include "llvm/Support/raw_ostream.h"
 
 #include <array>
+#include <bit>
 #include <future>
 #include <map>
 #include <type_traits>
@@ -113,7 +114,8 @@ namespace {
         invalid.requirement = Requirement::Instance;
         refusal(invalid, 56, true, "invalid returning service binding");
         invalid = crtStricmp;
-        invalid.returningEffects = static_cast<ReturningEffects>(255);
+        // Supply a malformed underlying byte to exercise the binding validator.
+        invalid.returningEffects = std::bit_cast<ReturningEffects>(uint8_t{0xff});
         refusal(invalid, 56, true, "invalid returning service binding");
 
         // Proof-only declarations isolate ABI overlap from unknown service effects.
