@@ -10,7 +10,9 @@ A new Go build owner delegating individual phases would have to reproduce Python
 
 ## Review boundary
 
-The common candidate at `356a63169d9c7c60c60078068fb8c69a6b99923c` has the accepted R6.1 tree. Reconciliation `34dcad2e1b13c1280f8babc14783b9f22aa2cb8a` merges `c2d0bf92e0e98f3f2ac95ba9e53e7fa93e548fc6` as its second parent. Tree `20983758a355bba956c40f2a319c7774cd523e41` includes 29 incoming A2.REC.2a paths with no overlapping tooling edits. See the [R7-only comparison](https://github.com/RecastIR/forge/compare/34dcad2e1b13c1280f8babc14783b9f22aa2cb8a...codex/tool-r7-build-owner) or review R7 with `git diff 34dcad2e1b13c1280f8babc14783b9f22aa2cb8a...HEAD`.
+The common candidate at `356a63169d9c7c60c60078068fb8c69a6b99923c` has the accepted R6.1 tree. Reconciliation `34dcad2e1b13c1280f8babc14783b9f22aa2cb8a` merges `c2d0bf92e0e98f3f2ac95ba9e53e7fa93e548fc6` as its second parent. Tree `20983758a355bba956c40f2a319c7774cd523e41` includes 29 incoming A2.REC.2a paths with no overlapping tooling edits.
+
+**Final reconciliation** at `ca72ffde1b1bfd1a8182158c81dde465b6f3f264` adds the incoming [A2.REC.2b documentation and research](qualification.md#publication-recheck) from main `d162439b4e30b2feffe8c388c75e24e6527afcff`. Use the [R7-only comparison](https://github.com/RecastIR/forge/compare/ca72ffde1b1bfd1a8182158c81dde465b6f3f264...codex/tool-r7-build-owner) or `git diff ca72ffde1b1bfd1a8182158c81dde465b6f3f264...HEAD` for review.
 
 The common branch inherits R1 through the squash of #114 at `1cc33fb916ac36853261f6abcadfb2fb3136cd81`. Both that commit and the cited review revision `1d868c38c9fc1098394e8f2386ace0c822f47911` have the same `tool-r1` tree `af93d093eedea369a147c10c79f6f57bfc6b7316`. The latter revision itself is outside the common ancestry. R2 through R5 acceptances `d9d3468`, `492e245`, `c61a732` and `016ab9f` are ancestors of R7.
 

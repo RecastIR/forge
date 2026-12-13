@@ -37,3 +37,20 @@ python3.12 -B docs/research/tooling-architecture/tool-r7/assessment.py > "$OUT/q
 ```
 
 Before any change of authority, independently review the 29 old-to-proposed observation mappings and the additions beyond their frozen source lists. Preserve every old object and record each proposed replacement, owner, reason and applicable configuration. Obtain fresh evidence for the reviewed producer and executable identities, rerun ordinary and managed comparisons, validate the pilot at its recorded scope and repeat independent aggregation and both regression suites. Resolve settlement and build-reuse obligations separately. Only a later approved qualification change can activate successors.
+
+## Publication recheck
+
+Main advanced independently to `d162439b4e30b2feffe8c388c75e24e6527afcff` during publication. [A2.REC.2b](../../application-workloads/a2-rec2b/README.md) changed the documentation index and added 19 files under its research directory, including separate opt-in probe controls. These 20 paths are disjoint from the complete R7 map. A fresh comparison of all 1,919 hashes against Git objects at `6d005b47928c343c4856bef88873e4dcd4975cc6` matched the tested and review files. All 17 protected hashes matched on both branches. The original sealed job and performance records remain pinned to their observed revisions. There was no additional application campaign.
+
+The new baseline `ca72ffde1b1bfd1a8182158c81dde465b6f3f264` reconciles the first baseline with current main. Its tree `408e4b4ee129030d8eae661331fa4cc9d92eb015` equals the clean merge of `356a631` and `d162439`. R7 integrated that exact baseline in `6d005b4`. The [R7-only comparison](https://github.com/RecastIR/forge/compare/ca72ffde1b1bfd1a8182158c81dde465b6f3f264...codex/tool-r7-build-owner) excludes both application increments.
+
+Both verbose commands in [reproduction](validation.md#reproduction) ran again on current main and the reconciled candidate. The ordered method digests matched. R7 still matched the consolidated base on every failed case, assertion expression and result. Both validator invocations from [the regression step](checks.sh) ran with `--base-ref d162439b4e30b2feffe8c388c75e24e6527afcff` at `6d005b4`. All contract rows, form status counts, pilot statuses and validation results matched the original assessment. The table hashes the raw local streams before path normalization.
+
+| Run | Result | SHA-256 |
+| --- | --- | --- |
+| main test_coverage | 0 failures in 59 methods | `630aa88653816ba8060355c2351ccdb310f045bebef4eb218a85429277d17e38` |
+| r7 test_coverage | 9 failures in 59 methods | `9da5d17f8c5e48126810d1b0e7b707d407ca078ee86c3a00ff97ac050f73e81e` |
+| main test_qualification_evidence | 0 failures in 66 methods | `6c66d6622863d5691ca7042221d41ca4bb88243fe6b3cddcfd48619f798dbe75` |
+| r7 test_qualification_evidence | 4 failures in 66 methods | `647d0a8192751476944e6b7a7becd8f2b2f048c2b59f1fdac4d5ac8aeae65f02` |
+| structural | 29 changed contracts | `6d4a3d5baa6d82d83f0f0868914d549aa96b8c98491204cc4b9c21324b412b46` |
+| historical | 29 changed contracts | `ced71615331d54ac28d74b0bbae099fa6bc7835730569cb7cefa3a7c893e1edd` |
