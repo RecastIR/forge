@@ -1,0 +1,934 @@
+{
+  "baseline": "d2b5e9850d423aacb5df9c34719a29a76c9d3e6c",
+  "corrected": "93cb27253d81787677b48e06f60c4bf9cf6ea442",
+  "directories": [
+    ".github/",
+    ".github/actions/",
+    ".github/actions/ctest-junit-provision/",
+    ".github/actions/differential-test/",
+    ".github/actions/llvm/",
+    ".github/actions/native-qualification-round/",
+    ".github/actions/native-setup/",
+    ".github/actions/native-test/",
+    ".github/actions/presets-quality/",
+    ".github/actions/shared-scalar-qualification/",
+    ".github/workflows/",
+    "cli/",
+    "cli/src/",
+    "cli/src/commands/",
+    "cmake/",
+    "compiler/",
+    "compiler/probes/",
+    "compiler/src/",
+    "compiler/src/analysis/",
+    "compiler/src/lift/",
+    "compiler/src/output/",
+    "compiler/src/pe/",
+    "compiler/src/target/",
+    "compiler/targets/",
+    "conan/",
+    "conan/profiles/",
+    "docs/research/compilation-backend-lifetimes/",
+    "docs/research/compilation-backend-lifetimes/followup-validation/",
+    "docs/research/compilation-backend-lifetimes/validation/",
+    "docs/research/compilation-scalability/",
+    "docs/research/cpu3d-sequences/",
+    "docs/research/cpu3e-memory-events/",
+    "docs/research/cpu3f-scalability/",
+    "docs/research/cpu3f-scalability/accounting/",
+    "docs/research/cpu3f-scalability/correction/",
+    "docs/research/cpu3f-scalability/correction/validation/",
+    "docs/research/cpu3f-scalability/correction/validation/historical/",
+    "docs/research/cpu3f-scalability/validation/",
+    "docs/research/entry-lifecycle/",
+    "docs/research/guest-instruction-qualification/",
+    "docs/research/guest-instruction-qualification/evidence/",
+    "docs/research/multi-image-reference-qualification/",
+    "docs/research/multi-image-reference-qualification/requalification-2/",
+    "docs/research/multi-image-reference-qualification/requalification/",
+    "docs/research/reference-process-reliability/",
+    "docs/research/reference-process-reliability/archive/",
+    "docs/research/reference-process-reliability/archive/47980369285/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/amsg-windows-observations-failure/raw/marker-control-pipe/",
+    "docs/research/reference-process-reliability/archive/47980369285/16133421122/",
+    "docs/research/reference-process-reliability/archive/47980369285/16133421122/stream-observations/",
+    "docs/research/reference-process-reliability/archive/48050032027/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/amsg-windows-observations-failure/raw/marker-control-pipe/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/amsg-windows-observations-failure/raw/unused-pipe/",
+    "docs/research/reference-process-reliability/archive/48057348286/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/amsg-windows-observations-failure/raw/unused-console/",
+    "docs/research/reference-process-reliability/archive/48059787128/",
+    "docs/research/reference-process-reliability/archive/48059787128/16165939440/",
+    "docs/research/reference-process-reliability/archive/48059787128/16165939440/suite-3/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166443974/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166443974/isolated/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166986960/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166986960/suite-3/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167666440/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167666440/suite-1/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167666440/suite-2/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167926858/",
+    "docs/research/reference-process-reliability/archive/48059787128/16168033536/",
+    "docs/research/reference-process-reliability/archive/48059787128/16168033536/isolated/",
+    "docs/research/reference-process-reliability/archive/48059787128/16168196171/",
+    "docs/research/reference-process-reliability/archive/48067679308/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171109652/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171109652/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171179363/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171179363/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171194227/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171194227/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171377309/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171377309/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171567764/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171567764/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171873456/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171873456/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16172420924/",
+    "docs/research/reference-process-reliability/archive/48067679308/16172420924/isolated/",
+    "docs/research/reference-process-reliability/archive/48071604566/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173316684/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173316684/isolated/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173571117/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173571117/isolated/",
+    "docs/research/reference-process-reliability/archive/48079750023/",
+    "docs/research/reference-process-reliability/archive/48079750023/16175404194/",
+    "docs/research/reference-process-reliability/archive/48079750023/16175404194/isolated/",
+    "docs/research/reference-process-reliability/archive/48079750023/16177353498/",
+    "docs/research/reference-process-reliability/archive/48079750023/16177353498/isolated/",
+    "docs/research/reference-process-reliability/archive/logs/",
+    "docs/research/reference-process-reliability/archive/manifests/",
+    "docs/research/reference-process-reliability/reproductions/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-fresh-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-fresh-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-reused-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-reused-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-fresh-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-fresh-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-reused-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-reused-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-1-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-2-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-3-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-baseline-a1/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-baseline-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-instrumented-a1/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-instrumented-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-baseline-a1/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-baseline-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-instrumented-a1/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/",
+    "docs/research/runtime-component-sourcing/",
+    "docs/research/runtime-leaf-qualification/",
+    "docs/research/runtime-leaf-qualification/prefixed-nop/",
+    "runtime/",
+    "runtime/include/",
+    "runtime/include/forge/",
+    "runtime/src/",
+    "runtime/src/compat/",
+    "runtime/src/compat/crt/",
+    "runtime/src/compat/win32/",
+    "runtime/src/core/",
+    "runtime/src/platform/",
+    "runtime/src/platform/darwin/",
+    "runtime/src/platform/host/",
+    "tests/",
+    "tests/benchmarks/",
+    "tests/benchmarks/backing_storage/",
+    "tests/benchmarks/compilation/",
+    "tests/benchmarks/compilation/fixtures/",
+    "tests/benchmarks/region_cache/",
+    "tests/benchmarks/research/",
+    "tests/differential/",
+    "tests/differential/fixtures/",
+    "tests/differential/fixtures/arithmetic/",
+    "tests/differential/fixtures/control_flow/",
+    "tests/differential/fixtures/cpp/",
+    "tests/differential/fixtures/frames/",
+    "tests/differential/fixtures/functions/",
+    "tests/differential/fixtures/globals/",
+    "tests/differential/fixtures/image/",
+    "tests/differential/fixtures/imports/",
+    "tests/differential/fixtures/memory/",
+    "tests/differential/fixtures/runner/",
+    "tests/differential/fixtures/startup/",
+    "tests/differential/fixtures/startup/amsg-exit/",
+    "tests/differential/fixtures/startup/termination/",
+    "tests/differential/fixtures/workspace/",
+    "tests/differential/manifests/",
+    "tests/differential/manifests/runner/",
+    "tests/differential/manifests/startup/",
+    "tests/differential/reference/",
+    "tests/differential/reference/amsg-exit/",
+    "tests/differential/reference/entry-lifecycle/",
+    "tests/differential/reference/load-probes/",
+    "tests/differential/reference/termination/",
+    "tests/differential/toolchain/",
+    "tests/differential/workloads/",
+    "tests/differential/workloads/qrencode/",
+    "tests/differential/workloads/qrencode/notices/",
+    "tests/differential/workloads/qrencode/upstream/",
+    "tests/differential/workloads/qrencode/upstream/cmake/",
+    "tests/differential/workloads/zlib-adler32/",
+    "tests/differential/workloads/zlib-adler32/upstream/",
+    "tests/fixtures/",
+    "tests/fixtures/lifecycle/",
+    "tests/integration/",
+    "tests/support/",
+    "tests/unit/",
+    "tests/unit/memory_traces/",
+    "tests/unit/memory_traces/regressions/",
+    "tools/",
+    "tools/backing-storage/",
+    "tools/block-recovery/",
+    "tools/compilation-units/",
+    "tools/ctest-junit/",
+    "tools/ctest-junit/testdata/",
+    "tools/ctest-session/",
+    "tools/ctest_profile/",
+    "tools/internal/",
+    "tools/internal/ctestadmission/",
+    "tools/internal/ctestinput/",
+    "tools/internal/ctestpublish/",
+    "tools/internal/ctestreport/",
+    "tools/internal/ctestsession/",
+    "tools/internal/cteststage/",
+    "tools/internal/research/",
+    "tools/qr-inventory/",
+    "tools/region-cache/",
+    "tools/shared-scalar/",
+    "tools/vendor/",
+    "tools/vendor/github.com/",
+    "tools/vendor/github.com/go-xml-experiment/",
+    "tools/vendor/github.com/go-xml-experiment/xml/",
+    "tools/vendor/github.com/go-xml-experiment/xml/internal/",
+    "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname/",
+    "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts/",
+    "tools/vendor/github.com/go-xml-experiment/xml/xmltext/"
+  ],
+  "executables": {
+    "baseline": {
+      "bootstrap_standard": "cfe17cedac58220944c4bf0462afdb93c75e6b4cae31852421813196cb77bf20",
+      "launcher": "81d4d52d26484f97e9f8ce3cda0cdaf95bfc81e407eba68f51c5e31c41bfcb3b",
+      "worker": "9343dd030b35b89672c36c01c235e1afd2b1f4aae03461d13cc032f692ed0f0e",
+      "worker_standard": "b6315593c3330ba743011a50e9bbc4eb535aef76daed36b60f3abea19bff67e0"
+    },
+    "corrected": {
+      "bootstrap_standard": "cfe17cedac58220944c4bf0462afdb93c75e6b4cae31852421813196cb77bf20",
+      "launcher": "c17d68b7c51f2577cb0c805688bff10a79ca85ed40259be9d373cd4742e7bf1e",
+      "worker": "9343dd030b35b89672c36c01c235e1afd2b1f4aae03461d13cc032f692ed0f0e",
+      "worker_standard": "b6315593c3330ba743011a50e9bbc4eb535aef76daed36b60f3abea19bff67e0"
+    }
+  },
+  "protected": {
+    "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+    "docs/research/compilation-validation/ci5/local-validation.zip": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb",
+    "docs/research/compilation-validation/ci5/ordinary-48582123207.zip": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2",
+    "docs/research/tooling-architecture/junit-corpus/README.md": "006f2a1afcc9b4dec1d17e3e93754dd8dda497001507457ccf73c87a0deb7b71",
+    "docs/research/tooling-architecture/junit-corpus/cases.json": "d317a1b10969f549ada742493fbbb1305c2a0f7b2e370862846f32cc5d893304",
+    "docs/research/tooling-architecture/junit-corpus/empty.xml": "160869d23a0759d0bb99b5e846b0e409507f02cbf60f7b58187d67100fddf50b",
+    "docs/research/tooling-architecture/junit-corpus/incomplete.xml": "ae27083d6e29f9eab78a254727d92b6d9382a28de4c5d614b481a607f96d0053",
+    "docs/research/tooling-architecture/junit-corpus/invalid-encoding.xml": "a992d6efcb9ac481f5520b79aedda76f9d35c98a578515a7894c0df79c9c383d",
+    "docs/research/tooling-architecture/junit-corpus/malformed.xml": "a5c1d5b89a5966152b3d32e5e17e2ed59165dbc29734c31ad2029bb5f51818e5",
+    "docs/research/tooling-architecture/junit-corpus/namespaced.xml": "fece7d4e5400c3adc788c7a552bbe8a6b8bfd040733b9cad0be512441f133d71",
+    "docs/research/tooling-architecture/junit-corpus/nested.xml": "7d6fe15bfe5cb2ecae7314e4aba3c1c2095e1ecfdb87c0f8f5d5a9c051123b4a",
+    "docs/research/tooling-architecture/junit-corpus/observations.json": "958f2ca870cc3ad089189a7cdc0b75107beefb007dacfc1eac8cfd4b8bd4f5b3",
+    "docs/research/tooling-architecture/junit-corpus/replay.py": "885bf9ed4825ef4065d8cc771df562a4b1451b33ffd2340d48bc8a3fc7cdc0f9",
+    "docs/research/tooling-architecture/junit-corpus/streams.xml": "05d993e1f4f071b07899104dd5abdb694ac8635437910fe942187e2fcc15aa6d",
+    "docs/research/tooling-architecture/junit-corpus/validation.md": "931dde80fb2e95be15c1e48a306c46f7dd1668f00463c4b4289305fa6b5c53ab",
+    "tests/differential/qualification-associations.json": "6e579bdbf614c4c73fe75d31184ca6c27bb0d9a63c9f4f1cfb8927053810f8a5",
+    "tests/differential/qualification-baseline.json": "ba491e096f8d1d12e06560000717494c62e418e227945c709ad39775238b7779"
+  },
+  "sets": {
+    "LEGACY_SOURCE_PATHS": {
+      "candidate_count": 19,
+      "candidate_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "combined_count": 19,
+      "combined_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "delta": {}
+    },
+    "PRE_EXEC_SOURCE_PATHS": {
+      "candidate_count": 30,
+      "candidate_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "combined_count": 30,
+      "combined_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "delta": {}
+    },
+    "PRE_HOST_SOURCE_PATHS": {
+      "candidate_count": 26,
+      "candidate_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "combined_count": 26,
+      "combined_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "delta": {}
+    },
+    "PRE_SPLIT_SOURCE_PATHS": {
+      "candidate_count": 31,
+      "candidate_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "combined_count": 31,
+      "combined_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "delta": {}
+    },
+    "SOURCE_PATHS": {
+      "candidate_count": 34,
+      "candidate_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "combined_count": 34,
+      "combined_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "delta": {}
+    },
+    "application": {
+      "after_source": "dceb5b85956ce839b2d864c935c50db0fd2215863e68608e6df044fb9e04467a",
+      "before_source": "916562c4b0b0c1741f71ed940f942318870a416e0b107be727f18b3688be267a",
+      "candidate_count": 1813,
+      "candidate_sha256": "99bd96e48937f4041798335b93b375a9abb39a86b83173822de072ca5da465e5",
+      "combined_count": 1816,
+      "combined_sha256": "b77e2d5d54f47ce8ac4965ce874b7d05d3f5c533f85e11b9eef96f18e4f8ee8a",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84",
+          "85582422afd4eae02cd30b94c05117bf4951df9949b6ec35808e01ecfff64f8b"
+        ],
+        "docs/research/cpu3f-scalability/capture_campaign.py": [
+          "20dbbad2a1f6d39a6003b388bcbdef496243470efeabeccee61ce4ee13a4f45d",
+          "05573b804e5ac1384c6f9524f19938467efc2f57748b5a7682a8dfd58758bf9f"
+        ],
+        "tests/differential/README.md": [
+          "a7405c3609ee3d7ce7725f2d66e1051181f503e37d5529e7e1af556d09c374d3",
+          "b3a733f530331cdb692cae39a41dfcc54311d33d878530b3398d8dd3ccdf86ed"
+        ],
+        "tests/differential/caller_tables.py": [
+          "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd",
+          "2e878f937c0943248fec97ed4251245168eabb7734ad54ee158b50b960150590"
+        ],
+        "tests/differential/campaign_evidence.py": [
+          "a5d4034f4881621f4dac51048babe5ff54a888d31764c12b2eb3a22d6fe67ce4",
+          "1cfd928f69c142be16e5a0ed7d297dc77ebc3ae21d84e5bb452c2f14b06925d4"
+        ],
+        "tests/differential/campaign_execution.py": [
+          "7b31bb7686f787831b6b9a1368f384b10837c78556e9d9224786086613866b7a",
+          "daa63a630b6e7c5ae33a490e7d854e6b71e7aea139bef083983024048b3051de"
+        ],
+        "tests/differential/coverage_report.py": [
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773",
+          "fc0c374ed08b3e752746950138e54c66a905a26932990ef604e5390a844b3fd6"
+        ],
+        "tests/differential/differential.py": [
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5",
+          "a19731754efc45f125eb84733f385029241091fdb1a3a51336fb619f4b45ceca"
+        ],
+        "tests/differential/lift_diagnostics.py": [
+          "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e",
+          "4d81a37ba5d823bf893468a4ce9b56cb69522dc829a1140299411e0dec680166"
+        ],
+        "tests/differential/native.py": [
+          "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37",
+          "a103274c7746c22a733141ccc301535b791891b816a5de3ec306b290e0355538"
+        ],
+        "tests/differential/process_owner.py": [
+          "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c",
+          "19c4a2c0ba42d81dfc9e524e306b039801d86a91898e86757b8c92d2a70ef958"
+        ],
+        "tests/differential/retirement.py": [
+          "",
+          "d54942edd7aceacf7d83d676818e21b3fa4ae26a64a2e6df065a373317202d19"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "",
+          "88d74f98e37263a6e36fc3cc1ec2615c6a628aee45e723253c83a4250961f843"
+        ],
+        "tests/differential/startup.py": [
+          "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f",
+          "58d94ef48df91f8f122b546ded13a0986de4e9e9d6147a18bed3b173e030e89f"
+        ],
+        "tests/differential/test_campaign.py": [
+          "af6eea0dd6fde70f866092eaf19638af88144280672fbe6b9ab4c15430342275",
+          "c8d98b28c60e78fe7eca25f24ad1565455586f05b3d55b548a0d15da0b86fbe8"
+        ],
+        "tests/differential/test_coverage.py": [
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2",
+          "8f64d57de6f080bb7d375b6f785f603a16f0b6268405d8f55e110f246d94acd3"
+        ],
+        "tests/differential/test_differential.py": [
+          "dcf2463195c6b7d7b1b489e1a743d77f1f4242bdf4431e4f086caa110a4be953",
+          "d8ad339b9df0bccbad53629724c2e558f079be148ddc7aea740b4d290c6c857b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb",
+          "50c68fe9cae524b69a8472ac3806f0e7f32da663b9c5e8c66209696bb39673b3"
+        ],
+        "tests/differential/test_retirement.py": [
+          "",
+          "1b30f48390b299979fc0da70842e468e4c173ebfbdbf93335d02f6c3a73f9dd6"
+        ],
+        "tests/differential/test_workspace.py": [
+          "b8ed3ce55910159b7d434d1954e1e4265993b4dea722f9c6d09789f904ec93fb",
+          "9e0bcef0577f7aa94d2962a1aa35450db25e9011a24513ae77353df631ce3ad7"
+        ],
+        "tests/differential/workspace.py": [
+          "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7",
+          "7be0d8b6124f8dbe1e553587e3624c7d9160c5e36fe65f07ca8ed7e82129043b"
+        ],
+        "tools/test-forge.sh": [
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772",
+          "44fe736da144539532620255c99273a7e7b17ea847feaf0e3acbb7b5ab1e55fc"
+        ]
+      }
+    },
+    "block-recovery": {
+      "candidate_count": 21,
+      "candidate_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "combined_count": 21,
+      "combined_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "delta": {}
+    },
+    "bootstrap": {
+      "candidate_count": 8,
+      "candidate_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "combined_count": 8,
+      "combined_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "delta": {}
+    },
+    "compilation-units": {
+      "after_source": "98cb2a8b64747b68969cc94348445b393648cd223dcab7876f8f146705519032",
+      "before_source": "98cb2a8b64747b68969cc94348445b393648cd223dcab7876f8f146705519032",
+      "candidate_count": 30,
+      "candidate_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "combined_count": 30,
+      "combined_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "delta": {}
+    },
+    "docs/research/compilation-backend-lifetimes/capture_contract.py": {
+      "candidate_count": 149,
+      "candidate_sha256": "5e5dcc003ef5b13cf48fc189dfe21c9ebae0145b027b75eb07a32249a315c7fe",
+      "combined_count": 149,
+      "combined_sha256": "5e5dcc003ef5b13cf48fc189dfe21c9ebae0145b027b75eb07a32249a315c7fe",
+      "delta": {}
+    },
+    "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": {
+      "candidate_count": 224,
+      "candidate_sha256": "47cf6122b48f54d57888be0bf9d1c318398d1dfcfb21d7e4e3fe639c80ff921b",
+      "combined_count": 224,
+      "combined_sha256": "47cf6122b48f54d57888be0bf9d1c318398d1dfcfb21d7e4e3fe639c80ff921b",
+      "delta": {}
+    },
+    "guard": {
+      "candidate_count": 2079,
+      "candidate_sha256": "ae0a7c2a11c199f74ea840097136801b070caf433f0bd75773940023899f9733",
+      "combined_count": 2082,
+      "combined_sha256": "11dfb5dcd3ba19358ee1c05a56a061c64d6abc545e8d482fbb7c919e3a4a3e42",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84",
+          "85582422afd4eae02cd30b94c05117bf4951df9949b6ec35808e01ecfff64f8b"
+        ],
+        "docs/research/cpu3f-scalability/capture_campaign.py": [
+          "20dbbad2a1f6d39a6003b388bcbdef496243470efeabeccee61ce4ee13a4f45d",
+          "05573b804e5ac1384c6f9524f19938467efc2f57748b5a7682a8dfd58758bf9f"
+        ],
+        "tests/differential/README.md": [
+          "a7405c3609ee3d7ce7725f2d66e1051181f503e37d5529e7e1af556d09c374d3",
+          "b3a733f530331cdb692cae39a41dfcc54311d33d878530b3398d8dd3ccdf86ed"
+        ],
+        "tests/differential/caller_tables.py": [
+          "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd",
+          "2e878f937c0943248fec97ed4251245168eabb7734ad54ee158b50b960150590"
+        ],
+        "tests/differential/campaign_evidence.py": [
+          "a5d4034f4881621f4dac51048babe5ff54a888d31764c12b2eb3a22d6fe67ce4",
+          "1cfd928f69c142be16e5a0ed7d297dc77ebc3ae21d84e5bb452c2f14b06925d4"
+        ],
+        "tests/differential/campaign_execution.py": [
+          "7b31bb7686f787831b6b9a1368f384b10837c78556e9d9224786086613866b7a",
+          "daa63a630b6e7c5ae33a490e7d854e6b71e7aea139bef083983024048b3051de"
+        ],
+        "tests/differential/coverage_report.py": [
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773",
+          "fc0c374ed08b3e752746950138e54c66a905a26932990ef604e5390a844b3fd6"
+        ],
+        "tests/differential/differential.py": [
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5",
+          "a19731754efc45f125eb84733f385029241091fdb1a3a51336fb619f4b45ceca"
+        ],
+        "tests/differential/lift_diagnostics.py": [
+          "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e",
+          "4d81a37ba5d823bf893468a4ce9b56cb69522dc829a1140299411e0dec680166"
+        ],
+        "tests/differential/native.py": [
+          "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37",
+          "a103274c7746c22a733141ccc301535b791891b816a5de3ec306b290e0355538"
+        ],
+        "tests/differential/process_owner.py": [
+          "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c",
+          "19c4a2c0ba42d81dfc9e524e306b039801d86a91898e86757b8c92d2a70ef958"
+        ],
+        "tests/differential/retirement.py": [
+          "",
+          "d54942edd7aceacf7d83d676818e21b3fa4ae26a64a2e6df065a373317202d19"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "",
+          "88d74f98e37263a6e36fc3cc1ec2615c6a628aee45e723253c83a4250961f843"
+        ],
+        "tests/differential/startup.py": [
+          "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f",
+          "58d94ef48df91f8f122b546ded13a0986de4e9e9d6147a18bed3b173e030e89f"
+        ],
+        "tests/differential/test_campaign.py": [
+          "af6eea0dd6fde70f866092eaf19638af88144280672fbe6b9ab4c15430342275",
+          "c8d98b28c60e78fe7eca25f24ad1565455586f05b3d55b548a0d15da0b86fbe8"
+        ],
+        "tests/differential/test_coverage.py": [
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2",
+          "8f64d57de6f080bb7d375b6f785f603a16f0b6268405d8f55e110f246d94acd3"
+        ],
+        "tests/differential/test_differential.py": [
+          "dcf2463195c6b7d7b1b489e1a743d77f1f4242bdf4431e4f086caa110a4be953",
+          "d8ad339b9df0bccbad53629724c2e558f079be148ddc7aea740b4d290c6c857b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb",
+          "50c68fe9cae524b69a8472ac3806f0e7f32da663b9c5e8c66209696bb39673b3"
+        ],
+        "tests/differential/test_retirement.py": [
+          "",
+          "1b30f48390b299979fc0da70842e468e4c173ebfbdbf93335d02f6c3a73f9dd6"
+        ],
+        "tests/differential/test_workspace.py": [
+          "b8ed3ce55910159b7d434d1954e1e4265993b4dea722f9c6d09789f904ec93fb",
+          "9e0bcef0577f7aa94d2962a1aa35450db25e9011a24513ae77353df631ce3ad7"
+        ],
+        "tests/differential/workspace.py": [
+          "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7",
+          "7be0d8b6124f8dbe1e553587e3624c7d9160c5e36fe65f07ca8ed7e82129043b"
+        ],
+        "tools/test-forge.sh": [
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772",
+          "44fe736da144539532620255c99273a7e7b17ea847feaf0e3acbb7b5ab1e55fc"
+        ]
+      }
+    },
+    "launcher": {
+      "candidate_count": 14,
+      "candidate_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "combined_count": 14,
+      "combined_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "delta": {}
+    },
+    "module": {
+      "candidate_count": 2,
+      "candidate_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "combined_count": 2,
+      "combined_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "delta": {}
+    },
+    "native_differential": {
+      "candidate_count": 102,
+      "candidate_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "combined_count": 102,
+      "combined_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "delta": {}
+    },
+    "ordinary_applicability": {
+      "candidate_count": 1031,
+      "candidate_sha256": "332f3c236299b37626734d40cbbb2c4c2760a8b992294ad03cf3d17ef1ce69f4",
+      "combined_count": 1034,
+      "combined_sha256": "ddaad6588ebc1c246ff76da8bee8cb286df5f9a8161c7b1a62bfeb429e5b48c6",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84",
+          "85582422afd4eae02cd30b94c05117bf4951df9949b6ec35808e01ecfff64f8b"
+        ],
+        "tests/differential/README.md": [
+          "a7405c3609ee3d7ce7725f2d66e1051181f503e37d5529e7e1af556d09c374d3",
+          "b3a733f530331cdb692cae39a41dfcc54311d33d878530b3398d8dd3ccdf86ed"
+        ],
+        "tests/differential/caller_tables.py": [
+          "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd",
+          "2e878f937c0943248fec97ed4251245168eabb7734ad54ee158b50b960150590"
+        ],
+        "tests/differential/campaign_evidence.py": [
+          "a5d4034f4881621f4dac51048babe5ff54a888d31764c12b2eb3a22d6fe67ce4",
+          "1cfd928f69c142be16e5a0ed7d297dc77ebc3ae21d84e5bb452c2f14b06925d4"
+        ],
+        "tests/differential/campaign_execution.py": [
+          "7b31bb7686f787831b6b9a1368f384b10837c78556e9d9224786086613866b7a",
+          "daa63a630b6e7c5ae33a490e7d854e6b71e7aea139bef083983024048b3051de"
+        ],
+        "tests/differential/coverage_report.py": [
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773",
+          "fc0c374ed08b3e752746950138e54c66a905a26932990ef604e5390a844b3fd6"
+        ],
+        "tests/differential/differential.py": [
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5",
+          "a19731754efc45f125eb84733f385029241091fdb1a3a51336fb619f4b45ceca"
+        ],
+        "tests/differential/lift_diagnostics.py": [
+          "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e",
+          "4d81a37ba5d823bf893468a4ce9b56cb69522dc829a1140299411e0dec680166"
+        ],
+        "tests/differential/native.py": [
+          "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37",
+          "a103274c7746c22a733141ccc301535b791891b816a5de3ec306b290e0355538"
+        ],
+        "tests/differential/process_owner.py": [
+          "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c",
+          "19c4a2c0ba42d81dfc9e524e306b039801d86a91898e86757b8c92d2a70ef958"
+        ],
+        "tests/differential/retirement.py": [
+          "",
+          "d54942edd7aceacf7d83d676818e21b3fa4ae26a64a2e6df065a373317202d19"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "",
+          "88d74f98e37263a6e36fc3cc1ec2615c6a628aee45e723253c83a4250961f843"
+        ],
+        "tests/differential/startup.py": [
+          "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f",
+          "58d94ef48df91f8f122b546ded13a0986de4e9e9d6147a18bed3b173e030e89f"
+        ],
+        "tests/differential/test_campaign.py": [
+          "af6eea0dd6fde70f866092eaf19638af88144280672fbe6b9ab4c15430342275",
+          "c8d98b28c60e78fe7eca25f24ad1565455586f05b3d55b548a0d15da0b86fbe8"
+        ],
+        "tests/differential/test_coverage.py": [
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2",
+          "8f64d57de6f080bb7d375b6f785f603a16f0b6268405d8f55e110f246d94acd3"
+        ],
+        "tests/differential/test_differential.py": [
+          "dcf2463195c6b7d7b1b489e1a743d77f1f4242bdf4431e4f086caa110a4be953",
+          "d8ad339b9df0bccbad53629724c2e558f079be148ddc7aea740b4d290c6c857b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb",
+          "50c68fe9cae524b69a8472ac3806f0e7f32da663b9c5e8c66209696bb39673b3"
+        ],
+        "tests/differential/test_retirement.py": [
+          "",
+          "1b30f48390b299979fc0da70842e468e4c173ebfbdbf93335d02f6c3a73f9dd6"
+        ],
+        "tests/differential/test_workspace.py": [
+          "b8ed3ce55910159b7d434d1954e1e4265993b4dea722f9c6d09789f904ec93fb",
+          "9e0bcef0577f7aa94d2962a1aa35450db25e9011a24513ae77353df631ce3ad7"
+        ],
+        "tests/differential/workspace.py": [
+          "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7",
+          "7be0d8b6124f8dbe1e553587e3624c7d9160c5e36fe65f07ca8ed7e82129043b"
+        ],
+        "tools/test-forge.sh": [
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772",
+          "44fe736da144539532620255c99273a7e7b17ea847feaf0e3acbb7b5ab1e55fc"
+        ]
+      }
+    },
+    "pilot": {
+      "candidate_count": 846,
+      "candidate_sha256": "728dcd33ac556aaa61b41b776763d480cf7c4711f95427175ac20e8aa8b4addb",
+      "combined_count": 849,
+      "combined_sha256": "2ec2f3e7096f73faff22a7c708500a551a50d16178412ce6e23133d222bc07cf",
+      "delta": {
+        "tests/differential/README.md": [
+          "a7405c3609ee3d7ce7725f2d66e1051181f503e37d5529e7e1af556d09c374d3",
+          "b3a733f530331cdb692cae39a41dfcc54311d33d878530b3398d8dd3ccdf86ed"
+        ],
+        "tests/differential/caller_tables.py": [
+          "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd",
+          "2e878f937c0943248fec97ed4251245168eabb7734ad54ee158b50b960150590"
+        ],
+        "tests/differential/campaign_evidence.py": [
+          "a5d4034f4881621f4dac51048babe5ff54a888d31764c12b2eb3a22d6fe67ce4",
+          "1cfd928f69c142be16e5a0ed7d297dc77ebc3ae21d84e5bb452c2f14b06925d4"
+        ],
+        "tests/differential/campaign_execution.py": [
+          "7b31bb7686f787831b6b9a1368f384b10837c78556e9d9224786086613866b7a",
+          "daa63a630b6e7c5ae33a490e7d854e6b71e7aea139bef083983024048b3051de"
+        ],
+        "tests/differential/coverage_report.py": [
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773",
+          "fc0c374ed08b3e752746950138e54c66a905a26932990ef604e5390a844b3fd6"
+        ],
+        "tests/differential/differential.py": [
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5",
+          "a19731754efc45f125eb84733f385029241091fdb1a3a51336fb619f4b45ceca"
+        ],
+        "tests/differential/lift_diagnostics.py": [
+          "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e",
+          "4d81a37ba5d823bf893468a4ce9b56cb69522dc829a1140299411e0dec680166"
+        ],
+        "tests/differential/native.py": [
+          "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37",
+          "a103274c7746c22a733141ccc301535b791891b816a5de3ec306b290e0355538"
+        ],
+        "tests/differential/process_owner.py": [
+          "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c",
+          "19c4a2c0ba42d81dfc9e524e306b039801d86a91898e86757b8c92d2a70ef958"
+        ],
+        "tests/differential/retirement.py": [
+          "",
+          "d54942edd7aceacf7d83d676818e21b3fa4ae26a64a2e6df065a373317202d19"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "",
+          "88d74f98e37263a6e36fc3cc1ec2615c6a628aee45e723253c83a4250961f843"
+        ],
+        "tests/differential/startup.py": [
+          "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f",
+          "58d94ef48df91f8f122b546ded13a0986de4e9e9d6147a18bed3b173e030e89f"
+        ],
+        "tests/differential/test_campaign.py": [
+          "af6eea0dd6fde70f866092eaf19638af88144280672fbe6b9ab4c15430342275",
+          "c8d98b28c60e78fe7eca25f24ad1565455586f05b3d55b548a0d15da0b86fbe8"
+        ],
+        "tests/differential/test_coverage.py": [
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2",
+          "8f64d57de6f080bb7d375b6f785f603a16f0b6268405d8f55e110f246d94acd3"
+        ],
+        "tests/differential/test_differential.py": [
+          "dcf2463195c6b7d7b1b489e1a743d77f1f4242bdf4431e4f086caa110a4be953",
+          "d8ad339b9df0bccbad53629724c2e558f079be148ddc7aea740b4d290c6c857b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb",
+          "50c68fe9cae524b69a8472ac3806f0e7f32da663b9c5e8c66209696bb39673b3"
+        ],
+        "tests/differential/test_retirement.py": [
+          "",
+          "1b30f48390b299979fc0da70842e468e4c173ebfbdbf93335d02f6c3a73f9dd6"
+        ],
+        "tests/differential/test_workspace.py": [
+          "b8ed3ce55910159b7d434d1954e1e4265993b4dea722f9c6d09789f904ec93fb",
+          "9e0bcef0577f7aa94d2962a1aa35450db25e9011a24513ae77353df631ce3ad7"
+        ],
+        "tests/differential/workspace.py": [
+          "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7",
+          "7be0d8b6124f8dbe1e553587e3624c7d9160c5e36fe65f07ca8ed7e82129043b"
+        ]
+      }
+    },
+    "reviewed": {
+      "candidate_count": 1934,
+      "candidate_sha256": "521d719db567b072b89197614a2d12ecc321fef35b2cfd3319fc0af8e836c8b3",
+      "combined_count": 1937,
+      "combined_sha256": "30457acf6acf1f67e3ff3ca09de620cb02e3e9d438fcf228a68884e392e91a71",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84",
+          "85582422afd4eae02cd30b94c05117bf4951df9949b6ec35808e01ecfff64f8b"
+        ],
+        "docs/research/cpu3f-scalability/capture_campaign.py": [
+          "20dbbad2a1f6d39a6003b388bcbdef496243470efeabeccee61ce4ee13a4f45d",
+          "05573b804e5ac1384c6f9524f19938467efc2f57748b5a7682a8dfd58758bf9f"
+        ],
+        "tests/differential/README.md": [
+          "a7405c3609ee3d7ce7725f2d66e1051181f503e37d5529e7e1af556d09c374d3",
+          "b3a733f530331cdb692cae39a41dfcc54311d33d878530b3398d8dd3ccdf86ed"
+        ],
+        "tests/differential/caller_tables.py": [
+          "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd",
+          "2e878f937c0943248fec97ed4251245168eabb7734ad54ee158b50b960150590"
+        ],
+        "tests/differential/campaign_evidence.py": [
+          "a5d4034f4881621f4dac51048babe5ff54a888d31764c12b2eb3a22d6fe67ce4",
+          "1cfd928f69c142be16e5a0ed7d297dc77ebc3ae21d84e5bb452c2f14b06925d4"
+        ],
+        "tests/differential/campaign_execution.py": [
+          "7b31bb7686f787831b6b9a1368f384b10837c78556e9d9224786086613866b7a",
+          "daa63a630b6e7c5ae33a490e7d854e6b71e7aea139bef083983024048b3051de"
+        ],
+        "tests/differential/coverage_report.py": [
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773",
+          "fc0c374ed08b3e752746950138e54c66a905a26932990ef604e5390a844b3fd6"
+        ],
+        "tests/differential/differential.py": [
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5",
+          "a19731754efc45f125eb84733f385029241091fdb1a3a51336fb619f4b45ceca"
+        ],
+        "tests/differential/lift_diagnostics.py": [
+          "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e",
+          "4d81a37ba5d823bf893468a4ce9b56cb69522dc829a1140299411e0dec680166"
+        ],
+        "tests/differential/native.py": [
+          "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37",
+          "a103274c7746c22a733141ccc301535b791891b816a5de3ec306b290e0355538"
+        ],
+        "tests/differential/process_owner.py": [
+          "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c",
+          "19c4a2c0ba42d81dfc9e524e306b039801d86a91898e86757b8c92d2a70ef958"
+        ],
+        "tests/differential/retirement.py": [
+          "",
+          "d54942edd7aceacf7d83d676818e21b3fa4ae26a64a2e6df065a373317202d19"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "",
+          "88d74f98e37263a6e36fc3cc1ec2615c6a628aee45e723253c83a4250961f843"
+        ],
+        "tests/differential/startup.py": [
+          "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f",
+          "58d94ef48df91f8f122b546ded13a0986de4e9e9d6147a18bed3b173e030e89f"
+        ],
+        "tests/differential/test_campaign.py": [
+          "af6eea0dd6fde70f866092eaf19638af88144280672fbe6b9ab4c15430342275",
+          "c8d98b28c60e78fe7eca25f24ad1565455586f05b3d55b548a0d15da0b86fbe8"
+        ],
+        "tests/differential/test_coverage.py": [
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2",
+          "8f64d57de6f080bb7d375b6f785f603a16f0b6268405d8f55e110f246d94acd3"
+        ],
+        "tests/differential/test_differential.py": [
+          "dcf2463195c6b7d7b1b489e1a743d77f1f4242bdf4431e4f086caa110a4be953",
+          "d8ad339b9df0bccbad53629724c2e558f079be148ddc7aea740b4d290c6c857b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb",
+          "50c68fe9cae524b69a8472ac3806f0e7f32da663b9c5e8c66209696bb39673b3"
+        ],
+        "tests/differential/test_retirement.py": [
+          "",
+          "1b30f48390b299979fc0da70842e468e4c173ebfbdbf93335d02f6c3a73f9dd6"
+        ],
+        "tests/differential/test_workspace.py": [
+          "b8ed3ce55910159b7d434d1954e1e4265993b4dea722f9c6d09789f904ec93fb",
+          "9e0bcef0577f7aa94d2962a1aa35450db25e9011a24513ae77353df631ce3ad7"
+        ],
+        "tests/differential/workspace.py": [
+          "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7",
+          "7be0d8b6124f8dbe1e553587e3624c7d9160c5e36fe65f07ca8ed7e82129043b"
+        ],
+        "tools/test-forge.sh": [
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772",
+          "44fe736da144539532620255c99273a7e7b17ea847feaf0e3acbb7b5ab1e55fc"
+        ]
+      }
+    },
+    "runner/darwin": {
+      "candidate_count": 14,
+      "candidate_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "combined_count": 14,
+      "combined_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "delta": {}
+    },
+    "runner/linux": {
+      "candidate_count": 14,
+      "candidate_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "combined_count": 14,
+      "combined_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "delta": {}
+    },
+    "shared_scalar": {
+      "candidate_count": 21,
+      "candidate_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "combined_count": 21,
+      "combined_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "delta": {}
+    },
+    "tests/benchmarks/compilation/verify.py": {
+      "candidate_count": 197,
+      "candidate_sha256": "4fac9571b8e506a04a9fde34bd315200d785e76f2b7479a34fa8064c13cc8833",
+      "combined_count": 197,
+      "combined_sha256": "4fac9571b8e506a04a9fde34bd315200d785e76f2b7479a34fa8064c13cc8833",
+      "delta": {}
+    },
+    "vendor": {
+      "candidate_count": 26,
+      "candidate_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "combined_count": 26,
+      "combined_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "delta": {}
+    },
+    "worker": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/darwin/amd64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/darwin/arm64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/linux/amd64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/linux/arm64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    }
+  }
+}

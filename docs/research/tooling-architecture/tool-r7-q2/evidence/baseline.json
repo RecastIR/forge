@@ -1,0 +1,90 @@
+{
+  "running": {
+    "events": [
+      "group",
+      "direct",
+      "wait",
+      "absence"
+    ],
+    "count": 4,
+    "receipt": {
+      "status": "confirmed",
+      "group": 42,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": false,
+      "errors": []
+    }
+  },
+  "expired": {
+    "events": [
+      "members",
+      "group",
+      "direct",
+      "wait",
+      "absence"
+    ],
+    "count": 5,
+    "receipt": {
+      "status": "confirmed",
+      "group": 42,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  "missing-leader": {
+    "events": [
+      "members",
+      "group",
+      "direct",
+      "members",
+      "members",
+      "members",
+      "members",
+      "members",
+      "members",
+      "members"
+    ],
+    "count": 86,
+    "receipt": {
+      "status": "confirmed",
+      "group": 42,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  "lost-wait": {
+    "events": [
+      "group",
+      "direct",
+      "wait",
+      "absence"
+    ],
+    "count": 4,
+    "receipt": {
+      "status": "unconfirmed",
+      "group": 42,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": false,
+      "errors": [
+        "cancellation exit observation: lost wait"
+      ]
+    }
+  },
+  "summary_only": true,
+  "after_failure_and_restart": [
+    "baseline",
+    "o2",
+    "baseline",
+    "o2"
+  ]
+}

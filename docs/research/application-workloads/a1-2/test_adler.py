@@ -12,6 +12,7 @@ import adler as a
 import capture
 import test_imul_reference
 import test_workspace
+from retirement_fixture import receipt
 from adler import Observation, workspace
 
 TEST_CLOCK = dict(name="perf_counter_ns", implementation="synthetic performance counter",
@@ -29,8 +30,7 @@ class Controls(unittest.TestCase):
                      for (case, initial), entry in zip(a.INPUTS, a.CORPUS["cases"], strict=True)]
         self.ref = Observation(0, workspace.a1_wire(self.rows), b"")
         self.receipt = dict(identity=self.expected.copy(), host=dict(system="Darwin", machine="arm64",
-                            version="synthetic"), retirement=dict(status="confirmed", direct_reaped=True,
-                            group_empty=True, returncode=0, errors=[], exit_observed=True, group=123))
+                            version="synthetic"), retirement=receipt())
         self.events = test_workspace.lifecycle(10)
 
     def admit(self, stream=None):
