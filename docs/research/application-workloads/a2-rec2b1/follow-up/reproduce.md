@@ -15,7 +15,7 @@ source, recipe and observer hashes for the timed arms are in
 [cost.json](cost.json). [trace.json](trace.json) identifies the separate
 instrumented observers. For publication the measured rows were reflowed,
 the local tool prefix is written as `$TOOLS`, and the temporary directory
-prefix in subtest labels as `$TMPDIR`. The unformatted local trial SHA-256
+and build directory prefixes in subtest labels as `$TMPDIR` and `$BUILD`. The unformatted local trial SHA-256
 is `c9121b1ec597d5c7cd63868aa21679e990d234e3b0ccffdd0d5308fc4c4116cc`. The llvm-readobj SHA-256
 is `f6fac4c8aa986e878b22eddbf57729fb7e9fd4174e817c25df593334cb36b63c`.
 Paths and rebuilt binary hashes can vary.

@@ -90,7 +90,9 @@ def capture(root, reviewed):
         # Keep every profiler event, including subtests and generator commands.
         with gzip.GzipFile(root/(name + ".jsonl.gz"), "wb", mtime=0) as out:
             for path in sorted((root / name).glob("*.jsonl")):
-                out.write(re.sub(rb"/private/var/folders/[^/]+/[^/]+/T/", b"$TMPDIR/", path.read_bytes()))
+                raw = re.sub(rb"/private/var/folders/[^/]+/[^/]+/T/", b"$TMPDIR/", path.read_bytes())
+                raw = raw.replace(str(builds[name]).encode(), b"$BUILD")
+                out.write(re.sub(rb"/Users/[^']+/build/tools/", b"$TOOLS/", raw))
         src = root/(name + ".profile.json")
         with gzip.GzipFile(root/(src.name + ".gz"), "wb", mtime=0) as out:
             out.write(src.read_bytes())

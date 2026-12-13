@@ -1,0 +1,46 @@
+{
+  "build/dev/process-progress/7aa29ef0e11a09cb81eb000f95cd18aa7f3b181b0f716b7b2713fad66ccdfd4f/process/progress.jsonl": {
+    "sha256": "5187161c12a1d0ae549f1c9dd6cc30746c6938812e3425e84fafa31cae371657",
+    "pending": {
+      "558": [
+        94451423,
+        "guest"
+      ]
+    },
+    "last_us": 94451423,
+    "completed": {
+      "inspect": [
+        26,
+        0.752362
+      ],
+      "lift": [
+        58,
+        1.478502
+      ],
+      "optimize": [
+        57,
+        1.818669
+      ],
+      "object": [
+        132,
+        3.258103
+      ],
+      "link": [
+        132,
+        6.740133
+      ],
+      "guest": [
+        131,
+        79.5164
+      ],
+      "provenance": [
+        3,
+        0.03533
+      ],
+      "verify": [
+        18,
+        0.238993
+      ]
+    }
+  }
+}
