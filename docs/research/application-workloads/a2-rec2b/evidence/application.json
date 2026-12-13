@@ -1,0 +1,199 @@
+{
+  "Debug": {
+    "sha256": "5fba75f735ad237dea9bfe3f68b1fb71a32420fc852203d53d65e6bf8b77a4d5",
+    "bases": [
+      "0x140000000",
+      "0x143210000"
+    ],
+    "table_trace": {
+      "trace_sha256": "8b786f9698e3be2d6bb727a4b848ed1eeaa93a85566ef0f56d9cbc31129a9ad5",
+      "reads": [
+        {
+          "jump": "0x3beb",
+          "table": "0x1f278",
+          "count": 119,
+          "distinct": 20
+        },
+        {
+          "jump": "0x3d3a",
+          "table": "0x1f454",
+          "count": 42,
+          "distinct": 5
+        },
+        {
+          "jump": "0x3631",
+          "table": "0x1efcc",
+          "count": 14,
+          "distinct": 6
+        },
+        {
+          "jump": "0x33cf",
+          "table": "0x1eef8",
+          "count": 14,
+          "distinct": 12
+        },
+        {
+          "jump": "0x754d",
+          "table": "0x1f5c0",
+          "count": 9,
+          "distinct": 9
+        },
+        {
+          "jump": "0x7609",
+          "table": "0x1f5e4",
+          "count": 8,
+          "distinct": 8
+        },
+        {
+          "jump": "0x7b16",
+          "table": "0x1f618",
+          "count": 8,
+          "distinct": 8
+        },
+        {
+          "jump": "0x395d",
+          "table": "0x1f004",
+          "count": 14,
+          "distinct": 12
+        }
+      ],
+      "validated_guards": [
+        "0x14d0",
+        "0x1180",
+        "0x1010",
+        "0x1130",
+        "0x3b7e"
+      ]
+    },
+    "imports": {
+      "trace_sha256": "cb201eefde9c3fa26a564c63c1b3166817973999df8ad4a411fd8dc81c6f5954",
+      "walks": 119,
+      "visited_total": 157,
+      "largest_walk": 9,
+      "deferred": 56
+    },
+    "counts": {
+      "calls": 2,
+      "unresolved_calls": 14,
+      "execution_imports": 13,
+      "tail_transfers": 0
+    }
+  },
+  "release_inventory": {
+    "begin": "0x17400",
+    "end_exclusive": "0x17f5a",
+    "unwind": "0x1f180",
+    "instructions": 624,
+    "frame_bytes": 152,
+    "slot_from_entry_rsp": [
+      -96,
+      -88
+    ],
+    "iat": "0x253b0",
+    "direct_incoming": [
+      [
+        "0x174e1",
+        "0x178eb"
+      ]
+    ],
+    "tables": [
+      {
+        "jump": "0x17478",
+        "table": "0x1ae80",
+        "count": 119,
+        "distinct": 20,
+        "into_windows": [
+          [
+            116,
+            "0x174c0"
+          ]
+        ]
+      },
+      {
+        "jump": "0x175d2",
+        "table": "0x1b05c",
+        "count": 42,
+        "distinct": 5,
+        "into_windows": []
+      },
+      {
+        "jump": "0x178e9",
+        "table": "0x1b104",
+        "count": 14,
+        "distinct": 12,
+        "into_windows": []
+      }
+    ],
+    "rax_calls": [
+      "0x174dd",
+      "0x17901",
+      "0x17b4e",
+      "0x17bb1",
+      "0x17bfd",
+      "0x17c28",
+      "0x17c53",
+      "0x17ca2",
+      "0x17e3c",
+      "0x17e67",
+      "0x17e92",
+      "0x17ebd",
+      "0x17ee8",
+      "0x17f13"
+    ]
+  },
+  "Release": {
+    "sha256": "3eb8645c604d237ea41fe2b674798933a2b6ad5c599e8ac3cf2df648601365ca",
+    "bases": [
+      "0x140000000",
+      "0x143210000"
+    ],
+    "table_trace": {
+      "trace_sha256": "028b8ac913949dc734dfa13e698203a97309dc2d73236340d3c631707907a3ea",
+      "reads": [
+        {
+          "jump": "0x17478",
+          "table": "0x1ae80",
+          "count": 119,
+          "distinct": 20
+        }
+      ],
+      "validated_guards": [
+        "0x14d0",
+        "0x1180",
+        "0x1010",
+        "0x1130",
+        "0x8750",
+        "0x86e0",
+        "0x14f0",
+        "0x8770",
+        "0x87b0",
+        "0x8950",
+        "0x8b40",
+        "0x8ee0",
+        "0x94a0",
+        "0x16b90",
+        "0x16ba0",
+        "0x16bb0",
+        "0x16cb0"
+      ]
+    },
+    "imports": {
+      "trace_sha256": "526acdf632602b08a28db95700b13774af7f1defb734bca3703291ca6f5158fc",
+      "walks": 5,
+      "visited_total": 24,
+      "largest_walk": 9,
+      "deferred": 16,
+      "focused": [
+        "walk 95453 2 256 candidate 152496",
+        "deferred 95453 0x174dd: CALL64r [ffd0]: unsupported import msvcrt.dll!_stricmp at IAT slot 0x253b0",
+        "walk 96513 1 256 unproved 0"
+      ]
+    },
+    "counts": {
+      "calls": 12,
+      "unresolved_calls": 4,
+      "execution_imports": 14,
+      "tail_transfers": 3
+    }
+  }
+}
