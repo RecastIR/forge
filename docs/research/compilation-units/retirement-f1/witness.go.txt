@@ -1,0 +1,55 @@
+package main
+
+import (
+	"encoding/json"
+	"syscall"
+	"testing"
+)
+
+// TestF1Witness uses a real, exclusively waited Git child. Inject only status
+// observations. No call at the destructive boundary can reach the OS.
+func TestF1Witness(t *testing.T) {
+	c := testCapture(t)
+	c.timeout = 0
+	calls, waits, stops := 0, 0, 0
+	c.ops.stop = func(int) error { stops++; return syscall.EPERM }
+	c.ops.exit = func(pid int) (*termination, error) {
+		calls++
+		switch calls {
+		case 1:
+			return nil, nil // primary timeout
+		case 2:
+			return &termination{}, nil // authority
+		default:
+			return &termination{Code: 7}, nil // settlement
+		}
+	}
+	c.ops.reap = func(pid int) (*termination, error) {
+		result, err := reapOnce(pid)
+		if result == nil || err != nil {
+			return result, err
+		}
+		waits++
+		if *result != (termination{}) {
+			t.Errorf("unexpected actual Git exit %v", result)
+		}
+		return &termination{Code: 7}, nil
+	}
+	err := c.experiment("preconditions", func() error {
+		_, err := c.run("repository-revision", []string{"git", "rev-parse", "HEAD"}, "")
+		return err
+	})
+	finishErr := c.finish()
+	row := c.report.Commands[0]
+	if err == nil || row.Passed || row.Owner.Primary != "timeout" || row.ReturnCode != nil || calls != 3 || waits != 1 || stops != 0 || !containsStep(row, "absent") {
+		t.Fatalf("witness missed boundary: %+v", row)
+	}
+	eligible, replayErr := replayOwnership(row)
+	validation, verifyErr := verifyCapture(c.root, c.output)
+	raw, _ := json.Marshal(row)
+	t.Logf("command=%s", raw)
+	t.Logf("schema=%s retired=%t streams=%s hashes=%t inventory=%d commandEligible=%t traceError=%v replayStatus=%s replayError=%v nativeQualified=%t finishError=%v realWaits=%d stops=%d", c.report.Schema, row.Owner.Retired, row.Streams, row.Stdout.SHA256 != "" && row.Stderr.SHA256 != "", len(c.report.RetainedFiles), eligible, replayErr, validation.Status, verifyErr, validation.NativeQualified, finishErr, waits, stops)
+	if replayErr != nil || verifyErr != nil || eligible || validation.Status != "failed" || validation.NativeQualified {
+		t.Fatal("witness was not replayable as failed evidence")
+	}
+}

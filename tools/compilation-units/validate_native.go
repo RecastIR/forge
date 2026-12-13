@@ -274,7 +274,7 @@ func validateNativeCommand(report receipt, row command, contract nativeCommandCo
 	wanted := contract.argv
 	if contract.tool != "" {
 		tool, exists := report.Tools[contract.tool]
-		unstartedFailure := row.ReturnCode == nil && row.Cleanup.Presence == "not-started" && !row.Passed && row.ValidationError != ""
+		unstartedFailure := row.ReturnCode == nil && row.Owner.PID == 0 && !row.Passed && row.ValidationError != ""
 		if !exists || tool.Path == "" || !unstartedFailure && (row.Executable.Path != tool.Path || row.Executable.SHA256 != tool.SHA256 || row.Executable.Size != tool.Size) {
 			return fmt.Errorf("command %s did not use its identified %s executable", row.Label, contract.tool)
 		}

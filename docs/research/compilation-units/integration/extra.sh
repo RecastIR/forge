@@ -1,0 +1,11 @@
+set -eu
+cd "$B"
+cp "$DOC/retirement-f1/witness.go.txt" "$O/witness.go"
+printf '{"Replace":{"%s/tools/compilation-units/f1_witness_test.go":"%s/witness.go"}}\n' "$B" "$O" >"$O/witness.json"
+go -C tools/compilation-units test -mod=readonly -overlay "$O/witness.json" -run '^TestF1Witness$' -count=1 -v . > "$O/checks/witness.log"
+grep -F 'retired=false streams=partial hashes=false inventory=0' "$O/checks/witness.log"
+grep -F 'realWaits=1 stops=0' "$O/checks/witness.log"
+cd "$W"
+python3.12 -B "$S/session.py"
+jq 'del(.owner)' "$OUT/stage-session.json" > "$O/checks/stage-session.json"
+jq -e --arg rev "$WORKER_REV" '.revision==$rev and .admissions==128 and .summary_failures==2 and (.corpus|length)==35' "$O/checks/stage-session.json"

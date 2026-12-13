@@ -1,0 +1,115 @@
+// Compile with the unmodified retirement-f1/review.go in a scratch directory.
+// Reuse its trace and mutation controls, without running archived executables.
+package main
+
+import (
+	"context"
+	"debug/buildinfo"
+	"encoding/json"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
+	"runtime/debug"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+)
+
+const standalone = "9d714ca5143b59d6401995bb652bb3b427136dd6"
+const candidate = "555ef3de9486b372d7be9d2ac2e87e8d45042a28"
+
+func TestCombined(t *testing.T) {
+	t.Chdir(os.Getenv("B"))
+	out := os.Getenv("O")
+	ref := os.Getenv("WORKER_REV")
+	tree := revision(ref + "^{tree}")
+	dir := filepath.Join(out, "capture")
+	verifier := filepath.Join(out, "bootstrap")
+	old := filepath.Join(out, "v5/capture")
+	c := readCapture(dir)
+	before, _ := sources(standalone)
+	files, hash := sources(ref)
+	before["tools/go.mod"] = digest(git("show", candidate+":tools/go.mod"))
+	require(reflect.DeepEqual(files, before), "unexpected delta from standalone")
+	require(reflect.DeepEqual(c.build["sources"], files) && c.build["schema"] == manifest, "manifest source mismatch")
+	for _, r := range []object{c.build, c.outer["producer"].(object)} {
+		require(r["source_digest"] == hash && r["revision"] == ref && r["tree"] == tree, "producer identity mismatch")
+	}
+
+	// Reopen preparation independently of the outer verdict, including its five
+	// clean command traces and every retained file. Then check the outer inventory.
+	checkClean(c.prep, "build-revision", "build-tree", "build-source-state", "tool-go", "build-runner")
+	require(c.prep["status"] == "not_run" && reflect.DeepEqual(commands(c.prep)[4], c.build["build_command"]), "unexpected preparation")
+	checkClean(c.outer, "repository-revision")
+	require(c.outer["status"] == "blocked" && len(c.outer["experiments"].([]any)) == 8 && len(c.outer["configurations"].([]any)) == 2, "capture")
+	for _, cfg := range c.outer["configurations"].([]any) {
+		require(cfg.(object)["status"] == "not_run", "native experiment ran")
+	}
+	for path, rec := range map[string]object{dir: c.outer, dir + "/producer": c.prep} {
+		all := inventory(path)
+		delete(all, "receipt.json")
+		require(reflect.DeepEqual(rec["retained_files"], all) && reflect.DeepEqual(rec["inputs"], files), "incomplete receipt")
+		for name, want := range files {
+			require(all["inputs/"+name] == want, "incorrect input %s", name)
+		}
+	}
+	info := must(buildinfo.ReadFile(dir + "/producer/runner"))
+	flags := fmt.Sprintf("-X main.builtSourceDigest=%s -X main.builtRevision=%s -X main.builtTree=%s -X main.builtSchemas=%s/%s", hash, ref, tree, native, manifest)
+	require(info.GoVersion == "go1.27.4" && len(info.Deps) == 0 && slices.ContainsFunc(info.Settings, func(s debug.BuildSetting) bool { return s.Key == "-ldflags" && s.Value == flags }), "runner metadata")
+
+	results := object{}
+	suite := decode(must(os.ReadFile(docs + "/retirement-f1/review.json")))["sensitivity"].(object)
+	for name := range suite {
+		source, root := dir, "."
+		if name == "relabel-old-producer" {
+			source, root = out+"/v4/capture", out+"/v4-source"
+		}
+		results[name] = replay(verifier, source, name, root)
+	}
+	require(len(results) == 26, "incomplete sensitivity")
+	t.Run("foreign-binary", func(t *testing.T) {
+		work := t.TempDir()
+		if err := os.CopyFS(work, os.DirFS(dir)); err != nil {
+			t.Fatal(err)
+		}
+		c := readCapture(work)
+		raw := must(os.ReadFile(old + "/producer/runner"))
+		if err := os.WriteFile(work+"/producer/runner", raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		// Refresh both outputs, sizes and inventories to reach embedded identity.
+		for _, rec := range []object{c.build["executable"].(object), c.build["build_command"].(object)["outputs"].([]any)[0].(object), c.outer["producer"].(object)["executable"].(object), c.outer["tools"].(object)["orchestrator"].(object)} {
+			rec["size"], rec["sha256"] = len(raw), digest(raw)
+		}
+		commands(c.prep)[4] = c.build["build_command"]
+		c.prep["retained_files"].(object)["runner"] = digest(raw)
+		c.outer["retained_files"].(object)["producer/runner"] = digest(raw)
+		c.rewrite(work)
+		results["rehash-standalone-binary"] = reject(t, verifier, work, ".", "retained binary does not carry")
+	})
+	for label, paths := range map[string][2]string{"standalone-as-combined": {old, "."}, "combined-as-standalone": {dir, os.Getenv("STAND")}} {
+		results[label] = reject(t, verifier, paths[0], paths[1], "source inventory differs from the complete trusted checkout")
+	}
+	data := must(json.MarshalIndent(object{"producer": ref, "tree": tree, "sources": files, "source_digest": hash, "preparation": "not_run", "capture": "blocked", "verifier": digest(must(os.ReadFile(verifier))), "results": results}, "", "  "))
+	if t.Failed() {
+		return
+	}
+	if err := os.WriteFile(out+"/checks/audit.json", append(data, '\n'), 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func reject(t *testing.T, verifier, path, root, reason string) string {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, verifier, "-root", root, "-verify", path)
+	output, err := cmd.CombinedOutput()
+	if err == nil || cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 || !strings.Contains(string(output), reason) {
+		t.Fatalf("wrong substitution result %v %s", err, output)
+	}
+	return strings.TrimSpace(string(output))
+}

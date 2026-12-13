@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 	"testing"
@@ -25,6 +26,36 @@ func TestCommandHelper(t *testing.T) {
 			continue
 		}
 		switch os.Args[index+1] {
+		case "partial":
+			fmt.Fprint(os.Stdout, "before interruption\n")
+			fmt.Fprint(os.Stderr, "retained diagnostic\n")
+			if err := os.WriteFile(os.Args[index+2], nil, 0600); err != nil {
+				panic(err)
+			}
+			time.Sleep(4 * time.Second)
+			os.Exit(0)
+		case "descriptor":
+			dir := "/dev/fd"
+			if runtime.GOOS == "linux" {
+				dir = "/proc/self/fd"
+			}
+			info, err := os.Stat(os.Args[index+2])
+			if err != nil {
+				panic(err)
+			}
+			entries, err := os.ReadDir(dir)
+			if err != nil {
+				panic(err)
+			}
+			for _, e := range entries {
+				f, err := os.Stat(filepath.Join(dir, e.Name()))
+				if err == nil && os.SameFile(f, info) {
+					os.Exit(87)
+				}
+			}
+			fmt.Fprint(os.Stdout, "exact out\n")
+			fmt.Fprint(os.Stderr, "exact err\n")
+			os.Exit(0)
 		case "positive":
 			fmt.Print("observed\n")
 			os.Exit(0)
@@ -54,16 +85,44 @@ func TestCommandHelper(t *testing.T) {
 				panic(err)
 			}
 			select {}
+		case "writer":
+			// Independent cooperative cutoff. Removing the private directory
+			// or losing the test process can never leave an indefinite writer.
+			dir := os.Args[index+2]
+			fmt.Fprint(os.Stdout, "writer ready\n")
+			if err := os.WriteFile(filepath.Join(dir, "ready"), nil, 0600); err != nil {
+				panic(err)
+			}
+			for until := time.Now().Add(4 * time.Second); time.Now().Before(until); {
+				if _, err := os.Stat(dir); err != nil {
+					break
+				}
+				time.Sleep(5 * time.Millisecond)
+			}
+			os.Exit(0)
 		case "descendant":
-			child := exec.Command(os.Args[0], "-test.run=^TestCommandHelper$", "--", "--probe-helper", "linger")
-			child.Stdout, child.Stderr = os.Stdout, os.Stderr
-			if err := child.Start(); err != nil {
+			dir := os.Args[index+2]
+			child, err := os.StartProcess(os.Args[0], []string{os.Args[0], "-test.run=^TestCommandHelper$", "--", "--probe-helper", "writer", dir},
+				&os.ProcAttr{Files: []*os.File{os.Stdin, os.Stdout, os.Stderr}})
+			if err != nil {
+				panic(err)
+			}
+			for until := time.Now().Add(3 * time.Second); ; {
+				if _, err := os.Stat(filepath.Join(dir, "ready")); err == nil {
+					break
+				}
+				if time.Now().After(until) {
+					panic("writer failed to rendezvous")
+				}
+				time.Sleep(time.Millisecond)
+			}
+			if err := child.Release(); err != nil {
 				panic(err)
 			}
 			fmt.Fprint(os.Stderr, "undefined symbol build1_direct_b")
 			os.Exit(1)
 		case "linger":
-			time.Sleep(30 * time.Second)
+			time.Sleep(4 * time.Second)
 			os.Exit(0)
 		case "environment":
 			code, err := runCapture(options{root: os.Args[index+2], output: os.Args[index+3], sdk: "macosx"})
@@ -86,14 +145,16 @@ func TestRemainingDescendantCannotQualifyNegativeControl(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = c.run("descendant", helper(t, "descendant"), `undefined symbol.*build1_direct_b`)
+	_, err = c.run("descendant", helper(t, "descendant", t.TempDir()), `undefined symbol.*build1_direct_b`)
 	row := c.report.Commands[0]
-	if row.Cleanup.ProcessGroup > 0 {
-		t.Cleanup(func() { _ = syscall.Kill(-row.Cleanup.ProcessGroup, syscall.SIGKILL) })
+	if err == nil || row.Passed || !row.Owner.Retired || row.ReturnCode == nil || *row.ReturnCode != 1 ||
+		!containsStep(row, "kill") || !containsStep(row, "absent") {
+		t.Fatalf("expected a rejected command and a retired writer: %+v", row)
 	}
-	if err == nil || row.Passed || row.Cleanup.Presence != "present" || !row.Cleanup.StopRequested {
-		t.Fatalf("remaining descendant was not retained as failed infrastructure: %+v", row)
+	if _, err := replayOwnership(row); err != nil {
+		t.Fatal(err)
 	}
+	logOwnership(t, row)
 }
 
 func helper(t *testing.T, scenario string, extra ...string) []string {
@@ -203,7 +264,7 @@ func TestExpectedRejectionRequiresNormalExitAndRetainsStreams(t *testing.T) {
 	c := testCapture(t)
 	_, err := c.run("expected", helper(t, "expected-rejection"), `undefined symbol.*build1_direct_b`)
 	row := c.report.Commands[0]
-	if err != nil || !row.Passed || row.State != "passed" || row.ReturnCode == nil || *row.ReturnCode != 1 || row.Cleanup.Presence != "absent" {
+	if err != nil || !row.Passed || row.State != "passed" || row.ReturnCode == nil || *row.ReturnCode != 1 || !row.Owner.Retired {
 		t.Fatalf("expected normal rejection: %+v, %v", row, err)
 	}
 	if row.Stderr.Size == 0 || row.Stdout.Size != 0 || row.Executable.SHA256 == "" {
@@ -228,7 +289,7 @@ func TestTimeoutAndMissingToolCannotPassNegativeControl(t *testing.T) {
 			if scenario == "timeout" && !row.TimedOut {
 				t.Fatal("timeout missing")
 			}
-			if scenario == "missing-tool" && (row.ReturnCode != nil || row.Cleanup.Presence != "not-started") {
+			if scenario == "missing-tool" && (row.ReturnCode != nil || row.Owner.PID != 0) {
 				t.Fatal("launch error masqueraded as exit")
 			}
 		})
@@ -386,5 +447,27 @@ func TestDuplicateExperimentCannotReplaceFailure(t *testing.T) {
 	}
 	if c.report.Experiments[1].Status != "failed" {
 		t.Fatal("failure was replaced")
+	}
+}
+
+func containsStep(row command, op string) bool {
+	for _, s := range row.Owner.Steps {
+		if s.Operation == op {
+			return true
+		}
+	}
+	return false
+}
+
+// Confirm the old ordering without invoking its group cleanup or signaling
+// any numeric identity. The child is gone from this parent's wait set.
+func TestRunReleasesWaitAuthority(t *testing.T) {
+	child := exec.Command("/bin/sh", "-c", "exit 0")
+	child.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	if err := child.Run(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := observeExit(child.ProcessState.Pid()); !errors.Is(err, syscall.ECHILD) {
+		t.Fatalf("expected consumed status: %v", err)
 	}
 }
