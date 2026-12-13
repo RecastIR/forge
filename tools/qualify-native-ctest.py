@@ -2,7 +2,6 @@
 """Build once and qualify CTest concurrency on Apple Silicon."""
 
 import argparse
-import gzip
 import hashlib
 from importlib.metadata import version
 import json
@@ -11,12 +10,9 @@ from pathlib import Path
 import platform
 import re
 import shutil
-import signal
 import statistics
 import subprocess
 import sys
-import threading
-import time
 from xml.etree import ElementTree
 
 from native_oracles import BEHAVIOR_TESTS, configured_commands, junit_evidence, process as process_policy
@@ -25,10 +21,13 @@ from native_oracles import BEHAVIOR_TESTS, configured_commands, junit_evidence, 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cmake"))
 from build_guard import reject_publication, reject_unowned
+from trial_owner import Stops, TrialOwner
+from trial_reservation import Reservation, locked
+from trial_sampling import Sampler
+import trial_evidence as verifier
 
 OFFLINE = ["/usr/bin/sandbox-exec", "-p", '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))']
 SANITIZER = re.compile(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer|runtime error:", re.IGNORECASE)
-TRIAL_TIMEOUT = 25 * 60
 OBSERVATION_ERRORS = (OSError, subprocess.SubprocessError, ValueError)
 MEASUREMENT_ERRORS = OBSERVATION_ERRORS + (RuntimeError,)
 
@@ -78,8 +77,9 @@ def setup(build, evidence, preset, schedule):
     evidence.mkdir(parents=True)
     setup_dir = evidence / "setup"
     setup_dir.mkdir()
-    write_json(setup_dir / "plan.json", {"preset": preset, "build": str(build), "rounds": schedule})
+
     env = os.environ.copy()
+    env["FORGE_QUALIFICATION_TRIAL"] = "1"
     env["CMAKE_BUILD_PARALLEL_LEVEL"] = env.get("CMAKE_BUILD_PARALLEL_LEVEL") or "3"
     env["FORGE_CI_TIMING_FILE"] = str(setup_dir / "build-stages.tsv")
     (setup_dir / "build-stages.tsv").write_text("stage\tseconds\texit_code\n", encoding="utf-8")
@@ -87,6 +87,11 @@ def setup(build, evidence, preset, schedule):
                          f"BUILD_DIR={build}"]
     with (setup_dir / "build.log").open("wb") as log:
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+    with locked(build, evidence):
+        finish_setup(build, setup_dir, preset, schedule, env)
+
+
+def finish_setup(build, setup_dir, preset, schedule, env):
     reject_unowned(build)
     inventory = json.loads(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
     configured_commands(inventory["tests"], preset)
@@ -126,114 +131,46 @@ def setup(build, evidence, preset, schedule):
         )},
     })
     shutil.copyfile(build / "CMakeCache.txt", setup_dir / "CMakeCache.txt")
+    write_json(setup_dir / "plan.json", {
+        "schema": verifier.SCHEMA, "preset": preset, "build": str(build), "rounds": schedule,
+        "inputs": {name: digest(setup_dir / name) for name in ("inventory.json", "build-identity.json", "environment.json")},
+    })
 
 
-def memory_snapshot():
-    return {"vm_stat": capture(["/usr/bin/vm_stat"], timeout=4),
-            "swap_usage": capture(["/usr/sbin/sysctl", "-n", "vm.swapusage"], timeout=4)}
+def validate_plan(evidence, plan):
+    verifier.fields(plan, "schema preset build rounds inputs")
+    if plan["schema"] != verifier.SCHEMA:
+        raise ValueError("use the original reader for historical trials")
+    rounds = plan["rounds"]
+    if (type(rounds) is not list or not rounds or type(rounds[0]) is not list or 1 not in rounds[0]
+            or not all(verifier.integer(n, 1, 2147483647) for n in rounds[0])
+            or len(set(rounds[0])) != len(rounds[0])
+            or not verifier.exact(rounds, trial_schedule(rounds[0], len(rounds)))):
+        raise ValueError("invalid qualification schedule")
+    expected = {name: digest(evidence / "setup" / name)
+                for name in ("inventory.json", "build-identity.json", "environment.json")}
+    if plan["inputs"] != expected:
+        raise ValueError("changed qualification setup")
 
 
-def record_memory(measurements):
-    memory = memory_snapshot()
-    for name, result in memory.items():
-        if result["exit"] != 0 or not result["stdout"].strip():
-            measurements["sample_errors"].append(f"{name}: {result['stderr'] or 'no measurement'}")
-    return memory
+def binding(plan, trial, round_id, workers):
+    return dict(plan=process_policy.digest(plan), preset=plan["preset"], run=process_policy.digest(str(trial.resolve())),
+                round=round_id, workers=workers, command=trial_command(Path(plan["build"]), trial, workers))
 
 
-def process_table():
-    result = subprocess.run(["/bin/ps", "-ww", "-axo", "pid=,ppid=,pgid=,rss=,state=,lstart=,comm="],
-                            text=True, capture_output=True, check=True, timeout=4)
-    processes = {}
-    for line in result.stdout.splitlines():
-        pid, parent, group, rss, state, day, month, date, clock, year, command = line.split(maxsplit=10)
-        processes[int(pid)] = {
-            "pid": int(pid), "parent": int(parent), "group": int(group), "rss_kib": int(rss),
-            "state": state, "started": " ".join((day, month, date, clock, year)), "command": command,
-        }
-    return processes
-
-
-def process_family(root, known):
-    processes = process_table()
-    family = {pid for pid, process in processes.items()
-              if process["group"] == root or known.get(pid) == process["started"]}
-    while True:
-        descendants = {pid for pid, process in processes.items() if process["parent"] in family}
-        if descendants <= family:
-            break
-        family.update(descendants)
-    observed = [processes[pid] for pid in sorted(family)]
-    known.update((process["pid"], process["started"]) for process in observed)
-    return observed
-
-
-def sample_processes(root, started, known, done, measurements, path):
-    peak = measurements["peak_rss"]
-    next_memory_sample = 0
-    try:
-        with gzip.open(path, "wt", encoding="utf-8") as trace:
-            while True:
-                seconds = time.monotonic() - started
-                try:
-                    processes = process_family(root, known)
-                    rss = sum(process["rss_kib"] for process in processes)
-                    sample = {"seconds": round(seconds, 3), "rss_kib": rss, "processes": processes}
-                    if rss > peak["rss_kib"]:
-                        peak.update(sample)
-                    if seconds >= next_memory_sample:
-                        sample["memory"] = record_memory(measurements)
-                        next_memory_sample = seconds + 10
-                    trace.write(json.dumps(sample, separators=(",", ":")) + "\n")
-                    measurements["process_samples"] += 1
-                except OBSERVATION_ERRORS as error:
-                    measurements["sample_errors"].append(str(error))
-                if done.wait(0.25):
-                    return
-    except OSError as error:
-        measurements["sample_errors"].append(f"writing the process trace: {error}")
-
-
-def observe_cleanup(root, known):
-    found = process_family(root, known)
-    survivors = found
-    until = time.monotonic() + 5
-    while survivors and time.monotonic() < until:
-        time.sleep(0.25)
-        survivors = process_family(root, known)
-    return {"at_exit": found, "after_settling": survivors}
-
-
-def signal_group(process, sig):
-    try:
-        os.killpg(process.pid, sig)
-    except ProcessLookupError:
-        pass
-
-
-def reap_trial(process):
-    signal_group(process, signal.SIGTERM)
-    try:
-        process.wait(timeout=5)
-    except subprocess.TimeoutExpired:
-        pass
-    signal_group(process, signal.SIGKILL)
-    return process.wait(timeout=5)
-
-
-def run_ctest(build, evidence, workers, profile=False):
+def trial_command(build, evidence, workers):
     result = evidence / "required-tests.xml"
-    command = OFFLINE + ctest_command(build) + ["--parallel", str(workers), "--verbose", "--output-on-failure",
-                                               "--test-output-size-passed", "1048576", "--test-output-size-failed", "1048576",
-                                               "--output-junit", str(result)]
-    measurements = {"command": command, "workers": workers, "process_samples": 0, "sample_errors": [],
-                    "peak_rss": {"rss_kib": 0}, "timed_out": False}
-    measurements["memory_before"] = record_memory(measurements)
-    known = {}
-    done = threading.Event()
-    env = os.environ | {"CTEST_PARALLEL_LEVEL": str(workers), "FORGE_TEST_PROVISIONING": "1"}
-    env.update(FORGE_TEST_RUN_ID=process_policy.digest(str(evidence.resolve())),
-               FORGE_MEMORY_EVENT_CONFIGURATION=build.name,
+    return OFFLINE + ctest_command(build) + [
+        "--parallel", str(workers), "--verbose", "--output-on-failure", "--test-output-size-passed", "1048576",
+        "--test-output-size-failed", "1048576", "--output-junit", str(result)]
+
+
+def run_ctest(build, evidence, key, stops, profile=False):
+    trace = evidence / "processes.jsonl.gz"
+    sampler = Sampler(trace, dict(schema=verifier.SCHEMA, binding=key))
+    sampler.memory("memory_before")
+    env = os.environ | {"CTEST_PARALLEL_LEVEL": str(key["workers"]), "FORGE_TEST_PROVISIONING": "1"}
+    env.update(FORGE_TEST_RUN_ID=key["run"], FORGE_MEMORY_EVENT_CONFIGURATION=build.name,
                FORGE_MEMORY_EVENT_EVIDENCE=str(evidence / "memory-events.json"))
     if profile:
         directory = evidence / "integration-profile"
@@ -241,92 +178,144 @@ def run_ctest(build, evidence, workers, profile=False):
         env["FORGE_CTEST_PROFILE_DIR"] = str(directory)
         env["CCACHE_STATSLOG"] = str(evidence / "ccache-stats.log")
         env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(ROOT / "tools/ctest_profile"), env.get("PYTHONPATH"))))
-    with (evidence / "ctest.log").open("wb") as log:
-        started = time.monotonic()
-        subprocess_args = dict(cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-        with subprocess.Popen(command, **subprocess_args) as process:
-            worker = threading.Thread(target=sample_processes, args=(process.pid, started, known, done,
-                                      measurements, evidence / "processes.jsonl.gz"))
-            worker.start()
-            try:
-                measurements["ctest_exit"] = process.wait(timeout=TRIAL_TIMEOUT)
-            except subprocess.TimeoutExpired:
-                measurements["timed_out"] = True
-                measurements["ctest_exit"] = reap_trial(process)
-            except BaseException:
-                reap_trial(process)
-                raise
-            finally:
-                measurements["seconds"] = round(time.monotonic() - started, 3)
-                done.set()
-                worker.join()
-            try:
-                measurements["cleanup"] = observe_cleanup(process.pid, known)
-                if any(child["group"] == process.pid for child in measurements["cleanup"]["after_settling"]):
-                    reap_trial(process)
-            except OBSERVATION_ERRORS as error:
-                measurements["cleanup_error"] = str(error)
-    measurements["memory_after"] = record_memory(measurements)
-    write_json(evidence / "resources.json", measurements)
-    return measurements
+    owner = TrialOwner(stops)
+    try:
+        with (evidence / "ctest.log").open("xb") as log:
+            row = owner.run(key["command"], env, log, ROOT, sampler)
+    finally:
+        sampler.stop()
+    receipt = dict(schema=verifier.SCHEMA, binding=key, owner=row, attempts=sampler.attempts,
+                   trace_sha256=digest(trace) if sampler.data["trace_closed"] else None)
+    write_json(evidence / "retirement.json", receipt)
+    outcome = verifier.replay(row)
+    sampler.memory("memory_after")
+    resources = dict(sampler.data, schema=verifier.SCHEMA, binding=key, seconds=round(row["execution_ns"] / 1e9, 3),
+                     ctest_exit=outcome.code, timed_out=row["primary"] == "timeout",
+                     guest="unconfirmed", disposition="partial")
+    write_json(evidence / "resources.json", resources)
+
+
+def assessment(trial, key):
+    receipt = read_json(trial / "retirement.json")
+    resources = read_json(trial / "resources.json")
+    return resources, receipt, verifier.validate_resources(trial, resources, receipt, key)
 
 
 def trial_dir(evidence, round_id, workers):
     return evidence / f"round-{round_id}" / f"jobs-{workers}"
 
 
-def measure(build, evidence, round_id, order, profile=False):
-    fixture_root = build / "fixtures" / "Debug"
-    if fixture_root.resolve() != fixture_root:
-        raise ValueError(f"Qualification requires a fixture directory without symlinks: {fixture_root}")
-    ctest_logs = build / "Testing" / "Temporary"
-    for workers in order:
-        trial = trial_dir(evidence, round_id, workers)
-        reject_unowned(ctest_logs)
-        reject_unowned(fixture_root)
-        reject_unowned(trial)
-        trial.mkdir(parents=True)
-        current = json.loads(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
-        commands = configured_commands(current["tests"], build.name)
-        if commands != configured_commands(read_json(evidence / "setup/inventory.json")["tests"], build.name):
-            raise ValueError("native process commands changed after setup")
-        if fixture_root.is_dir():
-            shutil.rmtree(fixture_root)
-        for log in ctest_logs.glob("Last*.log"):
-            log.unlink()
+def ready(name):
+    if path := os.environ.get("GITHUB_OUTPUT"):
+        reject_publication(path)
+        with open(path, "a", encoding="utf-8") as stream:
+            print(f"{name}=true", file=stream)
 
-        measurements = run_ctest(build, trial, workers, profile)
-        for log in ctest_logs.glob("Last*.log"):
-            shutil.copyfile(log, trial / log.name)
-        reject_unowned(build)
-        if measurements.get("cleanup", {}).get("after_settling") != [] or measurements.get("cleanup_error"):
-            raise RuntimeError(f"Could not verify clean subprocess exit. See {trial / 'resources.json'}")
-        with (trial / "ctest.log").open(encoding="utf-8", errors="replace") as log:
-            findings = "".join(line for line in log if SANITIZER.search(line))
-        (trial / "sanitizer.log").write_text(findings, encoding="utf-8")
-        write_json(trial / "fixtures.json", manifest(fixture_root))
-        write_json(trial / "build-identity.json", build_identity(build))
-        try:
-            observation = junit_evidence(trial / "required-tests.xml")
-            cases = ElementTree.parse(trial / "required-tests.xml").findall(".//testcase")
-            process_policy.results(cases, commands=commands, preset=build.name, run=process_policy.digest(str(trial.resolve())))
-        except (OSError, ElementTree.ParseError, KeyError, ValueError) as error:
-            observation = {"junit_error": str(error)}
-        observation["metadata"] = capture(OFFLINE + [str(build / "forge"), "inspect",
-                                                      str(fixture_root / "metadata.exe"), "--strict"], timeout=30)
-        write_json(trial / "behavior.json", observation)
-        print(f"{build.name} round {round_id} at {workers}: {measurements['seconds']}s, "
-              f"CTest exit {measurements['ctest_exit']}, "
-              f"sampled peak RSS {measurements['peak_rss']['rss_kib'] / 1024:.1f} MiB", flush=True)
+
+def measure(build, evidence, round_id, order, profile=False):
+    with Stops() as stops, locked(build, evidence):
+        plan = read_json(evidence / "setup/plan.json")
+        validate_plan(evidence, plan)
+        if (plan["build"] != str(build) or plan["preset"] != build.name or not 1 <= round_id <= len(plan["rounds"])
+                or order != plan["rounds"][round_id - 1]):
+            raise ValueError("wrong measurement request")
+        for workers in order:
+            if stops.requested:
+                raise RuntimeError("qualification cancelled")
+            measure_one(build, evidence, plan, round_id, workers, stops, profile)
+            ready(f"trial_{workers}")
+            if stops.requested:
+                raise RuntimeError("qualification cancelled")
+
+
+def measure_one(build, evidence, plan, round_id, workers, stops, profile):
+    trial = trial_dir(evidence, round_id, workers)
+    fixtures = build / "fixtures/Debug"
+    logs = build / "Testing/Temporary"
+    for path in (build, evidence, trial, logs, fixtures):
+        reject_unowned(path)
+        if path.resolve() != path:
+            raise ValueError(f"qualification requires a physical path: {path}")
+    trial.mkdir(parents=True)
+    key = binding(plan, trial, round_id, workers)
+    claim = Reservation(build, evidence)
+    current = verifier.decode(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
+    commands = configured_commands(current["tests"], build.name)
+    if commands != configured_commands(read_json(evidence / "setup/inventory.json")["tests"], build.name):
+        raise ValueError("native process commands changed after setup")
+    claim.verify()
+    if fixtures.is_dir():
+        shutil.rmtree(fixtures)
+    for log in logs.glob("Last*.log"):
+        log.unlink()
+
+    run_ctest(build, trial, key, stops, profile)
+    resources, receipt, result = assessment(trial, key)
+    outcome = result.owner
+    if outcome.pid is None and result.observers_closed:
+        claim.release()
+        raise RuntimeError(f"Trial did not start. See {trial / 'retirement.json'}")
+    if not result.safe:
+        raise RuntimeError(f"Unconfirmed trial retirement. Preserve {build} and {trial}")
+    claim.verify()
+    resources["guest"] = "marker_absent"
+    collect(build, trial, fixtures, logs, commands, key)
+    claim.verify()
+    resources["disposition"] = "settled"
+    write_json(trial / "resources.json", resources)
+    settled, _, checked = assessment(trial, key)
+    if not checked.safe or settled["disposition"] != "settled":
+        raise RuntimeError("unconfirmed settled trial")
+    claim.release()
+    print(f"{build.name} round {round_id} at {workers}: {resources['seconds']}s, "
+          f"primary {receipt['owner']['primary']}, CTest exit {outcome.code}, "
+          f"sampled peak RSS {resources['peak_rss']['rss_kib'] / 1024:.1f} MiB", flush=True)
+    if outcome.cancelled or receipt["owner"]["primary"] == "exception":
+        raise RuntimeError("qualification interrupted")
+
+
+def collect(build, trial, fixture_root, ctest_logs, commands, key):
+    for log in ctest_logs.glob("Last*.log"):
+        shutil.copyfile(log, trial / log.name)
+    with (trial / "ctest.log").open(encoding="utf-8", errors="replace") as log:
+        findings = "".join(line for line in log if SANITIZER.search(line))
+    (trial / "sanitizer.log").write_text(findings, encoding="utf-8")
+    write_json(trial / "fixtures.json", manifest(fixture_root))
+    write_json(trial / "build-identity.json", build_identity(build))
+    try:
+        observation = junit_evidence(trial / "required-tests.xml")
+        cases = ElementTree.parse(trial / "required-tests.xml").findall(".//testcase")
+        process_policy.results(cases, commands=commands, preset=build.name, run=key["run"])
+    except (OSError, ElementTree.ParseError, KeyError, ValueError) as error:
+        observation = {"junit_error": str(error)}
+    observation["metadata"] = capture(OFFLINE + [str(build / "forge"), "inspect",
+                                                  str(fixture_root / "metadata.exe"), "--strict"], timeout=30)
+    write_json(trial / "behavior.json", observation)
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return verifier.decode(path.read_text(encoding="utf-8"))
 
 
-def read_trial(trial, commands, preset):
-    data = {"errors": []}
-    for name in ("behavior", "resources", "fixtures", "build-identity"):
+def read_trial(trial, commands, preset, key):
+    data = {"errors": [], "complete": False, "clean": False, "safe": False}
+    try:
+        resources, receipt, result = assessment(trial, key)
+        outcome = result.owner
+        data.update(resources=resources, complete=result.complete, primary=receipt["owner"]["primary"],
+                    retired=outcome.retired)
+        if resources["disposition"] != "settled":
+            if any(trial.glob("Last*.log")) or any((trial / name).exists() for name in
+                    ("fixtures.json", "build-identity.json", "behavior.json", "sanitizer.log")):
+                raise ValueError("partial trial claims final artifacts")
+            return data
+        data["clean"] = (outcome.retired and not outcome.cancelled and not outcome.forced
+                         and receipt["owner"]["execution_ns"] <= 1500 * 1_000_000_000)
+        data["safe"] = result.safe
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as error:
+        data["errors"].append(f"trial evidence: {error}")
+        return data
+    for name in ("behavior", "fixtures", "build-identity"):
         try:
             value = read_json(trial / f"{name}.json")
             if not isinstance(value, dict):
@@ -349,10 +338,6 @@ def read_trial(trial, commands, preset):
         data["sanitizer_clean"] = (trial / "sanitizer.log").stat().st_size == 0
     except OSError as error:
         data["errors"].append(str(error))
-    try:
-        data["process_trace"] = (trial / "processes.jsonl.gz").stat().st_size > 0
-    except OSError:
-        data["process_trace"] = False
     return data
 
 
@@ -377,16 +362,15 @@ def summarize_trial(data, baseline, inventory, identity, round_id, workers):
         "fixtures": bool(fixtures) and fixtures == baseline.get("fixtures"),
         "binaries": bool(identity) and data.get("build-identity") == identity,
         "sanitizer_diagnostics": data.get("sanitizer_clean") is True,
-        "process_cleanup": resources.get("cleanup", {}).get("after_settling") == []
-                           and not resources.get("cleanup_error"),
+        "process_cleanup": data["clean"],
     }
-    complete_samples = (data["process_trace"] and resources.get("process_samples", 0) > 0
-                        and resources.get("peak_rss", {}).get("rss_kib", 0) > 0
-                        and resources.get("sample_errors") == [])
+    complete_samples = data["complete"]
     errors = list(data["errors"])
     if "junit_error" in observed:
         errors.append(observed["junit_error"])
     return {
+        "primary": data.get("primary"), "retired": data.get("retired"), "safe": data["safe"],
+        "family_clear": resources.get("family_clear"),
         "round": round_id, "workers": workers, "seconds": resources.get("seconds"),
         "peak_rss_kib": resources.get("peak_rss", {}).get("rss_kib"),
         "ctest_exit": resources.get("ctest_exit"), "timed_out": resources.get("timed_out"),
@@ -400,25 +384,42 @@ def summarize_trial(data, baseline, inventory, identity, round_id, workers):
 
 
 def trial_passed(row):
-    return (row["ctest_exit"] == 0 and not row["timed_out"] and not row["tests_failed"]
-            and row["seconds"] is not None and not row["evidence_errors"]
+    return (row["safe"] and row["retired"] is True and row["primary"] == "exit" and row["ctest_exit"] == 0
+            and not row["timed_out"] and not row["tests_failed"] and row["seconds"] is not None and not row["evidence_errors"]
             and row["resource_measurement_complete"] and all(row["checks"].values()))
 
 
 def compare(evidence, plan):
+    with locked(Path(plan["build"]), evidence):
+        validate_plan(evidence, plan)
+        reject_publication(evidence / "comparison.json")
+        for round_id, order in enumerate(plan["rounds"], 1):
+            for workers in order:
+                reject_unowned(trial_dir(evidence, round_id, workers))
+        return compare_locked(evidence, plan)
+
+
+def compare_locked(evidence, plan):
+    def read(round_id, workers):
+        trial = trial_dir(evidence, round_id, workers)
+        return read_trial(trial, commands, plan["preset"], binding(plan, trial, round_id, workers))
+
     tests = read_json(evidence / "setup/inventory.json")["tests"]
     commands = configured_commands(tests, plan["preset"])
     inventory = sorted(test["name"] for test in tests)
     identity = read_json(evidence / "setup/build-identity.json")
-    baseline = read_trial(trial_dir(evidence, 1, 1), commands, plan["preset"])
+    baseline = read(1, 1)
     rows = []
     for round_id, order in enumerate(plan["rounds"], 1):
         for workers in order:
-            trial = read_trial(trial_dir(evidence, round_id, workers), commands, plan["preset"])
-            rows.append(summarize_trial(trial, baseline, inventory, identity, round_id, workers))
+            trial = read(round_id, workers)
+            summary = summarize_trial(trial, baseline, inventory, identity, round_id, workers)
+            key = binding(plan, trial_dir(evidence, round_id, workers), round_id, workers)
+            rows.append(dict(summary, binding=key))
 
     serial = {row["round"]: row for row in rows if row["workers"] == 1}
-    baseline_passed = all(trial_passed(row) for row in serial.values())
+    safe = all(row["safe"] for row in rows)
+    baseline_passed = safe and all(trial_passed(row) for row in serial.values())
     levels = []
     for workers in sorted(set(plan["rounds"][0])):
         group = [row for row in rows if row["workers"] == workers]
@@ -431,7 +432,10 @@ def compare(evidence, plan):
             "workers": workers, "qualified": qualified, "beats_serial_each_round": beats_serial,
             "median_seconds": statistics.median(times) if len(times) == len(group) else None,
         })
-    write_json(evidence / "comparison.json", {"preset": plan["preset"], "runs": rows, "levels": levels})
+    reject_publication(evidence / "comparison.json")
+    write_json(evidence / "comparison.json", dict(schema=verifier.SCHEMA, preset=plan["preset"], runs=rows, levels=levels))
+    if safe:
+        ready("comparison")
     for level in levels:
         print(f"{plan['preset']} workers={level['workers']} qualified={level['qualified']} "
               f"median_seconds={level['median_seconds']}")
@@ -476,18 +480,21 @@ def main():
         return 0
     if (platform.system(), platform.machine()) != ("Darwin", "arm64"):
         parser.error("Native qualification requires Darwin arm64")
-    build = (Path(os.environ.get("BUILD_ROOT") or ROOT / "build") / args.preset).resolve()
+    requested = Path(os.environ.get("BUILD_ROOT") or ROOT / "build") / args.preset
+    build = requested.resolve()
     evidence = args.evidence_dir.resolve()
-    if build == evidence or build in evidence.parents:
+    if build == evidence or build in evidence.parents or evidence in build.parents:
         parser.error("keep evidence outside the preset's build directory")
     try:
-        reject_publication(evidence / "comparison.json")
-        if args.phase != "compare":
-            reject_unowned(build)
+        reject_unowned(requested)
+        reject_publication(args.evidence_dir / "comparison.json")
+        reject_unowned(build)
+        reject_unowned(evidence)
         if args.phase in (None, "setup"):
             schedule = trial_schedule(args.workers, args.repetitions)
             setup(build, evidence, args.preset, schedule)
         plan = read_json(evidence / "setup/plan.json")
+        validate_plan(evidence, plan)
         if plan["preset"] != args.preset or plan["build"] != str(build):
             raise ValueError("The evidence directory belongs to a different preset or build")
         if args.phase == "measure":
@@ -500,7 +507,6 @@ def main():
                     measure(build, evidence, round_id, order, args.profile_integration)
             except MEASUREMENT_ERRORS as error:
                 print(f"Qualification interrupted: {error}", file=sys.stderr)
-                compare(evidence, plan)
                 return 1
         if args.phase in (None, "compare"):
             return 0 if compare(evidence, plan) else 1

@@ -8,6 +8,7 @@ runs:
   using: composite
   steps:
     - name: Measure the round
+      id: measure
       shell: bash
       env:
         ROUND: ${{ inputs.round }}
@@ -15,7 +16,7 @@ runs:
         python -B tools/qualify-native-ctest.py "$PRESET" --evidence-dir "$EVIDENCE_DIR" \
           --phase measure --round "$ROUND"
     - name: Upload the one-worker trial
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && steps.measure.outputs.trial_1 == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-1
@@ -23,7 +24,7 @@ runs:
         if-no-files-found: warn
         retention-days: 30
     - name: Upload the two-worker trial
-      if: ${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',2,') }}
+      if: ${{ !cancelled() && steps.measure.outputs.trial_2 == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-2
@@ -31,7 +32,7 @@ runs:
         if-no-files-found: warn
         retention-days: 30
     - name: Upload the three-worker trial
-      if: ${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',3,') }}
+      if: ${{ !cancelled() && steps.measure.outputs.trial_3 == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-3
@@ -39,7 +40,7 @@ runs:
         if-no-files-found: warn
         retention-days: 30
     - name: Upload the four-worker trial
-      if: ${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',4,') }}
+      if: ${{ !cancelled() && steps.measure.outputs.trial_4 == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-4

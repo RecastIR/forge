@@ -331,9 +331,32 @@ For a complete experiment, run both presets with `--workers 1,2,3,4
 and repetitions. Worker lists include the serial baseline `1`. Every trial
 runs the full CTest inventory and mandatory oracles inside the offline sandbox.
 
-`comparison.json` reports test results, evidence checks, resource sampling
-completeness, and medians for the requested counts. Qualification requires a
-complete passing baseline and complete passing trials at the requested count.
+Each v3 trial reserves the preset build and evidence roots with
+`.ctest-unsettled`. If either root remains reserved, preserve both for
+inspection. Use a fresh `BUILD_ROOT` and a new evidence directory. Retrying a
+round, removing a marker or reusing the old build can destroy evidence.
+The independent [trial reader](../tools/trial_evidence.py) checks the v3
+plan, `retirement.json`, `resources.json` and `processes.jsonl.gz` together.
+It reconstructs group and parent membership, continuity of detached processes,
+observer shutdown and clearance before final artifact collection. A direct
+absence observation closes only the corresponding obligation. Failure or
+uncertainty keeps both roots protected until clearance is established.
+
+An in-flight probe abandoned at execution completion contributes no sample.
+Preserve any family observations it already made. A failed measurement or
+zero completed samples prevents qualification. A safely settled diagnostic
+trial can still release its claims. Partial trials have no final artifact
+identities. Actions can upload released trials and a comparison with confirmed
+safety across the schedule. Keep the original paths for replay and use the
+original producer's reader for older generations. See the [v3 evidence
+contract](research/tooling-architecture/tool-r7-q1a/README.md) and
+[retirement budgets](research/tooling-architecture/tool-r7-q1/README.md).
+
+`comparison.json` reports bound execution records, evidence checks, family
+clearance, resource sampling completeness and medians for the requested
+counts. Qualification requires confirmed retirement and clearance across
+the schedule, a complete passing serial baseline and complete passing trials
+at the requested count.
 The comparison reports speed against serial separately. Sampled process-tree
 RSS can miss short peaks and count shared pages more than once.
 Actions retains setup, per-trial, and comparison artifacts for 30 days.

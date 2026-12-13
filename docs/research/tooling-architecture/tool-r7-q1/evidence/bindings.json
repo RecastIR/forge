@@ -1,0 +1,727 @@
+{
+  "baseline": "86b87ea4d9213d15642877f60084ea251d3ad29c",
+  "corrected": "b9b3e34d7f3163df70af11668155b84691cb4193",
+  "directories": [
+    ".github/",
+    ".github/actions/",
+    ".github/actions/ctest-junit-provision/",
+    ".github/actions/differential-test/",
+    ".github/actions/llvm/",
+    ".github/actions/native-qualification-round/",
+    ".github/actions/native-setup/",
+    ".github/actions/native-test/",
+    ".github/actions/presets-quality/",
+    ".github/actions/shared-scalar-qualification/",
+    ".github/workflows/",
+    "cli/",
+    "cli/src/",
+    "cli/src/commands/",
+    "cmake/",
+    "compiler/",
+    "compiler/probes/",
+    "compiler/src/",
+    "compiler/src/analysis/",
+    "compiler/src/lift/",
+    "compiler/src/output/",
+    "compiler/src/pe/",
+    "compiler/src/target/",
+    "compiler/targets/",
+    "conan/",
+    "conan/profiles/",
+    "docs/research/compilation-backend-lifetimes/",
+    "docs/research/compilation-backend-lifetimes/followup-validation/",
+    "docs/research/compilation-backend-lifetimes/validation/",
+    "docs/research/compilation-scalability/",
+    "docs/research/cpu3d-sequences/",
+    "docs/research/cpu3e-memory-events/",
+    "docs/research/cpu3f-scalability/",
+    "docs/research/cpu3f-scalability/accounting/",
+    "docs/research/cpu3f-scalability/correction/",
+    "docs/research/cpu3f-scalability/correction/validation/",
+    "docs/research/cpu3f-scalability/correction/validation/historical/",
+    "docs/research/cpu3f-scalability/validation/",
+    "docs/research/entry-lifecycle/",
+    "docs/research/guest-instruction-qualification/",
+    "docs/research/guest-instruction-qualification/evidence/",
+    "docs/research/multi-image-reference-qualification/",
+    "docs/research/multi-image-reference-qualification/requalification-2/",
+    "docs/research/multi-image-reference-qualification/requalification/",
+    "docs/research/reference-process-reliability/",
+    "docs/research/reference-process-reliability/archive/",
+    "docs/research/reference-process-reliability/archive/47980369285/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/47980369285/16132132837/amsg-windows-observations-failure/raw/marker-control-pipe/",
+    "docs/research/reference-process-reliability/archive/47980369285/16133421122/",
+    "docs/research/reference-process-reliability/archive/47980369285/16133421122/stream-observations/",
+    "docs/research/reference-process-reliability/archive/48050032027/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163771588/amsg-windows-observations-failure/raw/marker-control-pipe/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/48050032027/16163933142/amsg-windows-observations-failure/raw/unused-pipe/",
+    "docs/research/reference-process-reliability/archive/48057348286/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/amsg-windows-observations-failure/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/amsg-windows-observations-failure/raw/",
+    "docs/research/reference-process-reliability/archive/48057348286/16167815461/amsg-windows-observations-failure/raw/unused-console/",
+    "docs/research/reference-process-reliability/archive/48059787128/",
+    "docs/research/reference-process-reliability/archive/48059787128/16165939440/",
+    "docs/research/reference-process-reliability/archive/48059787128/16165939440/suite-3/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166443974/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166443974/isolated/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166986960/",
+    "docs/research/reference-process-reliability/archive/48059787128/16166986960/suite-3/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167666440/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167666440/suite-1/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167666440/suite-2/",
+    "docs/research/reference-process-reliability/archive/48059787128/16167926858/",
+    "docs/research/reference-process-reliability/archive/48059787128/16168033536/",
+    "docs/research/reference-process-reliability/archive/48059787128/16168033536/isolated/",
+    "docs/research/reference-process-reliability/archive/48059787128/16168196171/",
+    "docs/research/reference-process-reliability/archive/48067679308/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171109652/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171109652/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171179363/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171179363/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171194227/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171194227/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171377309/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171377309/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171567764/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171567764/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171873456/",
+    "docs/research/reference-process-reliability/archive/48067679308/16171873456/isolated/",
+    "docs/research/reference-process-reliability/archive/48067679308/16172420924/",
+    "docs/research/reference-process-reliability/archive/48067679308/16172420924/isolated/",
+    "docs/research/reference-process-reliability/archive/48071604566/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173316684/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173316684/isolated/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173571117/",
+    "docs/research/reference-process-reliability/archive/48071604566/16173571117/isolated/",
+    "docs/research/reference-process-reliability/archive/48079750023/",
+    "docs/research/reference-process-reliability/archive/48079750023/16175404194/",
+    "docs/research/reference-process-reliability/archive/48079750023/16175404194/isolated/",
+    "docs/research/reference-process-reliability/archive/48079750023/16177353498/",
+    "docs/research/reference-process-reliability/archive/48079750023/16177353498/isolated/",
+    "docs/research/reference-process-reliability/archive/logs/",
+    "docs/research/reference-process-reliability/archive/manifests/",
+    "docs/research/reference-process-reliability/reproductions/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-2-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-fresh-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-fresh-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-reused-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-baseline-reused-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-fresh-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-fresh-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-reused-a1/",
+    "docs/research/reference-process-reliability/reproductions/48059787128/reliability-wine-isolated-instrumented-reused-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-1-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-2-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-baseline-3-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-1-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-2-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/suite-1/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/suite-2/",
+    "docs/research/reference-process-reliability/reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-baseline-a1/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-baseline-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-instrumented-a1/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-instrumented-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-baseline-a1/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-baseline-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-instrumented-a1/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/",
+    "docs/research/reference-process-reliability/reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/",
+    "docs/research/runtime-component-sourcing/",
+    "docs/research/runtime-leaf-qualification/",
+    "docs/research/runtime-leaf-qualification/prefixed-nop/",
+    "runtime/",
+    "runtime/include/",
+    "runtime/include/forge/",
+    "runtime/src/",
+    "runtime/src/compat/",
+    "runtime/src/compat/crt/",
+    "runtime/src/compat/win32/",
+    "runtime/src/core/",
+    "runtime/src/platform/",
+    "runtime/src/platform/darwin/",
+    "runtime/src/platform/host/",
+    "tests/",
+    "tests/benchmarks/",
+    "tests/benchmarks/backing_storage/",
+    "tests/benchmarks/compilation/",
+    "tests/benchmarks/compilation/fixtures/",
+    "tests/benchmarks/region_cache/",
+    "tests/benchmarks/research/",
+    "tests/differential/",
+    "tests/differential/fixtures/",
+    "tests/differential/fixtures/arithmetic/",
+    "tests/differential/fixtures/control_flow/",
+    "tests/differential/fixtures/cpp/",
+    "tests/differential/fixtures/frames/",
+    "tests/differential/fixtures/functions/",
+    "tests/differential/fixtures/globals/",
+    "tests/differential/fixtures/image/",
+    "tests/differential/fixtures/imports/",
+    "tests/differential/fixtures/memory/",
+    "tests/differential/fixtures/runner/",
+    "tests/differential/fixtures/startup/",
+    "tests/differential/fixtures/startup/amsg-exit/",
+    "tests/differential/fixtures/startup/termination/",
+    "tests/differential/fixtures/workspace/",
+    "tests/differential/manifests/",
+    "tests/differential/manifests/runner/",
+    "tests/differential/manifests/startup/",
+    "tests/differential/reference/",
+    "tests/differential/reference/amsg-exit/",
+    "tests/differential/reference/entry-lifecycle/",
+    "tests/differential/reference/load-probes/",
+    "tests/differential/reference/termination/",
+    "tests/differential/toolchain/",
+    "tests/differential/workloads/",
+    "tests/differential/workloads/qrencode/",
+    "tests/differential/workloads/qrencode/notices/",
+    "tests/differential/workloads/qrencode/upstream/",
+    "tests/differential/workloads/qrencode/upstream/cmake/",
+    "tests/differential/workloads/zlib-adler32/",
+    "tests/differential/workloads/zlib-adler32/upstream/",
+    "tests/fixtures/",
+    "tests/fixtures/lifecycle/",
+    "tests/integration/",
+    "tests/support/",
+    "tests/unit/",
+    "tests/unit/memory_traces/",
+    "tests/unit/memory_traces/regressions/",
+    "tools/",
+    "tools/backing-storage/",
+    "tools/block-recovery/",
+    "tools/compilation-units/",
+    "tools/ctest-junit/",
+    "tools/ctest-junit/testdata/",
+    "tools/ctest-session/",
+    "tools/ctest_profile/",
+    "tools/internal/",
+    "tools/internal/ctestadmission/",
+    "tools/internal/ctestinput/",
+    "tools/internal/ctestpublish/",
+    "tools/internal/ctestreport/",
+    "tools/internal/ctestsession/",
+    "tools/internal/cteststage/",
+    "tools/internal/research/",
+    "tools/qr-inventory/",
+    "tools/region-cache/",
+    "tools/shared-scalar/",
+    "tools/vendor/",
+    "tools/vendor/github.com/",
+    "tools/vendor/github.com/go-xml-experiment/",
+    "tools/vendor/github.com/go-xml-experiment/xml/",
+    "tools/vendor/github.com/go-xml-experiment/xml/internal/",
+    "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname/",
+    "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts/",
+    "tools/vendor/github.com/go-xml-experiment/xml/xmltext/"
+  ],
+  "executables": {
+    "baseline": {
+      "bootstrap_standard": "cfe17cedac58220944c4bf0462afdb93c75e6b4cae31852421813196cb77bf20",
+      "launcher": "8ba3ec0a3ec1a54e35cecf1e653203c56f211251ec42c9f56771fe88f19ce52c",
+      "worker": "9343dd030b35b89672c36c01c235e1afd2b1f4aae03461d13cc032f692ed0f0e",
+      "worker_standard": "b6315593c3330ba743011a50e9bbc4eb535aef76daed36b60f3abea19bff67e0"
+    },
+    "corrected": {
+      "bootstrap_standard": "cfe17cedac58220944c4bf0462afdb93c75e6b4cae31852421813196cb77bf20",
+      "launcher": "5d2be02988e960459d0b6d4cf85f2e62ca16cd198b982bb5238c27a748fc7d1e",
+      "worker": "9343dd030b35b89672c36c01c235e1afd2b1f4aae03461d13cc032f692ed0f0e",
+      "worker_standard": "b6315593c3330ba743011a50e9bbc4eb535aef76daed36b60f3abea19bff67e0"
+    }
+  },
+  "protected": {
+    "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+    "docs/research/compilation-validation/ci5/local-validation.zip": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb",
+    "docs/research/compilation-validation/ci5/ordinary-48582123207.zip": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2",
+    "docs/research/tooling-architecture/junit-corpus/README.md": "006f2a1afcc9b4dec1d17e3e93754dd8dda497001507457ccf73c87a0deb7b71",
+    "docs/research/tooling-architecture/junit-corpus/cases.json": "d317a1b10969f549ada742493fbbb1305c2a0f7b2e370862846f32cc5d893304",
+    "docs/research/tooling-architecture/junit-corpus/empty.xml": "160869d23a0759d0bb99b5e846b0e409507f02cbf60f7b58187d67100fddf50b",
+    "docs/research/tooling-architecture/junit-corpus/incomplete.xml": "ae27083d6e29f9eab78a254727d92b6d9382a28de4c5d614b481a607f96d0053",
+    "docs/research/tooling-architecture/junit-corpus/invalid-encoding.xml": "a992d6efcb9ac481f5520b79aedda76f9d35c98a578515a7894c0df79c9c383d",
+    "docs/research/tooling-architecture/junit-corpus/malformed.xml": "a5c1d5b89a5966152b3d32e5e17e2ed59165dbc29734c31ad2029bb5f51818e5",
+    "docs/research/tooling-architecture/junit-corpus/namespaced.xml": "fece7d4e5400c3adc788c7a552bbe8a6b8bfd040733b9cad0be512441f133d71",
+    "docs/research/tooling-architecture/junit-corpus/nested.xml": "7d6fe15bfe5cb2ecae7314e4aba3c1c2095e1ecfdb87c0f8f5d5a9c051123b4a",
+    "docs/research/tooling-architecture/junit-corpus/observations.json": "958f2ca870cc3ad089189a7cdc0b75107beefb007dacfc1eac8cfd4b8bd4f5b3",
+    "docs/research/tooling-architecture/junit-corpus/replay.py": "885bf9ed4825ef4065d8cc771df562a4b1451b33ffd2340d48bc8a3fc7cdc0f9",
+    "docs/research/tooling-architecture/junit-corpus/streams.xml": "05d993e1f4f071b07899104dd5abdb694ac8635437910fe942187e2fcc15aa6d",
+    "docs/research/tooling-architecture/junit-corpus/validation.md": "931dde80fb2e95be15c1e48a306c46f7dd1668f00463c4b4289305fa6b5c53ab",
+    "tests/differential/qualification-associations.json": "6e579bdbf614c4c73fe75d31184ca6c27bb0d9a63c9f4f1cfb8927053810f8a5",
+    "tests/differential/qualification-baseline.json": "ba491e096f8d1d12e06560000717494c62e418e227945c709ad39775238b7779"
+  },
+  "sets": {
+    "LEGACY_SOURCE_PATHS": {
+      "candidate_count": 19,
+      "candidate_sha256": "1bf4cb605cd57a474077fcf849cc3c0287a7092fffe0c770505e8ce7d4e7b3d7",
+      "combined_count": 19,
+      "combined_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "PRE_EXEC_SOURCE_PATHS": {
+      "candidate_count": 30,
+      "candidate_sha256": "6328e99698e566746cde1c6df0631acc5275f087f99603819078bfb15e65aad2",
+      "combined_count": 30,
+      "combined_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "PRE_HOST_SOURCE_PATHS": {
+      "candidate_count": 26,
+      "candidate_sha256": "eee59b1ef01b9aa348a2ea3eec7c24c44bb19cdb02664a704d6b8f3ffab8a4c3",
+      "combined_count": 26,
+      "combined_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "PRE_SPLIT_SOURCE_PATHS": {
+      "candidate_count": 31,
+      "candidate_sha256": "48a9e1e56ddf4e95a0d59a3384b10f65d7a0391f9056ffb4f7c82f3f016c107f",
+      "combined_count": 31,
+      "combined_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "SOURCE_PATHS": {
+      "candidate_count": 34,
+      "candidate_sha256": "65bb841ada836ba44a005c81202ba08d779ba8bb10c59dd8d16bbb12f7294747",
+      "combined_count": 34,
+      "combined_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "application": {
+      "after_source": "23210781764eb2810190c7b9e59923ffec419ecfda47c46a8be931a0428132ab",
+      "before_source": "d9abd614a55f509d6d501a3aa7e2f25f2f2a0af247ba08c683daf5ba5d4eaae6",
+      "candidate_count": 1808,
+      "candidate_sha256": "4274a04c2cb8b991645751f61dd4c949ff46f30c48cbf6a5060ef1c57a2e8647",
+      "combined_count": 1813,
+      "combined_sha256": "4f91c19de1dede4c1b0954561a8bc21d921922fa4b5e19cb66f585423147e9d8",
+      "delta": {
+        ".github/actions/native-qualification-round/action.yml": [
+          "6b16085e0f2b7d9f48d333a27e93ee650da64082af251d60ac3b5dc323cba103",
+          "f2a23e6ecfbdaceb02b0e22a2ec6a85f11b24be7c303eba68f5c2bf7b217d76f"
+        ],
+        ".github/workflows/bench-native.yml": [
+          "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c",
+          "31a2072a7920c54f880ba162252024697203634aa61f8308594d2026da281986"
+        ],
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec"
+        ],
+        "tests/integration/test_trial_owner.py": [
+          "",
+          "521d9d90da7320e45050f77275fe11813fe3c840dedf47c957ce0d98dfb3ebef"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "25bf3a95e2aa8cac45de9e9223cc483456a4343cab1d96c907755ed50c51ff66",
+          "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0"
+        ],
+        "tools/trial_evidence.py": [
+          "",
+          "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d"
+        ],
+        "tools/trial_owner.py": [
+          "",
+          "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f"
+        ],
+        "tools/trial_reservation.py": [
+          "",
+          "3c84a89f57d7be8a3334dca38a0d790a94ac0fbdf323aea10e9528ade4bec7bd"
+        ],
+        "tools/trial_sampling.py": [
+          "",
+          "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba"
+        ]
+      }
+    },
+    "block-recovery": {
+      "candidate_count": 21,
+      "candidate_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "combined_count": 21,
+      "combined_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "delta": {}
+    },
+    "bootstrap": {
+      "candidate_count": 8,
+      "candidate_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "combined_count": 8,
+      "combined_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "delta": {}
+    },
+    "compilation-units": {
+      "after_source": "98cb2a8b64747b68969cc94348445b393648cd223dcab7876f8f146705519032",
+      "before_source": "98cb2a8b64747b68969cc94348445b393648cd223dcab7876f8f146705519032",
+      "candidate_count": 30,
+      "candidate_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "combined_count": 30,
+      "combined_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "delta": {}
+    },
+    "docs/research/compilation-backend-lifetimes/capture_contract.py": {
+      "candidate_count": 149,
+      "candidate_sha256": "2b046668d6224a42deddc0331322ccbe1d2837d4a9705d5f6538dc2efd417dd7",
+      "combined_count": 149,
+      "combined_sha256": "5e5dcc003ef5b13cf48fc189dfe21c9ebae0145b027b75eb07a32249a315c7fe",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": {
+      "candidate_count": 224,
+      "candidate_sha256": "afff330d8d4b50e8893317b2ee1abcb91e21fa8a5d6a34d1832a5465eda6b9e2",
+      "combined_count": 224,
+      "combined_sha256": "47cf6122b48f54d57888be0bf9d1c318398d1dfcfb21d7e4e3fe639c80ff921b",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "guard": {
+      "candidate_count": 2074,
+      "candidate_sha256": "ff2adb880a28bf962a80258eead4889095c606ad47f82a2450e3af6c0103803f",
+      "combined_count": 2079,
+      "combined_sha256": "83749a5527ab2896e7a8f50d3a18825633c2b0d46d90f46485b5c959e2b251cb",
+      "delta": {
+        ".github/actions/native-qualification-round/action.yml": [
+          "6b16085e0f2b7d9f48d333a27e93ee650da64082af251d60ac3b5dc323cba103",
+          "f2a23e6ecfbdaceb02b0e22a2ec6a85f11b24be7c303eba68f5c2bf7b217d76f"
+        ],
+        ".github/workflows/bench-native.yml": [
+          "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c",
+          "31a2072a7920c54f880ba162252024697203634aa61f8308594d2026da281986"
+        ],
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec"
+        ],
+        "tests/integration/test_trial_owner.py": [
+          "",
+          "521d9d90da7320e45050f77275fe11813fe3c840dedf47c957ce0d98dfb3ebef"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "25bf3a95e2aa8cac45de9e9223cc483456a4343cab1d96c907755ed50c51ff66",
+          "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0"
+        ],
+        "tools/trial_evidence.py": [
+          "",
+          "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d"
+        ],
+        "tools/trial_owner.py": [
+          "",
+          "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f"
+        ],
+        "tools/trial_reservation.py": [
+          "",
+          "3c84a89f57d7be8a3334dca38a0d790a94ac0fbdf323aea10e9528ade4bec7bd"
+        ],
+        "tools/trial_sampling.py": [
+          "",
+          "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba"
+        ]
+      }
+    },
+    "launcher": {
+      "candidate_count": 14,
+      "candidate_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "combined_count": 14,
+      "combined_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "delta": {}
+    },
+    "module": {
+      "candidate_count": 2,
+      "candidate_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "combined_count": 2,
+      "combined_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "delta": {}
+    },
+    "native_differential": {
+      "candidate_count": 102,
+      "candidate_sha256": "2ac780bce4b3a42f0fa5102f679e773eacc9257cc8b9c5a4a21644a51ddde4fb",
+      "combined_count": 102,
+      "combined_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "ordinary_applicability": {
+      "candidate_count": 1026,
+      "candidate_sha256": "ebdfbaa1505b481ca1581a4d960a5d4d6e068b8bd56a5faa0d6769920a320759",
+      "combined_count": 1031,
+      "combined_sha256": "19bb6be3f6bf230127edd947f2fe726169884d14525d7dcb22ec0a4bc8648833",
+      "delta": {
+        ".github/actions/native-qualification-round/action.yml": [
+          "6b16085e0f2b7d9f48d333a27e93ee650da64082af251d60ac3b5dc323cba103",
+          "f2a23e6ecfbdaceb02b0e22a2ec6a85f11b24be7c303eba68f5c2bf7b217d76f"
+        ],
+        ".github/workflows/bench-native.yml": [
+          "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c",
+          "31a2072a7920c54f880ba162252024697203634aa61f8308594d2026da281986"
+        ],
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec"
+        ],
+        "tests/integration/test_trial_owner.py": [
+          "",
+          "521d9d90da7320e45050f77275fe11813fe3c840dedf47c957ce0d98dfb3ebef"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "25bf3a95e2aa8cac45de9e9223cc483456a4343cab1d96c907755ed50c51ff66",
+          "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0"
+        ],
+        "tools/trial_evidence.py": [
+          "",
+          "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d"
+        ],
+        "tools/trial_owner.py": [
+          "",
+          "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f"
+        ],
+        "tools/trial_reservation.py": [
+          "",
+          "3c84a89f57d7be8a3334dca38a0d790a94ac0fbdf323aea10e9528ade4bec7bd"
+        ],
+        "tools/trial_sampling.py": [
+          "",
+          "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba"
+        ]
+      }
+    },
+    "pilot": {
+      "candidate_count": 845,
+      "candidate_sha256": "08c0ab5dd6ec5148da5aa86cd44aa69ce09b66f8fa8dda61bb9172cee72238b1",
+      "combined_count": 846,
+      "combined_sha256": "e42e69c896c01b1343ebd94fd7189134664379293a69694af005ae25bc775823",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec"
+        ],
+        "tests/integration/test_trial_owner.py": [
+          "",
+          "521d9d90da7320e45050f77275fe11813fe3c840dedf47c957ce0d98dfb3ebef"
+        ]
+      }
+    },
+    "reviewed": {
+      "candidate_count": 1929,
+      "candidate_sha256": "6e29543e2d5a34196efadddff775d31010f907bb165a74979e104634d14a2fa5",
+      "combined_count": 1934,
+      "combined_sha256": "1dd346661f3637938a6ed06cac0a01e0c2cab296cac8dd8eb1585e2351c4dfa5",
+      "delta": {
+        ".github/actions/native-qualification-round/action.yml": [
+          "6b16085e0f2b7d9f48d333a27e93ee650da64082af251d60ac3b5dc323cba103",
+          "f2a23e6ecfbdaceb02b0e22a2ec6a85f11b24be7c303eba68f5c2bf7b217d76f"
+        ],
+        ".github/workflows/bench-native.yml": [
+          "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c",
+          "31a2072a7920c54f880ba162252024697203634aa61f8308594d2026da281986"
+        ],
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec"
+        ],
+        "tests/integration/test_trial_owner.py": [
+          "",
+          "521d9d90da7320e45050f77275fe11813fe3c840dedf47c957ce0d98dfb3ebef"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "25bf3a95e2aa8cac45de9e9223cc483456a4343cab1d96c907755ed50c51ff66",
+          "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0"
+        ],
+        "tools/trial_evidence.py": [
+          "",
+          "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d"
+        ],
+        "tools/trial_owner.py": [
+          "",
+          "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f"
+        ],
+        "tools/trial_reservation.py": [
+          "",
+          "3c84a89f57d7be8a3334dca38a0d790a94ac0fbdf323aea10e9528ade4bec7bd"
+        ],
+        "tools/trial_sampling.py": [
+          "",
+          "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba"
+        ]
+      }
+    },
+    "runner/darwin": {
+      "candidate_count": 14,
+      "candidate_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "combined_count": 14,
+      "combined_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "delta": {}
+    },
+    "runner/linux": {
+      "candidate_count": 14,
+      "candidate_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "combined_count": 14,
+      "combined_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "delta": {}
+    },
+    "shared_scalar": {
+      "candidate_count": 21,
+      "candidate_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "combined_count": 21,
+      "combined_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "delta": {}
+    },
+    "tests/benchmarks/compilation/verify.py": {
+      "candidate_count": 197,
+      "candidate_sha256": "341ce208972ac61413fb865f561b78d100ecf4449ce23f0b0158cb24c0bf7515",
+      "combined_count": 197,
+      "combined_sha256": "4fac9571b8e506a04a9fde34bd315200d785e76f2b7479a34fa8064c13cc8833",
+      "delta": {
+        "tests/CMakeLists.txt": [
+          "62e1b540e756a0c4f3090c33b2bd37927e739609ec06a8891937ce1ff18478b9",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ]
+      }
+    },
+    "vendor": {
+      "candidate_count": 26,
+      "candidate_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "combined_count": 26,
+      "combined_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "delta": {}
+    },
+    "worker": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/darwin/amd64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/darwin/arm64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/linux/amd64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/linux/arm64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    }
+  }
+}

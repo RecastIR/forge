@@ -1,0 +1,32 @@
+[
+  {
+    "attempts": 100,
+    "compressed": 1782,
+    "expanded": 50612,
+    "reader_traced_peak_bytes": 1056160,
+    "peak": {
+      "rss_kib": 1200,
+      "attempt": 1
+    }
+  },
+  {
+    "attempts": 1000,
+    "compressed": 13291,
+    "expanded": 507560,
+    "reader_traced_peak_bytes": 1067773,
+    "peak": {
+      "rss_kib": 1200,
+      "attempt": 1
+    }
+  },
+  {
+    "attempts": 6000,
+    "compressed": 76034,
+    "expanded": 3062686,
+    "reader_traced_peak_bytes": 1130500,
+    "peak": {
+      "rss_kib": 1200,
+      "attempt": 1
+    }
+  }
+]

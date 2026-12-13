@@ -1,0 +1,626 @@
+{
+  "reader": {
+    "detached clear=False errors=False": {
+      "complete": false,
+      "errors": [
+        "trial evidence: final evidence without confirmed settlement"
+      ],
+      "peak": {
+        "memory": {
+          "swap_usage": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          },
+          "vm_stat": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          }
+        },
+        "ns": 1,
+        "processes": [
+          {
+            "group": 42,
+            "parent": 1,
+            "pid": 42,
+            "rss_kib": 100
+          },
+          {
+            "group": 43,
+            "parent": 42,
+            "pid": 43,
+            "rss_kib": 20
+          }
+        ],
+        "rss_kib": 120
+      }
+    },
+    "detached clear=True errors=False": {
+      "complete": true,
+      "errors": [],
+      "peak": {
+        "memory": {
+          "swap_usage": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          },
+          "vm_stat": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          }
+        },
+        "ns": 1,
+        "processes": [
+          {
+            "group": 42,
+            "parent": 1,
+            "pid": 42,
+            "rss_kib": 100
+          },
+          {
+            "group": 43,
+            "parent": 42,
+            "pid": 43,
+            "rss_kib": 20
+          }
+        ],
+        "rss_kib": 120
+      }
+    },
+    "detached clear=True errors=True": {
+      "complete": false,
+      "errors": [],
+      "peak": {
+        "memory": {
+          "swap_usage": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          },
+          "vm_stat": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          }
+        },
+        "ns": 1,
+        "processes": [
+          {
+            "group": 42,
+            "parent": 1,
+            "pid": 42,
+            "rss_kib": 100
+          },
+          {
+            "group": 43,
+            "parent": 42,
+            "pid": 43,
+            "rss_kib": 20
+          }
+        ],
+        "rss_kib": 120
+      }
+    },
+    "foreign clear=False errors=False": {
+      "complete": false,
+      "errors": [
+        "trial evidence: final evidence without confirmed settlement"
+      ],
+      "peak": {
+        "memory": {
+          "swap_usage": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          },
+          "vm_stat": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          }
+        },
+        "ns": 1,
+        "processes": [
+          {
+            "group": 42,
+            "parent": 1,
+            "pid": 42,
+            "rss_kib": 100
+          },
+          {
+            "group": 43,
+            "parent": 42,
+            "pid": 43,
+            "rss_kib": 20
+          }
+        ],
+        "rss_kib": 120
+      }
+    },
+    "foreign clear=True errors=False": {
+      "complete": true,
+      "errors": [],
+      "peak": {
+        "memory": {
+          "swap_usage": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          },
+          "vm_stat": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          }
+        },
+        "ns": 1,
+        "processes": [
+          {
+            "group": 42,
+            "parent": 1,
+            "pid": 42,
+            "rss_kib": 100
+          },
+          {
+            "group": 43,
+            "parent": 42,
+            "pid": 43,
+            "rss_kib": 20
+          }
+        ],
+        "rss_kib": 120
+      }
+    },
+    "foreign clear=True errors=True": {
+      "complete": false,
+      "errors": [],
+      "peak": {
+        "memory": {
+          "swap_usage": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          },
+          "vm_stat": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "observed"
+          }
+        },
+        "ns": 1,
+        "processes": [
+          {
+            "group": 42,
+            "parent": 1,
+            "pid": 42,
+            "rss_kib": 100
+          },
+          {
+            "group": 43,
+            "parent": 42,
+            "pid": 43,
+            "rss_kib": 20
+          }
+        ],
+        "rss_kib": 120
+      }
+    }
+  },
+  "retained_parent": [
+    42,
+    43
+  ],
+  "revision": "478aa9966a6b72d4386ff12b324983ebaa7403b6",
+  "sampler": {
+    "committed absent": {
+      "errors": [],
+      "family_clear": true,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": [
+        {
+          "memory": {
+            "swap_usage": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            },
+            "vm_stat": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            }
+          },
+          "ns": 10,
+          "processes": [
+            {
+              "command": "root",
+              "group": 42,
+              "parent": 1,
+              "pid": 42,
+              "rss_kib": 100,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            },
+            {
+              "command": "child",
+              "group": 43,
+              "parent": 42,
+              "pid": 43,
+              "rss_kib": 20,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            }
+          ],
+          "rss_kib": 120
+        }
+      ]
+    },
+    "committed changed": {
+      "errors": [
+        "detached or reused process identity still present"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": [
+        {
+          "memory": {
+            "swap_usage": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            },
+            "vm_stat": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            }
+          },
+          "ns": 10,
+          "processes": [
+            {
+              "command": "root",
+              "group": 42,
+              "parent": 1,
+              "pid": 42,
+              "rss_kib": 100,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            },
+            {
+              "command": "child",
+              "group": 43,
+              "parent": 42,
+              "pid": 43,
+              "rss_kib": 20,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            }
+          ],
+          "rss_kib": 120
+        }
+      ]
+    },
+    "committed error": {
+      "errors": [
+        "detached process observation: lookup"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": [
+        {
+          "memory": {
+            "swap_usage": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            },
+            "vm_stat": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            }
+          },
+          "ns": 10,
+          "processes": [
+            {
+              "command": "root",
+              "group": 42,
+              "parent": 1,
+              "pid": 42,
+              "rss_kib": 100,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            },
+            {
+              "command": "child",
+              "group": 43,
+              "parent": 42,
+              "pid": 43,
+              "rss_kib": 20,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            }
+          ],
+          "rss_kib": 120
+        }
+      ]
+    },
+    "committed present": {
+      "errors": [
+        "detached or reused process identity still present"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": [
+        {
+          "memory": {
+            "swap_usage": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            },
+            "vm_stat": {
+              "exit": 0,
+              "stderr": "",
+              "stdout": "ok"
+            }
+          },
+          "ns": 10,
+          "processes": [
+            {
+              "command": "root",
+              "group": 42,
+              "parent": 1,
+              "pid": 42,
+              "rss_kib": 100,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            },
+            {
+              "command": "child",
+              "group": 43,
+              "parent": 42,
+              "pid": 43,
+              "rss_kib": 20,
+              "started": "Sun Dec 13 10:00:00 2026",
+              "state": "S"
+            }
+          ],
+          "rss_kib": 120
+        }
+      ]
+    },
+    "discarded absent": {
+      "errors": [],
+      "family_clear": true,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "discarded changed": {
+      "errors": [
+        "detached or reused process identity still present"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "discarded error": {
+      "errors": [
+        "detached process observation: lookup"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "discarded present": {
+      "errors": [
+        "detached or reused process identity still present"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "identity_failure absent": {
+      "errors": [
+        "process: lookup"
+      ],
+      "family_clear": true,
+      "lookups": [
+        43
+      ],
+      "outside": {},
+      "trace": []
+    },
+    "identity_failure changed": {
+      "errors": [
+        "process: lookup"
+      ],
+      "family_clear": true,
+      "lookups": [
+        43
+      ],
+      "outside": {},
+      "trace": []
+    },
+    "identity_failure error": {
+      "errors": [
+        "process: lookup"
+      ],
+      "family_clear": true,
+      "lookups": [
+        43
+      ],
+      "outside": {},
+      "trace": []
+    },
+    "identity_failure present": {
+      "errors": [
+        "process: lookup"
+      ],
+      "family_clear": true,
+      "lookups": [
+        43
+      ],
+      "outside": {},
+      "trace": []
+    },
+    "memory_failure absent": {
+      "errors": [
+        "vm_stat: memory failed"
+      ],
+      "family_clear": true,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "memory_failure changed": {
+      "errors": [
+        "vm_stat: memory failed",
+        "detached or reused process identity still present"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "memory_failure error": {
+      "errors": [
+        "vm_stat: memory failed",
+        "detached process observation: lookup"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    },
+    "memory_failure present": {
+      "errors": [
+        "vm_stat: memory failed",
+        "detached or reused process identity still present"
+      ],
+      "family_clear": false,
+      "lookups": [
+        43,
+        43
+      ],
+      "outside": {
+        "43": [
+          43,
+          123,
+          456
+        ]
+      },
+      "trace": []
+    }
+  }
+}

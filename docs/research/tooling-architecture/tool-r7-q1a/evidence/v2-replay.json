@@ -1,0 +1,111 @@
+{
+  "compressed": 703,
+  "disposition": "partial",
+  "expanded": 2215,
+  "original_controls": "aea27e5379f139c96ebf0cdd445a3b1bbdbd9d4c5874c4ba5f2a8ceb80f403b9",
+  "original_raw_trace_retained": false,
+  "original_sandbox": {
+    "disposition": "partial",
+    "guest": "unconfirmed",
+    "peak_kib": 12912,
+    "receipt": {
+      "binding": {
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))",
+          "ctest",
+          "--test-dir",
+          "/private/tmp/forge-q1.VGu2qW/tmp/tmpy8dpvwwd/dev",
+          "-C",
+          "Debug",
+          "--no-tests=error",
+          "--parallel",
+          "1",
+          "--verbose",
+          "--output-on-failure",
+          "--test-output-size-passed",
+          "1048576",
+          "--test-output-size-failed",
+          "1048576",
+          "--output-junit",
+          "/private/tmp/forge-q1.VGu2qW/tmp/tmpy8dpvwwd/evidence/required-tests.xml"
+        ],
+        "plan": "1f4635a2af7cef4429b49620442ae54fbca0e259de648df89e0f2a3dda106d05",
+        "preset": "dev",
+        "round": 1,
+        "run": "294599dfabcb7af18a7e2316fc6808caec640ce498b93042acb503efa581deaa",
+        "workers": 1
+      },
+      "owner": {
+        "events": [
+          [
+            309125,
+            "acquire",
+            1342
+          ],
+          [
+            576588292,
+            "observe",
+            0
+          ],
+          [
+            576602375,
+            "primary",
+            [
+              "exit",
+              null
+            ]
+          ],
+          [
+            576617167,
+            "drain",
+            0
+          ],
+          [
+            576806334,
+            "members",
+            [
+              1342
+            ]
+          ],
+          [
+            576807667,
+            "seal",
+            null
+          ],
+          [
+            576812750,
+            "reap",
+            0
+          ],
+          [
+            576821584,
+            "absent",
+            null
+          ],
+          [
+            576821917,
+            "release",
+            null
+          ]
+        ],
+        "execution_ns": 576602375,
+        "primary": "exit",
+        "retired": true,
+        "retirement_ns": 219542
+      },
+      "schema": "forge-ctest-trial-v2"
+    },
+    "replayed_samples": true,
+    "samples": 2,
+    "shutdown_ns": 578583,
+    "trace": "2d2236f10138dd12a17fe9f7f16b81fc7dabf2755659961cd26e023e1b3487d3"
+  },
+  "peak": 12976,
+  "producer": "b9b3e34d7f3163df70af11668155b84691cb4193",
+  "sampled": 3,
+  "schema": "forge-ctest-trial-v2",
+  "trace": "a48739844ad7a95348b23abbff1e827d4347e291b25d639b0dcf6c150d48bbd9",
+  "verified": true
+}
