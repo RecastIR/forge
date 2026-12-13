@@ -1,0 +1,54 @@
+[1797195436582139000, [2.906, 2.454, 2.288], {}, {}, [[95419, 95417, 87.0, "other"]]]
+[1797195438655625000, [2.906, 2.454, 2.288], {}, {}, []]
+Differential release: 2.96s wall, 1 worker(s), 0.05s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.26s, configuration invocations=1, lifting=0.04s, native build=0.79s, native build invocations=2, native_execution=0.78s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/04-reviewed/output/release/suite.json
+[1797195441700414000, [3.073, 2.496, 2.303], {}, {}, [[53646, 53484, 108.1, "other"], [95827, 95417, 85.2, "other"]]]
+[1797195443796100000, [3.073, 2.496, 2.303], {}, {}, []]
+Differential release: 2.66s wall, 1 worker(s), 0.05s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.24s, configuration invocations=1, lifting=0.04s, native build=0.77s, native build invocations=2, native_execution=0.52s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/05-corrected/output/release/suite.json
+[1797195446542697000, [2.907, 2.471, 2.295], {}, {}, [[96223, 95417, 72.9, "other"]]]
+[1797195448607483000, [2.907, 2.471, 2.295], {}, {}, [[53646, 53484, 51.9, "other"], [96239, 95417, 58.8, "other"]]]
+Differential release: 2.72s wall, 1 worker(s), 0.05s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.28s, configuration invocations=1, lifting=0.05s, native build=0.82s, native build invocations=2, native_execution=0.50s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/06-base/output/release/suite.json
+[1797195451417523000, [2.994, 2.496, 2.305], {}, {}, [[53646, 53484, 114.4, "other"]]]
+[1797195453480754000, [2.994, 2.496, 2.305], {}, {}, [[96636, 95417, 76.8, "other"]]]
+Differential release: 2.86s wall, 1 worker(s), 0.05s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.27s, configuration invocations=1, lifting=0.04s, native build=0.81s, native build invocations=2, native_execution=0.64s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/07-corrected/output/release/suite.json
+[1797195456424486000, [3.234, 2.554, 2.327], {}, {}, []]
+[1797195458494212000, [3.234, 2.554, 2.327], {}, {}, [[97050, 95417, 72.1, "other"]]]
+Differential release: 2.73s wall, 1 worker(s), 0.06s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.24s, configuration invocations=1, lifting=0.04s, native build=0.76s, native build invocations=2, native_execution=0.59s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/08-base/output/release/suite.json
+[1797195461324378000, [3.135, 2.544, 2.325], {}, {}, []]
+[1797195463392232000, [3.135, 2.544, 2.325], {}, {}, [[53646, 53484, 62.0, "other"]]]
+Differential release: 2.70s wall, 1 worker(s), 0.05s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.29s, configuration invocations=1, lifting=0.05s, native build=0.77s, native build invocations=2, native_execution=0.50s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/09-reviewed/output/release/suite.json

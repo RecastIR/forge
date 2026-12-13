@@ -1,0 +1,549 @@
+{
+  "history": {
+    "earlier": {
+      "count": 164,
+      "min_median_max_s": [
+        0.130147,
+        0.161871,
+        0.437936
+      ],
+      "over_four": 0,
+      "total_s": 31.604155
+    },
+    "stopped": {
+      "count": 164,
+      "min_median_max_s": [
+        0.342899,
+        1.010095,
+        10.0065
+      ],
+      "over_four": 12,
+      "total_s": 227.318576
+    }
+  },
+  "campaign": {
+    "columns": [
+      "pair",
+      "variant",
+      "wall",
+      "launch",
+      "registration",
+      "first_output",
+      "output_to_eof",
+      "wait",
+      "watchdog_to_observation",
+      "termination_to_reap",
+      "cleanup_to_publish",
+      "publish",
+      "child_cpu"
+    ],
+    "min_median_max_ms": {
+      "wall": [
+        240.276667,
+        259.430729,
+        1181.134
+      ],
+      "launch": [
+        1.319542,
+        1.65127,
+        1.958292
+      ],
+      "registration": [
+        0.030708,
+        0.040105,
+        0.062667
+      ],
+      "first_output": [
+        237.058625,
+        255.642021,
+        1177.56525
+      ],
+      "output_to_eof": [
+        0.113292,
+        0.234354,
+        0.534125
+      ],
+      "wait": [
+        0.046708,
+        0.054583,
+        0.111708
+      ],
+      "watchdog_to_observation": [
+        237.360333,
+        256.1475,
+        1177.899917
+      ],
+      "termination_to_reap": [
+        0.123708,
+        0.228792,
+        0.389583
+      ],
+      "cleanup_to_publish": [
+        0.461458,
+        0.570896,
+        1.24875
+      ],
+      "publish": [
+        0.309084,
+        0.333229,
+        0.815542
+      ],
+      "child_cpu": [
+        1.929,
+        2.235,
+        4.704
+      ]
+    }
+  },
+  "suites": {
+    "console": {
+      "all": {
+        "tests": 53,
+        "seconds": 179.646,
+        "commands": {
+          "executable_contract": [
+            105,
+            12.529448
+          ],
+          "forge inspect": [
+            13,
+            0.443828
+          ],
+          "forge lift": [
+            225,
+            39.069993
+          ],
+          "llc": [
+            8,
+            0.358597
+          ],
+          "native": [
+            392,
+            124.609682
+          ],
+          "other": [
+            97,
+            1.046922
+          ],
+          "xcrun": [
+            13,
+            0.500965
+          ]
+        },
+        "residual": 1.086565,
+        "setup_cleanup": 0.044116,
+        "native_exits": {
+          "6": 2,
+          "5": 5,
+          "0": 31,
+          "87": 1,
+          "50": 1,
+          "4": 4,
+          "42": 219,
+          "125": 59,
+          "57": 10,
+          "19": 5,
+          "17": 1,
+          "9": 2,
+          "255": 17,
+          "10": 4,
+          "112": 1,
+          "109": 1,
+          "63": 1,
+          "3": 26,
+          "23": 1,
+          "13": 1
+        },
+        "native_range_s": [
+          0.004186,
+          0.386657,
+          0.650394
+        ],
+        "repeats": {
+          "forge lift": {
+            "keys": 215,
+            "later": 10,
+            "later_s": 1.805365
+          },
+          "executable_contract": {
+            "keys": 93,
+            "later": 12,
+            "later_s": 1.711142
+          }
+        },
+        "longest": [
+          [
+            "test_crt_vfprintf",
+            26.697976
+          ],
+          [
+            "test_crt_puts",
+            11.678633
+          ],
+          [
+            "test_virtual_protect",
+            11.257692
+          ],
+          [
+            "test_call_input_paths",
+            10.207025
+          ],
+          [
+            "test_virtual_query",
+            9.514817
+          ]
+        ]
+      }
+    },
+    "corrected": {
+      "all": {
+        "tests": 48,
+        "seconds": 161.11,
+        "commands": {
+          "executable_contract": [
+            94,
+            12.755235
+          ],
+          "forge inspect": [
+            18,
+            0.815472
+          ],
+          "forge lift": [
+            155,
+            31.542883
+          ],
+          "llc": [
+            69,
+            1.768964
+          ],
+          "native": [
+            259,
+            106.594622
+          ],
+          "opt": [
+            34,
+            0.969354
+          ],
+          "other": [
+            24,
+            0.630839
+          ],
+          "preparation": [
+            36,
+            0.539842
+          ],
+          "xcrun": [
+            88,
+            4.901107
+          ]
+        },
+        "residual": 0.591682,
+        "setup_cleanup": 0.041195,
+        "native_exits": {
+          "42": 139,
+          "125": 53,
+          "41": 4,
+          "97": 1,
+          "0": 23,
+          "1": 8,
+          "4": 2,
+          "9": 6,
+          "11": 4,
+          "87": 1,
+          "206": 4,
+          "57": 2,
+          "2": 3,
+          "91": 2,
+          "106": 1,
+          "196": 1,
+          "181": 1,
+          "10": 1,
+          "67": 1,
+          "6": 1,
+          "7": 1
+        },
+        "native_range_s": [
+          0.015042,
+          0.428912,
+          0.87681
+        ],
+        "repeats": {
+          "forge lift": {
+            "keys": 150,
+            "later": 4,
+            "later_s": 0.477613
+          },
+          "executable_contract": {
+            "keys": 65,
+            "later": 29,
+            "later_s": 5.039986
+          }
+        },
+        "longest": [
+          [
+            "test_saved_import_dispatch",
+            39.641701
+          ],
+          [
+            "test_initializer_outcomes",
+            13.123955
+          ],
+          [
+            "test_immutable_specialized_targets_execute",
+            9.684877
+          ],
+          [
+            "test_detached_execution_equivalence",
+            8.345436
+          ],
+          [
+            "test_service_buffer_image_selection",
+            7.859261
+          ]
+        ]
+      },
+      "saved": {
+        "tests": 1,
+        "seconds": 39.641701,
+        "commands": {
+          "executable_contract": [
+            30,
+            1.369554
+          ],
+          "forge inspect": [
+            15,
+            0.682536
+          ],
+          "forge lift": [
+            15,
+            3.119743
+          ],
+          "llc": [
+            64,
+            1.426624
+          ],
+          "native": [
+            64,
+            27.950163
+          ],
+          "opt": [
+            32,
+            0.813522
+          ],
+          "preparation": [
+            32,
+            0.491069
+          ],
+          "xcrun": [
+            64,
+            3.638792
+          ]
+        },
+        "residual": 0.149698,
+        "setup_cleanup": 0.001938,
+        "native_exits": {
+          "42": 60,
+          "125": 4
+        },
+        "native_range_s": [
+          0.395463,
+          0.427146,
+          0.631737
+        ],
+        "repeats": {
+          "forge lift": {
+            "keys": 15,
+            "later": 0,
+            "later_s": 0
+          },
+          "executable_contract": {
+            "keys": 30,
+            "later": 0,
+            "later_s": 0
+          }
+        },
+        "longest": [
+          [
+            "test_saved_import_dispatch",
+            39.641701
+          ]
+        ]
+      }
+    },
+    "reviewed": {
+      "all": {
+        "tests": 48,
+        "seconds": 157.406,
+        "commands": {
+          "executable_contract": [
+            94,
+            13.193039
+          ],
+          "forge inspect": [
+            18,
+            0.816296
+          ],
+          "forge lift": [
+            155,
+            30.826927
+          ],
+          "llc": [
+            69,
+            1.746941
+          ],
+          "native": [
+            259,
+            103.323559
+          ],
+          "opt": [
+            34,
+            0.920183
+          ],
+          "other": [
+            24,
+            0.674323
+          ],
+          "preparation": [
+            36,
+            0.490968
+          ],
+          "xcrun": [
+            88,
+            4.861445
+          ]
+        },
+        "residual": 0.552319,
+        "setup_cleanup": 0.043034,
+        "native_exits": {
+          "42": 139,
+          "125": 53,
+          "41": 4,
+          "97": 1,
+          "0": 23,
+          "1": 8,
+          "4": 2,
+          "9": 6,
+          "11": 4,
+          "87": 1,
+          "206": 4,
+          "57": 2,
+          "2": 3,
+          "91": 2,
+          "106": 1,
+          "196": 1,
+          "181": 1,
+          "10": 1,
+          "67": 1,
+          "6": 1,
+          "7": 1
+        },
+        "native_range_s": [
+          0.015205,
+          0.431014,
+          0.616208
+        ],
+        "repeats": {
+          "forge lift": {
+            "keys": 150,
+            "later": 4,
+            "later_s": 0.45815
+          },
+          "executable_contract": {
+            "keys": 65,
+            "later": 29,
+            "later_s": 4.933331
+          }
+        },
+        "longest": [
+          [
+            "test_saved_import_dispatch",
+            39.155679
+          ],
+          [
+            "test_initializer_outcomes",
+            12.389658
+          ],
+          [
+            "test_immutable_specialized_targets_execute",
+            9.691412
+          ],
+          [
+            "test_detached_execution_equivalence",
+            7.798508
+          ],
+          [
+            "test_service_buffer_image_selection",
+            7.04265
+          ]
+        ]
+      },
+      "saved": {
+        "tests": 1,
+        "seconds": 39.155679,
+        "commands": {
+          "executable_contract": [
+            30,
+            1.349867
+          ],
+          "forge inspect": [
+            15,
+            0.673652
+          ],
+          "forge lift": [
+            15,
+            2.903279
+          ],
+          "llc": [
+            64,
+            1.402417
+          ],
+          "native": [
+            64,
+            27.890345
+          ],
+          "opt": [
+            32,
+            0.76431
+          ],
+          "preparation": [
+            32,
+            0.4423
+          ],
+          "xcrun": [
+            64,
+            3.603979
+          ]
+        },
+        "residual": 0.12553,
+        "setup_cleanup": 0.002994,
+        "native_exits": {
+          "42": 60,
+          "125": 4
+        },
+        "native_range_s": [
+          0.399693,
+          0.428844,
+          0.535035
+        ],
+        "repeats": {
+          "forge lift": {
+            "keys": 15,
+            "later": 0,
+            "later_s": 0
+          },
+          "executable_contract": {
+            "keys": 30,
+            "later": 0,
+            "later_s": 0
+          }
+        },
+        "longest": [
+          [
+            "test_saved_import_dispatch",
+            39.155679
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "tools_at_inspection": {
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist": "b6e59c06888f5778bb28c0c3856b057c1639670ce5076fb9ed1b60e34d997f99",
+    "/usr/bin/ar": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+    "/usr/bin/ranlib": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+    "/opt/homebrew/bin/cmake": "83f47cca34bb97f6ddd4d5e07296c750b60e1382093963ab73326f14ab2e9524",
+    "/usr/bin/c++": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+    "/usr/bin/ld": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+    "$TOOLS/llvm-23.1.5/bin/opt": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+    "$TOOLS/llvm-23.1.5/bin/llc": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang": "fc5e3cbba6ad54059295cad716aacb05ace8235f5f7a6031f1d8c15d24bd6d66",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld": "7f7041b1bb30e5e6a815a55edf374065d5c82e1ab93f84d5b6ed5656ded24bcf",
+    "/usr/bin/make": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+    "/opt/homebrew/opt/python@3.12/bin/python3.12": "92c58b6032c27880fc0d4c3dd37bf5cd89bb3a34d4e16c489bda96f686f5de8e"
+  },
+  "graph_source": "06df5e16acf8bb4b88f3385cc9cd82b0bdba64049c0aad5da764a899b8d33eea",
+  "fixture": "19a98acf2c5568b143c8d87284528707ce853368258237033f12fcff3dde671b",
+  "graphs": {
+    "base": {
+      "archive_sha256": "277676270a12ded489e77cadd8b7fb2065606b901be5e1339c8404bf125f63f3",
+      "compiler_sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+      "recipe_sha256": "f072b980c89660e1e228865ded376dba7e8719b108930721ba3861b6d978feb8",
+      "observer_sha256": "ba837b23e37e88e17afdcdd48964802f3ed92c84967c6035ec0ea026dc69f0e1",
+      "revision": "827e96d753a96bbbc25a75735c802431c7b38947",
+      "forge": "eb73ab901231ac7ed7668ba2557a9ccbf21becf7b013d98e79719718fceb2749",
+      "graph": "04ed99b5ea9d84b6d92929dff8d29d66b704c092e606a041d4dbc4518da7033d",
+      "functions": [
+        "function 32746 calls 0"
+      ],
+      "blocks": 96,
+      "steps": 807
+    },
+    "reviewed": {
+      "archive_sha256": "977d7d2f87510ddfd579c98c666b19d75a766ad7a4183e369c5e3b48ce4cb0ae",
+      "compiler_sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+      "recipe_sha256": "f072b980c89660e1e228865ded376dba7e8719b108930721ba3861b6d978feb8",
+      "observer_sha256": "7714034071a8f5f91df78e2f5f639fa1aa302ac4291ae78079288550b6510482",
+      "revision": "3e6105148dd437e97d2b4304b1b361899e0b2557",
+      "forge": "3b564561c7391205007f12b3824a969e7cf94e5772425ae643ebf790739830b1",
+      "graph": "04ed99b5ea9d84b6d92929dff8d29d66b704c092e606a041d4dbc4518da7033d",
+      "functions": [
+        "function 32746 calls 0"
+      ],
+      "blocks": 96,
+      "steps": 807
+    },
+    "corrected": {
+      "archive_sha256": "2b66b09a2d669faa13166e7274839795fc0ab2ef93f922a9841766e0932aaff3",
+      "compiler_sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+      "recipe_sha256": "f072b980c89660e1e228865ded376dba7e8719b108930721ba3861b6d978feb8",
+      "observer_sha256": "b6b3d0b2d006c60ae297eec1b034f656a2fb0b85343a94a4211f4ce3b2bb81c4",
+      "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+      "forge": "8ae94fd6c907b8bee673b8592fe68256354f3f895cca83b9b81cf76d349d125b",
+      "graph": "04ed99b5ea9d84b6d92929dff8d29d66b704c092e606a041d4dbc4518da7033d",
+      "functions": [
+        "function 32746 calls 0"
+      ],
+      "blocks": 96,
+      "steps": 807
+    }
+  }
+}
