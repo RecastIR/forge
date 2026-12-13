@@ -1,9 +1,6 @@
 # TOOL.0 · Repository tooling architecture
 
-[TOOL.R7](tool-r7/README.md) is a tracked build-owner candidate under review.
-It exercises registration on the application graph and execution on controlled
-fixtures. [Independent prerequisites](tool-r7/transition.md) remain open.
-Python retains production authority.
+The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acceptance) at [`be3c2a7`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) for the tracked, opt-in Make-to-Go integration and quarantine of managed builds within trusted jobs. Python retains production authority. [Independent prerequisites](tool-r7/transition.md#independent-prerequisite-matrix) remain open.
 
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
@@ -15,9 +12,9 @@ The maintainer accepted [TOOL.R4](tool-r4/README.md#maintainer-acceptance) at [`
 
 The maintainer accepted [TOOL.R5](tool-r5/README.md#maintainer-acceptance) at [`d2c3433`](https://github.com/RecastIR/forge/commit/d2c3433522781a109201f4e285bf4279c01e9ca3) for sealed replay of completed native CTest stages only. Python retains active authority. [Interpreter registration](tool-r5/validation.md#interpreter-registration-corrective-obligation) remains a separate corrective obligation.
 
-The maintainer accepted [TOOL.R6](tool-r6/README.md#maintainer-acceptance) at [`7c2784c`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) for opt-in live CTest operations in isolated, disposable fixtures. Production registration applicability and quarantine enforcement remain open. Python retains authority.
+The maintainer accepted [TOOL.R6](tool-r6/README.md#maintainer-acceptance) at [`7c2784c`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) for opt-in live CTest operations in isolated, disposable fixtures. R6 left production registration and quarantine enforcement for R7.
 
-The maintainer accepted [TOOL.R6.1](tool-r6-1/README.md#maintainer-acceptance) at [`5f4b7e0`](https://github.com/RecastIR/forge/commit/5f4b7e0113c5ec768c197cf4f1af12dcf8af851d) for exact Python interpreter registration in grouped CTests. The [build guide](../../building.md#python-and-conan) explains interpreter selection and cache recovery. [Production source closure and qualification reassessment](tool-r6-1/qualification.md#toolr7-handoff) remain open.
+The maintainer accepted [TOOL.R6.1](tool-r6-1/README.md#maintainer-acceptance) at [`5f4b7e0`](https://github.com/RecastIR/forge/commit/5f4b7e0113c5ec768c197cf4f1af12dcf8af851d) for exact Python interpreter registration in grouped CTests. The [build guide](../../building.md#python-and-conan) explains interpreter selection and cache recovery. R7 addressed the [source closure and reassessment handoff](tool-r6-1/qualification.md#toolr7-handoff) in its [prospective assessment](tool-r7/f1.md#source-bindings).
 
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a

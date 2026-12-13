@@ -1,8 +1,16 @@
 # TOOL.R7 · Tracked CTest ownership
 
-**Integration candidate only.** Python retains production authority. The build, sealed tooling session, direct children, guest retirement and independent verification have different owners.
+**Accepted for opt-in integration in trusted jobs.** Python retains production authority.
 
-**Publication correction.** See [F1 and the updated source bindings](f1.md) for the follow-up to the initial review. Registration observations, lifecycle measurements and costs below retain their original revision.
+## Maintainer acceptance
+
+On December 13, 2026, the maintainer accepted [TOOL.R7 including F1 at `be3c2a73f3fc8895766e481a2ad04c04abb5ba20`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) in [PR #125](https://github.com/RecastIR/forge/pull/125). Acceptance covers the tracked production-capable [Make-to-Go handoff](#decision), the managed ownership and quarantine contract, evidence binding and [sequential admission under the original directory lock](#ordering-and-resource-ownership).
+
+**F1 is resolved** within the [supported-caller and trusted-job boundary](#quarantine-contract). The maintainer accepted the [independent publication checks, physical alias handling and filesystem-preservation controls](f1.md#focused-controls). Keep managed roots isolated and accessible only through ownership-aware entry points. Direct CMake and CTest remain supported for ordinary configurations. The guards cannot confine arbitrary same-user processes. Preserve uncertain builds and their evidence. Tooling retirement, direct-child completion and lock release cannot establish [guest or descendant settlement](transition.md#independent-prerequisite-matrix).
+
+The accepted [production registration observations](validation.md#production-graph) and [measured performance and resource trade-offs](performance.md) remain bound to the original R7 implementation `0014d157241911dc6d6cdfbc2c086740317f889f` and its [recorded worker](validation.md). On controlled fixtures, R7 used fewer launches and had higher median wall times than Python in all three presets. F1 implementation `8fe360bb0fdccecea43c1111e633774ea6540772` has a [different worker](f1.md#source-bindings). Those earlier observations grant it no fresh qualification.
+
+The maintainer accepted the [1,919-file prospective qualification closure](f1.md#source-bindings). Preserve all [13 inherited assertion failures and their attribution](f1.md#regression-attribution-and-reproduction), the 29 affected observation contracts and all [historical qualification evidence](qualification.md) at their reviewed identities. Independent verification and guest retirement remain with their existing owners. This acceptance authorizes no production authority transition, hosted allocation, successor activation or merge into main.
 
 ## Decision
 
@@ -22,7 +30,7 @@ The common branch inherits R1 through the squash of #114 at `1cc33fb916ac3685326
 
 [Validation and costs](validation.md) · [Qualification applicability](qualification.md) · [Prerequisites and retirement](transition.md) · [Review driver](registration.py)
 
-The tested implementation is `0014d157241911dc6d6cdfbc2c086740317f889f`. The subsequent driver, notes and evidence are separate review inputs. The comparison starts after reconciliation. The common candidate's tree equals that of R6.1 acceptance `cf36f8fc5a1820143d055d31df9246bd5fa51b79`. Its ancestry includes R6 implementation `7c2784cf4134dda74d4d77e6b2f40eb7b1051729`, acceptance `5061a06ab4d19ac355ed034a204ee886ee0ddeb0` and R6.1 implementation `5f4b7e0113c5ec768c197cf4f1af12dcf8af851d`. The four incoming executable inputs are the jump-table implementation, jump assembly fixture, jump integration test and recovery unit test. R7 leaves those bytes and the A2.REC.2a evidence intact.
+The original registration and performance runs used `0014d157241911dc6d6cdfbc2c086740317f889f`. The subsequent driver, notes and evidence are separate review inputs. The comparison starts after reconciliation. The common candidate's tree equals that of R6.1 acceptance `cf36f8fc5a1820143d055d31df9246bd5fa51b79`. Its ancestry includes R6 implementation `7c2784cf4134dda74d4d77e6b2f40eb7b1051729`, acceptance `5061a06ab4d19ac355ed034a204ee886ee0ddeb0` and R6.1 implementation `5f4b7e0113c5ec768c197cf4f1af12dcf8af851d`. The four incoming executable inputs are the jump-table implementation, jump assembly fixture, jump integration test and recovery unit test. R7 leaves those bytes and the A2.REC.2a evidence intact.
 
 ## Invocation and trust
 
