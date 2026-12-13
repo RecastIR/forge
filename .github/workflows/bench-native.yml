@@ -156,7 +156,7 @@ jobs:
           python -B tools/qualify-native-ctest.py "$PRESET" --workers="$WORKERS" \
             --repetitions="$REPETITIONS" --evidence-dir "$EVIDENCE_DIR" --phase setup
       - name: Upload setup evidence
-        if: ${{ !cancelled() && steps.setup.outcome != 'skipped' }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ matrix.preset }}-setup
@@ -175,11 +175,12 @@ jobs:
         with:
           round: '3'
       - name: Compare the execution records
+        id: comparison
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           python -B tools/qualify-native-ctest.py "$PRESET" --evidence-dir "$EVIDENCE_DIR" --phase compare
       - name: Upload comparison evidence
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.comparison.outputs.comparison == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ matrix.preset }}-comparison

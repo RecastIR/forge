@@ -598,7 +598,8 @@ if(llvm_version STREQUAL "23.1.5" AND EXISTS "${llvm_bin}/clang-format" AND EXIS
   add_test(NAME cpp_style COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_style.py" "${PROJECT_SOURCE_DIR}" "${llvm_bin}" "${nested_test_root}")
 endif()
-if(EXISTS "${PROJECT_BINARY_DIR}/.forge-ctest-managed")
+# Nested ordinary builds must not inherit an enclosing trial's reserved output.
+if(EXISTS "${PROJECT_BINARY_DIR}/.forge-ctest-managed" OR "$ENV{FORGE_QUALIFICATION_TRIAL}" STREQUAL "1")
   foreach(child build_config build_provisioning cpp_style)
     if(TEST ${child})
       set_property(TEST ${child} APPEND PROPERTY ENVIRONMENT

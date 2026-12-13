@@ -1,0 +1,177 @@
+[
+  {
+    "case": "natural",
+    "sequence": [
+      [
+        "acquired",
+        68753
+      ],
+      [
+        "consumed",
+        0
+      ],
+      [
+        "settlement",
+        true
+      ],
+      [
+        "SIGTERM",
+        {
+          "reserved": false
+        }
+      ],
+      [
+        "SIGKILL",
+        {
+          "reserved": false
+        }
+      ]
+    ],
+    "consuming_waits": 1,
+    "primary": "exit 0",
+    "ctest_exit": 0,
+    "cleanup": {
+      "after_settling": [
+        {
+          "group": 68753
+        }
+      ]
+    },
+    "signal_delivery": false
+  },
+  {
+    "case": "term",
+    "sequence": [
+      [
+        "acquired",
+        68754
+      ],
+      [
+        "injected deadline"
+      ],
+      [
+        "SIGTERM",
+        {
+          "reserved": true
+        }
+      ],
+      [
+        "consumed",
+        0
+      ],
+      [
+        "SIGKILL",
+        {
+          "reserved": false
+        }
+      ],
+      [
+        "settlement",
+        false
+      ]
+    ],
+    "consuming_waits": 1,
+    "primary": "timeout",
+    "ctest_exit": 0,
+    "cleanup": {
+      "after_settling": []
+    },
+    "signal_delivery": false
+  },
+  {
+    "case": "timeout",
+    "sequence": [
+      [
+        "acquired",
+        68755
+      ],
+      [
+        "injected deadline"
+      ],
+      [
+        "SIGTERM",
+        {
+          "reserved": true
+        }
+      ],
+      [
+        "consumed",
+        7
+      ],
+      [
+        "SIGKILL",
+        {
+          "reserved": false
+        }
+      ],
+      [
+        "settlement",
+        false
+      ]
+    ],
+    "consuming_waits": 1,
+    "primary": "timeout",
+    "ctest_exit": 7,
+    "cleanup": {
+      "after_settling": []
+    },
+    "signal_delivery": false
+  },
+  {
+    "case": "writer",
+    "sequence": [
+      [
+        "acquired",
+        68756
+      ],
+      [
+        "consumed",
+        0
+      ],
+      [
+        "settlement",
+        true
+      ],
+      [
+        "SIGTERM",
+        {
+          "reserved": false
+        }
+      ],
+      [
+        "SIGKILL",
+        {
+          "reserved": false
+        }
+      ],
+      [
+        "late output confirmed"
+      ]
+    ],
+    "consuming_waits": 1,
+    "primary": "exit 0",
+    "ctest_exit": 0,
+    "cleanup": {
+      "after_settling": [
+        {
+          "group": 68756
+        }
+      ]
+    },
+    "signal_delivery": false
+  },
+  {
+    "case": "downstream",
+    "launches": [
+      "round-1/jobs-1",
+      "round-2/jobs-1"
+    ],
+    "consuming_waits": 0,
+    "primary": "injected",
+    "cleanup": "unconfirmed",
+    "log_copied": true,
+    "same_call_next": false,
+    "separate_round_admitted": true,
+    "signals": []
+  }
+]
