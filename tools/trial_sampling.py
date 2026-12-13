@@ -1,14 +1,15 @@
-"""Resource-only, single-threaded sampling for Darwin CTest trials."""
+"""Single-threaded resource sampling and family observations for Darwin CTest trials."""
+from collections import defaultdict, deque
 import ctypes
 import errno
 import gzip
+import hashlib
 import json
-import os
 import subprocess
 import tempfile
 import time
 
-PS = ["/bin/ps", "-ww", "-axo", "pid=,ppid=,pgid=,rss=,state=,lstart=,comm="]
+PS = ["/bin/ps", "-ww", "-axo", "pid=,ppid=,pgid=,rss="]
 MEMORY = {"vm_stat": ["/usr/bin/vm_stat"], "swap_usage": ["/usr/sbin/sysctl", "-n", "vm.swapusage"]}
 ERRORS = (OSError, ValueError, RuntimeError, subprocess.SubprocessError)
 
@@ -16,12 +17,10 @@ ERRORS = (OSError, ValueError, RuntimeError, subprocess.SubprocessError)
 def process_table(text):
     processes = {}
     for line in text.splitlines():
-        pid, parent, group, rss, state, day, month, date, clock, year, command = line.split(maxsplit=10)
-        pid = int(pid)
-        if pid in processes or int(rss) < 0:
+        pid, parent, group, rss = map(int, line.split())
+        if pid in processes or rss < 0:
             raise ValueError("ambiguous process table")
-        processes[pid] = dict(pid=pid, parent=int(parent), group=int(group), rss_kib=int(rss), state=state,
-                              started=" ".join((day, month, date, clock, year)), command=command)
+        processes[pid] = dict(pid=pid, parent=parent, group=group, rss_kib=rss)
     return processes
 
 
@@ -39,38 +38,67 @@ def identity(pid):
     return (info[25], *ctypes.cast(info, ctypes.POINTER(ctypes.c_uint64))[15:17])
 
 
-def process_family(root, table, outside):
-    # No historical PID or second-resolution start stamp seeds this closure.
-    if root not in table or table[root]["group"] != root:
-        raise ValueError("missing reserved leader in sample")
-    family = {p for p, row in table.items() if row["group"] == root}
-    while True:
-        additional = {p for p, row in table.items() if row["parent"] in family} - family
-        if not additional:
-            break
-        family.update(additional)
-    for pid in family:
+def lookup(pid):
+    try:
+        value = identity(pid)
+        if value is not None and (value[0] <= 0 or value[1] <= 0 or not 0 <= value[2] < 1_000_000):
+            raise ValueError("invalid Darwin identity")
+        return value
+    except ERRORS as error:
+        return f"{type(error).__name__}: {error}"
+
+
+def closure(children, seeds):
+    members = set(seeds)
+    queue = deque(members)
+    while queue:
+        for pid in children.get(queue.popleft(), ()):
+            if pid not in members:
+                members.add(pid)
+                queue.append(pid)
+    return members
+
+
+def process_family(root, table, outside, attempt):
+    # First reserve every possible descendant, including siblings of a failed
+    # lookup. A provisional entry can inhibit clearance but cannot seed RSS.
+    group = {pid for pid, row in table.items() if row["group"] == root}
+    children = defaultdict(list)
+    for pid, row in table.items():
+        children[row["parent"]].append(pid)
+    candidates = closure(children, group | (outside.keys() & table.keys()))
+    rows = attempt["rows"]
+    for pid in sorted(candidates):
         row = table[pid]
-        if row["group"] == root:
-            continue
-        observed = identity(pid)
-        if observed is None:
-            raise ValueError("descendant exited during identity check")
-        if observed[0] != row["group"] or outside.get(pid, observed) != observed:
-            outside.setdefault(pid, observed)
-            raise ValueError("ambiguous descendant identity")
-        outside[pid] = observed
-    for pid in list(outside):
-        if pid in family:
-            continue
-        observed = identity(pid)
-        if observed is None:
+        rows.append({key: row[key] for key in ("pid", "parent", "group", "rss_kib")})
+        if pid not in group:
+            outside.setdefault(pid, None)
+
+    verified = {}
+    seeds = set(group)
+    failed = root not in group
+    attempt["lookups"] = [[pid, "not_attempted"] for pid in sorted(outside)]
+    for observation in attempt["lookups"]:
+        pid = observation[0]
+        observation[1] = value = lookup(pid)
+        if value is None:
             del outside[pid]
-        elif observed != outside[pid] or pid not in table or table[pid]["group"] != observed[0]:
-            raise ValueError("ambiguous retained identity")
+            failed |= pid in table
+        elif (isinstance(value, str) or pid not in table or table[pid]["group"] != value[0]
+              or outside[pid] is not None and outside[pid] != value):
+            failed = True
         else:
-            family.add(pid)
-    return [table[p] for p in sorted(family)]
+            verified[pid] = value
+            if outside[pid] == value:
+                seeds.add(pid)
+
+    # A child of an unverified retained PID needs a real path from a seed.
+    # An otherwise valid branch still establishes continuity on a failed tick.
+    reached = closure(children, seeds)
+    for pid in reached & verified.keys():
+        outside[pid] = verified[pid]
+    if failed or candidates != reached:
+        raise ValueError("missing leader or ambiguous family identity")
 
 
 class Probe:
@@ -93,8 +121,8 @@ class Probe:
         self.output.seek(0)
         text = self.output.read().decode(errors="replace").strip()
         if code != 0 or not text:
-            raise ValueError(f"probe exit {code}: {text[:256]}")
-        return dict(exit=code, stdout=text, stderr="")
+            raise ValueError(f"probe exit {code}, empty output={not text}")
+        return text
 
     def close(self):
         try:
@@ -106,43 +134,82 @@ class Probe:
 
 
 class Sampler:
-    def __init__(self, path):
-        self.path = path
-        self.trace = self.probe = None
+    def __init__(self, path, binding):
+        self.path, self.binding = path, binding
+        self.trace = self.probe = self.pending = None
         self.outside = {}
         self.errors = []
-        self.pending = {}
-        self.next_memory = self.next_sample = 0
+        self.next_memory = self.next_sample = self.attempts = 0
         self.stopped = False
         self.data = dict(process_samples=0, peak_rss={"rss_kib": 0}, sample_errors=self.errors,
-                         shutdown_ns=0, trace_closed=False, observers_closed=True, family_clear=True)
+                         shutdown_ns=0, trace_closed=False, observers_closed=True, family_clear=False)
 
-    def close_probe(self):
+    def launch(self, name, records):
+        self.kind = name
+        self.record = records[name] = dict(code=None, file_closed=None, shutdown_error=None, error=None, output=None)
+        try:
+            self.probe = Probe(PS if name == "process" else MEMORY[name])
+        except ERRORS as error:
+            self.record["error"] = f"start: {error}"
+            raise
+
+    def close_probe(self, error=None):
         probe, self.probe = self.probe, None
-        if probe is not None:
-            try:
-                probe.close()
-            except ERRORS as error:
-                self.data["observers_closed"] = False
-                self.errors.append(f"probe shutdown: {error}")
+        if probe is None:
+            return
+        if error is not None:
+            self.record["error"] = f"probe: {error}"
+        try:
+            probe.close()
+        except ERRORS as failure:
+            self.record["shutdown_error"] = f"shutdown: {failure}"
+        self.record.update(code=probe.process.returncode, file_closed=probe.output.closed)
+        if self.record["shutdown_error"] or probe.process.returncode is None or not probe.output.closed:
+            self.data["observers_closed"] = False
 
     def memory(self, field):
         snapshot = self.data[field] = {}
-        for name, cmd in MEMORY.items():
+        for name in MEMORY:
             try:
-                self.probe = Probe(cmd)
+                self.launch(name, snapshot)
                 while (result := self.probe.poll()) is None:
                     time.sleep(.01)
-                snapshot[name] = result
+                self.record["output"] = result
             except ERRORS as error:
-                self.errors.append(f"{name}: {error}")
+                self.close_probe(error)
             finally:
                 self.close_probe()
+            if error := self.record["error"] or self.record["shutdown_error"]:
+                self.errors.append(f"{field}.{name}: {error}")
+        if field == "memory_after":
+            self.data["resource_measurement_complete"] = (
+                self.data["trace_closed"] and self.data["observers_closed"] and not self.errors
+                and self.data["peak_rss"]["rss_kib"] > 0)
+
+    def write(self, row):
+        self.trace.write(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
 
     def start(self, pid, started):
         self.root, self.started = pid, started
+        header = dict(self.binding, pid=pid)
+        self.trial = hashlib.sha256(json.dumps(header, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self.trace = gzip.open(self.path, "xt", encoding="utf-8")
+        self.write(header)
         self.tick()
+
+    def finish(self, status, error=None):
+        attempt = self.pending
+        attempt.update(status=status, error=error, end_ns=time.monotonic_ns() - self.started)
+        if error:
+            self.errors.append(error)
+        if status == "complete":
+            rss = sum(row["rss_kib"] for row in attempt["rows"])
+            attempt["rss_kib"] = rss
+            if rss > self.data["peak_rss"]["rss_kib"]:
+                self.data["peak_rss"] = dict(rss_kib=rss, attempt=self.attempts)
+            self.data["process_samples"] += 1
+        self.pending = None
+        self.write(attempt)
 
     def tick(self):
         if self.stopped:
@@ -154,60 +221,68 @@ class Sampler:
             if self.probe is None:
                 if now < self.next_sample:
                     return
-                self.kind = "process"
-                self.probe = Probe(PS)
+                self.attempts += 1
+                self.pending = dict(trial=self.trial, id=self.attempts, start_ns=now - self.started, ns=None,
+                                    rows=[], lookups=[], probes={})
                 self.next_sample = now + 250_000_000
+                self.launch("process", self.pending["probes"])
                 return
             result = self.probe.poll()
             if result is None:
                 return
             self.close_probe()
             if self.kind == "process":
-                processes = process_family(self.root, process_table(result["stdout"]), self.outside)
-                self.pending = dict(ns=now - self.started, processes=processes,
-                                    rss_kib=sum(p["rss_kib"] for p in processes))
-                if now >= self.next_memory:
+                try:
+                    table = process_table(result)
+                except ValueError as error:
+                    self.record["error"] = f"process table: {error}"
+                    raise
+                self.pending["ns"] = now - self.started
+                process_family(self.root, table, self.outside, self.pending)
+                if self.data["observers_closed"] and now >= self.next_memory:
                     self.next_memory = now + 10_000_000_000
-                    self.pending["memory"] = {}
-                    self.kind = "vm_stat"
-                    self.probe = Probe(MEMORY[self.kind])
+                    self.launch("vm_stat", self.pending["probes"])
                     return
             else:
-                self.pending["memory"][self.kind] = result
-                if self.kind == "vm_stat":
-                    self.kind = "swap_usage"
-                    self.probe = Probe(MEMORY[self.kind])
+                self.record["output"] = result
+                if self.data["observers_closed"] and self.kind == "vm_stat":
+                    self.launch("swap_usage", self.pending["probes"])
                     return
-            self.trace.write(json.dumps(self.pending, separators=(",", ":")) + "\n")
-            if self.pending["rss_kib"] > self.data["peak_rss"]["rss_kib"]:
-                self.data["peak_rss"] = self.pending
-            self.data["process_samples"] += 1
-            self.pending = {}
+            if not self.data["observers_closed"]:
+                raise RuntimeError("observer shutdown failed")
         except ERRORS as error:
-            self.errors.append(f"{self.kind}: {error}")
-            self.close_probe()
-            self.pending = {}
+            self.close_probe(error)
+            self.finish("failed", f"{self.kind}: {error}")
+            return
+        self.finish("complete")
 
     def stop(self):
         if self.stopped:
             return
         self.stopped = True
-        # Ignore any in-flight result. Only complete pre-terminal samples count.
-        self.pending = {}
         start = time.monotonic_ns()
+        in_flight = self.probe is not None
         self.close_probe()
         if self.trace is not None:
             try:
+                if self.pending is not None:
+                    if in_flight and self.data["observers_closed"]:
+                        self.finish("execution_ended")
+                    else:
+                        self.finish("failed", f"{self.kind}: interrupted or unclosed observer")
+                final = []
+                for pid in sorted(self.outside):
+                    value = lookup(pid)
+                    final.append([pid, value])
+                    if value is None:
+                        del self.outside[pid]
+                self.write(dict(trial=self.trial, final=final, ns=time.monotonic_ns() - self.started))
                 self.trace.close()
                 self.data["trace_closed"] = True
+                self.data["family_clear"] = not self.outside
             except ERRORS as error:
                 self.errors.append(f"trace closure: {error}")
-        for pid in self.outside:
-            try:
-                if identity(pid) is None:
-                    continue
-                self.errors.append("detached or reused process identity still present")
-            except ERRORS as error:
-                self.errors.append(f"detached process observation: {error}")
-            self.data["family_clear"] = False
+            finally:
+                if not self.trace.closed:
+                    self.trace.close()
         self.data["shutdown_ns"] = time.monotonic_ns() - start

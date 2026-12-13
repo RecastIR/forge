@@ -2,6 +2,9 @@
 import copy
 import ctypes
 import gc
+import gzip
+import hashlib
+import json
 import os
 from pathlib import Path
 import signal
@@ -202,12 +205,14 @@ class Retirement(unittest.TestCase):
         self.assertFalse(s.owner.request("kill", signal.SIGKILL))
 
     def test_q16_ambiguous_family(self):
-        table = {1: dict(group=1, parent=0), 42: dict(group=42, parent=1),
-                 43: dict(group=43, parent=1, started="same-second")}
+        table = {1: dict(group=1, parent=0), 42: dict(pid=42, group=42, parent=1, rss_kib=1),
+                 43: dict(pid=43, group=43, parent=1, rss_kib=1, started="same-second")}
         with patch.object(sampling, "identity", return_value=(43, 123, 456)):
-            with self.assertRaisesRegex(ValueError, "ambiguous retained identity"):
-                sampling.process_family(42, table, {43: (43, 123, 455)})
-            self.assertEqual(sampling.process_family(42, table, {}), [table[42]])
+            with self.assertRaisesRegex(ValueError, "ambiguous family identity"):
+                sampling.process_family(42, table, {43: (43, 123, 455)}, dict(rows=[]))
+            attempt = dict(rows=[])
+            sampling.process_family(42, table, {}, attempt)
+            self.assertEqual(attempt["rows"], [table[42]])
 
     def test_q20_q21_receipt_reconstruction(self):
         row = Script(0).run()
@@ -252,6 +257,188 @@ class Retirement(unittest.TestCase):
             self.assertIsNone(api.observe(42))
 
 
+class FamilySampling(unittest.TestCase):
+    """Script the existing cooperative sampler. No process or signal primitive runs."""
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / "processes.jsonl.gz"
+        self.now = 1
+        self.table = "42 1 42 100"
+        self.identity = self.enterContext(patch.object(sampling, "identity", return_value=(43, 123, 456)))
+        self.enterContext(patch.object(sampling.time, "monotonic_ns", lambda: self.now))
+        self.probe = self.enterContext(patch.object(sampling, "Probe")).return_value
+        self.probe.process.returncode = 0
+        self.probe.output.closed = True
+        self.probe.poll.side_effect = lambda: self.table
+        self.s = sampling.Sampler(self.path, {"schema": reader.SCHEMA, "binding": {}})
+        self.s.memory("memory_before")
+        self.s.start(42, 0)
+        self.addCleanup(self.s.stop)
+
+    def discover(self):
+        self.table += "\n43 42 43 20"
+        self.s.tick()
+
+    def finish(self):
+        start = self.now + 1
+        self.now += 3
+        self.s.stop()
+        self.s.stop()
+        self.probe.close.side_effect = None
+        self.probe.process.returncode = 0
+        self.probe.poll.side_effect = lambda: "ok"
+        self.s.memory("memory_after")
+        owner = dict(events=[[0, "acquire", 42], [start, "observe", 0], [start + 1, "release", None]],
+                     primary="exit")
+        replay = reader.Sampling(owner, 42)
+        replay.snapshot(self.s.data, "memory_before")
+        receipt = dict(attempts=self.s.attempts, binding={},
+                       trace_sha256=hashlib.sha256(self.path.read_bytes()).hexdigest())
+        self.assertIs(replay.trace(self.path, receipt), self.s.data["family_clear"])
+        replay.snapshot(self.s.data, "memory_after")
+        self.assertEqual(replay.errors, self.s.errors)
+        self.assertEqual(replay.peak, self.s.data["peak_rss"])
+        self.assertEqual(replay.count, self.s.data["process_samples"])
+        self.assertIs(replay.closed, self.s.data["observers_closed"])
+        with gzip.open(self.path, "rt") as trace:
+            return [json.loads(line) for line in trace][1:]
+
+    def test_c09_c10_failed_first_identity(self):
+        self.identity.side_effect = [PermissionError("unavailable"), (43, 123, 456)]
+        self.discover()
+        self.assertIn(43, self.s.outside, "unresolved observation erased")
+        attempt, final = self.finish()
+        self.assertEqual(attempt["status"], "failed")
+        self.assertEqual(final["final"], [[43, [43, 123, 456]]])
+        self.assertFalse(self.s.data["family_clear"])
+
+    def test_c11_memory_failure(self):
+        self.discover()
+        self.probe.poll.side_effect = TimeoutError("memory")
+        self.s.tick()
+        self.assertIn(43, self.s.outside, "memory failure lost obligation")
+        self.identity.return_value = None
+        attempt, final = self.finish()
+        self.assertEqual(attempt["lookups"], [[43, [43, 123, 456]]], "failed sample lost discovery")
+        self.assertEqual(final["final"], [[43, None]])
+        self.assertTrue(self.s.data["family_clear"])
+        self.assertFalse(self.s.data["resource_measurement_complete"])
+
+    def first_sample(self):
+        for _ in range(3):
+            self.s.tick()
+        self.now += 10_000_000_000
+        self.s.tick()
+
+    def test_c12_abandon_during_memory(self):
+        self.first_sample()
+        self.discover()
+        self.s.tick()
+        _, attempt, final = self.finish()
+        self.assertEqual(attempt["status"], "execution_ended")
+        self.assertIn("swap_usage", attempt["probes"])
+        self.assertEqual(attempt["lookups"], [[43, [43, 123, 456]]], "abandonment lost discovery")
+        self.assertEqual(final["final"], [[43, [43, 123, 456]]])
+        self.assertEqual(self.s.data["process_samples"], 1)
+        self.assertEqual(self.s.data["peak_rss"], dict(rss_kib=100, attempt=1))
+        self.assertTrue(self.s.data["resource_measurement_complete"])
+        self.assertFalse(self.s.data["family_clear"])
+
+    def test_abandon_before_table(self):
+        self.first_sample()
+        _, attempt, final = self.finish()
+        self.assertEqual(attempt["status"], "execution_ended")
+        self.assertIsNone(attempt["ns"])
+        self.assertFalse(attempt["rows"] or attempt["lookups"] or final["final"])
+        self.assertTrue(self.s.data["resource_measurement_complete"])
+
+    def test_abandon_without_samples(self):
+        self.discover()
+        self.identity.side_effect = PermissionError("unavailable")
+        attempt, final = self.finish()
+        self.assertIn("PermissionError", final["final"][0][1])
+        self.assertFalse(self.s.data["family_clear"])
+        self.assertFalse(self.s.data["resource_measurement_complete"])
+
+    def test_failed_probe_then_abandon(self):
+        self.first_sample()
+        self.probe.poll.side_effect = TimeoutError("ps")
+        self.s.tick()
+        self.now += 250_000_000
+        self.s.tick()
+        _, failed, abandoned, _ = self.finish()
+        self.assertEqual((failed["status"], abandoned["status"]), ("failed", "execution_ended"))
+        self.assertFalse(self.s.data["resource_measurement_complete"])
+
+    def test_abandon_shutdown_failure(self):
+        self.first_sample()
+        self.probe.close.side_effect = TimeoutError("still running")
+        self.probe.process.returncode = None
+        _, attempt, _ = self.finish()
+        self.assertFalse(self.s.data["observers_closed"])
+        self.assertEqual(attempt["status"], "failed")
+
+    def test_c06_c07_retained_parent_and_independent_child(self):
+        self.discover()
+        self.s.tick()
+        self.s.tick()
+        self.now += 250_000_000
+        self.table = self.table.replace("43 42", "43 1") + "\n44 43 44 5"
+        self.identity.side_effect = [(43, 123, 456), (44, 123, 789), None, (44, 123, 789), None]
+        self.s.tick()
+        self.s.tick()
+        self.assertIn(44, self.s.outside, "missed child of retained member")
+        self.now += 10_000_000_000
+        self.table = self.table.splitlines()[0] + "\n44 1 44 5"
+        self.s.tick()
+        self.s.tick()
+        self.assertEqual(self.s.outside, {44: (44, 123, 789)})
+        _, second, abandoned, final = self.finish()
+        self.assertEqual(second["rss_kib"], 125)
+        self.assertEqual(abandoned["lookups"][0], [43, None])
+        self.assertEqual(final["final"], [[44, None]])
+        self.assertTrue(self.s.data["family_clear"])
+
+    def test_failed_table_with_outstanding_obligation(self):
+        self.discover()
+        self.s.tick()
+        self.s.tick()
+        self.now += 250_000_000
+        self.s.tick()
+        self.table = "invalid"
+        self.s.tick()
+        self.identity.return_value = None
+        _, failed, final = self.finish()
+        self.assertEqual(failed["status"], "failed")
+        self.assertEqual(final["final"], [[43, None]])
+        self.assertTrue(self.s.data["family_clear"])
+        self.assertFalse(self.s.data["resource_measurement_complete"])
+
+    def test_missing_table_row_then_ambiguity(self):
+        self.discover()
+        self.s.tick()
+        self.s.tick()
+        self.now += 250_000_000
+        self.table = self.table.splitlines()[0]
+        self.identity.return_value = (43, 123, 457)
+        self.s.tick()
+        self.s.tick()
+        self.assertEqual(self.s.outside, {43: (43, 123, 456)})
+        self.finish()
+        self.assertFalse(self.s.data["family_clear"])
+
+    def test_multiple_siblings_and_early_absence(self):
+        self.table += "\n44 42 44 5"
+        self.identity.side_effect = [PermissionError("first"), None, None]
+        self.discover()
+        self.assertEqual(self.s.outside, {43: None})
+        attempt, final = self.finish()
+        self.assertEqual(attempt["lookups"][1], [44, None])
+        self.assertEqual(final["final"], [[43, None]])
+        self.assertTrue(self.s.data["family_clear"])
+
+
 @unittest.skipUnless(sys.platform == "darwin" and os.uname().machine == "arm64", "native Darwin control")
 class Native(unittest.TestCase):
     def setUp(self):
@@ -262,7 +449,7 @@ class Native(unittest.TestCase):
     def launch(self, program, callback=None, ops=None):
         with live.Stops() as stops, (self.folder / "log").open("wb") as stream:
             owner = live.TrialOwner(stops, ops)
-            sampler = sampling.Sampler(self.folder / f"trace-{time.monotonic_ns()}.gz")
+            sampler = sampling.Sampler(self.folder / f"trace-{time.monotonic_ns()}.gz", dict(schema=reader.SCHEMA, binding={}))
             sampler.memory("memory_before")
             tick = sampler.tick
             if callback:
@@ -279,6 +466,30 @@ class Native(unittest.TestCase):
                 os.waitpid(owner.pid, os.WNOHANG)
             self.assertIs(owner.retire(), row)
             return row, sampler
+
+    def test_native_detached_child(self):
+        row, sampler = self.launch("""
+import os, time
+from pathlib import Path
+pid = os.fork()
+if not pid:
+    os.setsid()
+    Path("detached").write_text(str(os.getpid()))
+    time.sleep(.65)
+    os._exit(0)
+os.waitpid(pid, 0)
+time.sleep(.35)
+""")
+        pid = int((self.folder / "detached").read_text())
+        self.assertEqual(reader.replay(row).code, 0)
+        with gzip.open(sampler.path, "rt") as trace:
+            records = [json.loads(line) for line in trace]
+        observations = [v for item in records for p, v in item.get("lookups", item.get("final", [])) if p == pid]
+        self.assertGreaterEqual(len(observations), 2)
+        self.assertEqual(observations[0][0], pid)
+        self.assertEqual(observations[:-1], [observations[0]] * (len(observations) - 1))
+        self.assertIsNone(observations[-1])
+        self.assertTrue(sampler.data["family_clear"])
 
     def test_natural_and_resources(self):
         for code in (0, 7):
@@ -369,7 +580,8 @@ time.sleep(12)
         print("12 native repetitions, descriptors / deferred Popen", before, counts())
 
     def test_q15_failed_shutdown(self):
-        sample = sampling.Sampler(self.folder / "unused")
+        sample = sampling.Sampler(self.folder / "unused", {})
+        sample.record = {"error": None}
         with patch.object(sample, "probe") as probe:
             probe.close.side_effect = subprocess.TimeoutExpired("ps", 4)
             sample.stop()

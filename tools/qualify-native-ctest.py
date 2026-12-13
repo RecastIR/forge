@@ -166,7 +166,8 @@ def trial_command(build, evidence, workers):
 
 
 def run_ctest(build, evidence, key, stops, profile=False):
-    sampler = Sampler(evidence / "processes.jsonl.gz")
+    trace = evidence / "processes.jsonl.gz"
+    sampler = Sampler(trace, dict(schema=verifier.SCHEMA, binding=key))
     sampler.memory("memory_before")
     env = os.environ | {"CTEST_PARALLEL_LEVEL": str(key["workers"]), "FORGE_TEST_PROVISIONING": "1"}
     env.update(FORGE_TEST_RUN_ID=key["run"], FORGE_MEMORY_EVENT_CONFIGURATION=build.name,
@@ -183,7 +184,8 @@ def run_ctest(build, evidence, key, stops, profile=False):
             row = owner.run(key["command"], env, log, ROOT, sampler)
     finally:
         sampler.stop()
-    receipt = dict(schema=verifier.SCHEMA, binding=key, owner=row)
+    receipt = dict(schema=verifier.SCHEMA, binding=key, owner=row, attempts=sampler.attempts,
+                   trace_sha256=digest(trace) if sampler.data["trace_closed"] else None)
     write_json(evidence / "retirement.json", receipt)
     outcome = verifier.replay(row)
     sampler.memory("memory_after")
@@ -191,7 +193,12 @@ def run_ctest(build, evidence, key, stops, profile=False):
                      ctest_exit=outcome.code, timed_out=row["primary"] == "timeout",
                      guest="unconfirmed", disposition="partial")
     write_json(evidence / "resources.json", resources)
-    return resources, receipt
+
+
+def assessment(trial, key):
+    receipt = read_json(trial / "retirement.json")
+    resources = read_json(trial / "resources.json")
+    return resources, receipt, verifier.validate_resources(trial, resources, receipt, key)
 
 
 def trial_dir(evidence, round_id, workers):
@@ -242,13 +249,13 @@ def measure_one(build, evidence, plan, round_id, workers, stops, profile):
     for log in logs.glob("Last*.log"):
         log.unlink()
 
-    resources, receipt = run_ctest(build, trial, key, stops, profile)
-    outcome = verifier.validate_resources(resources, receipt, key)
-    if outcome.pid is None and resources["observers_closed"]:
+    run_ctest(build, trial, key, stops, profile)
+    resources, receipt, result = assessment(trial, key)
+    outcome = result.owner
+    if outcome.pid is None and result.observers_closed:
         claim.release()
         raise RuntimeError(f"Trial did not start. See {trial / 'retirement.json'}")
-    if (not outcome.retired or not resources["family_clear"] or not resources["observers_closed"]
-            or not resources["trace_closed"]):
+    if not result.safe:
         raise RuntimeError(f"Unconfirmed trial retirement. Preserve {build} and {trial}")
     claim.verify()
     resources["guest"] = "marker_absent"
@@ -256,6 +263,9 @@ def measure_one(build, evidence, plan, round_id, workers, stops, profile):
     claim.verify()
     resources["disposition"] = "settled"
     write_json(trial / "resources.json", resources)
+    settled, _, checked = assessment(trial, key)
+    if not checked.safe or settled["disposition"] != "settled":
+        raise RuntimeError("unconfirmed settled trial")
     claim.release()
     print(f"{build.name} round {round_id} at {workers}: {resources['seconds']}s, "
           f"primary {receipt['owner']['primary']}, CTest exit {outcome.code}, "
@@ -288,19 +298,20 @@ def read_json(path):
 
 
 def read_trial(trial, commands, preset, key):
-    data = {"errors": [], "complete": False, "clean": False}
+    data = {"errors": [], "complete": False, "clean": False, "safe": False}
     try:
-        receipt = read_json(trial / "retirement.json")
-        resources = read_json(trial / "resources.json")
-        outcome = verifier.validate_resources(resources, receipt, key)
-        data.update(resources=resources, primary=receipt["owner"]["primary"], retired=outcome.retired)
+        resources, receipt, result = assessment(trial, key)
+        outcome = result.owner
+        data.update(resources=resources, complete=result.complete, primary=receipt["owner"]["primary"],
+                    retired=outcome.retired)
         if resources["disposition"] != "settled":
-            if any((trial / name).exists() for name in ("fixtures.json", "build-identity.json", "behavior.json")):
+            if any(trial.glob("Last*.log")) or any((trial / name).exists() for name in
+                    ("fixtures.json", "build-identity.json", "behavior.json", "sanitizer.log")):
                 raise ValueError("partial trial claims final artifacts")
             return data
         data["clean"] = (outcome.retired and not outcome.cancelled and not outcome.forced
                          and receipt["owner"]["execution_ns"] <= 1500 * 1_000_000_000)
-        data["complete"] = verifier.samples(trial, resources, receipt["owner"]["execution_ns"], outcome.pid)
+        data["safe"] = result.safe
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as error:
         data["errors"].append(f"trial evidence: {error}")
         return data
@@ -358,7 +369,8 @@ def summarize_trial(data, baseline, inventory, identity, round_id, workers):
     if "junit_error" in observed:
         errors.append(observed["junit_error"])
     return {
-        "primary": data.get("primary"), "retired": data.get("retired"),
+        "primary": data.get("primary"), "retired": data.get("retired"), "safe": data["safe"],
+        "family_clear": resources.get("family_clear"),
         "round": round_id, "workers": workers, "seconds": resources.get("seconds"),
         "peak_rss_kib": resources.get("peak_rss", {}).get("rss_kib"),
         "ctest_exit": resources.get("ctest_exit"), "timed_out": resources.get("timed_out"),
@@ -372,8 +384,8 @@ def summarize_trial(data, baseline, inventory, identity, round_id, workers):
 
 
 def trial_passed(row):
-    return (row["retired"] is True and row["primary"] == "exit" and row["ctest_exit"] == 0 and not row["timed_out"] and not row["tests_failed"]
-            and row["seconds"] is not None and not row["evidence_errors"]
+    return (row["safe"] and row["retired"] is True and row["primary"] == "exit" and row["ctest_exit"] == 0
+            and not row["timed_out"] and not row["tests_failed"] and row["seconds"] is not None and not row["evidence_errors"]
             and row["resource_measurement_complete"] and all(row["checks"].values()))
 
 
@@ -401,11 +413,13 @@ def compare_locked(evidence, plan):
     for round_id, order in enumerate(plan["rounds"], 1):
         for workers in order:
             trial = read(round_id, workers)
-            rows.append(summarize_trial(trial, baseline, inventory, identity, round_id, workers))
+            summary = summarize_trial(trial, baseline, inventory, identity, round_id, workers)
+            key = binding(plan, trial_dir(evidence, round_id, workers), round_id, workers)
+            rows.append(dict(summary, binding=key))
 
     serial = {row["round"]: row for row in rows if row["workers"] == 1}
-    baseline_passed = (all(row.get("retired") is True for row in rows)
-                       and all(trial_passed(row) for row in serial.values()))
+    safe = all(row["safe"] for row in rows)
+    baseline_passed = safe and all(trial_passed(row) for row in serial.values())
     levels = []
     for workers in sorted(set(plan["rounds"][0])):
         group = [row for row in rows if row["workers"] == workers]
@@ -420,7 +434,8 @@ def compare_locked(evidence, plan):
         })
     reject_publication(evidence / "comparison.json")
     write_json(evidence / "comparison.json", dict(schema=verifier.SCHEMA, preset=plan["preset"], runs=rows, levels=levels))
-    ready("comparison")
+    if safe:
+        ready("comparison")
     for level in levels:
         print(f"{plan['preset']} workers={level['workers']} qualified={level['qualified']} "
               f"median_seconds={level['median_seconds']}")
