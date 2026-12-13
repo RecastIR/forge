@@ -110,7 +110,7 @@ func TestPinnedBuildRetainsObservableSourceIdentity(t *testing.T) {
 		t.Fatalf("producer build test requires %s", goVersion)
 	}
 	directory := t.TempDir()
-	source := "package main\nvar builtSourceDigest, builtRevision, builtTree string\nfunc main() { println(builtSourceDigest, builtRevision, builtTree) }\n"
+	source := "package main\nvar builtSourceDigest, builtRevision, builtTree, builtSchemas string\nfunc main() { println(builtSourceDigest, builtRevision, builtTree, builtSchemas) }\n"
 	if err := os.WriteFile(filepath.Join(directory, "main.go"), []byte(source), 0o600); err != nil {
 		t.Fatal(err)
 	}

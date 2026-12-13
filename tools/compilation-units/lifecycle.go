@@ -29,6 +29,12 @@ func expectedExperiments() []experiment {
 }
 
 func (c *capture) beginExperiment(id string) error {
+	if err := c.ctx.Err(); err != nil {
+		return err
+	}
+	if c.unsafeReason != "" {
+		return fmt.Errorf("%s", c.unsafeReason)
+	}
 	if c.active != "" {
 		return fmt.Errorf("experiment %s is already running", c.active)
 	}
@@ -64,7 +70,10 @@ func (c *capture) experiment(id string, execute func() error) error {
 	if err := c.beginExperiment(id); err != nil {
 		return err
 	}
-	if err := execute(); err != nil {
+	if err := execute(); err != nil || c.ctx.Err() != nil {
+		if err == nil {
+			err = c.ctx.Err()
+		}
 		state := "failed"
 		if c.ctx.Err() != nil {
 			state = "interrupted"

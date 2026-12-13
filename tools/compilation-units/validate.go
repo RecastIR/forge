@@ -81,19 +81,17 @@ func verifyCapture(root, captureDir string) (validationResult, error) {
 	if err := json.Unmarshal(raw, &header); err != nil {
 		return result, err
 	}
-	if header.Schema != "forge-build1-native-mechanism-v3" {
+	if header.Schema != receiptSchema {
 		return verifyHistoricalCapture(captureDir, raw, result)
 	}
 	var report receipt
-	decoder := json.NewDecoder(bytes.NewReader(raw))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&report); err != nil {
+	if err := decodeCurrent(raw, &report); err != nil {
 		return result, err
+	}
+	if report.Configuration["command_timeout_seconds"] != "20" || report.Configuration["retirement_budget_ms"] != "1000" {
+		return result, fmt.Errorf("unexpected execution budgets")
 	}
 	if err := validateInventory(report); err != nil {
-		return result, err
-	}
-	if err := validateRetainedFiles(captureDir, report); err != nil {
 		return result, err
 	}
 	if err := validateInputSnapshots(captureDir, report); err != nil {
@@ -106,6 +104,22 @@ func verifyCapture(root, captureDir string) (validationResult, error) {
 	}
 	commands, err := validateCommandRecords(captureDir, report)
 	if err != nil {
+		return result, err
+	}
+	if report.Provenance != nil {
+		p := report.Provenance
+		tool := report.Tools["orchestrator"]
+		revision, ok := commands["repository-revision"]
+		if !ok || !revision.Passed || tool.SHA256 != p.Executable.SHA256 || tool.Size != p.Executable.Size || tool.Version != goVersion ||
+			p.BuildSettings["GOOS"] != report.Host["system"] || p.BuildSettings["GOARCH"] != report.Host["machine"] || report.Host["go"] != goVersion {
+			return result, fmt.Errorf("capture does not match its executing producer")
+		}
+		data, err := readRetained(captureDir, revision.Stdout)
+		if err != nil || strings.TrimSpace(string(data)) != p.Revision {
+			return result, fmt.Errorf("running checkout differs from producer revision")
+		}
+	}
+	if err := validateRetainedFiles(captureDir, report); err != nil {
 		return result, err
 	}
 	if err := validateCompletedExperiments(captureDir, report, commands); err != nil {
@@ -315,7 +329,8 @@ func commandRejection(label string) string {
 }
 
 func processOutcome(row command, stderr []byte) bool {
-	if row.ReturnCode == nil || row.TimedOut || row.ValidationError != "" || row.Cleanup.Presence != "absent" || row.Cleanup.ProbeError != "" || row.Cleanup.StopRequested {
+	clean, err := replayOwnership(row)
+	if err != nil || !clean || row.Streams != "retained" || row.StreamError != "" || row.ReturnCode == nil || row.TimedOut || row.ValidationError != "" {
 		return false
 	}
 	rejection := commandRejection(row.Label)
@@ -347,7 +362,7 @@ func validateCommandRecords(directory string, report receipt) (map[string]comman
 		}
 		known[retained] = artifact{Path: retained, SHA256: hash, Size: info.Size()}
 	}
-	for _, row := range report.Commands {
+	for index, row := range report.Commands {
 		if _, exists := rows[row.Label]; exists || row.Label == "" {
 			return nil, fmt.Errorf("duplicate or empty command label %q", row.Label)
 		}
@@ -368,22 +383,28 @@ func validateCommandRecords(directory string, report receipt) (map[string]comman
 		if row.Expectation != expectation {
 			return nil, fmt.Errorf("command %s changes the reviewed outcome contract", row.Label)
 		}
-		if row.State == "running" || (row.State == "interrupted" && row.Stdout.Path == "") {
-			if row.Passed || experiment.Status == "passed" || report.Status == "passed" {
-				return nil, fmt.Errorf("unfinished command %s is counted as successful", row.Label)
+		if _, err := replayOwnership(row); err != nil {
+			return nil, err
+		}
+		if !row.Passed && (index != len(report.Commands)-1 || experiment.Status == "passed" || report.Status == "passed" || experiment.Status == "blocked") {
+			return nil, fmt.Errorf("continued after unsuccessful command %s", row.Label)
+		}
+		if row.Streams != "retained" && len(report.RetainedFiles) != 0 {
+			return nil, fmt.Errorf("unfinished output has a final inventory")
+		}
+		stderr, err := validateStreams(directory, row, report.RetainedFiles)
+		if err != nil {
+			return nil, err
+		}
+		if row.State == "running" {
+			if row.Passed || row.Streams != "pending" || row.Owner.PID != 0 || report.Status != "running" {
+				return nil, fmt.Errorf("contradictory running record")
 			}
 			rows[row.Label] = row
 			continue
 		}
-		if row.Stdout.Path != row.Label+".stdout" || row.Stderr.Path != row.Label+".stderr" {
-			return nil, fmt.Errorf("command %s raw observations are misattributed", row.Label)
-		}
-		if _, err := readRetained(directory, row.Stdout); err != nil {
-			return nil, err
-		}
-		stderr, err := readRetained(directory, row.Stderr)
-		if err != nil {
-			return nil, err
+		if !row.Passed && row.ValidationError == "" {
+			return nil, fmt.Errorf("missing command failure reason")
 		}
 		passed := processOutcome(row, stderr)
 		if row.Passed && !passed || row.State == "passed" && !row.Passed || row.Passed && row.State != "passed" {
@@ -431,8 +452,33 @@ func verifyHistoricalCapture(directory string, raw []byte, result validationResu
 		"a22c89742c5ff4dfa59e04b7d68b3e3292f1ea7e22737060e98cc5fdfd28d4c3": true,
 		"f33765d9f19977ed2fe3063f5d84c186eb7727449928e1e7583d1dd091e89455": true,
 	}
-	if !allowed[hex.EncodeToString(digest[:])] {
-		return result, fmt.Errorf("unsupported or modified historical producer receipt; native v3 evidence is required")
+	// Exact historical v3/v1 and v4/v2 receipt bytes bind the original
+	// manifest, executable and streams. Read only the disposition and
+	// inventory. Older traces cannot establish v5 terminal consistency.
+	key := hex.EncodeToString(digest[:])
+	switch key {
+	case "8f440ea805d4360093cc9945ebb334a343193510de6161d03f9f395bd3b62e54",
+		"e7af081a5e2bcbd5adfb48552563437ee458308ee27bce0e5d59bfd515d66604",
+		"13da0b78bc99f4d22c754967c58230cb680160610460ad1292c951746193e27a",
+		"fcf6b9798b75fd483c79de4d02e0ff64d0df5641e582614521c137eed85d9851",
+		"d37b3a862e6909621d46c252defd622d6f6678908b27f6f9d74994938c23121e":
+		var legacy struct {
+			Schema        string            `json:"schema"`
+			Status        string            `json:"status"`
+			RetainedFiles map[string]string `json:"retained_files"`
+		}
+		if err := json.Unmarshal(raw, &legacy); err != nil {
+			return result, err
+		}
+		if err := validateRetainedFiles(directory, receipt{Status: legacy.Status, RetainedFiles: legacy.RetainedFiles}); err != nil {
+			return result, err
+		}
+		result.Status = legacy.Status
+		result.Limitations = append(result.Limitations, "Pinned historical "+legacy.Schema+" evidence only. No v5 retirement qualification.")
+		return result, nil
+	}
+	if !allowed[key] {
+		return result, fmt.Errorf("unsupported or modified historical producer receipt; native v5 evidence is required")
 	}
 	var historical struct {
 		Status        string            `json:"status"`

@@ -34,9 +34,18 @@ classification. Only native macOS ARM64 execution can qualify the mechanism
 obligations. Exit 0 from offline replay requires the full native inventory;
 valid unqualified evidence exits 2, while contradictions/errors exit 1.
 
-Receipt schema `forge-build1-native-mechanism-v3` predeclares every experiment
-and preserves failure/interrupt states, raw command streams, process cleanup,
-source and tool identities, exact input/output hashes, inspection records and
-both configuration outcomes. Historical v1/v2 attempts are retained unchanged
-and can never become native success. No downloaded tool or older-toolchain
-substitute is hidden inside this runner.
+[BUILD.1-V.1a](../../docs/research/compilation-units/retirement-f1/README.md)
+couples `forge-build1-native-mechanism-v5` capture and preparation receipts
+to `forge-build1-runner-build-v3`. One owner reserves the child through
+group settlement, seals signaling before its single consuming wait and
+checks absence. The first terminal status remains authoritative even when
+observed during cleanup. Conflict, disappearance, unexpected descendants
+and uncertain retirement all defeat command acceptance. On unconfirmed
+retirement keep the partial files and stop the campaign.
+
+Use ordinary SIGCHLD handling, exclusive wait authority and helpers that
+stay in the new group. Darwin ARM64 depends on the tested kernel ABI.
+Linux controls require a complete local procfs view. Published historical
+v1–v4 evidence is pinned and read-only. See the [offline review steps](../../docs/research/compilation-units/retirement-f1/reproduction.md).
+The ownership model and F1 correction are accepted. Native mechanisms
+remain unqualified.

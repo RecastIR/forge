@@ -1,0 +1,240 @@
+{
+  "controls": {
+    "forget-authority": {
+      "binary_sha256": "4d89c6e94653852220c58c6786e5035a56b4a6b7ea1165948bbd034b3f30d915",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/forget-authority",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C04-authority-settle samples=3 stops=0 waits=1 probes=1 conflicts= retired=true streams=retained",
+      "expected_diagnostic": "terminal conflict evidence:",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C04-authority-settle\n    terminal_test.go:130: terminal-boundary=C04-authority-settle samples=3 stops=0 waits=1 probes=1 conflicts= retired=true streams=retained\n    terminal_test.go:131: trace sample primary=timeout streams=retained passed=false {\"pid\":67746,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67746]},{\"operation\":\"authority\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"recheck\",\"members\":[67746]},{\"operation\":\"settle\",\"exit\":{\"code\":7,\"signal\":0},\"members\":[67746]},{\"operation\":\"seal\"},{\"operation\":\"reap\",\"exit\":{\"code\":7,\"signal\":0}},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":true,\"retirement_ns\":4584875}\n    terminal_test.go:150: terminal conflict evidence: got \"\" want \"settle=changed,reap=changed\"\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C04-authority-settle (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/forget-authority",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C04-authority-settle$"
+      ]
+    },
+    "intact": {
+      "binary_sha256": "b98cc06bfbe074a230fd6281616ccaa0c12243cee8c236a277235d215db022e1",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/intact",
+        "."
+      ],
+      "exit": 0,
+      "expected_boundary": "terminal-boundary=C04-authority-settle samples=3 stops=0 waits=1 probes=1 conflicts=settle=changed,reap=changed retired=false streams=partial",
+      "expected_diagnostic": "",
+      "expected_exit": 0,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C04-authority-settle\n    terminal_test.go:130: terminal-boundary=C04-authority-settle samples=3 stops=0 waits=1 probes=1 conflicts=settle=changed,reap=changed retired=false streams=partial\n    terminal_test.go:131: trace sample primary=timeout streams=partial passed=false {\"pid\":67735,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67735]},{\"operation\":\"authority\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"recheck\",\"members\":[67735]},{\"terminal_conflict\":\"changed\",\"operation\":\"settle\",\"exit\":{\"code\":7,\"signal\":0},\"error\":\"terminal status changed\"},{\"operation\":\"seal\"},{\"terminal_conflict\":\"changed\",\"operation\":\"reap\",\"exit\":{\"code\":7,\"signal\":0},\"error\":\"terminal status changed\"},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":false,\"retirement_ns\":4522334}\n--- PASS: TestTerminalOwner (0.02s)\n    --- PASS: TestTerminalOwner/C04-authority-settle (0.02s)\nPASS\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/intact",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C04-authority-settle$"
+      ]
+    },
+    "missing-poll-evidence": {
+      "binary_sha256": "540fc88e29c29020bc931b124a9a6b5cf80ce407d18ad08178adfe508b9ddef8",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/missing-poll-evidence",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C10-compressed samples=6 stops=1 waits=1 probes=1 conflicts= retired=true streams=retained",
+      "expected_diagnostic": "missing or repeated intermediate evidence",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C10-compressed\n    terminal_test.go:130: terminal-boundary=C10-compressed samples=6 stops=1 waits=1 probes=1 conflicts= retired=true streams=retained\n    terminal_test.go:131: trace sample primary=timeout streams=retained passed=false {\"pid\":67790,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67790]},{\"operation\":\"authority\"},{\"operation\":\"kill\"},{\"operation\":\"additional\",\"members\":[67790,67791]},{\"operation\":\"settle\",\"exit\":{\"code\":-1,\"signal\":9},\"members\":[67790]},{\"operation\":\"seal\"},{\"operation\":\"reap\",\"exit\":{\"code\":-1,\"signal\":9}},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":true,\"retirement_ns\":6828583}\n    terminal_test.go:146: missing or repeated intermediate evidence\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C10-compressed (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/missing-poll-evidence",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C10-compressed$"
+      ]
+    },
+    "publish-conflict": {
+      "binary_sha256": "cde52fea501271bc6a0b5c2fefdcd4b45e760d785fd8587ccc96b304267cae1f",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/publish-conflict",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C14-stream samples=2 stops=0 waits=1 probes=1 conflicts=settle=changed retired=false streams=retained",
+      "expected_diagnostic": "published contradictory streams",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C14-stream\n    terminal_test.go:130: terminal-boundary=C14-stream samples=2 stops=0 waits=1 probes=1 conflicts=settle=changed retired=false streams=retained\n    terminal_test.go:131: trace sample primary=exited streams=retained passed=false {\"pid\":67826,\"primary\":\"exited\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"members\",\"members\":[67826]},{\"terminal_conflict\":\"changed\",\"operation\":\"settle\",\"exit\":{\"code\":7,\"signal\":0},\"error\":\"terminal status changed\"},{\"operation\":\"seal\"},{\"operation\":\"reap\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":false,\"retirement_ns\":6651375}\n    terminal_test.go:164: published contradictory streams\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C14-stream (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/publish-conflict",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C14-stream$"
+      ]
+    },
+    "replay-bypass": {
+      "binary_sha256": "37ec258fbae67cda4e3be02481989edec7f05b1542f7c446558fc4c20fb265ba",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/replay-bypass",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "replay-boundary=C04-hidden eligible=false error=\u003cnil\u003e",
+      "expected_diagnostic": "terminal replay decision:",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalReplay\n=== RUN   TestTerminalReplay/C04-hidden\n    terminal_test.go:301: replay-boundary=C04-hidden eligible=false error=\u003cnil\u003e\n    terminal_test.go:303: terminal replay decision: false \u003cnil\u003e\n--- FAIL: TestTerminalReplay (0.00s)\n    --- FAIL: TestTerminalReplay/C04-hidden (0.00s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/replay-bypass",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalReplay$/^C04-hidden$"
+      ]
+    },
+    "unchecked-poll": {
+      "binary_sha256": "5f6d77ec998eb1758ce768316eae21889fc2e843704972535e3d3cd492058e4a",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unchecked-poll",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C10-intermediate samples=5 stops=1 waits=1 probes=1 conflicts=reap=changed retired=false streams=partial",
+      "expected_diagnostic": "terminal conflict evidence:",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C10-intermediate\n    terminal_test.go:130: terminal-boundary=C10-intermediate samples=5 stops=1 waits=1 probes=1 conflicts=reap=changed retired=false streams=partial\n    terminal_test.go:131: trace sample primary=timeout streams=partial passed=false {\"pid\":67779,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67779]},{\"operation\":\"authority\"},{\"operation\":\"kill\"},{\"operation\":\"settlement_poll\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"additional\",\"members\":[67779,67780]},{\"operation\":\"settle\",\"exit\":{\"code\":7,\"signal\":0},\"members\":[67779]},{\"operation\":\"seal\"},{\"terminal_conflict\":\"changed\",\"operation\":\"reap\",\"exit\":{\"code\":7,\"signal\":0},\"error\":\"terminal status changed\"},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":false,\"retirement_ns\":4591708}\n    terminal_test.go:150: terminal conflict evidence: got \"reap=changed\" want \"settle=changed,reap=changed\"\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C10-intermediate (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unchecked-poll",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C10-intermediate$"
+      ]
+    },
+    "unchecked-reap": {
+      "binary_sha256": "8688e108e486399ca7bfd4d8e192ba1be29e9f10b0f9b74746c63205aabb5128",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unchecked-reap",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C06-settle-wait samples=3 stops=1 waits=1 probes=1 conflicts= retired=true streams=retained",
+      "expected_diagnostic": "terminal conflict evidence:",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C06-settle-wait\n    terminal_test.go:130: terminal-boundary=C06-settle-wait samples=3 stops=1 waits=1 probes=1 conflicts= retired=true streams=retained\n    terminal_test.go:131: trace sample primary=timeout streams=retained passed=false {\"pid\":67768,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67768]},{\"operation\":\"authority\"},{\"operation\":\"kill\"},{\"operation\":\"settle\",\"exit\":{\"code\":0,\"signal\":0},\"members\":[67768]},{\"operation\":\"seal\"},{\"operation\":\"reap\",\"exit\":{\"code\":7,\"signal\":0}},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":true,\"retirement_ns\":4575917}\n    terminal_test.go:150: terminal conflict evidence: got \"\" want \"reap=changed\"\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C06-settle-wait (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unchecked-reap",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C06-settle-wait$"
+      ]
+    },
+    "unchecked-settlement": {
+      "binary_sha256": "059d65e57d7339ef1491ab361017a928e03a391b9b1a183dafe93532a63cfe42",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unchecked-settlement",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C04-authority-settle samples=3 stops=0 waits=1 probes=1 conflicts=reap=changed retired=false streams=partial",
+      "expected_diagnostic": "terminal conflict evidence:",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C04-authority-settle\n    terminal_test.go:130: terminal-boundary=C04-authority-settle samples=3 stops=0 waits=1 probes=1 conflicts=reap=changed retired=false streams=partial\n    terminal_test.go:131: trace sample primary=timeout streams=partial passed=false {\"pid\":67757,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67757]},{\"operation\":\"authority\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"recheck\",\"members\":[67757]},{\"operation\":\"settle\",\"exit\":{\"code\":7,\"signal\":0},\"members\":[67757]},{\"operation\":\"seal\"},{\"terminal_conflict\":\"changed\",\"operation\":\"reap\",\"exit\":{\"code\":7,\"signal\":0},\"error\":\"terminal status changed\"},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":false,\"retirement_ns\":4586625}\n    terminal_test.go:150: terminal conflict evidence: got \"reap=changed\" want \"settle=changed,reap=changed\"\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C04-authority-settle (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unchecked-settlement",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C04-authority-settle$"
+      ]
+    },
+    "unlatched-failure": {
+      "binary_sha256": "842542e746065969bb406376a09885ef6ae96e22bda5baf198a92f08c9e32991",
+      "build": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-overlay",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/overlay.json",
+        "-o",
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unlatched-failure",
+        "."
+      ],
+      "exit": 1,
+      "expected_boundary": "terminal-boundary=C11-latched samples=3 stops=0 waits=1 probes=1 conflicts=settle=changed retired=true streams=retained",
+      "expected_diagnostic": "retirement failure not latched",
+      "expected_exit": 1,
+      "output": "=== RUN   TestTerminalOwner\n=== RUN   TestTerminalOwner/C11-latched\n    terminal_test.go:130: terminal-boundary=C11-latched samples=3 stops=0 waits=1 probes=1 conflicts=settle=changed retired=true streams=retained\n    terminal_test.go:131: trace sample primary=timeout streams=retained passed=false {\"pid\":67803,\"primary\":\"timeout\",\"cancelled\":false,\"steps\":[{\"operation\":\"acquire\"},{\"operation\":\"observe\"},{\"operation\":\"members\",\"members\":[67803]},{\"operation\":\"authority\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"recheck\",\"members\":[67803]},{\"terminal_conflict\":\"changed\",\"operation\":\"settle\",\"exit\":{\"code\":7,\"signal\":0},\"error\":\"terminal status changed\"},{\"operation\":\"seal\"},{\"operation\":\"reap\",\"exit\":{\"code\":0,\"signal\":0}},{\"operation\":\"absent\"},{\"operation\":\"release\"}],\"retired\":true,\"retirement_ns\":4597209}\n    terminal_test.go:153: retirement failure not latched\n--- FAIL: TestTerminalOwner (0.02s)\n    --- FAIL: TestTerminalOwner/C11-latched (0.02s)\nFAIL\n",
+      "run": [
+        "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/build/tmp/terminal-overlays-3198841562/unlatched-failure",
+        "-test.v",
+        "-test.timeout=15s",
+        "-test.run",
+        "^TestTerminalOwner$/^C11-latched$"
+      ]
+    }
+  },
+  "directory": "/Users/timofeivoronov/.codex/worktrees/build-1v-1/forge/tools/compilation-units",
+  "go": "go version go1.27.4 darwin/arm64"
+}
