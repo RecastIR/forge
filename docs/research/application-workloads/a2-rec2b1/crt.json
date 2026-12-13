@@ -1,0 +1,60 @@
+{
+  "dev": {
+    "archive": "27af7b0dc7e8992ec58c7de155d787b6a5031d2c4df18f7724e425e1d5b96984",
+    "artifact": 16679198058,
+    "attempt": 1,
+    "binary": "a31c5507bca9450a6e7a66727416b3b4c26c0b1c4abd7993f9da0588448baec6",
+    "checked_faults": 4,
+    "comparison": "fd0e6d70aa84b7bdde3421d23bba7599485d717a8b311d68d925b1b1d4b57d64",
+    "corpus": "0e9fc9a88f8bdb3693a9d5dc57e88db7625a2e7c9b04f3c3648b0b7650e4d779",
+    "driver": "18d1ca328daca857444efba76900e1c92c862bc4ebe40041fcd4aec120e2459b",
+    "exact_returns": 4120,
+    "groups": {
+      "explicit-c": 2058,
+      "inaccessible-left": 1,
+      "inaccessible-right": 1,
+      "mismatch-before-guard": 1,
+      "null-both": 1,
+      "null-left": 1,
+      "null-right": 1,
+      "startup": 2058,
+      "unterminated-left": 1,
+      "unterminated-right": 1
+    },
+    "observations": "2f93b0606664f6f3650152d56a7350c0686760b4ca3a586d41ba1b876dd6e530",
+    "producer": "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27",
+    "run": 49121648299,
+    "runtime": "f2cdb7954df11eec804608efc03858fc707c3f9fd85c20ce8a05d18eb0666fae",
+    "schema": "forge.stricmp.native.v1",
+    "verifier": "789905ba4342f66974c6b938ea77ccff57a8e1c7416560774a622e74e8dfe36f"
+  },
+  "sanitize": {
+    "archive": "27af7b0dc7e8992ec58c7de155d787b6a5031d2c4df18f7724e425e1d5b96984",
+    "artifact": 16679198058,
+    "attempt": 1,
+    "binary": "98653c1e85ea3a1bbd9efd8fc9c25bf351a0f24edc31d0830837632339a484d5",
+    "checked_faults": 4,
+    "comparison": "fd0e6d70aa84b7bdde3421d23bba7599485d717a8b311d68d925b1b1d4b57d64",
+    "corpus": "0e9fc9a88f8bdb3693a9d5dc57e88db7625a2e7c9b04f3c3648b0b7650e4d779",
+    "driver": "18d1ca328daca857444efba76900e1c92c862bc4ebe40041fcd4aec120e2459b",
+    "exact_returns": 4120,
+    "groups": {
+      "explicit-c": 2058,
+      "inaccessible-left": 1,
+      "inaccessible-right": 1,
+      "mismatch-before-guard": 1,
+      "null-both": 1,
+      "null-left": 1,
+      "null-right": 1,
+      "startup": 2058,
+      "unterminated-left": 1,
+      "unterminated-right": 1
+    },
+    "observations": "2f93b0606664f6f3650152d56a7350c0686760b4ca3a586d41ba1b876dd6e530",
+    "producer": "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27",
+    "run": 49121648299,
+    "runtime": "7d328115a98c8abd1c742f6aefabef2ef60bad932b2f9723d590f26b77907383",
+    "schema": "forge.stricmp.native.v1",
+    "verifier": "789905ba4342f66974c6b938ea77ccff57a8e1c7416560774a622e74e8dfe36f"
+  }
+}
