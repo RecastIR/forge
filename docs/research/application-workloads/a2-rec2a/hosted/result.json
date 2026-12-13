@@ -1,0 +1,440 @@
+{
+  "artifacts": 30,
+  "base": "02fd39b6a05bc034179c6054aa9e26334de2f6ac",
+  "candidate": "c09ad8aa238974145aa67b28e3dfc98c884789d2",
+  "gate_inputs": 13,
+  "native": {
+    "dev": {
+      "commands": 2,
+      "fixture_seconds": 13.6238,
+      "inter_group_gap_seconds": 21.567413459,
+      "owner_span_seconds": 74.521211542,
+      "retirement_comparisons": {
+        "windows": 40,
+        "wine": 40
+      },
+      "retirement_records": 36,
+      "seconds": {
+        "combined": 53.1929,
+        "managed": 20.7112,
+        "process": 32.4817
+      },
+      "targets_met": {
+        "combined": true,
+        "managed": true,
+        "process": true
+      },
+      "terminal": {
+        "managed": {
+          "artifact": "f5934d7452bade77ed7ca71757f332adf78df403567a365cffc108f343227de9",
+          "command": "137ab00f12a7f713c6e5caf6f06fb8e595a4c4d37fef2c415155dd3a0b5b0d19",
+          "end_ns": 1380652658333,
+          "preset": "dev",
+          "run": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+          "start_ns": 1360056263000
+        },
+        "process": {
+          "artifact": "42272d5b0fa649b76fd8015f58f708e647a4bd6e3163a21ab9843259b9164978",
+          "command": "ab67e9685aea12f0292f807a45995d4ef1f512df0ace066feaa18d4752595fae",
+          "end_ns": 1338488849541,
+          "preset": "dev",
+          "run": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+          "start_ns": 1306131446791
+        }
+      },
+      "tests": 89
+    },
+    "release": {
+      "commands": 1,
+      "fixture_seconds": 14.5242,
+      "inter_group_gap_seconds": 0.0,
+      "owner_span_seconds": 22.236030916,
+      "retirement_comparisons": {
+        "windows": 40,
+        "wine": 40
+      },
+      "retirement_records": 36,
+      "seconds": {
+        "release": 22.4174
+      },
+      "targets_met": {
+        "release": true
+      },
+      "terminal": {
+        "process": {
+          "artifact": "290f6b99da0e13f6136706df1074572b3c64e06cb825bd2f0cd4e47bef34445d",
+          "command": "87d1a59837c8fc4623e0edf307b88c6a1c583353ee75fb8cbf7da46c23ba8f2d",
+          "end_ns": 950305172041,
+          "preset": "release",
+          "run": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+          "start_ns": 928069141125
+        }
+      },
+      "tests": 7
+    },
+    "sanitize": {
+      "commands": 2,
+      "fixture_seconds": 11.8604,
+      "inter_group_gap_seconds": 513.134124791,
+      "owner_span_seconds": 606.359735541,
+      "retirement_comparisons": {
+        "windows": 40,
+        "wine": 40
+      },
+      "retirement_records": 36,
+      "seconds": {
+        "combined": 93.5393,
+        "managed": 32.4071,
+        "process": 61.1322
+      },
+      "targets_met": {
+        "combined": true,
+        "managed": true,
+        "process": true
+      },
+      "terminal": {
+        "managed": {
+          "artifact": "36d6629ba0481007a45b145fe44bcfa15ce992d8301220e4e1ebc0f1c99b16d4",
+          "command": "6548fc8672f02dfff1973e2716e940a5e55e22ac42d7e8a1e140b2ff237fe864",
+          "end_ns": 1979908999166,
+          "preset": "sanitize",
+          "run": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+          "start_ns": 1947665707041
+        },
+        "process": {
+          "artifact": "32b2a7ba7bc59e85552e19e64c079db19d9509e9441937b2e7a142238a3bfeb4",
+          "command": "515be792547d43ab6b73cf60454a68ceefced45f5d1114d5d4d27fd46c87633f",
+          "end_ns": 1434531582250,
+          "preset": "sanitize",
+          "run": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+          "start_ns": 1373549263625
+        }
+      },
+      "tests": 89
+    }
+  },
+  "producer": "c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+  "qualification": {
+    "failure_control": "failed",
+    "gate": "passed",
+    "job_stages": {
+      "critical-section-windows": {
+        "oracle": "success"
+      },
+      "critical-section-wine": {
+        "oracle": "success"
+      },
+      "dynamic-tls-windows": {
+        "oracle": "success"
+      },
+      "dynamic-tls-wine": {
+        "oracle": "success"
+      },
+      "macos-dev": {
+        "debug": "success",
+        "dev_oracles": "success",
+        "differential_release": "success",
+        "negative_tests": "success"
+      },
+      "macos-presets": {
+        "layout": "success",
+        "release": "success",
+        "xcode_debug": "success",
+        "xcode_release_build": "success",
+        "xcode_release_ctest": "success"
+      },
+      "macos-sanitize": {
+        "differential_debug": "success",
+        "sanitize": "success",
+        "sanitize_oracles": "success"
+      },
+      "matherr-windows": {
+        "oracle": "success"
+      },
+      "quality-linux": {
+        "formatting": "success"
+      },
+      "windows-executable-reference": {
+        "crt_abort": "success",
+        "crt_streams": "success",
+        "crt_vfprintf": "success",
+        "executable_reference": "success",
+        "matherr_wine": "success",
+        "provider_pair": "success"
+      },
+      "windows-fixtures": {
+        "build": "success",
+        "capture": "success",
+        "wine_tests": "success"
+      },
+      "windows-integer-reference": {
+        "amsg_exit": "success",
+        "app_type": "success",
+        "bounded_call": "success",
+        "cmp16mi": "success",
+        "critical_section": "success",
+        "crt_streams": "success",
+        "crt_vfprintf": "success",
+        "dynamic_tls": "success",
+        "guest_buffers": "success",
+        "math_registration": "success",
+        "prefixed_nop": "success",
+        "provider_pair": "success",
+        "startup": "success",
+        "tail_jump": "success",
+        "virtual_protect": "success"
+      }
+    },
+    "lint_commands": 157,
+    "managed": {
+      "x86-64.observation.managed-crossing-rejection": "qualified",
+      "x86-64.observation.managed-exact-width": "qualified",
+      "x86-64.observation.managed-rep-progress": "qualified",
+      "x86-64.observation.managed-scalar-faults": "qualified",
+      "x86-64.sequence.managed-prior-store": "qualified"
+    },
+    "negative": {
+      "passed": 26
+    },
+    "ordinary": {
+      "x86-64.and.m32-imm32": "qualified",
+      "x86-64.cmp.m32-imm32": "qualified",
+      "x86-64.cmp.m32-r32": "qualified",
+      "x86-64.cmp.m64-imm32": "qualified",
+      "x86-64.imul.r32-r32-imm32": "qualified",
+      "x86-64.observation.differential-flag-add": "qualified",
+      "x86-64.observation.differential-observe-add-byte": "qualified",
+      "x86-64.observation.differential-observe-mov-ah": "qualified",
+      "x86-64.observation.differential-observe-mov-ax": "qualified",
+      "x86-64.observation.differential-observe-mov-eax": "qualified",
+      "x86-64.observation.differential-observe-shr-dword": "qualified",
+      "x86-64.observation.differential-shift-dword": "qualified",
+      "x86-64.or.r32-m32": "qualified",
+      "x86-64.sequence.differential-sequence-alias": "qualified",
+      "x86-64.sequence.differential-sequence-carry-borrow": "qualified",
+      "x86-64.sequence.differential-sequence-flag-preserve": "qualified",
+      "x86-64.sequence.differential-sequence-join": "qualified",
+      "x86-64.sequence.differential-sequence-shift": "qualified",
+      "x86-64.sequence.differential-sequence-stack": "qualified"
+    },
+    "producers": {
+      "debug": {
+        "artifact_id": "16646796053",
+        "fixture_artifact_id": "16645427092",
+        "native_tools": {
+          "forge": "14f5ae4383cb343c00d445e024e0c19cf331b1752d2716eb60981febe06c097b",
+          "lift_contract": "d8a91f5cd0ef65c73179a13b648e635cd28eb74d5743c590f74fa1438e2aea30",
+          "recovery_contract": "b3c9b67fca06d13d92b141224823f95d199c578ebfc30fd6cb694e6c50504dd7"
+        },
+        "run_id": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362"
+      },
+      "negative": {
+        "artifact_id": "16646238277",
+        "fixture_artifact_id": "16645427092",
+        "native_tools": {
+          "forge": "7f5b3f3d21c7db6f935bf40e4bf5eb195489842ad117bb865c27c067aba3fc41",
+          "lift_contract": "04f68a53cf48334f651f7a8a2b79fb29af61d671b2023a4ab679b731108009e7",
+          "recovery_contract": "da4f3b718523268fd3aeb81e4f0e0b383b0ab80e29cd962b62f23de89f46ad03"
+        },
+        "run_id": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362"
+      },
+      "release": {
+        "artifact_id": "16646247714",
+        "fixture_artifact_id": "16645427092",
+        "native_tools": {
+          "forge": "7f5b3f3d21c7db6f935bf40e4bf5eb195489842ad117bb865c27c067aba3fc41",
+          "lift_contract": "04f68a53cf48334f651f7a8a2b79fb29af61d671b2023a4ab679b731108009e7",
+          "recovery_contract": "da4f3b718523268fd3aeb81e4f0e0b383b0ab80e29cd962b62f23de89f46ad03"
+        },
+        "run_id": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362"
+      }
+    },
+    "reproduced": [
+      "cpu3c-independent.json",
+      "cpu3c-failure-control.json",
+      "coverage.json",
+      "qualification.json",
+      "cpu3e-memory-events.json"
+    ],
+    "suites": {
+      "debug": {
+        "blocked": 2,
+        "passed": 82,
+        "reference_only": 16
+      },
+      "release": {
+        "blocked": 2,
+        "passed": 82,
+        "reference_only": 16
+      }
+    }
+  },
+  "run": "49041155141-1-c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+  "tree": "48ab66335efed04217205744513b47c978ac2c1a",
+  "trigger": "24db486947fa275e4c082734e2067a2250132988",
+  "workflow": {
+    "assigned_seconds": 6125,
+    "capture_flags": {
+      "capture_requested": "false",
+      "query_requested": "false"
+    },
+    "dev_inputs": {
+      "cpu3c_inputs_artifact_id": "16646366217",
+      "cpu3c_target_artifact_id": "16646490984",
+      "executable_inputs_artifact_id": "16646505594",
+      "native_artifact_id": "16646416291",
+      "negative_artifact_id": "16646238277",
+      "release_artifact_id": "16646247714"
+    },
+    "elapsed_seconds": 2388,
+    "jobs": {
+      "critical-section-windows": {
+        "assigned_seconds": 34,
+        "id": 150847624955,
+        "labels": [
+          "windows-2022"
+        ],
+        "queued_seconds": 1,
+        "result": "success"
+      },
+      "critical-section-wine": {
+        "assigned_seconds": 81,
+        "id": 150847800934,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "queued_seconds": 3,
+        "result": "success"
+      },
+      "dynamic-tls-windows": {
+        "assigned_seconds": 41,
+        "id": 150847625146,
+        "labels": [
+          "windows-2022"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "dynamic-tls-wine": {
+        "assigned_seconds": 76,
+        "id": 150847840791,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "legacy-windows-capture": {
+        "id": 150856755900,
+        "labels": [
+          "windows-2022"
+        ],
+        "result": "skipped"
+      },
+      "macos-dev": {
+        "assigned_seconds": 1561,
+        "id": 150849062281,
+        "labels": [
+          "macos-26"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "macos-presets": {
+        "assigned_seconds": 1456,
+        "id": 150848180446,
+        "labels": [
+          "macos-26"
+        ],
+        "queued_seconds": 3,
+        "result": "success"
+      },
+      "macos-sanitize": {
+        "assigned_seconds": 2021,
+        "id": 150849062345,
+        "labels": [
+          "macos-26"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "matherr-windows": {
+        "assigned_seconds": 39,
+        "id": 150847625127,
+        "labels": [
+          "windows-2022"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "quality-linux": {
+        "assigned_seconds": 108,
+        "id": 150847625150,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "queued_seconds": 4,
+        "result": "success"
+      },
+      "regression-gate": {
+        "assigned_seconds": 73,
+        "id": 150859064632,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "queued_seconds": 3,
+        "result": "success"
+      },
+      "runners": {
+        "assigned_seconds": 17,
+        "id": 150847625137,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "queued_seconds": 4,
+        "result": "success"
+      },
+      "windows-executable-reference": {
+        "assigned_seconds": 262,
+        "id": 150856754382,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "windows-fixtures": {
+        "assigned_seconds": 285,
+        "id": 150847625143,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "windows-integer-reference": {
+        "assigned_seconds": 71,
+        "id": 150856754365,
+        "labels": [
+          "windows-2022"
+        ],
+        "queued_seconds": 2,
+        "result": "success"
+      },
+      "wine-query-capture": {
+        "id": 150856756283,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "result": "skipped"
+      }
+    },
+    "mac_assigned_seconds": 5038,
+    "mac_queue_seconds": 7,
+    "observations": 34,
+    "results": {
+      "skipped": 2,
+      "success": 14
+    }
+  }
+}

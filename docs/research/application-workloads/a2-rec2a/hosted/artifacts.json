@@ -1,0 +1,242 @@
+[
+  {
+    "name": "amsg-observer",
+    "id": 16645422089,
+    "bytes": 106954,
+    "sha256": "49c79130792ba40c54ddfb3765d865ee8abda62de50d159d8a9b398f00e0e333",
+    "files": 1,
+    "extracted_bytes": 259771
+  },
+  {
+    "name": "cpu3c-reference-inputs-a1",
+    "id": 16646366217,
+    "bytes": 13098,
+    "sha256": "f44c0a3c1f6d485bf1d6179f231e954272d04c6d1e60adffe6bebf27e0851b60",
+    "files": 7,
+    "extracted_bytes": 74735
+  },
+  {
+    "name": "cpu3c-target-outcomes-a1",
+    "id": 16646490984,
+    "bytes": 224829,
+    "sha256": "70b42ec77f76eeaa2a6add898a1850d2c78bef15a8ce0a1293ff314bec38fa9e",
+    "files": 101,
+    "extracted_bytes": 1502562
+  },
+  {
+    "name": "cpu3c-windows-reference-a1",
+    "id": 16646228473,
+    "bytes": 3475,
+    "sha256": "36334c166695267bd78a38a004f797bf684976300e397de29d24561f722079ed",
+    "files": 1,
+    "extracted_bytes": 23610
+  },
+  {
+    "name": "critical-section-windows-a1",
+    "id": 16645476211,
+    "bytes": 7023,
+    "sha256": "da4e10ebb5d473191ff7460921600aa0fcb5897661ce2dba834dbc439ced1349",
+    "files": 5,
+    "extracted_bytes": 32526
+  },
+  {
+    "name": "critical-section-wine-a1",
+    "id": 16644859190,
+    "bytes": 942,
+    "sha256": "2911bfaf91cd137e1b98b88f79d1f086d857e8ff314fa0d889c3dade64ee784c",
+    "files": 3,
+    "extracted_bytes": 3804
+  },
+  {
+    "name": "diagnostics-presets-a1",
+    "id": 16645074320,
+    "bytes": 1011709,
+    "sha256": "feae54a14fabe99827425f868a3c446efc0282d9e87a9bccdcbd046d5c385f55",
+    "files": 340,
+    "extracted_bytes": 7973734
+  },
+  {
+    "name": "dynamic-tls-windows-a1",
+    "id": 16644854042,
+    "bytes": 19711,
+    "sha256": "c758ce865223b91e7e7704497b8cce42097e1e687816a9d3cc6d62057d0a50a8",
+    "files": 15,
+    "extracted_bytes": 250219
+  },
+  {
+    "name": "dynamic-tls-wine-a1",
+    "id": 16645545841,
+    "bytes": 12049,
+    "sha256": "191d61dd8214067421f4f2573de3f513b40c72b0b6a90ed4229b8215302946e9",
+    "files": 14,
+    "extracted_bytes": 210128
+  },
+  {
+    "name": "entry-lifecycle-inputs",
+    "id": 16646297184,
+    "bytes": 31149,
+    "sha256": "fd95474a14f3a24c3244e3e7804fb20f0e766ff49cdd135bf91f1ceaa6fd9b1b",
+    "files": 22,
+    "extracted_bytes": 85928
+  },
+  {
+    "name": "executable-reference-inputs",
+    "id": 16646505594,
+    "bytes": 119522,
+    "sha256": "e30fc5c993e6cfb9a4202b1c6739e0a93449142aac528621701110ebeeda7ee7",
+    "files": 133,
+    "extracted_bytes": 857763
+  },
+  {
+    "name": "execution-retirement-windows-a1",
+    "id": 16646665519,
+    "bytes": 1924,
+    "sha256": "29c93bc4f1acda703578194d3f42eb3156486ac658e0b4f33e50e27eff640a06",
+    "files": 1,
+    "extracted_bytes": 7052
+  },
+  {
+    "name": "imul-windows-a1",
+    "id": 16646496246,
+    "bytes": 4828,
+    "sha256": "a5e006de8fef9a386db8ab085daafd4d24290273ffade4d6f49743d0b4ee78e2",
+    "files": 5,
+    "extracted_bytes": 48060
+  },
+  {
+    "name": "macos-arm64-differential-debug-a1",
+    "id": 16646796053,
+    "bytes": 4135787,
+    "sha256": "4a82fb6775c36e7b021bf3b050f7fbb85890a683c517637b13928fa598116f42",
+    "files": 1452,
+    "extracted_bytes": 28223392
+  },
+  {
+    "name": "macos-arm64-differential-negative-a1",
+    "id": 16646238277,
+    "bytes": 242949,
+    "sha256": "255c6c1cd89568e1ded7c355879cedc8dac07e217149fb71545d0ad1385f0b66",
+    "files": 180,
+    "extracted_bytes": 1808116
+  },
+  {
+    "name": "macos-arm64-differential-release-a1",
+    "id": 16646247714,
+    "bytes": 3085525,
+    "sha256": "9c87ffc0410e6c66af7020fbdbb621a6ff6c7e4104110f11f2aea6ae415e34ed",
+    "files": 1452,
+    "extracted_bytes": 22344880
+  },
+  {
+    "name": "matherr-reference-a1",
+    "id": 16645720122,
+    "bytes": 7854,
+    "sha256": "0b3fa5fbc5050ca47401f8d6bfe4b1c09d029d94ed0036d4acb67b10f8100f6c",
+    "files": 3,
+    "extracted_bytes": 34806
+  },
+  {
+    "name": "matherr-wine-a1",
+    "id": 16646745073,
+    "bytes": 1009,
+    "sha256": "ee86f0fd74e401f07433d7de01ac0abd6c86da05123a3fc15f9c312a4fc5728b",
+    "files": 1,
+    "extracted_bytes": 3937
+  },
+  {
+    "name": "memory-operands-windows-a1",
+    "id": 16646218498,
+    "bytes": 31758,
+    "sha256": "c05c7025f744741edd8974cafdbfc9c83a132ff6e0f8802ff6e44efe0ac294b4",
+    "files": 25,
+    "extracted_bytes": 381033
+  },
+  {
+    "name": "native-timings-dev-a1",
+    "id": 16646416291,
+    "bytes": 22454842,
+    "sha256": "fb4efe66ffe246a51946faa13fdf29e13c8ce4fc67cfe7f4915ccb91a4ef7fe1",
+    "files": 407,
+    "extracted_bytes": 113660142
+  },
+  {
+    "name": "native-timings-sanitize-a1",
+    "id": 16646512150,
+    "bytes": 67634361,
+    "sha256": "ba342e3aa844c24397fa352f2c41fe4640c8d62d90fcde6df41792646ab7dcbe",
+    "files": 407,
+    "extracted_bytes": 303167548
+  },
+  {
+    "name": "quality-diagnostics-linux",
+    "id": 16645790123,
+    "bytes": 3379,
+    "sha256": "5e44413d578ca7bb58dc4e7bed145d342fe9eadfe49be1e8de50d8731824b4d6",
+    "files": 2,
+    "extracted_bytes": 21834
+  },
+  {
+    "name": "quality-presets-a1",
+    "id": 16645932346,
+    "bytes": 4976,
+    "sha256": "4aee9f9d7942b4979247a42a156047e3eaacf4a4d551d2135b5c1f1ba4d2201b",
+    "files": 2,
+    "extracted_bytes": 30398
+  },
+  {
+    "name": "regression-coverage",
+    "id": 16645894141,
+    "bytes": 2922921,
+    "sha256": "fd4a841e67ab53a8efeda12cded4cd54d7e1f1fa01ffff463fdead31ede94bb5",
+    "files": 5,
+    "extracted_bytes": 50348715
+  },
+  {
+    "name": "tested-macos-arm64-dev-a1",
+    "id": 16646381528,
+    "bytes": 32175363,
+    "sha256": "ea890f4309af36da3e7a99067cb31836034091e9f92f1e442193facfa93f12ba",
+    "files": 1,
+    "extracted_bytes": 32390571
+  },
+  {
+    "name": "tested-macos-arm64-sanitize-a1",
+    "id": 16646442368,
+    "bytes": 40179282,
+    "sha256": "d07415cf22ad1888e48b7f1814a45a5549a14f82c77501959a7426d3799aa14e",
+    "files": 1,
+    "extracted_bytes": 40482132
+  },
+  {
+    "name": "windows-crt-stream-observations-a1",
+    "id": 16646332366,
+    "bytes": 98646,
+    "sha256": "a5adf8dd8dc9ab7aad78c83fbfecaad291ae8fb0885fb50d10325d1342fbb7ec",
+    "files": 438,
+    "extracted_bytes": 426169
+  },
+  {
+    "name": "windows-x64-inputs",
+    "id": 16645427092,
+    "bytes": 20011694,
+    "sha256": "3546160dcdb59d5be143aee38399c1f1338f690a17bc539c9ee1bab797dbcf34",
+    "files": 804,
+    "extracted_bytes": 49045069
+  },
+  {
+    "name": "wine-crt-stream-observations-a1",
+    "id": 16646785366,
+    "bytes": 55891,
+    "sha256": "5988bd4e6a4df8d0720bf7987f3811afdbf4163f165a6d43efd10bc5c8daba94",
+    "files": 200,
+    "extracted_bytes": 225494
+  },
+  {
+    "name": "workspace-windows-a1",
+    "id": 16645839373,
+    "bytes": 4812,
+    "sha256": "7204c6af8373f759d9e59aad3e1bbdb1eb124549f821ceb16697de387bc7d756",
+    "files": 5,
+    "extracted_bytes": 364736
+  }
+]

@@ -134,23 +134,99 @@ class JumpTables(GuestExecution):
         self.rejects(root, jump, [(self.layout.file_offset(table), struct.pack("<i", root+29-table))],
                      "bypasses proof", target=root+29)
 
-    def test_unexpected_runtime_target_traps(self):
+    def test_register_switch(self):
+        root = self.exports["register_switch"]
+        table = self.layout.u32(self.headers[".jtreg"] + 12)
+        words = struct.unpack_from("<4i", self.original, self.layout.file_offset(table))
+        self.assertTrue(all(word < 0 for word in words))
+        self.assertEqual(words[0], words[3])
+        # Slot 2 and the unsigned guard share the default block.
+        self.assertEqual(table + words[2], root + 60)
+        ir = self.work / "register.ll"
+        for base in (self.image_base, self.image_base + 0x3210000):
+            ir.write_bytes(run(os.environ["FORGE_TEST_LIFT_CONTRACT"], "--emit-rebased", IMAGE,
+                               hex(root), hex(base)))
+            self.assertEqual(image_stats(IMAGE, base, ir)["budgeted_initialized_bytes"], 16)
+            for exe in self.compile_variants(ir):
+                for path in (0, 1):
+                    for index, expected in [(0, 27), (1, base + root + 59), (2, 81), (3, 27),
+                                            (4, 81), (-1, 81), (0x80000000, 81),
+                                            (0x100000003, 27), (0x100000004, 81)]:
+                        self.expect(exe, index, path, expected)
+
+    def test_register_switch_refusals(self):
+        root = self.exports["register_switch"]
+        start = self.layout.file_offset(root)
+        jump = root + 47
+        self.assertEqual(self.original[start+10:start+17], bytes.fromhex("83 f8 03 77 2d 89 c0"))
+        self.assertEqual(self.original[start+47:start+49], bytes.fromhex("ff e0"))
+        for offset, patch, reason in [
+                (7, "07", "bypasses proof"),  # Dirty path enters at the copy.
+                (10, "80 f8 03", "unrecognized"),  # Compare AL.
+                (10, "83 38 03", "unrecognized"),  # Memory CMP followed by a self-copy.
+                (10, "83 f9 03 77 2d 89 c9", "unrecognized"),  # Guard ECX but scale RAX.
+                (11, "f9", "unrecognized"),  # Compare ECX.
+                (12, "ff", "budget"),  # Sign-extended -1, not a 255 upper bound.
+                (13, "7f", "unrecognized"),  # Signed JG.
+                (15, "90 90", "unrecognized"),
+                (15, "88 c0", "unrecognized"),  # MOV AL, AL leaves high bits dirty.
+                (15, "89 c8", "unrecognized"),  # Copy a different dword into EAX.
+                (15, "89 c1", "unrecognized"),  # Copy EAX into ECX.
+                (15, "8b 01", "unrecognized"),  # Reload memory after a register CMP.
+                (20, "45", "unrecognized"),  # Scale two.
+                (20, "8d", "unrecognized"),  # Scale RCX.
+                (21, "04", "unrecognized"),  # Biased index.
+                (34, "42", "unrecognized"),  # Extra load scale.
+                (35, "90 90", "unrecognized"),  # Missing sign extension.
+                (40, "00", "bases differ"),
+                (46, "c8", "unrecognized"),  # Different ADD base.
+                (49, "eb de", "bypasses proof")]:  # Case discovered late jumps to the scale.
+            with self.subTest(offset=offset, patch=patch):
+                self.rejects(root, jump, [(start+offset, bytes.fromhex(patch))], reason)
+
+        header = self.headers[".jtreg"]
+        table = self.layout.u32(header + 12)
+        self.rejects(root, jump, [(header+36, struct.pack("<I", self.layout.u32(header+36) | 0x80000000))],
+                     "stable, read-only")
+        self.rejects(root, jump, [(self.layout.directories + 12*8, struct.pack("<II", table+4, 4))],
+                     "loader-written")
+        for dest, reason, code in [(root+13, "bypasses proof", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+                                   (root+32, "bypasses proof", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+                                   (jump, "bypasses proof", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+                                   (root+33, "enters an instruction", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (table, "outside executable", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (self.exports["entry"], "outside validated function",
+                                    "LIFT_UNSUPPORTED_CONTROL_FLOW")]:
+            with self.subTest(dest=dest):
+                edits = [(self.layout.file_offset(table), struct.pack("<i", dest-table))]
+                self.rejects(root, jump, edits, reason, target=dest, code=code)
+
+    def corrupt_first_entry(self, name, section, size):
         ir = self.work / "mismatch.ll"
-        run(FORGE, "lift", IMAGE, "--rva", hex(self.exports["entry"]),
+        run(FORGE, "lift", IMAGE, "--rva", hex(self.exports[name]),
             "--signature", "i64(i64,i64)", "--output", ir)
-        # A zero displacement sends entry 0 to the table VA. Entry 2 still points at
-        # the original shared destination, through the same runtime load and switch.
-        table = self.layout.u32(self.headers[".jtab"] + 12)
+        # Entry 0 now points at the table VA. Its duplicate still names the original target.
+        table = self.layout.u32(self.headers[section] + 12)
         start = self.layout.file_offset(table)
-        prefix = f'@image_{table:x} = private constant [12 x i8] c"'
-        word = "".join(f"\\{byte:02X}" for byte in self.original[start:start+4])
+        prefix = f'@image_{table:x} = private constant [{size} x i8] c"'
+        # LLVM prints ordinary ASCII bytes literally in a constant string.
+        word = "".join(chr(byte) if 32 <= byte < 127 and byte not in b'"\\' else f"\\{byte:02X}"
+                       for byte in self.original[start:start+4])
         source = ir.read_text()
         self.assertEqual(source.count(prefix + word), 1)
         ir.write_text(source.replace(prefix + word, prefix + r"\00" * 4))
-        for exe in self.compile_variants(ir):
+        return self.compile_variants(ir)
+
+    def test_unexpected_runtime_target_traps(self):
+        for exe in self.corrupt_first_entry("entry", ".jtab", 12):
             self.trap(exe, [(0, 2)])
             self.expect(exe, 2, 42, 43)
             self.expect(exe, 3, 2, -91)
+
+        for exe in self.corrupt_first_entry("register_switch", ".jtreg", 16):
+            self.trap(exe, [(0, 1)])
+            self.expect(exe, 3, 1, 27)
+            self.expect(exe, 4, 1, 81)
 
     def diagnostic(self, root, edits):
         data = bytearray(self.original)
