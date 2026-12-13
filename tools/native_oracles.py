@@ -9,6 +9,7 @@ import sys
 from xml.etree import ElementTree
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cmake"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests/integration"))
 import process_inventory as process
 from ctest_selections import BEHAVIOR as BEHAVIOR_TESTS, NATIVE as REQUIRED, RELEASE as RELEASE_REQUIRED
@@ -97,8 +98,12 @@ def missing_oracles(cases, required=REQUIRED, *, historical=False):
 
 
 def stage_note(message):
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        # Standalone report checks can also publish on the failure path.
+        from build_guard import reject_publication
+        reject_publication(summary)
+        with open(summary, "a") as stream:
             print(message, file=stream)
     print(message, file=sys.stderr)
 

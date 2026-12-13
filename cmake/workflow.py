@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from build_guard import reject_unowned
+from build_guard import reject_publication, reject_unowned
 from ctest_owner import CLAIM, Handoff, initialize, vacant
 
 
@@ -315,6 +315,29 @@ def workflow(action, name, configs, directory, identity, descriptor, live):
         run(*test, "-C", config, *args, timing=f"{name} {config} CTest")
 
 
+def check_ctest_outputs(directory, args):
+    # CTest opens its log from the invocation directory but writes JUnit
+    # relative to the selected test directory. Leave selection to CTest.
+    reports = []
+    for index, argument in enumerate(args):
+        option, equals, value = argument.partition("=")
+        if option not in ("--test-dir", "--build-dir", "--output-junit", "--output-log", "-O"):
+            continue
+        if not equals:
+            if index + 1 == len(args):
+                continue
+            value = args[index + 1]
+        if option in ("--test-dir", "--build-dir"):
+            directory = SOURCE / value
+            reject_unowned(directory)
+        elif option == "--output-junit":
+            reports.append(value)
+        else:
+            reject_publication(SOURCE / value)
+    for report in reports:
+        reject_publication(directory / report)
+
+
 def main(action):
     presets = {p["name"]: p for p in json.loads((SOURCE / "CMakePresets.json").read_text())["configurePresets"]}
     exact = ENV.get("BUILD_DIR")
@@ -348,7 +371,11 @@ def main(action):
         reject_unowned(directory)
         for output in (TIMING_SUMMARY, TIMING_FILE, ENV.get("FORGE_MEMORY_EVENT_EVIDENCE")):
             if output:
-                reject_unowned(output)
+                reject_publication(output)
+        if action in ("test", "sanitize"):
+            check_ctest_outputs(directory, shlex.split(ENV.get("CTEST_ARGS", "")))
+        if action == "lint" and ENV.get("FORGE_LINT_EVIDENCE"):
+            reject_unowned(ENV["FORGE_LINT_EVIDENCE"])
     external_lint = action == "lint" and ENV.get("LINT_DATABASE")
     if external_lint:
         reject_unowned(ENV["LINT_DATABASE"])

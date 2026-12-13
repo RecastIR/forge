@@ -30,7 +30,7 @@ import native
 import workspace
 from evidence import stage_inputs
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
-from build_guard import reject_unowned
+from build_guard import reject_publication, reject_unowned
 
 OUTPUT = BUILD / "differential/windows-x64"
 DEFAULT_FORGE = BUILD / "dev/forge"
@@ -610,6 +610,7 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             f"{time.process_time() - cpu_started:.2f}s Python CPU. {details} (summed across workers).")
     print(line)
     if full_suite and step_summary:
+        reject_publication(step_summary)
         with Path(step_summary).open("a") as stream:
             print(f"- {line}", file=stream)
 
@@ -634,6 +635,8 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
         raise ValueError("jobs must be positive")
     folder = output / config
     reject_unowned(folder)
+    if fixture is None and step_summary:
+        reject_publication(step_summary)
     if record_tools:
         reject_unowned(forge)
     output.mkdir(parents=True, exist_ok=True)

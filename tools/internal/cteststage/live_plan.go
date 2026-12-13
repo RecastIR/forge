@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+
+	"github.com/RecastIR/forge/tools/internal/ctestpublish"
 )
 
 const LiveUsage = "ctest-junit --live-stage --scope dev|sanitize|native|release --run-id ID --evidence DIR --revision SHA [--registration-only]"
@@ -247,14 +249,7 @@ func independentOutput(path string) error {
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
-	for ; dir != "/"; dir = filepath.Dir(dir) {
-		for _, name := range []string{".forge-ctest-managed", ".ctest-unsettled", "guest-process.active"} {
-			if err := absent(dir + "/" + name); err != nil {
-				return err
-			}
-		}
-	}
-	return nil
+	return ctestpublish.CheckDirectory(dir)
 }
 
 type plan struct {

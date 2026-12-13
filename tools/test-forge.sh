@@ -32,7 +32,7 @@ export BUILD_ROOT
 # The incumbent shell can write before Make. Reject private roots and borrowed
 # outputs here too, including an exact BUILD_DIR passed through the environment.
 ordinary_build() {
-    python3 -B cmake/build_guard.py "$BUILD_ROOT" "${BUILD_DIR:-}" "$@"
+    python3 -B cmake/build_guard.py --publication "$BUILD_ROOT" "${BUILD_DIR:-}" "$@"
 }
 ordinary_build "${GITHUB_OUTPUT:-}" "${GITHUB_STEP_SUMMARY:-}" "${FORGE_CI_TIMING_FILE:-}"
 export FORGE_TEST_RUN_ID="${FORGE_TEST_RUN_ID:-$(python3 -c 'import uuid; print(uuid.uuid4())')}"

@@ -76,6 +76,17 @@ func TestSummaryPublication(t *testing.T) {
 	if err != nil || string(data) != "first\nsecond\n" || stderr.String() != "first\nsecond\nfailed\n" {
 		t.Fatalf("%q %q %v", data, stderr.String(), err)
 	}
+	alias := filepath.Join(dir, "ordinary-alias")
+	if err := os.Symlink(path, alias); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("GITHUB_STEP_SUMMARY", alias)
+	if publish(ctestadmission.Outcome{Note: "third"}, &stderr) != 0 {
+		t.Fatal(stderr.String())
+	}
+	if data, err := os.ReadFile(path); err != nil || string(data) != "first\nsecond\nthird\n" {
+		t.Fatalf("%q %v", data, err)
+	}
 	t.Setenv("GITHUB_STEP_SUMMARY", dir)
 	stderr.Reset()
 	if publish(ctestadmission.Outcome{Note: "success"}, &stderr) != 1 || !strings.Contains(stderr.String(), "IsADirectoryError: [Errno") || strings.Contains(stderr.String(), "success") {
@@ -84,5 +95,46 @@ func TestSummaryPublication(t *testing.T) {
 	t.Setenv("GITHUB_STEP_SUMMARY", "")
 	if publish(ctestadmission.Outcome{Note: "success"}, failedWriter{}) != 5 {
 		t.Fatal("accepted stderr failure")
+	}
+}
+
+func TestProtectedSummary(t *testing.T) {
+	root := t.TempDir()
+	other := filepath.Join(root, "other job")
+	if err := os.Mkdir(other, 0700); err != nil {
+		t.Fatal(err)
+	}
+	note := filepath.Join(other, "summary")
+	if err := os.WriteFile(note, []byte("original"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("missing", filepath.Join(other, ".ctest-unsettled")); err != nil {
+		t.Fatal(err)
+	}
+	alias, link := filepath.Join(root, "alias"), filepath.Join(root, "link")
+	if err := os.Symlink(other, alias); err != nil {
+		t.Fatal(err)
+	}
+	leaf := filepath.Join(root, "leaf")
+	if err := os.Symlink(note, leaf); err != nil {
+		t.Fatal(err)
+	}
+	for _, dest := range []string{note, filepath.Join(alias, "new"), leaf, link} {
+		if dest == link {
+			if err := os.Link(note, link); err != nil {
+				t.Fatal(err)
+			}
+		}
+		t.Setenv("GITHUB_STEP_SUMMARY", dest)
+		var stderr bytes.Buffer
+		if status := publish(ctestadmission.Outcome{Note: "success", IncompleteNote: "failure"}, &stderr); status != 1 {
+			t.Fatalf("%s returned %d", dest, status)
+		}
+		if data, err := os.ReadFile(note); err != nil || string(data) != "original" {
+			t.Fatalf("modified summary via %s", dest)
+		}
+		if _, err := os.Lstat(filepath.Join(other, "new")); !os.IsNotExist(err) {
+			t.Fatalf("published through alias: %v", err)
+		}
 	}
 }

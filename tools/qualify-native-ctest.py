@@ -24,7 +24,7 @@ from native_oracles import BEHAVIOR_TESTS, configured_commands, junit_evidence, 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cmake"))
-from build_guard import reject_unowned
+from build_guard import reject_publication, reject_unowned
 
 OFFLINE = ["/usr/bin/sandbox-exec", "-p", '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))']
 SANITIZER = re.compile(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer|runtime error:", re.IGNORECASE)
@@ -481,7 +481,7 @@ def main():
     if build == evidence or build in evidence.parents:
         parser.error("keep evidence outside the preset's build directory")
     try:
-        reject_unowned(evidence / "comparison.json")
+        reject_publication(evidence / "comparison.json")
         if args.phase != "compare":
             reject_unowned(build)
         if args.phase in (None, "setup"):

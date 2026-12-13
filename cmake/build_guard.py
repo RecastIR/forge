@@ -1,5 +1,6 @@
 """Exclude private CTest roots and unsettled configurations from ordinary callers."""
 from pathlib import Path
+import stat
 import sys
 
 
@@ -32,10 +33,30 @@ def reject_unowned(path):
         raise ValueError(f"Cannot establish build ownership for {path}: {error}") from error
 
 
+def reject_publication(path):
+    """Check the writer's destination, including existing file aliases."""
+    reject_unowned(path)
+    # A hard link has no target ancestry to check. An in-place write would
+    # also change every other name for that file.
+    try:
+        info = Path(path).stat()
+    except FileNotFoundError:
+        return
+    except OSError as error:
+        raise ValueError(f"Cannot establish publication ownership for {path}: {error}") from error
+    if stat.S_ISREG(info.st_mode) and info.st_nlink != 1:
+        raise ValueError(f"Refusing multiply linked publication file: {path}")
+
+
 if __name__ == "__main__":
     try:
-        for argument in sys.argv[1:]:
+        arguments = sys.argv[1:]
+        check = reject_unowned
+        if arguments[:1] == ["--publication"]:
+            check = reject_publication
+            arguments = arguments[1:]
+        for argument in arguments:
             if argument:
-                reject_unowned(argument)
+                check(argument)
     except ValueError as error:
         sys.exit(f"Forge: {error}")

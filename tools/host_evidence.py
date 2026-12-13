@@ -13,7 +13,7 @@ from native_oracles import BEHAVIOR_TESTS, REQUIRED, configured_commands, missin
 from lift_inventory import validate_configuration
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cmake"))
-from build_guard import reject_unowned
+from build_guard import reject_publication, reject_unowned
 from ci_host import LLVM_ARCHIVE_SHA256, LLVM_VERSION, output, validate_host
 from lint_scope import unique_keys
 
@@ -126,7 +126,7 @@ NATIVE_PRODUCTS = ("forge", "recovery_contract", "lift_contract")
 
 
 def record(role, folder):
-    reject_unowned(folder / "producer.json")
+    reject_publication(folder / "producer.json")
     if role == "presets":
         for path in PRESET_PRODUCTS.values():
             reject_unowned(path)

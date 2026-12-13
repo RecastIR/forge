@@ -182,3 +182,37 @@ func FuzzCompletion(f *testing.F) {
 		}
 	})
 }
+
+func TestReplayDestinations(t *testing.T) {
+	o, op, _ := fixture(t)
+	c := op.config
+	other := filepath.Dir(c.Evidence) + "/other"
+	if err := os.Mkdir(other, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(other+"/.forge-ctest-managed", nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []*string{&c.Summary, &c.GitHubOutput, &c.Timing} {
+		old := *path
+		*path = other + "/out"
+		if err := c.CheckPaths(); err == nil || !strings.Contains(err.Error(), ".forge-ctest-managed") {
+			t.Fatalf("expected protected publication rejection: %v", err)
+		}
+		*path = old
+	}
+	if err := c.CheckPaths(); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(c.Evidence+"/dev/.ctest-unsettled", nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, status := o.Run(t.Context(), op); status != 42 {
+		t.Fatalf("lost the original failure: %d", status)
+	}
+	for _, path := range []string{c.Evidence + "/dev/stages.tsv", c.Summary, c.GitHubOutput} {
+		if _, err := os.Lstat(path); !os.IsNotExist(err) {
+			t.Fatalf("unexpected publication at %s", path)
+		}
+	}
+}

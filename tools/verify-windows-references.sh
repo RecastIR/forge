@@ -11,6 +11,8 @@ executables=$1 fixtures=$2 observer=$3 evidence=$4
 output=${GITHUB_OUTPUT:-/dev/null}
 : "${PE_MANIFEST_SHA256:?}" "${AMSG_OBSERVER_SHA256:?}"
 
+python -B "$repo/cmake/build_guard.py" --publication "$evidence" "${GITHUB_OUTPUT:-}" "${FORGE_LIFECYCLE_EVIDENCE:-}"
+
 integration() {
     python -B "$repo/tests/integration/test_executable.py" "$@"
 }

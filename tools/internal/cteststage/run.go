@@ -186,7 +186,7 @@ func (p *publication) check(dir string) error {
 	if _, err := os.Lstat(filepath.Join(dir, "guest-process.active")); !errors.Is(err, os.ErrNotExist) {
 		return errors.New("Unsettled guest process owner. Preserve this build and use a fresh BUILD_ROOT.")
 	}
-	return nil
+	return ctestpublish.CheckDirectory(dir)
 }
 
 // Outputs belong to a private replay workspace. Never mutate an authentic
@@ -206,8 +206,13 @@ func (c Config) CheckPaths() error {
 		}
 		seen[path] = true
 		parent, err := filepath.EvalSymlinks(filepath.Dir(path))
-		if err == nil && parent != filepath.Dir(path) {
-			return fmt.Errorf("indirect output directory: %s", path)
+		if err == nil {
+			if parent != filepath.Dir(path) {
+				return fmt.Errorf("indirect output directory: %s", path)
+			}
+			if err := ctestpublish.CheckDirectory(parent); err != nil {
+				return err
+			}
 		}
 		if st, err := os.Lstat(path); err == nil && (st.Mode()&os.ModeSymlink != 0 || (!st.IsDir() && st.Sys().(*syscall.Stat_t).Nlink != 1)) {
 			return fmt.Errorf("aliased replay path: %s", path)

@@ -303,6 +303,33 @@ class ArtifactTests(ArtifactSetup):
                               output=output, forge=self.forge if forge is None else forge, suite=self.suite, jobs=jobs)
         return status, diff.read_json(output / self.config / "suite.json")
 
+    def test_standalone_summary_is_checked_before_withdrawing_results(self):
+        output = self.root / "output"
+        note = self.root / "summary"
+        note.write_text("prior\n")
+        args = dict(binaries=self.binaries, references=self.references, output=output,
+                    forge=self.forge, suite=self.suite, step_summary=note)
+        with patch.object(diff, "analyze", return_value=self.selected), \
+                patch.object(diff, "lift", side_effect=self.lift_fixture), \
+                patch.object(diff.native, "build", side_effect=self.build_fixture), \
+                patch.object(diff.native, "execute", return_value=self.wanted), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(diff.run(self.config, **args), 0)
+            self.assertTrue(note.read_text().startswith("prior\n- Differential debug:"))
+            report = output / self.config / "suite.json"
+            original = report.read_bytes()
+            other = self.root / "other"
+            other.mkdir()
+            (other / "guest-process.active").touch()
+            note.unlink()
+            note.symlink_to(other / "absent")
+            with self.assertRaisesRegex(ValueError, "Managed or unsettled build"):
+                diff.run(self.config, **args)
+            self.assertEqual(report.read_bytes(), original)
+            # Single-fixture runs never publish a step summary.
+            self.assertEqual(diff.run(self.config, self.case["fixture_id"], **args), 0)
+            self.assertFalse(note.exists())
+
     def test_statuses_and_stale_pass_rejection(self):
         name = self.manifest.case["id"]
         report = self.root / "output" / self.config / name / "result.json"
