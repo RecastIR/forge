@@ -44,6 +44,7 @@ CASES = (
     ("across shadow", "reload", "reject"),
     ("across return_slot", "reload", "reject"),
     ("exhausted", "reload", "reject"),
+    ("saved missing_binding", "reload", "prove slot, reject until bound"),
     ("missing_binding unresolved", "reload", "reject without effects"),
 )
 

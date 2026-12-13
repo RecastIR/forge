@@ -424,6 +424,18 @@
     ]
   },
   {
+    "case": "saved missing_binding",
+    "sha256": "3609118b4377193d1669f4e9b91f8c2f6461b7b150d5f18b9b130d6d2532a7f6",
+    "site": "0x102e",
+    "gate": "reload",
+    "current": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "reason": "0x102e: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "proposed": "prove slot, reject until bound",
+    "probe": [
+      "walk 4142 1 256 unproved 0"
+    ]
+  },
+  {
     "case": "missing_binding unresolved",
     "sha256": "92a8e5df361867a4a490fc90be1c31e3a7e6d2c5649c993b05112ca82cd012b7",
     "site": "0x1036",

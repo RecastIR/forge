@@ -62,7 +62,15 @@ a stack load. **It gives no credit for a deeper proof that never ran.**
 | `alias`, `guest`, `output` | Reload refusal. | Reject a write via a mutable pointer cell, an ordinary guest overwriting the caller's save, and an overlapping service output. |
 | `outgoing`, `across shadow`, `across return_slot` | Reload refusal. | Exclude WriteFile's fifth argument, the home area and the hardware push range. The outgoing case is static only. |
 | `exhausted` | Reload refusal after one position. | Charge the entire saved proof and reject exhaustion. |
+| `saved missing_binding` | Reload refusal without an intervening call. | Prove the slot, then report its missing binding. Once bound, use an uncatalogued synthetic import for the same separation test. |
 | `missing_binding unresolved` | The first CALL's missing binding is deferred. The second fails at the reload. | No preservation without an applicable effect contract. Reassess both sites with the qualified service. |
+
+The [catalogue](../../../../../runtime/include/forge/service_signature.h)
+defines GetLastError as a zero-argument U32 result that reads last error.
+It has no guest output argument. SetLastError takes U32 and writes last
+error. The memcpy contract preserves last error and writes the destination
+extent given by its third argument. The data controls check both the
+preserving and overwriting cases with the same final result of 42.
 
 The five admitted images run through [verified_variants](../../../../../tests/integration/native_inputs.py)
 and the configured native link inputs. The two values per base are baseline
