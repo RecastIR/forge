@@ -248,7 +248,13 @@ func compileConfiguration(c *capture, level, opt, llc string) error {
 	})
 }
 
+func commandContext() (context.Context, context.CancelFunc) {
+	return signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+}
+
 func runCapture(o options) (int, error) {
+	ctx, stop := commandContext()
+	defer stop()
 	var err error
 	o.root, err = filepath.Abs(o.root)
 	if err != nil {
@@ -267,8 +273,6 @@ func runCapture(o options) (int, error) {
 	if c == nil {
 		return 1, captureErr
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
-	defer stop()
 	c.ctx = ctx
 	if captureErr == nil {
 		captureErr = c.beginExperiment("preconditions")

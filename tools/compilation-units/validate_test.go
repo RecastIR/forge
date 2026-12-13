@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"strings"
+	"syscall"
 	"testing"
 )
 
@@ -76,7 +77,7 @@ func TestOfflineInventoryRetainsO2AfterO0Failure(t *testing.T) {
 func TestOfflineProcessOutcomesRejectDiagnosticOnlySuccess(t *testing.T) {
 	one := 1
 	baseline := command{Label: "O0-missing-unit", State: "passed", Passed: true,
-		ReturnCode: &one, Error: "exit status 1", Cleanup: cleanup{Presence: "absent"}}
+		ReturnCode: &one, Error: "exit status 1", Owner: normalTrace(1), Streams: "retained"}
 	diagnostic := []byte("Undefined symbols for architecture arm64: build1_direct_b\n")
 	if !processOutcome(baseline, diagnostic) {
 		t.Fatal("normal intended rejection was rejected by the raw outcome classifier")
@@ -90,13 +91,13 @@ func TestOfflineProcessOutcomesRejectDiagnosticOnlySuccess(t *testing.T) {
 		{"signal-with-diagnostic", func(r *command) { code := -1; r.ReturnCode = &code; r.Error = "signal: killed" }, string(diagnostic)},
 		{"success-with-diagnostic", func(r *command) { code := 0; r.ReturnCode = &code; r.Error = "" }, string(diagnostic)},
 		{"timeout", func(r *command) { r.TimedOut = true }, string(diagnostic)},
-		{"remaining-descendant", func(r *command) { r.Cleanup.Presence = "present" }, string(diagnostic)},
-		{"cleanup-not-established", func(r *command) { r.Cleanup.StopRequested = true }, string(diagnostic)},
-		{"uninspectable-group", func(r *command) { r.Cleanup.ProbeError = "permission denied" }, string(diagnostic)},
+		{"remaining-descendant", func(r *command) { r.Owner.Steps[2].Members = []int{41, 42} }, string(diagnostic)},
+		{"cleanup-not-established", func(r *command) { r.Owner.Steps[3].Error = "settlement failed" }, string(diagnostic)},
+		{"uninspectable-group", func(r *command) { r.Owner.Steps[6].Error = "permission denied" }, string(diagnostic)},
 		{"missing-tool", func(r *command) {
 			r.ReturnCode = nil
 			r.Error = "executable not found"
-			r.Cleanup.Presence = "not-started"
+			r.Owner = ownership{Primary: "not_started"}
 		}, string(diagnostic)},
 		{"changed-input", func(r *command) { r.ValidationError = "input changed while command ran" }, string(diagnostic)},
 		{"wrapped-crash", func(*command) {}, string(diagnostic) + "clang: linker command failed due to signal\n"},
@@ -105,6 +106,7 @@ func TestOfflineProcessOutcomesRejectDiagnosticOnlySuccess(t *testing.T) {
 	for _, control := range controls {
 		t.Run(control.name, func(t *testing.T) {
 			row := baseline
+			row.Owner = normalTrace(1)
 			control.mutate(&row)
 			if processOutcome(row, []byte(control.text)) {
 				t.Fatal("unexpected outcome qualified as an intended rejection")
@@ -399,7 +401,7 @@ func TestFailedNativeLaunchRetainsItsAttemptWithoutInventingOutput(t *testing.T)
 	report := receipt{Configuration: map[string]string{"capture_directory": "/capture", "repository_root": "/root"}, Tools: map[string]toolIdentity{"llc": tool}}
 	contract := nativeCommandContracts(report)["O0-object-unit-a"]
 	row := command{Label: "O0-object-unit-a", Experiment: "O0-positive", State: "failed", Directory: "/root",
-		Argv: append([]string{tool.Path}, contract.argv...), Cleanup: cleanup{Presence: "not-started"}, ValidationError: "executable file disappeared"}
+		Argv: append([]string{tool.Path}, contract.argv...), ValidationError: "executable file disappeared"}
 	if err := validateNativeCommand(report, row, contract); err != nil {
 		t.Fatalf("failed launch incorrectly required invented outputs or execution: %v", err)
 	}
@@ -430,5 +432,89 @@ func TestCommandOrderPreservesPreconditionsAndInspectionBeforeLink(t *testing.T)
 				t.Fatal("reordered raw observations were accepted")
 			}
 		})
+	}
+}
+
+func normalTrace(code int) ownership {
+	x := &termination{Code: code}
+	return ownership{PID: 41, Primary: "exited", RetirementNS: 1, Retired: true, Steps: []observation{
+		{Operation: "acquire"}, {Operation: "observe", Exit: x}, {Operation: "members", Members: []int{41}},
+		{Operation: "settle", Exit: x, Members: []int{41}}, {Operation: "seal"}, {Operation: "reap", Exit: x}, {Operation: "absent"}, {Operation: "release"},
+	}}
+}
+
+func TestOfflineOwnershipSensitivity(t *testing.T) {
+	for name, change := range map[string]func(*command){
+		"premature":            func(c *command) { s := c.Owner.Steps; s[3], s[5] = s[5], s[3] },
+		"duplicate":            func(c *command) { c.Owner.Steps = append(c.Owner.Steps, c.Owner.Steps[5]) },
+		"missing":              func(c *command) { c.Owner.Steps = append(c.Owner.Steps[:5], c.Owner.Steps[6:]...) },
+		"no-settlement":        func(c *command) { c.Owner.Steps = append(c.Owner.Steps[:3], c.Owner.Steps[4:]...) },
+		"post-release":         func(c *command) { c.Owner.Steps = append(c.Owner.Steps, observation{Operation: "kill"}) },
+		"denied":               func(c *command) { c.Owner.Steps[6].Error = "denied" },
+		"cancel":               func(c *command) { c.Owner.Cancelled = true },
+		"unsettled-stream":     func(c *command) { c.Streams = "partial" },
+		"mismatched-status":    func(c *command) { c.Owner.Steps[5].Exit = &termination{Code: 1} },
+		"concealed-descendant": func(c *command) { c.Owner.Steps[2].Members = append(c.Owner.Steps[2].Members, c.Owner.PID+1) },
+		"invalid-duration":     func(c *command) { c.Owner.RetirementNS = 1000000001 },
+		"no-authority":         func(c *command) { c.Owner.Steps[1].Lost = true },
+	} {
+		t.Run(name, func(t *testing.T) {
+			c := retainedBlockedCaptureForTest(t)
+			change(&c.report.Commands[0])
+			if err := c.save(); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := verifyCapture(c.root, c.output); err == nil {
+				t.Fatal("accepted contradictory process record")
+			}
+		})
+	}
+}
+
+func FuzzRetirementReplay(f *testing.F) {
+	f.Add([]byte{0, 1, 2, 3, 4, 5, 6, 7}, false, false)
+	f.Add([]byte{0, 1, 5, 2, 3, 4, 6, 7}, true, false)
+	f.Fuzz(func(t *testing.T, order []byte, timeout, cancel bool) {
+		if len(order) > 32 {
+			return
+		}
+		r := normalTrace(0)
+		s := r.Steps
+		r.Steps = []observation{}
+		for _, idx := range order {
+			r.Steps = append(r.Steps, s[int(idx)%len(s)])
+		}
+		r.Cancelled = cancel
+		code := 0
+		row := command{Owner: r, ReturnCode: &code, TimedOut: timeout, Streams: "retained"}
+		if processOutcome(row, nil) != (!timeout && !cancel && reflect.DeepEqual(r.Steps, s)) {
+			t.Fatal("receipt replay admitted invalid sequence or rejected intact sequence")
+		}
+	})
+}
+
+func TestFailedRetirementReplay(t *testing.T) {
+	c := testCapture(t)
+	c.ops.absence = func(int) error { return syscall.EPERM }
+	if err := c.experiment("preconditions", func() error {
+		_, err := c.run("repository-revision", []string{"git", "rev-parse", "HEAD"}, "")
+		return err
+	}); err == nil {
+		t.Fatal("expected failed retirement")
+	}
+	if err := c.finish(); err == nil {
+		t.Fatal("expected preserved capture")
+	}
+	result, err := verifyCapture(c.root, c.output)
+	if err != nil || result.Status != "failed" || result.NativeQualified {
+		t.Fatalf("honest failure not replayable: %+v %v", result, err)
+	}
+	row := &c.report.Commands[0]
+	row.Owner.Steps = append(row.Owner.Steps[:5], row.Owner.Steps[6:]...)
+	if err := c.save(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := verifyCapture(c.root, c.output); err == nil {
+		t.Fatal("missing reap hidden by subsequent failure")
 	}
 }
