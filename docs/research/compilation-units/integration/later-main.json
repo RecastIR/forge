@@ -1,0 +1,345 @@
+{
+  "changes": {
+    "compiler/probes/native_abi.c": [
+      "3a7e54f648bd019958f139781b0e7fcf43fe3ad63c6893feeed3632652695da1",
+      "0e49af1f7f486004a9ecccb3d14ceda7c69bbda82a6987450a9a5e85b8b65948"
+    ],
+    "docs/README.md": [
+      "d0e207b63c0fd6f83544b94c58d657187ec99ecf443435033fa071d33177f731",
+      "104a2d98f8c05b4e43792ec1b780d87b88ccc82d647c496529b68771b0c282ff"
+    ],
+    "docs/design-guide.md": [
+      "11973e899747a9a2cb60200ebeb98f79ee4083cae1acf57228e22efe0d47a96b",
+      "696a15de2268d4635216433e0e6d4d0e09874d0a0e266287030d611c2a1a8106"
+    ],
+    "docs/research/application-workloads/a2-crt1/README.md": [
+      "",
+      "89866771b8f39ccb86c8b235550caa91b7b3ff3d15943d720fe7dc8ce2fcc9ac"
+    ],
+    "docs/research/application-workloads/a2-crt1/admission.py": [
+      "",
+      "ed22cb15f9b55a1735fd1b4828fcb541478819cff2af6757d4c18f4f6cf9c48d"
+    ],
+    "docs/research/application-workloads/a2-crt1/binding.cpp": [
+      "",
+      "9ec2d4a1aff221fe17c2d9f6eaf812b9b83c5de6a97bda34ead98a8bb3b1633d"
+    ],
+    "docs/research/application-workloads/a2-crt1/contract.md": [
+      "",
+      "2d96735268f4638e860b7910419101b28ef817812296584b2d208cc1168caed0"
+    ],
+    "docs/research/application-workloads/a2-crt1/evidence/SHA256SUMS": [
+      "",
+      "3f724191fba37138f36630489d9aac1e7bb6a6c87feb540174dfe32d999c3693"
+    ],
+    "docs/research/application-workloads/a2-crt1/evidence/imports.txt": [
+      "",
+      "3f9bcafe4957306cb42b47361739b90d66e330462b9a539204d1e3c73e529fe7"
+    ],
+    "docs/research/application-workloads/a2-crt1/evidence/producer.json": [
+      "",
+      "21538c95ba3b20eb0470ad7f4b919cbf6c45819d630c45ab0d8517bdb4ffa983"
+    ],
+    "docs/research/application-workloads/a2-crt1/evidence/protocol.log": [
+      "",
+      "45f232b60cfbd53f835d795f8100d375df31423b1b7859dc1e45d40c642d7040"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted.md": [
+      "",
+      "a0a5a6f5f5947d2317ed6cfebd68b0d5ad18363af75fca7388c035296d18bccf"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/README.md": [
+      "",
+      "69c8a39566e9b91fe3254acca5273a09c98e1694ad8f4dbd7139084caf575cf3"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/SHA256SUMS": [
+      "",
+      "3f81ec18d581b308de08b3fe59c3106d0803cf9026672c865d15c28256ea754c"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/archive.json": [
+      "",
+      "cf54d72a8e4ad2cc2350fc0ca89e0c77f43edc41114e9d8821b611d6fe9ec420"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/artifact-producers.json": [
+      "",
+      "9e8faffb918d47c317b99da8457dcec612a4421844bee19af4edf46200d3198c"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/evidence.tar.xz.part-00": [
+      "",
+      "7dc1d2bd72e76ec96343a40d84bd62c0c621ebd4a62ba63ea4e0a6f242027824"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/evidence.tar.xz.part-01": [
+      "",
+      "d0ddcd81ef6388763dd30377c93c2f84f002ce1b88e08277c5d87fc56abed024"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/evidence.tar.xz.part-02": [
+      "",
+      "b2d1a27c20b449df8a26fb0e1cc3049532d498c2a132ed86f3845e1ae5fb78b0"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/evidence.tar.xz.part-03": [
+      "",
+      "34f15a3cffb439fd7522b37d2c94ee70b23967fe4ca1bbf6ec7fc50109936976"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/evidence.tar.xz.part-04": [
+      "",
+      "f8d8ecaa59beb8ab48b4aed5f8755f7e752647fefff9c65855446a63fadb2a6b"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/replay.py": [
+      "",
+      "1b09ce9aff505c9f74624749578cf7599e31912d0393bcf476658f43f0f7761e"
+    ],
+    "docs/research/application-workloads/a2-crt1/hosted/result.json": [
+      "",
+      "b03ffce09c196942326cdc1b837eea50df2b1a6985ff85d6dc7e37170159a219"
+    ],
+    "docs/research/application-workloads/a2-crt1/implementation.md": [
+      "",
+      "8c72431b427659090700e651f0da11ffdbaf205d86638fc68e110dc15993d664"
+    ],
+    "docs/research/application-workloads/a2-crt1/measure.cpp": [
+      "",
+      "6859d446da46659c75df0bc9949ad94673ba7ca89edb4093621e0805335aa844"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/admission.json": [
+      "",
+      "f99a7f42f57a8c49de649d9466b132e099b3ef1116201f5c3837958b893c0ae3"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/compiling.csv": [
+      "",
+      "a85d987c40920a952d440e440a12f6d62b41a8428b8b900414489d45ab13b6a6"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/concurrent.csv": [
+      "",
+      "0f1dd58b20055d065f9b5878b179229908d54fab2c8559165bdfeb872b9aa61e"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/observations.bin.gz": [
+      "",
+      "88bd01db55878b993b41374133481d08f6516c06f8669da9cb473d2f1e259e14"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/receipts.json": [
+      "",
+      "9fd15d59d3f84203f6d826a904b2feb30e6ec7d3560e274c3110a3c582df42ed"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/successors.json": [
+      "",
+      "7ae8f5f7a796577f97967344b8528dc5d08a3b4f35be6bc23797d89407a62376"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/supplement.json": [
+      "",
+      "2a70d79aa6531c6dfdba683dbdd4ee776b2130fc608b46346466660395d19be5"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/timeout.json": [
+      "",
+      "f4074209d7d8bc9e740298c1e2c4642e75d85df9da4ca9e0dd813115fb682d83"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/timings.csv": [
+      "",
+      "4e53862e3b5a5520b147e90b3bd1e2f3c88e3a2882cbd423074e4e8f412f0eb2"
+    ],
+    "docs/research/application-workloads/a2-crt1/native/timings.md": [
+      "",
+      "295aa6177f6ea9e3811e237483e7619e46261584f639c1eb4611c3f385060451"
+    ],
+    "docs/research/application-workloads/a2-crt1/probe.cmake": [
+      "",
+      "fc4b03939cb208430dd288328e80566b8099e868ec7bcf57b639f0486bc69427"
+    ],
+    "docs/research/application-workloads/a2-crt1/receipts.py": [
+      "",
+      "e1eef77ee96f57a4f30887819319538bf341795ef2dd737bbbfa31035280d314"
+    ],
+    "docs/research/application-workloads/a2-crt1/reference.md": [
+      "",
+      "3490c9d657b3cd57945cb35b1ac2df636d3aefe6e670a54d78fa44372801fb43"
+    ],
+    "docs/research/application-workloads/a2-crt1/samples.py": [
+      "",
+      "ab09b21f0b882bfe274dbe41fd13ac0354e2516436cae939276eac88fa31cbec"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/README.md": [
+      "",
+      "3b74c132c0480a9d4472954416f096a9bd197f00767d3c5fe161db83acbb2001"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/SHA256SUMS": [
+      "",
+      "7b9350df2aa04ec1062ba45d0f481fe2457c841899d548087d7c581617ae4672"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/github.json": [
+      "",
+      "f6d5dcc3a31bbfe76b682c5c7d53596a1f1525acf6d851a8a5eefea2e595c7d7"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/result.json": [
+      "",
+      "9c4153bfc791730c3ee4d2f2bebd0e74f38f214599831a4fac9d5f4b5b6db331"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/stage1.yml": [
+      "",
+      "c60dffea5102f8a29aa0435ace0e8a6736943f890cef0ed17501b6c271e72c08"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/test_verify.py": [
+      "",
+      "46b935b0515318efd4737fbae49b8638c4a2465da227663bd208b36a9586d8bc"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/verify.py": [
+      "",
+      "789905ba4342f66974c6b938ea77ccff57a8e1c7416560774a622e74e8dfe36f"
+    ],
+    "docs/research/application-workloads/a2-crt1/stage1/windows.zip": [
+      "",
+      "27af7b0dc7e8992ec58c7de155d787b6a5031d2c4df18f7724e425e1d5b96984"
+    ],
+    "docs/research/application-workloads/a2-crt1/successors.py": [
+      "",
+      "ea38e35b11c176b6003c30b29345bb694936e085a3f49fbf0f0d5316cb57de9c"
+    ],
+    "docs/research/application-workloads/a2-crt1/supplement.py": [
+      "",
+      "8c257287ba94d9c21551b0938786cbfe096126956edfd16523dc1c7fb75c9a47"
+    ],
+    "docs/research/application-workloads/a2-crt1/validation.md": [
+      "",
+      "2d0501dcf4c801014f9b03aa7d85c12f981647eb3c9319e3b10f22ed4afabc30"
+    ],
+    "docs/runtime-architecture.md": [
+      "3d67d1134b7b6ca039ef145a42fc2a8304493c53ab8a05adef539b23508028ef",
+      "4fabd9965cbf22bb94468767aff9a188bd2c321e9810008128811fc4ea6cd357"
+    ],
+    "runtime/README.md": [
+      "82649cdc3e78b9c1c6e65d7ca1c65392eab4cf16a9aa0b7a76c532097cc94031",
+      "345805e2773377fcc4df10252aab026f1dd272ee28381dc186693d9683f5df39"
+    ],
+    "runtime/include/forge/runtime.h": [
+      "74e576e9337322ee7dda4b9d4d63e87d77dfef635a0c33f7938dd984e2deb634",
+      "b18ed971b762cdf0641a7fe3267916b88785186f3c6dfeb05cf5c18948c47928"
+    ],
+    "runtime/include/forge/service_signature.h": [
+      "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+      "a4adfac588a9adda2d9e9ca3e49f561ebde6318e705845e3ffe76ef351340514"
+    ],
+    "runtime/src/compat/crt/msvcrt.cpp": [
+      "a3e2d969c4ae0936cc9b7e1a99d9c7c565b0f311c9a5feac643f4305eaa4d321",
+      "a3556af8584bdb5bc32110e0fbaaf5f0d523ef54c3ca69629dd56d3c757af660"
+    ],
+    "tests/differential/reference/stricmp/build.py": [
+      "",
+      "7c6f6d179f906a9f53debaa3f07afa2ca5b10a938e61025075fb27d2a44a7868"
+    ],
+    "tests/differential/reference/stricmp/capture.py": [
+      "",
+      "5af68b8ba89275f7cb95c82586a1784fb8452d099c363d1a94428e4eda3e1bf6"
+    ],
+    "tests/differential/reference/stricmp/corpus.py": [
+      "",
+      "df02af9376d78886372ec64d91409e4bc8df1cec523ae74307ca4f9aa5b876a3"
+    ],
+    "tests/differential/reference/stricmp/probe.c": [
+      "",
+      "64f6b341022fe9bebfaa737c413fb93b0d188f4b3315403dbfbce4533d383ad3"
+    ],
+    "tests/differential/reference/stricmp/test_capture.py": [
+      "",
+      "e9345adc48f805b198dccb7ba95b060764488aaef9674fe1e498116f4d417a7a"
+    ],
+    "tests/fixtures/executable-stricmp.s": [
+      "",
+      "3a442167a95435094743fa5e762b2a527c5bb8789922efc437fd2a5e66eed5f7"
+    ],
+    "tests/fixtures/stricmp-observer.cpp": [
+      "",
+      "18d1ca328daca857444efba76900e1c92c862bc4ebe40041fcd4aec120e2459b"
+    ],
+    "tests/integration/stricmp_comparison.py": [
+      "",
+      "fd0e6d70aa84b7bdde3421d23bba7599485d717a8b311d68d925b1b1d4b57d64"
+    ],
+    "tests/integration/stricmp_fixture.py": [
+      "",
+      "6644fbe72520379fe0d0edf31786132ee7bc6fa0534868bac2cb492b2b5bdeed"
+    ],
+    "tests/integration/test_executable.py": [
+      "fa47d2a781902674d422e4b34c81774a11183f5c16024b07db75bc95f5869fb6",
+      "d95d841c760b27b905c523c9d8348ab343c35d456905da69761311c8957f3eb2"
+    ],
+    "tests/integration/test_imports.py": [
+      "836de281683e06a31c65227a584761e06524f4ec3da4f3645f684faa5b97e040",
+      "2ff899593eee3cf79b6f7c42589f0b26c7aa827b31a19919666b4568761fa03e"
+    ],
+    "tests/integration/test_service_abi.py": [
+      "2c3f283bdd79746927b925a6a6dd2f071b46f657da5b3182c4bfdffade8abfab",
+      "47ab68ebce2070ce0636f614a9a8bdb3fa3fb8d9a2c1087460c15946347bd720"
+    ],
+    "tests/unit/runtime_address_space.cpp": [
+      "b04d8974662b380e7730d8fd956a26fe8de4e1e974a7d6843725b6216385cc24",
+      "a5fe1c778910120ce3648b6e2cb46ff20683068d9fafb9364e0e6163b81541ee"
+    ],
+    "tests/unit/runtime_memory.cpp": [
+      "0331bb955fe41eb02e576b49deadef305f3d729388a38ae99acf2d3195e0de4b",
+      "7ab2d2088ee7fc79206e7545c5334d8c527caf4772d89f999ef45057ae84fb4c"
+    ],
+    "tests/unit/runtime_memory_qualification.cpp": [
+      "b1ea5b5b11e15df9ff27ca722e8e6956654e2fda85d8b827bbe22b7d969f851d",
+      "27c7b31e55d52a96f9deb53ac07dcd1e4e181811afad27be2e55e9f16c9bda34"
+    ],
+    "tests/unit/runtime_process.cpp": [
+      "6b0dbbe3cd854292ee897e4d5de6dbfe16ab5dcbf60c1edcaf1c9225b082d32e",
+      "acfdf75b91905b86be0141179b56ad0fe8110eafc425cb8ab0dae16f1197a982"
+    ]
+  },
+  "direct_observation_changes": [],
+  "existing_guard_paths": [
+    "compiler/probes/native_abi.c",
+    "runtime/README.md",
+    "runtime/include/forge/runtime.h",
+    "runtime/include/forge/service_signature.h",
+    "runtime/src/compat/crt/msvcrt.cpp",
+    "tests/integration/test_executable.py",
+    "tests/integration/test_imports.py",
+    "tests/integration/test_service_abi.py",
+    "tests/unit/runtime_address_space.cpp",
+    "tests/unit/runtime_memory.cpp",
+    "tests/unit/runtime_memory_qualification.cpp",
+    "tests/unit/runtime_process.cpp"
+  ],
+  "from": "d162439b4e30b2feffe8c388c75e24e6527afcff",
+  "integration_overlap": [],
+  "new_under_compiler_runtime_tests": [
+    "tests/differential/reference/stricmp/build.py",
+    "tests/differential/reference/stricmp/capture.py",
+    "tests/differential/reference/stricmp/corpus.py",
+    "tests/differential/reference/stricmp/probe.c",
+    "tests/differential/reference/stricmp/test_capture.py",
+    "tests/fixtures/executable-stricmp.s",
+    "tests/fixtures/stricmp-observer.cpp",
+    "tests/integration/stricmp_comparison.py",
+    "tests/integration/stricmp_fixture.py"
+  ],
+  "qualification": {
+    "historical": {
+      "changed": {},
+      "changed_count": 0,
+      "forms": {
+        "stale": 7,
+        "unknown": 1,
+        "unqualified": 24
+      },
+      "pilot": "validated",
+      "report_sha256": "409d9ae2594f64ff0a7e5a8086c448ae0511a6bb2e19ef2c2246d6b4470932ac",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "ef5fe837695d529fceffcb7a47bf0d77937437e46a7c7831031d4d4a58d93f01",
+    "structural": {
+      "changed": {},
+      "changed_count": 0,
+      "forms": {
+        "unknown": 1,
+        "unqualified": 31
+      },
+      "pilot": "not-run",
+      "report_sha256": "98069256dd6ea3c6b6e28fa67e74ea6fc8259636acce5471441490124c025069",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "revision": "827e96d753a96bbbc25a75735c802431c7b38947"
+}

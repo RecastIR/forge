@@ -2,6 +2,8 @@
 
 The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acceptance) at [`be3c2a7`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) for the tracked, opt-in Make-to-Go integration and quarantine of managed builds within trusted jobs. Python retains production authority. [Independent prerequisites](tool-r7/transition.md#independent-prerequisite-matrix) remain open.
 
+[BUILD.1-V.2](../compilation-units/integration/README.md) compares the integrated process owner with the accepted TOOL.R7 F1 bindings and records the offline replay and inherited qualification failures.
+
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
 The maintainer accepted [TOOL.R2](tool-r2/README.md#maintainer-acceptance) at [`90d2233`](https://github.com/RecastIR/forge/commit/90d22331b387d1d013e54bd738929e5f08fb7cd6) for subsequent candidate integration. [PR #116](https://github.com/RecastIR/forge/pull/116) is integrated on the common candidate. TOOL.R4 owns bounded admission.

@@ -9,6 +9,9 @@ and [later cancellation record](retirement/attempt-1-completed.json) describe
 the same attempt. The job never received a runner. Native O0/O2 qualification
 still requires a separately authorized campaign and complete offline replay.
 
+[BUILD.1-V.2](integration/README.md) records the tooling candidate integration,
+its separate producer identity and the remaining qualification work.
+
 This appendix supports the [compilation-unit architecture](../compilation-unit-architecture.md)
 and [cross-unit contracts](../compilation-unit-contracts.md). It supplies a small,
 reproducible experiment for the native mechanism uncertainty identified by

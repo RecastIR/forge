@@ -1,0 +1,27 @@
+// Test-only overlay on the integrated package, with no change to its CLI.
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestCombinedPreparation(t *testing.T) {
+	dir := os.Getenv("PREPARATION")
+	data, err := os.ReadFile(filepath.Join(dir, "build.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var record buildRecord
+	if err := decodeBuildRecord(data, &record); err != nil {
+		t.Fatal(err)
+	}
+	if err := validatePreparation(dir, record); err != nil {
+		t.Fatal(err)
+	}
+	record.Schema = "forge-build1-runner-build-v2"
+	if err := validatePreparation(dir, record); err == nil {
+		t.Fatal("accepted a mixed generation")
+	}
+}

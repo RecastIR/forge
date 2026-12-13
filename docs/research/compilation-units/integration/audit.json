@@ -1,0 +1,227 @@
+{
+  "capture": "blocked",
+  "preparation": "not_run",
+  "producer": "935fdc641b03f3afeccabfa1ceb7d7275a1bf589",
+  "results": {
+    "authority-settle": {
+      "diagnostic": "repository-revision: terminal conflict inconsistent at settle",
+      "exit": 1,
+      "expected_diagnostic": "terminal conflict inconsistent at settle",
+      "expected_exit": 1,
+      "receipt_sha256": "3161a0c228f17b34b58f2756f56710e8cab1fa26d9d3c0bc5e129c399c139c31"
+    },
+    "build-conflict": {
+      "diagnostic": "producer provenance: invalid preparation command build-runner",
+      "exit": 1,
+      "expected_diagnostic": "invalid preparation command build-runner",
+      "expected_exit": 1,
+      "receipt_sha256": "f4d57a5d4bcce1590f33e89113c5adef1cd1b01563284ff389d4bc17a5847190"
+    },
+    "build-reap": {
+      "diagnostic": "producer provenance: invalid preparation command build-runner",
+      "exit": 1,
+      "expected_diagnostic": "invalid preparation command build-runner",
+      "expected_exit": 1,
+      "receipt_sha256": "03f163d4a8ea474e81b3e2d859da7c0d8aeab05c40a7e4e492e1423754e5fc05"
+    },
+    "cancelled": {
+      "diagnostic": "command repository-revision success contradicts raw process outcome",
+      "exit": 1,
+      "expected_diagnostic": "success contradicts",
+      "expected_exit": 1,
+      "receipt_sha256": "57a98bb8279d144d3136141a72adb1e37c8752bc8f59e74e890c997b782c05d0"
+    },
+    "combined-as-standalone": "producer provenance: producer source inventory differs from the complete trusted checkout: \u003cnil\u003e",
+    "conflict-confirmed": {
+      "diagnostic": "repository-revision: unsubstantiated retirement verdict",
+      "exit": 1,
+      "expected_diagnostic": "unsubstantiated retirement verdict",
+      "expected_exit": 1,
+      "receipt_sha256": "a2eabc10d606e1af9de28fa79e891fb52e6678afd62f30f24779366c1495ae88"
+    },
+    "conflict-final-streams": {
+      "diagnostic": "repository-revision: unconfirmed writers",
+      "exit": 1,
+      "expected_diagnostic": "unconfirmed writers",
+      "expected_exit": 1,
+      "receipt_sha256": "20a2286b6c5ca51a1af132455a42ac19e1a4c270f0f06fc8f74f6310747b87d1"
+    },
+    "duplicate-reap": {
+      "diagnostic": "repository-revision: unknown, duplicated or out-of-order operation reap",
+      "exit": 1,
+      "expected_diagnostic": "out-of-order operation reap",
+      "expected_exit": 1,
+      "receipt_sha256": "c12306714b435a87be2a3d4fef829f76b33f6162778d1ca160adb515df8698bf"
+    },
+    "forged-conflict": {
+      "diagnostic": "repository-revision: terminal conflict inconsistent at settle",
+      "exit": 1,
+      "expected_diagnostic": "terminal conflict inconsistent at settle",
+      "expected_exit": 1,
+      "receipt_sha256": "1ced55e5b5285ec6e8bc54f7ee9016dc671ed087b00bd27c1ea26fb3c47bc091"
+    },
+    "git-conflict": {
+      "diagnostic": "producer provenance: invalid preparation command build-tree",
+      "exit": 1,
+      "expected_diagnostic": "invalid preparation command build-tree",
+      "expected_exit": 1,
+      "receipt_sha256": "689645e8dd50fdabefee17c2f0960dce56aae38998051c1827831c2f27369bc9"
+    },
+    "git-settle": {
+      "diagnostic": "producer provenance: invalid preparation command build-tree",
+      "exit": 1,
+      "expected_diagnostic": "invalid preparation command build-tree",
+      "expected_exit": 1,
+      "receipt_sha256": "6b483f0e8e91083467d3fc50fe530414cdf3e8cc8bbf71893f35fc3a86a822c0"
+    },
+    "hidden-conflict": {
+      "diagnostic": "repository-revision: terminal conflict inconsistent at settle",
+      "exit": 1,
+      "expected_diagnostic": "terminal conflict inconsistent at settle",
+      "expected_exit": 1,
+      "receipt_sha256": "accf7cd92c22cca73cd343bdb7e39768737d7371b8b5796b6ab7f767b38d0538"
+    },
+    "intact": {
+      "diagnostic": "",
+      "exit": 2,
+      "expected_diagnostic": "",
+      "expected_exit": 2,
+      "receipt_sha256": "5ae5ccbd016c94cadc7b49cc41677ee71baf62441205060a32734f7ed6337dfe"
+    },
+    "late-signal": {
+      "diagnostic": "repository-revision: unknown, duplicated or out-of-order operation kill",
+      "exit": 1,
+      "expected_diagnostic": "out-of-order operation kill",
+      "expected_exit": 1,
+      "receipt_sha256": "fffd4cd9d40566538f1ed3241833efb9802947a30647a8bc30c132a50e289999"
+    },
+    "manifest-only": {
+      "diagnostic": "producer provenance: inconsistent preparation receipt",
+      "exit": 1,
+      "expected_diagnostic": "inconsistent preparation receipt",
+      "expected_exit": 1,
+      "receipt_sha256": "363d688c23279487594282c2a96f49051198c8b0f1cb81947467ffa2f71e4541"
+    },
+    "missing-false": {
+      "diagnostic": "missing, aliased or unexpected receipt field",
+      "exit": 1,
+      "expected_diagnostic": "missing, aliased",
+      "expected_exit": 1,
+      "receipt_sha256": "70d5166a5a63f6433e4f3a8d48f7a222121b9c01b415dc097d5ad838effb153b"
+    },
+    "missing-poll": {
+      "diagnostic": "repository-revision: incomplete intermediate settlement poll",
+      "exit": 1,
+      "expected_diagnostic": "incomplete intermediate settlement poll",
+      "expected_exit": 1,
+      "receipt_sha256": "95fad631f891d07a0c7ef762aa66d3b5e425ba2a5c5c2516adfdac08b29c7490"
+    },
+    "poll-settle": {
+      "diagnostic": "repository-revision: terminal conflict inconsistent at settle",
+      "exit": 1,
+      "expected_diagnostic": "terminal conflict inconsistent at settle",
+      "expected_exit": 1,
+      "receipt_sha256": "fd501d176ead73a4587f33518069068e97f071d084ce814128c07ed0ee693f17"
+    },
+    "preparation-inventory": {
+      "diagnostic": "producer provenance: incomplete or inconsistent preparation inventory",
+      "exit": 1,
+      "expected_diagnostic": "inconsistent preparation inventory",
+      "expected_exit": 1,
+      "receipt_sha256": "079698fcf963c9b176679f5838b81c4e0cc11b2780846dbba34a842c2920b109"
+    },
+    "reap-signal": {
+      "diagnostic": "repository-revision: terminal conflict inconsistent at reap",
+      "exit": 1,
+      "expected_diagnostic": "terminal conflict inconsistent at reap",
+      "expected_exit": 1,
+      "receipt_sha256": "ec399168a9e3e008acf449974bcd1423220112b1f84e91a935a00633609737bf"
+    },
+    "rehash-standalone-binary": "producer provenance: retained binary does not carry the declared source and toolchain build relationship",
+    "relabel-old-producer": {
+      "diagnostic": "producer provenance: retained binary does not carry the declared source and toolchain build relationship",
+      "exit": 1,
+      "expected_diagnostic": "retained binary does not carry",
+      "expected_exit": 1,
+      "receipt_sha256": "5781f6841112df3ee7283fcd9c9e72ba3091b536cd427b3d2b191517ed44390f"
+    },
+    "settle-disappears": {
+      "diagnostic": "repository-revision: terminal conflict inconsistent at settle",
+      "exit": 1,
+      "expected_diagnostic": "terminal conflict inconsistent at settle",
+      "expected_exit": 1,
+      "receipt_sha256": "e29620772d97933b906c44d0876b66236ea7e497dda3a83213619944e2a23608"
+    },
+    "standalone-as-combined": "producer provenance: producer source inventory differs from the complete trusted checkout: \u003cnil\u003e",
+    "unstable-stream": {
+      "diagnostic": "unfinished output has a final inventory",
+      "exit": 1,
+      "expected_diagnostic": "unfinished output",
+      "expected_exit": 1,
+      "receipt_sha256": "ac4cc2bc8c228f18a050e37d77aa58ca457e7f8c6936d7dbd56005d53ac70263"
+    },
+    "v3-relabel": {
+      "diagnostic": "unsupported or modified historical producer receipt; native v5 evidence is required",
+      "exit": 1,
+      "expected_diagnostic": "unsupported or modified historical",
+      "expected_exit": 1,
+      "receipt_sha256": "6cdcb209b68a350cbe0d76e37fadf01a09244acef9823dc9ecd634189d0aec18"
+    },
+    "v4-native-v3-build": {
+      "diagnostic": "unsupported or modified historical producer receipt; native v5 evidence is required",
+      "exit": 1,
+      "expected_diagnostic": "unsupported or modified historical",
+      "expected_exit": 1,
+      "receipt_sha256": "9827736375ce3e912164f67f685913a07490aada1e9594070a55c062d789896a"
+    },
+    "v4-preparation-v3-build": {
+      "diagnostic": "producer provenance: inconsistent preparation receipt",
+      "exit": 1,
+      "expected_diagnostic": "inconsistent preparation receipt",
+      "expected_exit": 1,
+      "receipt_sha256": "250f3b95fc021d37809ff06b847f99cd0ac32e29d93b7709f64c75b510cf48f4"
+    },
+    "v5-native-v2-build": {
+      "diagnostic": "producer provenance: producer revision/source/toolchain contract mismatch",
+      "exit": 1,
+      "expected_diagnostic": "producer revision/source/toolchain contract mismatch",
+      "expected_exit": 1,
+      "receipt_sha256": "774e00c8abf2c5312ad4137bd25644c4f6379e1f6c368330d6b686b35b086b71"
+    }
+  },
+  "source_digest": "98cb2a8b64747b68969cc94348445b393648cd223dcab7876f8f146705519032",
+  "sources": {
+    "docs/research/compilation-units/incompatible-musttail.ll": "23cd51514ac1a607e7b7439656e329926ac62f458a270a5b855b164c052f6d0a",
+    "docs/research/compilation-units/support.ll": "596e790eb5d73746570107934f2c1436df55496faa433ae118fe69951f36c023",
+    "docs/research/compilation-units/unit-a.ll": "301d9450bdcc43b6c46f56608514671c4c86415ffc8e2e45aaee4b7b15297ddd",
+    "docs/research/compilation-units/unit-b.ll": "f4bd4f82286313401bfca01eae42f6fe414f0f4e99a16bf1f097d91d6922952e",
+    "tools/compilation-units/capture.go": "04cbc65e83839e4ee725cb86f14d05d96c47f5cd1d3c97d6f2d5d2058e70974b",
+    "tools/compilation-units/capture_test.go": "6aa19cf0344297087c57481531d67c65c5c5ee1bbffd2b67be394aa8f4bfd2f2",
+    "tools/compilation-units/lifecycle.go": "8038fef1b7ff26cb0ffce4089a60ae18d3c78c3c65b10841e9665fb8a8ccd1dc",
+    "tools/compilation-units/main.go": "a3de228cb47c2c6217332be9f29da07651be117a27be3be7f411c0e9469bf688",
+    "tools/compilation-units/object_inspection.go": "387da87aac99a7b16631196f2e9db0a482824916002b1375e5496fe598cb7627",
+    "tools/compilation-units/object_inspection_test.go": "afac650e24cb16538b078d5067fed54a17b6eeb717167916a37442300483b453",
+    "tools/compilation-units/observe.go": "521090e9c1ed75732a3c166c2f8198e82cbcc02c73c9436ddc343fdf8de86367",
+    "tools/compilation-units/observe_darwin.go": "e520064a615866fe981a399ac7afee72cea14a22592e088cb38dadfd0accabca",
+    "tools/compilation-units/observe_darwin_test.go": "1516fe8a78006cc9a38a4c87e496a8465e6cb6080065a299bc91e5446e4239ba",
+    "tools/compilation-units/observe_linux.go": "95206952aa5c80a0aee0434e642b28d52281c1423b093405c828fa073f115ba6",
+    "tools/compilation-units/observe_linux_test.go": "ebdf260381e488aecbb5f8e5c508b449f5bd7f75e8c1d552164a2ea7760e1118",
+    "tools/compilation-units/observe_wait_test.go": "ae57e53cf247e9ac00778a170da30900deaca7210cc15c4d11ab148c80f22d55",
+    "tools/compilation-units/owner.go": "e1230464c54b522bd60e7240ca66aa18aa031473d89a528b5b29635d42a94096",
+    "tools/compilation-units/owner_test.go": "af99a91cb62373794893c725bb981991cc121abc08c1695ca3d0bd89d66de26b",
+    "tools/compilation-units/provenance.go": "8066404265432ac140af940ff7f7a4280a5001ad277cc3cf1409000267a1b3e6",
+    "tools/compilation-units/provenance_test.go": "d1ddf6a3d94c3711f99f19b365cbc8832e05302797225d6839a548b3a5edf543",
+    "tools/compilation-units/terminal_test.go": "4ff6c2a679188293e0600319898b065dd9e0d6fd093ec1e1aebdd1856b5f2a1c",
+    "tools/compilation-units/validate.go": "efe966b9ff9c8ef283d423b7c2eadefdb9dfe509d415dbbb2961ba87f14182b6",
+    "tools/compilation-units/validate_native.go": "3adfaf90f4a08987ef63730140cb9763c06c04021cd56f85ee0118b9428ebaaf",
+    "tools/compilation-units/validate_owner.go": "29386e5795bd9b7e7bf90c6058f3e0c1f0d7708c7b421136d3db74e66dc017f1",
+    "tools/compilation-units/validate_test.go": "52a7d42f075dd209eb97b3694d982a876751b710912b57260f55f72b8f9fe3a0",
+    "tools/go.mod": "935f29e8b4af4cb56cf1ca70487f0e8c553b08bc2ea434fc8c9a7d36fb3ad511",
+    "tools/internal/research/harness.go": "fb6d802a1414bb4b330e73b4d9b815d914cc59150ac3d8562efabbd119f7c9dd",
+    "tools/internal/research/identity.go": "b61dd10dad359c4ce68d611faeb95ca32dbd769d7f2ac00e71331b20cf9fbb81",
+    "tools/internal/research/stats.go": "c7457d40152a1c57211ce9eeef7b0bc44ad57344ecb8bc61bd314e420bf6947c",
+    "tools/internal/research/stats_test.go": "56c6aa3473e15dc9c688b7417519493ae9b217a6ec9f642a3af40cd39bc4321b"
+  },
+  "tree": "fad0c0a4822fe7c660d191db4a084c28ab86b655",
+  "verifier": "1a35c11244933c56144a0985b78b65991516d62b43027ff4520ec6ebb029340e"
+}
