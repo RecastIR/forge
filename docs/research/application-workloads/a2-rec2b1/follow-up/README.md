@@ -1,5 +1,11 @@
 # A2.REC.2b.1a · Saved-import frame costs and native readiness
 
+**Independent F1 review only. F2 remains open.** The [Release differential
+timeout and producer receipts](differential/README.md) stopped local
+qualification before the fresh aggregate campaign. The [focused timing
+investigation](diagnosis.md) and [reproduction guide](reproduce.md)
+describe the separate diagnostic observations.
+
 This follow-up preserves the [original investigation](../README.md), including
 its failed aggregate runs. It compares integrated `827e96d753a96bbbc25a75735c802431c7b38947`,
 reviewed `3e6105148dd437e97d2b4304b1b361899e0b2557`

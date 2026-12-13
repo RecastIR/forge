@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "build_config": "release",
+  "selection": "all",
+  "status": "failed",
+  "executed": 82,
+  "passed": 81,
+  "uncovered": 16,
+  "blocked": 2,
+  "cases": [
+    {
+      "fixture_id": "arithmetic/add_i64",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/add_i64/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/basic",
+      "status": "uncovered",
+      "scope": null,
+      "report": "arithmetic/basic/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/carry_chain",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/carry_chain/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/conditional_moves",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/conditional_moves/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/extensions",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/extensions/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/flag_adc",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/flag_adc/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/flag_add",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/flag_add/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/flag_sbb",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/flag_sbb/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/flag_sub",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/flag_sub/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/imul_immediate",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/imul_immediate/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/integer_mix",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/integer_mix/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/joined_flags",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/joined_flags/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/logic_flags",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/logic_flags/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/memory_and32mi",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/memory_and32mi/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/memory_cmp32mi",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/memory_cmp32mi/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/memory_cmp32mr",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/memory_cmp32mr/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/memory_cmp64mi32",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/memory_cmp64mi32/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/memory_or32rm",
+      "status": "infrastructure_failure",
+      "scope": "function",
+      "report": "arithmetic/memory_or32rm/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/mixed_widths",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/mixed_widths/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/multiply_flags",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/multiply_flags/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/neg_flags",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/neg_flags/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/observe_add_byte",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/observe_add_byte/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/observe_mov_ah",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/observe_mov_ah/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/observe_mov_ax",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/observe_mov_ax/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/observe_mov_eax",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/observe_mov_eax/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/observe_shr_dword",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/observe_shr_dword/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/predicates",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/predicates/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/sequence_alias",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/sequence_alias/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/sequence_carry_borrow",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/sequence_carry_borrow/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/sequence_flag_preserve",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/sequence_flag_preserve/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/sequence_join",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/sequence_join/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/sequence_shift",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/sequence_shift/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/sequence_stack",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/sequence_stack/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/shift_dword",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/shift_dword/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/shift_flags",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/shift_flags/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/shift_one",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/shift_one/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/shift_widths",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/shift_widths/result.json"
+    },
+    {
+      "fixture_id": "arithmetic/weighted_pair_i64",
+      "status": "passed",
+      "scope": "function",
+      "report": "arithmetic/weighted_pair_i64/result.json"
+    },
+    {
+      "fixture_id": "control_flow/branches",
+      "status": "uncovered",
+      "scope": null,
+      "report": "control_flow/branches/result.json"
+    },
+    {
+      "fixture_id": "control_flow/carry_loop",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/carry_loop/result.json"
+    },
+    {
+      "fixture_id": "control_flow/counted_sum",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/counted_sum/result.json"
+    },
+    {
+      "fixture_id": "control_flow/diamond",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/diamond/result.json"
+    },
+    {
+      "fixture_id": "control_flow/entry_backedge",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/entry_backedge/result.json"
+    },
+    {
+      "fixture_id": "control_flow/flag_join",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/flag_join/result.json"
+    },
+    {
+      "fixture_id": "control_flow/identical_successors",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/identical_successors/result.json"
+    },
+    {
+      "fixture_id": "control_flow/jcc",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/jcc/result.json"
+    },
+    {
+      "fixture_id": "control_flow/jump_table",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/jump_table/result.json"
+    },
+    {
+      "fixture_id": "control_flow/multibyte_nop",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/multibyte_nop/result.json"
+    },
+    {
+      "fixture_id": "control_flow/nested_exits",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/nested_exits/result.json"
+    },
+    {
+      "fixture_id": "control_flow/partial_join",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/partial_join/result.json"
+    },
+    {
+      "fixture_id": "control_flow/prefixed_nop",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/prefixed_nop/result.json"
+    },
+    {
+      "fixture_id": "control_flow/shift_loop",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/shift_loop/result.json"
+    },
+    {
+      "fixture_id": "control_flow/switch",
+      "status": "passed",
+      "scope": "function",
+      "report": "control_flow/switch/result.json"
+    },
+    {
+      "fixture_id": "cpp/lifetime",
+      "status": "uncovered",
+      "scope": null,
+      "report": "cpp/lifetime/result.json"
+    },
+    {
+      "fixture_id": "frames/branch_locals",
+      "status": "passed",
+      "scope": "function",
+      "report": "frames/branch_locals/result.json"
+    },
+    {
+      "fixture_id": "frames/calculate",
+      "status": "passed",
+      "scope": "function",
+      "report": "frames/calculate/result.json"
+    },
+    {
+      "fixture_id": "frames/count_locals",
+      "status": "passed",
+      "scope": "function",
+      "report": "frames/count_locals/result.json"
+    },
+    {
+      "fixture_id": "functions/calls",
+      "status": "uncovered",
+      "scope": null,
+      "report": "functions/calls/result.json"
+    },
+    {
+      "fixture_id": "functions/continuations",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/continuations/result.json"
+    },
+    {
+      "fixture_id": "functions/flags",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/flags/result.json"
+    },
+    {
+      "fixture_id": "functions/indirect_calls",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/indirect_calls/result.json"
+    },
+    {
+      "fixture_id": "functions/leaves",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/leaves/result.json"
+    },
+    {
+      "fixture_id": "functions/mutual",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/mutual/result.json"
+    },
+    {
+      "fixture_id": "functions/recursive",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/recursive/result.json"
+    },
+    {
+      "fixture_id": "functions/sequence",
+      "status": "passed",
+      "scope": "function",
+      "report": "functions/sequence/result.json"
+    },
+    {
+      "fixture_id": "globals/array",
+      "status": "passed",
+      "scope": "function",
+      "report": "globals/array/result.json"
+    },
+    {
+      "fixture_id": "globals/counters",
+      "status": "passed",
+      "scope": "function",
+      "report": "globals/counters/result.json"
+    },
+    {
+      "fixture_id": "globals/pointer",
+      "status": "passed",
+      "scope": "function",
+      "report": "globals/pointer/result.json"
+    },
+    {
+      "fixture_id": "globals/retarget",
+      "status": "passed",
+      "scope": "function",
+      "report": "globals/retarget/result.json"
+    },
+    {
+      "fixture_id": "globals/rmw",
+      "status": "passed",
+      "scope": "function",
+      "report": "globals/rmw/result.json"
+    },
+    {
+      "fixture_id": "globals/state",
+      "status": "uncovered",
+      "scope": null,
+      "report": "globals/state/result.json"
+    },
+    {
+      "fixture_id": "globals/static_lookup",
+      "status": "passed",
+      "scope": "function",
+      "report": "globals/static_lookup/result.json"
+    },
+    {
+      "fixture_id": "image/direct",
+      "status": "passed",
+      "scope": "function",
+      "report": "image/direct/result.json"
+    },
+    {
+      "fixture_id": "image/lookup",
+      "status": "passed",
+      "scope": "function",
+      "report": "image/lookup/result.json"
+    },
+    {
+      "fixture_id": "image/loop",
+      "status": "passed",
+      "scope": "function",
+      "report": "image/loop/result.json"
+    },
+    {
+      "fixture_id": "image/spill",
+      "status": "passed",
+      "scope": "function",
+      "report": "image/spill/result.json"
+    },
+    {
+      "fixture_id": "image/target_join",
+      "status": "passed",
+      "scope": "function",
+      "report": "image/target_join/result.json"
+    },
+    {
+      "fixture_id": "image/widths",
+      "status": "passed",
+      "scope": "function",
+      "report": "image/widths/result.json"
+    },
+    {
+      "fixture_id": "imports/kernel32",
+      "status": "uncovered",
+      "scope": null,
+      "report": "imports/kernel32/result.json"
+    },
+    {
+      "fixture_id": "imports/last_error",
+      "status": "passed",
+      "scope": "function",
+      "report": "imports/last_error/result.json"
+    },
+    {
+      "fixture_id": "imports/lstrlen",
+      "status": "passed",
+      "scope": "function",
+      "report": "imports/lstrlen/result.json"
+    },
+    {
+      "fixture_id": "memory/arrays",
+      "status": "uncovered",
+      "scope": null,
+      "report": "memory/arrays/result.json"
+    },
+    {
+      "fixture_id": "memory/branch",
+      "status": "passed",
+      "scope": "function",
+      "report": "memory/branch/result.json"
+    },
+    {
+      "fixture_id": "memory/indexed",
+      "status": "passed",
+      "scope": "function",
+      "report": "memory/indexed/result.json"
+    },
+    {
+      "fixture_id": "memory/loop",
+      "status": "passed",
+      "scope": "function",
+      "report": "memory/loop/result.json"
+    },
+    {
+      "fixture_id": "memory/overlap",
+      "status": "passed",
+      "scope": "function",
+      "report": "memory/overlap/result.json"
+    },
+    {
+      "fixture_id": "memory/roundtrip",
+      "status": "passed",
+      "scope": "function",
+      "report": "memory/roundtrip/result.json"
+    },
+    {
+      "fixture_id": "memory/widths",
+      "status": "passed",
+      "scope": "function",
+      "report": "memory/widths/result.json"
+    },
+    {
+      "fixture_id": "runner/exit_and_stderr",
+      "status": "blocked",
+      "scope": null,
+      "report": "runner/exit_and_stderr/result.json"
+    },
+    {
+      "fixture_id": "runner/exit_nonzero",
+      "status": "blocked",
+      "scope": null,
+      "report": "runner/exit_nonzero/result.json"
+    },
+    {
+      "fixture_id": "runner/stderr_only",
+      "status": "uncovered",
+      "scope": null,
+      "report": "runner/stderr_only/result.json"
+    },
+    {
+      "fixture_id": "startup/argc",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/argc/result.json"
+    },
+    {
+      "fixture_id": "startup/argc_none",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/argc_none/result.json"
+    },
+    {
+      "fixture_id": "startup/argv",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/argv/result.json"
+    },
+    {
+      "fixture_id": "startup/argv_edges",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/argv_edges/result.json"
+    },
+    {
+      "fixture_id": "startup/cleanup",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/cleanup/result.json"
+    },
+    {
+      "fixture_id": "startup/globals",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/globals/result.json"
+    },
+    {
+      "fixture_id": "startup/puts",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/puts/result.json"
+    },
+    {
+      "fixture_id": "startup/return",
+      "status": "uncovered",
+      "scope": null,
+      "report": "startup/return/result.json"
+    },
+    {
+      "fixture_id": "workspace/checked",
+      "status": "passed",
+      "scope": "function",
+      "report": "workspace/checked/result.json"
+    }
+  ],
+  "run_id": "D3F98532-DC8B-4814-B6F0-B36143ADD245",
+  "native_tools": {
+    "forge": "8ae94fd6c907b8bee673b8592fe68256354f3f895cca83b9b81cf76d349d125b",
+    "recovery_contract": "d11e98c6caa5a45c5de653dca61c5609d4d40afa89e99643c463f9d07ad8ba48",
+    "lift_contract": "d9dd4feb7c63b1f175e6faae72c96bce218c5b99a739e19b9fb329646f63382c"
+  },
+  "fixture_artifact_id": "16685765070"
+}
