@@ -137,9 +137,26 @@ python3.12 -m venv build/tools/venv
 python -m pip install -r requirements-build.txt
 ```
 
-If CMake selects a different test interpreter, use a
-`-DPython3_EXECUTABLE=...` argument in `CMAKE_ARGS` to select the virtual
-environment’s Python and enable tests that use its Unicorn package.
+On macOS the grouped Dev, Sanitize and Release process tests also require
+`sys.orig_argv` (available in CPython 3.10 and later) and an interpreter that
+preserves the exact command identity. Use the Python 3.12 environment above
+to include its pinned Unicorn package. For an explicit selection, including
+paths with spaces, configure the provisioned preset with the venv active.
+
+```sh
+make configure PRESET=dev CMAKE_ARGS="-DPython3_EXECUTABLE=\"$VIRTUAL_ENV/bin/python\""
+```
+
+CMake checks its selected Python on every affected configure. An active
+venv can guide automatic discovery. An existing cache can keep an earlier
+choice. If configuration reports a command binding failure, compare
+`Python3_EXECUTABLE` with the probe's `sys.executable`. A versioned macOS
+framework launcher can report a different Homebrew path for the same file.
+Remove conflicting launcher overrides such as `PYTHONEXECUTABLE` and
+reconfigure with the explicit venv path. Wait for a successful configure
+before invoking CTest directly, since earlier generated files can remain
+after an error. Keep the environment consistent through execution. The
+producer and report reader independently verify the command at run time.
 
 Each configuration has its own `conan/` directory. Conan 2 reads `conanfile.py`,
 which declares header-only CLI11 2.7.2 for the CLI, and `conan.lock`, which pins

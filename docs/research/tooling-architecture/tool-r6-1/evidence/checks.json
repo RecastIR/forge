@@ -1,0 +1,2197 @@
+{
+ "tested": "8fccb4cb73252787a8698d6e520b68be67319c00",
+ "suites": {
+  "direct.inventory": {
+   "passed": 17,
+   "methods": [
+    "test_budgets",
+    "test_duplicate_or_unexpected_owner",
+    "test_required_order_and_negative_status",
+    "test_scheduling_and_command",
+    "test_suites",
+    "test_terminal_inventory",
+    "test_truncated_stream",
+    "test_unsuccessful_sibling",
+    "test_ctest_producer_and_consumer",
+    "test_framework_alias_receipt",
+    "test_framework_launcher_checks",
+    "test_registration_probe",
+    "test_actual_unittest_outcome_and_cleanup",
+    "test_cancel_with_late_writer_and_truncated_tail",
+    "test_fixed_progress_limit_and_no_repeat",
+    "test_timeout_keeps_actual_prefix_and_blocks_sibling",
+    "test_unsettled_operation_prevents_further_calls"
+   ]
+  },
+  "venv.inventory": {
+   "passed": 17,
+   "methods": [
+    "test_budgets",
+    "test_duplicate_or_unexpected_owner",
+    "test_required_order_and_negative_status",
+    "test_scheduling_and_command",
+    "test_suites",
+    "test_terminal_inventory",
+    "test_truncated_stream",
+    "test_unsuccessful_sibling",
+    "test_ctest_producer_and_consumer",
+    "test_framework_alias_receipt",
+    "test_framework_launcher_checks",
+    "test_registration_probe",
+    "test_actual_unittest_outcome_and_cleanup",
+    "test_cancel_with_late_writer_and_truncated_tail",
+    "test_fixed_progress_limit_and_no_repeat",
+    "test_timeout_keeps_actual_prefix_and_blocks_sibling",
+    "test_unsettled_operation_prevents_further_calls"
+   ]
+  },
+  "direct315.inventory": {
+   "passed": 17,
+   "methods": [
+    "test_budgets",
+    "test_duplicate_or_unexpected_owner",
+    "test_required_order_and_negative_status",
+    "test_scheduling_and_command",
+    "test_suites",
+    "test_terminal_inventory",
+    "test_truncated_stream",
+    "test_unsuccessful_sibling",
+    "test_ctest_producer_and_consumer",
+    "test_framework_alias_receipt",
+    "test_framework_launcher_checks",
+    "test_registration_probe",
+    "test_actual_unittest_outcome_and_cleanup",
+    "test_cancel_with_late_writer_and_truncated_tail",
+    "test_fixed_progress_limit_and_no_repeat",
+    "test_timeout_keeps_actual_prefix_and_blocks_sibling",
+    "test_unsettled_operation_prevents_further_calls"
+   ]
+  },
+  "build": {
+   "passed": 8,
+   "methods": [
+    "test_native_gate_worker_validation",
+    "test_native_qualification_evidence",
+    "test_nested_worker_environment",
+    "test_runtime_only_rejects_named_preset_before_provisioning",
+    "test_config_selector_and_invalid_explicit_package",
+    "test_core_runtime_ir_uses_optional_tools_from_selected_package",
+    "test_core_abi_observation_requires_only_selected_clang",
+    "test_unprovisioned_cli_ignores_global_package"
+   ]
+  },
+  "orchestration": {
+   "passed": 9,
+   "methods": [
+    "test_full_and_individual_stage_commands",
+    "test_lift_partition_rejects_a_duplicate_assignment",
+    "test_lift_runner_rejects_new_discovery_and_real_unittest_skips",
+    "test_mandatory_negative_runner_reports_failures_and_replaces_old_evidence",
+    "test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results",
+    "test_native_and_release_cli_reject_truncated_guest_diagnostics",
+    "test_negative_evidence_directory_preserves_selected_tools",
+    "test_preset_launcher_scope",
+    "test_release_stage_requires_fresh_passing_oracles"
+   ]
+  },
+  "workspace": {
+   "passed": 12,
+   "methods": [
+    "test_a1_serialization_is_observed",
+    "test_cleanup_and_activation",
+    "test_duplicate_json_keys",
+    "test_each_memory_component",
+    "test_full_observation",
+    "test_identity",
+    "test_incomplete_published_extent",
+    "test_missing_and_duplicate_activation",
+    "test_record_set",
+    "test_reordered_lifecycle_metadata",
+    "test_return_independent_of_storage",
+    "test_stale_snapshot"
+   ]
+  },
+  "workspace-reference": {
+   "passed": 2,
+   "methods": [
+    "test_producer_and_cleanup",
+    "test_stream_and_join"
+   ]
+  }
+ },
+ "nested": {
+  "direct": {
+   "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+   "passed": true,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    },
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    }
+   ]
+  },
+  "venv": {
+   "launcher": "$VENV/bin/python",
+   "passed": true,
+   "observations": [
+    {
+     "configured": "$VENV/bin/python",
+     "executable": "$VENV/bin/python",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    },
+    {
+     "configured": "$VENV/bin/python",
+     "executable": "$VENV/bin/python",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    }
+   ]
+  }
+ },
+ "build_provisioning": [
+  "    Start 49: build_provisioning",
+  "1/1 Test #49: build_provisioning ...............   Passed   49.54 sec",
+  "",
+  "100% tests passed out of 1",
+  "",
+  "Total Test time (real) =  49.55 sec"
+ ],
+ "unaffected": [
+  "dev 0 0",
+  "xcode 88 1",
+  "lint 0 0",
+  "core 63 0",
+  "runtime 8 0"
+ ],
+ "go": [
+  "ok  \tgithub.com/RecastIR/forge/tools/backing-storage\t0.241s",
+  "ok  \tgithub.com/RecastIR/forge/tools/block-recovery\t4.660s",
+  "ok  \tgithub.com/RecastIR/forge/tools/compilation-units\t0.716s",
+  "ok  \tgithub.com/RecastIR/forge/tools/ctest-junit\t0.201s",
+  "?   \tgithub.com/RecastIR/forge/tools/ctest-session\t[no test files]",
+  "ok  \tgithub.com/RecastIR/forge/tools/internal/ctestadmission\t0.243s",
+  "ok  \tgithub.com/RecastIR/forge/tools/internal/ctestinput\t0.187s",
+  "?   \tgithub.com/RecastIR/forge/tools/internal/ctestpublish\t[no test files]",
+  "ok  \tgithub.com/RecastIR/forge/tools/internal/ctestreport\t0.394s",
+  "ok  \tgithub.com/RecastIR/forge/tools/internal/ctestsession\t0.640s",
+  "ok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.215s",
+  "ok  \tgithub.com/RecastIR/forge/tools/internal/research\t0.163s",
+  "ok  \tgithub.com/RecastIR/forge/tools/qr-inventory\t0.306s",
+  "?   \tgithub.com/RecastIR/forge/tools/region-cache\t[no test files]",
+  "ok  \tgithub.com/RecastIR/forge/tools/shared-scalar\t1.519s"
+ ],
+ "r4": {
+  "original": 54,
+  "additional": 74,
+  "matched": 128,
+  "summary_failures": 2,
+  "omissions": [
+   "second_stdout",
+   "second_stderr",
+   "receipt_tail",
+   "managed_watchdog",
+   "overlap",
+   "interval",
+   "method",
+   "terminal",
+   "terminal-artifact-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "configured_lock",
+   "fixture",
+   "wrong_command",
+   "split_truncation",
+   "nonmandatory_failure",
+   "nonmandatory_duplicate",
+   "lift",
+   "foreign-run",
+   "summary-digest",
+   "dependency",
+   "skip-code",
+   "r2-split",
+   "r2-channel",
+   "r2-stderr"
+  ]
+ },
+ "r5": {
+  "preflight": {
+   "dev": {
+    "selected": 89,
+    "rejected": [
+     "missing",
+     "incompatible"
+    ]
+   },
+   "sanitize": {
+    "selected": 89,
+    "rejected": [
+     "missing",
+     "incompatible"
+    ]
+   },
+   "release": {
+    "selected": 7,
+    "rejected": [
+     "missing",
+     "incompatible"
+    ]
+   }
+  },
+  "matched": 35,
+  "controls": {
+   "stages": [
+    "debug=success",
+    "dev_oracles=success",
+    "sanitize=success",
+    "sanitize_oracles=success"
+   ],
+   "pending_worker_signal": -15,
+   "fixture_signal": -15,
+   "retirement_refusal": 70,
+   "override_refusal": 70,
+   "output": 5,
+   "timing": 5,
+   "summary": 1,
+   "workers": 2,
+   "stdout": 5,
+   "stderr": 5
+  },
+  "omissions": [
+   "failure",
+   "stale",
+   "order",
+   "admission",
+   "preflight"
+  ]
+ },
+ "r6": {
+  "worker": "518c6680e20f1cfb3bdba37f5df0d72b4d4d348b8332a7dff217fc0fc9c1850a",
+  "live": {
+   "compiler_and_cache_removed": true,
+   "explicit-dev": {
+    "executed": 89,
+    "records": [
+     "stage\tseconds\texit_code",
+     "dev Debug CMake configure\t1.5\t0",
+     "dev Debug build\t0.4\t0",
+     "dev Debug CTest\t0.3\t0",
+     "debug\t2\t0",
+     "dev_oracles\t0\t0"
+    ],
+    "observation": {
+     "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+     "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+     "Directory": "$OUT/live-p1yk4wlm/explicit/build µ/dev",
+     "Preset": "dev",
+     "Config": "Debug",
+     "RunID": "control-20c8f545a7a8846d38bf2852",
+     "Device": 16777233,
+     "Inode": 357854268,
+     "Owner": 17709,
+     "Workers": 3,
+     "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+     "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+     "EnvironmentSHA": "45904979ca52a7d11a121bfe77a06621ec8505b72d4c90907d44f31ed6683564",
+     "GeneratedSHA": "0a327c18c977e232af7c618299832de5d575fef1c6f89f0b41a9abdb6ba4671d",
+     "Make": {
+      "Argv": [
+       "make",
+       "test",
+       "PRESET=dev",
+       "BUILD_TESTING=ON",
+       "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/explicit/build µ/dev/required-tests.xml\""
+      ],
+      "PID": 17708,
+      "Started": "2026-12-12T19:03:22.064541-05:00",
+      "Completed": "2026-12-12T19:03:24.410197-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Registration": {
+      "Argv": [
+       "ctest",
+       "--test-dir",
+       "$OUT/live-p1yk4wlm/explicit/build µ/dev",
+       "--output-on-failure",
+       "--no-tests=error",
+       "-C",
+       "Debug",
+       "--show-only=json-v1"
+      ],
+      "PID": 17938,
+      "Started": "2026-12-12T19:03:24.059241-05:00",
+      "Completed": "2026-12-12T19:03:24.071011-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Execution": {
+      "Argv": [
+       "ctest",
+       "--test-dir",
+       "$OUT/live-p1yk4wlm/explicit/build µ/dev",
+       "--output-on-failure",
+       "--no-tests=error",
+       "-C",
+       "Debug",
+       "--test-output-size-passed",
+       "1048576",
+       "--test-output-size-failed",
+       "1048576",
+       "--output-junit",
+       "$OUT/live-p1yk4wlm/explicit/build µ/dev/required-tests.xml"
+      ],
+      "PID": 17939,
+      "Started": "2026-12-12T19:03:24.083611-05:00",
+      "Completed": "2026-12-12T19:03:24.405028-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "PreflightSHA": "37645c0d9384062b7f0f4510171dad2aeabbd9c7a6a8188e2a45dcbd23ac1bb6",
+     "ReportSHA": "f29b3c119479e85e35bf10492d9cc7d2df02f4c81ed70bbcc6e33a75424e4dda",
+     "Validation": 960333,
+     "Acquisition": 130000,
+     "Admission": 1569041,
+     "Publication": 360917,
+     "Recheck": 9876625,
+     "External": 0,
+     "Status": 0,
+     "Inspection": null,
+     "Oracle": 0,
+     "Failure": "",
+     "Quarantined": false
+    }
+   },
+   "explicit-sanitize": {
+    "executed": 89,
+    "records": [
+     "stage\tseconds\texit_code",
+     "sanitize Debug CMake configure\t1.6\t0",
+     "sanitize Debug build\t0.4\t0",
+     "sanitize Debug CTest\t0.8\t0",
+     "sanitize\t3\t0",
+     "sanitize_oracles\t0\t0"
+    ],
+    "observation": {
+     "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+     "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+     "Directory": "$OUT/live-p1yk4wlm/explicit/build µ/sanitize",
+     "Preset": "sanitize",
+     "Config": "Debug",
+     "RunID": "control-9ab23279476056a7b4d82303",
+     "Device": 16777233,
+     "Inode": 357854293,
+     "Owner": 18038,
+     "Workers": 2,
+     "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+     "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+     "EnvironmentSHA": "433c6d3e743da48045c9290ed87601f274bdf265c82076f95cd5ce7dc5fbaf03",
+     "GeneratedSHA": "a8142ea51066283fc3e1116075bf134c031fedb44c0b2f7d40f2e685cabf1b2a",
+     "Make": {
+      "Argv": [
+       "make",
+       "test",
+       "PRESET=sanitize",
+       "BUILD_TESTING=ON",
+       "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/explicit/build µ/sanitize/required-tests.xml\" --timeout 900"
+      ],
+      "PID": 18037,
+      "Started": "2026-12-12T19:03:24.552733-05:00",
+      "Completed": "2026-12-12T19:03:27.469957-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Registration": {
+      "Argv": [
+       "ctest",
+       "--test-dir",
+       "$OUT/live-p1yk4wlm/explicit/build µ/sanitize",
+       "--output-on-failure",
+       "--no-tests=error",
+       "-C",
+       "Debug",
+       "--show-only=json-v1"
+      ],
+      "PID": 18310,
+      "Started": "2026-12-12T19:03:26.59449-05:00",
+      "Completed": "2026-12-12T19:03:26.606234-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Execution": {
+      "Argv": [
+       "ctest",
+       "--test-dir",
+       "$OUT/live-p1yk4wlm/explicit/build µ/sanitize",
+       "--output-on-failure",
+       "--no-tests=error",
+       "-C",
+       "Debug",
+       "--test-output-size-passed",
+       "1048576",
+       "--test-output-size-failed",
+       "1048576",
+       "--output-junit",
+       "$OUT/live-p1yk4wlm/explicit/build µ/sanitize/required-tests.xml",
+       "--timeout",
+       "900"
+      ],
+      "PID": 18311,
+      "Started": "2026-12-12T19:03:26.618205-05:00",
+      "Completed": "2026-12-12T19:03:27.464693-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "PreflightSHA": "66a848b058f78940c79be5415138c281cd2a3e81e5f33d72aa90037bf06c1976",
+     "ReportSHA": "f4f38dfd08e198f3c18bfb30714fe2cf864551a45759ef66b9f3b3da4aaed9f5",
+     "Validation": 918625,
+     "Acquisition": 130166,
+     "Admission": 1509750,
+     "Publication": 361208,
+     "Recheck": 10139583,
+     "External": 0,
+     "Status": 0,
+     "Inspection": null,
+     "Oracle": 0,
+     "Failure": "",
+     "Quarantined": false
+    }
+   },
+   "explicit-release": {
+    "executed": 7,
+    "records": [
+     "release Release CMake configure\t1.4\t0",
+     "release Release build\t0.4\t0",
+     "release Release CTest\t0.2\t0",
+     "release\t2\t0"
+    ],
+    "observation": {
+     "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+     "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+     "Directory": "$OUT/live-p1yk4wlm/explicit/build µ/release",
+     "Preset": "release",
+     "Config": "Release",
+     "RunID": "control-50a46c131029d0f33968a2c2",
+     "Device": 16777233,
+     "Inode": 357854317,
+     "Owner": 18412,
+     "Workers": 2,
+     "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+     "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+     "EnvironmentSHA": "5291f7991a2b669b1e81639cb2d3c74b609532157750d86aa707c83a50dea051",
+     "GeneratedSHA": "b081754cf3ba6215f80b1decae181066d54a724fc9be0beae238214f708b1f82",
+     "Make": {
+      "Argv": [
+       "make",
+       "test",
+       "PRESET=release",
+       "BUILD_TESTING=ON",
+       "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/explicit/build µ/release/required-tests.xml\" -R \"^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$\""
+      ],
+      "PID": 18411,
+      "Started": "2026-12-12T19:03:27.652665-05:00",
+      "Completed": "2026-12-12T19:03:29.767022-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Registration": {
+      "Argv": [
+       "ctest",
+       "--test-dir",
+       "$OUT/live-p1yk4wlm/explicit/build µ/release",
+       "--output-on-failure",
+       "--no-tests=error",
+       "-C",
+       "Release",
+       "-R",
+       "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$",
+       "--show-only=json-v1"
+      ],
+      "PID": 18633,
+      "Started": "2026-12-12T19:03:29.514304-05:00",
+      "Completed": "2026-12-12T19:03:29.522956-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Execution": {
+      "Argv": [
+       "ctest",
+       "--test-dir",
+       "$OUT/live-p1yk4wlm/explicit/build µ/release",
+       "--output-on-failure",
+       "--no-tests=error",
+       "-C",
+       "Release",
+       "--test-output-size-passed",
+       "1048576",
+       "--test-output-size-failed",
+       "1048576",
+       "--output-junit",
+       "$OUT/live-p1yk4wlm/explicit/build µ/release/required-tests.xml",
+       "-R",
+       "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$"
+      ],
+      "PID": 18634,
+      "Started": "2026-12-12T19:03:29.534694-05:00",
+      "Completed": "2026-12-12T19:03:29.761911-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "PreflightSHA": "b69e57b7a252be5b9675711cb1f517220a8899e46d85bbe100618f6fad3e5db5",
+     "ReportSHA": "1a362b600832d2fc4ac7fe6590a8b3e29e7709c27c268d0a1078e3ff11ead20e",
+     "Validation": 489583,
+     "Acquisition": 144834,
+     "Admission": 539042,
+     "Publication": 298625,
+     "Recheck": 9885875,
+     "External": 0,
+     "Status": 0,
+     "Inspection": null,
+     "Oracle": 0,
+     "Failure": "",
+     "Quarantined": false
+    }
+   },
+   "standard-dev": {
+    "executed": 89,
+    "records": [
+     "stage\tseconds\texit_code",
+     "dev Debug CMake configure\t1.4\t0",
+     "dev Debug build\t0.4\t0",
+     "dev Debug CTest\t0.3\t0",
+     "debug\t3\t0",
+     "dev_oracles\t0\t0"
+    ],
+    "observation": {
+     "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+     "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+     "Directory": "$OUT/live-p1yk4wlm/standard/source π/build/dev",
+     "Preset": "dev",
+     "Config": "Debug",
+     "RunID": "control-05c539eaab4e8fd5a73cb939",
+     "Device": 16777233,
+     "Inode": 357856023,
+     "Owner": 18693,
+     "Workers": 3,
+     "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+     "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+     "EnvironmentSHA": "681a505d5d719cefe873df45608d8dffb9aad245245470b0ef999d8d9fcd2f02",
+     "GeneratedSHA": "85cba5f0958b25885e9c23f0f4bc1edd3b55b0098d3762ebd7749c73a6802087",
+     "Make": {
+      "Argv": [
+       "make",
+       "test",
+       "PRESET=dev",
+       "BUILD_TESTING=ON",
+       "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/standard/source π/build/dev/required-tests.xml\""
+      ],
+      "PID": 18692,
+      "Started": "2026-12-12T19:03:31.965109-05:00",
+      "Completed": "2026-12-12T19:03:34.19607-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Registration": {
+      "Argv": [
+       "ctest",
+       "--preset",
+       "dev",
+       "-C",
+       "Debug",
+       "--show-only=json-v1"
+      ],
+      "PID": 18912,
+      "Started": "2026-12-12T19:03:33.851233-05:00",
+      "Completed": "2026-12-12T19:03:33.862548-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Execution": {
+      "Argv": [
+       "ctest",
+       "--preset",
+       "dev",
+       "-C",
+       "Debug",
+       "--test-output-size-passed",
+       "1048576",
+       "--test-output-size-failed",
+       "1048576",
+       "--output-junit",
+       "$OUT/live-p1yk4wlm/standard/source π/build/dev/required-tests.xml"
+      ],
+      "PID": 18913,
+      "Started": "2026-12-12T19:03:33.874419-05:00",
+      "Completed": "2026-12-12T19:03:34.191068-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "PreflightSHA": "6711a3bbb6dce93b5b522b2136bf6693d585eb9ba9d37884bb560f2cca3fbd13",
+     "ReportSHA": "2fc720687b01dc379755b1c6f6fb60ced695989abeb2b0300848b1133ad4d8d5",
+     "Validation": 886500,
+     "Acquisition": 151709,
+     "Admission": 1423417,
+     "Publication": 432333,
+     "Recheck": 10782000,
+     "External": 0,
+     "Status": 0,
+     "Inspection": null,
+     "Oracle": 0,
+     "Failure": "",
+     "Quarantined": false
+    }
+   },
+   "standard-sanitize": {
+    "executed": 89,
+    "records": [
+     "stage\tseconds\texit_code",
+     "sanitize Debug CMake configure\t1.6\t0",
+     "sanitize Debug build\t0.4\t0",
+     "sanitize Debug CTest\t0.9\t0",
+     "sanitize\t3\t0",
+     "sanitize_oracles\t0\t0"
+    ],
+    "observation": {
+     "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+     "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+     "Directory": "$OUT/live-p1yk4wlm/standard/source π/build/sanitize",
+     "Preset": "sanitize",
+     "Config": "Debug",
+     "RunID": "control-a45b93877e469c3e761464c2",
+     "Device": 16777233,
+     "Inode": 357856047,
+     "Owner": 19012,
+     "Workers": 2,
+     "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+     "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+     "EnvironmentSHA": "007377fd7c25d7d3910b7a7d49cf9f8cdbc8e302dbcd3f76913053a22bfd8f9c",
+     "GeneratedSHA": "8b6d8c227cd37d8c8d9f663d24960037a8f1d4a93d0ceb062bca5a0a496c35eb",
+     "Make": {
+      "Argv": [
+       "make",
+       "test",
+       "PRESET=sanitize",
+       "BUILD_TESTING=ON",
+       "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/standard/source π/build/sanitize/required-tests.xml\""
+      ],
+      "PID": 19011,
+      "Started": "2026-12-12T19:03:34.340895-05:00",
+      "Completed": "2026-12-12T19:03:37.351683-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Registration": {
+      "Argv": [
+       "ctest",
+       "--preset",
+       "sanitize",
+       "-C",
+       "Debug",
+       "--show-only=json-v1"
+      ],
+      "PID": 19265,
+      "Started": "2026-12-12T19:03:36.43329-05:00",
+      "Completed": "2026-12-12T19:03:36.446869-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Execution": {
+      "Argv": [
+       "ctest",
+       "--preset",
+       "sanitize",
+       "-C",
+       "Debug",
+       "--test-output-size-passed",
+       "1048576",
+       "--test-output-size-failed",
+       "1048576",
+       "--output-junit",
+       "$OUT/live-p1yk4wlm/standard/source π/build/sanitize/required-tests.xml"
+      ],
+      "PID": 19266,
+      "Started": "2026-12-12T19:03:36.459374-05:00",
+      "Completed": "2026-12-12T19:03:37.346185-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "PreflightSHA": "f1533883b0b713c3b5a6c17ed7d3c84d98f2fc6dab4e78ab1d0e8be1f55ded67",
+     "ReportSHA": "7740f520a395bab997d9da0e1d4f16b287f03f0459860b69b153b784e3d10b27",
+     "Validation": 1016458,
+     "Acquisition": 160417,
+     "Admission": 2552334,
+     "Publication": 904582,
+     "Recheck": 10390375,
+     "External": 0,
+     "Status": 0,
+     "Inspection": null,
+     "Oracle": 0,
+     "Failure": "",
+     "Quarantined": false
+    }
+   },
+   "standard-release": {
+    "executed": 7,
+    "records": [
+     "release Release CMake configure\t1.5\t0",
+     "release Release build\t0.4\t0",
+     "release Release CTest\t0.2\t0",
+     "release\t2\t0"
+    ],
+    "observation": {
+     "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+     "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+     "Directory": "$OUT/live-p1yk4wlm/standard/source π/build/release",
+     "Preset": "release",
+     "Config": "Release",
+     "RunID": "control-4e3c2e54d61badbec46dab13",
+     "Device": 16777233,
+     "Inode": 357856071,
+     "Owner": 19367,
+     "Workers": 2,
+     "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+     "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+     "EnvironmentSHA": "a131da5829d0a42ea6a0e6c1c45ae466fb854a014b3d787e2f2c076e8faf6ad3",
+     "GeneratedSHA": "2c45d4514c4174bfa350e8ac6fd68b35bf0e98b75f0f63e5c3e3817eb0bf1ee0",
+     "Make": {
+      "Argv": [
+       "make",
+       "test",
+       "PRESET=release",
+       "BUILD_TESTING=ON",
+       "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/standard/source π/build/release/required-tests.xml\" -R \"^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$\""
+      ],
+      "PID": 19366,
+      "Started": "2026-12-12T19:03:37.598456-05:00",
+      "Completed": "2026-12-12T19:03:39.866205-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Registration": {
+      "Argv": [
+       "ctest",
+       "--preset",
+       "release",
+       "-C",
+       "Release",
+       "-R",
+       "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$",
+       "--show-only=json-v1"
+      ],
+      "PID": 19587,
+      "Started": "2026-12-12T19:03:39.610194-05:00",
+      "Completed": "2026-12-12T19:03:39.620863-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "Execution": {
+      "Argv": [
+       "ctest",
+       "--preset",
+       "release",
+       "-C",
+       "Release",
+       "--test-output-size-passed",
+       "1048576",
+       "--test-output-size-failed",
+       "1048576",
+       "--output-junit",
+       "$OUT/live-p1yk4wlm/standard/source π/build/release/required-tests.xml",
+       "-R",
+       "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$"
+      ],
+      "PID": 19588,
+      "Started": "2026-12-12T19:03:39.632292-05:00",
+      "Completed": "2026-12-12T19:03:39.86073-05:00",
+      "Exit": 0,
+      "Error": ""
+     },
+     "PreflightSHA": "8467542cbc4cb4781ab477c139141043818f5f91d7fbf0efbee83dfb639c0c57",
+     "ReportSHA": "a7345a51981ba4f59d58484c6a297ad43f616cc685700b522c06d5518e1babe1",
+     "Validation": 493458,
+     "Acquisition": 168500,
+     "Admission": 549792,
+     "Publication": 371459,
+     "Recheck": 10052291,
+     "External": 0,
+     "Status": 0,
+     "Inspection": null,
+     "Oracle": 0,
+     "Failure": "",
+     "Quarantined": false
+    }
+   },
+   "serial": [
+    {
+     "executed": 89,
+     "records": [
+      "stage\tseconds\texit_code",
+      "dev Debug CMake configure\t0.4\t0",
+      "dev Debug build\t0.1\t0",
+      "dev Debug CTest\t0.3\t0",
+      "debug\t0\t0",
+      "dev_oracles\t0\t0"
+     ],
+     "observation": {
+      "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+      "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+      "Directory": "$OUT/live-p1yk4wlm/standard/source π/build/dev",
+      "Preset": "dev",
+      "Config": "Debug",
+      "RunID": "control-22d0205fe95cdfbbf87fddac",
+      "Device": 16777233,
+      "Inode": 357856023,
+      "Owner": 19605,
+      "Workers": 2,
+      "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+      "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+      "EnvironmentSHA": "ac89a5e30a5580ba4dcf1dbb210c9f0355aa646849e5f4ef7ae94bfc52e16592",
+      "GeneratedSHA": "d87b41f881ec9948e210fc0ee02ec0da684bd85874a941b8a67c5a79e4eb4585",
+      "Make": {
+       "Argv": [
+        "make",
+        "test",
+        "PRESET=dev",
+        "BUILD_TESTING=ON",
+        "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/standard/source π/build/dev/required-tests.xml\""
+       ],
+       "PID": 19604,
+       "Started": "2026-12-12T19:03:40.053742-05:00",
+       "Completed": "2026-12-12T19:03:40.937193-05:00",
+       "Exit": 0,
+       "Error": ""
+      },
+      "Registration": {
+       "Argv": [
+        "ctest",
+        "--preset",
+        "dev",
+        "-C",
+        "Debug",
+        "--show-only=json-v1"
+       ],
+       "PID": 19660,
+       "Started": "2026-12-12T19:03:40.655224-05:00",
+       "Completed": "2026-12-12T19:03:40.668862-05:00",
+       "Exit": 0,
+       "Error": ""
+      },
+      "Execution": {
+       "Argv": [
+        "ctest",
+        "--preset",
+        "dev",
+        "-C",
+        "Debug",
+        "--test-output-size-passed",
+        "1048576",
+        "--test-output-size-failed",
+        "1048576",
+        "--output-junit",
+        "$OUT/live-p1yk4wlm/standard/source π/build/dev/required-tests.xml"
+       ],
+       "PID": 19661,
+       "Started": "2026-12-12T19:03:40.68129-05:00",
+       "Completed": "2026-12-12T19:03:40.931998-05:00",
+       "Exit": 0,
+       "Error": ""
+      },
+      "PreflightSHA": "6711a3bbb6dce93b5b522b2136bf6693d585eb9ba9d37884bb560f2cca3fbd13",
+      "ReportSHA": "8531777d6c4be9fddd2484f7ee52a545910a90d6bc4a09fd18e0d9a828331ceb",
+      "Validation": 848583,
+      "Acquisition": 128750,
+      "Admission": 1407375,
+      "Publication": 440959,
+      "Recheck": 10476750,
+      "External": 0,
+      "Status": 0,
+      "Inspection": null,
+      "Oracle": 0,
+      "Failure": "",
+      "Quarantined": false
+     }
+    },
+    {
+     "executed": 89,
+     "records": [
+      "stage\tseconds\texit_code",
+      "sanitize Debug CMake configure\t0.6\t0",
+      "sanitize Debug build\t0.1\t0",
+      "sanitize Debug CTest\t0.7\t0",
+      "sanitize\t2\t0",
+      "sanitize_oracles\t0\t0"
+     ],
+     "observation": {
+      "Revision": "8fccb4cb73252787a8698d6e520b68be67319c00",
+      "SourceSHA": "6bdf611c2b59452667b980078c56b225a9891355fbbd8461740e6277da1d2c17",
+      "Directory": "$OUT/live-p1yk4wlm/standard/source π/build/sanitize",
+      "Preset": "sanitize",
+      "Config": "Debug",
+      "RunID": "control-22d0205fe95cdfbbf87fddac",
+      "Device": 16777233,
+      "Inode": 357856047,
+      "Owner": 19753,
+      "Workers": 2,
+      "Executable": "/opt/homebrew/Cellar/cmake/4.5.1/bin/ctest",
+      "ExecutableSHA": "007a451a5935feff9bc15a1cedfb41bd4422a3476ac3e6e717ba705c0d7acf19",
+      "EnvironmentSHA": "d87c6f9f1379fc34b7a8a81cc94b9ec7b93ed0e8bfe2f50a0f8121f1b7772caf",
+      "GeneratedSHA": "ace7735fc038709d085e243d96a5a1b55da546b4f8f55675fc8c8eb7b0ea60f6",
+      "Make": {
+       "Argv": [
+        "make",
+        "test",
+        "PRESET=sanitize",
+        "BUILD_TESTING=ON",
+        "CTEST_ARGS=--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$OUT/live-p1yk4wlm/standard/source π/build/sanitize/required-tests.xml\""
+       ],
+       "PID": 19752,
+       "Started": "2026-12-12T19:03:40.972233-05:00",
+       "Completed": "2026-12-12T19:03:42.450914-05:00",
+       "Exit": 0,
+       "Error": ""
+      },
+      "Registration": {
+       "Argv": [
+        "ctest",
+        "--preset",
+        "sanitize",
+        "-C",
+        "Debug",
+        "--show-only=json-v1"
+       ],
+       "PID": 19839,
+       "Started": "2026-12-12T19:03:41.705724-05:00",
+       "Completed": "2026-12-12T19:03:41.717933-05:00",
+       "Exit": 0,
+       "Error": ""
+      },
+      "Execution": {
+       "Argv": [
+        "ctest",
+        "--preset",
+        "sanitize",
+        "-C",
+        "Debug",
+        "--test-output-size-passed",
+        "1048576",
+        "--test-output-size-failed",
+        "1048576",
+        "--output-junit",
+        "$OUT/live-p1yk4wlm/standard/source π/build/sanitize/required-tests.xml"
+       ],
+       "PID": 19840,
+       "Started": "2026-12-12T19:03:41.730191-05:00",
+       "Completed": "2026-12-12T19:03:42.445708-05:00",
+       "Exit": 0,
+       "Error": ""
+      },
+      "PreflightSHA": "f1533883b0b713c3b5a6c17ed7d3c84d98f2fc6dab4e78ab1d0e8be1f55ded67",
+      "ReportSHA": "d8261b7007f529de29cf161ea9812a25e320588b69fe9057a8714eb982587cd5",
+      "Validation": 861375,
+      "Acquisition": 132000,
+      "Admission": 1386083,
+      "Publication": 719958,
+      "Recheck": 10390084,
+      "External": 0,
+      "Status": 0,
+      "Inspection": null,
+      "Oracle": 0,
+      "Failure": "",
+      "Quarantined": false
+     }
+    }
+   ],
+   "missing_mandatory": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "dev: configured CTest inventory differs from the required suite",
+    "inventory": "90cf3140ca880fababaa8b31a2e62a732b9191dddae6ed1a8d8872e7fd25fee7",
+    "report": ""
+   },
+   "missing_extra": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "dev: configured CTest inventory differs from the required suite",
+    "inventory": "07dbadd6c7a093f3e6522a5523e9d7b21e08426d5371e830e7e75e4d9241a231",
+    "report": ""
+   },
+   "unexpected": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "dev: configured CTest inventory differs from the required suite",
+    "inventory": "829a916b9261e377d8ef92e3095191403910e51e30cdd157e05aa9dea1c32a8e",
+    "report": ""
+   },
+   "duplicate": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "dev: configured CTest inventory differs from the required suite",
+    "inventory": "b6500c9b86ebe74bc78d0fcf2dda1672af1639b0167e63aa640bf2d394d7a4ba",
+    "report": ""
+   },
+   "wrong_command": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "guest_process: wrong native CTest command",
+    "inventory": "695c9363e5d8fb49c1410e5c86a38eb34b8d7367a9d97b26fd9bdb5d0d4a60a2",
+    "report": ""
+   },
+   "fixture": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "guest_process: invalid scheduling, fixture or watchdog",
+    "inventory": "c34d9301c429cc606f02a753d306353012324081388b1cc5b6e284faf5d8a129",
+    "report": ""
+   },
+   "watchdog": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": null,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 0,
+    "failure": "guest_process: invalid scheduling, fixture or watchdog",
+    "inventory": "018e77f991378fabc8d138a056ef5d33bf840328f2324cc4bc0302dbc129c5c9",
+    "report": ""
+   },
+   "fail": {
+    "code": 2,
+    "output": [
+     "debug=failure"
+    ],
+    "execution": 8,
+    "make": 2,
+    "oracle": null,
+    "inspection": 1,
+    "executed": 89,
+    "failure": "exit status 8",
+    "inventory": "2af6cdaabde01fc08c0be701e15d469f011b533e71d0f05f8f740bfb2760c69a",
+    "report": "1adc04f3944854c9bc9c89c4f8e3a6a606e6905026c0b8be74efae9d0404c6ab"
+   },
+   "reject": {
+    "code": 1,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "execution": 0,
+    "make": 0,
+    "oracle": 1,
+    "inspection": null,
+    "executed": 89,
+    "failure": "",
+    "inventory": "134e600cf7c79cf54134572687a97b23c28261b349151a857f5744709bf397f8",
+    "report": "9ebd14fa5b87a078d55727b29783c59e1fbca793752045313492bd076c53bd4e"
+   },
+   "release-fail": {
+    "code": 2,
+    "output": [
+     "release=failure"
+    ],
+    "execution": 8,
+    "make": 2,
+    "oracle": null,
+    "inspection": null,
+    "executed": 7,
+    "failure": "exit status 8",
+    "inventory": "d5cf48d057d32f0766c8b1c07b35bccaf6e151a3a1d1c17047327a1317b2de38",
+    "report": "6256159a990ea50f342732099ce34a00464fe69c9d5b1d2e308cb5c0c941a6c3"
+   },
+   "release-reject": {
+    "code": 1,
+    "output": [
+     "release=failure"
+    ],
+    "execution": 0,
+    "make": 0,
+    "oracle": 1,
+    "inspection": null,
+    "executed": 7,
+    "failure": "",
+    "inventory": "d0265ed58095ae9c7493b69b92190431ad1458bdadfbeff66f174ff3c5573237",
+    "report": "cfd281afa40f67b2764b9e4acfe2ce6cc2c8b87feb479ea0a2e082783389f4b1"
+   },
+   "deny-repeat": {
+    "code": 2,
+    "diagnostic": "unexpected CTest arguments, repeat or rerun request"
+   },
+   "deny-rerun": {
+    "code": 2,
+    "diagnostic": "unexpected CTest arguments, repeat or rerun request"
+   },
+   "deny-wrong-build": {
+    "code": 2,
+    "diagnostic": "BUILD_DIR differs from selected configuration"
+   },
+   "deny-alias": {
+    "code": 2,
+    "diagnostic": "expected physical directory \"$OUT/live-p1yk4wlm/alias\""
+   },
+   "deny-configuration": {
+    "code": 2,
+    "diagnostic": "write unix ->: write: broken pipe"
+   },
+   "deny-workers": {
+    "code": 2,
+    "diagnostic": "CTEST_PARALLEL_LEVEL must be a decimal integer from 1 to 2147483647 without leading zeros."
+   },
+   "deny-marker": {
+    "code": 2,
+    "diagnostic": "write unix ->: write: broken pipe"
+   },
+   "deny-publication": {
+    "code": 2,
+    "diagnostic": "stage publication failed: open $OUT/live-p1yk4wlm/deny-publication: is a directory"
+   },
+   "deny-run": {
+    "code": 2,
+    "diagnostic": "conflicting FORGE_TEST_RUN_ID"
+   },
+   "deny-revision": {
+    "code": 70,
+    "diagnostic": "ctest-session: incompatible live stage"
+   },
+   "deny-source": {
+    "code": 2,
+    "diagnostic": "staged source identity"
+   },
+   "deny-preset": {
+    "code": 70,
+    "diagnostic": "ctest-session: incompatible live stage"
+   }
+  },
+  "boundaries": {
+   "retirement": {
+    "interrupted": -15,
+    "blocked_with_both_locks": true,
+    "reader_exit": 0,
+    "bad_receipt": 70,
+    "reservation_retained": true
+   },
+   "continuation": {
+    "combined": 1,
+    "release": 2,
+    "output": [
+     "release=failure",
+     "xcode_debug=success",
+     "xcode_release_build=success",
+     "xcode_release_ctest=success",
+     "layout=success"
+    ]
+   }
+  },
+  "omissions": {
+   "skip-preflight": {
+    "original": {
+     "status": 0,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=success"
+     ],
+     "inspection": null,
+     "oracle": 0,
+     "make": 0,
+     "child": 0,
+     "failure": "",
+     "quarantined": false,
+     "registered": true,
+     "fresh": "9aab780b9f184125aff902b101a86bdae5c454be9ba81b5562951dba4153df1f",
+     "inventory": "46bc50695d6c9cca2c472bc08173cefcd447c36ed52dc5207a8eb40d7f629b4c"
+    },
+    "changed": {
+     "status": 3,
+     "trace": [
+      "before",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "publishing",
+      "publication"
+     ],
+     "parses": 0,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=failure"
+     ],
+     "inspection": null,
+     "oracle": 3,
+     "make": 0,
+     "child": 0,
+     "failure": "changed generated CTest registration",
+     "quarantined": true,
+     "registered": false,
+     "fresh": "6d6c3ad16a8c8545bf91e7356240640feaf3dbf967cb05ba0979bd042ef7b654",
+     "inventory": ""
+    },
+    "binary": "de0f42fd3e96191e3ad5e54da84694d29a457f4a994a55028abfb4d458aaddcc"
+   },
+   "execute-invalid": {
+    "original": {
+     "status": 2,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "before-ack",
+      "after-make"
+     ],
+     "parses": 0,
+     "tests": 0,
+     "output": [
+      "debug=failure"
+     ],
+     "inspection": null,
+     "oracle": null,
+     "make": 2,
+     "child": null,
+     "failure": "guest_process: invalid scheduling, fixture or watchdog",
+     "quarantined": true,
+     "registered": true,
+     "fresh": "",
+     "inventory": "545acda74efcd03bbb9312b06a4277252e90c18d2a72416d568adc35df9de33e"
+    },
+    "changed": {
+     "status": 1,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=failure"
+     ],
+     "inspection": null,
+     "oracle": 1,
+     "make": 0,
+     "child": 0,
+     "failure": "",
+     "quarantined": false,
+     "registered": true,
+     "fresh": "50105d96a7ed15ca27295856c308c18af62c07717194a2d753d0605841257782",
+     "inventory": "95332abbf70de8c3472a1652a5c9a26fc8c38c23c38e55ac99cb4656e37b37a3"
+    },
+    "binary": "b36d5b0a0919923c18374b0d84e3c64103c15c0acd481c93c2ccbf71408a1ce5"
+   },
+   "postflight": {
+    "original": {
+     "status": 3,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "publishing",
+      "publication"
+     ],
+     "parses": 0,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=failure"
+     ],
+     "inspection": null,
+     "oracle": 3,
+     "make": 0,
+     "child": 0,
+     "failure": "missing or replaced $OUT/controls-uas4ns5e/original/postflight/build µ/dev/inventory.json",
+     "quarantined": true,
+     "registered": true,
+     "fresh": "bb31bb44ce477049a175cfd736724c5b2fb9034d0730108323a699c8dab1b5c5",
+     "inventory": "13e7ff45e434866ecc1488cde36320647a805156826cbe4e594049fb9b60beb5"
+    },
+    "changed": {
+     "status": 0,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=success"
+     ],
+     "inspection": null,
+     "oracle": 0,
+     "make": 0,
+     "child": 0,
+     "failure": "",
+     "quarantined": false,
+     "registered": true,
+     "fresh": "dcacca0ac1d296353ab1d443d0d163792b3ab6ed0a1c74a2d01355dbf285d02a",
+     "inventory": "7e1c48d7af2bf4cbdc8ec0efa6df500a6206338afb692fd9607e67eb854c8428"
+    },
+    "binary": "ed52c02245f5cec7fe75f31db6583ad22f085de908b33af142ab64a943d65cf6"
+   },
+   "old-report": {
+    "original": {
+     "original": "327b0e99119ef5bfcb315a56765527b0889687899c7873b3a17dd40c2e57eed9",
+     "observed": "",
+     "status": 3,
+     "tests": 178,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "publishing",
+      "publication"
+     ]
+    },
+    "changed": {
+     "original": "a9c05edc66b76077b504be5cf2d09e90b0bd19840ac0cfb644df90eb7f26d0dd",
+     "observed": "a9c05edc66b76077b504be5cf2d09e90b0bd19840ac0cfb644df90eb7f26d0dd",
+     "status": 0,
+     "tests": 178,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ]
+    },
+    "binary": "feaaa4388d6ae6205d7eefb59f456dbc38f8cb16bd34fa541cb48397ef618886"
+   },
+   "lose-status": {
+    "original": {
+     "status": 2,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=failure"
+     ],
+     "inspection": 1,
+     "oracle": null,
+     "make": 2,
+     "child": 8,
+     "failure": "exit status 8",
+     "quarantined": true,
+     "registered": true,
+     "fresh": "ed9e93d14cbe24adf71a0a7a1412618ae6fabd473127374d921f96a199e03597",
+     "inventory": "fc9e32f60712cd665028b929013288fa178d8122036d49903611f831308b9da9"
+    },
+    "changed": {
+     "status": 8,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=failure"
+     ],
+     "inspection": 1,
+     "oracle": null,
+     "make": 0,
+     "child": 8,
+     "failure": "exit status 8",
+     "quarantined": true,
+     "registered": true,
+     "fresh": "e4b265fbb73551d63fac5408c5fc2dc99c3691d71dd28fba21365150f52e4115",
+     "inventory": "18e96b2885da3af7cafe53d6813b21e5858919e068ab106d8b81608fa968c8e9"
+    },
+    "binary": "cf4074ceb2f6f721b250e8dc7ddf01ccd292df1e485be7c241f29ee717bf80e6"
+   },
+   "bypass-admission": {
+    "original": {
+     "status": 1,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=failure"
+     ],
+     "inspection": null,
+     "oracle": 1,
+     "make": 0,
+     "child": 0,
+     "failure": "",
+     "quarantined": false,
+     "registered": true,
+     "fresh": "cd513abd58e880091bccac2cdbc3f1bdaa8830d4c00c7151fe151cad641b3985",
+     "inventory": "ea0527f0c55c89fcb5b96be46a2e89b16e08d36868c11d4d58b12e5c5c678375"
+    },
+    "changed": {
+     "status": 0,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "publishing",
+      "publication"
+     ],
+     "parses": 0,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "dev_oracles=success"
+     ],
+     "inspection": null,
+     "oracle": 0,
+     "make": 0,
+     "child": 0,
+     "failure": "",
+     "quarantined": false,
+     "registered": true,
+     "fresh": "2901c16aeab9fd3ec71c8a47d86313509d41d1b153daffad56b4b5a33b59662f",
+     "inventory": "671654f5165a6beb1b23a266cc684cd026f7b221a7370e04f5ec65a0278921ca"
+    },
+    "binary": "55dadf00d0ab71f6bf804f5222de0486d5f21dc781c9ce277c9101e06953b929"
+   },
+   "early-success": {
+    "original": {
+     "status": 2,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=failure"
+     ],
+     "inspection": 0,
+     "oracle": null,
+     "make": 2,
+     "child": 0,
+     "failure": "write unix ->: use of closed network connection",
+     "quarantined": true,
+     "registered": true,
+     "fresh": "d3db0654e14d3e24a72be3b208d4e45fe7a838576f2bb73131a6d73b365b925c",
+     "inventory": "bd1eed2c9cd8a4c10c9dcee869999c6afd997cd750be988429d87829536db0d6"
+    },
+    "changed": {
+     "status": 2,
+     "trace": [
+      "before",
+      "inventory",
+      "validate",
+      "between",
+      "executing",
+      "producer-done",
+      "before-ack",
+      "after-make",
+      "admission",
+      "publishing",
+      "publication"
+     ],
+     "parses": 1,
+     "tests": 89,
+     "output": [
+      "debug=success",
+      "debug=failure"
+     ],
+     "inspection": 0,
+     "oracle": null,
+     "make": 2,
+     "child": 0,
+     "failure": "write unix ->: write: broken pipe",
+     "quarantined": true,
+     "registered": true,
+     "fresh": "26b1c9b1371c9d6849e6695a1de5580df4f72e1a15bde088903399bcd52796c6",
+     "inventory": "93dadf495fc121b8f427c55b10be3e338347ec93687bac706d27931db7133d9d"
+    },
+    "binary": "2281fb56817e150c263e53f0184fa456e8f6d79731715ccbb007f69ceaaea172"
+   },
+   "unlock": {
+    "original": {
+     "excluded": true,
+     "child_waited": true,
+     "status": 0
+    },
+    "changed": {
+     "excluded": false,
+     "child_waited": true,
+     "status": 0
+    },
+    "binary": "97c06c2a8aabcd2797c4e7ed40aa841da353a77ae2e0239d7dc8ed3c52194949"
+   }
+  },
+  "cases": {
+   "cancel-before": {
+    "status": 130,
+    "trace": [
+     "before",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": -9,
+    "child": null,
+    "failure": "context canceled\nwrite unix ->: use of closed network connection",
+    "quarantined": true,
+    "registered": false,
+    "fresh": "",
+    "inventory": ""
+   },
+   "cancel-inventory": {
+    "status": 130,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": -9,
+    "child": null,
+    "failure": "context canceled\nwrite unix ->: use of closed network connection",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "",
+    "inventory": "44ebc4be875bb0d4771aa244bb95252543ff06bf5e8675bb0dba88368967eb50"
+   },
+   "cancel-between": {
+    "status": 130,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": -9,
+    "child": null,
+    "failure": "context canceled\nwrite unix ->: use of closed network connection",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "",
+    "inventory": "1a3ed2be0bff8ad61113e926d11b365fff8b8c8859a66452eb9fa785f1555be5"
+   },
+   "cancel-after-make": {
+    "status": 130,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "1e9e416fe41d63bf29e22f686d04c5d002a90d38155612364c0d7c0d245fe1bc",
+    "inventory": "f2a6aa93d804604a2b1e99b83151bf5a70d6301b9c8f4fb327220b2a62fa6a43"
+   },
+   "cancel-admission": {
+    "status": 130,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "ace9a18db63bd32c35374a1eb188ff59b22f94727edadb3d8ad61a3be19c8d80",
+    "inventory": "64c4696801e8b66f1c259a201ab6f12a00f31580b8724034ecbeafb11e05ddfb"
+   },
+   "cancel-publication": {
+    "status": 130,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "48f9474acdb81b67c2161e27e8ea8fbc72c2ce65be2d0034b48194eff65c83fb",
+    "inventory": "5ab8cd349bd81ae329fc47ef6e6a9a9f48e6898ee7fa76de1b7ac03d0cec7149"
+   },
+   "interruption-signal": {
+    "excluded": true,
+    "status": 130,
+    "contender": 2,
+    "retry": 2,
+    "descendant_alive_after_owner": true,
+    "observed_descendant_exit": true,
+    "quarantined": true,
+    "output": [
+     "debug=failure"
+    ]
+   },
+   "interruption-python": {
+    "excluded": true,
+    "status": 2,
+    "contender": 2,
+    "retry": 2,
+    "descendant_alive_after_owner": true,
+    "observed_descendant_exit": true,
+    "quarantined": true,
+    "output": [
+     "debug=failure"
+    ]
+   },
+   "interruption-worker": {
+    "excluded": true,
+    "status": -9,
+    "contender": 2,
+    "retry": 2,
+    "descendant_alive_after_owner": true,
+    "observed_descendant_exit": true,
+    "quarantined": true,
+    "output": []
+   },
+   "interruption-ctest": {
+    "excluded": true,
+    "status": 2,
+    "contender": 2,
+    "retry": 2,
+    "descendant_alive_after_owner": true,
+    "observed_descendant_exit": true,
+    "quarantined": true,
+    "output": [
+     "debug=failure"
+    ]
+   },
+   "changed-inventory": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 2,
+    "child": null,
+    "failure": "missing or replaced $OUT/controls-uas4ns5e/drift-inventory/build µ/dev/inventory.json",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "",
+    "inventory": "50e190d4c4198619b041952e9a14ce6700e522b0d102b522b2af2bfe2ee9f00d"
+   },
+   "changed-graph": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 2,
+    "child": null,
+    "failure": "changed generated CTest registration",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "",
+    "inventory": "919725a26c4ad1c3de040a850e55dc3f8bbf31a5a9b832261d741dda7605f0c2"
+   },
+   "changed-missing": {
+    "status": 3,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 3,
+    "make": 0,
+    "child": 0,
+    "failure": "missing or replaced $OUT/controls-uas4ns5e/drift-missing/build µ/dev/inventory.json",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "08c180cba17437f46ccfdcc50fa59d188e4bc98de328ac0055480973baff62b3",
+    "inventory": "8e0f9c965f57cb7beb7e23dfe610fb55089dfcba201284d24424931fc179c809"
+   },
+   "changed-xml": {
+    "status": 3,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 3,
+    "make": 0,
+    "child": 0,
+    "failure": "missing or replaced $OUT/controls-uas4ns5e/drift-xml/build µ/dev/required-tests.xml",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "7630481717791ef864bfa39b5f32624a25514e97232a1c305f73b72176eed3c1",
+    "inventory": "058ed39c414d1d102b102b96681249e76111324adb9295f9a70124b0195cc973"
+   },
+   "changed-root": {
+    "status": 1,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 0,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "67de70945c48b1499caa5fccabf3287505761b7b148566a4ef2ba69c8d079869",
+    "inventory": "386f9dc0c21867b68c657de949b3a6fff73c58460fb18794c2635ffcb9d6f84a"
+   },
+   "changed-timing": {
+    "status": 5,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=success"
+    ],
+    "inspection": null,
+    "oracle": 0,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": false,
+    "registered": true,
+    "fresh": "5b020fcd1afb8472172929e0fd9bf026806b261858e55eb4ded8db9ce633e1e4",
+    "inventory": "319be86ba24efc7c61209cb7453e4196a33cd6e8c7e89d1b419a479c2df7011e"
+   },
+   "changed-summary": {
+    "status": 1,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=success",
+     "dev_oracles=failure"
+    ],
+    "inspection": null,
+    "oracle": 1,
+    "make": 0,
+    "child": 0,
+    "failure": "",
+    "quarantined": false,
+    "registered": true,
+    "fresh": "cb2e7039850d50b6fe307245b9a0219fb4d66854d1ffa81cdd4dfb7c3be46e4a",
+    "inventory": "4120874b48d1c30d5fff59104581ec6ffe23bd6a6252164aa71fe0bbb7834827"
+   },
+   "failed-valid": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": 0,
+    "oracle": null,
+    "make": 2,
+    "child": 8,
+    "failure": "exit status 8",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "fa33de84c8432d0ddc11024840aae5505dcdeff61bf44d3721fd257c66972b14",
+    "inventory": "e70a0caf5d2ae459ca7012c93e8a34e375d97406261fa609ce113ff325d3f5ff"
+   },
+   "failed-missing": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "publishing",
+     "publication"
+    ],
+    "parses": 0,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": 3,
+    "oracle": null,
+    "make": 2,
+    "child": 8,
+    "failure": "missing or replaced $OUT/controls-uas4ns5e/failed-missing/build µ/dev/required-tests.xml",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "",
+    "inventory": "c20e470f1c65e750ccb8accf7050faa541171350e9c1b8f714e87750e6b79a4e"
+   },
+   "failed-incomplete": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make",
+     "admission",
+     "publishing",
+     "publication"
+    ],
+    "parses": 1,
+    "tests": 89,
+    "output": [
+     "debug=failure"
+    ],
+    "inspection": 4,
+    "oracle": null,
+    "make": 2,
+    "child": 8,
+    "failure": "exit status 8",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "d5d857dec0ad59dcc943a72c142ed6d4e2ad707e03786fa79458617d9b0ffad6",
+    "inventory": "1073bfc1652537812f63b6dec146a822f630b7c9476296ad38ec49aaa9830d6e"
+   },
+   "late-release": {
+    "status": 2,
+    "trace": [
+     "before",
+     "inventory",
+     "validate",
+     "between",
+     "executing",
+     "producer-done",
+     "before-ack",
+     "after-make"
+    ],
+    "parses": 0,
+    "tests": 7,
+    "output": [
+     "release=failure"
+    ],
+    "inspection": null,
+    "oracle": null,
+    "make": 2,
+    "child": 0,
+    "failure": "write unix ->: use of closed network connection",
+    "quarantined": true,
+    "registered": true,
+    "fresh": "04525cb8ff3e9a11a2ff43d93dc61cf2160ae28f6012f3cc18edf1d95162eb0f",
+    "inventory": "82d9b90f27fa0373b71f61644aceabcb714492603be0951fe32e0d7a7b9720db"
+   }
+  }
+ }
+}

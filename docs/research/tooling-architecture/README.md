@@ -12,6 +12,8 @@ The maintainer accepted [TOOL.R5](tool-r5/README.md#maintainer-acceptance) at [`
 
 The maintainer accepted [TOOL.R6](tool-r6/README.md#maintainer-acceptance) at [`7c2784c`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) for opt-in live CTest operations in isolated, disposable fixtures. Production registration applicability and quarantine enforcement remain open. Python retains authority.
 
+[TOOL.R6.1](tool-r6-1/README.md) addresses exact Python interpreter registration for grouped CTests. The [build guide](../../building.md#python-and-conan) explains interpreter selection and cache recovery. Independent review and qualification reassessment remain open.
+
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
 later, separately reviewed Go comparison.
