@@ -1,6 +1,6 @@
 # A2.CRT.1c · Final hosted qualification
 
-[Forge CI run 49135161482, attempt 1](https://github.com/RecastIR/forge/actions/runs/49135161482/attempts/1) met all A2.CRT.1c acceptance requirements. All **16 applicable jobs passed**. [PR #126](https://github.com/RecastIR/forge/pull/126) remains a draft for final independent review.
+**The owner accepted A2.CRT.1c on December 13, 2026.** All 16 applicable jobs passed on [Forge CI run 49135161482, attempt 1](https://github.com/RecastIR/forge/actions/runs/49135161482/attempts/1). [PR #126](https://github.com/RecastIR/forge/pull/126) remains draft and unmerged.
 
 ## Reviewed integration
 
@@ -33,7 +33,7 @@ The generated ARM64 suite verified baseline and O2 at both load bases in Dev, Sa
 
 The accepted service scope is managed C-locale `msvcrt.dll!_stricmp` with `ReadOnlyInputsExceptErrno`. Existing catalogue identities and default effects are preserved. Mixed null and unreadable operands remain Forge policy. The [Stage 1 Windows archive](../stage1/README.md) retains its original bytes and producer from run `49121648299`, attempt 1, artifact `16679198058`.
 
-The original local Sanitize CTest timed out at 65.07 seconds. The archive retains the original progress, owner marker, JUnit and CTest log under `prior-local/quarantined`, and the later fresh-build result under `prior-local/fresh`. The original build remains quarantined and the later result is an independent observation.
+The original local Sanitize CTest timed out at 65.07 seconds. The archive retains the original progress, owner marker, JUnit and CTest log under `prior-local/quarantined`, and the later fresh-build result under `prior-local/fresh`. The original timeout remains an unresolved reliability observation. The interrupted build remains quarantined and the later result is an independent observation.
 
 ## Offline replay
 

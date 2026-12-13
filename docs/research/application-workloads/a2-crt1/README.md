@@ -1,6 +1,6 @@
 # A2.CRT.1 · Legacy MSVCRT byte comparison
 
-**A2.CRT.1c hosted qualification passed.** The managed
+**A2.CRT.1c accepted.** The managed
 legacy binding returns the signed difference of ASCII-folded unsigned
 bytes. All 4,120 returning comparisons match the two C groups and
 returning boundary cases in the [accepted Windows capture](stage1/README.md).
@@ -86,9 +86,7 @@ at `0x17901` still fails. Debug retains both main guards and stops at
 [distribution hold](../../../../tests/differential/workloads/qrencode/README.md#distribution-hold)
 continues for both private images.
 
-The implementation and effect declaration were accepted for the managed
-contract in A2.CRT.1c. Final independent review remains pending on the
-draft PR. A2.REC.2b.1 requires separate authorization. Before using a resolved
+A2.REC.2b.1 requires separate authorization. Before using a resolved
 binding in a future proof, establish the occurrence and disjointness
 invariants for that call, the full-width store, its origin, the same
 live frame and slot, all intervening writes and outgoing arguments, and
