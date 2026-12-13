@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from retirement_fixture import portable_membership as setUpModule
 from unittest.mock import patch
 from xml.etree import ElementTree
 
@@ -23,7 +24,8 @@ import native_oracles
 from process_evidence_fixtures import add_stream, configured
 from lift_inventory import PREFIX, inventory as lift_inventory
 from evidence import native_tools
-from test_differential import ArtifactSetup
+from test_differential import ArtifactSetup, receipt
+from retirement import command_digest
 from test_native_differential import mandatory_tests, run_mandatory
 
 
@@ -58,10 +60,11 @@ class CoverageTests(ArtifactSetup):
                 run_id=self.run_id, revision=self.revision, commands=dict.fromkeys(units, 1), variants={},
                 phases={"whole": {unit: {"exit": 0} for unit in units}, "changed": {}}))
         self.negative_suite = self.negative / "suite.json"
-        diff.write_json(self.negative_suite, dict(schema_version=1, stage="negative_tests", status="passed",
+        diff.write_json(self.negative_suite, dict(schema_version=2, stage="negative_tests", status="passed",
                         run_id=self.run_id, fixture_artifact_id=self.fixture_artifact,
                         native_tools=native_tools(self.forge),
-                        tests=[dict(name=name, status="passed") for name in mandatory_tests()]))
+                        tests=[dict(name=name, status="passed", commands=[dict(command="lift", cleanup=receipt())],
+                                    commands_sha256=command_digest([dict(command="lift", cleanup=receipt())])) for name in mandatory_tests()]))
         self.baseline = self.suite / "coverage-baseline.json"
         self.required = [dict(id=self.case["fixture_id"], config=c, target=diff.TARGET) for c in diff.CONFIGS]
         diff.write_json(self.baseline, dict(schema_version=1, required_cases=self.required))
@@ -775,10 +778,11 @@ class CoverageTests(ArtifactSetup):
             for name in ("stdout", "stderr", "exit_code"):
                 with self.subTest(variant=variant, name=name):
                     if name == "exit_code":
-                        evidence = record["variants"][variant]
-                        changed = dict(evidence, native_exit_code=7, cleanup=dict(evidence["cleanup"], returncode=7))
-                        variants = dict(record["variants"], **{variant: changed})
-                        diff.write_json(folder / "result.json", dict(record, variants=variants))
+                        observed = copy.deepcopy(record)
+                        observed["variants"][variant].update(native_exit_code=7, cleanup=receipt(7))
+                        observed["commands"][-3 if variant == "baseline" else -1]["cleanup"] = receipt(7)
+                        observed["commands_sha256"] = command_digest(observed["commands"])
+                        diff.write_json(folder / "result.json", observed)
                     else:
                         (folder / variant / (name + ".bin")).write_bytes(b"different")
                     report = self.report()
@@ -1232,9 +1236,9 @@ printf 'python|%s|%s\n' "${CMAKE_GENERATOR:-}" "$*" >> "$TRACE"
             report = diff.read_json(output / "suite.json")
             self.assertEqual(report["status"], "failed")
             self.assertEqual(report["tests"], [
-                dict(name="test_failure", status="failed"),
-                dict(name="test_pass", status="passed"),
-                dict(name="test_skip", status="skipped"),
+                dict(name="test_failure", status="failed", commands=[], commands_sha256=command_digest([])),
+                dict(name="test_pass", status="passed", commands=[], commands_sha256=command_digest([])),
+                dict(name="test_skip", status="skipped", commands=[], commands_sha256=command_digest([])),
             ])
 
     def test_negative_evidence_directory_preserves_selected_tools(self):

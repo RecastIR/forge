@@ -27,6 +27,7 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import directory, file_sha256, reference
 from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verified_export
 import native
+from retirement import command_digest, validate_case
 import workspace
 from evidence import stage_inputs
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
@@ -425,6 +426,7 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
                 source, receipt = workspace.prepare(work)
                 native_args = [str(identity["workspace_rva"]), str(source), str(receipt)]
             actual = native.execute(executable, native_args, work, retirement=retirement)
+            native.require_execution(retirement, actual.exit_code)
             if harness == "workspace":
                 workspace.accept(actual.stdout, workspace.fixture_inputs(), receipt.read_bytes(),
                                  retirement, identity, identity, workspace.fixture_expected())
@@ -457,7 +459,16 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
 
 
 def run_case(manifest, case, config, binaries, references, forge, work, timings):
-    report = dict(schema_version=2, fixture_id=manifest.case["id"], build_config=config,
+    with native.commands() as records:
+        result = observe_case(manifest, case, config, binaries, references, forge, work, timings, records)
+        result["commands_sha256"] = command_digest(records)
+        if result["status"] in ("passed", "behavioral_failure"):
+            validate_case(result)
+        return result
+
+
+def observe_case(manifest, case, config, binaries, references, forge, work, timings, records):
+    report = dict(schema_version=3, commands=records, fixture_id=manifest.case["id"], build_config=config,
                   status="uncovered", scope=None)
     enabled = case is not None and "blocked_reason" not in case
     report.update(run_id=os.environ.get("FORGE_TEST_RUN_ID"), stages={"reference_validation": "not_run"})
@@ -506,9 +517,13 @@ def run_case(manifest, case, config, binaries, references, forge, work, timings)
         variants = report["variants"] = {}
         stage = "native_compilation"
         for variant in VARIANTS:
+            if native.unsettled():
+                break
             variant_work = work / variant
             variants[variant] = run_variant(ir, case["harness"], manifest.case["args"], wanted,
                                             variant_work, identity, variant, timings)
+        if native.unsettled() and all(v["status"] == "passed" for v in variants.values()):
+            raise ValueError("unsettled peer prevents result admission")
         for name in NATIVE_STAGES:
             states = [r["stages"][name] for r in variants.values()]
             stages[name] = "failed" if "failed" in states else "not_run" if "not_run" in states else "passed"
@@ -559,7 +574,7 @@ def contains_path(parent, path):
 def run_selection(selected, definitions, config, binaries, references, forge, folder, jobs, full_suite, step_summary,
                   standalone_cmake=False):
     workers = min(jobs, len(selected))
-    stop = native.ActiveProcesses()
+    stop = native.current_stop.get() or native.ActiveProcesses()
     started = time.monotonic()
     cpu_started = time.process_time()
     parent_timings = native.current_timings.get()
@@ -574,10 +589,14 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             tree = (folder / "cmake-workers" / str(index + 1) if full_suite
                     else folder / group[0].case["id"] / "cmake-worker")
             compiler = native.SuiteBuild(tree, config, folder, cases, stop, timings, parallel=1 if workers > 1 else None)
+        admission = native.current_stop.set(stop)
         token = native.current_worker.set(compiler)
         timing_token = native.current_timings.set(timings)
         try:
             for manifest in group:
+                if stop.unsettled:
+                    break
+                stop.check()
                 name = manifest.case["id"]
                 work = folder / name
                 work.mkdir(parents=True, exist_ok=True)
@@ -585,9 +604,14 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
                                   forge, work, timings)
                 write_json(work / "result.json", result)
             return timings
+        except KeyboardInterrupt as error:
+            if stop.unsettled and str(error) == "differential worker cancelled":
+                return timings
+            raise
         finally:
             native.current_timings.reset(timing_token)
             native.current_worker.reset(token)
+            native.current_stop.reset(admission)
 
     if workers == 1:
         timings = run_group(0)
@@ -601,6 +625,8 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             except BaseException:
                 stop.cancel()
                 raise
+    if stop.unsettled:
+        return
     if parent_timings is not None:
         parent_timings.update(timings)
     elapsed = time.monotonic() - started
@@ -640,7 +666,8 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
     if record_tools:
         reject_unowned(forge)
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ("." + config + ".lock")).open("a+b") as lock:
+    claim = output.parent if output == OUTPUT else output
+    with native.invocation(claim) as stop, (output / ("." + config + ".lock")).open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for source in (binaries / config, references / config):
             if contains_path(folder, source) or contains_path(source, folder):
@@ -670,9 +697,20 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
                 raise ValueError(f"unknown fixture {fixture!r}")
             run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
                           step_summary, standalone_cmake)
+            if stop.unsettled:
+                summary["diagnostic"] = "unconfirmed differential retirement"
+                for manifest in selected:
+                    name = manifest.case["id"]
+                    partial = folder / name / "result.json"
+                    if partial.is_file():
+                        index_result(summary, name, read_json(partial))
+                write_json(summary_path, summary)
+                return 1
             for manifest in selected:
                 name = manifest.case["id"]
                 result = read_json(folder / name / "result.json")
+                if result["status"] == "passed":
+                    validate_case(result)
                 index_result(summary, name, result)
                 status = result["status"]
                 label = f"{status.upper()} {name} [{config}]"
@@ -695,7 +733,7 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
             if summary["passed"] + summary["uncovered"] + summary["blocked"] == len(selected):
                 summary["status"] = "passed"
         except KeyboardInterrupt as error:
-            # The pool has joined. Each interrupted worker settled its own child.
+            # The pool has joined. Preserve incomplete retirement as diagnostic evidence.
             summary.update(status="failed", cases=[], executed=0, passed=0, uncovered=0, blocked=0)
             for manifest in selected:
                 name = manifest.case["id"]

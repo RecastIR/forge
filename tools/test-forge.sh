@@ -59,6 +59,7 @@ stage() (
 )
 
 run_differential_stage() {
+    ordinary_build "$BUILD_ROOT/differential" || return 1
     case "$1" in
         debug)
             generator=${FORGE_DIFF_DEBUG_GENERATOR:-Xcode}

@@ -42,7 +42,8 @@ def source_paths(*, historical=False, owned=True):
                   "docs/research/guest-instruction-qualification/pilot.s",
                   "docs/research/cpu3f-scalability/capture_campaign.py"))
     if owned and not historical:
-        paths.update(("tests/differential/process_owner.py", "tests/benchmarks/compilation/profile_ownership.py"))
+        paths.update(("tests/differential/process_owner.py", "tests/benchmarks/compilation/profile_ownership.py",
+                      "tests/differential/retirement.py", "tools/trial_owner.py"))
     if not historical:
         paths.add(REFERENCE_STAGE_OWNER)
     return sorted(paths)
@@ -679,7 +680,7 @@ def validate(directory, *, check_sources=True):
     campaign.require(report_path.stat().st_size <= campaign.MAX_REPORT_BYTES, "campaign report storage budget exceeded")
     report = json.loads(report_path.read_bytes())
     historical = report.get("schema") == "forge.cpu3f-experiment.v1"
-    owned = report.get("schema") == "forge.cpu3f-experiment.v3"
+    owned = report.get("schema") == "forge.cpu3f-experiment.v4"
     campaign.require(owned or historical or report.get("schema") == "forge.cpu3f-experiment.v2",
                      "unknown campaign evidence schema")
     if not historical and not owned:

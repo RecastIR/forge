@@ -23,6 +23,7 @@ sys.path[:0] = [str(ROOT / "tests/differential"), str(ROOT / "tests/integration"
                str(ROOT / "docs/research/cpu3d-sequences"), str(ROOT / "docs/research")]
 import campaign
 import campaign_execution as execution
+import native
 import campaign_evidence
 import inspect_ir
 from evidence_revisions import History
@@ -91,7 +92,7 @@ class CampaignExperiment(inspect_ir.Experiment):
                          args.producer_build_record.resolve())
         self.args = args
         self.definitions_by_tag = {}
-        self.report.update(schema="forge.cpu3f-experiment.v3", definitions=[], failures=[],
+        self.report.update(schema="forge.cpu3f-experiment.v4", definitions=[], failures=[],
                            stage_receipts=[], preparations={}, tools={}, images={},
                            generation={"tier": args.tier, "count": args.count, "seed": args.seed, "mode": args.mode},
                            capture_directory=str(self.output),
@@ -530,6 +531,11 @@ def main():
     args.count = campaign.TIERS[args.tier] if args.count is None else args.count
     campaign.require(1 <= args.count <= campaign.MAX_INPUTS, "input budget must be 1..16384 per specimen")
     experiment = CampaignExperiment(args)
+    with native.invocation(experiment.output):
+        return run_experiment(experiment)
+
+
+def run_experiment(experiment):
     try:
         campaign.require((platform.system(), platform.machine()) == ("Linux", "x86_64"),
                          "this existing supplemental producer requires Linux x64")
@@ -561,7 +567,10 @@ def main():
     except (OSError, ValueError, AssertionError, subprocess.SubprocessError) as error:
         experiment.report.update(status="failed", failure=str(error))
     finally:
-        experiment.finish()
+        if native.unsettled():
+            (experiment.output / "retirement-failure.json").write_bytes(campaign.canonical(experiment.report))
+        else:
+            experiment.finish()
     print(json.dumps({"status": experiment.report["status"], "report": str(experiment.output / "report.json")}))
     return int(experiment.report["status"] != "supplemental-complete")
 

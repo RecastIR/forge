@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import subprocess
 import sys
 import tempfile
 
@@ -17,6 +16,7 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import reference
 from run import BINARIES, BUILD, REFERENCES, snapshot
 import native
+from retirement import command_digest, validate_startup
 
 
 # These failure codes supplement the common function-lifting diagnostics.
@@ -52,23 +52,32 @@ def compiler_diagnostic(raw, status, pe, output):
 def verify_executable(path):
     if path.is_symlink() or not path.is_file() or not os.access(path, os.X_OK):
         raise ValueError("Forge did not publish a regular executable file")
-    archs = subprocess.check_output(["/usr/bin/lipo", "-archs", path], text=True).strip()
-    header = subprocess.check_output(["/usr/bin/otool", "-hv", path], text=True)
+    archs = native.checked_output(["/usr/bin/lipo", "-archs", path], text=True).strip()
+    header = native.checked_output(["/usr/bin/otool", "-hv", path], text=True)
     if archs != "arm64" or not re.search(r"^MH_MAGIC_64\s+ARM64\s+[^\n]*\bEXECUTE\b", header, re.MULTILINE):
         raise ValueError(f"expected a standalone ARM64 Mach-O executable, found {archs!r}")
-    links = subprocess.check_output(["/usr/bin/otool", "-L", path], text=True).splitlines()[1:]
+    links = native.checked_output(["/usr/bin/otool", "-L", path], text=True).splitlines()[1:]
     if any(re.search(r"wine|rosetta|libforge", dep, re.IGNORECASE) for dep in links):
         raise ValueError(f"unexpected standalone executable dependencies: {links}")
 
 
 def run_case(forge, manifest, config, work):
+    with native.commands() as records:
+        result = observe_case(forge, manifest, config, work, records)
+        result["commands_sha256"] = command_digest(records)
+        if result.get("status") == "passed":
+            validate_startup(result)
+        return result
+
+
+def observe_case(forge, manifest, config, work, records):
     case = manifest.case
     stages = dict.fromkeys(("reference", "recovery", "translation", "native_build", "publication",
                             "artifact", "execution", "comparison"), "not_run")
-    report = dict(fixture_id=case["id"], config=config, args=case["args"], stages=stages)
+    report = dict(schema_version=2, commands=records, fixture_id=case["id"], config=config, args=case["args"], stages=stages)
     stage = "reference"
     try:
-        with tempfile.TemporaryDirectory(dir=work) as staging:
+        with native.scratch(work) as staging:
             pe, digest = snapshot(BINARIES, config, case["binary"], Path(staging))
             wanted, provenance = reference(REFERENCES, manifest, config, digest)
             report.update(binary_sha256=digest, reference=provenance)
@@ -113,6 +122,7 @@ def run_case(forge, manifest, config, work):
         stage = "execution"
         retirement = {}
         actual = native.execute(executable, case["args"], work, require_zero=False, retirement=retirement)
+        native.require_execution(retirement, actual.exit_code)
         report.update(native_exit_code=actual.exit_code, execution_outcome="completed", cleanup=retirement)
         stages[stage] = "passed"
 
@@ -146,12 +156,19 @@ def main():
     if not cases:
         parser.error("no matching startup fixtures")
     output = BUILD / "differential/startup"
+    with native.invocation(output.parent):
+        return run_selected(args, cases, output)
+
+
+def run_selected(args, cases, output):
     output.mkdir(parents=True, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="run-", dir=output))
     print(f"Results: {folder}", flush=True)
     failed = 0
     for config in ([args.config] if args.config else ["debug", "release"]):
         for manifest in cases:
+            if native.unsettled():
+                return 1
             label = f"{config}/{manifest.case['id']}"
             work = folder / label
             work.mkdir(parents=True)

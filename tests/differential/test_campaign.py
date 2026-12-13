@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from retirement_fixture import portable_membership as setUpModule
 from unittest.mock import patch
 
 import campaign

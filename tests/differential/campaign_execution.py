@@ -17,7 +17,8 @@ import campaign
 
 sys.path.insert(0, str(campaign.ROOT / "tests/differential/reference"))
 from memory_events import file_identity
-from native import CleanupFailure, confirmed_cleanup, supervised
+from native import CleanupFailure, confirmed_cleanup, supervised, unsettled
+from retirement import replay
 from unicorn_reference import ReferenceCode, execute
 
 
@@ -51,7 +52,9 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
                         if remaining <= 0:
                             status = "timeout"
                             break
-                        for key, _ in selected.select(remaining):
+                        if process.requested is not None:
+                            raise KeyboardInterrupt("differential worker cancelled")
+                        for key, _ in selected.select(min(.02, remaining)):
                             chunk = os.read(key.fd, 8192)
                             if not chunk:
                                 selected.unregister(key.fd)
@@ -64,12 +67,15 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
                                 break
                         if status == "output-limit":
                             break
+                    if status != "running":
+                        process.close(status.replace("-", "_"))
                     if status == "running":
                         try:
                             exit_code = process.wait(timeout=max(0.001, deadline - time.monotonic()))
                             status = "signaled" if exit_code < 0 else "exited" if exit_code else "completed"
                         except subprocess.TimeoutExpired:
                             status = "timeout"
+                            process.close(status)
             cleanup = process.cleanup
     except (Exception, KeyboardInterrupt) as failure:
         cleanup = getattr(failure, "cleanup", None) or (process.cleanup if process else None) or cleanup
@@ -107,6 +113,7 @@ def settle_batch(row):
         campaign.require(row["process_status"] in ("unavailable", "interrupted") and row["exit_code"] is None,
                          "owned batch lacks retirement evidence")
     else:
+        replay(cleanup)
         for key in ("direct_reaped", "group_empty", "exit_observed"):
             campaign.require(type(cleanup.get(key)) is bool, "missing batch retirement observation: " + key)
         campaign.require(isinstance(cleanup.get("errors"), list) and
@@ -162,6 +169,8 @@ def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
     if any(row["status"] != "completed" for row in batches):
         summary["status"] = "failed" if summary["failures"] else "incomplete"
     result = {"rows": rows, "batches": batches, "summary": summary}
+    if interruption is None and unsettled():
+        interruption = KeyboardInterrupt("unsettled batch retirement")
     if interruption is not None:
         interruption.batch_result = dict(result, campaign_identity=definition["identity"], executable=str(executable))
         raise interruption

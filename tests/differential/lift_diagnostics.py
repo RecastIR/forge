@@ -90,7 +90,8 @@ def context_rva(context, name):
 
 
 def caller_decoder(image, begin, end):
-    bindir = subprocess.check_output(["cmake", "--log-level=ERROR", "-P",
+    from native import checked_output
+    bindir = checked_output(["cmake", "--log-level=ERROR", "-P",
                                       SUITE.parents[1] / "cmake/llvm.cmake"], text=True, timeout=30)
     tool = Path(bindir.strip()) / "llvm-objdump"
     rows = {}
@@ -99,7 +100,7 @@ def caller_decoder(image, begin, end):
     def disassemble(first, limit):
         # Include enough bytes to decode any instruction starting before the chunk limit.
         stop = min(end, limit + 15)
-        listing = subprocess.check_output([tool, "-d", "--disassemble-zeroes", "--x86-asm-syntax=intel",
+        listing = checked_output([tool, "-d", "--disassemble-zeroes", "--x86-asm-syntax=intel",
                                            f"--start-address={first}", f"--stop-address={stop}", image],
                                           text=True, timeout=30)
         for address, raw, text in row.findall(listing):
@@ -185,7 +186,8 @@ def verify_memory_jump(image, owner, context, instruction, forge, code, *, direc
             raise ValueError("direct IAT JMP lacks its slot")
         if slot != context_rva(context, "iat_slot_rva"):
             raise ValueError("direct JMP disagrees with reported slot")
-        raw = subprocess.check_output([recovery_contract(forge), "--import-slot", image, hex(slot)], timeout=30)
+        from native import checked_output
+        raw = checked_output([recovery_contract(forge), "--import-slot", image, hex(slot)], timeout=30)
     except (OSError, struct.error, subprocess.SubprocessError) as error:
         raise ValueError("cannot verify memory JMP evidence") from error
 

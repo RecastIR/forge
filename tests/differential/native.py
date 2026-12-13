@@ -1,6 +1,7 @@
 """Compile a generated module through the Forge CMake project and observe its harness."""
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
+import fcntl
 import os
 from pathlib import Path
 import platform
@@ -15,9 +16,12 @@ import time
 from comparison import Observation
 from manifests import SUITE
 
+sys.path.insert(0, str(SUITE / "reference"))
 from docker_wine import EXECUTION_TIMEOUT
 from protocol import STREAM_LIMIT
-from process_owner import CleanupFailure, ProcessOwner
+from process_owner import CleanupFailure, ProcessOwner, deferred_stops
+from retirement import confirmed_cleanup, replay
+sys.path.insert(0, str(SUITE.parents[1] / "cmake"))
 
 current_worker = ContextVar("differential_worker", default=None)
 
@@ -38,75 +42,204 @@ class ExecutionFailure(ValueError):
 
 
 class ActiveProcesses:
-    """Let the main thread interrupt all compiler and harness process groups before joining workers."""
+    """One admission boundary for constructing and running commands."""
     def __init__(self):
         self.lock = threading.Lock()
         self.processes = set()
-        self.cancelled = False
+        self.cancelled = self.unsettled = False
+
+    def check(self):
+        if self.unsettled:
+            raise ValueError("unsettled differential retirement prevents continuation")
+        if self.cancelled:
+            raise KeyboardInterrupt("differential worker cancelled")
 
     def add(self, process):
         with self.lock:
-            if self.cancelled:
-                raise KeyboardInterrupt
+            self.check()
             self.processes.add(process)
 
     def remove(self, process):
         with self.lock:
-            self.processes.discard(process)
+            self.processes.remove(process)
 
     def cancel(self):
         with self.lock:
             self.cancelled = True
-            for process in self.processes:
-                process.terminate_group()
+            active = tuple(self.processes)
+        for process in active:
+            process.terminate_group()
+
+    def refuse(self):
+        with self.lock:
+            self.unsettled = True
+        self.cancel()
+
+
+current_stop = ContextVar("differential_admission", default=None)
+current_commands = ContextVar("differential_commands", default=None)
+
+
+@contextmanager
+def commands():
+    parent = current_commands.get()
+    records = []
+    token = current_commands.set(records)
+    try:
+        yield records
+    finally:
+        current_commands.reset(token)
+        if parent is not None:
+            parent.extend(records)
+
+
+def command_role(args):
+    if len(args) > 1 and args[1] in ("inspect", "analyze", "lift"):
+        return args[1]
+    if Path(args[0]).name == "cmake" and args[1] in ("--build", "-E"):
+        return "build" if args[1] == "--build" else "configure"
+    if Path(args[0]).name in ("cmake", "otool", "lipo", "llvm-objdump"):
+        return "helper"
+    return "execute"
+
+
+def unsettled():
+    stop = current_stop.get()
+    return stop is not None and stop.unsettled
+
+
+@contextmanager
+def scratch(dir):
+    """Keep potentially live files in their claimed root on an uncertain exit."""
+    folder = tempfile.mkdtemp(dir=dir)
+    try:
+        yield folder
+    except BaseException as error:
+        if not unsettled() and (getattr(error, "cleanup", None) or {}).get("status") != "unconfirmed":
+            shutil.rmtree(folder)
+        raise
+    else:
+        if not unsettled():
+            shutil.rmtree(folder)
+
+
+@contextmanager
+def invocation(root):
+    """Reserve shared writable paths. Only this invocation can release its claim."""
+    from build_guard import reject_unowned
+    reject_unowned(root)
+    root.mkdir(exist_ok=True, parents=True)
+    descriptor = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    stop = current_stop.get() or ActiveProcesses()
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        reject_unowned(root)
+        stop.check()
+        identity = os.fstat(descriptor)
+        if not os.path.samestat(identity, root.lstat()):
+            raise ValueError("replaced differential root")
+        marker = root / ".ctest-unsettled"
+        claim = os.urandom(32)
+        with marker.open("xb") as stream:
+            stream.write(claim)
+            stream.flush()
+            os.fsync(stream.fileno())
+            initial = os.fstat(stream.fileno())
+        token = current_stop.set(stop)
+        try:
+            yield stop
+        finally:
+            current_stop.reset(token)
+            if stop.processes:
+                stop.refuse()
+                raise ValueError("unreleased differential registrations")
+            if not stop.unsettled:
+                if (not os.path.samestat(identity, root.lstat()) or not os.path.samestat(initial, marker.lstat())
+                        or marker.lstat().st_nlink != 1 or marker.read_bytes() != claim):
+                    stop.refuse()
+                    raise ValueError("changed differential reservation")
+                marker.unlink()
+    finally:
+        os.close(descriptor)
 
 
 @contextmanager
 def supervised(args, **options):
     worker = current_worker.get()
-    stop = worker.stop if worker is not None else None
-    try:
-        process = ProcessOwner(args, **options)
-    except BaseException as error:
-        error.launch_failed = True
-        if not hasattr(error, "cleanup"):
-            error.cleanup = {"status": "not_applicable"}
-        raise
-    primary = None
-    try:
-        if stop is not None:
-            stop.add(process)
-        yield process
-    except BaseException as error:
-        primary = error
-        raise
-    finally:
-        cleanup = process.close()
-        if stop is not None:
+    stop = current_stop.get() or (worker.stop if worker is not None else None)
+    process = primary = None
+    requested = None
+
+    def request(*unused):
+        nonlocal requested
+        if requested is None:
+            requested = time.monotonic_ns()
+        if process is not None:
+            process.terminate_group()
+
+    with deferred_stops(request):
+        try:
+            process = ProcessOwner(args, registry=stop, **options)
+        except BaseException as error:
+            error.launch_failed = True
+            if not hasattr(error, "cleanup"):
+                error.cleanup = {"status": "not_applicable"}
+            if stop is not None and not isinstance(error, (KeyboardInterrupt, OSError)):
+                stop.refuse()
+            raise
+        try:
+            if requested is not None:
+                process.terminate_group(at=requested)
+                raise KeyboardInterrupt("cancelled during launch")
+            yield process
+        except BaseException as error:
+            primary = error
+            raise
+        finally:
+            reason = "closed"
+            if isinstance(primary, ExecutionFailure):
+                reason = primary.outcome
+            elif isinstance(primary, KeyboardInterrupt):
+                reason = "interrupted"
+            elif isinstance(primary, subprocess.TimeoutExpired):
+                reason = "timeout"
+            elif primary is not None:
+                reason = "observer_failure"
             try:
-                stop.remove(process)
-            except Exception as error:
-                cleanup["status"] = "unconfirmed"
-                cleanup["errors"].append(f"active-process registration release: {error}")
-        if primary is not None:
-            primary.cleanup = cleanup
-        if cleanup["status"] != "confirmed":
-            failure = CleanupFailure(cleanup)
-            if primary is None:
-                raise failure
-            primary.add_note(str(failure))
-            try:
-                print(str(failure), file=sys.stderr)
-            except (OSError, ValueError) as output_error:
-                primary.add_note(f"could not print cleanup diagnostic: {output_error}")
+                cleanup = process.close(reason)
+                replay(cleanup)
+                records = current_commands.get()
+                if records is not None:
+                    records.append(dict(command=command_role(args), cleanup=cleanup))
+            except BaseException:
+                if stop is not None:
+                    stop.refuse()
+                raise
+            if primary is not None:
+                primary.cleanup = cleanup
+            if cleanup["status"] != "confirmed":
+                if stop is not None:
+                    stop.refuse()
+                failure = CleanupFailure(cleanup)
+                if primary is None:
+                    raise failure
+                primary.add_note(str(failure))
+                try:
+                    print(str(failure), file=sys.stderr)
+                except (OSError, ValueError) as output_error:
+                    primary.add_note(f"could not print cleanup diagnostic: {output_error}")
+            if primary is None and requested is not None:
+                raise KeyboardInterrupt("differential command interrupted")
 
 
-def confirmed_cleanup(cleanup, status):
-    return (isinstance(cleanup, dict) and cleanup.get("status") == "confirmed"
-            and type(cleanup.get("group")) is int and cleanup["group"] > 0
-            and cleanup.get("exit_observed") is True and cleanup.get("direct_reaped") is True
-            and cleanup.get("group_empty") is True and cleanup.get("errors") == []
-            and type(status) is int and type(cleanup.get("returncode")) is int and cleanup["returncode"] == status)
+def require_execution(cleanup, status):
+    if not confirmed_cleanup(cleanup, status):
+        stop = current_stop.get()
+        if stop is not None:
+            stop.refuse()
+        error = ValueError("native execution lacks consistent retirement")
+        error.cleanup = cleanup
+        raise error
 
 
 def failure_facts(error):
@@ -115,8 +248,12 @@ def failure_facts(error):
         cleanup = getattr(error, "cleanup", None)
         if cleanup is not None or isinstance(error, ExecutionFailure):
             status = getattr(error, "status", None)
-            if cleanup and cleanup.get("exit_observed") and cleanup["direct_reaped"]:
-                status = cleanup["returncode"]
+            if (isinstance(cleanup, dict) and cleanup.get("exit_observed") and "retirement" in cleanup
+                    and cleanup.get("direct_reaped")):
+                try:
+                    status = next(e[2][1] for e in replay(cleanup)["retirement"]["events"] if e[1] == "primary")
+                except (StopIteration, ValueError, TypeError, KeyError, IndexError):
+                    status = None
             if isinstance(error, ExecutionFailure):
                 outcome = error.outcome
             elif isinstance(error, CleanupFailure):
@@ -139,6 +276,24 @@ def failure_facts(error):
     return {}
 
 
+def capture(args, *, timeout=None, text=False):
+    """Helper invocation with the caller’s existing deadline. Read file-backed output only after settlement."""
+    with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+        status = command_status(args, output, errors, timeout=timeout)
+        output.seek(0)
+        errors.seek(0)
+        stdout, stderr = output.read(), errors.read()
+    if text:
+        stdout, stderr = stdout.decode(), stderr.decode()
+    return subprocess.CompletedProcess(args, status, stdout, stderr)
+
+
+def checked_output(args, **options):
+    result = capture(args, **options)
+    result.check_returncode()
+    return result.stdout
+
+
 def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT, check=False):
     with supervised(args, stdout=stdout, stderr=stderr) as process:
         status = process.wait(timeout=timeout)
@@ -152,6 +307,8 @@ def command(args, log, stdout=None, *, timeout=COMMAND_TIMEOUT):
         try:
             command_status(args, output, errors, timeout=timeout, check=True)
         except ExecutionFailure as error:
+            if unsettled():
+                raise
             with log.open("rb") as stream:
                 stream.seek(max(0, log.stat().st_size - 4096))
                 tail = stream.read().decode("utf-8", "backslashreplace")
@@ -281,7 +438,7 @@ class SuiteBuild:
             # A failed link can still have built valid shared prerequisites.
             # Before that boundary, let CMake regenerate any partial product.
             completed_objects = (work / "native/tests/objects.ready").is_file()
-            for path in pending:
+            for path in ([] if unsettled() else pending):
                 if completed_objects:
                     self.identities[path] = file_identity(path)
                 else:
@@ -350,10 +507,11 @@ class HarnessProjects:
                 (scratch / relative).replace(work / relative)
         finally:
             # A failed variant can still leave a usable configured graph.
-            if project.configured:
+            if project.configured and not unsettled():
                 self.projects[key] = project
-            source.unlink(missing_ok=True)
-            (scratch / executable).unlink(missing_ok=True)
+            if not unsettled():
+                source.unlink(missing_ok=True)
+                (scratch / executable).unlink(missing_ok=True)
         return work / executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
 
@@ -394,7 +552,8 @@ def build_targets(tree, target, ir, harness, work, config, variant, timings=None
             if path.is_symlink() or not path.is_file():
                 raise ValueError(f"native object compilation did not produce {path} ({log.name})")
     except BaseException:
-        executable.unlink(missing_ok=True)
+        if not unsettled():
+            executable.unlink(missing_ok=True)
         raise
     return executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
@@ -403,7 +562,7 @@ def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_L
     streams = {"stdout": bytearray(), "stderr": bytearray()}
     primary = process = None
     try:
-        with tempfile.TemporaryDirectory(dir=work) as cwd, supervised(
+        with scratch(work) as cwd, supervised(
                 [executable, *args], cwd=cwd, stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 env=dict(LC_ALL="C", TZ="UTC", HOME=cwd, TMPDIR=cwd, PATH="/usr/bin:/bin")) as process:
@@ -415,7 +574,9 @@ def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_L
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise ExecutionFailure("timeout", "native execution timeout")
-                    for key, _ in select.select(remaining):
+                    if process.requested is not None:
+                        raise KeyboardInterrupt("differential worker cancelled")
+                    for key, _ in select.select(min(.02, remaining)):
                         chunk = os.read(key.fd, 65536)
                         if not chunk:
                             select.unregister(key.fd)

@@ -5,6 +5,7 @@ import struct
 import unittest
 
 import workspace as w
+from retirement_fixture import receipt
 
 
 def lifecycle(count):
@@ -28,7 +29,7 @@ class Workspace(unittest.TestCase):
         self.expected = w.fixture_expected()
         self.rows = copy.deepcopy(self.expected)
         self.events = lifecycle(4)
-        self.process = dict(status='confirmed', direct_reaped=True, group_empty=True, returncode=0, errors=[], exit_observed=True, group=123)
+        self.process = receipt()
         self.identity = dict(workspace_rva=0x8040, revision='a' * 40, pe='b' * 64, corpus='c' * 64,
                              configuration='Debug', variant='baseline', observer='d' * 64, product='e' * 64)
 

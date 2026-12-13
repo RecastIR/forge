@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 import differential as diff
+from retirement import validate_case, validate_history
 from artifacts import directory, file_sha256, read_file, reference
 from comparison import Observation, describe, differences
 from evidence import ARTIFACT_ID, SHA256, TOOL_NAMES
@@ -118,6 +119,7 @@ def build_metadata(binaries, config):
 
 
 def suite_index(folder, config, run_id, expected, errors):
+    reject_unowned(folder)
     suite = diff.read_json(directory(folder, "suite.json"))
     require(field(suite, "schema_version", int) == 1 and suite["build_config"] == config
             and suite["selection"] == "all" and suite["run_id"] == run_id,
@@ -149,8 +151,9 @@ def check_stage_inputs(suite, producer):
 
 
 def inspect_negative(folder, run_id, producer):
+    reject_unowned(folder)
     report = diff.read_json(directory(folder, "suite.json"))
-    require(field(report, "schema_version", int) == 1 and report.get("stage") == "negative_tests"
+    require(field(report, "schema_version", int) == 2 and report.get("stage") == "negative_tests"
             and report.get("run_id") == run_id, "invalid negative suite identity or evidence run ID")
     if producer is not None:
         check_stage_inputs(report, producer)
@@ -160,6 +163,9 @@ def inspect_negative(folder, run_id, producer):
     for record in records:
         name = field(record, "name", str)
         require(name not in observed, f"duplicate negative test {name}")
+        commands = field(record, "commands", list)
+        validate_history(record)
+        require(commands or name == "test_stale_reference", "negative test missing command history")
         observed[name] = field(record, "status", str)
     require(names and observed.keys() == set(names), "incomplete or unexpected negative test inventory")
     require(report.get("status") == "passed" and all(status == "passed" for status in observed.values()),
@@ -210,7 +216,7 @@ def inspect_variant(folder, variant, evidence, identity, canonical_digest, wante
                 controls['trap']['execution_outcome'] == 'signaled' and
                 diff.native.confirmed_cleanup(controls['trap']['cleanup'], controls['trap']['native_process_status'])
                 and controls['trap']['native_process_status'] < 0, 'workspace controls unsettled')
-        workspace.validate_controls(work)
+        workspace.validate_controls(work, controls)
     mismatch = differences(wanted, actual)
     if not mismatch:
         require(evidence["status"] == "passed" and stages["comparison"] == "passed"
@@ -222,7 +228,7 @@ def inspect_variant(folder, variant, evidence, identity, canonical_digest, wante
 
 def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_forge):
     name = row["fixture_id"]
-    require(field(record, "schema_version", int) == 2 and record["fixture_id"] == name
+    require(field(record, "schema_version", int) == 3 and record["fixture_id"] == name
             and record["build_config"] == row["config"] and record["run_id"] == run_id,
             "case identity or run ID mismatch")
     require((entry["status"], entry["scope"]) == (record["status"], record["scope"]),
@@ -240,6 +246,7 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
     require(record["binary_sha256"] == row["binary_sha256"] and record["reference"] == row["reference"]
             and stages["reference_validation"] == "passed", "PE or validated reference identity mismatch")
     if case is None or "blocked_reason" in case:
+        validate_case(record)
         expected = "blocked" if case else "uncovered"
         require(record["status"] == expected and record["scope"] is None and set(stages) == {"reference_validation"},
                 f"unexpected execution or classification for {name}")
@@ -290,6 +297,7 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
                                              fixture_id=name, config=row["config"], variant=variant))
     if errors:
         raise ValueError("\n".join(errors + failures))
+    validate_case(record)
     if failures:
         row.update(status="failed", reason="\n".join(failures))
     else:
