@@ -1,0 +1,1578 @@
+{
+  "original": {
+    "dev": {
+      "sha256": "bf9332ab9610ecbf2ec9e7ba9b4996e8082bbdb3045c4e43cc5bf351ff040d73",
+      "tests": {
+        "runtime_contract": [
+          "run",
+          1.80912
+        ],
+        "runtime_process_admission": [
+          "run",
+          0.0242062
+        ],
+        "runtime_memory_qualification": [
+          "run",
+          11.7564
+        ],
+        "runtime_sleep_adapter": [
+          "run",
+          0.161241
+        ],
+        "runtime_reservation": [
+          "run",
+          0.148657
+        ],
+        "runtime_host_output": [
+          "run",
+          0.142651
+        ],
+        "runtime_startup_contract": [
+          "run",
+          0.136947
+        ],
+        "runtime_c_smoke": [
+          "run",
+          0.148983
+        ],
+        "runtime_ir_smoke": [
+          "run",
+          0.168351
+        ],
+        "integer_semantics": [
+          "run",
+          0.191476
+        ],
+        "asm_info_lifetime": [
+          "run",
+          0.173007
+        ],
+        "native_abi_contract": [
+          "run",
+          0.71206
+        ],
+        "execution_observation": [
+          "run",
+          0.100368
+        ],
+        "runtime_target_profile": [
+          "run",
+          0.20144
+        ],
+        "compilation_scalability_harness": [
+          "run",
+          0.193645
+        ],
+        "compilation_scalability_summary": [
+          "run",
+          15.3108
+        ],
+        "compilation_lifetime_evidence": [
+          "run",
+          0.376022
+        ],
+        "compilation_ir_evidence": [
+          "run",
+          0.881266
+        ],
+        "windows_fixture_manifests": [
+          "run",
+          0.0704187
+        ],
+        "windows_fixture_manifest_validation": [
+          "run",
+          0.0827634
+        ],
+        "windows_fixture_shape": [
+          "run",
+          0.1732
+        ],
+        "windows_reference_runner": [
+          "run",
+          2.94482
+        ],
+        "windows_provider_pair_reference": [
+          "run",
+          1.57121
+        ],
+        "windows_fatal_reference": [
+          "run",
+          0.220746
+        ],
+        "windows_reference_lifecycle": [
+          "run",
+          12.173
+        ],
+        "windows_reference_reliability": [
+          "run",
+          3.55905
+        ],
+        "windows_reference_symbolize": [
+          "run",
+          0.279183
+        ],
+        "windows_entry_lifecycle": [
+          "run",
+          1.20657
+        ],
+        "entry_lifecycle_observer": [
+          "run",
+          0.673969
+        ],
+        "windows_differential_runner": [
+          "run",
+          6.10625
+        ],
+        "differential_coverage": [
+          "run",
+          24.0158
+        ],
+        "instruction_qualification": [
+          "run",
+          0.69484
+        ],
+        "instruction_qualification_validation": [
+          "run",
+          33.3392
+        ],
+        "instruction_qualification_evidence": [
+          "run",
+          21.8732
+        ],
+        "unicorn_reference_reset": [
+          "run",
+          0.400846
+        ],
+        "architectural_observations": [
+          "run",
+          0.104208
+        ],
+        "workspace_observations": [
+          "run",
+          0.586077
+        ],
+        "workspace_reference": [
+          "run",
+          0.70623
+        ],
+        "imul_reference": [
+          "run",
+          0.97751
+        ],
+        "memory_operand_observations": [
+          "run",
+          0.0739557
+        ],
+        "imul_observations": [
+          "run",
+          0.0851624
+        ],
+        "sequence_observations": [
+          "run",
+          0.335402
+        ],
+        "independent_cpu_reference": [
+          "run",
+          29.2432
+        ],
+        "research_evidence": [
+          "run",
+          53.9995
+        ],
+        "provider_pair_evidence": [
+          "run",
+          0.236336
+        ],
+        "reference_reliability_evidence": [
+          "run",
+          7.0554
+        ],
+        "entry_lifecycle_evidence": [
+          "run",
+          22.5015
+        ],
+        "build_config": [
+          "fail",
+          642.21
+        ],
+        "build_provisioning": [
+          "run",
+          66.6127
+        ],
+        "cpp_style": [
+          "run",
+          32.8694
+        ],
+        "fixtures": [
+          "run",
+          7.02799
+        ],
+        "reference_process_exit": [
+          "run",
+          0.10168
+        ],
+        "provider_pair_shape": [
+          "run",
+          1.06866
+        ],
+        "input_lifetime": [
+          "run",
+          0.445498
+        ],
+        "memory_operand_contract": [
+          "run",
+          0.514952
+        ],
+        "imul_contract": [
+          "run",
+          0.495929
+        ],
+        "recovery_contract": [
+          "run",
+          0.0511285
+        ],
+        "lift_contract": [
+          "run",
+          0.0546332
+        ],
+        "lift_command": [
+          "run",
+          0.612453
+        ],
+        "target_contract": [
+          "run",
+          0.505111
+        ],
+        "backend_lifetime": [
+          "run",
+          0.686223
+        ],
+        "native_archive_contract": [
+          "run",
+          12.9938
+        ],
+        "executable_contract": [
+          "run",
+          1.6895
+        ],
+        "executable_object": [
+          "run",
+          2.03334
+        ],
+        "executable_readiness": [
+          "run",
+          7.83714
+        ],
+        "metadata": [
+          "run",
+          0.265917
+        ],
+        "dependencies": [
+          "run",
+          0.978324
+        ],
+        "malformed": [
+          "run",
+          1.38919
+        ],
+        "cli": [
+          "run",
+          3.34134
+        ],
+        "discovery": [
+          "run",
+          2.34392
+        ],
+        "guest_imports": [
+          "run",
+          7.38164
+        ],
+        "lift_general": [
+          "run",
+          7.24102
+        ],
+        "lift_cyclic_state": [
+          "run",
+          4.46004
+        ],
+        "lift_writable_code": [
+          "run",
+          6.00527
+        ],
+        "provider_pair_boundary": [
+          "run",
+          0.456281
+        ],
+        "codegen": [
+          "run",
+          5.65064
+        ],
+        "native": [
+          "run",
+          18.159
+        ],
+        "differential": [
+          "run",
+          26.2628
+        ],
+        "native_executable": [
+          "run",
+          92.9527
+        ],
+        "native_console": [
+          "fail",
+          180.067
+        ],
+        "guest_stack": [
+          "run",
+          66.7912
+        ],
+        "guest_image": [
+          "run",
+          163.189
+        ],
+        "guest_jump": [
+          "run",
+          11.3535
+        ],
+        "guest_indirect": [
+          "run",
+          5.83435
+        ],
+        "guest_checked_memory": [
+          "run",
+          0.780555
+        ],
+        "guest_service_abi": [
+          "run",
+          12.6361
+        ],
+        "guest_lstrlen": [
+          "run",
+          5.44933
+        ],
+        "guest_process": [
+          "fail",
+          95.0479
+        ],
+        "guest_process_managed": [
+          "fail",
+          0.0952433
+        ]
+      }
+    },
+    "sanitize": {
+      "sha256": "d2df7bead70a845d0b42466aa50f1f1f31d98f27478f0c511513831dfe1805a6",
+      "tests": {
+        "runtime_contract": [
+          "run",
+          5.76975
+        ],
+        "runtime_process_admission": [
+          "run",
+          0.258376
+        ],
+        "runtime_memory_qualification": [
+          "run",
+          109.232
+        ],
+        "runtime_sleep_adapter": [
+          "run",
+          0.214622
+        ],
+        "runtime_reservation": [
+          "run",
+          0.19676
+        ],
+        "runtime_host_output": [
+          "run",
+          0.175836
+        ],
+        "runtime_startup_contract": [
+          "run",
+          0.172602
+        ],
+        "runtime_c_smoke": [
+          "run",
+          0.195338
+        ],
+        "runtime_ir_smoke": [
+          "run",
+          0.179109
+        ],
+        "integer_semantics": [
+          "run",
+          0.262404
+        ],
+        "asm_info_lifetime": [
+          "run",
+          0.190493
+        ],
+        "native_abi_contract": [
+          "run",
+          1.34673
+        ],
+        "execution_observation": [
+          "run",
+          0.133953
+        ],
+        "runtime_target_profile": [
+          "run",
+          0.370022
+        ],
+        "compilation_scalability_harness": [
+          "run",
+          0.340313
+        ],
+        "compilation_scalability_summary": [
+          "run",
+          11.0929
+        ],
+        "compilation_lifetime_evidence": [
+          "run",
+          0.860287
+        ],
+        "compilation_ir_evidence": [
+          "run",
+          2.38723
+        ],
+        "windows_fixture_manifests": [
+          "run",
+          0.0845382
+        ],
+        "windows_fixture_manifest_validation": [
+          "run",
+          0.101081
+        ],
+        "windows_fixture_shape": [
+          "run",
+          0.220666
+        ],
+        "windows_reference_runner": [
+          "run",
+          4.25783
+        ],
+        "windows_provider_pair_reference": [
+          "run",
+          1.89479
+        ],
+        "windows_fatal_reference": [
+          "run",
+          0.359297
+        ],
+        "windows_reference_lifecycle": [
+          "run",
+          12.1448
+        ],
+        "windows_reference_reliability": [
+          "run",
+          6.61001
+        ],
+        "windows_reference_symbolize": [
+          "run",
+          0.553997
+        ],
+        "windows_entry_lifecycle": [
+          "run",
+          1.72878
+        ],
+        "entry_lifecycle_observer": [
+          "run",
+          1.21012
+        ],
+        "windows_differential_runner": [
+          "run",
+          6.44294
+        ],
+        "differential_coverage": [
+          "run",
+          35.9631
+        ],
+        "instruction_qualification": [
+          "run",
+          0.695285
+        ],
+        "instruction_qualification_validation": [
+          "run",
+          31.4467
+        ],
+        "instruction_qualification_evidence": [
+          "run",
+          10.8229
+        ],
+        "unicorn_reference_reset": [
+          "run",
+          0.185224
+        ],
+        "architectural_observations": [
+          "run",
+          0.0719066
+        ],
+        "workspace_observations": [
+          "run",
+          0.232206
+        ],
+        "workspace_reference": [
+          "run",
+          0.257043
+        ],
+        "imul_reference": [
+          "run",
+          0.43974
+        ],
+        "memory_operand_observations": [
+          "run",
+          0.0682975
+        ],
+        "imul_observations": [
+          "run",
+          0.0618806
+        ],
+        "sequence_observations": [
+          "run",
+          0.149565
+        ],
+        "independent_cpu_reference": [
+          "run",
+          15.2138
+        ],
+        "research_evidence": [
+          "run",
+          32.0752
+        ],
+        "provider_pair_evidence": [
+          "run",
+          0.267183
+        ],
+        "reference_reliability_evidence": [
+          "run",
+          6.35723
+        ],
+        "entry_lifecycle_evidence": [
+          "run",
+          16.0646
+        ],
+        "build_config": [
+          "fail",
+          566.511
+        ],
+        "build_provisioning": [
+          "run",
+          63.9972
+        ],
+        "cpp_style": [
+          "run",
+          32.4237
+        ],
+        "fixtures": [
+          "run",
+          11.4457
+        ],
+        "reference_process_exit": [
+          "run",
+          0.129428
+        ],
+        "provider_pair_shape": [
+          "run",
+          1.54656
+        ],
+        "input_lifetime": [
+          "run",
+          0.567408
+        ],
+        "memory_operand_contract": [
+          "run",
+          0.638958
+        ],
+        "imul_contract": [
+          "run",
+          0.623538
+        ],
+        "recovery_contract": [
+          "run",
+          0.500851
+        ],
+        "lift_contract": [
+          "run",
+          0.732806
+        ],
+        "lift_command": [
+          "run",
+          0.64359
+        ],
+        "target_contract": [
+          "run",
+          0.626856
+        ],
+        "backend_lifetime": [
+          "run",
+          1.04527
+        ],
+        "native_archive_contract": [
+          "run",
+          13.8892
+        ],
+        "executable_contract": [
+          "run",
+          4.60303
+        ],
+        "executable_object": [
+          "run",
+          3.6785
+        ],
+        "executable_readiness": [
+          "run",
+          17.3206
+        ],
+        "metadata": [
+          "run",
+          0.298658
+        ],
+        "dependencies": [
+          "run",
+          1.36378
+        ],
+        "malformed": [
+          "run",
+          2.39353
+        ],
+        "cli": [
+          "run",
+          5.9119
+        ],
+        "discovery": [
+          "run",
+          3.55584
+        ],
+        "guest_imports": [
+          "run",
+          12.2997
+        ],
+        "lift_general": [
+          "run",
+          9.6853
+        ],
+        "lift_cyclic_state": [
+          "run",
+          7.15467
+        ],
+        "lift_writable_code": [
+          "run",
+          6.16007
+        ],
+        "provider_pair_boundary": [
+          "run",
+          0.602638
+        ],
+        "codegen": [
+          "run",
+          7.07155
+        ],
+        "native": [
+          "run",
+          26.6577
+        ],
+        "differential": [
+          "run",
+          32.7283
+        ],
+        "native_executable": [
+          "run",
+          173.33
+        ],
+        "native_console": [
+          "run",
+          216.672
+        ],
+        "guest_stack": [
+          "run",
+          69.8852
+        ],
+        "guest_image": [
+          "run",
+          72.2835
+        ],
+        "guest_jump": [
+          "run",
+          16.6763
+        ],
+        "guest_indirect": [
+          "run",
+          7.96604
+        ],
+        "guest_checked_memory": [
+          "run",
+          0.897885
+        ],
+        "guest_service_abi": [
+          "run",
+          15.7938
+        ],
+        "guest_lstrlen": [
+          "run",
+          3.23366
+        ],
+        "guest_process": [
+          "run",
+          51.151
+        ],
+        "guest_process_managed": [
+          "run",
+          29.8508
+        ]
+      }
+    },
+    "release": {
+      "sha256": "6ebc034411873d6a81dcb418edc5e13686cc85a4f7f58a44467b22631d14440b",
+      "tests": {
+        "runtime_contract": [
+          "run",
+          0.521929
+        ],
+        "runtime_process_admission": [
+          "run",
+          0.176987
+        ],
+        "execution_observation": [
+          "run",
+          0.0973221
+        ],
+        "fixtures": [
+          "run",
+          5.95412
+        ],
+        "cli": [
+          "run",
+          1.016
+        ],
+        "native_executable": [
+          "run",
+          62.0831
+        ],
+        "guest_process": [
+          "run",
+          35.3716
+        ]
+      }
+    }
+  },
+  "focused": {
+    "reviewed": {
+      "sha256": "878532e24dc14b469cab50babddf8d61253d9ef8997a243de08092e7a47df346",
+      "tests": {
+        "fixtures": [
+          "run",
+          5.79607
+        ],
+        "native_executable": [
+          "run",
+          157.406
+        ]
+      }
+    },
+    "corrected": {
+      "sha256": "956aa3e77292a86bf7369d81b2f172f93c9d6330e4bca830b6953944b1c09674",
+      "tests": {
+        "fixtures": [
+          "run",
+          5.79486
+        ],
+        "native_executable": [
+          "run",
+          161.11
+        ]
+      }
+    },
+    "console": {
+      "sha256": "88c9c53d5f74271d58d3a325a2816424c4e128f5ced4ea0d8f2560be7d9761b5",
+      "tests": {
+        "fixtures": [
+          "run",
+          5.96368
+        ],
+        "native_console": [
+          "run",
+          179.646
+        ]
+      }
+    }
+  },
+  "crt1c": {
+    "native-timings-dev-a1": {
+      "artifact": {
+        "bytes": 22463084,
+        "id": 16686896073,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "f0c391bb9b6713164ca21064a8b80c8e7f360dd495587e04ff58d1410ddd32ea"
+      },
+      "sha256": "72630cd5e8eb6ea103b23b4de163f8e1842316327766247065ae3a8e51bcbd84",
+      "tests": {
+        "runtime_contract": [
+          "run",
+          2.81251
+        ],
+        "runtime_process_admission": [
+          "run",
+          0.639661
+        ],
+        "runtime_memory_qualification": [
+          "run",
+          19.9736
+        ],
+        "runtime_sleep_adapter": [
+          "run",
+          0.0160737
+        ],
+        "runtime_reservation": [
+          "run",
+          0.0389651
+        ],
+        "runtime_host_output": [
+          "run",
+          0.0139272
+        ],
+        "runtime_startup_contract": [
+          "run",
+          0.00372875
+        ],
+        "runtime_c_smoke": [
+          "run",
+          0.132113
+        ],
+        "runtime_ir_smoke": [
+          "run",
+          0.0127269
+        ],
+        "integer_semantics": [
+          "run",
+          0.0464965
+        ],
+        "asm_info_lifetime": [
+          "run",
+          0.0161326
+        ],
+        "native_abi_contract": [
+          "run",
+          0.2655
+        ],
+        "execution_observation": [
+          "run",
+          0.153912
+        ],
+        "runtime_target_profile": [
+          "run",
+          0.259642
+        ],
+        "compilation_scalability_harness": [
+          "run",
+          0.318724
+        ],
+        "compilation_scalability_summary": [
+          "run",
+          23.6617
+        ],
+        "compilation_lifetime_evidence": [
+          "run",
+          0.597109
+        ],
+        "compilation_ir_evidence": [
+          "run",
+          1.49946
+        ],
+        "windows_fixture_manifests": [
+          "run",
+          0.0939753
+        ],
+        "windows_fixture_manifest_validation": [
+          "run",
+          0.0778114
+        ],
+        "windows_fixture_shape": [
+          "run",
+          0.126902
+        ],
+        "windows_reference_runner": [
+          "run",
+          2.49026
+        ],
+        "windows_provider_pair_reference": [
+          "run",
+          1.26744
+        ],
+        "windows_fatal_reference": [
+          "run",
+          0.172408
+        ],
+        "windows_reference_lifecycle": [
+          "run",
+          12.8485
+        ],
+        "windows_reference_reliability": [
+          "run",
+          4.99997
+        ],
+        "windows_reference_symbolize": [
+          "run",
+          0.442763
+        ],
+        "windows_entry_lifecycle": [
+          "run",
+          1.22178
+        ],
+        "entry_lifecycle_observer": [
+          "run",
+          0.520377
+        ],
+        "windows_differential_runner": [
+          "run",
+          5.72039
+        ],
+        "differential_coverage": [
+          "run",
+          33.3514
+        ],
+        "instruction_qualification": [
+          "run",
+          0.641709
+        ],
+        "instruction_qualification_validation": [
+          "run",
+          30.5917
+        ],
+        "instruction_qualification_evidence": [
+          "run",
+          18.1872
+        ],
+        "unicorn_reference_reset": [
+          "run",
+          0.264217
+        ],
+        "architectural_observations": [
+          "run",
+          0.0950725
+        ],
+        "workspace_observations": [
+          "run",
+          0.387652
+        ],
+        "workspace_reference": [
+          "run",
+          0.442303
+        ],
+        "imul_reference": [
+          "run",
+          1.07635
+        ],
+        "memory_operand_observations": [
+          "run",
+          0.0720372
+        ],
+        "imul_observations": [
+          "run",
+          0.0582193
+        ],
+        "sequence_observations": [
+          "run",
+          0.178865
+        ],
+        "independent_cpu_reference": [
+          "run",
+          34.8053
+        ],
+        "research_evidence": [
+          "run",
+          7.9372
+        ],
+        "provider_pair_evidence": [
+          "run",
+          0.218752
+        ],
+        "reference_reliability_evidence": [
+          "run",
+          10.062
+        ],
+        "entry_lifecycle_evidence": [
+          "run",
+          28.4354
+        ],
+        "build_config": [
+          "run",
+          654.542
+        ],
+        "build_provisioning": [
+          "run",
+          168.085
+        ],
+        "cpp_style": [
+          "run",
+          55.518
+        ],
+        "fixtures": [
+          "run",
+          15.5024
+        ],
+        "reference_process_exit": [
+          "run",
+          0.178949
+        ],
+        "provider_pair_shape": [
+          "run",
+          1.68347
+        ],
+        "input_lifetime": [
+          "run",
+          0.148432
+        ],
+        "memory_operand_contract": [
+          "run",
+          0.164944
+        ],
+        "imul_contract": [
+          "run",
+          0.160038
+        ],
+        "recovery_contract": [
+          "run",
+          0.114376
+        ],
+        "lift_contract": [
+          "run",
+          0.312581
+        ],
+        "lift_command": [
+          "run",
+          0.194266
+        ],
+        "target_contract": [
+          "run",
+          0.258528
+        ],
+        "backend_lifetime": [
+          "run",
+          0.422883
+        ],
+        "native_archive_contract": [
+          "run",
+          16.221
+        ],
+        "executable_contract": [
+          "run",
+          3.11267
+        ],
+        "executable_object": [
+          "run",
+          5.35447
+        ],
+        "executable_readiness": [
+          "run",
+          15.4698
+        ],
+        "metadata": [
+          "run",
+          0.301623
+        ],
+        "dependencies": [
+          "run",
+          1.29901
+        ],
+        "malformed": [
+          "run",
+          1.64301
+        ],
+        "cli": [
+          "run",
+          3.98083
+        ],
+        "discovery": [
+          "run",
+          2.59694
+        ],
+        "guest_imports": [
+          "run",
+          7.22354
+        ],
+        "lift_general": [
+          "run",
+          7.59315
+        ],
+        "lift_cyclic_state": [
+          "run",
+          5.81657
+        ],
+        "lift_writable_code": [
+          "run",
+          6.89235
+        ],
+        "provider_pair_boundary": [
+          "run",
+          0.689562
+        ],
+        "codegen": [
+          "run",
+          8.43843
+        ],
+        "native": [
+          "run",
+          23.4632
+        ],
+        "differential": [
+          "run",
+          17.787
+        ],
+        "native_executable": [
+          "run",
+          59.0172
+        ],
+        "native_console": [
+          "run",
+          125.249
+        ],
+        "guest_stack": [
+          "run",
+          47.9317
+        ],
+        "guest_image": [
+          "run",
+          60.6963
+        ],
+        "guest_jump": [
+          "run",
+          14.5189
+        ],
+        "guest_indirect": [
+          "run",
+          7.22685
+        ],
+        "guest_checked_memory": [
+          "run",
+          1.01827
+        ],
+        "guest_service_abi": [
+          "run",
+          9.90863
+        ],
+        "guest_lstrlen": [
+          "run",
+          1.83477
+        ],
+        "guest_process": [
+          "run",
+          38.4895
+        ],
+        "guest_process_managed": [
+          "run",
+          25.9228
+        ]
+      }
+    },
+    "native-timings-sanitize-a1": {
+      "artifact": {
+        "bytes": 67641882,
+        "id": 16686437880,
+        "job": "macos-sanitize",
+        "job_id": 151148799532,
+        "sha256": "24df7ddcaf1119395d2b4e0baed361936d694d7919aec95a8d4ac074cb10ed6f"
+      },
+      "sha256": "8b5698971db5444f4100886900a13196384751ebcf55b3244eec5162d1154a7b",
+      "tests": {
+        "runtime_contract": [
+          "run",
+          4.12908
+        ],
+        "runtime_process_admission": [
+          "run",
+          0.17048
+        ],
+        "runtime_memory_qualification": [
+          "run",
+          69.6963
+        ],
+        "runtime_sleep_adapter": [
+          "run",
+          0.094485
+        ],
+        "runtime_reservation": [
+          "run",
+          0.0959235
+        ],
+        "runtime_host_output": [
+          "run",
+          0.082019
+        ],
+        "runtime_startup_contract": [
+          "run",
+          0.0732344
+        ],
+        "runtime_c_smoke": [
+          "run",
+          0.103262
+        ],
+        "runtime_ir_smoke": [
+          "run",
+          0.0924973
+        ],
+        "integer_semantics": [
+          "run",
+          0.139747
+        ],
+        "asm_info_lifetime": [
+          "run",
+          0.0892255
+        ],
+        "native_abi_contract": [
+          "run",
+          0.445555
+        ],
+        "execution_observation": [
+          "run",
+          0.160463
+        ],
+        "runtime_target_profile": [
+          "run",
+          0.323415
+        ],
+        "compilation_scalability_harness": [
+          "run",
+          0.322552
+        ],
+        "compilation_scalability_summary": [
+          "run",
+          17.5137
+        ],
+        "compilation_lifetime_evidence": [
+          "run",
+          0.534597
+        ],
+        "compilation_ir_evidence": [
+          "run",
+          1.1889
+        ],
+        "windows_fixture_manifests": [
+          "run",
+          0.137212
+        ],
+        "windows_fixture_manifest_validation": [
+          "run",
+          0.0940683
+        ],
+        "windows_fixture_shape": [
+          "run",
+          0.126248
+        ],
+        "windows_reference_runner": [
+          "run",
+          3.36799
+        ],
+        "windows_provider_pair_reference": [
+          "run",
+          1.44946
+        ],
+        "windows_fatal_reference": [
+          "run",
+          0.206867
+        ],
+        "windows_reference_lifecycle": [
+          "run",
+          13.0571
+        ],
+        "windows_reference_reliability": [
+          "run",
+          2.69845
+        ],
+        "windows_reference_symbolize": [
+          "run",
+          0.245448
+        ],
+        "windows_entry_lifecycle": [
+          "run",
+          1.06269
+        ],
+        "entry_lifecycle_observer": [
+          "run",
+          2.76522
+        ],
+        "windows_differential_runner": [
+          "run",
+          4.39685
+        ],
+        "differential_coverage": [
+          "run",
+          25.6349
+        ],
+        "instruction_qualification": [
+          "run",
+          0.452972
+        ],
+        "instruction_qualification_validation": [
+          "run",
+          29.2311
+        ],
+        "instruction_qualification_evidence": [
+          "run",
+          15.5423
+        ],
+        "unicorn_reference_reset": [
+          "run",
+          0.202564
+        ],
+        "architectural_observations": [
+          "run",
+          0.0652568
+        ],
+        "workspace_observations": [
+          "run",
+          0.296767
+        ],
+        "workspace_reference": [
+          "run",
+          0.26459
+        ],
+        "imul_reference": [
+          "run",
+          0.575442
+        ],
+        "memory_operand_observations": [
+          "run",
+          0.0695203
+        ],
+        "imul_observations": [
+          "run",
+          0.0676682
+        ],
+        "sequence_observations": [
+          "run",
+          0.107265
+        ],
+        "independent_cpu_reference": [
+          "run",
+          19.716
+        ],
+        "research_evidence": [
+          "run",
+          4.70078
+        ],
+        "provider_pair_evidence": [
+          "run",
+          0.185518
+        ],
+        "reference_reliability_evidence": [
+          "run",
+          6.6834
+        ],
+        "entry_lifecycle_evidence": [
+          "run",
+          18.9158
+        ],
+        "build_config": [
+          "run",
+          426.397
+        ],
+        "build_provisioning": [
+          "run",
+          110.219
+        ],
+        "cpp_style": [
+          "run",
+          66.3142
+        ],
+        "fixtures": [
+          "run",
+          10.6505
+        ],
+        "reference_process_exit": [
+          "run",
+          0.233377
+        ],
+        "provider_pair_shape": [
+          "run",
+          1.73898
+        ],
+        "input_lifetime": [
+          "run",
+          0.324037
+        ],
+        "memory_operand_contract": [
+          "run",
+          0.560958
+        ],
+        "imul_contract": [
+          "run",
+          0.528582
+        ],
+        "recovery_contract": [
+          "run",
+          0.489037
+        ],
+        "lift_contract": [
+          "run",
+          0.561928
+        ],
+        "lift_command": [
+          "run",
+          0.414951
+        ],
+        "target_contract": [
+          "run",
+          0.477153
+        ],
+        "backend_lifetime": [
+          "run",
+          1.43314
+        ],
+        "native_archive_contract": [
+          "run",
+          20.2185
+        ],
+        "executable_contract": [
+          "run",
+          8.98529
+        ],
+        "executable_object": [
+          "run",
+          7.23454
+        ],
+        "executable_readiness": [
+          "run",
+          50.0615
+        ],
+        "metadata": [
+          "run",
+          0.776093
+        ],
+        "dependencies": [
+          "run",
+          3.9349
+        ],
+        "malformed": [
+          "run",
+          6.77921
+        ],
+        "cli": [
+          "run",
+          18.0622
+        ],
+        "discovery": [
+          "run",
+          13.6965
+        ],
+        "guest_imports": [
+          "run",
+          22.4756
+        ],
+        "lift_general": [
+          "run",
+          29.5407
+        ],
+        "lift_cyclic_state": [
+          "run",
+          23.0976
+        ],
+        "lift_writable_code": [
+          "run",
+          19.824
+        ],
+        "provider_pair_boundary": [
+          "run",
+          1.64287
+        ],
+        "codegen": [
+          "run",
+          15.1855
+        ],
+        "native": [
+          "run",
+          29.1418
+        ],
+        "differential": [
+          "run",
+          26.5383
+        ],
+        "native_executable": [
+          "run",
+          112.637
+        ],
+        "native_console": [
+          "run",
+          218.67
+        ],
+        "guest_stack": [
+          "run",
+          106.898
+        ],
+        "guest_image": [
+          "run",
+          86.0606
+        ],
+        "guest_jump": [
+          "run",
+          51.6192
+        ],
+        "guest_indirect": [
+          "run",
+          18.0526
+        ],
+        "guest_checked_memory": [
+          "run",
+          2.1236
+        ],
+        "guest_service_abi": [
+          "run",
+          24.9831
+        ],
+        "guest_lstrlen": [
+          "run",
+          4.67846
+        ],
+        "guest_process": [
+          "run",
+          63.1356
+        ],
+        "guest_process_managed": [
+          "run",
+          29.0798
+        ]
+      }
+    },
+    "diagnostics-presets-a1": {
+      "artifact": {
+        "bytes": 1063755,
+        "id": 16686745882,
+        "job": "macos-presets",
+        "job_id": 151147657458,
+        "sha256": "e17c3511bfcd12138c2f8805d87cafbd955d1df8bbe9bc5e41d7b1a42f41650d"
+      },
+      "sha256": "dd7222ad534f5ba2b4d18e7087420e3be2a9453305d5f0efc38aff437b67087a",
+      "tests": {
+        "runtime_contract": [
+          "run",
+          0.811691
+        ],
+        "runtime_process_admission": [
+          "run",
+          0.419994
+        ],
+        "execution_observation": [
+          "run",
+          0.301234
+        ],
+        "fixtures": [
+          "run",
+          12.833
+        ],
+        "cli": [
+          "run",
+          1.18442
+        ],
+        "native_executable": [
+          "run",
+          41.5033
+        ],
+        "guest_process": [
+          "run",
+          23.3822
+        ]
+      }
+    }
+  }
+}
