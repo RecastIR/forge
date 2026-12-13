@@ -1,0 +1,202 @@
+[
+  {
+    "omission": "exclusive wait",
+    "module": "trial_owner",
+    "test": "Retirement.test_q01_q02_preserve_natural",
+    "expected": "exclusive consuming wait count",
+    "intact": {
+      "exit": 0,
+      "source": "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "2ee51ca424f94129c4c059f080d86f23ab3cb65faad4ed56393819843829e6ea",
+      "diagnostics": [
+        "    self.assertEqual(s.waits, 1, \"exclusive consuming wait count\")",
+        "AssertionError: 2 != 1 : exclusive consuming wait count",
+        "    self.assertEqual(s.waits, 1, \"exclusive consuming wait count\")",
+        "AssertionError: 2 != 1 : exclusive consuming wait count",
+        "    self.assertEqual(s.waits, 1, \"exclusive consuming wait count\")",
+        "AssertionError: 2 != 1 : exclusive consuming wait count"
+      ]
+    }
+  },
+  {
+    "omission": "reservation",
+    "module": "trial_owner",
+    "test": "Retirement.test_q03_surviving_writer",
+    "expected": "reservation lost before TERM",
+    "intact": {
+      "exit": 0,
+      "source": "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "f6aeb5ba1070108b07ea6ea47593c2a73a7c6945b01d40a8fbb4e2db36c00fb7",
+      "diagnostics": [
+        "    self.assertEqual(s.calls, [(\"SIGTERM\", 0, False)], \"reservation lost before TERM\")",
+        "AssertionError: Lists differ: [('SIGTERM', 1, False)] != [('SIGTERM', 0, False)]",
+        " : reservation lost before TERM"
+      ]
+    }
+  },
+  {
+    "omission": "escalation recheck",
+    "module": "trial_owner",
+    "test": "Retirement.test_escalation_boundary",
+    "expected": "KILL after graceful drain",
+    "intact": {
+      "exit": 0,
+      "source": "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "e2c8a536a39a90e9af8af3db6c71608a1948cc51a60a7f1e3ff806acd78f3f9d",
+      "diagnostics": [
+        "    self.assertEqual(s.calls, [(\"SIGTERM\", 0, False)], \"KILL after graceful drain\")",
+        "AssertionError: Lists differ: [('SIGTERM', 0, False), ('SIGKILL', 0, False)] != [('SIGTERM', 0, False)]",
+        "+ [('SIGTERM', 0, False)] : KILL after graceful drain"
+      ]
+    }
+  },
+  {
+    "omission": "permanent seal",
+    "module": "trial_owner",
+    "test": "Retirement.test_q01_q02_preserve_natural",
+    "expected": "consuming wait before seal",
+    "intact": {
+      "exit": 0,
+      "source": "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "41cd413ad58315187f6241cf672dd87df45d0e7dcb889b74ddd2953db8ec4906",
+      "diagnostics": [
+        "    self.assertEqual(s.seals, [True], \"consuming wait before seal\")",
+        "AssertionError: Lists differ: [False] != [True]",
+        "+ [True] : consuming wait before seal",
+        "    self.assertEqual(s.seals, [True], \"consuming wait before seal\")",
+        "AssertionError: Lists differ: [False] != [True]",
+        "+ [True] : consuming wait before seal",
+        "    self.assertEqual(s.seals, [True], \"consuming wait before seal\")",
+        "AssertionError: Lists differ: [False] != [True]",
+        "+ [True] : consuming wait before seal"
+      ]
+    }
+  },
+  {
+    "omission": "terminal consistency",
+    "module": "trial_owner",
+    "test": "Retirement.test_q12_conflict",
+    "expected": "contradictory status accepted",
+    "intact": {
+      "exit": 0,
+      "source": "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "17fcadbe24ba7af0ad3135e3eb2a71f988d1cb47d67565537c2eda300868fd48",
+      "diagnostics": [
+        "    self.assertFalse(row[\"retired\"], \"contradictory status accepted\")",
+        "AssertionError: True is not false : contradictory status accepted"
+      ]
+    }
+  },
+  {
+    "omission": "failure latch",
+    "module": "trial_owner",
+    "test": "Retirement.test_q10_q11_loss_and_permission",
+    "expected": "retirement failure not latched",
+    "intact": {
+      "exit": 0,
+      "source": "a56881054774a3736490b6d7a49ba05521ff770db04d3b959bec063174245f3f",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "b655de01e82fad0b195d18c0a10ce0b67464c20f77eeee278f762456b8887122",
+      "diagnostics": [
+        "    self.assertFalse(row[\"retired\"], \"retirement failure not latched\")",
+        "AssertionError: True is not false : retirement failure not latched"
+      ]
+    }
+  },
+  {
+    "omission": "observer shutdown",
+    "module": "trial_sampling",
+    "test": "Native.test_q15_failed_shutdown",
+    "expected": "delayed observer accepted",
+    "intact": {
+      "exit": 0,
+      "source": "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "6559ce3aab7715cc2938a4f447228fc769c1fe02264d3311e4667516a10f8f93",
+      "diagnostics": [
+        "    self.assertFalse(sample.data[\"observers_closed\"], \"delayed observer accepted\")",
+        "AssertionError: True is not false : delayed observer accepted"
+      ]
+    }
+  },
+  {
+    "omission": "artifact inhibition",
+    "module": "qualify-native-ctest",
+    "test": "Orchestration.test_q17_q18_q19_refuse_unsettled",
+    "expected": "unsettled artifact collection",
+    "intact": {
+      "exit": 0,
+      "source": "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "b64c8997a13e36dbef4b7cddc70f5ab509c0c3c2def8a3b589a48f95aa5b9ba1",
+      "diagnostics": [
+        "AssertionError: unsettled artifact collection"
+      ]
+    }
+  },
+  {
+    "omission": "restart refusal",
+    "module": "trial_reservation",
+    "test": "Orchestration.test_next_invocation_boundary",
+    "expected": "admitted a later invocation",
+    "intact": {
+      "exit": 0,
+      "source": "3c84a89f57d7be8a3334dca38a0d790a94ac0fbdf323aea10e9528ade4bec7bd",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "dd0ef9a68ab255054ffae2c981babd7d193234c17ac1551ae93446b26dba8816",
+      "diagnostics": [
+        "AssertionError: admitted a later invocation"
+      ]
+    }
+  },
+  {
+    "omission": "independent replay",
+    "module": "trial_evidence",
+    "test": "Retirement.test_q20_q21_receipt_reconstruction",
+    "expected": "ValueError not raised",
+    "intact": {
+      "exit": 0,
+      "source": "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+      "diagnostics": []
+    },
+    "altered": {
+      "exit": 1,
+      "source": "e92d892afeb18114a81b5d2a3db3751a4972cef0bf3e19e2c116fc76b45c8931",
+      "diagnostics": [
+        "AssertionError: ValueError not raised"
+      ]
+    }
+  }
+]
