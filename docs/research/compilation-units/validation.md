@@ -1,11 +1,12 @@
 # BUILD.1-V validation and limitations
 
-## BUILD.1-V.1a terminal observation review
+## BUILD.1-V.1 and BUILD.1-V.1a acceptance
 
-The [F1 report](retirement-f1/README.md) records the injected baseline
-witness, coupled v5/v3 correction, local controls and blocked producer
-capture. [Reproduction](retirement-f1/reproduction.md) covers the unchanged
-historical v4/v2 archive separately. Independent acceptance, seven native
+The [acceptance record and F1 report](retirement-f1/README.md) cover
+process ownership, retirement and the coupled v5/v3 correction. The
+injected witness reproduces F1 against the historical implementation.
+[Reproduction](retirement-f1/reproduction.md) covers the unchanged v4/v2
+archive separately. The native capture remains blocked. All seven native
 mechanisms and both integration obligations remain open.
 
 ## Historical BUILD.1-V.1 retirement review

@@ -47,5 +47,5 @@ Use ordinary SIGCHLD handling, exclusive wait authority and helpers that
 stay in the new group. Darwin ARM64 depends on the tested kernel ABI.
 Linux controls require a complete local procfs view. Published historical
 v1–v4 evidence is pinned and read-only. See the [offline review steps](../../docs/research/compilation-units/retirement-f1/reproduction.md).
-The correction awaits independent acceptance and native mechanisms remain
-unqualified.
+The ownership model and F1 correction are accepted. Native mechanisms
+remain unqualified.

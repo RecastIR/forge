@@ -1,8 +1,9 @@
 # BUILD.1: LLVM mechanism feasibility and retained obligations
 
-**BUILD.1-V remains incomplete.** The [BUILD.1-V.1a correction](retirement-f1/README.md)
-is available for independent review. Local macOS ARM64 retirement controls
-passed. The new source-bound preflight deliberately left LLVM unselected.
+**BUILD.1-V remains incomplete.** [BUILD.1-V.1 and BUILD.1-V.1a](retirement-f1/README.md)
+are accepted for process ownership, retirement and terminal evidence.
+Local macOS ARM64 retirement controls passed. The source-bound preflight
+deliberately left LLVM unselected.
 The original [queued observation](evidence/build1v/native-attempt-1.json)
 and [later cancellation record](retirement/attempt-1-completed.json) describe
 the same attempt. The job never received a runner. Native O0/O2 qualification

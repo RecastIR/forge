@@ -1,9 +1,15 @@
 # BUILD.1-V.1a · Terminal observation consistency
 
-**F1 correction submitted for independent review.** The retirement corpus
-passed locally. The source-bound capture deliberately stopped at preconditions
-with LLVM unselected. All seven BUILD1-NATIVE and both BUILD1-INTEGRATION
-obligations remain open. No historical evidence was promoted.
+**BUILD.1-V.1 and BUILD.1-V.1a accepted on 2026-12-13.** The maintainer
+accepted the [process ownership and retirement model](../retirement/README.md)
+together with the F1 correction at
+[`516efc832c220bebbe49f684df12c36d5f1afda8`](https://github.com/RecastIR/forge/commit/516efc832c220bebbe49f684df12c36d5f1afda8).
+F1 is closed under the coupled native v5 and runner-build v3 contract.
+The earlier v4/v2 evidence remains read-only and unqualified.
+
+The retirement corpus passed locally. The source-bound capture deliberately
+stopped at preconditions with LLVM unselected. All seven BUILD1-NATIVE and
+both BUILD1-INTEGRATION obligations remain open.
 
 [Reproduction](reproduction.md) · [Checksums](SHA256SUMS) ·
 [Capture and raw logs](evidence.tar.gz) · [Source and replay audit](review.json)
@@ -178,7 +184,7 @@ or scheduling stalls. Keep exclusive wait authority, normal SIGCHLD handling
 and helpers within the owned group. Offline replay cannot attest the host.
 Unconfirmed retirement stops the capture and preserves the failed directory.
 
-Independent acceptance remains pending. The reference tooling candidate
+The reference tooling candidate
 `555ef3de9486b372d7be9d2ac2e87e8d45042a28` was excluded. Its 13 inherited
 assertion failures and 29 changed contracts remain separate obligations.
 No hosted allocation, native LLVM matrix, trial cleanup change, A1.EXEC.1
