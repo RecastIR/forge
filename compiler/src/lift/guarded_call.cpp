@@ -417,7 +417,7 @@ namespace forge::x86 {
                                    const std::multimap<uint32_t, uint32_t> &branchPredecessors,
                                    const Step &call, const MCInstrInfo &info,
                                    const MCRegisterInfo &registers, const ImportContext &imports,
-                                   uint32_t order) {
+                                   uint32_t order, function_ref<void(MCRegister)> activateFrame) {
         const InstructionOperands operands(registers, 0);
         const auto reg = call.inst.getOperand(0).getReg();
         const auto view = operands.reg(call, call.inst.getOperand(0), 64);
@@ -425,7 +425,7 @@ namespace forge::x86 {
             return {};
         }
 
-        bool reload = false;
+        MCRegister reloadBase;
         SmallDenseSet<uint32_t, 32> visited;
         SmallVector<uint32_t, 16> pending{call.rva};
         std::optional<uint32_t> slot;
@@ -435,7 +435,7 @@ namespace forge::x86 {
                 const auto base = s.inst.getOperand(1).getReg();
 
                 if (base && registerName(rspIndex) == registers.getName(base)) {
-                    reload = true;
+                    reloadBase = base;
                     return false;
                 }
             }
@@ -465,7 +465,11 @@ namespace forge::x86 {
                 !visitPredecessors(decoded, branchPredecessors, rva, false, visitPredecessor)) {
                 // The ordinary proof never accepts a stack source. Retry from
                 // the CALL, charging all phases to the independent saved limits.
-                if (reload) {
+                if (reloadBase) {
+                    if (activateFrame) {
+                        activateFrame(reloadBase);
+                    }
+
                     SavedImportWalk walk(call, info, registers, imports, order);
                     return walk.run(decoded, branchPredecessors);
                 }

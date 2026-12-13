@@ -8,6 +8,7 @@
 #include "lift/operands.h"
 #include "pe/image.h"
 
+#include "llvm/ADT/SmallBitVector.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
 #include "llvm/MC/MCInstrInfo.h"
@@ -231,18 +232,6 @@ namespace forge::x86 {
                   registerImports(registerImports), branches(branches), inputs(inputs) {
                 leaders.emplace(begin, Leader{begin, true, {}});
                 pending.push_back(begin);
-
-                if (registerImports) {
-                    const auto &regs = *dis.getContext().getRegisterInfo();
-                    const auto name = registerName(rspIndex);
-
-                    for (unsigned i = 1; i < regs.getNumRegs(); ++i) {
-                        if (name == regs.getName(i)) {
-                            rsp = i;
-                            break;
-                        }
-                    }
-                }
             }
 
             const std::map<uint32_t, Step> &steps() const { return decoded; }
@@ -280,7 +269,9 @@ namespace forge::x86 {
             MCRegister rsp;
             std::optional<uint16_t> frameAfter(const Step &step) const;
             std::optional<uint16_t> incomingFrame(uint32_t rva) const;
+            void activateFrame(MCRegister base, const Step &call);
             void mergeFrame(const Step &source, uint32_t target);
+            void propagateFrame(Step &start, const Step *classifying);
 
             struct TableEdges {
                 RelativeTable proof;
@@ -401,30 +392,69 @@ namespace forge::x86 {
             return depth;
         }
 
-        // Discovery only adds edges. A known depth can become unknown exactly once.
-        // Undecoded successors will meet their incoming paths when first traced.
+        void Discovery::activateFrame(MCRegister base, const Step &call) {
+            if (rsp) {
+                return;
+            }
+
+            // The direct walk identified the decoder's actual RSP register.
+            rsp = base;
+            auto &entry = decoded.at(begin);
+            entry.frameDepth = 0;
+            propagateFrame(entry, &call);
+        }
+
         void Discovery::mergeFrame(const Step &source, uint32_t target) {
             if (!rsp) {
                 return;
             }
 
-            SmallVector<Step *, 8> work;
+            const auto found = decoded.find(target);
+            if (found == decoded.end() || !found->second.frameDepth ||
+                found->second.frameDepth == frameAfter(source)) {
+                return;
+            }
+
+            found->second.frameDepth.reset();
+            propagateFrame(found->second, nullptr);
+        }
+
+        // On activation, distinguish unreached instructions from those already
+        // reached with unknown depth. Thereafter an additional edge can only
+        // invalidate a known depth. Undecoded steps meet their inputs in trace().
+        void Discovery::propagateFrame(Step &start, const Step *classifying) {
+            SmallBitVector reached;
+            if (classifying) {
+                reached.resize(static_cast<unsigned>(bytes.size()));
+                reached.set(start.rva - begin);
+            }
+
+            SmallVector<Step *, 8> work{&start};
             const auto merge = [&](const Step &from, uint32_t to) {
                 const auto found = decoded.find(to);
-
-                if (found == decoded.end() || !found->second.frameDepth ||
-                    found->second.frameDepth == frameAfter(from)) {
+                if (found == decoded.end()) {
                     return;
                 }
 
-                found->second.frameDepth.reset();
-                work.push_back(&found->second);
-            };
+                auto &step = found->second;
+                if (classifying && !reached.test(to - begin)) {
+                    reached.set(to - begin);
+                    step.frameDepth = frameAfter(from);
+                } else if (step.frameDepth && step.frameDepth != frameAfter(from)) {
+                    step.frameDepth.reset();
+                } else {
+                    return;
+                }
 
-            merge(source, target);
+                work.push_back(&step);
+            };
 
             while (!work.empty()) {
                 const auto &step = *work.pop_back_val();
+                // The current CALL has no returning edge until classify completes.
+                if (&step == classifying) {
+                    continue;
+                }
 
                 if (step.flow == Flow::Fallthrough) {
                     merge(step, step.next);
@@ -550,7 +580,8 @@ namespace forge::x86 {
                                                 call.inst.getOperand(0).getReg())) {
                 const auto proof =
                     reachingImportSlot(decoded, branchPredecessors, call, info, regs, *imports,
-                                       static_cast<uint32_t>(registerImportCalls.size()));
+                                       static_cast<uint32_t>(registerImportCalls.size()),
+                                       [&](MCRegister base) { activateFrame(base, call); });
 
                 if (proof.failure) {
                     call.reject(FailureCode::UnsupportedControlFlow,
@@ -949,6 +980,8 @@ namespace forge::x86 {
         Discovery::unprovenRegisterImport(const ImportContext &imports) const {
             // An edge discovered after the first visit can carry a different definition,
             // including through a resumed guest call or a newly resolved jump table.
+            // A saved proof already activated frame tracking. A newly seen
+            // reload cannot re-establish a previously direct import.
             for (auto site : registerImportCalls) {
                 const auto &call = decoded.at(site);
                 const auto proof = reachingImportSlot(decoded, branchPredecessors, call, info,

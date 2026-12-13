@@ -24,11 +24,13 @@ namespace forge::x86 {
         const char *failure = nullptr; // Static refusal reason for a recognized saved form.
     };
 
-    ImportProof reachingImportSlot(const std::map<uint32_t, Step> &decoded,
-                                   const std::multimap<uint32_t, uint32_t> &branchPredecessors,
-                                   const Step &call, const llvm::MCInstrInfo &info,
-                                   const llvm::MCRegisterInfo &registers,
-                                   const ImportContext &imports, uint32_t order);
+    ImportProof
+    reachingImportSlot(const std::map<uint32_t, Step> &decoded,
+                       const std::multimap<uint32_t, uint32_t> &branchPredecessors,
+                       const Step &call, const llvm::MCInstrInfo &info,
+                       const llvm::MCRegisterInfo &registers, const ImportContext &imports,
+                       uint32_t order,
+                       llvm::function_ref<void(llvm::MCRegister)> activateFrame = nullptr);
     std::optional<GuardedPointerCall>
     recognizeGuardedPointerCall(const std::map<uint32_t, Step> &decoded, const Step &call,
                                 const InstructionOperands &operands);

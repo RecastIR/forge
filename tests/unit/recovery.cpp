@@ -2,9 +2,11 @@
 #include "analysis/analysis.h"
 #include "forge/guest_range.h"
 #include "lift/asm_info.h"
+#include "lift/call_inputs.h"
 #include "lift/group_analysis.h"
 #include "lift/guarded_call.h"
 #include "lift/import_preservation.h"
+#include "lift/jump_table.h"
 #include "lift/memory.h"
 #include "lift/operands.h"
 
@@ -227,7 +229,148 @@ namespace {
                                        *decoder.getContext().getRegisterInfo(), imports, 1);
     }
 
-    void checkSavedProofLimits(const RecoveredFunctionGroup &group) {
+    // Exercise actual discovery, including non-sequential decode order. The synthetic
+    // body occupies an immutable fixture RVA. Only the CALL classifier is supplied.
+    struct FrameFixture {
+        const ParsedImage &image;
+        const llvm::MCDisassembler &decoder;
+        const llvm::MCInstrInfo &info;
+        const llvm::MCRegisterInfo &regs;
+        static constexpr uint32_t start = 0x1000;
+        std::optional<ImageInitialization> init = {};
+        x86::BranchEvaluator branches{image, init};
+        x86::JumpTableReader tables{image, regs};
+        std::map<uint32_t, x86::RevokedBranch> revoked = {};
+        x86::CallInputAnalysis inputs{start, revoked, false};
+        x86::CallResolutions resolutions = {};
+        x86::ImportContext imports{resolutions, win64::services, false};
+
+        static constexpr auto allocation = "\x48\x83\xec\x48";          // SUB RSP, 72
+        static constexpr auto dispatch = "\x48\x8b\x05\xff\xff\xff\xff" // MOV RAX, [RIP-1]
+                                         "\x48\x89\x44\x24\x38"         // MOV [RSP+56], RAX
+                                         "\x48\x8b\x44\x24\x38"         // MOV RAX, [RSP+56]
+                                         "\xff\xd0\xc3";                // CALL RAX; RET
+
+        x86::RecordedCFG discover(llvm::StringRef bytes) {
+            return {bytes, start, decoder, info, tables, true, branches, inputs};
+        }
+
+        static void lost(x86::RecordedCFG &cfg, const x86::ImportContext &context, uint32_t call) {
+            check(cfg.hasBypassedProof(context), "late frame evidence did not revoke saved proof");
+            try {
+                cfg.finish(context);
+                throw std::runtime_error("published a lost saved-import frame");
+            } catch (const InspectionError &error) {
+                check(
+                    error.kind == FailureCode::UnsupportedControlFlow &&
+                        error.context.instructionRva == call &&
+                        error.context.importSlot == call - 11 &&
+                        llvm::StringRef(error.what())
+                            .ends_with(
+                                "saved import lost on an incoming path: unproved stack coordinate"),
+                    "lost frame did not identify the provisional CALL and slot");
+            }
+        }
+
+        void priorJoin(bool conflict) {
+            // The taken edge already reaches the producer. The fallthrough
+            // adds a second, possibly incompatible coordinate before activation.
+            std::string code = allocation;
+            code.append(384, '\x90');
+            code += "\x75\x04";
+            code += conflict ? "\x48\x83\xec\x10" : "\x90\x90\x90\x90";
+            code += dispatch;
+            auto cfg = discover(code);
+            const auto call = start + static_cast<uint32_t>(code.size()) - 3;
+            const auto classify = [](const x86::Step &, auto) { return x86::Flow::Fallthrough; };
+
+            try {
+                cfg.advance(classify, imports);
+                check(!conflict, "activation ignored a conflicting earlier predecessor");
+            } catch (const InspectionError &error) {
+                check(conflict && error.context.instructionRva == call &&
+                          llvm::StringRef(error.what())
+                              .ends_with("saved import: unproved stack coordinate"),
+                      "activation failed to recover a compatible prefix");
+                return;
+            }
+
+            const auto &site = cfg.steps().at(call);
+            check(site.frameDepth == 72 && site.registerImport &&
+                      site.registerImport->frameOffset == -16 && !cfg.hasBypassedProof(imports),
+                  "activation lost the saved interval");
+            auto inherited = imports;
+            inherited.inheritedFrame = true;
+            lost(cfg, inherited, call);
+        }
+
+        void resume(bool conflict) {
+            // The first arm ends at a suspended CALL. Its continuation is
+            // already decoded via the second arm when the callee returns.
+            std::string code = allocation;
+            code += "\x75\x1d";
+            code += conflict ? "\x48\x83\xec\x10" : "\x90\x90\x90\x90";
+            code += "\xe8\xff\xff\xff\xff";
+            code += dispatch;
+            code += "\xeb\xea"; // branch back to the producer
+            auto cfg = discover(code);
+            const auto classify = [&](const x86::Step &step, auto) {
+                if (step.isDirectCall()) {
+                    check(!cfg.steps().at(start).frameDepth,
+                          "frame tracking started without a reload");
+                    return x86::Flow::TerminalCall;
+                }
+
+                return x86::Flow::Fallthrough;
+            };
+            cfg.advance(classify, imports);
+            check(!cfg.hasBypassedProof(imports), "suspended call contributed a premature edge");
+            cfg.resume(start + 10);
+            cfg.advance(classify, imports);
+
+            if (conflict) {
+                lost(cfg, imports, start + 32);
+                return;
+            }
+
+            check(!cfg.hasBypassedProof(imports), "compatible resume lost its proof");
+            const auto graph = cfg.finish(imports);
+            for (const auto &[rva, block] : graph) {
+                for (const auto &step : block.steps) {
+                    check(!step.frameDepth, "attempt-local depth escaped partition");
+                }
+            }
+        }
+
+        void restore() {
+            // JLE is initially false. A later branch into CMP bypasses MOV
+            // and restores the edge that skips the second SUB RSP.
+            std::string code = allocation;
+            code += "\x75\x22"             // JNE bypass
+                    "\xb9\x01\x01\x01\x01" // MOV ECX, 0x1010101
+                    "\x83\xf9\x01"         // CMP ECX, 1
+                    "\x7e\x04"             // JLE producer
+                    "\x48\x83\xec\x10";
+            code += dispatch;
+            code += "\xeb\xe1"; // bypass: JMP CMP
+            auto cfg = discover(code);
+            bool bound = false;
+            cfg.advance(
+                [&](const x86::Step &step, auto) {
+                    check(cfg.steps().at(start + 14).branchProof && step.frameDepth == 88 &&
+                              step.registerImport && step.registerImport->frameOffset == -32,
+                          "restored branch was never pruned");
+                    bound = true;
+                    return x86::Flow::Fallthrough;
+                },
+                imports);
+            check(bound && !cfg.steps().at(start + 14).branchProof,
+                  "branch bypass was not restored");
+            lost(cfg, imports, start + 37);
+        }
+    };
+
+    void checkSavedProofLimits(const RecoveredFunctionGroup &group, const ParsedImage &image) {
         // The live group initialized the X86 target and owns the register metadata.
         const llvm::Triple triple("x86_64-pc-windows-msvc");
         std::string error;
@@ -242,6 +385,14 @@ namespace {
         llvm::MCContext context(triple, *assembly, group.registers(), *sub);
         std::unique_ptr<llvm::MCDisassembler> decoder(target->createMCDisassembler(*sub, context));
         check(decoder != nullptr, "saved-import decoder unavailable");
+
+        FrameFixture fixture{image, *decoder, *info, group.registers()};
+        fixture.priorJoin(false);
+        fixture.priorJoin(true);
+        fixture.resume(false);
+        fixture.resume(true);
+        fixture.restore();
+        fixture.priorJoin(false);
 
         const auto expect = [&](SavedPaths paths, llvm::StringRef reason = {}) {
             const auto proof = savedProof(*decoder, *info, paths);
@@ -1520,7 +1671,7 @@ int main(int argc, char **argv) try {
 
     // Destruction of an independent decoder must leave the first group's borrows intact.
     checkRepeatedCalls(analysis, first);
-    checkSavedProofLimits(first);
+    checkSavedProofLimits(first, analysis.image());
     checkEntryContracts(first);
     checkTailTransfer(analysis);
     checkSelfRecursion(analysis);

@@ -50,19 +50,18 @@ namespace forge::x86 {
         llvm::StringRef opcode; // Borrows the decoder's instruction-name table.
         llvm::StringRef bytes;  // Borrows the analyzed image.
         Flow flow = Flow::Fallthrough;
+        // Provisional until the complete loop and every incoming edge validate.
+        enum class TableCandidate : uint8_t { None, Forward, Cursor };
+        TableCandidate tableCandidate = TableCandidate::None;
+        // Present only during saved-import discovery, when all paths agree on
+        // the number of bytes below the function's incoming RSP before this step.
+        std::optional<uint16_t> frameDepth = {};
+
         std::optional<GuardedPointerCall> guardedPointerCall = {};
         // Every incoming path carries the same original RIP-relative slot.
         // Recovery separately validates ownership and binds the indicated IAT slot.
         std::optional<RegisterImport> registerImport = {};
-
-        // Provisional until the complete loop and every incoming edge validate.
-        enum class TableCandidate { None, Forward, Cursor };
-        TableCandidate tableCandidate = TableCandidate::None;
         std::optional<BranchProof> branchProof = {};
-
-        // PE-entry discovery only. Bytes below the function's incoming RSP before this
-        // instruction. Unknown on unsupported adjustments or conflicting incoming paths.
-        std::optional<uint16_t> frameDepth = {};
 
         bool admitsTaken() const { return !branchProof || branchProof->taken; }
 
