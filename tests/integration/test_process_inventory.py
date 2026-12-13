@@ -276,6 +276,14 @@ class CommandInvocation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "wrong process producer"):
                 policy.validate_output(case, group, command=command, run=wrong_run, preset=wrong_preset)
 
+    def test_registration_probe(self):
+        probe = Path(__file__).with_name("probe_process_interpreter.py")
+        expected = b"sys.executable=" + sys.executable.encode("utf-8")
+        self.assertEqual(subprocess.check_output([sys.executable, "-B", probe], timeout=10), expected)
+        changed = subprocess.run([sys.executable, "-B", probe, "extra"], timeout=10, capture_output=True)
+        self.assertNotEqual(changed.returncode, 0)
+        self.assertIn(b"different Python command", changed.stderr)
+
     @contextlib.contextmanager
     def framework_launcher(self, arguments):
         with tempfile.TemporaryDirectory() as directory:

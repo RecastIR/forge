@@ -742,6 +742,24 @@ if(APPLE)
     "$<TARGET_OBJECTS:process_harness>" "$<TARGET_OBJECTS:abi_service_harness>" "$<TARGET_FILE:forge_runtime>" ${harness_linker})
   set(process_owner "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_process.py")
   if(FORGE_PRESET MATCHES "^(dev|sanitize|release)$")
+    # Only grouped tests bind terminal receipts to the exact CTest command.
+    set(process_probe "${CMAKE_CURRENT_SOURCE_DIR}/integration/probe_process_interpreter.py")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+      "${process_probe}" "${CMAKE_CURRENT_SOURCE_DIR}/integration/process_execution.py"
+      "${CMAKE_CURRENT_SOURCE_DIR}/integration/process_inventory.py")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" -B "${process_probe}"
+      TIMEOUT 5 RESULT_VARIABLE probe_status OUTPUT_VARIABLE observation ERROR_VARIABLE probe_error)
+    if(NOT probe_status STREQUAL "0" OR NOT observation STREQUAL "sys.executable=${Python3_EXECUTABLE}")
+      message(FATAL_ERROR
+        "Cannot establish exact Python command binding for guest_process.\n"
+        "  Python3_EXECUTABLE=${Python3_EXECUTABLE}\n"
+        "  Probe status: ${probe_status}\n"
+        "  Probe output: ${observation}\n"
+        "${probe_error}\n"
+        "The selected interpreter must report the same spelling and preserve the -B command. "
+        "Reconfigure with a verified Python 3.12 venv using -DPython3_EXECUTABLE=\"/path/to/venv/bin/python\".")
+    endif()
+
     add_test(NAME guest_process COMMAND ${process_owner} --group=process ${process_products})
     set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images RESOURCE_LOCK guest_process
       SKIP_RETURN_CODE 77 TIMEOUT 95)
