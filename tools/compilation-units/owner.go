@@ -45,7 +45,7 @@ type processOps struct {
 	openInput  func() (*os.File, error)
 	closeInput func(*os.File) error
 	exit       func(int) (*termination, error)
-	members    func(int) ([]int, error)
+	members    func(int, time.Time) ([]int, error)
 	stop       func(int) error
 	reap       func(int) (*termination, error)
 	absence    func(int) error
@@ -207,10 +207,19 @@ func retryInterrupted[T any](until time.Time, f func(int) (T, error), pid int) (
 
 func lone(pid int, members []int) bool { return len(members) == 1 && members[0] == pid }
 
+func (o *processOwner) membersBefore(until time.Time) ([]int, error) {
+	return retryInterrupted(until, func(pid int) ([]int, error) {
+		if !time.Now().Before(until) {
+			return nil, context.DeadlineExceeded
+		}
+		return o.ops.members(pid, until)
+	}, o.row.Owner.PID)
+}
+
 func (o *processOwner) stopIfNeeded(until time.Time) {
 	r := &o.row.Owner
 	pid := r.PID
-	members, err := retryInterrupted(until, o.ops.members, pid)
+	members, err := o.membersBefore(until)
 	o.record("members", nil, members, err)
 	if err != nil || o.lost || r.Primary == "observation_failure" {
 		return
@@ -231,7 +240,7 @@ func (o *processOwner) stopIfNeeded(until time.Time) {
 	}
 	if exit != nil {
 		// The last descendant may already have retired.
-		members, err = retryInterrupted(until, o.ops.members, pid)
+		members, err = o.membersBefore(until)
 		o.record("recheck", nil, members, err)
 		if err != nil || lone(pid, members) {
 			return
@@ -257,7 +266,7 @@ func (o *processOwner) settle(until time.Time) {
 				o.record("settle", exit, nil, context.DeadlineExceeded)
 				return
 			}
-			members, err = retryInterrupted(until, o.ops.members, pid)
+			members, err = o.membersBefore(until)
 		}
 		if err == nil && len(members) > 1 && !witnessed {
 			o.record("additional", nil, members, nil)

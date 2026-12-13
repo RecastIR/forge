@@ -75,7 +75,7 @@ func checkProcView(self, mounts string) error {
 	return nil
 }
 
-func observeMembers(pid int) ([]int, error) {
+func observeMembers(pid int, until time.Time) ([]int, error) {
 	if pid <= 1 || pid > math.MaxInt32 {
 		return nil, fmt.Errorf("invalid group identity %d", pid)
 	}
@@ -84,7 +84,12 @@ func observeMembers(pid int) ([]int, error) {
 		return nil, err
 	}
 	// Bound the supported procfs view independently of machine size.
-	until := time.Now().Add(retirementBudget / 4)
+	if cap := time.Now().Add(retirementBudget / 4); cap.Before(until) {
+		until = cap
+	}
+	if !time.Now().Before(until) {
+		return nil, fmt.Errorf("procfs observation deadline expired")
+	}
 	f, err := os.Open("/proc/self/mountinfo")
 	if err != nil {
 		return nil, err

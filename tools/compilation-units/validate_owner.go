@@ -166,33 +166,33 @@ func replayOwnership(row command) (bool, error) {
 			return bad("empty membership observation")
 		}
 	}
-	if has("authority") {
-		if !has("members") || steps["members"].Error != "" || observed.Error != "" || natural != nil && sole("members") {
-			return bad("speculative stop")
-		}
-		if steps["authority"].Error == "" && natural != nil && !reflect.DeepEqual(natural, steps["authority"].Exit) {
-			return bad("ownership changed before stop")
-		}
+	if has("authority") && steps["authority"].Error == "" && natural != nil && !reflect.DeepEqual(natural, steps["authority"].Exit) {
+		return bad("ownership changed before stop")
 	}
-	if has("recheck") && (!has("authority") || steps["authority"].Exit == nil || steps["authority"].Error != "") {
-		return bad("unbound membership recheck")
-	}
-	if has("kill") || has("stop_expired") {
-		if !has("authority") || steps["authority"].Error != "" || steps["authority"].Exit != nil && (!has("recheck") || steps["recheck"].Error != "" || sole("recheck")) {
-			return bad("destructive request without authority")
-		}
-		if has("stop_expired") && steps["stop_expired"].Error == "" {
-			return bad("missing stop error")
-		}
+	if has("stop_expired") && steps["stop_expired"].Error == "" {
+		return bad("missing stop error")
 	}
 	if has("additional") && (len(steps["additional"].Members) != 2 || steps["additional"].Error != "") {
 		return bad("unsubstantiated additional group member")
 	}
-	if !lost && (!has("members") || !has("settle") || !has("reap")) {
+	// Later failures cannot justify omissions in earlier phases. Only
+	// explicit loss at or before a boundary can prevent its next operation.
+	if has("members") == observed.Lost ||
+		has("settle") == (observed.Lost || steps["authority"].Lost) ||
+		has("reap") == (observed.Lost || steps["authority"].Lost || steps["settle"].Lost) {
 		return bad("unexplained abandonment of ownership")
 	}
-	if !failed && (!sole("members") || natural == nil) && (!has("authority") || !has("kill") && !sole("recheck")) {
-		return bad("missing stop decision")
+	requireAuthority := has("members") && steps["members"].Error == "" && observed.Error == "" && (natural == nil || !sole("members"))
+	if has("authority") != requireAuthority {
+		return bad("missing or unexpected authority check")
+	}
+	allowed := has("authority") && steps["authority"].Error == ""
+	if has("recheck") != (allowed && steps["authority"].Exit != nil) {
+		return bad("missing or unexpected membership recheck")
+	}
+	stop := allowed && (!has("recheck") || steps["recheck"].Error == "" && !sole("recheck"))
+	if (has("kill") || has("stop_expired")) != stop {
+		return bad("missing or unexpected stop decision")
 	}
 	if has("settle") && steps["settle"].Error == "" && (steps["settle"].Exit == nil || !sole("settle")) {
 		return bad("settlement without reserved exited leader")
@@ -200,9 +200,6 @@ func replayOwnership(row command) (bool, error) {
 	reaped := steps["reap"].Exit
 	if has("reap") && reaped == nil && steps["reap"].Error == "" || has("absent") != (reaped != nil) {
 		return bad("absence and reap evidence disagree")
-	}
-	if !failed && (!has("members") || !has("settle") || reaped == nil) {
-		return bad("missing retirement observation")
 	}
 	if reaped != nil && steps["reap"].Error == "" && (steps["settle"].Exit != nil && !reflect.DeepEqual(reaped, steps["settle"].Exit) || natural != nil && !reflect.DeepEqual(natural, reaped)) {
 		return bad("inconsistent final wait")

@@ -518,3 +518,21 @@ func TestFailedRetirementReplay(t *testing.T) {
 		t.Fatal("missing reap hidden by subsequent failure")
 	}
 }
+
+func TestFailedTraceStillRequiresPredecessors(t *testing.T) {
+	zero := 0
+	for _, late := range []string{"release", "lost-at-reap"} {
+		row := command{Owner: normalTrace(0), ReturnCode: &zero}
+		row.Owner.Retired = false
+		s := row.Owner.Steps
+		if late == "release" {
+			s[2].Members = []int{41, 42}
+			s[7].Error = "release failure"
+		} else {
+			row.Owner.Steps = []observation{s[0], s[1], s[4], {Operation: "reap", Lost: true, Error: "no child"}, s[7]}
+		}
+		if _, err := replayOwnership(row); err == nil {
+			t.Fatalf("%s masked an earlier omission", late)
+		}
+	}
+}

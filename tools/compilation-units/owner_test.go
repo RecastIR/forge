@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"runtime"
 	"slices"
@@ -141,12 +142,12 @@ func TestOwnerRendezvous(t *testing.T) {
 					return native.reap(pid)
 				}
 				interrupted := true
-				c.ops.members = func(pid int) ([]int, error) {
+				c.ops.members = func(pid int, until time.Time) ([]int, error) {
 					if interrupted {
 						interrupted = false
 						return nil, syscall.EINTR
 					}
-					return native.members(pid)
+					return native.members(pid, until)
 				}
 			}
 			_, err := c.run("interrupt", args, "")
@@ -194,7 +195,7 @@ func TestOwnerUnconfirmed(t *testing.T) {
 			}
 			calls, requests := 0, 0
 			c.ops.stop = func(int) error { requests++; return syscall.EPERM }
-			c.ops.members = func(pid int) ([]int, error) {
+			c.ops.members = func(pid int, until time.Time) ([]int, error) {
 				calls++
 				switch failure {
 				case "members":
@@ -208,7 +209,7 @@ func TestOwnerUnconfirmed(t *testing.T) {
 						return []int{pid, pid + 1}, nil
 					}
 				}
-				return observeMembers(pid)
+				return observeMembers(pid, until)
 			}
 			if failure == "observer" || failure == "lost" {
 				first := true
@@ -336,12 +337,12 @@ func TestInstrumentedRetirement(t *testing.T) {
 				}
 				return x, err
 			}
-			c.ops.members = func(pid int) ([]int, error) {
+			c.ops.members = func(pid int, until time.Time) ([]int, error) {
 				events = append(events, "members")
 				if reaped {
 					return nil, syscall.ECHILD
 				}
-				return observeMembers(pid)
+				return observeMembers(pid, until)
 			}
 			c.ops.stop = func(int) error {
 				events = append(events, "destructive-intent")
@@ -447,12 +448,12 @@ func TestOwnerBoundaryChanges(t *testing.T) {
 			defer cancel()
 			c.ctx = ctx
 			calls := 0
-			c.ops.members = func(pid int) ([]int, error) {
+			c.ops.members = func(pid int, until time.Time) ([]int, error) {
 				calls++
 				if mode == "late-member" && calls == 2 || mode == "never-settles" && calls >= 2 {
 					return []int{pid, pid + 1}, nil
 				}
-				return observeMembers(pid)
+				return observeMembers(pid, until)
 			}
 			if mode == "deadline-observation" {
 				c.timeout = 100 * time.Millisecond
@@ -512,5 +513,52 @@ func TestInterruptedPublication(t *testing.T) {
 	}
 	if _, err := c.run("retry", helper(t, "positive"), ""); err == nil {
 		t.Fatal("retried after failed publication")
+	}
+}
+
+func TestOwnerSignalCancellation(t *testing.T) {
+	c := testCapture(t)
+	ctx, stop := commandContext()
+	defer stop()
+	c.ctx = ctx
+	delivered := make(chan os.Signal, 2)
+	signal.Notify(delivered, syscall.SIGINT, syscall.SIGTERM)
+	defer signal.Stop(delivered)
+	send := func(sig syscall.Signal) {
+		if err := syscall.Kill(os.Getpid(), sig); err != nil {
+			t.Error(err)
+			return
+		}
+		select {
+		case got := <-delivered:
+			if got != sig {
+				t.Errorf("unexpected signal %v", got)
+			}
+		case <-time.After(time.Second):
+			t.Errorf("undelivered %v", sig)
+		}
+	}
+	first := true
+	c.ops.exit = func(pid int) (*termination, error) {
+		if first {
+			first = false
+			send(syscall.SIGINT)
+			select {
+			case <-ctx.Done():
+			case <-time.After(time.Second):
+				t.Error("context failed to stop")
+			}
+		}
+		return observeExit(pid)
+	}
+	native := nativeOps()
+	c.ops.stop = func(pid int) error {
+		send(syscall.SIGTERM)
+		return native.stop(pid)
+	}
+	_, err := c.run("signals", helper(t, "linger"), "")
+	row := checkFailure(t, c, err)
+	if row.Owner.Primary != "cancelled" || !row.Owner.Retired || !containsStep(row, "kill") || row.State != "interrupted" {
+		t.Fatal("stop bypassed command owner")
 	}
 }

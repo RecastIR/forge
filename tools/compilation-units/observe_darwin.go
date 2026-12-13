@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -38,7 +39,7 @@ func observeExit(pid int) (*termination, error) {
 	return waitIDOutcome(pid, info.signo, info.code, info.pid, info.status)
 }
 
-func observeMembers(pid int) ([]int, error) {
+func observeMembers(pid int, _ time.Time) ([]int, error) {
 	if pid <= 1 || pid > math.MaxInt32 {
 		return nil, fmt.Errorf("invalid group identity %d", pid)
 	}

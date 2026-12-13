@@ -85,7 +85,7 @@ func TestObserveImmediate(t *testing.T) {
 		t.Run(tc.script, func(t *testing.T) {
 			pid := observationChild(t, t.TempDir(), tc.want, "/bin/sh", "-c", tc.script)
 			awaitObservation(t, pid, tc.want)
-			members, err := observeMembers(pid)
+			members, err := observeMembers(pid, time.Now().Add(time.Second))
 			if err != nil || !slices.Equal(members, []int{pid}) {
 				t.Fatalf("reserved leader %d: got %v, %v", pid, members, err)
 			}
@@ -98,7 +98,7 @@ func TestObserveAmbiguity(t *testing.T) {
 		if _, err := observeExit(pid); err == nil {
 			t.Errorf("accepted child %d", pid)
 		}
-		if _, err := observeMembers(pid); err == nil {
+		if _, err := observeMembers(pid, time.Now().Add(time.Second)); err == nil {
 			t.Errorf("accepted group %d", pid)
 		}
 	}

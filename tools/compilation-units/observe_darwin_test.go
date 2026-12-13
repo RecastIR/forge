@@ -37,7 +37,7 @@ func TestObserveDarwinInvalidMembership(t *testing.T) {
 // count. The process is outside the group it observes.
 func checkLibproc(t *testing.T, dir string, want []int) {
 	t.Helper()
-	members, err := observeMembers(want[0])
+	members, err := observeMembers(want[0], time.Now().Add(time.Second))
 	slices.Sort(members)
 	expected := slices.Clone(want)
 	slices.Sort(expected)
@@ -132,7 +132,7 @@ os._exit(19)
 	checkLibproc(t, dir, []int{pid, child})
 	release()
 	for until := time.Now().Add(time.Second); time.Now().Before(until); {
-		members, err := observeMembers(pid)
+		members, err := observeMembers(pid, time.Now().Add(time.Second))
 		if err != nil {
 			t.Fatal(err)
 		}
