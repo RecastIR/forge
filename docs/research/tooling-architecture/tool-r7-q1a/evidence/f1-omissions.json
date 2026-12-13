@@ -1,0 +1,369 @@
+[
+  {
+    "omission": "group and parent attribution",
+    "module": "trial_evidence",
+    "test": "QualificationEvidence.test_c04_c05_c17_recomputed_foreign",
+    "expected": "admitted unrelated process",
+    "intact": {
+      "exit": 0,
+      "source": "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "0",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "6e52e56853411da5067517d15cceedb83b9612bcc3f1382cec4187c14ed087e2",
+      "diagnostics": [
+        "    with self.assertRaisesRegex(ValueError, \"unrelated process\", msg=\"admitted unrelated process\"):",
+        "AssertionError: ValueError not raised : admitted unrelated process"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "0",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "outside identity continuity",
+    "module": "trial_evidence",
+    "test": "QualificationEvidence.test_c08_reused_pid",
+    "expected": "accepted reused identity",
+    "intact": {
+      "exit": 0,
+      "source": "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "1",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "bb2a8dc9b7a2704d668896e09a2eab3b72691e7a86a3bc30e8d39b8c6bfe2339",
+      "diagnostics": [
+        "    with self.assertRaisesRegex(ValueError, \"unsupported completed\", msg=\"accepted reused identity\"):",
+        "AssertionError: ValueError not raised : accepted reused identity"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "1",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "incomplete discovery",
+    "module": "trial_sampling",
+    "test": "FamilySampling.test_c11_memory_failure",
+    "expected": "memory failure lost obligation",
+    "intact": {
+      "exit": 0,
+      "source": "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "2",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "7efdc9c54f681c01baf1902ce5c473cbcbb10a792376c866a92bc38e6b8bf55e",
+      "diagnostics": [
+        "    self.assertIn(43, self.s.outside, \"memory failure lost obligation\")",
+        "AssertionError: 43 not found in {} : memory failure lost obligation"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "2",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "unresolved lookup",
+    "module": "trial_sampling",
+    "test": "FamilySampling.test_c09_c10_failed_first_identity",
+    "expected": "unresolved observation erased",
+    "intact": {
+      "exit": 0,
+      "source": "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "3",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "08b98b643c709950184d76c6fa79c162cbeb2b2ef3c30328f54b56c58d2c1b02",
+      "diagnostics": [
+        "    self.assertIn(43, self.s.outside, \"unresolved observation erased\")",
+        "AssertionError: 43 not found in {} : unresolved observation erased"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "3",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "final coverage",
+    "module": "trial_evidence",
+    "test": "QualificationEvidence.test_c16_missing_final",
+    "expected": "missing final accepted",
+    "intact": {
+      "exit": 0,
+      "source": "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "4",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "e84cc106282dba616b5ea68333a9140202eeebd4a59bd124f03cf0234ba30e46",
+      "diagnostics": [
+        "    with self.assertRaisesRegex(ValueError, \"outside observation\", msg=\"missing final accepted\"):",
+        "AssertionError: ValueError not raised : missing final accepted"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "4",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "clearance reconstruction",
+    "module": "trial_evidence",
+    "test": "QualificationEvidence.test_c14_c15_c22_final_outcomes",
+    "expected": "trusted clearance",
+    "intact": {
+      "exit": 0,
+      "source": "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "5",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "a513cd20d6f09f83ce1e877afc50cc6fb330ebeb98cb2e7c1d50658e4d704003",
+      "diagnostics": [
+        "    with self.assertRaisesRegex(ValueError, \"unsupported family clearance\", msg=\"trusted clearance\"):",
+        "AssertionError: ValueError not raised : trusted clearance",
+        "    with self.assertRaisesRegex(ValueError, \"unsupported family clearance\", msg=\"trusted clearance\"):",
+        "AssertionError: ValueError not raised : trusted clearance",
+        "    with self.assertRaisesRegex(ValueError, \"unsupported family clearance\", msg=\"trusted clearance\"):",
+        "AssertionError: ValueError not raised : trusted clearance",
+        "    with self.assertRaisesRegex(ValueError, \"unsupported family clearance\", msg=\"trusted clearance\"):",
+        "AssertionError: ValueError not raised : trusted clearance"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "5",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "artifact inhibition",
+    "module": "qualify-native-ctest",
+    "test": "Orchestration.test_c19_family_inhibits_publication",
+    "expected": "unsafe family collection",
+    "intact": {
+      "exit": 0,
+      "source": "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "6",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "5b9dbed6c7a9acd855e458161e35013b51fbcd9f6c260a52acd9a8b5a7392297",
+      "diagnostics": [
+        "AssertionError: unsafe family collection"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "6",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "restart refusal",
+    "module": "trial_reservation",
+    "test": "Orchestration.test_c20_family_restart_refusal",
+    "expected": "unsafe family restart",
+    "intact": {
+      "exit": 0,
+      "source": "3c84a89f57d7be8a3334dca38a0d790a94ac0fbdf323aea10e9528ade4bec7bd",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "7",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "dd0ef9a68ab255054ffae2c981babd7d193234c17ac1551ae93446b26dba8816",
+      "diagnostics": [
+        "AssertionError: unsafe family restart"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "7",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "measurement reconstruction",
+    "module": "trial_evidence",
+    "test": "QualificationEvidence.test_c21_unsupported_completeness",
+    "expected": "accepted empty success",
+    "intact": {
+      "exit": 0,
+      "source": "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "8",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "274612ed5a7dc286457d2815f74414abbba1e4cf4f68dda86b8e2d9afcefa557",
+      "diagnostics": [
+        "    with self.assertRaisesRegex(ValueError, \"unsupported measurement completeness\", msg=\"accepted empty success\"):",
+        "AssertionError: ValueError not raised : accepted empty success"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "8",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "generation compatibility",
+    "module": "trial_evidence",
+    "test": "QualificationEvidence.test_c23_v2_and_mixed_generations",
+    "expected": "accepted mixed generation",
+    "intact": {
+      "exit": 0,
+      "source": "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "9",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "afe5e5903771cfce3b10894798a013976832207d4801746542ce6240b9b0bd31",
+      "diagnostics": [
+        "    with self.assertRaisesRegex(ValueError, \"wrong trial generation\", msg=\"accepted mixed generation\"):",
+        "AssertionError: ValueError not raised : accepted mixed generation"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "9",
+        "altered"
+      ]
+    }
+  },
+  {
+    "omission": "descendants of retained members",
+    "module": "trial_sampling",
+    "test": "FamilySampling.test_c06_c07_retained_parent_and_independent_child",
+    "expected": "missed child of retained member",
+    "intact": {
+      "exit": 0,
+      "source": "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb",
+      "diagnostics": [],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "10",
+        "intact"
+      ]
+    },
+    "altered": {
+      "exit": 1,
+      "source": "0b800dc68fab92d45e00a45f3915c2df0d9fd6fd8bbf825f1678b0efe784a82a",
+      "diagnostics": [
+        "    self.assertIn(44, self.s.outside, \"missed child of retained member\")",
+        "AssertionError: 44 not found in {43: (43, 123, 456)} : missed child of retained member"
+      ],
+      "command": [
+        "python3.12",
+        "-B",
+        "omissions.py",
+        "10",
+        "altered"
+      ]
+    }
+  }
+]

@@ -4,7 +4,7 @@ The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acce
 
 [BUILD.1-V.2](../compilation-units/integration/README.md) compares the integrated process owner with the accepted TOOL.R7 F1 bindings and records the offline replay and inherited qualification failures.
 
-[TOOL.R7-Q1](tool-r7-q1/README.md) proposes a correction to the independent Python qualification-trial owner. Its local controls and source reassessment are awaiting independent acceptance.
+[TOOL.R7-Q1](tool-r7-q1/README.md) proposes a correction to the independent Python qualification-trial owner. The [TOOL.R7-Q1a correction](tool-r7-q1a/README.md) adds v3 independent family attribution and clearance. Both await independent acceptance.
 
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 

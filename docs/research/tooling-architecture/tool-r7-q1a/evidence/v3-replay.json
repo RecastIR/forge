@@ -1,0 +1,12 @@
+{
+  "compressed": 1200,
+  "disposition": "partial",
+  "expanded": 3508,
+  "peak": 12960,
+  "producer": "9fc59a8f18ccfa56177639c173a68cb4b4faac10",
+  "rejected_v2": "missing or unexpected trial fields",
+  "sampled": 3,
+  "schema": "forge-ctest-trial-v3",
+  "trace": "0b749da43bbf873002c90325dabc823e9d628b3f2bde1c52814f2a9d26fdaa30",
+  "verified": true
+}

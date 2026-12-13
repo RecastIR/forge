@@ -1,0 +1,3552 @@
+{
+  "baseline": {
+    "historical": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.exact-width.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-and32mi.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-cmp32mi.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-cmp32mr.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-cmp64mi32.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-or32rm.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.prior-store.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.rep-progress.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.scalar-faults.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 31,
+        "unknown": 1
+      },
+      "pilot": "validated",
+      "report_sha256": "d3a70e050d44f3c7c7d6ad8c866da819faa8bbd5b624d600c53e92b188db0f95",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "d1bfb21d2a3c048c1c642d68a0e4ef2c451889a9a5cc547e37ce1200c1cb8c3b",
+    "structural": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.exact-width.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-and32mi.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-cmp32mi.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-cmp32mr.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-cmp64mi32.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.memory-or32rm.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.prior-store.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.rep-progress.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "managed.scalar-faults.ci6c1.v1": "5d0bef121be98c4cc5f2ab7a490ff1020262aa434b61889110733f6f17776cd1",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "9893f031dfa15cfec7fad2b78cc83156b8186ce6d83ffaf857190d3a0e1a6075"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 29,
+        "unknown": 1,
+        "unqualified": 2
+      },
+      "pilot": "not-run",
+      "report_sha256": "37ab6735e269cead10cea4bbc83cf0f1d4771dabd6d05cddd68cbe1e4282d6b9",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "comparison_main": {
+    "historical": {
+      "changed": {},
+      "changed_count": 0,
+      "forms": {
+        "stale": 7,
+        "unknown": 1,
+        "unqualified": 24
+      },
+      "pilot": "validated",
+      "report_sha256": "409d9ae2594f64ff0a7e5a8086c448ae0511a6bb2e19ef2c2246d6b4470932ac",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "ef5fe837695d529fceffcb7a47bf0d77937437e46a7c7831031d4d4a58d93f01",
+    "structural": {
+      "changed": {},
+      "changed_count": 0,
+      "forms": {
+        "unknown": 1,
+        "unqualified": 31
+      },
+      "pilot": "not-run",
+      "report_sha256": "98069256dd6ea3c6b6e28fa67e74ea6fc8259636acce5471441490124c025069",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "consolidated": {
+    "historical": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.exact-width.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-and32mi.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-cmp32mi.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-cmp32mr.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-cmp64mi32.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-or32rm.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.prior-store.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.rep-progress.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.scalar-faults.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 31,
+        "unknown": 1
+      },
+      "pilot": "validated",
+      "report_sha256": "b4483a9d3cbfc0f25999dcda18d17d70a7a7034f71ba43d0695ddabd900d4d36",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "418d5118ef2916baffb53311e6e136e3d2bac4ca5624af10bb96b1bceb087e24",
+    "structural": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.exact-width.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-and32mi.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-cmp32mi.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-cmp32mr.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-cmp64mi32.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.memory-or32rm.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.prior-store.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.rep-progress.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "managed.scalar-faults.ci6c1.v1": "6b7095dff249a3e60acb1987d8204df57f17f4a79ef1681fe8c015b5bdc43d65",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "773f5de2ecdf7d29e1d7042bf3a3c2b6562bd291434e16f17e11a6b5002f1ea5"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 29,
+        "unknown": 1,
+        "unqualified": 2
+      },
+      "pilot": "not-run",
+      "report_sha256": "939db4bbd66a2678215a92521c199208b55499ef4d4c20aca3cdfc1a07e58a21",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "contracts": {
+    "managed.crossing-rejection.ci6c1.v1": {
+      "contract": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0",
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "940f473cd57e6d4502a6a731f4624a3a27ebe53b06057dd09068463229b88b2c",
+        "combined_count": 89,
+        "combined_sha256": "1f4fcf93dac07dad800a5062a7ab16950aa680e13a83475cc1ca537ee47bb6c8",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.exact-width.ci6c1.v1": {
+      "contract": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c",
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "940f473cd57e6d4502a6a731f4624a3a27ebe53b06057dd09068463229b88b2c",
+        "combined_count": 89,
+        "combined_sha256": "1f4fcf93dac07dad800a5062a7ab16950aa680e13a83475cc1ca537ee47bb6c8",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.managed-exact-width"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.memory-and32mi.ci6c1.v1": {
+      "contract": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961",
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "da3a1a0db1fd569593314299308bb612a4dc334b3e60d81f2daa70e928a4e9e4",
+        "combined_count": 90,
+        "combined_sha256": "db0bcc5d0844ba801823866b848aa566c28267f12eefb677359ff6140f929b21",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.memory-cmp32mi.ci6c1.v1": {
+      "contract": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72",
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "da3a1a0db1fd569593314299308bb612a4dc334b3e60d81f2daa70e928a4e9e4",
+        "combined_count": 90,
+        "combined_sha256": "db0bcc5d0844ba801823866b848aa566c28267f12eefb677359ff6140f929b21",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.memory-cmp32mr.ci6c1.v1": {
+      "contract": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5",
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "da3a1a0db1fd569593314299308bb612a4dc334b3e60d81f2daa70e928a4e9e4",
+        "combined_count": 90,
+        "combined_sha256": "db0bcc5d0844ba801823866b848aa566c28267f12eefb677359ff6140f929b21",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.memory-cmp64mi32.ci6c1.v1": {
+      "contract": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67",
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "da3a1a0db1fd569593314299308bb612a4dc334b3e60d81f2daa70e928a4e9e4",
+        "combined_count": 90,
+        "combined_sha256": "db0bcc5d0844ba801823866b848aa566c28267f12eefb677359ff6140f929b21",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.memory-or32rm.ci6c1.v1": {
+      "contract": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244",
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "da3a1a0db1fd569593314299308bb612a4dc334b3e60d81f2daa70e928a4e9e4",
+        "combined_count": 90,
+        "combined_sha256": "db0bcc5d0844ba801823866b848aa566c28267f12eefb677359ff6140f929b21",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.prior-store.ci6c1.v1": {
+      "contract": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617",
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "940f473cd57e6d4502a6a731f4624a3a27ebe53b06057dd09068463229b88b2c",
+        "combined_count": 89,
+        "combined_sha256": "1f4fcf93dac07dad800a5062a7ab16950aa680e13a83475cc1ca537ee47bb6c8",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.managed-prior-store"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.rep-progress.ci6c1.v1": {
+      "contract": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8",
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "940f473cd57e6d4502a6a731f4624a3a27ebe53b06057dd09068463229b88b2c",
+        "combined_count": 89,
+        "combined_sha256": "1f4fcf93dac07dad800a5062a7ab16950aa680e13a83475cc1ca537ee47bb6c8",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.managed-rep-progress"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "managed.scalar-faults.ci6c1.v1": {
+      "contract": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c",
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "940f473cd57e6d4502a6a731f4624a3a27ebe53b06057dd09068463229b88b2c",
+        "combined_count": 89,
+        "combined_sha256": "1f4fcf93dac07dad800a5062a7ab16950aa680e13a83475cc1ca537ee47bb6c8",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.managed-scalar-faults"
+      ],
+      "prospective": {
+        "candidate_count": 375,
+        "candidate_sha256": "77cf821371aff40f5385d616cb8a21b5295bb31267e084327b147709cbfc1240",
+        "combined_count": 375,
+        "combined_sha256": "7ea26e65dce80c7e9443b0c514fc5b0a9893c2fa156b5d4289ca1b9059dbb88d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.flag_add.ci6c1.v1": {
+      "contract": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f",
+      "direct": {
+        "candidate_count": 111,
+        "candidate_sha256": "29e7624872f716286832e655110935ebec12e1d219043e89f0e19c69a7d485c5",
+        "combined_count": 111,
+        "combined_sha256": "b2684807081d657a1a1702806dd36928af8beb6b591ba3b81613621fd55a5209",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-flag-add"
+      ],
+      "prospective": {
+        "candidate_count": 396,
+        "candidate_sha256": "6b19ad1245883b8bb09273d05e92a0cd495a9f9a3e44247fb5203d4a5ecc9df3",
+        "combined_count": 396,
+        "combined_sha256": "cf7967eb968a4e00be7e91752e9b52f6a6c33f4c3f6477e8eb6dd829ee6ac076",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.imul_immediate.ci6c1.v1": {
+      "contract": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee",
+      "direct": {
+        "candidate_count": 118,
+        "candidate_sha256": "e2d7f88bf915db368e5cee1847f7bfdc9f0a83cd67431298f3bbddb4d3a804e0",
+        "combined_count": 118,
+        "combined_sha256": "096b893ade0940546f5a9d29cca08f02dc63498393e9fb9a039cfa0f1409cdad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.imul.r32-r32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 403,
+        "candidate_sha256": "33deae57bdae9a4f02735feb94139c1787acbede115eee5a6875b58e22ad7a29",
+        "combined_count": 403,
+        "combined_sha256": "6f0a3e574474da7f49d947a337d9bf625a744d18f7069c1ed18233063b331928",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.memory_and32mi.ci6c1.v1": {
+      "contract": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9",
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "9f0f527e92ed97be2f2f3ec18b94df0d29000d5ec8469e6a7da62f45f9cabd36",
+        "combined_count": 119,
+        "combined_sha256": "9de4cb986e1c583c3dd9ae46008940fd62dcb2dc048418e4e0000dd88408bc23",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 403,
+        "candidate_sha256": "df8754cdc5b6ca288cdf53e91d9b409029910974f2309e5b072ecb75eab483d9",
+        "combined_count": 403,
+        "combined_sha256": "a8143699d5d0c32fcbb0578e4f1fe116d4be6374893379701cc96e01a042c5fb",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": {
+      "contract": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814",
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "9f0f527e92ed97be2f2f3ec18b94df0d29000d5ec8469e6a7da62f45f9cabd36",
+        "combined_count": 119,
+        "combined_sha256": "9de4cb986e1c583c3dd9ae46008940fd62dcb2dc048418e4e0000dd88408bc23",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 403,
+        "candidate_sha256": "df8754cdc5b6ca288cdf53e91d9b409029910974f2309e5b072ecb75eab483d9",
+        "combined_count": 403,
+        "combined_sha256": "a8143699d5d0c32fcbb0578e4f1fe116d4be6374893379701cc96e01a042c5fb",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": {
+      "contract": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc",
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "9f0f527e92ed97be2f2f3ec18b94df0d29000d5ec8469e6a7da62f45f9cabd36",
+        "combined_count": 119,
+        "combined_sha256": "9de4cb986e1c583c3dd9ae46008940fd62dcb2dc048418e4e0000dd88408bc23",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "prospective": {
+        "candidate_count": 403,
+        "candidate_sha256": "df8754cdc5b6ca288cdf53e91d9b409029910974f2309e5b072ecb75eab483d9",
+        "combined_count": 403,
+        "combined_sha256": "a8143699d5d0c32fcbb0578e4f1fe116d4be6374893379701cc96e01a042c5fb",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": {
+      "contract": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323",
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "9f0f527e92ed97be2f2f3ec18b94df0d29000d5ec8469e6a7da62f45f9cabd36",
+        "combined_count": 119,
+        "combined_sha256": "9de4cb986e1c583c3dd9ae46008940fd62dcb2dc048418e4e0000dd88408bc23",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 403,
+        "candidate_sha256": "df8754cdc5b6ca288cdf53e91d9b409029910974f2309e5b072ecb75eab483d9",
+        "combined_count": 403,
+        "combined_sha256": "a8143699d5d0c32fcbb0578e4f1fe116d4be6374893379701cc96e01a042c5fb",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.memory_or32rm.ci6c1.v1": {
+      "contract": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427",
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "9f0f527e92ed97be2f2f3ec18b94df0d29000d5ec8469e6a7da62f45f9cabd36",
+        "combined_count": 119,
+        "combined_sha256": "9de4cb986e1c583c3dd9ae46008940fd62dcb2dc048418e4e0000dd88408bc23",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "prospective": {
+        "candidate_count": 403,
+        "candidate_sha256": "df8754cdc5b6ca288cdf53e91d9b409029910974f2309e5b072ecb75eab483d9",
+        "combined_count": 403,
+        "combined_sha256": "a8143699d5d0c32fcbb0578e4f1fe116d4be6374893379701cc96e01a042c5fb",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.observe_add_byte.ci6c1.v1": {
+      "contract": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "fec1db4368a70412f825f5d783797dbaacef68347708e58f010fb36d1d634fb5",
+        "combined_count": 112,
+        "combined_sha256": "fa34305ee95ce1ba0ed7fddb6fe1b3a6662e376b08f01bb19fb0200873179458",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-observe-add-byte"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "b26d164002fff5c2aefd0a3d89e1ab614ae4f6b68d24544bf025731bbdc870ad",
+        "combined_count": 397,
+        "combined_sha256": "a0e2d595cb8cee292ee5c42f48988b9c6857027ce5e988d2a68144ab3f2d25b5",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": {
+      "contract": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "fec1db4368a70412f825f5d783797dbaacef68347708e58f010fb36d1d634fb5",
+        "combined_count": 112,
+        "combined_sha256": "fa34305ee95ce1ba0ed7fddb6fe1b3a6662e376b08f01bb19fb0200873179458",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.mov.ah-dl.leaf",
+        "x86-64.observation.differential-observe-mov-ah"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "b26d164002fff5c2aefd0a3d89e1ab614ae4f6b68d24544bf025731bbdc870ad",
+        "combined_count": 397,
+        "combined_sha256": "a0e2d595cb8cee292ee5c42f48988b9c6857027ce5e988d2a68144ab3f2d25b5",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": {
+      "contract": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "fec1db4368a70412f825f5d783797dbaacef68347708e58f010fb36d1d634fb5",
+        "combined_count": 112,
+        "combined_sha256": "fa34305ee95ce1ba0ed7fddb6fe1b3a6662e376b08f01bb19fb0200873179458",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.mov.ax-dx.leaf",
+        "x86-64.observation.differential-observe-mov-ax"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "b26d164002fff5c2aefd0a3d89e1ab614ae4f6b68d24544bf025731bbdc870ad",
+        "combined_count": 397,
+        "combined_sha256": "a0e2d595cb8cee292ee5c42f48988b9c6857027ce5e988d2a68144ab3f2d25b5",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": {
+      "contract": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "fec1db4368a70412f825f5d783797dbaacef68347708e58f010fb36d1d634fb5",
+        "combined_count": 112,
+        "combined_sha256": "fa34305ee95ce1ba0ed7fddb6fe1b3a6662e376b08f01bb19fb0200873179458",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.mov.eax-edx.leaf",
+        "x86-64.observation.differential-observe-mov-eax"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "b26d164002fff5c2aefd0a3d89e1ab614ae4f6b68d24544bf025731bbdc870ad",
+        "combined_count": 397,
+        "combined_sha256": "a0e2d595cb8cee292ee5c42f48988b9c6857027ce5e988d2a68144ab3f2d25b5",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": {
+      "contract": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "fec1db4368a70412f825f5d783797dbaacef68347708e58f010fb36d1d634fb5",
+        "combined_count": 112,
+        "combined_sha256": "fa34305ee95ce1ba0ed7fddb6fe1b3a6662e376b08f01bb19fb0200873179458",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.differential-observe-shr-dword",
+        "x86-64.shr.r32-cl.leaf"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "b26d164002fff5c2aefd0a3d89e1ab614ae4f6b68d24544bf025731bbdc870ad",
+        "combined_count": 397,
+        "combined_sha256": "a0e2d595cb8cee292ee5c42f48988b9c6857027ce5e988d2a68144ab3f2d25b5",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.sequence_alias.ci6c1.v1": {
+      "contract": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "b75036f4d59c2b9dbc82587cdd55336edb3889f2182910c1041e3017ecb50417",
+        "combined_count": 112,
+        "combined_sha256": "1a9887ceb49ab3641efe2329da1f060cbe89ba1911c88e8d86ed7a625214552d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-alias"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "5b2aba2f27eb9c46f86ed8fbe1f2d3215038587cb8ab541348b16445d65d0613",
+        "combined_count": 397,
+        "combined_sha256": "8ce4576025377526f3c9bf07a29423d2e57b5172a5b85c9a57c38a2e1b7837ad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": {
+      "contract": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "b75036f4d59c2b9dbc82587cdd55336edb3889f2182910c1041e3017ecb50417",
+        "combined_count": 112,
+        "combined_sha256": "1a9887ceb49ab3641efe2329da1f060cbe89ba1911c88e8d86ed7a625214552d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-carry-borrow"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "5b2aba2f27eb9c46f86ed8fbe1f2d3215038587cb8ab541348b16445d65d0613",
+        "combined_count": 397,
+        "combined_sha256": "8ce4576025377526f3c9bf07a29423d2e57b5172a5b85c9a57c38a2e1b7837ad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": {
+      "contract": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "b75036f4d59c2b9dbc82587cdd55336edb3889f2182910c1041e3017ecb50417",
+        "combined_count": 112,
+        "combined_sha256": "1a9887ceb49ab3641efe2329da1f060cbe89ba1911c88e8d86ed7a625214552d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-flag-preserve"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "5b2aba2f27eb9c46f86ed8fbe1f2d3215038587cb8ab541348b16445d65d0613",
+        "combined_count": 397,
+        "combined_sha256": "8ce4576025377526f3c9bf07a29423d2e57b5172a5b85c9a57c38a2e1b7837ad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.sequence_join.ci6c1.v1": {
+      "contract": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "b75036f4d59c2b9dbc82587cdd55336edb3889f2182910c1041e3017ecb50417",
+        "combined_count": 112,
+        "combined_sha256": "1a9887ceb49ab3641efe2329da1f060cbe89ba1911c88e8d86ed7a625214552d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-join"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "5b2aba2f27eb9c46f86ed8fbe1f2d3215038587cb8ab541348b16445d65d0613",
+        "combined_count": 397,
+        "combined_sha256": "8ce4576025377526f3c9bf07a29423d2e57b5172a5b85c9a57c38a2e1b7837ad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.sequence_shift.ci6c1.v1": {
+      "contract": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "b75036f4d59c2b9dbc82587cdd55336edb3889f2182910c1041e3017ecb50417",
+        "combined_count": 112,
+        "combined_sha256": "1a9887ceb49ab3641efe2329da1f060cbe89ba1911c88e8d86ed7a625214552d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-shift"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "5b2aba2f27eb9c46f86ed8fbe1f2d3215038587cb8ab541348b16445d65d0613",
+        "combined_count": 397,
+        "combined_sha256": "8ce4576025377526f3c9bf07a29423d2e57b5172a5b85c9a57c38a2e1b7837ad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.sequence_stack.ci6c1.v1": {
+      "contract": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77",
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "b75036f4d59c2b9dbc82587cdd55336edb3889f2182910c1041e3017ecb50417",
+        "combined_count": 112,
+        "combined_sha256": "1a9887ceb49ab3641efe2329da1f060cbe89ba1911c88e8d86ed7a625214552d",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-stack"
+      ],
+      "prospective": {
+        "candidate_count": 397,
+        "candidate_sha256": "5b2aba2f27eb9c46f86ed8fbe1f2d3215038587cb8ab541348b16445d65d0613",
+        "combined_count": 397,
+        "combined_sha256": "8ce4576025377526f3c9bf07a29423d2e57b5172a5b85c9a57c38a2e1b7837ad",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    },
+    "ordinary.arithmetic.shift_dword.ci6c1.v1": {
+      "contract": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866",
+      "direct": {
+        "candidate_count": 111,
+        "candidate_sha256": "29e7624872f716286832e655110935ebec12e1d219043e89f0e19c69a7d485c5",
+        "combined_count": 111,
+        "combined_sha256": "b2684807081d657a1a1702806dd36928af8beb6b591ba3b81613621fd55a5209",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.differential-shift-dword",
+        "x86-64.shr.r32-cl.leaf"
+      ],
+      "prospective": {
+        "candidate_count": 396,
+        "candidate_sha256": "6b19ad1245883b8bb09273d05e92a0cd495a9f9a3e44247fb5203d4a5ecc9df3",
+        "combined_count": 396,
+        "combined_sha256": "cf7967eb968a4e00be7e91752e9b52f6a6c33f4c3f6477e8eb6dd829ee6ac076",
+        "delta": {
+          "tests/integration/test_qualify_native_ctest.py": [
+            "58e2c091dea968bda93e55e82013071a5e8d376de6f01c0a46416d3ecf5b25ec",
+            "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+          ],
+          "tools/qualify-native-ctest.py": [
+            "667e3d0fcf55902f26c814c986c7d5ad5d2deb0aec71816d1b25ce8a862f3fd0",
+            "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+          ],
+          "tools/trial_evidence.py": [
+            "b4c00bd5331b944b337b6b2c3fa536508ed87de2b16591e7b9c3605dc3f3d04d",
+            "b09e0eebb079ce64d7520135cff549fef3d81f5428a11045a051ddaebd4ebaf6"
+          ],
+          "tools/trial_sampling.py": [
+            "6fd62912d8373772560f763fce3aba08182e460bdf423700bdb1e090bbe24fba",
+            "292a72fa5cef510f4dbe9ef1777f34e42dca0807f2248e44d5289e3f88de70fb"
+          ]
+        }
+      },
+      "reviewed_to_corrected": {
+        ".github/actions/native-test/action.yml": [
+          "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+          "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c"
+        ],
+        "Makefile": [
+          "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "4d969bf3fed5b9807b6e8c2ebd20add8e6d042a1be877859f9ab4248075b01dc"
+        ],
+        "cmake/workflow.py": [
+          "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+          "b1a093f728e91827923b0be7dfceb3386e8a49a26772655de956a3867e0e805a"
+        ],
+        "tests/CMakeLists.txt": [
+          "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+          "557dc17ae976ffaf544d2a19f7f0e5ed484aece0088021086865ea616431f4bd"
+        ],
+        "tests/differential/compare_hosts.py": [
+          "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+          "e3432e6cb09598e96a4f8c1c1a435e2da99b2095bfac7b5b43b63cb9ad12784f"
+        ],
+        "tests/differential/coverage_report.py": [
+          "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+          "9ddb29e17c64ab8c275d663fa97c0a1a21e040517cb4f95ab85df2db2baf5773"
+        ],
+        "tests/differential/differential.py": [
+          "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+          "2d817a2ce624b49b8884082157acc9be9cbbddc1a949413ee910f9235e9863b5"
+        ],
+        "tests/differential/evidence.py": [
+          "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "468a7737b87dec5bdba95211b51fe3c7e206a3ccfdcc532a841128cc7266d8d4"
+        ],
+        "tests/differential/test_coverage.py": [
+          "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "8e7207f7430f609d364e6246bb274dbb89bc0cb06dd4d6d53914b159f57a9bb2"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+          "7882739051a4747c98fd6775578ee3e82dcf98c1a9f2d57091ef0ebc85bb12cb"
+        ],
+        "tests/integration/lift_inventory.py": [
+          "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        ],
+        "tests/integration/test_process_inventory.py": [
+          "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+          "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+        ],
+        "tests/integration/test_qualify_native_ctest.py": [
+          "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+          "48573d3e056fcbe755cb40dc7f0c2c0194c5e9f647deab9923aeda8084d12191"
+        ],
+        "tools/host_evidence.py": [
+          "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+          "a14794f9b757cfd3ebf8ebcdec002407609feb35ef4a33202fc733dfa8b6aa06"
+        ],
+        "tools/native_oracles.py": [
+          "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "b38a09e48a32ca21659bf77d5c7d99f84e84973b14a264e07926711f24cfc299"
+        ],
+        "tools/qualify-native-ctest.py": [
+          "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+          "5f044b6f22fad6cbb32c953849697dab5832867687695dd23f2c539640a9de69"
+        ],
+        "tools/test-forge.sh": [
+          "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+          "2e96ab50c87d811d4e92ff92ce2fcc362cc76b527b5fc3e9de07f5973002a772"
+        ]
+      }
+    }
+  },
+  "corrected": {
+    "historical": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.exact-width.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-and32mi.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-cmp32mi.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-cmp32mr.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-cmp64mi32.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-or32rm.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.prior-store.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.rep-progress.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.scalar-faults.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 31,
+        "unknown": 1
+      },
+      "pilot": "validated",
+      "report_sha256": "519c954e7467e5f3a49551bdce22d09c978c78efe4c94131db18db96260013f5",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "78f89c68e13a24e11edad9c20f6288789acbc346c6a15c371a170f8ffbe39fdd",
+    "structural": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.exact-width.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-and32mi.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-cmp32mi.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-cmp32mr.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-cmp64mi32.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.memory-or32rm.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.prior-store.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.rep-progress.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "managed.scalar-faults.ci6c1.v1": "c2e4f6c44fa845bd3599c7120458b52ab592d2ab7c3df72e662ddd16dfb03618",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "a7913210c5aae3f4da45205bda519eebee4fe80ed3fabe0e0f5a41bf8cc0a55e"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 29,
+        "unknown": 1,
+        "unqualified": 2
+      },
+      "pilot": "not-run",
+      "report_sha256": "d2f7dc7fc06b898b14f786c67f7d75ee04574fc762dbad02894faa311b2d62c6",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "form_links": 36,
+  "forms_sha256": "369f22b33b4d86959038361fe847e8456a2be29f806ad1c038d5c12f7e46e4e9",
+  "observations_sha256": "88fb53634daad64e02353dad23f2d91c41947b39e0f471c44d98bed0aeffc270",
+  "retained": 459,
+  "successors": []
+}
