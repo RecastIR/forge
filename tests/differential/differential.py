@@ -26,6 +26,7 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import directory, file_sha256, reference
 from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verified_export
 import native
+from invocation import context, producer, scope
 from retirement import command_digest, validate_case
 import workspace
 from evidence import stage_inputs
@@ -244,9 +245,12 @@ def inferred_window(module, analysis, rva):
 
 def analyze(forge, image, symbol, work):
     inspect_path, analysis_path = work / "inspect.json", work / "analysis.json"
-    native.command([forge, "inspect", image, "--format", "json"], work / "inspect.log", inspect_path)
-    native.command([forge, "analyze", image, "--functions", "--format", "json"],
-                   work / "analysis.log", analysis_path)
+    inputs = dict(pe=file_sha256(image))
+    with scope(operation="inspect", inputs=inputs):
+        native.command([forge, "inspect", image, "--format", "json"], work / "inspect.log", inspect_path)
+    with scope(operation="analyze", inputs=inputs):
+        native.command([forge, "analyze", image, "--functions", "--format", "json"],
+                       work / "analysis.log", analysis_path)
     return resolve_export(read_json(inspect_path), read_json(analysis_path), symbol)
 
 
@@ -260,7 +264,8 @@ def lift(forge, image, case, selected, ir):
     if case.get("harness") in ("runtime_pairs", "workspace"):
         args.append("--checked-memory" if case.get("checked_memory", False) else "--runtime")
     with stdout.open("wb") as output, log.open("wb") as errors:
-        status = native.command_status(args, output, errors)
+        with scope(operation="lift", inputs=dict(pe=file_sha256(image))):
+            status = native.command_status(args, output, errors)
 
     if stdout.stat().st_size:
         raise ValueError(f"forge lift exited {status} with unexpected stdout ({stdout.name})")
@@ -414,7 +419,8 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
     report = dict(identity, variant=variant, stages=stages)
     stage = "native_compilation"
     try:
-        work.mkdir(exist_ok=True)
+        with native.admission(work):
+            work.mkdir(exist_ok=True)
         executable, compiler_input = native.build(ir, harness, work, identity["build_config"], variant)
         report["compiler_ir_sha256"] = file_sha256(compiler_input)
         stages[stage] = "passed"
@@ -426,14 +432,15 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
             if harness == "workspace":
                 source, receipt = workspace.prepare(work)
                 native_args = [str(identity["workspace_rva"]), str(source), str(receipt)]
-            actual = native.execute(executable, native_args, work, retirement=retirement)
+            report["native_product_sha256"] = file_sha256(executable)
+            with scope(operation="workspace-main" if harness == "workspace" else "execute"):
+                actual = native.execute(executable, native_args, work, retirement=retirement)
             native.require_execution(retirement, actual.exit_code)
             if harness == "workspace":
                 workspace.accept(actual.stdout, workspace.fixture_inputs(), receipt.read_bytes(),
                                  retirement, identity, identity, workspace.fixture_expected())
                 report["workspace_receipt_sha256"] = file_sha256(receipt)
                 report["workspace_input_sha256"] = file_sha256(source)
-                report["native_product_sha256"] = file_sha256(executable)
                 report["workspace_controls"] = workspace.run_controls(native, executable, native_args, work)
         report["native_exit_code"] = actual.exit_code
         report.update(execution_outcome="completed", cleanup=retirement)
@@ -460,16 +467,16 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
 
 
 def run_case(manifest, case, config, binaries, references, forge, work, timings):
-    with native.commands() as records:
+    with native.commands() as records, scope(fixture=manifest.case["id"], config=config):
         result = observe_case(manifest, case, config, binaries, references, forge, work, timings, records)
         result["commands_sha256"] = command_digest(records)
-        if result["status"] in ("passed", "behavioral_failure"):
-            validate_case(result)
+        if result["status"] in ("passed", "behavioral_failure") and not context.get().get("test"):
+            validate_case(result, context.get()["producer"], manifest, case, worker=native.current_worker.get())
         return result
 
 
 def observe_case(manifest, case, config, binaries, references, forge, work, timings, records):
-    report = dict(schema_version=3, commands=records, fixture_id=manifest.case["id"], build_config=config,
+    report = dict(schema_version=4, producer=command_digest(context.get().get("producer")), commands=records, fixture_id=manifest.case["id"], build_config=config,
                   status="uncovered", scope=None)
     enabled = case is not None and "blocked_reason" not in case
     report.update(run_id=os.environ.get("FORGE_TEST_RUN_ID"), stages={"reference_validation": "not_run"})
@@ -521,8 +528,9 @@ def observe_case(manifest, case, config, binaries, references, forge, work, timi
             if native.unsettled():
                 break
             variant_work = work / variant
-            variants[variant] = run_variant(ir, case["harness"], manifest.case["args"], wanted,
-                                            variant_work, identity, variant, timings)
+            with scope(variant=variant):
+                variants[variant] = run_variant(ir, case["harness"], manifest.case["args"], wanted,
+                                                variant_work, identity, variant, timings)
         if native.unsettled() and all(v["status"] == "passed" for v in variants.values()):
             raise ValueError("unsettled peer prevents result admission")
         for name in NATIVE_STAGES:
@@ -548,6 +556,7 @@ def observe_case(manifest, case, config, binaries, references, forge, work, timi
                 report["variants"][variant["variant"]] = variant
                 report["stages"].update(variant["stages"])
                 report["failure_categories"] = variant["failure_categories"]
+            report["commands_sha256"] = command_digest(records)
             write_json(work / "result.json", report)
             raise
     return report
@@ -580,6 +589,8 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
     cpu_started = time.process_time()
     parent_timings = native.current_timings.get()
 
+    stage_context = context.get()
+
     def run_group(index):
         group = selected[index::workers]
         cases = [definitions[m.case["id"], config] for m in group
@@ -602,8 +613,9 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
                 work = folder / name
                 with native.admission(work):
                     work.mkdir(parents=True, exist_ok=True)
-                result = run_case(manifest, definitions.get((name, config)), config, binaries, references,
-                                  forge, work, timings)
+                with scope(**stage_context):
+                    result = run_case(manifest, definitions.get((name, config)), config, binaries, references,
+                                      forge, work, timings)
                 write_json(work / "result.json", result)
             return timings
         except KeyboardInterrupt as error:
@@ -699,7 +711,7 @@ def run_locked(config, fixture, binaries, references, output, forge, suite, jobs
     if target.exists():
         native.reset_tree(target)
     folder.mkdir(exist_ok=True)
-    summary = dict(schema_version=1, build_config=config, selection=fixture or "all",
+    summary = dict(schema_version=2, build_config=config, selection=fixture or "all",
                    status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
                    run_id=os.environ.get("FORGE_TEST_RUN_ID"))
     selected = []
@@ -711,8 +723,13 @@ def run_locked(config, fixture, binaries, references, output, forge, suite, jobs
         selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
         if not selected:
             raise ValueError(f"unknown fixture {fixture!r}")
-        run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
-                      step_summary, standalone_cmake)
+        plan = context.get().get("producer") or producer(
+            config, folder, forge, workers=min(jobs, len(selected)), selection=fixture or "all",
+            native_tools=summary.get("native_tools"), fixture_artifact_id=summary.get("fixture_artifact_id"))
+        summary["producer"] = plan
+        with scope(producer=plan):
+            run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
+                          step_summary, standalone_cmake)
         if stop.unsettled:
             summary["diagnostic"] = "unconfirmed differential retirement"
             for manifest in selected:
@@ -722,11 +739,13 @@ def run_locked(config, fixture, binaries, references, output, forge, suite, jobs
                     index_result(summary, name, read_json(partial))
             write_json(summary_path, summary)
             return 1
+        graphs = {}
         for manifest in selected:
             name = manifest.case["id"]
             result = read_json(folder / name / "result.json")
-            if result["status"] == "passed":
-                validate_case(result)
+            if result["status"] == "passed" and not context.get().get("test"):
+                validate_case(result, plan, manifest, cases[name, config], graphs=graphs,
+                              selected=selected, definitions=cases)
             index_result(summary, name, result)
             status = result["status"]
             label = f"{status.upper()} {name} [{config}]"

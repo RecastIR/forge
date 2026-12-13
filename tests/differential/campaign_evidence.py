@@ -43,7 +43,7 @@ def source_paths(*, historical=False, owned=True):
                   "docs/research/cpu3f-scalability/capture_campaign.py"))
     if owned and not historical:
         paths.update(("tests/differential/process_owner.py", "tests/benchmarks/compilation/profile_ownership.py",
-                      "tests/differential/retirement.py", "tools/trial_owner.py", "cmake/build_guard.py"))
+                      "tests/differential/retirement.py", "tests/differential/invocation.py", "tools/trial_owner.py", "cmake/build_guard.py"))
     if not historical:
         paths.add(REFERENCE_STAGE_OWNER)
     return sorted(paths)
@@ -660,6 +660,8 @@ def failure_payloads(report):
                          "outcomes": {} if index is None else {key: row["rows"][index] for key, row in case["executions"].items()},
                          "interrupted_batches": interrupted, "all_failed_input_indices": indices,
                          "first_established_divergence": "scalar/reference execution outcome" if indices else "unlocalized batch process outcome"})
+        if report.get("schema") == "forge.cpu3f-experiment.v5":
+            capsules[-1].update(schema="forge.cpu3f-failure.v2", producer=report["producer"])
     return capsules
 
 
@@ -680,7 +682,12 @@ def validate(directory, *, check_sources=True):
     campaign.require(report_path.stat().st_size <= campaign.MAX_REPORT_BYTES, "campaign report storage budget exceeded")
     report = json.loads(report_path.read_bytes())
     historical = report.get("schema") == "forge.cpu3f-experiment.v1"
-    owned = report.get("schema") == "forge.cpu3f-experiment.v4"
+    owned = report.get("schema") == "forge.cpu3f-experiment.v5"
+    plan = report.get("producer")
+    if owned:
+        campaign.require(plan["root"] == report["capture_directory"] and plan["revision"] == report["source_revision"]
+                         and plan["generation"] == report["generation"] and plan["stage"] == "campaign"
+                         and len(plan["attempt"]) == 32, "campaign producer")
     campaign.require(owned or historical or report.get("schema") == "forge.cpu3f-experiment.v2",
                      "unknown campaign evidence schema")
     if not historical and not owned:
@@ -796,7 +803,13 @@ def validate(directory, *, check_sources=True):
         for configuration, result in case["executions"].items():
             derived = campaign.validate_matrix(definition, result["rows"])
             if "batches" in result:
-                derived = execution.validate_batch_evidence(definition, result, require_cleanup=owned)
+                binding = {}
+                if owned:
+                    suffix = {"native-linux-x64": "-reference", "forge-linux-baseline": ".baseline",
+                              "forge-linux-o2": ".O2"}[configuration]
+                    binding = dict(plan=plan, configuration=configuration,
+                                   executable=Path(plan["root"]) / (case["name"] + suffix))
+                derived = execution.validate_batch_evidence(definition, result, require_cleanup=owned, **binding)
                 require_artifact(report, result["executable"])
                 executable = result["executable"]["path"]
                 campaign.require(all(Path(row["executable"]).name == executable for row in result["batches"]),

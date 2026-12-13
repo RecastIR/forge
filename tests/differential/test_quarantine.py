@@ -54,10 +54,14 @@ class Quarantine(unittest.TestCase):
         marker = self.root / ".ctest-unsettled"
         with native.invocation(self.root) as stop:
             marker.unlink()
-            with self.assertRaisesRegex(ValueError, "missing differential", msg="reservation verification omitted"):
-                with native.admission():
-                    pass
-            self.assertTrue(stop.unsettled)
+            try:
+                with self.assertRaisesRegex(ValueError, "missing differential", msg="reservation verification omitted"):
+                    with native.admission():
+                        pass
+                self.assertTrue(stop.unsettled)
+            finally:
+                # The omission control must retain the failed claim even if admission is bypassed.
+                stop.refuse()
         with self.assertRaisesRegex(ValueError, "unsettled"):
             reject_unowned(self.root)
 

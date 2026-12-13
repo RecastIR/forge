@@ -24,6 +24,7 @@ sys.path[:0] = [str(ROOT / "tests/differential"), str(ROOT / "tests/integration"
 import campaign
 import campaign_execution as execution
 import native
+from invocation import producer
 import campaign_evidence
 import inspect_ir
 from evidence_revisions import History
@@ -92,12 +93,14 @@ class CampaignExperiment(inspect_ir.Experiment):
                          args.producer_build_record.resolve())
         self.args = args
         self.definitions_by_tag = {}
-        self.report.update(schema="forge.cpu3f-experiment.v4", definitions=[], failures=[],
+        self.report.update(schema="forge.cpu3f-experiment.v5", definitions=[], failures=[],
                            stage_receipts=[], preparations={}, tools={}, images={},
                            generation={"tier": args.tier, "count": args.count, "seed": args.seed, "mode": args.mode},
                            capture_directory=str(self.output),
                            production_target="Windows x64 -> macOS ARM64",
                            qualification_effect="none: generated domains require explicit observation reassessment")
+        self.report["producer"] = producer("campaign", self.output, revision=self.report["source_revision"],
+                                           generation=self.report["generation"])
         self.recorder = CampaignCommands(self.report, self.output)
         self.images = {}
         self.reference_codes = {}
@@ -362,7 +365,8 @@ class CampaignExperiment(inspect_ir.Experiment):
                 self.artifact(bridge)
                 self.run("link-reference/" + case["name"], "reference_compilation", ["g++", harness, obj, bridge, "-o", executable])
                 self.preparation(key, planned)
-                result = execution.observe_batches(definition, executable)
+                result = execution.observe_batches(definition, executable, plan=self.report["producer"],
+                                                   configuration="native-linux-x64")
                 result["executable"] = self.report["artifacts"][executable.name]
                 result["object"] = self.report["artifacts"][obj.name]
                 result["bridge"] = self.report["artifacts"][bridge.name]
@@ -383,7 +387,8 @@ class CampaignExperiment(inspect_ir.Experiment):
                  [self.llvm / "clang++", self.output / "harness.o", obj, "-o", executable])
         definition = self.definitions_by_tag[label.rsplit(".", 1)[0]]
         campaign.require(inputs == definition["inputs"] and expected == definition["expected"], "variant input binding differs")
-        result = execution.observe_batches(definition, executable)
+        result = execution.observe_batches(definition, executable, plan=self.report["producer"],
+                                           configuration="forge-linux-" + label.rsplit(".", 1)[1].lower())
         result.update(status="matches" if result["summary"]["status"] == "complete" else result["summary"]["status"],
                       object=self.report["artifacts"][obj.name], executable=self.report["artifacts"][executable.name])
         self.cost("native_execution", sum(row["elapsed_seconds"] for row in result["batches"]))

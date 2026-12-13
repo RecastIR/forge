@@ -12,6 +12,7 @@ import struct
 
 from manifests import unique_keys
 from retirement import confirmed_cleanup
+from invocation import scope
 
 SIZE = 11184
 ROOT = Path(__file__).resolve().parents[2]
@@ -173,8 +174,9 @@ def run_controls(native, executable, args, work):
     controls.mkdir()
     receipt = controls / 'lifecycle.jsonl'
     process = {}
-    observed = native.execute(executable, [*args[:2], str(receipt.resolve()), '--controls'], controls,
-                              retirement=process)
+    with scope(operation="workspace-controls"):
+        observed = native.execute(executable, [*args[:2], str(receipt.resolve()), '--controls'], controls,
+                                  retirement=process)
     events = [json.loads(line, object_pairs_hook=unique_keys) for line in receipt.read_bytes().splitlines()]
 
     if (not CONTROL_PHASES <= {e['phase'] for e in events} or any(e.get('status', 0) or e.get('actual') != e.get('expected') for e in events)
@@ -188,9 +190,10 @@ def run_controls(native, executable, args, work):
         source_path = rejected / 'input.bin'
         source_path.write_bytes(source)
         retirement = {}
-        result = native.execute(executable, [rva, str(source_path.resolve()),
-                                str((rejected / 'lifecycle.jsonl').resolve())], rejected,
-                                require_zero=False, retirement=retirement)
+        with scope(operation="workspace-" + name):
+            result = native.execute(executable, [rva, str(source_path.resolve()),
+                                    str((rejected / 'lifecycle.jsonl').resolve())], rejected,
+                                    require_zero=False, retirement=retirement)
         if result.exit_code != 2 or result.stdout or not native.confirmed_cleanup(retirement, 2):
             raise ValueError('invalid initialization or alignment was accepted')
         rejections[name] = retirement
@@ -198,7 +201,8 @@ def run_controls(native, executable, args, work):
     trap = work / 'workspace-trap'
     trap.mkdir()
     try:
-        native.execute(executable, [*args[:2], str((trap / 'lifecycle.jsonl').resolve()), '--trap'], trap)
+        with scope(operation="workspace-trap"):
+            native.execute(executable, [*args[:2], str((trap / 'lifecycle.jsonl').resolve()), '--trap'], trap)
     except native.ExecutionFailure as error:
         if (error.outcome != 'signaled' or not native.confirmed_cleanup(error.cleanup, error.status)
                 or (trap / 'stdout.bin').read_bytes()):

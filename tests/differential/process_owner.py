@@ -1,6 +1,6 @@
 """One consuming waiter per differential command, including worker cancellation."""
 from contextlib import contextmanager
-from hashlib import sha256
+from invocation import Attempt, argv_digest
 import os
 from pathlib import Path
 import signal
@@ -73,7 +73,7 @@ linux_members = None
 
 
 class ProcessOwner:
-    def __init__(self, args, *, registry=None, **options):
+    def __init__(self, args, *, registry=None, attempt=None, **options):
         self._lock = threading.RLock()
         self._process = self.cleanup = self.first = None
         self._stop = {}
@@ -82,7 +82,9 @@ class ProcessOwner:
         self.registered = False
         self.start = time.monotonic_ns()
         self.events = []
-        self.command = sha256(b"\0".join(map(os.fsencode, args))).hexdigest()
+        args = tuple(args)
+        self.command = argv_digest(args)
+        self.attempt = attempt or Attempt.plan(args, options.get("cwd"), None)
         self.observe = Darwin().observe if sys.platform == "darwin" else linux_status
         if sys.platform != "darwin" and (sys.platform != "linux" or linux_members is None):
             raise ValueError("no verified Linux group visibility")
@@ -118,7 +120,7 @@ class ProcessOwner:
 
     def acquire(self):
         pipes = [name for name in ("stdin", "stdout", "stderr") if getattr(self._process, name) is not None]
-        self.record("acquire", [self.pid, self.command, pipes, self.registered])
+        self.record("acquire", [self.pid, self.command, pipes, self.attempt.identity, self.registered])
 
     def record(self, op, value=None, at=None):
         self.events.append([(time.monotonic_ns() if at is None else at) - self.start, op, value])

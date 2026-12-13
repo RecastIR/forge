@@ -62,7 +62,7 @@ runs:
         EVIDENCE_DIR: ${{ steps.layout.outputs.path }}
       run: |
         python3 -B cmake/build_guard.py --publication "$EVIDENCE_DIR" "$EVIDENCE_DIR/stages.tsv"
-        python3 -B tests/differential/retirement.py "$EVIDENCE_DIR" "$FORGE_TEST_RUN_ID"
+        python3 -B tests/differential/retirement.py "$EVIDENCE_DIR" "$FORGE_TEST_RUN_ID" "${{ inputs.stage }}"
     - name: Preserve stage timing
       id: timing
       if: ${{ !cancelled() && steps.admission.outcome == 'success' }}

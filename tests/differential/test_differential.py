@@ -104,7 +104,16 @@ class ArtifactSetup(unittest.TestCase):
             compiler_input = work / diff.native.OPTIMIZED_IR
             compiler_input.parent.mkdir(parents=True)
             compiler_input.write_bytes(b"optimized " + ir.read_bytes())
-        return work / "harness", compiler_input
+        exe = work / "native/bin" / ("differential_" + harness)
+        exe.parent.mkdir(parents=True, exist_ok=True)
+        exe.write_bytes(b"synthetic executable")
+        module = dict(machine="AMD64", image_kind="exe", relocations=[], exports=[dict(names=["sum"], rva="0x1234")],
+                      sections=[dict(virtual_size=128, raw_size=128, rva="0x1234", file_offset=0, permissions="r-x")])
+        diff.write_json(work.parent / "inspect.json", dict(schema_version=1, modules=[module],
+                        inspection=dict(status="completed", root_module=0)))
+        function = dict(start_rva="0x1234", end_rva="0x1239", liftable=True, status="valid")
+        diff.write_json(work.parent / "analysis.json", dict(schema_version=1, functions=[function]))
+        return exe, compiler_input
 
     def execute_fixture(self, exe, args, work, *, retirement=None):
         (work / "stdout.bin").write_bytes(self.wanted.stdout)
@@ -112,10 +121,8 @@ class ArtifactSetup(unittest.TestCase):
         if retirement is not None:
             records = diff.native.current_commands.get()
             if records is not None:
-                for role in (["inspect", "analyze", "lift", "configure", "build"] if not records else ["build"]):
-                    records.append(dict(command=role, cleanup=receipt(pid=100 + len(records))))
-                retirement.update(receipt(self.wanted.exit_code, pid=100 + len(records)))
-                records.append(dict(command="execute", cleanup=retirement))
+                from retirement_fixture import synthetic_case
+                retirement.update(synthetic_case(records, work, exe, args, self.wanted.exit_code))
             else:
                 retirement.update(receipt(self.wanted.exit_code))
         return self.wanted
@@ -205,14 +212,19 @@ class ArtifactTests(ArtifactSetup):
             with self.subTest(status=status, payload=payload), tempfile.TemporaryDirectory(dir=self.root) as work:
                 def translation(args, stdout, stderr):
                     records = diff.native.current_commands.get()
-                    for role in ("lift", "helper", "helper", "helper"):
-                        records.append(dict(command=role, cleanup=receipt(pid=100 + len(records))))
+                    from retirement_fixture import emit
+                    from invocation import content
+                    emit(records, "startup-translate", args, inputs=dict(pe=content(args[2])))
                     pe = args[2]
                     self.assertEqual(pe.read_bytes(), self.image.read_bytes())
                     executable = args[args.index("--output") + 1]
                     executable.write_text(f"#!/bin/sh\n[ \"$1:$2\" = 2:3 ] || exit 99\n"
                                           f"echo '{payload}'\nexit {status}\n")
                     executable.chmod(0o700)
+                    for role, tool, option in (("arch", "lipo", "-archs"), ("header", "otool", "-hv"),
+                                               ("links", "otool", "-L")):
+                        emit(records, "startup-" + role, ["/usr/bin/" + tool, option, executable],
+                             inputs=dict(executable=content(executable)))
                     self.emit_compiler_record(stderr, args, "publication", "success", "EXECUTABLE_READY")
                     return 0
 
@@ -1303,6 +1315,9 @@ with (work / 'ready').open('w') as locked:
         project.configured = True
         project.identities = {harness: None}
         ir = work.parent / "generated/lifted.ll"
+
+        ir.parent.mkdir()
+        ir.write_bytes(b"synthetic IR")
 
         def fail_link(*args):
             harness.write_bytes(b"compiled harness")

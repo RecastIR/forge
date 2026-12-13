@@ -2,8 +2,11 @@
 from hashlib import sha256
 import json
 import re
+from pathlib import Path
 
-SCHEMA = "forge-differential-retirement-v2"
+from invocation import argv_digest
+
+SCHEMA = "forge-differential-retirement-v3"
 SECOND = 1_000_000_000
 
 
@@ -27,8 +30,9 @@ def summarize(trace):
         previous = event[0]
     require(events[0][1] == "acquire" and events[-1][1] == "release", "acquisition or release")
     acquisition = events[0][2]
-    require(type(acquisition) is list and len(acquisition) == 4, "acquisition fields")
-    pid, command, pipes, registered = acquisition
+    require(type(acquisition) is list and len(acquisition) == 5, "acquisition fields")
+    pid, command, pipes, attempt, registered = acquisition
+    require(type(attempt) is str and re.fullmatch("[0-9a-f]{64}", attempt), "invocation identity")
     require(type(pid) is int and pid > 1 and type(command) is str and re.fullmatch("[0-9a-f]{64}", command)
             and type(registered) is bool, "identity")
     require(type(pipes) is list and pipes == [p for p in ("stdin", "stdout", "stderr") if p in pipes], "pipes")
@@ -169,105 +173,299 @@ def command_digest(records):
     return sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def validate_history(record):
+def validate_history(record, producer, *, test=None, offset=0, diagnostic=False):
     records = record.get("commands")
-    validate_commands(records)
+    require(isinstance(records, list), "missing command history")
     require(record.get("commands_sha256") == command_digest(records), "command history binding")
-
-
-def validate_commands(records):
-    require(type(records) is list, "missing command history")
     seen = set()
-    for entry in records:
-        require(type(entry) is dict and set(entry) == {"command", "cleanup"} and
-                entry["command"] in ("inspect", "analyze", "lift", "configure", "build", "execute", "helper"),
-                "command role")
-        receipt = replay(entry["cleanup"])
-        fingerprint = command_digest(receipt)
-        require(fingerprint not in seen, "duplicate retirement")
-        seen.add(fingerprint)
-        require(receipt["status"] == "confirmed", "unsettled command")
-        require(receipt["retirement"]["events"][0][2][3], "command registration")
+    for pos, entry in enumerate(records, offset):
+        require(type(entry) is dict and set(entry) == {"command", "invocation", "cleanup"}, "command fields")
+        facts = entry["invocation"]
+        require(type(facts) is dict and facts.get("producer") == command_digest(producer), "producer identity")
+        require(facts.get("test") == test and facts.get("command") == entry["command"], "command role or test")
+        require(type(facts.get("ordinal")) is int and facts["ordinal"] == pos, "unique command occurrence")
+        validate_attempt(entry, diagnostic=diagnostic)
+        identity = command_digest(facts)
+        require(identity not in seen, "duplicate invocation")
+        seen.add(identity)
+    return records
 
 
-def validate_case(record):
-    require(record.get("schema_version") == 3, "case generation")
-    records = record.get("commands")
-    validate_history(record)
-    roles = [entry["command"] for entry in records]
+def validate_attempt(entry, *, diagnostic=False, registered=True):
+    facts = entry["invocation"]
+    argv = facts["argv"]
+    require(type(argv) is list and argv and all(type(a) is str and "\0" not in a for a in argv), "argv")
+    cleanup = entry["cleanup"]
+    if cleanup.get("status") == "not_applicable":
+        require(diagnostic and cleanup.get("launch") in ("exec_failed", "not_started")
+                and cleanup.get("attempt") == command_digest(facts), "non-launch disposition")
+        return
+    receipt = replay(cleanup)
+    acquisition = receipt["retirement"]["events"][0][2]
+    require(acquisition[3] == command_digest(facts), "acquired invocation differs")
+    require(acquisition[1] == argv_digest(argv), "acquired argv differs")
+    require(not registered or acquisition[4], "command registration")
+    require(diagnostic or receipt["status"] == "confirmed", "unsettled command")
+
+
+def stage_plan(suite, run_id, stage):
+    plan = suite["producer"]
+    require(plan["run_id"] == suite["run_id"] == run_id and plan["stage"] == stage, "producer run or stage")
+    require(type(plan["attempt"]) is str and re.fullmatch("[0-9a-f]{32}", plan["attempt"]), "attempt identity")
+    for key in ("native_tools", "fixture_artifact_id"):
+        require(plan.get(key) == suite.get(key), "producer input " + key)
+    for key in ("root", "forge", "source", "cwd"):
+        path = Path(plan[key])
+        require(path.is_absolute() and ".." not in path.parts, "producer anchor")
+    if stage != "negative":
+        require(suite["schema_version"] == 2 and plan["selection"] == suite["selection"]
+                and suite["build_config"] == stage, "suite generation or selection")
+        require(type(plan["workers"]) is int and 1 <= plan["workers"] <= len(suite["cases"]), "worker count")
+    return plan
+
+
+def configuration(plan, config, tree, options):
+    return ["cmake", "-E", "env", "--unset=CMAKE_TOOLCHAIN_FILE", "cmake", "-S", plan["source"],
+            "-B", str(tree), "-DBUILD_TESTING=OFF", "-DFORGE_BUILD_CLI=OFF",
+            "-DCMAKE_BUILD_TYPE=" + config.capitalize(), *options]
+
+
+def build_command(tree, config, target, parallel):
+    args = ["cmake", "--build", str(tree), "--config", config.capitalize(), "--target", target]
+    return args + (["--parallel", "1"] if parallel else [])
+
+
+def check_graph(entry, graphs, tree):
+    facts = entry["invocation"]
+    require(facts["graph"] == tree, "wrong build graph")
+    if entry["command"] == "configure":
+        require(tree not in graphs and confirmed_cleanup(entry["cleanup"], 0), "configuration occurrence")
+        graphs[tree] = (facts["config"], command_digest(entry))
+    else:
+        require(tree in graphs and graphs[tree] == (facts["config"], facts["inputs"].get("configuration")),
+                "missing or foreign configuration authority")
+
+
+def execution_directory(actual, parent):
+    path = Path(actual)
+    require(path.parent == Path(parent) and re.fullmatch(r"tmp[a-z0-9_]{8}", path.name), "execution cwd")
+    return str(path)
+
+
+def expected(entry, role, argv, plan, name, config, variant=None, *, inputs=None, graph=None, cwd=None):
+    facts = entry["invocation"]
+    require(entry["command"] == facts["command"] == role, "required command " + role)
+    require(facts["fixture"] == name and facts["config"] == config and facts["variant"] == variant,
+            "case, configuration or variant")
+    require(facts["argv"] == list(map(str, argv)), "expected argv for " + role)
+    require(facts["cwd"] == (cwd or plan["cwd"]) and facts["graph"] == graph, "working directory or graph")
+    require(facts["inputs"] == (inputs or {}), "input binding for " + role)
+
+
+def worker_layout(plan, name, selected, definitions, worker):
+    config = plan["stage"]
+    root = Path(plan["root"])
+    if worker:
+        return str(worker.tree), worker.harnesses, worker.parallel is not None
+    ids = [m.case["id"] for m in selected]
+    n = plan["workers"]
+    index = ids.index(name) % n
+    tree = root / "cmake-workers" / str(index + 1) if plan["selection"] == "all" else root / name / "cmake-worker"
+    harnesses = {key: definitions[key, config]["harness"] for key in ids[index::n]
+                 if (key, config) in definitions and "blocked_reason" not in definitions[key, config]}
+    return str(tree), harnesses, n > 1
+
+
+def validate_case(record, plan, manifest, case, *, graphs=None, selected=None, definitions=None, worker=None):
+    name, config = manifest.case["id"], plan["stage"]
+    require(record.get("schema_version") == 4, "case generation")
+    require(record["producer"] == command_digest(plan) and record["run_id"] == plan["run_id"]
+            and record["fixture_id"] == name and record["build_config"] == config, "case producer identity")
+    records = validate_history(record, plan)
     if record.get("status") in ("blocked", "uncovered"):
-        require(not roles, "unexpected command")
+        require(not records and (not case or "blocked_reason" in case), "unexpected command")
         return
-    if record.get("status") not in ("passed", "behavioral_failure"):
-        return
-    require(roles[:3] == ["inspect", "analyze", "lift"], "analysis and lift commands")
-    cursor = 3
+    require(record.get("status") in ("passed", "behavioral_failure"), "incomplete case")
+    require(set(record["variants"]) == {"baseline", "o2"}, "variant inventory")
+    root, forge = Path(plan["root"]), plan["forge"]
+    work = root / name
+    image = work / manifest.case["binary"]
+    ir = work / "generated/lifted.ll"
+    harness = case["harness"]
+    pe = dict(pe=record["binary_sha256"])
+    if plan.get("native_tools"):
+        require(record["forge_sha256"] == plan["native_tools"]["forge"], "Forge input")
+    cursor = 0
+
+    def take(role):
+        nonlocal cursor
+        require(cursor < len(records) and records[cursor]["command"] == role, "required command " + role)
+        entry = records[cursor]
+        cursor += 1
+        return entry
+
+    expected(take("inspect"), "inspect", [forge, "inspect", image, "--format", "json"], plan, name, config, inputs=pe)
+    expected(take("analyze"), "analyze", [forge, "analyze", image, "--functions", "--format", "json"],
+             plan, name, config, inputs=pe)
+    args = [forge, "lift", image, "--rva", record["function_rva"], "--signature", case["signature"],
+            "--output", ir, "--diagnostics-format", "json"]
+    if harness in ("runtime_pairs", "workspace"):
+        args.append("--checked-memory" if case.get("checked_memory") else "--runtime")
+    expected(take("lift"), "lift", args, plan, name, config, inputs=pe)
+    tree, targets, parallel = worker_layout(plan, name, selected, definitions, worker)
+    if graphs is None:
+        graphs = {}
+        # A live worker can point back to a configuration it performed earlier.
+        # Independent publication and aggregate readers always start from an empty ledger.
+        if worker and worker.authority and not any(e["command"] == "configure" for e in records):
+            graphs[tree] = (config, worker.authority)
+    canonical = record["variants"]["baseline"]["canonical_ir_sha256"]
     for variant in ("baseline", "o2"):
-        if roles[cursor:cursor + 1] == ["configure"]:
-            cursor += 1
-        require(roles[cursor:cursor + 2] == ["build", "execute"], "native commands")
         row = record["variants"][variant]
-        require(records[cursor + 1]["cleanup"] == row["cleanup"] and
-                confirmed_cleanup(row["cleanup"], row["native_exit_code"]), "variant binding")
-        cursor += 2
-        if record["fixture_id"] == "workspace/checked":
-            require(roles[cursor:cursor + 4] == ["execute"] * 4, "workspace commands")
-            controls = row["workspace_controls"]
-            require(records[cursor]["cleanup"] == controls["controls"] and
-                    records[cursor + 1]["cleanup"] == controls["truncated"] and
-                    records[cursor + 2]["cleanup"] == controls["alignment"] and
-                    records[cursor + 3]["cleanup"] == controls["trap"]["cleanup"], "workspace binding")
-            for offset, code in enumerate((0, 2, 2, controls["trap"]["native_process_status"])):
-                require(confirmed_cleanup(records[cursor + offset]["cleanup"], code)
-                        and (offset != 3 or code < 0), "workspace exit")
-            cursor += 4
-    require(cursor == len(roles), "unexpected command")
+        require(row["variant"] == variant and row["canonical_ir_sha256"] == canonical
+                and all(row[k] == record[k] for k in ("fixture_id", "build_config", "binary_sha256", "run_id")),
+                "variant identity")
+        if tree not in graphs:
+            entry = take("configure")
+            entries = ";".join(k + ":" + v for k, v in targets.items())
+            options = ["-DFORGE_DIFFERENTIAL_CASES=" + entries, f"-DFORGE_DIFFERENTIAL_OUTPUT={root}"]
+            expected(entry, "configure", configuration(plan, config, tree, options), plan, name, config, variant,
+                     graph=tree)
+            check_graph(entry, graphs, tree)
+        entry = take("build")
+        check_graph(entry, graphs, tree)
+        target = "diff-" + name.replace("/", "-") + "-" + variant
+        expected(entry, "build", build_command(tree, config, target, parallel), plan, name, config, variant,
+                 graph=tree, inputs=dict(ir=canonical, configuration=graphs[tree][1]))
+        folder = work / variant
+        exe = folder / "native/bin" / ("differential_" + harness)
+        product = dict(executable=row["native_product_sha256"])
+        if harness == "workspace":
+            for spec in workspace_plan(folder, row):
+                role, args, parent, request, cleanup, code = spec
+                entry = take(role)
+                expected(entry, role, [exe, *args], plan, name, config, variant, inputs=dict(product, request=request),
+                         cwd=execution_directory(entry["invocation"]["cwd"], parent))
+                require(entry["cleanup"] == cleanup and confirmed_cleanup(cleanup, code), "workspace binding")
+        else:
+            entry = take("execute")
+            expected(entry, "execute", [exe, *manifest.case["args"]], plan, name, config, variant, inputs=product,
+                     cwd=execution_directory(entry["invocation"]["cwd"], folder))
+            require(entry["cleanup"] == row["cleanup"] and confirmed_cleanup(row["cleanup"], row["native_exit_code"]),
+                    "variant binding")
+    require(cursor == len(records), "unexpected command")
     for entry in records:
-        if entry["command"] != "execute":
+        if entry["command"] in ("inspect", "analyze", "lift", "configure", "build"):
             require(confirmed_cleanup(entry["cleanup"], 0), "compiler command did not succeed")
 
 
-def validate_startup(record):
-    require(record.get("schema_version") == 2, "startup generation")
-    validate_history(record)
-    commands = record["commands"]
-    require([entry["command"] for entry in commands] == ["lift", "helper", "helper", "helper", "execute"],
-            "startup commands")
-    require(all(confirmed_cleanup(c["cleanup"], 0) for c in commands[:-1]), "startup construction")
+def workspace_plan(folder, row):
+    import workspace
+    inputs = workspace.request(workspace.fixture_inputs())
+    source = folder / "workspace-input.bin"
+    rva = row["workspace_rva"]
+    controls = row["workspace_controls"]
+    for name in ("main", "controls", "truncated", "alignment", "trap"):
+        work = folder if name == "main" else folder / ("workspace-" + name)
+        rejected = name in ("truncated", "alignment")
+        path = work / "input.bin" if rejected else source
+        receipt = work / ("workspace-lifecycle.jsonl" if name == "main" else "lifecycle.jsonl")
+        args = [str(rva + (name == "alignment")), path, receipt]
+        if name in ("trap", "controls"):
+            args.append("--" + name)
+        code = 2 if rejected else 0
+        if name == "trap":
+            code = controls[name]["native_process_status"]
+            require(type(code) is int and code < 0, "workspace trap exit")
+        cleanup = row["cleanup"] if name == "main" else controls[name]
+        data = inputs[:-1] if name == "truncated" else inputs
+        yield "workspace-" + name, args, work, sha256(data).hexdigest(), cleanup["cleanup"] if name == "trap" else cleanup, code
+
+
+def validate_startup(record, plan, manifest, config, work, *, test=None, offset=0):
+    require(record.get("schema_version") == 3 and record["producer"] == plan, "startup generation or producer")
+    require(plan["stage"] == ("negative" if test else "startup") and
+            (test or Path(plan["root"]) == work), "startup producer location")
+    commands = validate_history(record, plan, test=test, offset=offset)
+    name = manifest.case["id"]
+    require(record["config"] == config and record["fixture_id"] == name and record["args"] == manifest.case["args"],
+            "startup fixture")
+    require(len(commands) == (5 if record["status"] == "passed" else 1), "startup commands")
+    stage = commands[0]["invocation"]
+    pe = Path(stage["argv"][2])
+    require(pe.name == manifest.case["binary"], "startup PE")
+    execution_directory(pe.parent, work)
+    exe = work / "translated"
+    expected(commands[0], "startup-translate",
+             [plan["forge"], "lift", pe, "--executable", "--output", exe, "--diagnostics-format", "json"],
+             plan, name, config, inputs=dict(pe=record["binary_sha256"]))
+    require(confirmed_cleanup(commands[0]["cleanup"], record["compiler_exit_code"]), "startup compiler status")
+    if record["status"] != "passed":
+        require(record["compiler_exit_code"] == 1 and record["failure_stage"] == "translation", "startup rejection")
+        return
+    require(record["compiler_exit_code"] == 0, "startup translation")
+    inputs = dict(executable=record["native_product_sha256"])
+    for entry, (role, tool, flag) in zip(commands[1:4], (("arch", "lipo", "-archs"), ("header", "otool", "-hv"),
+                                                        ("links", "otool", "-L")), strict=True):
+        expected(entry, "startup-" + role, ["/usr/bin/" + tool, flag, exe], plan, name, config, inputs=inputs)
+        require(confirmed_cleanup(entry["cleanup"], 0), "startup helper")
+    expected(commands[-1], "startup-execute", [exe, *manifest.case["args"]], plan, name, config, inputs=inputs,
+             cwd=execution_directory(commands[-1]["invocation"]["cwd"], work))
     require(commands[-1]["cleanup"] == record["cleanup"] and
             confirmed_cleanup(record["cleanup"], record["native_exit_code"]), "startup execution")
 
 
-def publication(root, run_id):
-    from manifests import unique_keys
-
-    def read(path):
-        return json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
-
-    suite = read(root / "suite.json")
-    require(suite["run_id"] == run_id and run_id, "stale suite")
-    if suite.get("stage") == "negative_tests":
-        require(suite["schema_version"] == 2, "negative generation")
-        for test in suite["tests"]:
-            validate_history(test)
-            require(test["commands"] or test.get("name") == "test_stale_reference", "negative history")
+def publication(root, run_id, stage):
+    import differential as diff
+    from build_guard import reject_nested, reject_unowned
+    reject_unowned(root)
+    reject_nested(root)
+    suite = diff.read_json(root / "suite.json")
+    require(run_id and suite["status"] == "passed", "incomplete publication")
+    plan = stage_plan(suite, run_id, stage)
+    require(Path(plan["root"]) == root.resolve(), "publication directory")
+    if stage == "negative":
+        import test_native_differential as negative
+        from negative_plan import validate_negative
+        validate_negative(suite, negative.mandatory_tests(), root)
         return
-    require(suite["schema_version"] == 1, "suite generation")
-    from manifests import FIXTURE_ID
-    for row in suite["cases"]:
-        require(FIXTURE_ID.fullmatch(row["fixture_id"]) and row["report"] == row["fixture_id"] + "/result.json",
-                "report location")
-    expected = {root / row["report"] for row in suite["cases"]}
-    require(len(expected) == len(suite["cases"]), "duplicate result")
-    require(expected == set(root.rglob("result.json")), "unindexed results")
-    for path in expected:
-        record = read(path)
-        require(record["run_id"] == run_id, "stale result")
-        validate_case(record)
+    catalog = diff.load_catalog()
+    definitions = diff.case_definitions(catalog, diff.SUITE / "cases.json")
+    names = [m.case["id"] for m in catalog]
+    require(plan["selection"] == "all" and [row["fixture_id"] for row in suite["cases"]] == names, "suite membership")
+    require(set(root.rglob("result.json")) == {root / name / "result.json" for name in names}, "unindexed results")
+    graphs = {}
+    for manifest, row in zip(catalog, suite["cases"], strict=True):
+        name = manifest.case["id"]
+        require(row["report"] == name + "/result.json", "report location")
+        work = root / name
+        record = diff.read_json(work / "result.json")
+        require(record["status"] == row["status"] and row["status"] in ("passed", "uncovered", "blocked"),
+                "case disposition")
+        case = definitions.get((name, stage))
+        validate_case(record, plan, manifest, case, graphs=graphs, selected=catalog, definitions=definitions)
+        if record["status"] == "passed":
+            from invocation import content
+            require(content(work / manifest.case["binary"]) == record["binary_sha256"], "snapshot identity")
+            validate_products(work, record, case)
+
+
+def validate_products(work, record, case):
+    from artifacts import file_sha256
+    import differential as diff
+    selected = diff.resolve_export(diff.read_json(work / "inspect.json"), diff.read_json(work / "analysis.json"),
+                                   case["export"])
+    require(record["function_rva"] == hex(selected.start), "lift RVA differs from inspection")
+    canonical = file_sha256(work / diff.CANONICAL_IR)
+    for variant, row in record["variants"].items():
+        product = work / variant / "native/bin" / ("differential_" + case["harness"])
+        require(row["canonical_ir_sha256"] == canonical, "canonical IR identity")
+        require(file_sha256(product) == row["native_product_sha256"], "native executable identity")
+        if case["harness"] == "workspace":
+            import workspace
+            workspace.validate_controls(work / variant, row["workspace_controls"])
 
 
 if __name__ == "__main__":
-    from pathlib import Path
     import sys
-
-    publication(Path(sys.argv[1]), sys.argv[2])
+    publication(Path(sys.argv[1]), sys.argv[2], sys.argv[3])

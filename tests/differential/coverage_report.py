@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 import differential as diff
-from retirement import validate_case, validate_history
+from retirement import stage_plan, validate_case, validate_products
 from artifacts import directory, file_sha256, read_file, reference
 from comparison import Observation, describe, differences
 from evidence import ARTIFACT_ID, SHA256, TOOL_NAMES
@@ -45,7 +45,7 @@ JOB_STAGES = {
 }
 DIFFERENTIAL_PRODUCERS = {"debug": "macos-sanitize", "release": "macos-dev", "negative": "macos-dev"}
 RUN_ID = re.compile(r"([1-9][0-9]*)-([1-9][0-9]*)-([0-9a-f]{40})")
-INVALID = (ValueError, OSError, KeyError, TypeError)
+INVALID = (ValueError, OSError, KeyError, TypeError, IndexError, AttributeError)
 QUALITY_PLATFORMS = {"macos": "Darwin", "linux": "Linux"}
 
 
@@ -121,7 +121,7 @@ def build_metadata(binaries, config):
 def suite_index(folder, config, run_id, expected, errors):
     reject_unowned(folder)
     suite = diff.read_json(directory(folder, "suite.json"))
-    require(field(suite, "schema_version", int) == 1 and suite["build_config"] == config
+    require(field(suite, "schema_version", int) == 2 and suite["build_config"] == config
             and suite["selection"] == "all" and suite["run_id"] == run_id,
             "expected a fresh, full differential suite for this configuration")
     index = {}
@@ -153,23 +153,12 @@ def check_stage_inputs(suite, producer):
 def inspect_negative(folder, run_id, producer):
     reject_unowned(folder)
     report = diff.read_json(directory(folder, "suite.json"))
-    require(field(report, "schema_version", int) == 2 and report.get("stage") == "negative_tests"
+    require(field(report, "schema_version", int) == 3 and report.get("stage") == "negative_tests"
             and report.get("run_id") == run_id, "invalid negative suite identity or evidence run ID")
     if producer is not None:
         check_stage_inputs(report, producer)
-    names = mandatory_tests()
-    records = field(report, "tests", list)
-    observed = {}
-    for record in records:
-        name = field(record, "name", str)
-        require(name not in observed, f"duplicate negative test {name}")
-        commands = field(record, "commands", list)
-        validate_history(record)
-        require(commands or name == "test_stale_reference", "negative test missing command history")
-        observed[name] = field(record, "status", str)
-    require(names and observed.keys() == set(names), "incomplete or unexpected negative test inventory")
-    require(report.get("status") == "passed" and all(status == "passed" for status in observed.values()),
-            "mandatory negative tests did not all pass")
+    from negative_plan import validate_negative
+    validate_negative(report, mandatory_tests(), folder)
     return report
 
 
@@ -226,15 +215,13 @@ def inspect_variant(folder, variant, evidence, identity, canonical_digest, wante
     return mismatch
 
 
-def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_forge):
+def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_forge, plan, manifest, reconstruction):
     name = row["fixture_id"]
-    require(field(record, "schema_version", int) == 3 and record["fixture_id"] == name
+    require(field(record, "schema_version", int) == 4 and record["fixture_id"] == name
             and record["build_config"] == row["config"] and record["run_id"] == run_id,
             "case identity or run ID mismatch")
     require((entry["status"], entry["scope"]) == (record["status"], record["scope"]),
             "suite and case disagree")
-    if record["status"] in ("passed", "behavioral_failure"):
-        validate_history(record)
     if record["status"] == "passed":
         require("cleanup" not in record, "successful case has contradictory command failure evidence")
     stages = field(record, "stages", dict)
@@ -248,7 +235,7 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
     require(record["binary_sha256"] == row["binary_sha256"] and record["reference"] == row["reference"]
             and stages["reference_validation"] == "passed", "PE or validated reference identity mismatch")
     if case is None or "blocked_reason" in case:
-        validate_case(record)
+        validate_case(record, plan, manifest, case, **reconstruction)
         expected = "blocked" if case else "uncovered"
         require(record["status"] == expected and record["scope"] is None and set(stages) == {"reference_validation"},
                 f"unexpected execution or classification for {name}")
@@ -299,7 +286,8 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
                                              fixture_id=name, config=row["config"], variant=variant))
     if errors:
         raise ValueError("\n".join(errors + failures))
-    validate_case(record)
+    validate_case(record, plan, manifest, case, **reconstruction)
+    validate_products(folder, record, case)
     if failures:
         row.update(status="failed", reason="\n".join(failures))
     else:
@@ -370,13 +358,15 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
             errors.append(f"{config} build: {error}")
             report["qualification_outcomes"].append(
                 evidence_problem(error, "build", "fixture_build", config=config))
-        suite, index = None, {}
+        suite, index, plan = None, {}, None
+        reconstruction = dict(graphs={}, selected=catalog, definitions=definitions)
         try:
             if producer is not None and not producer.run_id:
                 raise OwnerEvidenceError("required evidence producer identity is unavailable",
                                          "unavailable", "producer_identity")
             directory(output, config)
             suite, index = suite_index(folder, config, stage_run, names, errors)
+            plan = stage_plan(suite, stage_run, config)
             if producer is not None:
                 check_stage_inputs(suite, producer)
         except INVALID as error:
@@ -404,12 +394,12 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
                 row["reference_status"] = "validated"
                 summary["references_validated"] += 1
                 boundary = "case_validation"
-                if name not in index:
+                if name not in index or plan is None:
                     raise OwnerEvidenceError("missing full-suite evidence", "unavailable", boundary)
                 work = directory(output, config + "/" + name)
                 record = diff.read_json(directory(work, "result.json"))
                 inspect_result(row, case, record, index[name], work, wanted, stage_run,
-                               producer.native_tools.get("forge", "") if producer else None)
+                               producer.native_tools.get("forge", "") if producer else None, plan, manifest, reconstruction)
             except INVALID as error:
                 row["reason"] = str(error)
                 if not row["qualification_outcomes"]:

@@ -60,11 +60,10 @@ class CoverageTests(ArtifactSetup):
                 run_id=self.run_id, revision=self.revision, commands=dict.fromkeys(units, 1), variants={},
                 phases={"whole": {unit: {"exit": 0} for unit in units}, "changed": {}}))
         self.negative_suite = self.negative / "suite.json"
-        diff.write_json(self.negative_suite, dict(schema_version=2, stage="negative_tests", status="passed",
-                        run_id=self.run_id, fixture_artifact_id=self.fixture_artifact,
-                        native_tools=native_tools(self.forge),
-                        tests=[dict(name=name, status="passed", commands=[dict(command="lift", cleanup=receipt())],
-                                    commands_sha256=command_digest([dict(command="lift", cleanup=receipt())])) for name in mandatory_tests()]))
+        from retirement_fixture import negative_suite
+        negative = negative_suite(self.negative, self.forge, self.run_id, self.fixture_artifact)
+        self.enterContext(patch.object(coverage, "mandatory_tests", return_value=[t["name"] for t in negative["tests"]]))
+        diff.write_json(self.negative_suite, negative)
         self.baseline = self.suite / "coverage-baseline.json"
         self.required = [dict(id=self.case["fixture_id"], config=c, target=diff.TARGET) for c in diff.CONFIGS]
         diff.write_json(self.baseline, dict(schema_version=1, required_cases=self.required))
@@ -779,8 +778,9 @@ class CoverageTests(ArtifactSetup):
                 with self.subTest(variant=variant, name=name):
                     if name == "exit_code":
                         observed = copy.deepcopy(record)
-                        observed["variants"][variant].update(native_exit_code=7, cleanup=receipt(7))
-                        observed["commands"][-3 if variant == "baseline" else -1]["cleanup"] = receipt(7)
+                        command = observed["commands"][-3 if variant == "baseline" else -1]
+                        command["cleanup"] = receipt(7, facts=command["invocation"])
+                        observed["variants"][variant].update(native_exit_code=7, cleanup=command["cleanup"])
                         observed["commands_sha256"] = command_digest(observed["commands"])
                         diff.write_json(folder / "result.json", observed)
                     else:

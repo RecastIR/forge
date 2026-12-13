@@ -321,8 +321,9 @@ class CallerTables:
             for pointer in [forward_target, *sorted(self.pointer_cells)]:
                 proof = ["--forward-target", *map(hex, pointer)] if pointer else []
                 from native import capture
+                from invocation import content
                 result = capture([recovery_contract(forge), "--check-dispatch-spans", self.image,
-                                         *args, *proof, *slot_args], text=True, timeout=30)
+                                         *args, *proof, *slot_args], role="dispatch", inputs=dict(pe=content(self.image)), text=True, timeout=30)
                 if result.returncode:
                     raise ValueError(f"unstable caller dispatch: {result.stderr.strip()}")
         except (OSError, subprocess.SubprocessError) as error:

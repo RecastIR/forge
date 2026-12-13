@@ -14,6 +14,7 @@ import threading
 import time
 
 from comparison import Observation
+from invocation import Attempt, History, content, context, digest, scope
 from manifests import SUITE
 
 sys.path.insert(0, str(SUITE / "reference"))
@@ -86,7 +87,7 @@ current_commands = ContextVar("differential_commands", default=None)
 @contextmanager
 def commands():
     parent = current_commands.get()
-    records = []
+    records = History(parent)
     token = current_commands.set(records)
     try:
         yield records
@@ -94,16 +95,6 @@ def commands():
         current_commands.reset(token)
         if parent is not None:
             parent.extend(records)
-
-
-def command_role(args):
-    if len(args) > 1 and args[1] in ("inspect", "analyze", "lift"):
-        return args[1]
-    if len(args) > 1 and Path(args[0]).name == "cmake" and args[1] in ("--build", "-E"):
-        return "build" if args[1] == "--build" else "configure"
-    if Path(args[0]).name in ("cmake", "otool", "lipo", "llvm-objdump"):
-        return "helper"
-    return "execute"
 
 
 def unsettled():
@@ -254,6 +245,9 @@ def invocation(root, *, borrow=False, fresh=False):
 
 @contextmanager
 def supervised(args, **options):
+    records = current_commands.get()
+    args = tuple(args)
+    attempt = Attempt.plan(args, options.get("cwd"), records)
     worker = current_worker.get()
     stop = current_stop.get() or (worker.stop if worker is not None else None)
     process = primary = None
@@ -274,11 +268,16 @@ def supervised(args, **options):
             options["env"] = dict(os.environ, TMPDIR=str(stop.reservation.root))
     with deferred_stops(request):
         try:
-            process = ProcessOwner(args, registry=stop, **options)
+            process = ProcessOwner(args, registry=stop, attempt=attempt, **options)
         except BaseException as error:
             error.launch_failed = True
             if not hasattr(error, "cleanup"):
                 error.cleanup = {"status": "not_applicable"}
+            if records is not None:
+                if error.cleanup.get("status") == "not_applicable":
+                    error.cleanup.setdefault("launch", "not_started")
+                    error.cleanup["attempt"] = attempt.identity
+                records.append(attempt.entry(error.cleanup))
             if stop is not None and not isinstance(error, (KeyboardInterrupt, OSError)):
                 stop.refuse()
             raise
@@ -303,9 +302,8 @@ def supervised(args, **options):
             try:
                 cleanup = process.close(reason)
                 replay(cleanup)
-                records = current_commands.get()
                 if records is not None:
-                    records.append(dict(command=command_role(args), cleanup=cleanup))
+                    records.append(attempt.entry(cleanup))
             except BaseException:
                 if stop is not None:
                     stop.refuse()
@@ -382,10 +380,11 @@ def temporary_file():
         return tempfile.TemporaryFile(dir=root)
 
 
-def capture(args, *, timeout=None, text=False):
+def capture(args, *, timeout=None, text=False, role="helper", inputs=None):
     """Helper invocation with the caller’s existing deadline. Read file-backed output only after settlement."""
     with temporary_file() as output, temporary_file() as errors:
-        status = command_status(args, output, errors, timeout=timeout)
+        with scope(operation=role, inputs=inputs or {}):
+            status = command_status(args, output, errors, timeout=timeout)
         output.seek(0)
         errors.seek(0)
         stdout, stderr = output.read(), errors.read()
@@ -438,7 +437,8 @@ def phase(name, args, log, timings=None, *, objects_ready=None, timeout=COMMAND_
         print(f"\n--- {name} ---", file=stream)
     started = time.monotonic()
     try:
-        command(args, log, timeout=timeout)
+        with scope(operation={"configuration": "configure", "native build": "build"}[name]):
+            command(args, log, timeout=timeout)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         failed = name
         if objects_ready is not None:
@@ -463,7 +463,7 @@ def file_identity(path):
 
 
 def clear_products(work, products, ir):
-    with admission(work):
+    with admission(work, *(work / path for path in products)):
         _clear_products(work, products, ir)
 
 
@@ -489,6 +489,13 @@ def shared_sources():
     return inputs
 
 
+def configuration_authority():
+    records = current_commands.get()
+    if records and records[-1]["command"] == "configure":
+        return digest(records[-1])
+    return None
+
+
 class SuiteBuild:
     """One fresh CMake project for a worker's disjoint fixture and variant targets."""
     def __init__(self, tree, config, folder, cases, stop, timings, *, parallel=None, configuration_log=None):
@@ -501,6 +508,7 @@ class SuiteBuild:
         self.stop = stop
         self.timings = timings
         self.configured = False
+        self.authority = None
         self.error = None
         self.identities = {}
 
@@ -519,7 +527,9 @@ class SuiteBuild:
                 self.configuration_log.parent.mkdir(parents=True, exist_ok=True)
                 entries = ";".join(f"{name}:{contract}" for name, contract in self.harnesses.items())
                 args = [f"-DFORGE_DIFFERENTIAL_CASES={entries}", f"-DFORGE_DIFFERENTIAL_OUTPUT={self.folder}"]
-                phase("configuration", configure(self.tree, self.config, args), self.configuration_log, self.timings)
+                with scope(graph=str(self.tree), config=self.config):
+                    phase("configuration", configure(self.tree, self.config, args), self.configuration_log, self.timings)
+                self.authority = configuration_authority()
                 inputs = shared_sources()
                 inventory = self.tree / "tests" / f"native-inputs-{self.config.capitalize()}.txt"
                 inputs.extend(Path(line) for line in inventory.read_text().splitlines() if line)
@@ -547,8 +557,10 @@ class SuiteBuild:
         target = "-".join(("diff", *case_id.parts, variant))
         pending = [path for path, old in self.identities.items() if old is None and path.is_relative_to(self.tree)]
         try:
-            return build_targets(self.tree, target, ir, harness, work, config, variant,
-                                 self.timings, self.parallel, log_path)
+            with scope(graph=str(self.tree), config=config, variant=variant,
+                       inputs=dict(configuration=self.authority, ir=content(ir))):
+                return build_targets(self.tree, target, ir, harness, work, config, variant,
+                                     self.timings, self.parallel, log_path)
         finally:
             # A failed link can still have built valid shared prerequisites.
             # Before that boundary, let CMake regenerate any partial product.
@@ -593,7 +605,8 @@ class HarnessProjects:
         with admission(source, work, work / "compilation.log"):
             source.parent.mkdir(parents=True, exist_ok=True)
         scratch = slot / variant
-        scratch.mkdir(exist_ok=True)
+        with admission(scratch):
+            scratch.mkdir(exist_ok=True)
         executable = Path("native/bin") / ("differential_" + harness)
         intermediates = [Path("native/tests/lifted.o")]
         if variant == "o2":
@@ -609,7 +622,8 @@ class HarnessProjects:
             with admission(source):
                 shutil.copyfile(ir, source)
             try:
-                project.build(source, harness, scratch, config, variant, evidence=work)
+                with scope(variant=variant, config=config):
+                    project.build(source, harness, scratch, config, variant, evidence=work)
             except (OSError, ValueError) as error:
                 if unsettled():
                     raise
@@ -617,8 +631,8 @@ class HarnessProjects:
                     product = scratch / relative
                     if product.is_file() and not product.is_symlink():
                         try:
-                            (work / relative).parent.mkdir(parents=True, exist_ok=True)
                             with admission(product, work / relative):
+                                (work / relative).parent.mkdir(parents=True, exist_ok=True)
                                 product.replace(work / relative)
                         except OSError as transfer:
                             with (work / "compilation.log").open("a") as log:
@@ -649,8 +663,10 @@ def build(ir, harness, work, config, variant):
     tree = work / "native"
     args = [f"-DFORGE_DIFFERENTIAL_IR={ir}", f"-DFORGE_DIFFERENTIAL_VARIANT={variant}",
             f"-DFORGE_DIFFERENTIAL_HARNESS={harness}"]
-    phase("configuration", configure(tree, config, args), work / "compilation.log")
-    return build_targets(tree, "differential_" + harness, ir, harness, work, config, variant)
+    with scope(graph=str(tree), config=config, variant=variant):
+        phase("configuration", configure(tree, config, args), work / "compilation.log")
+        with scope(inputs=dict(configuration=configuration_authority(), ir=content(ir))):
+            return build_targets(tree, "differential_" + harness, ir, harness, work, config, variant)
 
 
 def build_targets(tree, target, ir, harness, work, config, variant, timings=None, parallel=None, log=None):
@@ -687,7 +703,11 @@ def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_L
     streams = {"stdout": bytearray(), "stderr": bytearray()}
     primary = process = None
     try:
-        with scratch(work) as cwd, supervised(
+        role = context.get().get("operation", "execute")
+        inputs = dict(executable=content(executable)) if context.get().get("producer") else {}
+        if role.startswith("workspace-"):
+            inputs["request"] = content(args[1])
+        with scope(operation=role, inputs=inputs), scratch(work) as cwd, supervised(
                 [executable, *args], cwd=cwd, stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 env=dict(LC_ALL="C", TZ="UTC", HOME=cwd, TMPDIR=cwd, PATH="/usr/bin:/bin")) as process:

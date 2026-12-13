@@ -16,6 +16,7 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import reference
 from run import BINARIES, BUILD, REFERENCES, snapshot
 import native
+from invocation import content, context, producer, scope
 from retirement import command_digest, validate_startup
 
 
@@ -52,29 +53,41 @@ def compiler_diagnostic(raw, status, pe, output):
 def verify_executable(path):
     if path.is_symlink() or not path.is_file() or not os.access(path, os.X_OK):
         raise ValueError("Forge did not publish a regular executable file")
-    archs = native.checked_output(["/usr/bin/lipo", "-archs", path], text=True).strip()
-    header = native.checked_output(["/usr/bin/otool", "-hv", path], text=True)
+    archs = native.checked_output(["/usr/bin/lipo", "-archs", path], text=True, role="startup-arch", inputs=dict(executable=content(path))).strip()
+    header = native.checked_output(["/usr/bin/otool", "-hv", path], text=True, role="startup-header", inputs=dict(executable=content(path)))
     if archs != "arm64" or not re.search(r"^MH_MAGIC_64\s+ARM64\s+[^\n]*\bEXECUTE\b", header, re.MULTILINE):
         raise ValueError(f"expected a standalone ARM64 Mach-O executable, found {archs!r}")
-    links = native.checked_output(["/usr/bin/otool", "-L", path], text=True).splitlines()[1:]
+    links = native.checked_output(["/usr/bin/otool", "-L", path], text=True, role="startup-links", inputs=dict(executable=content(path))).splitlines()[1:]
     if any(re.search(r"wine|rosetta|libforge", dep, re.IGNORECASE) for dep in links):
         raise ValueError(f"unexpected standalone executable dependencies: {links}")
 
 
 def run_case(forge, manifest, config, work):
-    with native.commands() as records:
-        result = observe_case(forge, manifest, config, work, records)
-        result["commands_sha256"] = command_digest(records)
+    plan = context.get().get("producer") or producer("startup", work, forge)
+    with native.commands() as records, scope(producer=plan, fixture=manifest.case["id"], config=config):
+        try:
+            result = observe_case(forge, manifest, config, work, records)
+        except KeyboardInterrupt as error:
+            persist(work, error.startup_report, plan)
+            raise
+        persist(work, result, plan)
         if result.get("status") == "passed":
-            validate_startup(result)
+            validate_startup(result, plan, manifest, config, work)
         return result
+
+
+def persist(work, report, plan):
+    report.update(producer=plan, commands_sha256=command_digest(report["commands"]))
+    path = work / "result.json"
+    with native.admission(path, diagnostic=True):
+        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 def observe_case(forge, manifest, config, work, records):
     case = manifest.case
     stages = dict.fromkeys(("reference", "recovery", "translation", "native_build", "publication",
                             "artifact", "execution", "comparison"), "not_run")
-    report = dict(schema_version=2, commands=records, fixture_id=case["id"], config=config, args=case["args"], stages=stages)
+    report = dict(schema_version=3, commands=records, fixture_id=case["id"], config=config, args=case["args"], stages=stages)
     stage = "reference"
     try:
         with native.scratch(work) as staging:
@@ -89,7 +102,8 @@ def observe_case(forge, manifest, config, work, records):
                 raise ValueError("expected a fresh executable output path")
             log = work / "compiler.stderr"
             stages.update(recovery="unknown", translation="unknown", native_build="unknown", publication="unknown")
-            with (work / "compiler.stdout").open("wb") as stdout, log.open("wb") as stderr:
+            with (work / "compiler.stdout").open("wb") as stdout, log.open("wb") as stderr, \
+                    scope(operation="startup-translate", inputs=dict(pe=digest)):
                 status = native.command_status([forge, "lift", pe, "--executable", "--output", executable,
                                                 "--diagnostics-format", "json"], stdout, stderr)
             report["compiler_exit_code"] = status
@@ -116,12 +130,14 @@ def observe_case(forge, manifest, config, work, records):
             stages.update(translation="passed", native_build="passed", publication="passed")
 
         stage = "artifact"
+        report["native_product_sha256"] = content(executable)
         verify_executable(executable)
         stages[stage] = "passed"
 
         stage = "execution"
         retirement = {}
-        actual = native.execute(executable, case["args"], work, require_zero=False, retirement=retirement)
+        with scope(operation="startup-execute"):
+            actual = native.execute(executable, case["args"], work, require_zero=False, retirement=retirement)
         native.require_execution(retirement, actual.exit_code)
         report.update(native_exit_code=actual.exit_code, execution_outcome="completed", cleanup=retirement)
         stages[stage] = "passed"
@@ -137,9 +153,8 @@ def observe_case(forge, manifest, config, work, records):
         stages[stage] = "failed"
         report.update(status="failed", failure_stage=stage, diagnostic=str(error))
         if isinstance(error, KeyboardInterrupt):
-            (work / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            error.startup_report = report
             raise
-    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
 
@@ -172,7 +187,8 @@ def run_selected(args, cases, output):
                 return 1
             label = f"{config}/{manifest.case['id']}"
             work = folder / label
-            work.mkdir(parents=True)
+            with native.admission(work):
+                work.mkdir(parents=True)
             report = run_case(args.forge.resolve(), manifest, config, work)
             if report["status"] == "passed":
                 print(f"PASS {label}", flush=True)

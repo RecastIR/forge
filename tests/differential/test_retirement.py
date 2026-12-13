@@ -413,44 +413,65 @@ class WorkerBoundary(unittest.TestCase):
         self.assertEqual(opened(), before)
 
     def test_publication_requires_history_and_generation(self):
-        commands = [dict(command=role, cleanup=receipt(pid=i + 10)) for i, role in enumerate(
-            ("lift", "helper", "helper", "helper", "execute"))]
-        startup = dict(schema_version=2, commands=commands, commands_sha256=retirement.command_digest(commands),
-                       native_exit_code=0, cleanup=commands[-1]["cleanup"])
-        retirement.validate_startup(startup)
-        with self.assertRaises(ValueError):
-            retirement.validate_startup(dict(startup, schema_version=1))
+        from invocation import History, producer, scope
+        from retirement_fixture import emit
+        plan = producer("startup", self.root, self.root / "forge")
+        manifest = SimpleNamespace(case=dict(id="unit/x", binary="x.exe", args=[]))
+        records = History(None)
+        exe = self.root / "translated"
+        with scope(producer=plan, fixture="unit/x", config="debug"):
+            emit(records, "startup-translate", [plan["forge"], "lift", self.root / "tmp12345678/x.exe",
+                 "--executable", "--output", exe, "--diagnostics-format", "json"], inputs=dict(pe="a"*64))
+            for role, tool, option in (("arch", "lipo", "-archs"), ("header", "otool", "-hv"),
+                                       ("links", "otool", "-L")):
+                emit(records, "startup-" + role, ["/usr/bin/" + tool, option, exe], inputs=dict(executable="b"*64))
+            cleanup = emit(records, "startup-execute", [exe], inputs=dict(executable="b"*64),
+                           cwd=self.root / "tmp00000000")
+        startup = dict(schema_version=3, producer=plan, fixture_id="unit/x", args=[], config="debug",
+                       binary_sha256="a"*64, native_product_sha256="b"*64, status="passed", compiler_exit_code=0,
+                       commands=records, commands_sha256=retirement.command_digest(records),
+                       native_exit_code=0, cleanup=cleanup)
+        args = plan, manifest, "debug", self.root
+        retirement.validate_startup(startup, *args)
+        switched = deepcopy(startup)
+        switched["commands"][1]["cleanup"] = switched["commands"][2]["cleanup"]
+        switched["commands_sha256"] = retirement.command_digest(switched["commands"])
+        with self.assertRaisesRegex(ValueError, "acquired invocation differs"):
+            retirement.validate_startup(switched, *args)
+        for version in (1, 2):
+            with self.assertRaises(ValueError):
+                retirement.validate_startup(dict(startup, schema_version=version), *args)
         case = self.root / "unit/x"
         case.mkdir(parents=True)
-        suite = dict(schema_version=1, run_id="fresh", cases=[dict(fixture_id="unit/x", report="unit/x/result.json")])
+        plan.update(stage="debug", selection="all", workers=1, run_id="fresh")
+        suite = dict(schema_version=2, run_id="fresh", producer=plan, build_config="debug", selection="all",
+                     status="passed", cases=[dict(fixture_id="unit/x", report="unit/x/result.json", status="uncovered")])
         diff.write_json(self.root / "suite.json", suite)
-        row = dict(schema_version=3, run_id="fresh", status="blocked", commands=[],
-                   commands_sha256=retirement.command_digest([]))
+        row = dict(schema_version=4, run_id="fresh", status="uncovered", commands=[], fixture_id="unit/x",
+                   producer=retirement.command_digest(plan), build_config="debug", commands_sha256=retirement.command_digest([]))
         diff.write_json(case / "result.json", row)
-        retirement.publication(self.root, "fresh")
-        for altered in (dict(row, schema_version=2), dict(row, commands=commands), dict(row, run_id="stale")):
-            diff.write_json(case / "result.json", altered)
-            with self.assertRaises(ValueError):
-                retirement.publication(self.root, "fresh")
+        with patch.object(diff, "load_catalog", return_value=[manifest]), patch.object(diff, "case_definitions", return_value={}):
+            retirement.publication(self.root, "fresh", "debug")
+            for altered in (dict(row, schema_version=3), dict(row, commands=records), dict(row, run_id="stale")):
+                diff.write_json(case / "result.json", altered)
+                with self.assertRaises(ValueError):
+                    retirement.publication(self.root, "fresh", "debug")
 
     def test_generation_and_history(self):
-        commands = [dict(command=role, cleanup=receipt(pid=i + 10)) for i, role in enumerate(
-            ("inspect", "analyze", "lift", "configure", "build", "execute", "build", "execute"))]
-        variants = {v: dict(native_exit_code=0, cleanup=commands[i]["cleanup"]) for v, i in zip(diff.VARIANTS, (5, 7))}
-        record = dict(schema_version=3, status="passed", fixture_id="unit/x", commands=commands,
-                      commands_sha256=retirement.command_digest(commands), variants=variants)
-        retirement.validate_case(record)
-        for key, value in (("schema_version", 2), ("commands", commands[:3] + commands[4:]), ("commands", [])):
+        from retirement_fixture import ordinary
+        record, args = ordinary(self.root)
+        retirement.validate_case(record, **args)
+        for key, value in (("schema_version", 3), ("commands", record["commands"][1:]), ("commands", [])):
             with self.assertRaises(ValueError):
-                retirement.validate_case(dict(record, **{key: value}))
+                retirement.validate_case(dict(record, **{key: value}), **args)
         bad = deepcopy(record)
         bad["commands"][1]["cleanup"]["retirement"]["events"][0][2][-1] = False
         bad["commands_sha256"] = retirement.command_digest(bad["commands"])
         with self.assertRaisesRegex(ValueError, "registration"):
-            retirement.validate_case(bad)
+            retirement.validate_case(bad, **args)
 
     def test_no_comparison(self):
-        with native.invocation(self.root) as stop, patch.object(native, "build", return_value=(None, Path(__file__))), \
+        with native.invocation(self.root) as stop, patch.object(native, "build", return_value=(Path(__file__), Path(__file__))), \
                 patch.object(native, "execute", return_value=diff.native.Observation(0, b"", b"")), \
                 patch.object(diff, "native_differences") as compare:
             from collections import Counter
