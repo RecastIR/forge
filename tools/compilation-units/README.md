@@ -34,17 +34,18 @@ classification. Only native macOS ARM64 execution can qualify the mechanism
 obligations. Exit 0 from offline replay requires the full native inventory;
 valid unqualified evidence exits 2, while contradictions/errors exit 1.
 
-[BUILD.1-V.1](../../docs/research/compilation-units/retirement/README.md)
-proposes `forge-build1-native-mechanism-v4` and `forge-build1-runner-build-v2`
-for independent review. Each command owns its session through non-consuming
-exit observation, group settlement, one final reap and an absence check.
-Cancellation cannot signal or reap independently. An extra writer, uncertain
-retirement or unstable output defeats acceptance. Keep the failed directory
-and stop the campaign if retirement is unconfirmed.
+[BUILD.1-V.1a](../../docs/research/compilation-units/retirement-f1/README.md)
+couples `forge-build1-native-mechanism-v5` capture and preparation receipts
+to `forge-build1-runner-build-v3`. One owner reserves the child through
+group settlement, seals signaling before its single consuming wait and
+checks absence. The first terminal status remains authoritative even when
+observed during cleanup. Conflict, disappearance, unexpected descendants
+and uncertain retirement all defeat command acceptance. On unconfirmed
+retirement keep the partial files and stop the campaign.
 
-Use ordinary SIGCHLD handling, exclusive child wait authority and helpers
-that stay in the new group. The Darwin ARM64 observer relies on the tested
-kernel ABI. Linux controls need a complete local procfs view. Historical
-v1–v3 records remain pinned, unqualified evidence. See the
-[offline review steps](../../docs/research/compilation-units/retirement/reproduction.md)
-for the new retirement corpus. Native mechanism qualification remains open.
+Use ordinary SIGCHLD handling, exclusive wait authority and helpers that
+stay in the new group. Darwin ARM64 depends on the tested kernel ABI.
+Linux controls require a complete local procfs view. Published historical
+v1–v4 evidence is pinned and read-only. See the [offline review steps](../../docs/research/compilation-units/retirement-f1/reproduction.md).
+The correction awaits independent acceptance and native mechanisms remain
+unqualified.

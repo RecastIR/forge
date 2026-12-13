@@ -1,6 +1,6 @@
 # BUILD.1: LLVM mechanism feasibility and retained obligations
 
-**BUILD.1-V remains incomplete.** The [BUILD.1-V.1 retirement correction](retirement/README.md)
+**BUILD.1-V remains incomplete.** The [BUILD.1-V.1a correction](retirement-f1/README.md)
 is available for independent review. Local macOS ARM64 retirement controls
 passed. The new source-bound preflight deliberately left LLVM unselected.
 The original [queued observation](evidence/build1v/native-attempt-1.json)
@@ -217,8 +217,10 @@ execution.
 ### Capture limitations retained for native qualification
 
 The [command owner](retirement/README.md) reserves the leader through
-destructive cleanup and pre-reap settlement. The independent v4 verifier
-requires a matching reap and final non-destructive absence observation.
+destructive cleanup and pre-reap settlement. The [v5 verifier](retirement-f1/README.md#corrected-contract)
+binds the first terminal observation through intermediate settlement and
+the final reap. It requires non-destructive confirmation of absence and
+a matching v3 producer manifest for qualification.
 The process-group observer conservatively fails on a remaining or uninspectable
 group. Sending a stop signal is not proof of completed drainage. It does not
 provide a process census, detect descendants that deliberately leave their
