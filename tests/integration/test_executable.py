@@ -4106,6 +4106,36 @@ class Console(Workspace):
 
 
 class Native(Workspace):
+    def test_legacy_stricmp(self):
+        import stricmp_fixture
+        pe = stricmp_fixture.assemble(self.dir, READOBJ)
+        ctx = self.compile(pe)["context"]
+        self.assertTrue(ctx["recovery_complete"])
+        self.assertFalse(ctx["unresolved_calls"])
+        self.assertIn({"dll": "msvcrt.dll", "name": "_stricmp"}, ctx["execution_imports"])
+        data, symbols = bounded_fixture(pe)
+        layout = Layout(data)
+        slot = layout.imported_slots()["msvcrt.dll", "_stricmp"]
+        direct = symbols["direct_site"]
+        offset = layout.file_offset(direct)
+        self.assertEqual(data[offset:offset+6], b"\xff\x15" + struct.pack("<i", slot - direct - 6))
+        site = symbols["register_site"]
+        offset = layout.file_offset(site)
+        self.assertEqual(data[offset-12:offset+2], b"\x48\x8b\x05" + struct.pack("<i", slot - site + 5)
+                         + bytes.fromhex("4889442438 ffd0"))
+        child = self.program()
+        self.assertEqual((child.returncode, child.stdout, child.stderr), (42, b"", b""))
+
+        preferred = struct.unpack_from("<Q", data, layout.opt + 24)[0]
+        for base in (preferred, preferred + 0x3210000):
+            for source, binary in stricmp_fixture.variants(self.dir, pe, base, CONTRACT, OPT, LLC, LINK):
+                with self.subTest(base=hex(base), variant=source.name):
+                    self.output = binary
+                    child = self.program()
+                    self.assertEqual((child.returncode, child.stdout, child.stderr), (42, b"", b""))
+                    print(f"stricmp {base:#x} {source.name} exit {child.returncode}")
+
+
     def test_immutable_specialized_targets_execute(self):
         cases = [(pe, 42) for _, _, pe in stable_target_images()]
         cases += [(image("stable-thunk_call"), 42), (image("stable-thunk_tail"), 0),

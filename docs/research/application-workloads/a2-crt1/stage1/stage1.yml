@@ -1,0 +1,91 @@
+name: A2.CRT.1 legacy MSVCRT Stage 1
+
+on:
+  push:
+    branches: [research/a2-crt1-windows-775e55f-stage1]
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    if: >-
+      github.repository == 'RecastIR/forge' &&
+      github.event.before == '775e55f045275cccb29f6f31fabe07a6dc544c97' &&
+      github.run_attempt == '1'
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Verify the parent, materialize reviewed bytes and observe once
+        shell: python
+        run: |
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import subprocess
+          import sys
+
+          source = "775e55f045275cccb29f6f31fabe07a6dc544c97"
+          tree = "e5e9fb0a6be1d6944297ec61df99355d35418726"
+          probe = "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27"
+          ledger = "docs/research/application-workloads/a2-crt1/evidence/SHA256SUMS"
+          ledger_sha = "3f724191fba37138f36630489d9aac1e7bb6a6c87feb540174dfe32d999c3693"
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          def revision(ref):
+              return git("rev-parse", ref).decode().strip()
+
+          def materialize(ref, name, expected):
+              data = git("cat-file", "blob", ref + ":" + name)
+              if sha256(data).hexdigest() != expected:
+                  raise ValueError("unexpected bytes for " + name)
+              target = Path("reviewed") / name
+              target.parent.mkdir(exist_ok=True, parents=True)
+              with target.open("xb") as dest:
+                  dest.write(data)
+              return data
+
+          evidence = Path("evidence").resolve()
+          evidence.mkdir()
+          head = revision("HEAD")
+          version = sys.getwindowsversion()
+          meta = dict(source=revision("HEAD^"), tree=revision("HEAD^^{tree}"), head=head,
+                      launch_tree=revision("HEAD^{tree}"), probe=probe, ledger=ledger_sha,
+                      build=version.build, product_type=version.product_type, cpu=platform.machine(),
+                      python=sys.version, runner={k: os.environ[k] for k in
+                          ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_REF", "GITHUB_SHA",
+                           "GITHUB_REPOSITORY", "RUNNER_OS", "RUNNER_ARCH", "ImageOS", "ImageVersion")})
+          (evidence / "launch.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+          if (head != os.environ["GITHUB_SHA"] or meta["source"] != source or meta["tree"] != tree
+                  or os.environ["GITHUB_RUN_ATTEMPT"] != "1" or version.build != 20348
+                  or version.product_type != 3 or meta["cpu"].lower() != "amd64"
+                  or sys.version_info[:2] != (3, 12) or sys.maxsize <= 2**32):
+              raise ValueError("unapproved runner or revision")
+
+          # Use Git blobs so Windows autocrlf cannot alter any reviewed byte.
+          for line in materialize(source, ledger, ledger_sha).decode().splitlines():
+              digest, path = line.split("  ")
+              materialize(source, path, digest)
+          materialize(head, "input/probe.exe", probe)
+          subprocess.run([sys.executable, "-B", "tests/differential/reference/stricmp/capture.py",
+                          "input/probe.exe", str(evidence / "output")], cwd="reviewed", check=True)
+      - name: Preserve raw streams and receipts even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: a2-crt1-windows-775e55f
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

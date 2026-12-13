@@ -145,6 +145,65 @@ namespace {
         REQUIRE(active.leave() == FORGE_RT_OK);
     }
 
+    constexpr bool returningEffectContracts() {
+        using namespace forge::win64;
+        constexpr auto readOnly = withReturningEffects(crtStrcmp, ReturningEffects::ReadOnlyInputs);
+        static_assert(readOnly.error().empty() && crtStricmp.error().empty());
+        static_assert(crtStrcmp.returningEffects == ReturningEffects::Unknown);
+        static_assert(services[43].nativeSymbol == crtStricmp.nativeSymbol);
+
+        for (const auto &service : services) {
+            const auto expected = service.nativeSymbol == crtStricmp.nativeSymbol
+                                      ? ReturningEffects::ReadOnlyInputsExceptErrno
+                                      : ReturningEffects::Unknown;
+            if (service.returningEffects != expected) {
+                return false;
+            }
+        }
+
+        constexpr auto rejected = [](ServiceBinding binding, auto member, auto replacement) {
+            binding.*member = replacement;
+            return !binding.error().empty();
+        };
+
+        for (const auto &service : {readOnly, crtStricmp}) {
+            if (!rejected(service, &ServiceBinding::returningEffects,
+                          static_cast<ReturningEffects>(255)) ||
+                !rejected(service, &ServiceBinding::convention, Convention::Variadic) ||
+                !rejected(service, &ServiceBinding::control, Control::Terminates) ||
+                !rejected(service, &ServiceBinding::callback, Callback::Registration) ||
+                !rejected(service, &ServiceBinding::returnsProcessStorage, true) ||
+                !rejected(service, &ServiceBinding::lastError, LastError::OnFailure) ||
+                !rejected(service, &ServiceBinding::result, Value::Void) ||
+                !rejected(service, &ServiceBinding::result, Value::Handle) ||
+                !rejected(service, &ServiceBinding::result, Value::Address) ||
+                !rejected(service, &ServiceBinding::arguments, getLastError.arguments)) {
+                return false;
+            }
+
+            const auto first = service.arguments[0];
+            const Argument incompatible[]{
+                {Value::Address},
+                {Value::Address, Access::Output, Extent::Fixed, 4, first.optional},
+                {Value::Address, Access::InOut, Extent::Fixed, 4, first.optional},
+                {Value::Address, Access::Input, Extent::Fixed, 4, first.optional},
+            };
+            for (const auto second : incompatible) {
+                const auto args = std::array{first, second};
+                if (!rejected(service, &ServiceBinding::arguments, args)) {
+                    return false;
+                }
+            }
+        }
+
+        return rejected(readOnly, &ServiceBinding::requirement, Requirement::Process) &&
+               rejected(crtStricmp, &ServiceBinding::requirement, Requirement::Instance) &&
+               rejected(readOnly, &ServiceBinding::arguments, crtStricmp.arguments) &&
+               rejected(crtStricmp, &ServiceBinding::arguments, readOnly.arguments);
+    }
+
+    static_assert(returningEffectContracts());
+
     void testBoundedServiceBuffer() {
         using namespace forge::win64;
         constexpr Argument buffer{Value::Address, Access::InOut, Extent::CountArgument, 1};
@@ -871,6 +930,13 @@ namespace {
         uint64_t word = 987;
         int32_t order = 0;
         forge_rt_memory_fault fault{1, 2, 3};
+        for (const auto address : {base, uint64_t{0}}) {
+            REQUIRE(forge_rt_msvcrt_stricmp(rt, thread, address, base, &order, &fault) ==
+                    FORGE_RT_INVALID_STATE);
+            REQUIRE(order == 0);
+            expectFault(fault, {1, 2, 3});
+        }
+
         REQUIRE(forge_rt_msvcrt_strlen(rt, thread, base, &word, &fault) == FORGE_RT_OK);
         REQUIRE(word == 3);
         REQUIRE(forge_rt_msvcrt_strcmp(rt, thread, base, base + 8, &order, &fault) == FORGE_RT_OK);

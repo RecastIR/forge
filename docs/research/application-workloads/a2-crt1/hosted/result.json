@@ -1,0 +1,914 @@
+{
+  "collection": {
+    "archives": 37,
+    "inventory": {
+      "abort-inputs": {
+        "bytes": 4030,
+        "id": 16686248073,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "cd5dbe46086d0549bfcbdde2fc7d76fa26edb0ed815df660c7c52cc576d8f795"
+      },
+      "amsg-observer": {
+        "bytes": 106954,
+        "id": 16685167208,
+        "job": "windows-fixtures",
+        "job_id": 151147124793,
+        "sha256": "7bfa1125a58940fccf86499b67c4ee5623cce35627b96fdbbf585af5ba1f2d21"
+      },
+      "cpu3c-reference-inputs-a1": {
+        "bytes": 13091,
+        "id": 16686805958,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "62f05d4626eb5e3dc099736f519b84e36c3bd1510fb9bf41de57e959a07e7fcc"
+      },
+      "cpu3c-target-outcomes-a1": {
+        "bytes": 224713,
+        "id": 16686114228,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "c0348577e048f2461263b646bd9643974d7b5e96faf103a6ebb232ab0a6c53f8"
+      },
+      "cpu3c-windows-reference-a1": {
+        "bytes": 3468,
+        "id": 16687130826,
+        "job": "windows-integer-reference",
+        "job_id": 151159880955,
+        "sha256": "62a835881fbdd6f3cc6d047d90050fab2a9f0c82b3c83120024b3838b3f30cf6"
+      },
+      "critical-section-windows-a1": {
+        "bytes": 7021,
+        "id": 16684867266,
+        "job": "critical-section-windows",
+        "job_id": 151147124814,
+        "sha256": "144384cba649d16dd27dfd476bf978cf73cf4515498a0d07997cfd31efc8fe03"
+      },
+      "critical-section-wine-a1": {
+        "bytes": 944,
+        "id": 16685510815,
+        "job": "critical-section-wine",
+        "job_id": 151147413337,
+        "sha256": "1d95e51a6a88781ed246ec00c588c5df5017c229ddb267620e70b62aff86714e"
+      },
+      "diagnostics-presets-a1": {
+        "bytes": 1063755,
+        "id": 16686745882,
+        "job": "macos-presets",
+        "job_id": 151147657458,
+        "sha256": "e17c3511bfcd12138c2f8805d87cafbd955d1df8bbe9bc5e41d7b1a42f41650d"
+      },
+      "dynamic-tls-windows-a1": {
+        "bytes": 19713,
+        "id": 16685515221,
+        "job": "dynamic-tls-windows",
+        "job_id": 151147124867,
+        "sha256": "5b630392a34a3c053d29465ecdf4323689b1c2bd684243371642b8e283debcf9"
+      },
+      "dynamic-tls-wine-a1": {
+        "bytes": 12053,
+        "id": 16685396217,
+        "job": "dynamic-tls-wine",
+        "job_id": 151147505514,
+        "sha256": "2abe9ccdbe73ac8993b72ea902f1bfc313232076e195cc6a6c0f686df369aeb2"
+      },
+      "entry-lifecycle-inputs": {
+        "bytes": 31151,
+        "id": 16685844512,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "30c5badf7d78284ad723c9fec9ff46fd3915c4439bddac0311beee2176279bf0"
+      },
+      "executable-reference-inputs": {
+        "bytes": 119522,
+        "id": 16686332726,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "41a485c5fc3005ba4db5a12d639a04be60d13502578fa36e9bd3a2b698335597"
+      },
+      "execution-retirement-windows-a1": {
+        "bytes": 1925,
+        "id": 16686189149,
+        "job": "windows-integer-reference",
+        "job_id": 151159880955,
+        "sha256": "2aa2bbc5d63cdb986470dde9a8a2d6322b30aeb2ecd362674726f994ac151254"
+      },
+      "imul-windows-a1": {
+        "bytes": 4826,
+        "id": 16686094489,
+        "job": "windows-integer-reference",
+        "job_id": 151159880955,
+        "sha256": "bb20b09f9666c7e4dcf145ddae598710db30582bd40f70aec37dd53be28f9a5a"
+      },
+      "legacy-windows-observations": {
+        "bytes": 9463,
+        "id": 16686168387,
+        "job": "legacy-windows-capture",
+        "job_id": 151159880979,
+        "sha256": "a803a2c60968a8d7f3a8f0559f95e3e96aa7075cd992391f31835a8b92c4022f"
+      },
+      "macos-arm64-differential-debug-a1": {
+        "bytes": 4135483,
+        "id": 16686721765,
+        "job": "macos-sanitize",
+        "job_id": 151148799532,
+        "sha256": "544006ab7ddd829fda96176cd890a2386faec5a34c0f89f69d02b75555594826"
+      },
+      "macos-arm64-differential-negative-a1": {
+        "bytes": 242915,
+        "id": 16687021425,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "a9d24a132a5599256fb3406a352edcd6c37c0ac6ff9659017b920b55edb31814"
+      },
+      "macos-arm64-differential-release-a1": {
+        "bytes": 3085212,
+        "id": 16686497311,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "d3aab5d806aec1a4b681c59915f775a745ded3e1c49665010a8b4336e4f3151d"
+      },
+      "matherr-reference-a1": {
+        "bytes": 7854,
+        "id": 16685485681,
+        "job": "matherr-windows",
+        "job_id": 151147124726,
+        "sha256": "5d635f130d89443d4a30923c17ff1bfda5b7ee173a39b8547255d91cac817665"
+      },
+      "matherr-wine-a1": {
+        "bytes": 1009,
+        "id": 16685729833,
+        "job": "windows-executable-reference",
+        "job_id": 151159880954,
+        "sha256": "3d4ea1dabb6a065b56f6bc7694cf0851feddc001513b1a94cfadbaee4df33b4c"
+      },
+      "memory-operands-windows-a1": {
+        "bytes": 31745,
+        "id": 16686513786,
+        "job": "windows-integer-reference",
+        "job_id": 151159880955,
+        "sha256": "2f94f0b91d0ab74f766a2a0bb0c31b32e044ce93e480ce30e37c0de0ec38c230"
+      },
+      "native-timings-dev-a1": {
+        "bytes": 22463084,
+        "id": 16686896073,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "f0c391bb9b6713164ca21064a8b80c8e7f360dd495587e04ff58d1410ddd32ea"
+      },
+      "native-timings-sanitize-a1": {
+        "bytes": 67641882,
+        "id": 16686437880,
+        "job": "macos-sanitize",
+        "job_id": 151148799532,
+        "sha256": "24df7ddcaf1119395d2b4e0baed361936d694d7919aec95a8d4ac074cb10ed6f"
+      },
+      "quality-diagnostics-linux": {
+        "bytes": 3379,
+        "id": 16684937019,
+        "job": "quality-linux",
+        "job_id": 151147124567,
+        "sha256": "b332dd45cb8e83945c8d3e0d37d19d941e3b290705f13f3bd371be7a8960c632"
+      },
+      "quality-presets-a1": {
+        "bytes": 6110,
+        "id": 16685814686,
+        "job": "macos-presets",
+        "job_id": 151147657458,
+        "sha256": "16b5a9dbb131f7fdf340bae0dd491e8d7bcbaa927895942b53abc709dd300b51"
+      },
+      "query-inputs": {
+        "bytes": 9336,
+        "id": 16686328533,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "984c1ae4b5f2e6a4552f0bb4f56305c150dc0d4e43079ca84c954c6d68f544b8"
+      },
+      "regression-coverage": {
+        "bytes": 2922041,
+        "id": 16686638601,
+        "job": "regression-gate",
+        "job_id": 151160985692,
+        "sha256": "c0b01fd716f84a496c8045f898f2e7bdb957117baf74cd779f67c2a2d2332785"
+      },
+      "termination-inputs": {
+        "bytes": 13889,
+        "id": 16685938969,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "dad4a2583405f9b999b80985cf778ad70a0547ee3267404dcbd92d818dad98ef"
+      },
+      "tested-macos-arm64-dev-a1": {
+        "bytes": 32176115,
+        "id": 16685788870,
+        "job": "macos-dev",
+        "job_id": 151148799657,
+        "sha256": "7832468daee18714de71ffaa8b09c39fe8c5f461835f2c2bd5cc3a595d019d91"
+      },
+      "tested-macos-arm64-sanitize-a1": {
+        "bytes": 40186089,
+        "id": 16686418027,
+        "job": "macos-sanitize",
+        "job_id": 151148799532,
+        "sha256": "5945fe420b630beb971d8f8c045ebe9377320bb676e1f5ae8894d893269ffad0"
+      },
+      "windows-crt-abort-observations": {
+        "bytes": 8483,
+        "id": 16686880965,
+        "job": "legacy-windows-capture",
+        "job_id": 151159880979,
+        "sha256": "4239a0cbbf01aa87f9a3d523a126411cb8aaec179ec7f738154c0b67eb398d87"
+      },
+      "windows-crt-stream-observations-a1": {
+        "bytes": 98706,
+        "id": 16686323874,
+        "job": "windows-integer-reference",
+        "job_id": 151159880955,
+        "sha256": "64716e69d35538977189d1ae347f3fccf7844fdf00c40113f311573c5f5f3ed1"
+      },
+      "windows-query-observations": {
+        "bytes": 6282,
+        "id": 16686308118,
+        "job": "legacy-windows-capture",
+        "job_id": 151159880979,
+        "sha256": "570a159fa53b69c4358f37063b4dec017495230ca520f4411a14e4be3ee4621b"
+      },
+      "windows-x64-inputs": {
+        "bytes": 20011707,
+        "id": 16685765070,
+        "job": "windows-fixtures",
+        "job_id": 151147124793,
+        "sha256": "c9442120fbb9581c5266fa654f625fa32e7be4e3d96b4b0a406d03e84aa4877e"
+      },
+      "wine-crt-stream-observations-a1": {
+        "bytes": 55868,
+        "id": 16686438812,
+        "job": "windows-executable-reference",
+        "job_id": 151159880954,
+        "sha256": "2c7448db01d34e279f56012c7e2a27efa9f21b8ab0940cff5c9d57153d643eff"
+      },
+      "wine-query-observations": {
+        "bytes": 5396,
+        "id": 16687190793,
+        "job": "wine-query-capture",
+        "job_id": 151159880952,
+        "sha256": "946023fcbee444ca0a94b47b39999ac86c7a5a5fa5750639163da3165f232689"
+      },
+      "workspace-windows-a1": {
+        "bytes": 4833,
+        "id": 16686399362,
+        "job": "windows-integer-reference",
+        "job_id": 151159880955,
+        "sha256": "233214cb1b6ee4bfc4496b7575ae5884ae655ae06b9732119122cc29605ed5b9"
+      }
+    },
+    "logs": 16
+  },
+  "conditional": {
+    "abort_cases": 13,
+    "query": {
+      "windows": {
+        "cases": 40,
+        "rows": 89
+      },
+      "wine": {
+        "cases": 40,
+        "rows": 89
+      }
+    },
+    "termination_cases": 21,
+    "windows_sdk": "success"
+  },
+  "critical-section windows": {
+    "artifact_id": 16684867266,
+    "probe": "a01bfc525109a533f55c56f6d1fb4b7e296bcc60b4b27e92d4243ebf609ccddb"
+  },
+  "critical-section wine": {
+    "artifact_id": 16685510815,
+    "probe": "a01bfc525109a533f55c56f6d1fb4b7e296bcc60b4b27e92d4243ebf609ccddb"
+  },
+  "dev": {
+    "generated_stricmp": [
+      [
+        "0x140000000",
+        "baseline.ll",
+        "42"
+      ],
+      [
+        "0x140000000",
+        "baseline.o2.ll",
+        "42"
+      ],
+      [
+        "0x143210000",
+        "baseline.ll",
+        "42"
+      ],
+      [
+        "0x143210000",
+        "baseline.o2.ll",
+        "42"
+      ]
+    ],
+    "owner_receipts": {
+      "managed": {
+        "artifact": "77ffb1bbc131673bedc5ff0ee68dc31ff2c90664c9ef692924c4fd80e3071ce9",
+        "command": "137ab00f12a7f713c6e5caf6f06fb8e595a4c4d37fef2c415155dd3a0b5b0d19",
+        "end_ns": 1739549390375,
+        "preset": "dev",
+        "run": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b",
+        "start_ns": 1713770314041
+      },
+      "process": {
+        "artifact": "7bc844265efe0eeaba1e48cce0551ebdcf6b7ba760d47834f7dd6e4bfb96fe86",
+        "command": "ab67e9685aea12f0292f807a45995d4ef1f512df0ace066feaa18d4752595fae",
+        "end_ns": 1689961405208,
+        "preset": "dev",
+        "run": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b",
+        "start_ns": 1651599123708
+      }
+    },
+    "retirement": {
+      "windows": 40,
+      "wine": 40
+    },
+    "seconds": {
+      "combined": 64.4123,
+      "managed": 25.9228,
+      "process": 38.4895
+    },
+    "target_overruns": {},
+    "tests": 89
+  },
+  "dev service ABI": null,
+  "dev_ctest": {
+    "count": 89,
+    "unsuccessful": []
+  },
+  "dev_stricmp": {
+    "archive": "27af7b0dc7e8992ec58c7de155d787b6a5031d2c4df18f7724e425e1d5b96984",
+    "artifact": 16679198058,
+    "attempt": 1,
+    "binary": "812bf470d298e3c29329a665b1cca038ff5ad981d93f6acc3db41a7506389318",
+    "checked_faults": 4,
+    "comparison": "fd0e6d70aa84b7bdde3421d23bba7599485d717a8b311d68d925b1b1d4b57d64",
+    "corpus": "0e9fc9a88f8bdb3693a9d5dc57e88db7625a2e7c9b04f3c3648b0b7650e4d779",
+    "driver": "18d1ca328daca857444efba76900e1c92c862bc4ebe40041fcd4aec120e2459b",
+    "exact_returns": 4120,
+    "groups": {
+      "explicit-c": 2058,
+      "inaccessible-left": 1,
+      "inaccessible-right": 1,
+      "mismatch-before-guard": 1,
+      "null-both": 1,
+      "null-left": 1,
+      "null-right": 1,
+      "startup": 2058,
+      "unterminated-left": 1,
+      "unterminated-right": 1
+    },
+    "observations": "2f93b0606664f6f3650152d56a7350c0686760b4ca3a586d41ba1b876dd6e530",
+    "producer": "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27",
+    "run": 49121648299,
+    "runtime": "3fbf250a4db14dce6099fd3e3e393a01e38bf1223fe28c918f88cabbb4aa1f40",
+    "schema": "forge.stricmp.native.v1",
+    "verifier": "789905ba4342f66974c6b938ea77ccff57a8e1c7416560774a622e74e8dfe36f"
+  },
+  "dynamic-tls windows": {
+    "artifact_id": 16685515221,
+    "probe": "b7f99e301a5d84fe483a3b2588e2e6fd19785c6d3879cd4f313de352d1fde207"
+  },
+  "dynamic-tls wine": {
+    "artifact_id": 16685396217,
+    "probe": "b7f99e301a5d84fe483a3b2588e2e6fd19785c6d3879cd4f313de352d1fde207"
+  },
+  "errors": [],
+  "gate_inputs": {
+    "dependencies": 15
+  },
+  "gate_reports": {
+    "exits": {
+      "failure-control": 2,
+      "managed": 0,
+      "ordinary-gate": 0,
+      "ordinary-independent": 0
+    },
+    "matched": [
+      "cpu3c-independent.json",
+      "cpu3c-failure-control.json",
+      "cpu3e-memory-events.json",
+      "coverage.json",
+      "qualification.json"
+    ]
+  },
+  "gate_staging": [
+    [
+      "windows-fixtures",
+      "fixture"
+    ],
+    [
+      "macos-dev",
+      "native"
+    ],
+    [
+      "macos-sanitize",
+      "native"
+    ],
+    [
+      "macos-presets",
+      "analysis"
+    ],
+    [
+      "macos-sanitize",
+      "debug"
+    ],
+    [
+      "macos-dev",
+      "release"
+    ],
+    [
+      "macos-dev",
+      "negative"
+    ],
+    [
+      "macos-dev",
+      "cpu3c_inputs"
+    ],
+    [
+      "macos-dev",
+      "cpu3c_target"
+    ],
+    [
+      "windows-integer-reference",
+      "cpu3c_reference"
+    ],
+    [
+      "windows-integer-reference",
+      "imul_reference"
+    ],
+    [
+      "windows-integer-reference",
+      "memory_operands_reference"
+    ],
+    [
+      "windows-integer-reference",
+      "workspace_reference"
+    ]
+  ],
+  "identity": {
+    "attempt": 1,
+    "base": "d162439b4e30b2feffe8c388c75e24e6527afcff",
+    "job_outcomes": {
+      "success": 16
+    },
+    "monitor_snapshots": 70,
+    "reviewed_head": "7c949ee04479f457a87716c8d2975cf1d6be36f3",
+    "run": 49135161482,
+    "tested_merge": "c85788f7a2f16b909932153f09c5f0c56c07cc8b",
+    "tree": "b7cab1efe71ecafc6f051d64bd7855cbaec55feb",
+    "trigger": "cedf4d6609549c6561467209a75e62d382d23baf",
+    "workers": {
+      "dev": {
+        "build": 3,
+        "ctest": 3
+      },
+      "presets": {
+        "build": 3,
+        "ctest": 1
+      },
+      "sanitize": {
+        "build": 3,
+        "ctest": 2
+      }
+    }
+  },
+  "job_inventory": {
+    "critical-section-windows": {
+      "conclusion": "success",
+      "id": 151147124814,
+      "labels": [
+        "windows-2022"
+      ]
+    },
+    "critical-section-wine": {
+      "conclusion": "success",
+      "id": 151147413337,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    "dynamic-tls-windows": {
+      "conclusion": "success",
+      "id": 151147124867,
+      "labels": [
+        "windows-2022"
+      ]
+    },
+    "dynamic-tls-wine": {
+      "conclusion": "success",
+      "id": 151147505514,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    "legacy-windows-capture": {
+      "conclusion": "success",
+      "id": 151159880979,
+      "labels": [
+        "windows-2022"
+      ]
+    },
+    "macos-dev": {
+      "conclusion": "success",
+      "id": 151148799657,
+      "labels": [
+        "macos-26"
+      ]
+    },
+    "macos-presets": {
+      "conclusion": "success",
+      "id": 151147657458,
+      "labels": [
+        "macos-26"
+      ]
+    },
+    "macos-sanitize": {
+      "conclusion": "success",
+      "id": 151148799532,
+      "labels": [
+        "macos-26"
+      ]
+    },
+    "matherr-windows": {
+      "conclusion": "success",
+      "id": 151147124726,
+      "labels": [
+        "windows-2022"
+      ]
+    },
+    "quality-linux": {
+      "conclusion": "success",
+      "id": 151147124567,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    "regression-gate": {
+      "conclusion": "success",
+      "id": 151160985692,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    "runners": {
+      "conclusion": "success",
+      "id": 151147124769,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    "windows-executable-reference": {
+      "conclusion": "success",
+      "id": 151159880954,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    "windows-fixtures": {
+      "conclusion": "success",
+      "id": 151147124793,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    "windows-integer-reference": {
+      "conclusion": "success",
+      "id": 151159880955,
+      "labels": [
+        "windows-2022"
+      ]
+    },
+    "wine-query-capture": {
+      "conclusion": "success",
+      "id": 151159880952,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    }
+  },
+  "matherr windows": {
+    "artifact_id": 16685485681,
+    "probe": "66a6f4c6a13567e5363799a5fc1601de2fb241fc8f693c321627e8dac1fcb791"
+  },
+  "matherr wine": {
+    "artifact_id": 16685729833,
+    "probe": "66a6f4c6a13567e5363799a5fc1601de2fb241fc8f693c321627e8dac1fcb791"
+  },
+  "prior_local": {
+    "fresh": {
+      "cases": 6,
+      "seconds": {
+        "guest_process": 55.0375,
+        "guest_process_managed": 31.3539
+      }
+    },
+    "quarantined": {
+      "progress_sha256": "b9ec985b66389d4f683ec6d90bef5563a3a5249060eafe5cbe221891e2ce156a",
+      "timed_out_seconds": 65.0746
+    }
+  },
+  "qualification": {
+    "managed": {
+      "x86-64.observation.managed-crossing-rejection": "qualified",
+      "x86-64.observation.managed-exact-width": "qualified",
+      "x86-64.observation.managed-rep-progress": "qualified",
+      "x86-64.observation.managed-scalar-faults": "qualified",
+      "x86-64.sequence.managed-prior-store": "qualified"
+    },
+    "negative": {
+      "passed": 26
+    },
+    "ordinary": {
+      "x86-64.and.m32-imm32": "qualified",
+      "x86-64.cmp.m32-imm32": "qualified",
+      "x86-64.cmp.m32-r32": "qualified",
+      "x86-64.cmp.m64-imm32": "qualified",
+      "x86-64.imul.r32-r32-imm32": "qualified",
+      "x86-64.observation.differential-flag-add": "qualified",
+      "x86-64.observation.differential-observe-add-byte": "qualified",
+      "x86-64.observation.differential-observe-mov-ah": "qualified",
+      "x86-64.observation.differential-observe-mov-ax": "qualified",
+      "x86-64.observation.differential-observe-mov-eax": "qualified",
+      "x86-64.observation.differential-observe-shr-dword": "qualified",
+      "x86-64.observation.differential-shift-dword": "qualified",
+      "x86-64.or.r32-m32": "qualified",
+      "x86-64.sequence.differential-sequence-alias": "qualified",
+      "x86-64.sequence.differential-sequence-carry-borrow": "qualified",
+      "x86-64.sequence.differential-sequence-flag-preserve": "qualified",
+      "x86-64.sequence.differential-sequence-join": "qualified",
+      "x86-64.sequence.differential-sequence-shift": "qualified",
+      "x86-64.sequence.differential-sequence-stack": "qualified"
+    },
+    "producers": {
+      "debug": {
+        "artifact_id": "16686721765",
+        "fixture_artifact_id": "16685765070",
+        "native_tools": {
+          "forge": "2c84679e8e73fe98fd4efcbeae5c006d4f3e9cec713a28b2b600ea96f4205ad5",
+          "lift_contract": "92bde0c664f3553b6b8af17a197bfa100f60ec53e5fb0b02fd185434f9b1c428",
+          "recovery_contract": "ce286cdc278a647efb230e540619a1cbaf4afbc207102fde231cde0906ceeea4"
+        },
+        "run_id": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b"
+      },
+      "negative": {
+        "artifact_id": "16687021425",
+        "fixture_artifact_id": "16685765070",
+        "native_tools": {
+          "forge": "96ded5568cc340d7390ed7ac176171304c32ecf88d3e03065a1c868af2d0586c",
+          "lift_contract": "b4ff3b49ba0c95b954dd6c662182357b0a4a6e2be63fe4a0d7f7f6049b09c3be",
+          "recovery_contract": "276aa107e64814d7411d83f8b1f3c2fb643e179a7a7d177d1f54ce1ff9a23b8c"
+        },
+        "run_id": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b"
+      },
+      "release": {
+        "artifact_id": "16686497311",
+        "fixture_artifact_id": "16685765070",
+        "native_tools": {
+          "forge": "96ded5568cc340d7390ed7ac176171304c32ecf88d3e03065a1c868af2d0586c",
+          "lift_contract": "b4ff3b49ba0c95b954dd6c662182357b0a4a6e2be63fe4a0d7f7f6049b09c3be",
+          "recovery_contract": "276aa107e64814d7411d83f8b1f3c2fb643e179a7a7d177d1f54ce1ff9a23b8c"
+        },
+        "run_id": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b"
+      }
+    },
+    "stages": {
+      "critical-section-windows": {
+        "oracle": "success"
+      },
+      "critical-section-wine": {
+        "oracle": "success"
+      },
+      "dynamic-tls-windows": {
+        "oracle": "success"
+      },
+      "dynamic-tls-wine": {
+        "oracle": "success"
+      },
+      "legacy-windows-capture": {
+        "abort": "success",
+        "query": "success",
+        "sdk": "success",
+        "termination": "success"
+      },
+      "macos-dev": {
+        "debug": "success",
+        "dev_oracles": "success",
+        "differential_release": "success",
+        "negative_tests": "success"
+      },
+      "macos-presets": {
+        "layout": "success",
+        "release": "success",
+        "xcode_debug": "success",
+        "xcode_release_build": "success",
+        "xcode_release_ctest": "success"
+      },
+      "macos-sanitize": {
+        "differential_debug": "success",
+        "sanitize": "success",
+        "sanitize_oracles": "success"
+      },
+      "matherr-windows": {
+        "oracle": "success"
+      },
+      "quality-linux": {
+        "formatting": "success"
+      },
+      "windows-executable-reference": {
+        "crt_abort": "success",
+        "crt_streams": "success",
+        "crt_vfprintf": "success",
+        "executable_reference": "success",
+        "matherr_wine": "success",
+        "provider_pair": "success"
+      },
+      "windows-fixtures": {
+        "build": "success",
+        "capture": "success",
+        "wine_tests": "success"
+      },
+      "windows-integer-reference": {
+        "amsg_exit": "success",
+        "app_type": "success",
+        "bounded_call": "success",
+        "cmp16mi": "success",
+        "critical_section": "success",
+        "crt_streams": "success",
+        "crt_vfprintf": "success",
+        "dynamic_tls": "success",
+        "guest_buffers": "success",
+        "math_registration": "success",
+        "prefixed_nop": "success",
+        "provider_pair": "success",
+        "startup": "success",
+        "tail_jump": "success",
+        "virtual_protect": "success"
+      },
+      "wine-query-capture": {
+        "query": "success"
+      }
+    }
+  },
+  "qualified": true,
+  "reference_bindings": {
+    "standalone_inputs": 132
+  },
+  "release": {
+    "generated_stricmp": [
+      [
+        "0x140000000",
+        "baseline.ll",
+        "42"
+      ],
+      [
+        "0x140000000",
+        "baseline.o2.ll",
+        "42"
+      ],
+      [
+        "0x143210000",
+        "baseline.ll",
+        "42"
+      ],
+      [
+        "0x143210000",
+        "baseline.o2.ll",
+        "42"
+      ]
+    ],
+    "owner_receipts": {
+      "process": {
+        "artifact": "b4930442632ab17a44d365bce39e246f30ac4a42ff431a91ff4e118bf5dee038",
+        "command": "87d1a59837c8fc4623e0edf307b88c6a1c583353ee75fb8cbf7da46c23ba8f2d",
+        "end_ns": 817066655750,
+        "preset": "release",
+        "run": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b",
+        "start_ns": 793911541416
+      }
+    },
+    "retirement": {
+      "windows": 40,
+      "wine": 40
+    },
+    "seconds": {
+      "release": 23.3822
+    },
+    "target_overruns": {},
+    "tests": 7
+  },
+  "release_ctest": {
+    "count": 7,
+    "unsuccessful": []
+  },
+  "sanitize": {
+    "generated_stricmp": [
+      [
+        "0x140000000",
+        "baseline.ll",
+        "42"
+      ],
+      [
+        "0x140000000",
+        "baseline.o2.ll",
+        "42"
+      ],
+      [
+        "0x143210000",
+        "baseline.ll",
+        "42"
+      ],
+      [
+        "0x143210000",
+        "baseline.o2.ll",
+        "42"
+      ]
+    ],
+    "owner_receipts": {
+      "managed": {
+        "artifact": "da06fdb4ab48b2271c571f0d174bc8b75bd7b5b7c09ecb246418164d727a1f89",
+        "command": "6548fc8672f02dfff1973e2716e940a5e55e22ac42d7e8a1e140b2ff237fe864",
+        "end_ns": 1949001245791,
+        "preset": "sanitize",
+        "run": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b",
+        "start_ns": 1920079421625
+      },
+      "process": {
+        "artifact": "341f421040ddb0a22aa0ef15808ddd5b2bc5c6021af77bdd8757a68f37f9448a",
+        "command": "515be792547d43ab6b73cf60454a68ceefced45f5d1114d5d4d27fd46c87633f",
+        "end_ns": 1389923774791,
+        "preset": "sanitize",
+        "run": "49135161482-1-c85788f7a2f16b909932153f09c5f0c56c07cc8b",
+        "start_ns": 1326945038750
+      }
+    },
+    "retirement": {
+      "windows": 40,
+      "wine": 40
+    },
+    "seconds": {
+      "combined": 92.21539999999999,
+      "managed": 29.0798,
+      "process": 63.1356
+    },
+    "target_overruns": {},
+    "tests": 89
+  },
+  "sanitize service ABI": null,
+  "sanitize_ctest": {
+    "count": 89,
+    "unsuccessful": []
+  },
+  "sanitize_stricmp": {
+    "archive": "27af7b0dc7e8992ec58c7de155d787b6a5031d2c4df18f7724e425e1d5b96984",
+    "artifact": 16679198058,
+    "attempt": 1,
+    "binary": "a581a1f9922a93ae43973ccbee34a0e667b130f842f2ae7b34505935376cdb67",
+    "checked_faults": 4,
+    "comparison": "fd0e6d70aa84b7bdde3421d23bba7599485d717a8b311d68d925b1b1d4b57d64",
+    "corpus": "0e9fc9a88f8bdb3693a9d5dc57e88db7625a2e7c9b04f3c3648b0b7650e4d779",
+    "driver": "18d1ca328daca857444efba76900e1c92c862bc4ebe40041fcd4aec120e2459b",
+    "exact_returns": 4120,
+    "groups": {
+      "explicit-c": 2058,
+      "inaccessible-left": 1,
+      "inaccessible-right": 1,
+      "mismatch-before-guard": 1,
+      "null-both": 1,
+      "null-left": 1,
+      "null-right": 1,
+      "startup": 2058,
+      "unterminated-left": 1,
+      "unterminated-right": 1
+    },
+    "observations": "2f93b0606664f6f3650152d56a7350c0686760b4ca3a586d41ba1b876dd6e530",
+    "producer": "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27",
+    "run": 49121648299,
+    "runtime": "8ccf226676a62adbd34de33a02161008379886d029d8469d598acd209d57344b",
+    "schema": "forge.stricmp.native.v1",
+    "verifier": "789905ba4342f66974c6b938ea77ccff57a8e1c7416560774a622e74e8dfe36f"
+  },
+  "stricmp": {
+    "dev": {
+      "checked_faults": 4,
+      "exact_returns": 4120,
+      "observer": "812bf470d298e3c29329a665b1cca038ff5ad981d93f6acc3db41a7506389318",
+      "runtime": "3fbf250a4db14dce6099fd3e3e393a01e38bf1223fe28c918f88cabbb4aa1f40"
+    },
+    "sanitize": {
+      "checked_faults": 4,
+      "exact_returns": 4120,
+      "observer": "a581a1f9922a93ae43973ccbee34a0e667b130f842f2ae7b34505935376cdb67",
+      "runtime": "8ccf226676a62adbd34de33a02161008379886d029d8469d598acd209d57344b"
+    }
+  }
+}

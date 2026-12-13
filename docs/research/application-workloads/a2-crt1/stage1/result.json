@@ -1,0 +1,76 @@
+{
+  "run": 49121648299,
+  "seconds": 44,
+  "members": 36,
+  "children": 11,
+  "attempts": 6182,
+  "returns": 6178,
+  "module": {
+    "path": "C:\\Windows\\System32\\msvcrt.dll",
+    "version": [
+      7,
+      0,
+      20348,
+      5756
+    ],
+    "export_rvas": {
+      "_stricmp": 384432,
+      "_errno": 32784,
+      "setlocale": 182512,
+      "_set_invalid_parameter_handler": 0
+    },
+    "timestamp": 3996716747,
+    "size_of_image": 667648
+  },
+  "c_rows_per_group": 2058,
+  "c_disagreements": 0,
+  "c_range": [
+    -255,
+    255
+  ],
+  "c_nonunit": 1729,
+  "c_distinct": 485,
+  "english_differences": 272,
+  "isolated": {
+    "null-left": {
+      "result": 2147483647,
+      "errno": [
+        72,
+        22
+      ]
+    },
+    "null-right": {
+      "result": 2147483647,
+      "errno": [
+        73,
+        22
+      ]
+    },
+    "inaccessible-left": {
+      "status": "0xc0000005"
+    },
+    "inaccessible-right": {
+      "status": "0xc0000005"
+    },
+    "null-both": {
+      "result": 2147483647,
+      "errno": [
+        76,
+        22
+      ]
+    },
+    "unterminated-left": {
+      "status": "0xc0000005"
+    },
+    "unterminated-right": {
+      "status": "0xc0000005"
+    },
+    "mismatch-before-guard": {
+      "result": 25,
+      "errno": [
+        79,
+        79
+      ]
+    }
+  }
+}

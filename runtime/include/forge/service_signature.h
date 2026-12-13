@@ -74,6 +74,7 @@ namespace forge::win64 {
     enum class Convention : uint8_t { WindowsX64, Variadic, Alternate, Unwinding };
     enum class Requirement : uint8_t { Instance, Process };
     enum class Control : uint8_t { Returns, Terminates };
+    enum class ReturningEffects : uint8_t { Unknown, ReadOnlyInputs, ReadOnlyInputsExceptErrno };
     enum class LastError : uint8_t { Read, Write, Preserve, OnFailure, CallbackDefined };
 
     constexpr unsigned width(Value type) {
@@ -121,6 +122,7 @@ namespace forge::win64 {
         Control control = Control::Returns;
         bool returnsProcessStorage = false;
         Callback callback = Callback::None;
+        ReturningEffects returningEffects = ReturningEffects::Unknown;
 
         constexpr bool checkedMemory() const {
             for (auto arg : arguments) {
@@ -171,6 +173,45 @@ namespace forge::win64 {
             default:
                 return false;
             }
+        }
+
+        // A declaration can rule out an effect, but only review of the implementation
+        // and all its helpers can establish the whole-call guarantee.
+        constexpr std::string_view returningEffectsError() const {
+            if (returningEffects == ReturningEffects::Unknown) {
+                return {};
+            }
+
+            const bool permitsErrno =
+                returningEffects == ReturningEffects::ReadOnlyInputsExceptErrno;
+            if (!permitsErrno && returningEffects != ReturningEffects::ReadOnlyInputs) {
+                return "unknown returning service effects";
+            }
+
+            if (convention != Convention::WindowsX64 || control != Control::Returns ||
+                callback != Callback::None || returnsProcessStorage ||
+                lastError != LastError::Preserve ||
+                requirement != (permitsErrno ? Requirement::Process : Requirement::Instance)) {
+                return "incompatible service scope, control or error policy for returning effects";
+            }
+
+            if (result != Value::I32 && result != Value::U32 && result != Value::I64 &&
+                result != Value::U64 && result != Value::Word) {
+                return "returning effects require an integer scalar result";
+            }
+
+            if (arguments.empty()) {
+                return "returning effects require input strings";
+            }
+
+            for (const auto &arg : arguments) {
+                if (arg.type != Value::Address || arg.access != Access::Input ||
+                    arg.extent != Extent::CString || arg.optional != permitsErrno) {
+                    return "incompatible input string for returning effects";
+                }
+            }
+
+            return {};
         }
 
         constexpr std::string_view error() const {
@@ -241,7 +282,7 @@ namespace forge::win64 {
                 }
             }
 
-            return {};
+            return returningEffectsError();
         }
     };
 
@@ -334,6 +375,16 @@ namespace forge::win64 {
         return binding;
     }
 
+    consteval ServiceBinding withReturningEffects(ServiceBinding binding,
+                                                  ReturningEffects effects) {
+        binding.returningEffects = effects;
+        if (effects == ReturningEffects::Unknown || !binding.error().empty()) {
+            throw "invalid returning service effects";
+        }
+
+        return binding;
+    }
+
     consteval ServiceBinding processPointer(ServiceBinding binding) {
         binding.returnsProcessStorage = true;
         if (!binding.error().empty()) {
@@ -368,6 +419,11 @@ namespace forge::win64 {
         "msvcrt.dll", "strlen", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strlen));
     inline constexpr auto crtStrcmp = bind<Value::I32, byteString, byteString>(
         "msvcrt.dll", "strcmp", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strcmp));
+    inline constexpr auto crtStricmp = withReturningEffects(
+        bind<Value::I32, nullableString, nullableString>(
+            "msvcrt.dll", "_stricmp", LastError::Preserve,
+            FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_stricmp), Requirement::Process),
+        ReturningEffects::ReadOnlyInputsExceptErrno);
     inline constexpr auto crtStrncmp =
         bind<Value::I32, inputBytes, inputBytes, Argument{Value::U64}>(
             "msvcrt.dll", "strncmp", LastError::Preserve,
@@ -579,5 +635,6 @@ namespace forge::win64 {
         tlsFree,
         tlsSetValue,
         tlsGetValue,
+        crtStricmp,
     };
 } // namespace forge::win64

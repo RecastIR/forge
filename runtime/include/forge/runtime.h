@@ -177,6 +177,10 @@ forge_rt_status forge_rt_msvcrt_strlen(forge_rt_instance *, forge_rt_thread_toke
 forge_rt_status forge_rt_msvcrt_strcmp(forge_rt_instance *, forge_rt_thread_token, uint64_t left,
                                        uint64_t right, int32_t *result,
                                        forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
+/* Managed legacy C locale. A null input returns INT32_MAX and sets guest errno to 22. */
+forge_rt_status forge_rt_msvcrt_stricmp(forge_rt_instance *, forge_rt_thread_token, uint64_t left,
+                                        uint64_t right, int32_t *result,
+                                        forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
 forge_rt_status forge_rt_msvcrt_strncmp(forge_rt_instance *, forge_rt_thread_token, uint64_t left,
                                         uint64_t right, uint64_t count, int32_t *result,
                                         forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;

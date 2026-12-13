@@ -129,6 +129,13 @@ namespace {
         REQUIRE(forge_rt_write_guest(instance, thread, invocation, FORGE_RT_ENTRY_RSP + 8, 1, &tag,
                                      1, &fault) == FORGE_RT_OK);
 
+        uint64_t cell = 0;
+        uint32_t error = UINT32_MAX;
+        REQUIRE(forge_rt_msvcrt_errno(instance, thread, &cell) == FORGE_RT_OK);
+        REQUIRE(forge_rt_read_guest(instance, thread, invocation, cell, 4, &error, 4, &fault) ==
+                    FORGE_RT_OK &&
+                error == 0);
+
         if (activeProbe) {
             auto &probe = *activeProbe;
             expectState(probe.process, FORGE_RT_PROCESS_RUNNING);
@@ -140,7 +147,16 @@ namespace {
             probe.invocation = invocation;
             probe.entered.count_down();
             probe.resume.wait();
+        } else {
+            int32_t result = 0;
+            REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, cell, 0, &result, &fault) ==
+                        FORGE_RT_OK &&
+                    result == INT32_MAX);
         }
+
+        REQUIRE(forge_rt_read_guest(instance, thread, invocation, cell, 4, &error, 4, &fault) ==
+                    FORGE_RT_OK &&
+                error == (activeProbe ? 0u : 22u));
 
         for (const auto address : {base + 8, FORGE_RT_ENTRY_RSP + 8}) {
             uint8_t observed = 0;
@@ -186,6 +202,10 @@ namespace {
         REQUIRE(forge_rt_set_unhandled_exception_filter(probe.instance, probe.thread, 0,
                                                         &previous) == FORGE_RT_INVALID_INVOCATION &&
                 previous == UINT64_MAX);
+        int32_t order = 17;
+        REQUIRE(forge_rt_msvcrt_stricmp(probe.instance, probe.thread, 0, 0, &order, &fault) ==
+                    FORGE_RT_INVALID_INVOCATION &&
+                order == 17);
         REQUIRE(forge_rt_exit_process(probe.instance, probe.thread, 17) ==
                 FORGE_RT_INVALID_INVOCATION);
         REQUIRE(forge_rt_msvcrt_abort(probe.instance, probe.thread) == FORGE_RT_INVALID_INVOCATION);
@@ -212,6 +232,9 @@ namespace {
         probe.resume.count_down();
         running.join();
         REQUIRE(forge_rt_msvcrt_abort(probe.instance, probe.thread) == FORGE_RT_INVALID_INVOCATION);
+        REQUIRE(forge_rt_msvcrt_stricmp(probe.instance, probe.thread, 0, 0, &order, &fault) ==
+                    FORGE_RT_INVALID_INVOCATION &&
+                order == 17);
         expectState(first.get(), FORGE_RT_PROCESS_EXITED);
         rejectRun(first.get(), FORGE_RT_INVALID_STATE);
     }
@@ -449,6 +472,101 @@ namespace {
                 result.kind == FORGE_RT_RETURNED);
         REQUIRE(forge_rt_process_run(second.get(), &tag, &result) == FORGE_RT_OK &&
                 result.kind == FORGE_RT_RETURNED);
+    }
+
+    void inspectComparison(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        forge_rt_invocation_token token = 0;
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        uint64_t cell = 0;
+        REQUIRE(forge_rt_msvcrt_errno(instance, thread, &cell) == FORGE_RT_OK);
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        forge_rt_memory_fault detail{};
+        const auto seed = [&] {
+            const uint32_t word = 0x007a41; // "Az"
+            REQUIRE(forge_rt_write_guest(instance, thread, token, cell, 4, &word, 4, &detail) ==
+                    FORGE_RT_OK);
+        };
+        const auto errors = [&](int32_t expected) {
+            int32_t observed = 0;
+            uint32_t last = 0;
+            REQUIRE(forge_rt_read_guest(instance, thread, token, cell, 4, &observed, 4, &detail) ==
+                        FORGE_RT_OK &&
+                    observed == expected);
+            REQUIRE(forge_rt_get_last_error(instance, thread, &last) == FORGE_RT_OK && last == 73);
+        };
+
+        seed();
+        int32_t result = -987;
+        forge_rt_memory_fault fault{31, 32, 33};
+        REQUIRE(forge_rt_msvcrt_stricmp(nullptr, thread, 0, 0, &result, &fault) ==
+                FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(forge_rt_msvcrt_stricmp(instance, 0, 0, 0, &result, &fault) ==
+                FORGE_RT_INVALID_THREAD);
+        REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, 0, 0, nullptr, &fault) ==
+                FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, 0, 0, &result, nullptr) ==
+                FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(result == -987 && fault.address == 31 && fault.access == 32 && fault.reason == 33);
+        errors(0x007a41);
+
+        const auto bad = [&](uint64_t address, uint32_t reason) {
+            REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, address, address, &result, &fault) ==
+                    FORGE_RT_GUEST_FAULT);
+            REQUIRE(result == -987 && fault.address == address && fault.access == FORGE_RT_READ &&
+                    fault.reason == reason);
+            errors(0x007a41);
+        };
+        bad(FORGE_RT_ENTRY_RSP - 32, FORGE_RT_FAULT_STACK);
+        bad(base + 4, FORGE_RT_FAULT_UNMAPPED);
+        bad(base + 5, FORGE_RT_FAULT_PERMISSION);
+        uint64_t freed = 0;
+        REQUIRE(forge_rt_msvcrt_malloc(instance, thread, 4, &freed) == FORGE_RT_OK && freed);
+        REQUIRE(forge_rt_msvcrt_free(instance, thread, freed) == FORGE_RT_OK);
+        bad(freed, FORGE_RT_FAULT_UNMAPPED);
+
+        // The mixed null/unreadable pairs are Forge policy. The readable aliases
+        // demonstrate both an input-only use and the permitted change to input bytes.
+        for (const auto other : {cell, cell + 1, freed, uint64_t{0}}) {
+            for (const bool left : {false, true}) {
+                seed();
+                REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, cell, cell + 1, &result,
+                                                &fault) == FORGE_RT_OK &&
+                        result == -25);
+                errors(0x007a41);
+                REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, left ? 0 : other,
+                                                left ? other : 0, &result, &fault) == FORGE_RT_OK &&
+                        result == INT32_MAX);
+                errors(22);
+                REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, cell, base, &result, &fault) ==
+                            FORGE_RT_OK &&
+                        result == 22);
+                errors(22);
+            }
+        }
+
+        seed();
+        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+        REQUIRE(forge_rt_msvcrt_stricmp(instance, thread, 0, 0, &result, &fault) ==
+                    FORGE_RT_INVALID_STATE &&
+                result == 22);
+        errors(0x007a41);
+    }
+
+    void checkComparison() {
+        const auto process = create();
+        auto artifact = artifactWith(inspectComparison);
+        const forge_rt_region_template rows[]{regions[0], {base + 5, 1, 0, 0, FORGE_RT_WRITE}};
+        artifact.regions = rows;
+        artifact.regionCount = std::size(rows);
+        const forge_rt_import service{"msvcrt.dll", "_stricmp"};
+        artifact.imports = &service;
+        artifact.importCount = 1;
+        REQUIRE(forge_rt_process_register(process.get(), &artifact) == FORGE_RT_OK);
+        forge_rt_process_result result{};
+        REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
+                result.kind == FORGE_RT_RETURNED && result.value == 42);
     }
 
     void inspectHeap(forge_rt_execution *execution) {
@@ -1149,6 +1267,7 @@ void testRuntimeProcess() {
     checkRegistration();
     checkExecutableBackingVersions();
     checkParameters();
+    checkComparison();
     checkHeap();
     checkHeapBudgetRefund();
     checkCrtArguments();

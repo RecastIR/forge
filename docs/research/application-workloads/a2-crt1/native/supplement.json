@@ -1,0 +1,31 @@
+{
+  "staged_only": true,
+  "original_probe": "a58682b0be62d98cbdfde853130bdb340a88803b8934b550d7283e0472947f27",
+  "original_header": "0e9fc9a88f8bdb3693a9d5dc57e88db7625a2e7c9b04f3c3648b0b7650e4d779",
+  "inputs": [
+    {
+      "name": "null-left-guard-right",
+      "group": 11,
+      "selector": "L",
+      "index": 2066,
+      "first": 255,
+      "second": 16,
+      "left": "a5a54162005a5a5a5a5a5a5a5a5a5a5a",
+      "right": "a5a54162005a5a5a5a5a5a5a5a5a5a5a",
+      "alias": false,
+      "readonly": false
+    },
+    {
+      "name": "guard-left-null-right",
+      "group": 12,
+      "selector": "M",
+      "index": 2067,
+      "first": 16,
+      "second": 255,
+      "left": "a5a54162005a5a5a5a5a5a5a5a5a5a5a",
+      "right": "a5a54162005a5a5a5a5a5a5a5a5a5a5a",
+      "alias": false,
+      "readonly": false
+    }
+  ]
+}

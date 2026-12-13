@@ -1,0 +1,15 @@
+test_failed_child_never_publishes_campaign (__main__.Campaign.test_failed_child_never_publishes_campaign) ... ok
+test_owned_sequence_with_optional_handler (__main__.Campaign.test_owned_sequence_with_optional_handler) ... ok
+test_bad_lifecycle_or_stream (__main__.Protocol.test_bad_lifecycle_or_stream) ... ok
+test_bad_module_or_locale (__main__.Protocol.test_bad_module_or_locale) ... ok
+test_bad_size_sequence_sentinel_or_seed (__main__.Protocol.test_bad_size_sequence_sentinel_or_seed) ... ok
+test_complete_groups_preserve_signed_bits_and_effects (__main__.Protocol.test_complete_groups_preserve_signed_bits_and_effects) ... ok
+test_corpus (__main__.Protocol.test_corpus) ... ok
+test_fault_requires_isolated_precall (__main__.Protocol.test_fault_requires_isolated_precall) ... ok
+test_missing_or_duplicated_matrix_row (__main__.Protocol.test_missing_or_duplicated_matrix_row) ... ok
+test_producer_identity (__main__.Protocol.test_producer_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.256s
+
+OK

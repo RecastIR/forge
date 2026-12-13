@@ -1,0 +1,36 @@
+{
+  "bytes": 174791164,
+  "format": "tar.xz",
+  "jobs_with_logs": 16,
+  "members": 146,
+  "original_artifact_bytes": 194740047,
+  "original_artifacts": 37,
+  "parts": [
+    {
+      "bytes": 41943040,
+      "name": "evidence.tar.xz.part-00",
+      "sha256": "7dc1d2bd72e76ec96343a40d84bd62c0c621ebd4a62ba63ea4e0a6f242027824"
+    },
+    {
+      "bytes": 41943040,
+      "name": "evidence.tar.xz.part-01",
+      "sha256": "d0ddcd81ef6388763dd30377c93c2f84f002ce1b88e08277c5d87fc56abed024"
+    },
+    {
+      "bytes": 41943040,
+      "name": "evidence.tar.xz.part-02",
+      "sha256": "b2d1a27c20b449df8a26fb0e1cc3049532d498c2a132ed86f3845e1ae5fb78b0"
+    },
+    {
+      "bytes": 41943040,
+      "name": "evidence.tar.xz.part-03",
+      "sha256": "34f15a3cffb439fd7522b37d2c94ee70b23967fe4ca1bbf6ec7fc50109936976"
+    },
+    {
+      "bytes": 7019004,
+      "name": "evidence.tar.xz.part-04",
+      "sha256": "f8d8ecaa59beb8ab48b4aed5f8755f7e752647fefff9c65855446a63fadb2a6b"
+    }
+  ],
+  "sha256": "47f4208bc05f511bb26a0a1f26a2a159900efca08ffbd067fb8862908060ac97"
+}
