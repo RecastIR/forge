@@ -237,14 +237,29 @@ class Trace:
         return result
 
 
+def check_prefix(slot, work):
+    # The first preflight stopped before creating the second slot. Pin that exact
+    # diagnostic, the completed first method and the original allocation clock.
+    require(slot in PLAN["focus"][1:] and (work / "stopped").read_text() == "dev-probe\n", "allocation")
+    for filename, digest in (
+        ("dev-minimal/trace.jsonl", "3a24518f9229f347e8dbb7f2118ef5493591f8b59c132b6d87fe110aa4c8f8a2"),
+        ("dev-probe.log", "72d387b121014b0c6ae5e4ebb483ad76d0449790b5ec8dcbc8006ffc63a384e6"),
+        ("start.json", "4c7c79135dfc189c2cefbcaae941da4b611d22d1d0872fe98f6bdf800a141ce3"),
+    ):
+        require(sha((work / filename).read_bytes()) == digest, filename)
+    require((work / "active").read_bytes() == (work / "start.json").read_bytes(), "reservation")
+    require(not (work / "halted").exists(), "later stop")
+    prior = PLAN["focus"][:PLAN["focus"].index(slot)]
+    require(sorted(p.name for p in work.iterdir() if p.is_dir()) == sorted(prior), "unexpected earlier attempts")
+    for previous in prior:
+        rows = [json.loads(v) for v in (work / previous / "trace.jsonl").read_text().splitlines()]
+        require(rows[0]["slot"] == previous and rows[-1].get("complete") is True
+                and len(rows) == 2 + 2 * rows[-1]["commands"], "incomplete previous observation")
+
+
 def run(slot, work, prepared):
     argv, fixtures, calls, info = prepared
-    require(work.is_dir() and not (work / "stopped").exists(), "allocation")
-    prior = PLAN["focus"][:PLAN["focus"].index(slot)]
-    require(sorted(p.name for p in work.glob("*/trace.jsonl")) == sorted(prior), "unexpected earlier attempts")
-    for previous in prior:
-        require(json.loads((work / previous / "trace.jsonl").read_text().splitlines()[-1]).get("complete") is True,
-                "incomplete previous observation")
+    check_prefix(slot, work)
     directory = work / slot
     directory.mkdir()
     deadline = read(work / "start.json")["start"] + PLAN["caps"]["seconds"] * 10**9

@@ -83,3 +83,19 @@ allocation. Keep partial output and reservations. No retry, replacement,
 relabeling, automatic extension or reuse of results. An incomplete stopped
 run remains incomplete. No four-worker differential rerun, hosted run,
 aggregate qualification or application execution.
+
+## Preflight correction within the original allocation
+
+The first Dev minimal-observation method passed both launches. The adapter
+then compared the literal filename `trace.jsonl` to the preceding slot
+name. It refused to schedule Dev detailed observation before creating that
+directory, entering unittest or launching any test command. The first
+trace, ten stream files and successful completion were checked. No
+watchdog, incorrect result, owner failure or producer drift occurred.
+
+Keep the original stop marker, sample, traceback and allocation clock.
+The corrected prefix check pins their original evidence and allows only
+the five untouched slots in order. It checks all attempt directories,
+including any without a terminal trace. An already observed slot or a
+skipped one is refused. New logs have distinct names. No observations
+are retried. All time spent reconciling this preflight is charged.
