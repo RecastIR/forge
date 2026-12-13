@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import shutil
 import signal
 import struct
 import subprocess
@@ -53,6 +52,8 @@ def read_json(path):
 
 
 def write_json(path, data):
+    with native.admission(path, diagnostic=True):
+        pass
     stream = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
     temporary = Path(stream.name)
     try:
@@ -599,7 +600,8 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
                 stop.check()
                 name = manifest.case["id"]
                 work = folder / name
-                work.mkdir(parents=True, exist_ok=True)
+                with native.admission(work):
+                    work.mkdir(parents=True, exist_ok=True)
                 result = run_case(manifest, definitions.get((name, config)), config, binaries, references,
                                   forge, work, timings)
                 write_json(work / "result.json", result)
@@ -660,97 +662,111 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
     if jobs < 1:
         raise ValueError("jobs must be positive")
     folder = output / config
-    reject_unowned(folder)
+    if native.current_stop.get() is None:
+        reject_unowned(folder)
     if fixture is None and step_summary:
         reject_publication(step_summary)
     if record_tools:
         reject_unowned(forge)
-    output.mkdir(parents=True, exist_ok=True)
     claim = output.parent if output == OUTPUT else output
-    with native.invocation(claim) as stop, (output / ("." + config + ".lock")).open("a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        for source in (binaries / config, references / config):
-            if contains_path(folder, source) or contains_path(source, folder):
-                raise ValueError(f"differential output overlaps input artifacts: {source}")
-        target = folder / fixture if fixture else folder
-        if target.absolute() != target.resolve():
-            raise ValueError(f"refusing symbolic link in output path: {target}")
-        summary_path = folder / "suite.json"
-        if contains_path(target, forge) or contains_path(summary_path, forge):
-            raise ValueError(f"differential output overlaps selected Forge executable: {forge}")
+    with native.invocation(claim, borrow=True) as stop:
+        lock_path = output / ("." + config + ".lock")
+        with native.admission(folder, lock_path):
+            output.mkdir(parents=True, exist_ok=True)
+        with lock_path.open("a+b") as lock:
+            return run_locked(config, fixture, binaries, references, output, forge, suite, jobs,
+                              step_summary, record_tools, standalone_cmake, stop, lock)
+
+
+def run_locked(config, fixture, binaries, references, output, forge, suite, jobs,
+               step_summary, record_tools, standalone_cmake, stop, lock):
+    folder = output / config
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    for source in (binaries / config, references / config):
+        if contains_path(folder, source) or contains_path(source, folder):
+            raise ValueError(f"differential output overlaps input artifacts: {source}")
+    target = folder / fixture if fixture else folder
+    if target.absolute() != target.resolve():
+        raise ValueError(f"refusing symbolic link in output path: {target}")
+    summary_path = folder / "suite.json"
+    if contains_path(target, forge) or contains_path(summary_path, forge):
+        raise ValueError(f"differential output overlaps selected Forge executable: {forge}")
+    from build_guard import reject_nested
+    with native.admission(target, summary_path):
+        reject_nested(target)
         folder.mkdir(exist_ok=True)
         summary_path.unlink(missing_ok=True)
-        if target.exists():
-            shutil.rmtree(target)
-        folder.mkdir(exist_ok=True)
-        summary = dict(schema_version=1, build_config=config, selection=fixture or "all",
-                       status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
-                       run_id=os.environ.get("FORGE_TEST_RUN_ID"))
-        selected = []
-        try:
-            if record_tools:
-                summary.update(stage_inputs(forge))
-            catalog = load_catalog(suite)
-            cases = case_definitions(catalog, suite / "cases.json")
-            selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
-            if not selected:
-                raise ValueError(f"unknown fixture {fixture!r}")
-            run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
-                          step_summary, standalone_cmake)
-            if stop.unsettled:
-                summary["diagnostic"] = "unconfirmed differential retirement"
-                for manifest in selected:
-                    name = manifest.case["id"]
-                    partial = folder / name / "result.json"
-                    if partial.is_file():
-                        index_result(summary, name, read_json(partial))
-                write_json(summary_path, summary)
-                return 1
+    if target.exists():
+        native.reset_tree(target)
+    folder.mkdir(exist_ok=True)
+    summary = dict(schema_version=1, build_config=config, selection=fixture or "all",
+                   status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
+                   run_id=os.environ.get("FORGE_TEST_RUN_ID"))
+    selected = []
+    try:
+        if record_tools:
+            summary.update(stage_inputs(forge))
+        catalog = load_catalog(suite)
+        cases = case_definitions(catalog, suite / "cases.json")
+        selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
+        if not selected:
+            raise ValueError(f"unknown fixture {fixture!r}")
+        run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
+                      step_summary, standalone_cmake)
+        if stop.unsettled:
+            summary["diagnostic"] = "unconfirmed differential retirement"
             for manifest in selected:
                 name = manifest.case["id"]
-                result = read_json(folder / name / "result.json")
-                if result["status"] == "passed":
-                    validate_case(result)
-                index_result(summary, name, result)
-                status = result["status"]
-                label = f"{status.upper()} {name} [{config}]"
-                print(f"{label} {result['scope']}" if result["scope"] else label)
-                if "stages" in result:
-                    print("  " + ", ".join(f"{k}={v}" for k, v in result["stages"].items()))
-                if "reference" in result and result["scope"]:
-                    print(f"  {result['reference']['wine_version']} -> {result['native_target']}, "
-                          f"{result['function']} {result.get('function_rva', '(unresolved)')} {result['signature']}")
-                if "diagnostic" in result:
-                    print(result["diagnostic"])
-                for variant, evidence in result.get("variants", {}).items():
-                    print(f"  {variant}: {evidence['status']}")
-                    for mismatch in evidence.get("differences", []):
-                        print("  " + describe(mismatch))
-                        if "operands" in mismatch:
-                            print("  operands: " + ", ".join(mismatch["operands"]))
-            if not summary["executed"]:
-                raise ValueError("zero differential cases executed")
-            if summary["passed"] + summary["uncovered"] + summary["blocked"] == len(selected):
-                summary["status"] = "passed"
-        except KeyboardInterrupt as error:
-            # The pool has joined. Preserve incomplete retirement as diagnostic evidence.
-            summary.update(status="failed", cases=[], executed=0, passed=0, uncovered=0, blocked=0)
-            for manifest in selected:
-                name = manifest.case["id"]
-                path = folder / name / "result.json"
-                if path.is_file():
-                    result = read_json(path)
-                    index_result(summary, name, result)
-            summary.update(diagnostic=str(error) or "differential run interrupted")
+                partial = folder / name / "result.json"
+                if partial.is_file():
+                    index_result(summary, name, read_json(partial))
             write_json(summary_path, summary)
-            raise
-        except (OSError, ValueError) as error:
-            summary["diagnostic"] = str(error)
-            print(error, file=sys.stderr)
+            return 1
+        for manifest in selected:
+            name = manifest.case["id"]
+            result = read_json(folder / name / "result.json")
+            if result["status"] == "passed":
+                validate_case(result)
+            index_result(summary, name, result)
+            status = result["status"]
+            label = f"{status.upper()} {name} [{config}]"
+            print(f"{label} {result['scope']}" if result["scope"] else label)
+            if "stages" in result:
+                print("  " + ", ".join(f"{k}={v}" for k, v in result["stages"].items()))
+            if "reference" in result and result["scope"]:
+                print(f"  {result['reference']['wine_version']} -> {result['native_target']}, "
+                      f"{result['function']} {result.get('function_rva', '(unresolved)')} {result['signature']}")
+            if "diagnostic" in result:
+                print(result["diagnostic"])
+            for variant, evidence in result.get("variants", {}).items():
+                print(f"  {variant}: {evidence['status']}")
+                for mismatch in evidence.get("differences", []):
+                    print("  " + describe(mismatch))
+                    if "operands" in mismatch:
+                        print("  operands: " + ", ".join(mismatch["operands"]))
+        if not summary["executed"]:
+            raise ValueError("zero differential cases executed")
+        if summary["passed"] + summary["uncovered"] + summary["blocked"] == len(selected):
+            summary["status"] = "passed"
+    except KeyboardInterrupt as error:
+        # The pool has joined. Preserve incomplete retirement as diagnostic evidence.
+        summary.update(status="failed", cases=[], executed=0, passed=0, uncovered=0, blocked=0)
+        for manifest in selected:
+            name = manifest.case["id"]
+            path = folder / name / "result.json"
+            if path.is_file():
+                result = read_json(path)
+                index_result(summary, name, result)
+        summary.update(diagnostic=str(error) or "differential run interrupted")
         write_json(summary_path, summary)
-        print(f"{summary['passed']} passed, {summary['executed']} executed, "
-              f"{summary['uncovered']} reference only, {summary['blocked']} blocked. Report: {summary_path}")
-        return int(summary["status"] != "passed")
+        raise
+    except (OSError, ValueError) as error:
+        summary["diagnostic"] = str(error)
+        print(error, file=sys.stderr)
+    write_json(summary_path, summary)
+    print(f"{summary['passed']} passed, {summary['executed']} executed, "
+          f"{summary['uncovered']} reference only, {summary['blocked']} blocked. Report: {summary_path}")
+    return int(summary["status"] != "passed")
 
 
 def main(argv=None):

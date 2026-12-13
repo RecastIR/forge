@@ -161,8 +161,9 @@ def main():
 
 
 def run_selected(args, cases, output):
-    output.mkdir(parents=True, exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix="run-", dir=output))
+    with native.admission(output):
+        output.mkdir(parents=True, exist_ok=True)
+        folder = Path(tempfile.mkdtemp(prefix="run-", dir=output))
     print(f"Results: {folder}", flush=True)
     failed = 0
     for config in ([args.config] if args.config else ["debug", "release"]):

@@ -44,7 +44,8 @@ class ExecutionFailure(ValueError):
 class ActiveProcesses:
     """One admission boundary for constructing and running commands."""
     def __init__(self):
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
+        self.reservation = None
         self.processes = set()
         self.cancelled = self.unsettled = False
 
@@ -57,6 +58,8 @@ class ActiveProcesses:
     def add(self, process):
         with self.lock:
             self.check()
+            if self.reservation:
+                self.reservation.verify()
             self.processes.add(process)
 
     def remove(self, process):
@@ -108,57 +111,143 @@ def unsettled():
     return stop is not None and stop.unsettled
 
 
+class Reservation:
+    """Only the initiating context owns the directory lock and may unlink the marker."""
+    def __init__(self, root, descriptor):
+        self.root = root
+        self.identity = os.fstat(descriptor)
+        self.marker = root / ".ctest-unsettled"
+        self.claim = os.urandom(32)
+        if not os.path.samestat(self.identity, root.lstat()):
+            raise ValueError("replaced differential root")
+        with self.marker.open("xb") as stream:
+            stream.write(self.claim)
+            stream.flush()
+            os.fsync(stream.fileno())
+            self.initial = os.fstat(stream.fileno())
+
+    def verify(self, *paths):
+        from build_guard import MARKERS, reject_unowned
+        reject_unowned(self.root.parent)
+        if not os.path.samestat(self.identity, self.root.lstat()):
+            raise ValueError("replaced differential root")
+        try:
+            actual = self.marker.lstat()
+        except FileNotFoundError:
+            # Leave a refusal, never a new release capability.
+            with self.marker.open("xb") as tombstone:
+                tombstone.write(b"lost differential reservation")
+            raise ValueError("missing differential reservation")
+        if (not os.path.samestat(self.initial, actual) or actual.st_nlink != 1
+                or self.marker.read_bytes() != self.claim):
+            raise ValueError("changed differential reservation")
+        for path in (self.root, *paths):
+            path = Path(path).absolute()
+            if not path.is_relative_to(self.root) or path.resolve() != path:
+                raise ValueError(f"outside physical differential reservation: {path}")
+            for directory in (path, *path.parents):
+                for name in MARKERS:
+                    candidate = directory / name
+                    if candidate == self.marker:
+                        continue
+                    try:
+                        candidate.lstat()
+                    except FileNotFoundError:
+                        continue
+                    except NotADirectoryError:
+                        if directory == path:
+                            break
+                        raise
+                    raise ValueError(f"Managed or unsettled build ({candidate})")
+                if directory == self.root:
+                    break
+            if path.is_file() and path.stat().st_nlink != 1:
+                raise ValueError(f"multiply linked differential output: {path}")
+
+
+@contextmanager
+def admission(*paths, diagnostic=False):
+    """Serialize disposition changes with short filesystem handoffs, never child waits."""
+    stop = current_stop.get()
+    if stop is None:
+        yield
+        return
+    with stop.lock:
+        if not diagnostic:
+            stop.check()
+        if stop.reservation:
+            try:
+                stop.reservation.verify(*paths)
+            except BaseException:
+                stop.refuse()
+                raise
+        yield
+
+
+def reset_tree(folder):
+    from build_guard import reject_nested
+    with admission(folder):
+        reject_nested(folder)
+        shutil.rmtree(folder)
+
+
 @contextmanager
 def scratch(dir):
-    """Keep potentially live files in their claimed root on an uncertain exit."""
-    folder = tempfile.mkdtemp(dir=dir)
+    """Preserve possibly live children on either failure or normal scope exit."""
+    with admission(dir):
+        folder = tempfile.mkdtemp(dir=dir)
     try:
         yield folder
     except BaseException as error:
-        if not unsettled() and (getattr(error, "cleanup", None) or {}).get("status") != "unconfirmed":
-            shutil.rmtree(folder)
+        if (getattr(error, "cleanup", None) or {}).get("status") == "unconfirmed":
+            if stop := current_stop.get():
+                stop.refuse()
+        elif not unsettled():
+            reset_tree(folder)
         raise
     else:
         if not unsettled():
-            shutil.rmtree(folder)
+            reset_tree(folder)
 
 
 @contextmanager
-def invocation(root):
-    """Reserve shared writable paths. Only this invocation can release its claim."""
+def invocation(root, *, borrow=False, fresh=False):
     from build_guard import reject_unowned
+    root = Path(root).absolute()
+    parent = current_stop.get()
+    if borrow and parent is not None and parent.reservation:
+        with admission(root):
+            pass
+        yield parent
+        return
     reject_unowned(root)
-    root.mkdir(exist_ok=True, parents=True)
+    if root.resolve() != root:
+        raise ValueError(f"refusing symbolic link in output path: {root}")
+    root.mkdir(exist_ok=not fresh, parents=True)
     descriptor = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-    stop = current_stop.get() or ActiveProcesses()
+    stop = ActiveProcesses()
     try:
         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
         reject_unowned(root)
-        stop.check()
-        identity = os.fstat(descriptor)
-        if not os.path.samestat(identity, root.lstat()):
-            raise ValueError("replaced differential root")
-        marker = root / ".ctest-unsettled"
-        claim = os.urandom(32)
-        with marker.open("xb") as stream:
-            stream.write(claim)
-            stream.flush()
-            os.fsync(stream.fileno())
-            initial = os.fstat(stream.fileno())
+        reservation = stop.reservation = Reservation(root, descriptor)
         token = current_stop.set(stop)
         try:
+            with admission(root):
+                pass
             yield stop
         finally:
             current_stop.reset(token)
-            if stop.processes:
-                stop.refuse()
-                raise ValueError("unreleased differential registrations")
-            if not stop.unsettled:
-                if (not os.path.samestat(identity, root.lstat()) or not os.path.samestat(initial, marker.lstat())
-                        or marker.lstat().st_nlink != 1 or marker.read_bytes() != claim):
+            with stop.lock:
+                if stop.processes:
                     stop.refuse()
-                    raise ValueError("changed differential reservation")
-                marker.unlink()
+                    raise ValueError("unreleased differential registrations")
+                if not stop.unsettled:
+                    try:
+                        reservation.verify()
+                        reservation.marker.unlink()
+                    except BaseException:
+                        stop.refuse()
+                        raise
     finally:
         os.close(descriptor)
 
@@ -177,6 +266,12 @@ def supervised(args, **options):
         if process is not None:
             process.terminate_group()
 
+    if stop and stop.reservation:
+        if "cwd" in options:
+            with admission(options["cwd"]):
+                pass
+        if "env" not in options:
+            options["env"] = dict(os.environ, TMPDIR=str(stop.reservation.root))
     with deferred_stops(request):
         try:
             process = ProcessOwner(args, registry=stop, **options)
@@ -280,9 +375,16 @@ def failure_facts(error):
     return {}
 
 
+def temporary_file():
+    stop = current_stop.get()
+    root = stop.reservation.root if stop and stop.reservation else None
+    with admission():
+        return tempfile.TemporaryFile(dir=root)
+
+
 def capture(args, *, timeout=None, text=False):
     """Helper invocation with the caller’s existing deadline. Read file-backed output only after settlement."""
-    with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+    with temporary_file() as output, temporary_file() as errors:
         status = command_status(args, output, errors, timeout=timeout)
         output.seek(0)
         errors.seek(0)
@@ -307,6 +409,8 @@ def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT, check=False
 
 
 def command(args, log, stdout=None, *, timeout=COMMAND_TIMEOUT):
+    with admission(log, *([stdout] if stdout else [])):
+        pass
     with log.open("ab") as errors, (stdout.open("wb") if stdout else nullcontext(errors)) as output:
         try:
             command_status(args, output, errors, timeout=timeout, check=True)
@@ -330,7 +434,7 @@ def configure(tree, config, args):
 def phase(name, args, log, timings=None, *, objects_ready=None, timeout=COMMAND_TIMEOUT):
     if timings is None:
         timings = current_timings.get()
-    with log.open("a") as stream:
+    with admission(log), log.open("a") as stream:
         print(f"\n--- {name} ---", file=stream)
     started = time.monotonic()
     try:
@@ -345,7 +449,7 @@ def phase(name, args, log, timings=None, *, objects_ready=None, timeout=COMMAND_
         if timings is not None:
             timings[name] += elapsed
             timings[name + " invocations"] += 1
-        with log.open("a") as stream:
+        with admission(log, diagnostic=True), log.open("a") as stream:
             print(f"{name}: {elapsed:.3f}s", file=stream)
 
 
@@ -359,6 +463,11 @@ def file_identity(path):
 
 
 def clear_products(work, products, ir):
+    with admission(work):
+        _clear_products(work, products, ir)
+
+
+def _clear_products(work, products, ir):
     for directory in (work / "native", work / "native/bin", work / "native/tests"):
         if directory.is_symlink():
             raise ValueError(f"refusing symlink in native output: {directory}")
@@ -400,6 +509,8 @@ class SuiteBuild:
                      if old is not None and file_identity(path) != old), None)
 
     def prepare(self):
+        with admission(self.tree, self.configuration_log):
+            pass
         if self.error is not None:
             raise ValueError(str(self.error)) from self.error
         if not self.configured:
@@ -430,7 +541,7 @@ class SuiteBuild:
             raise ValueError(f"unexpected suite compiler input: {ir}")
         evidence = evidence or work
         log_path = evidence / "compilation.log"
-        with log_path.open("a") as log:
+        with admission(log_path), log_path.open("a") as log:
             print(f"Shared configuration: {os.path.relpath(self.configuration_log, evidence)}", file=log)
         self.prepare()
         target = "-".join(("diff", *case_id.parts, variant))
@@ -442,11 +553,13 @@ class SuiteBuild:
             # A failed link can still have built valid shared prerequisites.
             # Before that boundary, let CMake regenerate any partial product.
             completed_objects = (work / "native/tests/objects.ready").is_file()
-            for path in ([] if unsettled() else pending):
-                if completed_objects:
-                    self.identities[path] = file_identity(path)
-                else:
-                    path.unlink(missing_ok=True)
+            if pending and not unsettled():
+                with admission(self.tree):
+                    for path in pending:
+                        if completed_objects:
+                            self.identities[path] = file_identity(path)
+                        else:
+                            path.unlink(missing_ok=True)
 
 
 class HarnessProjects:
@@ -477,7 +590,8 @@ class HarnessProjects:
 
         slot = project.folder / "harness" / harness
         source = slot / "generated/lifted.ll"
-        source.parent.mkdir(parents=True, exist_ok=True)
+        with admission(source, work, work / "compilation.log"):
+            source.parent.mkdir(parents=True, exist_ok=True)
         scratch = slot / variant
         scratch.mkdir(exist_ok=True)
         executable = Path("native/bin") / ("differential_" + harness)
@@ -492,7 +606,8 @@ class HarnessProjects:
         # Release the slot even after an injected failure. The executable is
         # published last, after its intermediates have reached their owner.
         try:
-            shutil.copyfile(ir, source)
+            with admission(source):
+                shutil.copyfile(ir, source)
             try:
                 project.build(source, harness, scratch, config, variant, evidence=work)
             except (OSError, ValueError) as error:
@@ -503,21 +618,24 @@ class HarnessProjects:
                     if product.is_file() and not product.is_symlink():
                         try:
                             (work / relative).parent.mkdir(parents=True, exist_ok=True)
-                            product.replace(work / relative)
+                            with admission(product, work / relative):
+                                product.replace(work / relative)
                         except OSError as transfer:
                             with (work / "compilation.log").open("a") as log:
                                 print(f"Could not preserve {relative}: {transfer}", file=log)
                 raise ValueError(f"{error}\nNative input: {ir}") from error
-            for relative in [*intermediates, executable]:
-                (work / relative).parent.mkdir(parents=True, exist_ok=True)
-                (scratch / relative).replace(work / relative)
+            with admission(scratch, work):
+                for relative in [*intermediates, executable]:
+                    (work / relative).parent.mkdir(parents=True, exist_ok=True)
+                    (scratch / relative).replace(work / relative)
         finally:
             # A failed variant can still leave a usable configured graph.
-            if project.configured and not unsettled():
-                self.projects[key] = project
             if not unsettled():
-                source.unlink(missing_ok=True)
-                (scratch / executable).unlink(missing_ok=True)
+                with admission(source, scratch):
+                    if project.configured:
+                        self.projects[key] = project
+                    source.unlink(missing_ok=True)
+                    (scratch / executable).unlink(missing_ok=True)
         return work / executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
 
@@ -559,7 +677,8 @@ def build_targets(tree, target, ir, harness, work, config, variant, timings=None
                 raise ValueError(f"native object compilation did not produce {path} ({log.name})")
     except BaseException:
         if not unsettled():
-            executable.unlink(missing_ok=True)
+            with admission(work):
+                executable.unlink(missing_ok=True)
         raise
     return executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
@@ -608,7 +727,8 @@ def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_L
         stream_errors = []
         for name, data in streams.items():
             try:
-                (work / (name + ".bin")).write_bytes(data)
+                with admission(work / (name + ".bin"), diagnostic=True):
+                    (work / (name + ".bin")).write_bytes(data)
             except OSError as error:
                 stream_errors.append(f"{name}.bin: {error}")
         if stream_errors:

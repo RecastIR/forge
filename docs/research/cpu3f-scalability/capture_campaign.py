@@ -88,7 +88,7 @@ class CampaignCommands(Recorder):
 
 class CampaignExperiment(inspect_ir.Experiment):
     def __init__(self, args):
-        super().__init__(args.output.resolve(), args.llvm_bin.resolve(), args.lift_probe.resolve(),
+        super().initialize(args.output.resolve(), args.llvm_bin.resolve(), args.lift_probe.resolve(),
                          args.producer_build_record.resolve())
         self.args = args
         self.definitions_by_tag = {}
@@ -530,8 +530,8 @@ def main():
     args = parser.parse_args()
     args.count = campaign.TIERS[args.tier] if args.count is None else args.count
     campaign.require(1 <= args.count <= campaign.MAX_INPUTS, "input budget must be 1..16384 per specimen")
-    experiment = CampaignExperiment(args)
-    with native.invocation(experiment.output):
+    with native.invocation(args.output, fresh=True):
+        experiment = CampaignExperiment(args)
         return run_experiment(experiment)
 
 

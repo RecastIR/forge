@@ -10,14 +10,13 @@ from pathlib import Path
 import selectors
 import subprocess
 import sys
-import tempfile
 import time
 
 import campaign
 
 sys.path.insert(0, str(campaign.ROOT / "tests/differential/reference"))
 from memory_events import file_identity
-from native import CleanupFailure, confirmed_cleanup, supervised, unsettled
+from native import CleanupFailure, confirmed_cleanup, supervised, temporary_file, unsettled
 from retirement import replay
 from unicorn_reference import ReferenceCode, execute
 
@@ -38,7 +37,7 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
     before = after = None
     try:
         before = file_identity(Path(executable))
-        with tempfile.TemporaryFile() as source:
+        with temporary_file() as source:
             source.write(data)
             source.seek(0)
             with supervised([str(executable)], stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:

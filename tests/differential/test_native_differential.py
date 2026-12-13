@@ -2,12 +2,10 @@
 import argparse
 from collections import Counter
 from contextlib import contextmanager
-import fcntl
 import json
 import os
 from pathlib import Path
 import re
-import shutil
 import signal
 import struct
 import sys
@@ -34,16 +32,15 @@ class NativeDifferentialTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        root = diff.BUILD / "tmp"
-        root.mkdir(parents=True, exist_ok=True)
-        temporary = cls.enterClassContext(diff.native.scratch(root))
-        token = diff.native.negative_projects.set(diff.native.HarnessProjects(Path(temporary), cls.configuration_logs))
+        cls.enterClassContext(diff.native.invocation(OUTPUT.parent, borrow=True))
+        cls.scratch_root = Path(cls.enterClassContext(diff.native.scratch(OUTPUT.parent)))
+        projects = diff.native.HarnessProjects(cls.scratch_root / "projects", cls.configuration_logs)
+        token = diff.native.negative_projects.set(projects)
         cls.addClassCleanup(diff.native.negative_projects.reset, token)
 
     def setUp(self):
         self.slow_subtests = []
-        self.tmp = diff.BUILD / "tmp"
-        self.tmp.mkdir(parents=True, exist_ok=True)
+        self.tmp = self.scratch_root
 
     @contextmanager
     def subTest(self, *args, **params):
@@ -63,8 +60,9 @@ class NativeDifferentialTests(unittest.TestCase):
         evidence = None
         if os.getenv("GITHUB_ACTIONS") == "true":
             evidence = OUTPUT / "startup" / config / manifest.case["id"] / "result.json"
-            evidence.parent.mkdir(parents=True, exist_ok=True)
-            evidence.write_bytes((work / "result.json").read_bytes())
+            with diff.native.admission(evidence):
+                evidence.parent.mkdir(parents=True, exist_ok=True)
+                evidence.write_bytes((work / "result.json").read_bytes())
         self.assertEqual(report.get("failure_stage"), "translation", report.get("diagnostic"))
         self.assertEqual(report["stages"], dict(reference="passed", recovery="failed", translation="failed",
                                                 native_build="not_run", publication="not_run", artifact="not_run",
@@ -1150,12 +1148,18 @@ class MandatoryResult(unittest.TextTestResult):
 
 
 def run_mandatory(forge):
+    with diff.native.invocation(OUTPUT.parent, borrow=True):
+        return record_tests(forge)
+
+
+def record_tests(forge):
     for tool in (forge, recovery_contract(forge), lift_contract(forge)):
         if diff.contains_path(OUTPUT, tool):
             raise ValueError(f"negative evidence directory overlaps native tool: {tool}")
-    if OUTPUT.exists():
-        shutil.rmtree(OUTPUT)
-    OUTPUT.mkdir()
+    with diff.native.admission(OUTPUT):
+        if OUTPUT.exists():
+            diff.native.reset_tree(OUTPUT)
+        OUTPUT.mkdir()
     report = dict(schema_version=2, stage="negative_tests", status="failed", tests=[],
                   run_id=os.environ.get("FORGE_TEST_RUN_ID"))
     try:
@@ -1201,18 +1205,15 @@ def main():
     reject_unowned(args.forge)
     reject_unowned(OUTPUT)
     NativeDifferentialTests.forge = args.forge.resolve()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with (OUTPUT.parent / ".negative-tests.lock").open("a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with diff.native.invocation(OUTPUT.parent):
         if OUTPUT.is_symlink():
             raise ValueError(f"refusing symbolic link in output path: {OUTPUT}")
         if args.record_suite:
             NativeDifferentialTests.configuration_logs = OUTPUT / "cmake-workers"
-            with diff.native.invocation(OUTPUT.parent):
-                return run_mandatory(NativeDifferentialTests.forge)
-        with diff.native.invocation(OUTPUT.parent):
+            return run_mandatory(NativeDifferentialTests.forge)
+        with diff.native.admission(OUTPUT / "suite.json"):
             (OUTPUT / "suite.json").unlink(missing_ok=True)
-            unittest.main(argv=[sys.argv[0], *tests])
+        unittest.main(argv=[sys.argv[0], *tests])
 
 
 if __name__ == "__main__":
