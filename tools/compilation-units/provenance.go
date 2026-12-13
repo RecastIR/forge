@@ -3,11 +3,11 @@
 package main
 
 import (
-	"bytes"
 	"crypto/sha256"
 	"debug/buildinfo"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -24,7 +24,11 @@ import (
 )
 
 // Set only by the retained snapshot build, before executing the native probe.
-var builtSourceDigest, builtRevision, builtTree string
+var builtSourceDigest, builtRevision, builtTree, builtSchemas string
+
+// Bind both schema names into observable binary metadata. Relabelling all
+// three JSON records cannot upgrade a historical producer.
+const producerSchemas = receiptSchema + "/" + buildSchema
 
 var captureInputPatterns = []string{"tools/go.mod", "tools/compilation-units/*.go",
 	"tools/internal/research/*.go", "docs/research/compilation-units/*.ll"}
@@ -94,7 +98,8 @@ func trustedSources(root string) (map[string]string, error) {
 
 func buildFlags(record buildRecord) string {
 	return "-X main.builtSourceDigest=" + record.SourceDigest +
-		" -X main.builtRevision=" + record.Revision + " -X main.builtTree=" + record.Tree
+		" -X main.builtRevision=" + record.Revision + " -X main.builtTree=" + record.Tree +
+		" -X main.builtSchemas=" + producerSchemas
 }
 
 func goBuildArguments(record buildRecord, executable string) []string {
@@ -115,6 +120,8 @@ func buildSettings(info *debug.BuildInfo) map[string]string {
 // carries that snapshot's identity; runtime source copying cannot bless an old
 // executable. The enclosing capture is build evidence, never native success.
 func prepareBuild(root, output string) (result error) {
+	ctx, stop := commandContext()
+	defer stop()
 	if runtime.Version() != goVersion {
 		return fmt.Errorf("snapshot build requires %s; observed %s", goVersion, runtime.Version())
 	}
@@ -142,11 +149,11 @@ func prepareBuild(root, output string) (result error) {
 		if result != nil {
 			c.report.Error = result.Error()
 		}
-		if err := c.finish(); result == nil && err != nil {
-			result = err
-		}
+		result = errors.Join(result, c.finish(), ctx.Err())
 	}()
+	c.ctx = ctx
 	c.timeout = 2 * time.Minute
+	c.report.Configuration["command_timeout_seconds"] = "120"
 	revision, err := c.run("build-revision", []string{"git", "rev-parse", "HEAD"}, "")
 	if err != nil {
 		return err
@@ -170,7 +177,7 @@ func prepareBuild(root, output string) (result error) {
 		return fmt.Errorf("selected Go executable does not match the running bootstrap toolchain")
 	}
 	record := buildRecord{
-		Schema: "forge-build1-runner-build-v1", Revision: revision, Tree: tree,
+		Schema: buildSchema, Revision: revision, Tree: tree,
 		SourceState: state, GoVersion: runtime.Version(), GoTool: c.report.Tools["go"],
 		Sources: c.report.Inputs, SourceDigest: sourceDigest(c.report.Inputs),
 		Environment: map[string]string{
@@ -208,16 +215,10 @@ func prepareBuild(root, output string) (result error) {
 	_, buildErr := c.runBound("build-runner", argv, "", inputs, []string{executable})
 	c.root = root
 	record.BuildCommand = c.report.Commands[len(c.report.Commands)-1]
-	if buildErr == nil {
-		record.Executable, buildErr = c.identify(executable)
+	if buildErr != nil {
+		return buildErr
 	}
-	data, err := json.MarshalIndent(record, "", "  ")
-	if err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(output, "build.json"), append(data, '\n'), 0o600); err != nil {
-		return err
-	}
+	record.Executable, buildErr = c.identify(executable)
 	if buildErr != nil {
 		return buildErr
 	}
@@ -230,6 +231,23 @@ func prepareBuild(root, output string) (result error) {
 	}
 	if info.GoVersion != goVersion || buildSettings(info)["-ldflags"] != buildFlags(record) {
 		return fmt.Errorf("built runner does not contain the required source/toolchain build identity")
+	}
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	data, err := json.MarshalIndent(record, "", "  ")
+	if err != nil {
+		return err
+	}
+	temp := filepath.Join(output, "build.json.tmp")
+	if err := os.WriteFile(temp, append(data, '\n'), 0o600); err != nil {
+		return err
+	}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if err := os.Rename(temp, filepath.Join(output, "build.json")); err != nil {
+		return err
 	}
 	fmt.Printf("snapshot runner: %s\nbuild manifest: %s\n", executable, filepath.Join(output, "build.json"))
 	return nil
@@ -289,8 +307,11 @@ func (c *capture) captureProvenance(o options) error {
 	if err := decodeBuildRecord(data, &record); err != nil {
 		return err
 	}
-	if builtRevision == "" || builtSourceDigest != record.SourceDigest || builtRevision != record.Revision || builtTree != record.Tree {
+	if builtSchemas != producerSchemas || builtRevision == "" || builtSourceDigest != record.SourceDigest || builtRevision != record.Revision || builtTree != record.Tree {
 		return fmt.Errorf("executing runner was not built from the supplied source snapshot")
+	}
+	if err := validatePreparation(filepath.Dir(manifest), record); err != nil {
+		return fmt.Errorf("producer preparation: %w", err)
 	}
 	current, err := os.Executable()
 	if err != nil {
@@ -331,15 +352,7 @@ func (c *capture) captureProvenance(o options) error {
 }
 
 func decodeBuildRecord(data []byte, record *buildRecord) error {
-	if err := rejectDuplicateJSONKeys(data); err != nil {
-		return err
-	}
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(record); err != nil {
-		return err
-	}
-	return nil
+	return decodeCurrent(data, record)
 }
 
 func retainedProducerArtifact(directory string, item artifact) error {
@@ -378,7 +391,7 @@ func validateProducer(root, directory string, producer *producerIdentity, inputs
 	if err := decodeBuildRecord(data, &record); err != nil {
 		return err
 	}
-	if record.Schema != "forge-build1-runner-build-v1" || record.GoVersion != goVersion || producer.GoVersion != goVersion || record.SourceState != "" ||
+	if record.Schema != buildSchema || record.GoVersion != goVersion || producer.GoVersion != goVersion || record.SourceState != "" ||
 		record.Revision != producer.Revision || record.Tree != producer.Tree || record.SourceDigest != producer.SourceDigest ||
 		record.SourceDigest != sourceDigest(record.Sources) || !reflect.DeepEqual(record.Sources, inputs) {
 		return fmt.Errorf("producer revision/source/toolchain contract mismatch")
@@ -393,8 +406,11 @@ func validateProducer(root, directory string, producer *producerIdentity, inputs
 		return fmt.Errorf("invalid producer commit, tree or Go executable identity")
 	}
 	producerDir := filepath.Join(directory, "producer")
+	if err := validatePreparation(producerDir, record); err != nil {
+		return err
+	}
 	row := record.BuildCommand
-	if row.ReturnCode == nil || *row.ReturnCode != 0 || row.TimedOut || row.Error != "" || row.Cleanup.Presence != "absent" || row.Cleanup.StopRequested || row.Cleanup.ProbeError != "" {
+	if row.ReturnCode == nil || *row.ReturnCode != 0 || row.TimedOut || row.Error != "" || !row.Owner.Retired || row.Owner.Cancelled {
 		return fmt.Errorf("runner build did not complete cleanly")
 	}
 	if row.State != "passed" || !row.Passed || row.ValidationError != "" || row.Expectation != "exit zero" || row.Executable.Path == "" || row.Executable.SHA256 == "" {
@@ -481,4 +497,78 @@ func validateProducer(root, directory string, producer *producerIdentity, inputs
 		}
 	}
 	return nil
+}
+
+// Reconstruct ALL preparation commands, including the commands that supplied
+// the manifest's inputs. This receipt is never a native experiment.
+func validatePreparation(dir string, b buildRecord) error {
+	raw, err := os.ReadFile(filepath.Join(dir, "receipt.json"))
+	if err != nil {
+		return err
+	}
+	var prep receipt
+	if err := decodeCurrent(raw, &prep); err != nil {
+		return err
+	}
+	if b.Schema != buildSchema || prep.Host["system"] != b.Environment["GOOS"] || prep.Host["machine"] != b.Environment["GOARCH"] ||
+		prep.Host["go"] != goVersion || b.BuildCommand.Directory != filepath.Join(prep.Configuration["capture_directory"], "inputs", "tools", "compilation-units") ||
+		prep.Schema != receiptSchema || prep.Status != "not_run" || prep.Error != "" || prep.Provenance != nil ||
+		prep.Configuration["command_timeout_seconds"] != "120" || prep.Configuration["retirement_budget_ms"] != "1000" ||
+		!reflect.DeepEqual(prep.Inputs, b.Sources) || prep.Tools["go"] != b.GoTool || len(prep.Commands) != 5 ||
+		!reflect.DeepEqual(prep.Commands[4], b.BuildCommand) {
+		return fmt.Errorf("inconsistent preparation receipt")
+	}
+	if err := validateInventory(prep); err != nil {
+		return err
+	}
+	for _, e := range prep.Experiments {
+		if e.Status != "not_run" {
+			return fmt.Errorf("build attempted native experiment")
+		}
+	}
+	expected := []struct {
+		label  string
+		args   []string
+		output string
+	}{
+		{"build-revision", []string{"git", "rev-parse", "HEAD"}, b.Revision},
+		{"build-tree", []string{"git", "rev-parse", "HEAD^{tree}"}, b.Tree},
+		{"build-source-state", []string{"git", "status", "--porcelain=v1", "--untracked-files=all"}, ""},
+		{"tool-go", []string{b.GoTool.Path, "version"}, b.GoTool.Version},
+		{"build-runner", b.BuildCommand.Argv, ""},
+	}
+	for i, row := range prep.Commands {
+		want := expected[i]
+		if row.Label != want.label || !reflect.DeepEqual(row.Argv, want.args) || row.Experiment != "" ||
+			row.State != "passed" || !row.Passed || row.Expectation != "exit zero" ||
+			!processOutcome(row, nil) || row.Executable.Size <= 0 || len(row.Executable.SHA256) != 64 {
+			return fmt.Errorf("invalid preparation command %s", want.label)
+		}
+		if _, err := validateStreams(dir, row, prep.RetainedFiles); err != nil {
+			return err
+		}
+		if i < 4 {
+			out, err := readRetained(dir, row.Stdout)
+			if err != nil || strings.TrimSpace(string(out)) != want.output || row.Directory != prep.Configuration["repository_root"] || len(row.Inputs)+len(row.Outputs) != 0 {
+				return fmt.Errorf("invalid preparation observation %s", want.label)
+			}
+			if i < 3 && row.Executable != prep.Commands[0].Executable || i == 3 && (row.Executable.Path != b.GoTool.Path || row.Executable.SHA256 != b.GoTool.SHA256 || row.Executable.Size != b.GoTool.Size) {
+				return fmt.Errorf("preparation executable changed")
+			}
+		}
+	}
+	expectedFiles := map[string]string{"runner": b.Executable.SHA256}
+	for name, digest := range b.Sources {
+		expectedFiles["inputs/"+name] = digest
+	}
+	for _, row := range prep.Commands {
+		for _, a := range []artifact{row.Stdout, row.Stderr} {
+			expectedFiles[a.Path] = a.SHA256
+		}
+	}
+	expectedFiles["build.json"], err = research.FileSHA256(filepath.Join(dir, "build.json"))
+	if err != nil || !reflect.DeepEqual(expectedFiles, prep.RetainedFiles) {
+		return fmt.Errorf("incomplete or inconsistent preparation inventory")
+	}
+	return validateRetainedFiles(dir, prep)
 }
