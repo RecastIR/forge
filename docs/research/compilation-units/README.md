@@ -1,14 +1,12 @@
 # BUILD.1: LLVM mechanism feasibility and retained obligations
 
-**Status: BUILD.1-V corrects the runner and evidence contract; native qualification
-is pending the explicitly selected macOS ARM64 workflow.** The pinned Go
-1.27.4 toolchain has now been provisioned on Linux and the corrected package has
-compiled and passed focused tests and vet (43 top-level tests). Native O0/O2 mechanisms are still
-unqualified until a complete retained capture passes independent replay. The
-original blocked Python and Go preflights remain unchanged historical attempts.
-[Selected native run](https://github.com/RecastIR/forge/actions/runs/48095521342)
-and [retained status](evidence/build1v/native-attempt-1.json): queued with no
-assigned runner at the recorded observation; BUILD.1-V remains **incomplete**.
+**BUILD.1-V remains incomplete.** The [BUILD.1-V.1 retirement correction](retirement/README.md)
+is available for independent review. Local macOS ARM64 retirement controls
+passed. The new source-bound preflight deliberately left LLVM unselected.
+The original [queued observation](evidence/build1v/native-attempt-1.json)
+and [later cancellation record](retirement/attempt-1-completed.json) describe
+the same attempt. The job never received a runner. Native O0/O2 qualification
+still requires a separately authorized campaign and complete offline replay.
 
 This appendix supports the [compilation-unit architecture](../compilation-unit-architecture.md)
 and [cross-unit contracts](../compilation-unit-contracts.md). It supplies a small,
@@ -212,12 +210,15 @@ local Python checks do not qualify the replacement Go implementation.
 The [initial Go preflight](evidence/go-preflight/receipt.json) likewise remains
 unchanged after review. Its [source archive](evidence/go-preflight/source-archive.json)
 retains the exact changed Go inputs; the
-[reviewed preflight](evidence/go-preflight-reviewed/receipt.json) binds the current
+[reviewed preflight](evidence/go-preflight-reviewed/receipt.json) binds its historical
 inputs. Both stop at the unavailable pinned toolchain, before any test or driver
 execution.
 
 ### Capture limitations retained for native qualification
 
+The [command owner](retirement/README.md) reserves the leader through
+destructive cleanup and pre-reap settlement. The independent v4 verifier
+requires a matching reap and final non-destructive absence observation.
 The process-group observer conservatively fails on a remaining or uninspectable
 group. Sending a stop signal is not proof of completed drainage. It does not
 provide a process census, detect descendants that deliberately leave their

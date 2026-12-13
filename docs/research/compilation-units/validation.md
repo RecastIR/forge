@@ -1,6 +1,16 @@
 # BUILD.1-V validation and limitations
 
-## Current qualification work
+## BUILD.1-V.1 retirement review
+
+The [retirement report](retirement/README.md) records the corrected producer,
+v4 receipt proposal, native lifecycle observations, omission controls and
+[offline replay instructions](retirement/reproduction.md). The original
+[attempt subsequently ended](retirement/attempt-1-completed.json) with a failed
+run and a cancelled qualification job before assignment. The queued observation
+below is preserved at its original timestamp. All native and downstream
+integration obligations remain open.
+
+## Original BUILD.1-V qualification work
 
 BUILD.1-V starts from PR #73 at
 `2791dca3e26dfd0ce2f388c19606e3861de67122`. It corrects the research runner,
@@ -32,10 +42,11 @@ source tree `0432d144cc4d63de0f8b8a7bd35bff2783c048fe`.
 The portable results and complete retained compiled producer are in
 [`linux-pinned-runner.tar.gz`](evidence/build1v/linux-pinned-runner.tar.gz),
 with an external [archive identity and outcome record](evidence/build1v/linux-pinned-runner.json).
-Extract the archive into a fresh directory and run the source-bound runner or
-`go run . -verify` against its `capture/` directory using this trusted producer
-source checkout. Offline replay does not execute the archived binary; it reads
-its Go build metadata and verifies its exact bytes.
+For the original v3 verification, build the verifier from the trusted
+producer revision above and use its `-verify` mode on the extracted `capture/`
+directory. The [historical replay procedure](retirement/reproduction.md#historical-reads)
+also checks the archive digests and current legacy reader. It treats the
+archived binary as data.
 
 The first bootstrap development attempt compiled successfully but failed its
 metadata qualification because Go omits `-ldflags` metadata under `-trimpath`.

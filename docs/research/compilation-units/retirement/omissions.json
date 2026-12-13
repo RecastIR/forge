@@ -1,0 +1,80 @@
+{
+  "go": "go version go1.27.4 darwin/arm64",
+  "controls": {
+    "intact": {
+      "binary_sha256": "5e36f58ad189c40f7bd3168b936341b498ed2dd061efb4fb61b6d4b5da0994f0",
+      "exit": 0,
+      "observations": [
+        "ordinary events=exit,members,exit,members,wait,probe retired=true streams=retained accepted=true",
+        "cancel events=exit,members,exit,members,wait,probe retired=true streams=retained accepted=false",
+        "cleanup-failure events=exit,members,exit,members,wait,probe retired=false streams=partial accepted=false",
+        "negative events=exit,members,exit,members,wait,probe retired=false streams=partial accepted=false"
+      ],
+      "detected": null
+    },
+    "premature-reap": {
+      "binary_sha256": "91b08919a914966cda5110b1e97d08b3e7bf506603ab0e46d5f8efcba65c908f",
+      "exit": 1,
+      "observations": [
+        "ordinary events=exit,members,wait retired=false streams=partial accepted=false"
+      ],
+      "detected": "boundary ordering mismatch"
+    },
+    "post-release-stop": {
+      "binary_sha256": "521aaa43839b80127dcc6a62c52aa95b624456b412de0983b9a11d8f420ca9ee",
+      "exit": 1,
+      "observations": [
+        "ordinary events=exit,members,exit,members,wait,probe,destructive-intent retired=true streams=retained accepted=true"
+      ],
+      "detected": "boundary ordering mismatch"
+    },
+    "duplicate-reap": {
+      "binary_sha256": "16070db38b99b2b8cf918d0c5804dc8d689e120227412833e5e46e35f5ccf326",
+      "exit": 1,
+      "observations": [
+        "ordinary events=exit,members,exit,members,wait,probe,wait retired=true streams=retained accepted=true"
+      ],
+      "detected": "boundary ordering mismatch"
+    },
+    "cancellation-bypass": {
+      "binary_sha256": "caf273cd9b21d84b603da409825c01a1e87d9c8a02f69af0269965886b05be53",
+      "exit": 1,
+      "observations": [
+        "cancel events=exit,destructive-intent,members,exit,members,wait,probe retired=true streams=retained accepted=false"
+      ],
+      "detected": "boundary ordering mismatch"
+    },
+    "no-settlement": {
+      "binary_sha256": "26e4dec1f81b54ff61898b6961dab9970e9c26571c7684cfc66c5100df76c293",
+      "exit": 1,
+      "observations": [
+        "ordinary events=exit,members,wait,probe retired=true streams=retained accepted=true"
+      ],
+      "detected": "boundary ordering mismatch"
+    },
+    "cleanup-replaces-primary": {
+      "binary_sha256": "48d128a77cc7b038be930b77d7b849711e0ac6c3ab8cef72a25db4964c1694c8",
+      "exit": 1,
+      "observations": [
+        "cleanup-failure events=exit,members,exit,members,wait,probe retired=false streams=partial accepted=false"
+      ],
+      "detected": "primary lost"
+    },
+    "accept-failed-negative": {
+      "binary_sha256": "b70118d0e86d18813ea835a9bb829811ce1f567d357df26173ddd8e8caf24e62",
+      "exit": 1,
+      "observations": [
+        "negative events=exit,members,exit,members,wait,probe retired=false streams=partial accepted=true"
+      ],
+      "detected": "invalid command acceptance"
+    },
+    "unstable-output": {
+      "binary_sha256": "276fca9faa12266e3335a9680f64206d9ace0ba1ace7122a32f540ad2b3e931b",
+      "exit": 1,
+      "observations": [
+        "cleanup-failure events=exit,members,exit,members,wait,probe retired=false streams=retained accepted=false"
+      ],
+      "detected": "unstable identity"
+    }
+  }
+}
