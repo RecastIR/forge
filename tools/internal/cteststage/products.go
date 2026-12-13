@@ -16,6 +16,10 @@ type product struct {
 	SHA256        string
 }
 
+func digestProduct(path string) (string, error) {
+	return digestRegular(path, 2<<30, !strings.HasPrefix(path, "/usr/bin/"))
+}
+
 // Keep the registered spelling as the key even for framework interpreters.
 // Runtime-generated PE fixtures are outputs, never trusted build products.
 func (a *operation) products(commands [][]string) error {
@@ -38,7 +42,7 @@ func (a *operation) products(commands [][]string) error {
 		if !info.Mode().IsRegular() {
 			return fmt.Errorf("nonregular product %s", name)
 		}
-		hash, err := digestFile(target, 2<<30)
+		hash, err := digestProduct(target)
 		if err != nil {
 			return err
 		}
@@ -55,6 +59,9 @@ func (a *operation) products(commands [][]string) error {
 			if err := add(a.dir + "/" + base); err != nil {
 				return err
 			}
+		}
+		if err := add("/usr/bin/xcrun"); err != nil {
+			return err
 		}
 		for _, argv := range commands {
 			if !filepath.IsAbs(argv[0]) {
@@ -93,7 +100,7 @@ func (a *operation) verifyProducts() error {
 			return err
 		}
 		id := info.Sys().(*syscall.Stat_t)
-		hash, err := digestFile(target, 2<<30)
+		hash, err := digestProduct(target)
 		if err != nil || hash != want.SHA256 || uint64(id.Dev) != want.Device || id.Ino != want.Inode {
 			return fmt.Errorf("changed product %s", name)
 		}

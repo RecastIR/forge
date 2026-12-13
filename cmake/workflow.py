@@ -342,6 +342,9 @@ def main(action):
             live = Handoff(token)
     else:
         reject_unowned(directory)
+        for output in (TIMING_SUMMARY, TIMING_FILE, ENV.get("FORGE_MEMORY_EVENT_EVIDENCE")):
+            if output:
+                reject_unowned(output)
     external_lint = action == "lint" and ENV.get("LINT_DATABASE")
     if external_lint:
         reject_unowned(ENV["LINT_DATABASE"])

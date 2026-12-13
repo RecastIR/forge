@@ -29,6 +29,7 @@ from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verifi
 import native
 import workspace
 from evidence import stage_inputs
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
 from build_guard import reject_unowned
 
 OUTPUT = BUILD / "differential/windows-x64"

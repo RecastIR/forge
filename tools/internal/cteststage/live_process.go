@@ -184,7 +184,7 @@ func generated(dir string) (string, error) {
 		if err != nil {
 			return err
 		}
-		if strings.HasSuffix(d.Name(), ".cmake") || d.Name() == "CMakeCache.txt" || d.Name() == "Makefile" || d.Name() == ".forge-ctest-managed" {
+		if strings.HasPrefix(path, dir+"/generated/") && d.Type().IsRegular() || strings.HasSuffix(d.Name(), ".cmake") || d.Name() == "CMakeCache.txt" || d.Name() == "Makefile" || d.Name() == ".forge-ctest-managed" {
 			st, e := os.Lstat(path)
 			if e != nil {
 				return e

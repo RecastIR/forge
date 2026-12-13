@@ -139,7 +139,11 @@ func configure(data []byte, preset, buildDir string, required, liftGroups []stri
 			return nil, invalid
 		}
 	}
-	rows, err := configuredRows(data, preset, required, liftGroups)
+	expected := required
+	if preset != "release" {
+		expected = slices.Concat(required, extraNative)
+	}
+	rows, err := configuredRows(data, preset, expected, liftGroups)
 	if err != nil {
 		return nil, err
 	}
@@ -163,7 +167,7 @@ func configure(data []byte, preset, buildDir string, required, liftGroups []stri
 	return commands, nil
 }
 
-func configuredRows(data []byte, preset string, required, liftGroups []string) (map[string]registration, error) {
+func configuredRows(data []byte, preset string, expected, liftGroups []string) (map[string]registration, error) {
 	var input struct {
 		Tests jsontext.Value `json:"tests"`
 	}
@@ -188,10 +192,6 @@ func configuredRows(data []byte, preset string, required, liftGroups []string) (
 			}
 		}
 		return nil, errors.New("invalid configured CTest inventory")
-	}
-	expected := required
-	if preset != "release" {
-		expected = slices.Concat(required, extraNative)
 	}
 	rows := make(map[string]registration, len(tests))
 	different := fmt.Errorf("%s: configured CTest inventory differs from the required suite", preset)

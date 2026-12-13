@@ -32,6 +32,10 @@ func (o Owner) RunLive(ctx context.Context, l Live) int {
 			fmt.Fprintln(o.Stderr, err)
 			return 2
 		}
+		if err := l.authorized(p); err != nil {
+			fmt.Fprintln(o.Stderr, err)
+			return 2
+		}
 		if status := o.liveStage(ctx, l, p); status != 0 {
 			return status
 		}
@@ -112,6 +116,8 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 			r.Quarantined = !(l.RegistrationOnly || l.Fixture && r.Execution.status() == 0 && a.checkEvidence() == nil)
 		}
 		if r.Quarantined && r.Status == 0 {
+			r.Failure = "settlement unverified, preserve this build and use a fresh root"
+			fmt.Fprintln(o.Stderr, r.Failure)
 			r.Status = 1
 		}
 	}

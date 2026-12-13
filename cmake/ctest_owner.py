@@ -58,6 +58,8 @@ def initialize(source, root, directory, revision):
     # Create only new configurations, never adopt an ordinary build or resume
     # a failed install. The caller keeps the key outside both source trees.
     key = sys.stdin.buffer.readline(66).decode("ascii").removesuffix("\n")
+    # Reject incomplete provisioning requests before reserving a pathname.
+    binding(source, source, revision, key)
     if root != source / "build" and (root == source or source in root.parents or root in source.parents):
         raise ValueError("Managed root overlaps source")
     reject_unowned(root.parent)
@@ -98,7 +100,9 @@ class Handoff:
         self.claim = (directory / CLAIM).lstat()
 
     def transfer(self, source, descriptor, directory, preset, config, argv, timings, interpreter):
+        check(directory.parent, binding(directory.parent, source, self.revision, self.key))
         check(directory, binding(directory, source, self.revision, self.key))
+        vacant(directory / GUEST)
         if (not os.path.samestat(directory.stat(), os.fstat(descriptor))
                 or not os.path.samestat((directory / CLAIM).lstat(), self.claim)
                 or len(timings) != 2):
