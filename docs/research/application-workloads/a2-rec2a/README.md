@@ -5,9 +5,11 @@ edges to five instruction starts. Executable recovery now reports the missing
 `msvcrt.dll!atoi` binding. Release still rejects the saved-pointer CALL.
 Neither image completes recovery or reaches application execution.
 
-[Hosted qualification](hosted/README.md) passed all 14 applicable jobs and
-qualified 19 ordinary and five managed claims. The two skips matched the
-actual Dev capture decisions. Final review remains pending.
+**[Hosted qualification accepted](hosted/README.md).** All 14 applicable
+jobs passed and all 24 mandatory claims qualified (19 ordinary and five
+managed). Both policy-driven skips matched preflight. The
+[closure decision](hosted/closure.json) preserves both incomplete qrencode
+graphs.
 
 [Local validation and costs](validation.md) · [Hosted preflight](hosted.md) ·
 [Independent inventory and trace results](evidence/tables.json) ·

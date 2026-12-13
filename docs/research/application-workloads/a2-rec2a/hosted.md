@@ -1,8 +1,9 @@
 # Hosted qualification proposal
 
-This proposal preceded authorization. The [campaign record](hosted/README.md)
-reconciles the selected jobs, producer outputs and receipts for the one
-authorized attempt. The original selection criteria follow.
+**[Hosted qualification accepted](hosted/closure.json).** The
+[campaign record](hosted/README.md) reconciles the selected jobs, producer
+outputs and receipts for the one authorized attempt. No further hosted
+qualification is required for A2.REC.2a. The original proposal follows.
 
 After independent review and separate authorization, allow at most one
 ordinary `pull_request` attempt using unchanged [Forge CI](../../../../.github/workflows/ci.yml).

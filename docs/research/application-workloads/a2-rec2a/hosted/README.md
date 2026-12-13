@@ -1,11 +1,20 @@
 # A2.REC.2a hosted qualification
 
-[Forge CI run 49041155141, attempt 1](https://github.com/RecastIR/forge/actions/runs/49041155141/attempts/1)
-met the [reviewed criteria](../hosted.md). **All 14 applicable jobs passed,
-19 ordinary and five managed claims qualified, and all mandatory producer
-receipts validated.** The two conditional skips agree with the actual Dev
-outputs. [PR #121](https://github.com/RecastIR/forge/pull/121) remains a draft
-for final review.
+**Hosted qualification accepted.** The [closure decision](closure.json)
+accepts [Forge CI run 49041155141, attempt 1](https://github.com/RecastIR/forge/actions/runs/49041155141/attempts/1)
+for producer `c8eb38a8771b94e9851532f9d7c9035eab4ec362` and tested
+integration tree `48ab66335efed04217205744513b47c978ac2c1a`.
+All 14 applicable jobs passed, all 24 mandatory claims qualified (19 ordinary
+and five managed), and all mandatory producer receipts validated. Both
+policy-driven skips matched the [preflight](../hosted.md) and the recorded
+Dev outputs. No further hosted qualification is required for A2.REC.2a.
+
+The decision records the SHA-256 of the unchanged [results](result.json).
+[PR #121](https://github.com/RecastIR/forge/pull/121) closed with
+[evidence commit d81469a](https://github.com/RecastIR/forge/commit/d81469a99cb43a7a30eccdf268b45986af57a88c)
+as its head and [c2d0bf9](https://github.com/RecastIR/forge/commit/c2d0bf92e0e98f3f2ac95ba9e53e7fa93e548fc6)
+as the maintainer’s merge.
+Both [qrencode graphs](../README.md#next-demonstrated-blockers) remain incomplete.
 
 ## Tested integration
 

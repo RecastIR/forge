@@ -1,0 +1,36 @@
+{
+  "task": "A2.REC.2a",
+  "hosted_qualification": "accepted",
+  "run_id": 49041155141,
+  "attempt": 1,
+  "producer": "c8eb38a8771b94e9851532f9d7c9035eab4ec362",
+  "tested_integration_tree": "48ab66335efed04217205744513b47c978ac2c1a",
+  "evidence": "result.json",
+  "evidence_sha256": "8366cfb56b8cfacb7a961e5fbf389d5d1b66a0604637dde0fbba61b9acde25b4",
+  "criterion": "Every applicable job succeeded under the unchanged Forge CI workflow policy.",
+  "jobs": {
+    "applicable": 14,
+    "successful": 14,
+    "skipped": 2,
+    "failed": 0
+  },
+  "accepted_policy_skips": [
+    "legacy-windows-capture",
+    "wine-query-capture"
+  ],
+  "capture_flags": {
+    "capture_requested": "false",
+    "query_requested": "false"
+  },
+  "mandatory_claims_accepted": {
+    "ordinary": 19,
+    "managed": 5,
+    "total": 24
+  },
+  "mandatory_producer_receipts": "validated",
+  "further_hosted_qualification_required": false,
+  "qrencode_graph_validation": {
+    "Debug": "incomplete",
+    "Release": "incomplete"
+  }
+}
