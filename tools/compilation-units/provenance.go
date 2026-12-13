@@ -24,7 +24,11 @@ import (
 )
 
 // Set only by the retained snapshot build, before executing the native probe.
-var builtSourceDigest, builtRevision, builtTree string
+var builtSourceDigest, builtRevision, builtTree, builtSchemas string
+
+// Bind both schema names into observable binary metadata. Relabelling all
+// three JSON records cannot upgrade a historical producer.
+const producerSchemas = receiptSchema + "/" + buildSchema
 
 var captureInputPatterns = []string{"tools/go.mod", "tools/compilation-units/*.go",
 	"tools/internal/research/*.go", "docs/research/compilation-units/*.ll"}
@@ -94,7 +98,8 @@ func trustedSources(root string) (map[string]string, error) {
 
 func buildFlags(record buildRecord) string {
 	return "-X main.builtSourceDigest=" + record.SourceDigest +
-		" -X main.builtRevision=" + record.Revision + " -X main.builtTree=" + record.Tree
+		" -X main.builtRevision=" + record.Revision + " -X main.builtTree=" + record.Tree +
+		" -X main.builtSchemas=" + producerSchemas
 }
 
 func goBuildArguments(record buildRecord, executable string) []string {
@@ -172,7 +177,7 @@ func prepareBuild(root, output string) (result error) {
 		return fmt.Errorf("selected Go executable does not match the running bootstrap toolchain")
 	}
 	record := buildRecord{
-		Schema: "forge-build1-runner-build-v2", Revision: revision, Tree: tree,
+		Schema: buildSchema, Revision: revision, Tree: tree,
 		SourceState: state, GoVersion: runtime.Version(), GoTool: c.report.Tools["go"],
 		Sources: c.report.Inputs, SourceDigest: sourceDigest(c.report.Inputs),
 		Environment: map[string]string{
@@ -302,7 +307,7 @@ func (c *capture) captureProvenance(o options) error {
 	if err := decodeBuildRecord(data, &record); err != nil {
 		return err
 	}
-	if builtRevision == "" || builtSourceDigest != record.SourceDigest || builtRevision != record.Revision || builtTree != record.Tree {
+	if builtSchemas != producerSchemas || builtRevision == "" || builtSourceDigest != record.SourceDigest || builtRevision != record.Revision || builtTree != record.Tree {
 		return fmt.Errorf("executing runner was not built from the supplied source snapshot")
 	}
 	if err := validatePreparation(filepath.Dir(manifest), record); err != nil {
@@ -386,7 +391,7 @@ func validateProducer(root, directory string, producer *producerIdentity, inputs
 	if err := decodeBuildRecord(data, &record); err != nil {
 		return err
 	}
-	if record.Schema != "forge-build1-runner-build-v2" || record.GoVersion != goVersion || producer.GoVersion != goVersion || record.SourceState != "" ||
+	if record.Schema != buildSchema || record.GoVersion != goVersion || producer.GoVersion != goVersion || record.SourceState != "" ||
 		record.Revision != producer.Revision || record.Tree != producer.Tree || record.SourceDigest != producer.SourceDigest ||
 		record.SourceDigest != sourceDigest(record.Sources) || !reflect.DeepEqual(record.Sources, inputs) {
 		return fmt.Errorf("producer revision/source/toolchain contract mismatch")
@@ -505,7 +510,7 @@ func validatePreparation(dir string, b buildRecord) error {
 	if err := decodeCurrent(raw, &prep); err != nil {
 		return err
 	}
-	if b.Schema != "forge-build1-runner-build-v2" || prep.Host["system"] != b.Environment["GOOS"] || prep.Host["machine"] != b.Environment["GOARCH"] ||
+	if b.Schema != buildSchema || prep.Host["system"] != b.Environment["GOOS"] || prep.Host["machine"] != b.Environment["GOARCH"] ||
 		prep.Host["go"] != goVersion || b.BuildCommand.Directory != filepath.Join(prep.Configuration["capture_directory"], "inputs", "tools", "compilation-units") ||
 		prep.Schema != receiptSchema || prep.Status != "not_run" || prep.Error != "" || prep.Provenance != nil ||
 		prep.Configuration["command_timeout_seconds"] != "120" || prep.Configuration["retirement_budget_ms"] != "1000" ||

@@ -13,7 +13,7 @@ import (
 )
 
 // Go's struct decoder accepts case aliases and missing zero-valued fields.
-// Require the exact v4/v2 representation, ignoring object order and spacing.
+// Require the exact v5/v3 representation, ignoring object order and spacing.
 func decodeCurrent(data []byte, target any) error {
 	if err := rejectDuplicateJSONKeys(data); err != nil {
 		return err
@@ -44,6 +44,42 @@ func decodeCurrent(data []byte, target any) error {
 	return nil
 }
 
+// The reader derives the first status and each conflict from the ordered
+// evidence. A consuming wait that contradicts an earlier failed poll may
+// still agree with the first status. A syscall error is not a negative poll.
+func replayTerminals(steps []observation) error {
+	var first *termination
+	for _, s := range steps {
+		var expected terminalConflict
+		switch s.Operation {
+		case "observe", "authority", "settlement_poll", "settle", "reap":
+			if s.Exit != nil {
+				if first == nil {
+					first = s.Exit
+				} else if *first != *s.Exit {
+					expected = "changed"
+				}
+			} else if first != nil && (s.Operation == "authority" || s.Operation == "settle") &&
+				(s.Error == "" || s.Error == "terminal status disappeared") {
+				expected = "disappeared"
+			}
+		}
+
+		if s.Conflict != expected {
+			return fmt.Errorf("terminal conflict inconsistent at %s", s.Operation)
+		}
+		if expected != "" {
+			if s.Operation == "settlement_poll" || s.Lost || s.Members != nil || s.Error != "terminal status "+string(expected) {
+				return fmt.Errorf("invalid terminal conflict at %s", s.Operation)
+			}
+		} else if s.Error == "terminal status changed" || s.Error == "terminal status disappeared" ||
+			s.Exit != nil && (s.Lost || s.Error != "" && s.Operation != "settle") {
+			return fmt.Errorf("unsubstantiated terminal conflict or exit at %s", s.Operation)
+		}
+	}
+	return nil
+}
+
 // Reconstruct the permissible trace independently of processOwner and clean.
 // The second result distinguishes contradictory evidence from an honest failure.
 func replayOwnership(row command) (bool, error) {
@@ -51,6 +87,9 @@ func replayOwnership(row command) (bool, error) {
 	bad := func(reason string) (bool, error) { return false, fmt.Errorf("%s: %s", row.Label, reason) }
 	if r.Steps == nil || r.RetirementNS < 0 {
 		return bad("missing process observations")
+	}
+	if err := replayTerminals(r.Steps); err != nil {
+		return bad(err.Error())
 	}
 	if r.PID == 0 {
 		if r.Retired || r.RetirementNS != 0 || row.ReturnCode != nil || row.TimedOut || row.Passed {
@@ -71,7 +110,8 @@ func replayOwnership(row command) (bool, error) {
 	steps := map[string]observation{}
 	rank := map[string]int{
 		"acquire": 1, "observe": 2, "members": 3, "authority": 4, "recheck": 5,
-		"kill": 6, "stop_expired": 6, "additional": 7, "settle": 8, "seal": 9, "reap": 10, "absent": 11, "release": 12,
+		"kill": 6, "stop_expired": 6, "settlement_poll": 7, "additional": 8,
+		"settle": 9, "seal": 10, "reap": 11, "absent": 12, "release": 13,
 	}
 	lost := false
 	last := 0
@@ -94,7 +134,7 @@ func replayOwnership(row command) (bool, error) {
 		failed = failed || s.Error != ""
 		if x := s.Exit; x != nil {
 			switch s.Operation {
-			case "observe", "authority", "settle", "reap":
+			case "observe", "authority", "settlement_poll", "settle", "reap":
 			default:
 				return bad("misplaced exit")
 			}
@@ -166,11 +206,12 @@ func replayOwnership(row command) (bool, error) {
 			return bad("empty membership observation")
 		}
 	}
-	if has("authority") && steps["authority"].Error == "" && natural != nil && !reflect.DeepEqual(natural, steps["authority"].Exit) {
-		return bad("ownership changed before stop")
-	}
 	if has("stop_expired") && steps["stop_expired"].Error == "" {
 		return bad("missing stop error")
+	}
+	poll := steps["settlement_poll"]
+	if has("settlement_poll") != has("additional") || has("additional") && (poll.Exit == nil || poll.Error != "" || !has("settle")) {
+		return bad("incomplete intermediate settlement poll")
 	}
 	if has("additional") && (len(steps["additional"].Members) != 2 || steps["additional"].Error != "") {
 		return bad("unsubstantiated additional group member")
@@ -194,15 +235,19 @@ func replayOwnership(row command) (bool, error) {
 	if (has("kill") || has("stop_expired")) != stop {
 		return bad("missing or unexpected stop decision")
 	}
-	if has("settle") && steps["settle"].Error == "" && (steps["settle"].Exit == nil || !sole("settle")) {
+	// A failed settlement can include a last successful group sample at
+	// expiry. Such a sample still needs the exit and any earlier poll.
+	settlement := steps["settle"]
+	if len(settlement.Members) > 0 && settlement.Exit == nil ||
+		len(settlement.Members) == 2 && !has("additional") {
+		return bad("settlement lacks preceding terminal or group evidence")
+	}
+	if has("settle") && settlement.Error == "" && (settlement.Exit == nil || !sole("settle")) {
 		return bad("settlement without reserved exited leader")
 	}
 	reaped := steps["reap"].Exit
 	if has("reap") && reaped == nil && steps["reap"].Error == "" || has("absent") != (reaped != nil) {
 		return bad("absence and reap evidence disagree")
-	}
-	if reaped != nil && steps["reap"].Error == "" && (steps["settle"].Exit != nil && !reflect.DeepEqual(reaped, steps["settle"].Exit) || natural != nil && !reflect.DeepEqual(natural, reaped)) {
-		return bad("inconsistent final wait")
 	}
 	retired := !failed && r.RetirementNS <= int64(time.Second)
 	if r.Retired != retired {

@@ -19,9 +19,14 @@ import (
 	"github.com/RecastIR/forge/tools/internal/research"
 )
 
-const receiptSchema = "forge-build1-native-mechanism-v4"
-const llvmVersion = "23.1.5"
-const goVersion = "go1.27.4"
+// The capture and its nested preparation must use the same generation.
+const (
+	receiptSchema = "forge-build1-native-mechanism-v5"
+	buildSchema   = "forge-build1-runner-build-v3"
+
+	llvmVersion = "23.1.5"
+	goVersion   = "go1.27.4"
+)
 
 type artifact struct {
 	Path   string `json:"path"`

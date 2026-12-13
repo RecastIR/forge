@@ -21,12 +21,17 @@ type termination struct {
 	Signal int `json:"signal"`
 }
 
+type terminalConflict string
+
+func (c terminalConflict) Error() string { return "terminal status " + string(c) }
+
 type observation struct {
-	Operation string       `json:"operation"`
-	Lost      bool         `json:"ownership_lost,omitempty"`
-	Exit      *termination `json:"exit,omitempty"`
-	Members   []int        `json:"members,omitempty"`
-	Error     string       `json:"error,omitempty"`
+	Conflict  terminalConflict `json:"terminal_conflict,omitempty"`
+	Operation string           `json:"operation"`
+	Lost      bool             `json:"ownership_lost,omitempty"`
+	Exit      *termination     `json:"exit,omitempty"`
+	Members   []int            `json:"members,omitempty"`
+	Error     string           `json:"error,omitempty"`
 }
 
 type ownership struct {
@@ -85,14 +90,38 @@ type processOwner struct {
 	child                *os.Process
 	ctx                  context.Context
 	closed, lost, sealed bool
-	observed             *termination
+	firstTerminal        *termination
 	err                  error
+}
+
+// bindTerminal takes a snapshot before calling any other observer. Only the
+// first terminal result is authoritative, even if it arrived after a timeout.
+// A failed query says nothing about whether a reserved result disappeared.
+func (o *processOwner) bindTerminal(exit *termination, err error) (*termination, error) {
+	if err != nil {
+		return nil, err
+	}
+	if exit == nil {
+		if o.firstTerminal != nil {
+			return nil, terminalConflict("disappeared")
+		}
+		return nil, nil
+	}
+
+	snapshot := *exit
+	if o.firstTerminal == nil {
+		o.firstTerminal = &snapshot
+	} else if snapshot != *o.firstTerminal {
+		return &snapshot, terminalConflict("changed")
+	}
+	return o.firstTerminal, nil
 }
 
 func (o *processOwner) record(op string, exit *termination, members []int, err error) {
 	step := observation{Operation: op, Exit: exit, Members: members}
 	if err != nil {
 		step.Error = err.Error()
+		step.Conflict, _ = err.(terminalConflict)
 		o.err = errors.Join(o.err, fmt.Errorf("%s: %w", op, err))
 		if errors.Is(err, syscall.ECHILD) {
 			step.Lost = true
@@ -158,7 +187,7 @@ func (o *processOwner) waitForOutcome(deadline time.Time) {
 		// a visible natural exit even when admission is vetoed by a concurrent stop.
 		r.Cancelled = o.ctx.Err() != nil
 		row.TimedOut = !time.Now().Before(deadline)
-		exit, err := o.ops.exit(r.PID)
+		exit, err := o.bindTerminal(o.ops.exit(r.PID))
 		if exit != nil || err != nil {
 			row.TimedOut = !time.Now().Before(deadline)
 			r.Cancelled = o.ctx.Err() != nil
@@ -172,7 +201,6 @@ func (o *processOwner) waitForOutcome(deadline time.Time) {
 			case err != nil:
 				r.Primary = "observation_failure"
 			case exit != nil:
-				o.observed = exit
 				code := exit.Code
 				row.ReturnCode = &code
 				r.Primary = "exited"
@@ -224,16 +252,13 @@ func (o *processOwner) stopIfNeeded(until time.Time) {
 	if err != nil || o.lost || r.Primary == "observation_failure" {
 		return
 	}
-	if o.observed != nil && lone(pid, members) {
+	if o.firstTerminal != nil && lone(pid, members) {
 		return
 	}
 
 	// Check exclusive wait authority immediately before destructive use. A
 	// natural exit between cancellation and this check is a secondary fact.
-	exit, err := retryInterrupted(until, o.ops.exit, pid)
-	if err == nil && o.observed != nil && (exit == nil || *exit != *o.observed) {
-		err = errors.New("reserved child status changed")
-	}
+	exit, err := o.bindTerminal(retryInterrupted(until, o.ops.exit, pid))
 	o.record("authority", exit, nil, err)
 	if err != nil || o.lost || o.sealed {
 		return
@@ -259,7 +284,7 @@ func (o *processOwner) settle(until time.Time) {
 	pid := o.row.Owner.PID
 	witnessed := false
 	for {
-		exit, err := retryInterrupted(until, o.ops.exit, pid)
+		exit, err := o.bindTerminal(retryInterrupted(until, o.ops.exit, pid))
 		var members []int
 		if err == nil && exit != nil {
 			if !time.Now().Before(until) {
@@ -269,11 +294,11 @@ func (o *processOwner) settle(until time.Time) {
 			members, err = o.membersBefore(until)
 		}
 		if err == nil && len(members) > 1 && !witnessed {
+			// Every non-final terminal poll has another member. Save the
+			// first such sample once. Any change ends polling at settle.
+			o.record("settlement_poll", exit, nil, nil)
 			o.record("additional", nil, members, nil)
 			witnessed = true
-		}
-		if err == nil && exit != nil && o.observed != nil && *exit != *o.observed {
-			err = errors.New("reserved leader status changed during settlement")
 		}
 		if err != nil || exit != nil && lone(pid, members) {
 			o.record("settle", exit, members, err)
@@ -304,8 +329,10 @@ func (o *processOwner) finishWait(until time.Time) bool {
 			}
 			err = errors.New("direct child unreaped at retirement deadline")
 		}
-		if exit != nil && o.observed != nil && *exit != *o.observed {
-			err = errors.New("reap contradicts observed exit")
+		// WNOHANG without a consumed status is pending, not a new
+		// non-consuming observation. Still probe absence on conflict.
+		if exit != nil {
+			exit, err = o.bindTerminal(exit, err)
 		}
 		o.record("reap", exit, nil, err)
 		return exit != nil

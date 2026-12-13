@@ -452,26 +452,33 @@ func verifyHistoricalCapture(directory string, raw []byte, result validationResu
 		"a22c89742c5ff4dfa59e04b7d68b3e3292f1ea7e22737060e98cc5fdfd28d4c3": true,
 		"f33765d9f19977ed2fe3063f5d84c186eb7727449928e1e7583d1dd091e89455": true,
 	}
-	// These v3 records are fixed historical bytes. The receipt binds all
-	// retained file digests, including the original v1 build manifest and
-	// executable. Never decode its cleanup fields as observations of v4.
-	switch hex.EncodeToString(digest[:]) {
+	// Exact historical v3/v1 and v4/v2 receipt bytes bind the original
+	// manifest, executable and streams. Read only the disposition and
+	// inventory. Older traces cannot establish v5 terminal consistency.
+	key := hex.EncodeToString(digest[:])
+	switch key {
 	case "8f440ea805d4360093cc9945ebb334a343193510de6161d03f9f395bd3b62e54",
 		"e7af081a5e2bcbd5adfb48552563437ee458308ee27bce0e5d59bfd515d66604",
-		"13da0b78bc99f4d22c754967c58230cb680160610460ad1292c951746193e27a":
-		var legacy receipt
+		"13da0b78bc99f4d22c754967c58230cb680160610460ad1292c951746193e27a",
+		"fcf6b9798b75fd483c79de4d02e0ff64d0df5641e582614521c137eed85d9851",
+		"d37b3a862e6909621d46c252defd622d6f6678908b27f6f9d74994938c23121e":
+		var legacy struct {
+			Schema        string            `json:"schema"`
+			Status        string            `json:"status"`
+			RetainedFiles map[string]string `json:"retained_files"`
+		}
 		if err := json.Unmarshal(raw, &legacy); err != nil {
 			return result, err
 		}
-		if err := validateRetainedFiles(directory, legacy); err != nil {
+		if err := validateRetainedFiles(directory, receipt{Status: legacy.Status, RetainedFiles: legacy.RetainedFiles}); err != nil {
 			return result, err
 		}
 		result.Status = legacy.Status
-		result.Limitations = append(result.Limitations, "Pinned historical v3 evidence only. No v4 retirement qualification.")
+		result.Limitations = append(result.Limitations, "Pinned historical "+legacy.Schema+" evidence only. No v5 retirement qualification.")
 		return result, nil
 	}
-	if !allowed[hex.EncodeToString(digest[:])] {
-		return result, fmt.Errorf("unsupported or modified historical producer receipt; native v4 evidence is required")
+	if !allowed[key] {
+		return result, fmt.Errorf("unsupported or modified historical producer receipt; native v5 evidence is required")
 	}
 	var historical struct {
 		Status        string            `json:"status"`
