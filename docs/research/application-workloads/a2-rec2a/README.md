@@ -5,7 +5,11 @@ edges to five instruction starts. Executable recovery now reports the missing
 `msvcrt.dll!atoi` binding. Release still rejects the saved-pointer CALL.
 Neither image completes recovery or reaches application execution.
 
-[Local validation and costs](validation.md) · [Hosted proposal](hosted.md) ·
+[Hosted qualification](hosted/README.md) passed all 14 applicable jobs and
+qualified 19 ordinary and five managed claims. The two skips matched the
+actual Dev capture decisions. Final review remains pending.
+
+[Local validation and costs](validation.md) · [Hosted preflight](hosted.md) ·
 [Independent inventory and trace results](evidence/tables.json) ·
 [Architecture](../../../program-architecture.md#bounded-indirect-branches)
 
@@ -106,4 +110,4 @@ and flag updates, checks the guest VA and traps an unexpected destination.
 
 The [A2.1 limitations](../a2-1/readiness.md), frozen scenarios and
 [redistribution hold](../../../../tests/differential/workloads/qrencode/README.md)
-remain in force. No qrencode compatibility or new hosted result is claimed.
+remain in force. The ordinary CI results establish no qrencode compatibility.
