@@ -2,6 +2,8 @@
 
 **No successor activated.** The [assessment](assessment.py) compares integrated main `c2d0bf9`, consolidated R6.1 `356a631`, reconciliation `34dcad2` and the implementation named by `WORKER_REV`. The output identifies full revisions, the worker executable, review sources and the exact old and new hashes. Python still owns production qualification, independent producer verification and aggregation.
 
+[F1](f1.md#source-bindings) records the subsequent publication changes and their separate assessment. Keep the original hashes and observations below tied to their measured revisions.
+
 ## Reviewed identities
 
 The [R6.1 ledger](../tool-r6-1/evidence/qualification.json) supplies the 402 historical paths and their [R6 predecessor](../tool-r6/evidence/qualification.json). The 17 protected content hashes, 459 observation objects, form digests and 36 links between 29 selected contracts and 29 forms remain bound to the original review. The selected contracts reference 134 distinct files. Their applicability changes as follows.
