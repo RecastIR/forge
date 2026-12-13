@@ -23,44 +23,42 @@ adopting any expected behavior. Stop on drift, timeout, inconsistent
 locale, unexpected outcome or missing evidence. No automatic fallback to
 Wine, UCRT, reconstructed values or a second attempt.
 
-## Implementation and comparison prerequisites
-
-After independent review of the Windows results, resolution of the
-[mapped errno decision](contract.md#null-returns-and-mapped-errno)
-and separate implementation authorization, implement the
-[checked adapter](contract.md) and update the existing runtime and
-service-guide owners. Extend the production runtime memory, guest
-string/ABI and PE-entry executable suites. Use the same captured case
-identities for direct native comparisons. Exercise real ordinary IAT
-and register calls using the existing fixture generator, string harness
-and verified baseline/O2 ARM64 variants at both guest bases. Keep the
-observer-only runtime loading outside the translated fixtures.
-
-Require exact signed I32, termination, affected error cells, bytes and
-sentinels for the admitted rows. Test image, stack, heap, shared inputs,
-uninitialized, protected, freed and inaccessible bytes, invocation
-rejection, first-fault identity and unmodified results on failure.
-Retain refusal controls and repeat the save-as-data experiment. Reopen
-the private admission route. Require a positive trace of the resolved
-`0x174dd` binding and its effect, continued rejection at `0x17901`,
-both Debug guards and `atoi`. Document any new prerequisite before
-changing scope.
-
-Measure warmed repeated direct calls on 4, 16, 64, 256 and 4,096 byte
-inputs with early mismatch, late mismatch and equality. Use identical
-checked mappings and a `strcmp` control. Record wall and CPU samples,
-dispersion and input sizes. Optimize only on a demonstrated material cost.
-Review all changed observation dependencies before activating successors.
-
 ## Stage 2 · Proposed ordinary PR attempt, unauthorized
 
-Integrate comparison against the reviewed reference into existing Dev
-and Sanitize owners. Keep the underlying reviewed capture and source
-identities alongside their comparison receipts. Revalidate the same
-producer in an applicable existing Windows job if required by the
-reviewed integration. No duplicate native build or new macOS allocation.
-Require the new semantic, negative and memory-effect evidence in addition
-to the ordinary regression gate.
+After independent implementation review and separate authorization,
+propose **one** ordinary `pull_request` attempt using the unchanged
+[workflow](../../../../.github/workflows/ci.yml). Current publication
+must select zero runs. Do not repeat Stage 1, add a native campaign,
+dispatch the mixed-input supplement, rerun A1 or execute qrencode.
+
+Require the [native comparisons](implementation.md) **in addition to**
+all existing claims. The [ordinary action](../../../../.github/actions/native-test/action.yml)
+already saves Dev and Sanitize `required-tests.xml`, inventory, producer
+and stage records in the respective native timings artifacts. Retain
+each original archive, ID, digest, job, run, attempt, host and checkout
+identity, tested compiler and helpers, and the native receipt with its
+driver, runtime, temporary executable and observation hashes. The
+temporary comparison executable is identified by hash in the test
+stream. It is outside the packaged compiler archive.
+
+1. Require exactly one successful, untruncated `guest_service_abi`
+   receipt in each report. Run `python3 -B docs/research/application-workloads/a2-crt1/receipts.py DEV_XML SANITIZE_XML`
+   on the downloaded originals at the tested revision. Preserve its
+   output. Reconcile the preset and build identities against each
+   producer independently. The checker compares the pinned Stage 1
+   replay and local byte stream to both observation digests. Fresh
+   binaries may differ from local binaries.
+2. Require all runtime state and refusal checks, both zero-allocation
+   sweep rows and the four generated exit-42 variants in each
+   `native_executable` stream. Check the import and memory suites and
+   the selected Release suite. Match independent inputs, fixture and
+   tool hashes with the producer and exact tested products. Reject
+   skips, duplicate or missing rows, truncated output or stale evidence.
+3. Reconcile both gate reports with the [24 ordered selections](../../compilation-validation/ci6c3/preflight.json),
+   including all five managed selections and fresh memory-event
+   evidence. No selection or observation contract is replaced.
+
+## Integration and job selection
 
 Use the [preflight procedure](../../../testing.md#hosted-qualification-preflight)
 and the [exact tree check](../a2-rec2a/hosted.md#exact-tree-check).
@@ -71,13 +69,12 @@ workflow, trigger or integration change.
 
 | Current workflow decision | With all required producers successful |
 | --- | --- |
-| This reference and evidence delta | No path matches either filter. An ordinary run would select 14 jobs and skip the two conditional captures. Publication itself must trigger zero runs. |
-| Future service catalogue delta | `runtime/include/forge/service_signature.h` occurs in both the 24 compatibility and 30 query paths. Expect both flags true and all 16 jobs. Check the actual integration before launch. |
-| Windows and Wine | Require runners, dynamic TLS Windows, critical section Windows, matherr Windows, Linux quality and Windows fixtures. Each TLS/critical section Wine consumer needs its Windows probe SHA and artifact ID. |
-| Native | Successful runner selection must lead to Dev, Sanitize and presets. Keep three build workers and existing CTest defaults of 3/2/1. |
-| Integer and executable Windows | The integer job can be selected by either Dev input ID or successful Windows fixtures. The executable job needs its Dev input ID. Require every applicable input even if another selected the job. |
-| Conditional captures | Either request selects legacy Windows. Require termination and abort IDs for compatibility, query ID and SDK evidence for queries. A requested Wine query also requires the query ID. |
-| Gate | Reconcile both reports, producer outputs, artifact identities and all 24 mandatory claims in order, 19 ordinary and five managed. A missing producer or unexpected skip blocks acceptance. |
+| Exact path filters | `runtime/include/forge/service_signature.h` matches both the 24 compatibility and 30 query pathspecs. `runtime/include/forge/runtime.h` also matches the query filter. Both comparisons exit 1. Expect both flags true and **16 successful jobs**, zero policy skips. |
+| Windows and Wine | Require `runners`, `dynamic-tls-windows`, `critical-section-windows`, `matherr-windows`, `quality-linux` and `windows-fixtures`. Each of `dynamic-tls-wine` and `critical-section-wine` needs the matching Windows probe SHA and artifact ID. |
+| Native | Successful runner selection must lead to `macos-dev`, `macos-sanitize` and `macos-presets`. Keep three allocations, three build workers and Dev/Sanitize/Release CTest defaults of 3/2/1. |
+| Reference consumers | `windows-integer-reference` can be selected by either Dev input ID or successful Windows fixtures. `windows-executable-reference` needs the Dev executable input ID. Require every applicable input even if another selected the job. |
+| Conditional captures | Either request selects `legacy-windows-capture`. Require termination and abort IDs for compatibility, query ID and SDK evidence for queries. `wine-query-capture` requires the query flag and query ID. Match producer SHA-256 values to all downloads. |
+| Gate | Require `regression-gate` success, 19 ordinary and five managed claims and complete producer evidence. A missing producer or unexpected skip blocks acceptance. |
 
 Keep process, managed, combined and Release watchdogs at 95/65/160/95
 seconds and engineering targets at 75/50/125/45 seconds. Reconcile the

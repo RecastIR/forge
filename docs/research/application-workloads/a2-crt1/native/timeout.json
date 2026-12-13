@@ -1,0 +1,63 @@
+{
+    "batch": [
+        20,
+        "image",
+        "memory_cmp32mi",
+        [
+            "stack",
+            "image",
+            "readonly",
+            "unmapped",
+            "overflow",
+            "protected-return",
+            "uninitialized",
+            "later-uninitialized",
+            "later-unmapped",
+            "stack-boundary"
+        ]
+    ],
+    "cases": [
+        [
+            62,
+            {
+                "memory_family": "memory-cmp32mi",
+                "memory_group": "observed"
+            }
+        ],
+        [
+            64,
+            {
+                "entry": "memory_cmp32mi",
+                "image": "image",
+                "mode": "process.o2.ll"
+            }
+        ]
+    ],
+    "file": "build/sanitize/process-progress/b2480d0a4c4c0fd563f9a32b4af921bdf4c3ca30977cf07e1407cb64cbaf89a4/managed/progress.jsonl",
+    "last": [
+        619,
+        64574561,
+        "launch",
+        208,
+        "guest",
+        "process.o2.exe",
+        null,
+        30,
+        10
+    ],
+    "last_operation": {
+        "launch": [
+            208,
+            "guest",
+            "process.o2.exe",
+            null,
+            30,
+            10
+        ],
+        "observed": null
+    },
+    "last_passed": null,
+    "method": "test_memory_event_qualification",
+    "publication": null,
+    "truncated_tail": false
+}

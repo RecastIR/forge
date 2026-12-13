@@ -1,0 +1,194 @@
+{
+  "Release": {
+    "pe": "3eb8645c604d237ea41fe2b674798933a2b6ad5c599e8ac3cf2df648601365ca",
+    "bases": [
+      "0x140000000",
+      "0x143210000"
+    ],
+    "diagnostic_sha256": "e8b521cf10d17294230cc940526152a7c20fc38019a0f4d4a16ca6c609b7f8a4",
+    "failure": "0x17901: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+    "tables": {
+      "trace_sha256": "028b8ac913949dc734dfa13e698203a97309dc2d73236340d3c631707907a3ea",
+      "reads": [
+        {
+          "jump": "0x17478",
+          "table": "0x1ae80",
+          "count": 119,
+          "distinct": 20
+        }
+      ],
+      "validated_guards": [
+        "0x14d0",
+        "0x1180",
+        "0x1010",
+        "0x1130",
+        "0x8750",
+        "0x86e0",
+        "0x14f0",
+        "0x8770",
+        "0x87b0",
+        "0x8950",
+        "0x8b40",
+        "0x8ee0",
+        "0x94a0",
+        "0x16b90",
+        "0x16ba0",
+        "0x16bb0",
+        "0x16cb0"
+      ]
+    },
+    "slot": {
+      "catalogued_data_export": false,
+      "catalogued_service": true,
+      "iat_slot_rva": "0x253b0",
+      "name": "_stricmp"
+    },
+    "bindings": [
+      [
+        "0x17400",
+        "0x174dd"
+      ]
+    ],
+    "effect": "ReadOnlyInputsExceptErrno",
+    "deferred": 15
+  },
+  "Debug": {
+    "pe": "5fba75f735ad237dea9bfe3f68b1fb71a32420fc852203d53d65e6bf8b77a4d5",
+    "bases": [
+      "0x140000000",
+      "0x143210000"
+    ],
+    "diagnostic_sha256": "9d391e27f7edc61616db39364a239844d1bd81e27d49444cceec091b7224589f",
+    "failure": "0x3c5d: CALL64pcrel32 [e896730100]: unsupported import msvcrt.dll!atoi at IAT slot 0x293c8",
+    "tables": {
+      "trace_sha256": "8b786f9698e3be2d6bb727a4b848ed1eeaa93a85566ef0f56d9cbc31129a9ad5",
+      "reads": [
+        {
+          "jump": "0x3beb",
+          "table": "0x1f278",
+          "count": 119,
+          "distinct": 20
+        },
+        {
+          "jump": "0x3d3a",
+          "table": "0x1f454",
+          "count": 42,
+          "distinct": 5
+        },
+        {
+          "jump": "0x3631",
+          "table": "0x1efcc",
+          "count": 14,
+          "distinct": 6
+        },
+        {
+          "jump": "0x33cf",
+          "table": "0x1eef8",
+          "count": 14,
+          "distinct": 12
+        },
+        {
+          "jump": "0x754d",
+          "table": "0x1f5c0",
+          "count": 9,
+          "distinct": 9
+        },
+        {
+          "jump": "0x7609",
+          "table": "0x1f5e4",
+          "count": 8,
+          "distinct": 8
+        },
+        {
+          "jump": "0x7b16",
+          "table": "0x1f618",
+          "count": 8,
+          "distinct": 8
+        },
+        {
+          "jump": "0x395d",
+          "table": "0x1f004",
+          "count": 14,
+          "distinct": 12
+        }
+      ],
+      "validated_guards": [
+        "0x14d0",
+        "0x1180",
+        "0x1010",
+        "0x1130",
+        "0x3b7e"
+      ]
+    },
+    "slot": {
+      "catalogued_data_export": false,
+      "catalogued_service": true,
+      "iat_slot_rva": "0x293b0",
+      "name": "_stricmp"
+    },
+    "bindings": [
+      [
+        "0x3b7e",
+        "0x3e75"
+      ],
+      [
+        "0x3b7e",
+        "0x3ea5"
+      ],
+      [
+        "0x3b7e",
+        "0x3ed5"
+      ],
+      [
+        "0x3b7e",
+        "0x3f05"
+      ],
+      [
+        "0x3b7e",
+        "0x3f35"
+      ],
+      [
+        "0x3b7e",
+        "0x3f65"
+      ],
+      [
+        "0x3b7e",
+        "0x3f95"
+      ],
+      [
+        "0x3b7e",
+        "0x3fc5"
+      ],
+      [
+        "0x3b7e",
+        "0x3ff5"
+      ],
+      [
+        "0x3b7e",
+        "0x4025"
+      ],
+      [
+        "0x3b7e",
+        "0x4055"
+      ],
+      [
+        "0x3b7e",
+        "0x4085"
+      ],
+      [
+        "0x3b7e",
+        "0x40b5"
+      ],
+      [
+        "0x3b7e",
+        "0x40e5"
+      ],
+      [
+        "0x35cc",
+        "0x379b"
+      ]
+    ],
+    "effect": "ReadOnlyInputsExceptErrno",
+    "deferred": 41
+  }
+}

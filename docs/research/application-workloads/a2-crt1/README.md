@@ -1,15 +1,19 @@
 # A2.CRT.1 · Legacy MSVCRT byte comparison
 
-**Stage 1 complete. Stop for independent review.** On the
-[observed Windows build](stage1/README.md), startup and explicit C
-returned exact signed differences of ASCII-folded unsigned bytes.
-All three null combinations returned `INT_MAX` and set errno to 22.
-The [accepted architecture](contract.md) defaults to `Unknown`.
-That remains the only safe classification for the full service
-under the accepted design. Review the [proposed errno amendment](contract.md#null-returns-and-mapped-errno)
-before production work. No binding or saved-pointer proof is active.
+**A2.CRT.1b implemented. Independent review required.** The managed
+legacy binding returns the signed difference of ASCII-folded unsigned
+bytes. All 4,120 returning comparisons match the two C groups and
+returning boundary cases in the [accepted Windows capture](stage1/README.md).
+Null returns `INT_MAX` with errno 22. The [errno amendment](contract.md)
+limits possible guest writes to the current occurrence’s four-byte cell.
+A null paired with an unreadable address follows Forge’s null-first
+policy and has no Windows qualification. Recovery has no new rule.
 
-[Local checks and static admission](validation.md) · [Qualification stages](hosted.md) · [Producer identity](evidence/producer.json)
+[Results and reproduction](implementation.md) · [Native receipts](native/receipts.json) ·
+[Application admission](native/admission.json) · [Stage 2 proposal](hosted.md)
+
+[Reference preparation](validation.md) and the
+[producer identity](evidence/producer.json) remain historical records.
 
 ## Evidence boundary
 
@@ -62,7 +66,7 @@ multibyte code-page setter, locale-specific comparison or dynamic
 provider resolver. A reached unknown service prevents complete admission.
 Guest callbacks remain inside this same closure. Both frozen import tables
 include locale queries, including `localeconv` and `___lc_codepage_func`,
-but no locale setter. Unresolved queries remain outside this proposal.
+but no locale setter. Unresolved queries remain outside this binding.
 An incomplete application graph cannot prove the behavior of all future
 providers.
 
@@ -75,13 +79,20 @@ writable conversion data, a new provider or broader callback authority.
 
 ## Handoff to A2.REC.2b.1
 
-Keep discovery and spill analysis unchanged. `Unknown` cannot authorize
-slot preservation at `0x174dd`. After independent Windows
-review, accepted effects, implementation, differential agreement and
-regression qualification, provide the resolved binding and its reviewed
-returning effects to the recovery owner. Recheck every intervening write,
-alias, outgoing argument, join, late edge and live target independently.
-The first qualifying call will still leave the reload proof at `0x17901`
-to that separate task. No saved-pointer control is promoted here. The
+Release resolves the ordinary call at `0x174dd` through IAT slot
+`0x253b0` with `ReadOnlyInputsExceptErrno`. The reload-dependent call
+at `0x17901` still fails. Debug retains both main guards and stops at
+`atoi`. These are partial static results. The
 [distribution hold](../../../../tests/differential/workloads/qrencode/README.md#distribution-hold)
 continues for both private images.
+
+Stop for independent implementation and effect review. Stage 2 and
+A2.REC.2b.1 each require separate authorization. Before using a resolved
+binding in a future proof, establish the occurrence and disjointness
+invariants for that call, the full-width store, its origin, the same
+live frame and slot, all intervening writes and outgoing arguments, and
+agreement at every join and late edge. Invalidate on unknown effects,
+unproved aliases or targets. Recheck target membership and continuation
+independently. Keep the [predecessors](../a2-rec2b/controls/README.md)
+and [new missing-symbol cases](native/successors.json). A data read
+cannot authorize pointer dispatch or application execution.
