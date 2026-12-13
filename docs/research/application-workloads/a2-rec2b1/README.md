@@ -1,11 +1,26 @@
 # A2.REC.2b.1 · Stack-saved import recovery
 
+## Maintainer decision · December 13, 2026
+
+| Item | Disposition | Evidence |
+| --- | --- | --- |
+| F1 · Demand-driven frame analysis | **Accepted and closed** | [Correction](follow-up/README.md) at `fd30bef63792dcf47bac99bc71c45b9edc634d2d` |
+| F2 · Watchdog investigation | **Accepted and complete** | [Investigation](watchdog-investigation/README.md) at `729656860676ddc6c75814702d81cbc95a3cef77` |
+| F2 · Native qualification | **Open** | [Release timeout](follow-up/differential/README.md) and [Dev console headroom](watchdog-investigation/suites.md) |
+
+The timeout remains unresolved. The 18 successful diagnostic observations
+cannot complete the failed Release receipt or the unstarted aggregate.
+The fresh campaign remains on hold. Hosted qualification and merge
+require separate authorization.
+
+## Original implementation
+
 The candidate extends PE-entry register CALL recovery at integrated base
 `827e96d753a96bbbc25a75735c802431c7b38947`. Production code is at
 `b03f906a72a9ff3a88a61bc03363995ef9c6e0f7`. The final test revision
 `3b7f059c8ee17b8b659736cfe2dbaedc1b993f5c` supplies a malformed declaration
-as its underlying byte in a negative unit case. Independent review
-and hosted qualification remain outstanding.
+as its underlying byte in a negative unit case. The results below
+describe the original implementation before F1.
 
 **Release reached the ordinary binder at all 13 saved sites.** Recovery
 identified `msvcrt.dll!_stricmp` through slot `0x253b0` each time. The

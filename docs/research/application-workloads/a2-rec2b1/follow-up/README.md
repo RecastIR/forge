@@ -1,6 +1,10 @@
 # A2.REC.2b.1a · Saved-import frame costs and native readiness
 
-**Independent F1 review only. F2 remains open.** The [Release differential
+**The maintainer accepted and closed F1 on December 13, 2026.**
+The [watchdog investigation](../watchdog-investigation/README.md) is
+complete and accepted. F2 remains open for native qualification.
+
+The [Release differential
 timeout and producer receipts](differential/README.md) stopped local
 qualification before the fresh aggregate campaign. The [focused timing
 investigation](diagnosis.md) and [reproduction guide](reproduce.md)

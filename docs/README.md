@@ -55,9 +55,9 @@ identifies the missing service effects at the first `_stricmp` call and records 
 records Windows results and the mapped errno write that limits `_stricmp` preservation proofs.
 
 [Bounded saved-import recovery (A2.REC.2b.1)](research/application-workloads/a2-rec2b1/README.md)
-records the reaching definitions, service effects and outstanding validation of 13 Release calls.
-The [native watchdog investigation](research/application-workloads/a2-rec2b1/watchdog-investigation/README.md)
-records the unresolved Release timeout and remaining Dev console margin.
+records the accepted F1 frame analysis and 13 provisional Release calls.
+The [F2 watchdog investigation](research/application-workloads/a2-rec2b1/watchdog-investigation/README.md)
+is accepted. F2 native qualification remains open.
 
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.

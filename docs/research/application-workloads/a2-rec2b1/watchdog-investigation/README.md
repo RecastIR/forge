@@ -1,6 +1,10 @@
 # A2.REC.2b.1b · Native execution watchdog
 
-**Hold the fresh aggregate campaign. F2 remains open.** The original
+**The maintainer accepted the completed F2 investigation on December 13,
+2026. F2 remains open for native qualification.** See the
+[decision record](../README.md) for the accepted revisions.
+
+**Hold the fresh aggregate campaign.** The original
 Release baseline timeout remains unresolved. It did not recur in 18
 sequential local observations on December 13, 2026. A latency increase
 across unrelated functions is visible in the original four-worker run.
@@ -114,7 +118,7 @@ exclusivity or reconstruct pressure at the historical failure.
   remain separate. [Hosted selection](../hosted.md) remains pending separate
   approval. Its production and qualification inputs did not change here.
 
-[F1](../follow-up/README.md) remains available for independent review.
+[F1](../follow-up/README.md) is accepted and closed.
 Its historical below-1% Debug overhead, 52 dispositions, 13 independent
 omissions and approximately 5% long state-exhaustion cost stand on their
 original evidence. Both 256-state and 256-edge bounds, service effects,
