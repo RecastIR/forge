@@ -340,6 +340,10 @@ def main(action):
             if not token or action != "test" or NATIVE_GATE != selection[0]:
                 raise ValueError("Wrong managed invocation")
             live = Handoff(token)
+            scratch = Path(ENV.get("TMPDIR", ""))
+            if not scratch.is_absolute() or not scratch.is_dir() or scratch.resolve() != scratch:
+                raise ValueError("Select a private physical TMPDIR for ordinary nested tests.")
+            reject_unowned(scratch)
     else:
         reject_unowned(directory)
         for output in (TIMING_SUMMARY, TIMING_FILE, ENV.get("FORGE_MEMORY_EVENT_EVIDENCE")):

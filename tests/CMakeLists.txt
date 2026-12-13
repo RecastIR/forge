@@ -561,9 +561,18 @@ set(build_test_toolchain "")
 if(FORGE_BUILD_CLI)
   get_filename_component(build_test_toolchain "${CMAKE_TOOLCHAIN_FILE}" ABSOLUTE BASE_DIR "${PROJECT_BINARY_DIR}")
 endif()
+# These tests create independent ordinary builds. Keep them outside the
+# reservation, including for a standard-layout private source projection.
+set(nested_test_root "${FORGE_BUILD_ROOT}/tmp")
+if(EXISTS "${PROJECT_BINARY_DIR}/.forge-ctest-managed")
+  set(nested_test_root "$ENV{TMPDIR}")
+  if(NOT IS_ABSOLUTE "${nested_test_root}" OR NOT IS_DIRECTORY "${nested_test_root}")
+    message(FATAL_ERROR "Managed builds require a private absolute TMPDIR for nested tests.")
+  endif()
+endif()
 set(nested_build_slots 2)
 set(build_test_args
-  "${PROJECT_SOURCE_DIR}" "${CMAKE_COMMAND}" "${LLVM_DIR}" "${llvm_bin}" "${FORGE_BUILD_ROOT}/tmp"
+  "${PROJECT_SOURCE_DIR}" "${CMAKE_COMMAND}" "${LLVM_DIR}" "${llvm_bin}" "${nested_test_root}"
   "$<BOOL:${FORGE_BUILD_CLI}>" "$<1:${build_test_toolchain}>" "$<CONFIG>" "${CMAKE_GENERATOR}"
   "$<TARGET_EXISTS:runtime_ir_smoke>" "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
 add_test(NAME build_config COMMAND "${Python3_EXECUTABLE}" -B
@@ -587,7 +596,15 @@ if(FORGE_BUILD_CLI)
 endif()
 if(llvm_version STREQUAL "23.1.5" AND EXISTS "${llvm_bin}/clang-format" AND EXISTS "${llvm_bin}/clang-tidy")
   add_test(NAME cpp_style COMMAND "${Python3_EXECUTABLE}" -B
-    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_style.py" "${PROJECT_SOURCE_DIR}" "${llvm_bin}" "${FORGE_BUILD_ROOT}/tmp")
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_style.py" "${PROJECT_SOURCE_DIR}" "${llvm_bin}" "${nested_test_root}")
+endif()
+if(EXISTS "${PROJECT_BINARY_DIR}/.forge-ctest-managed")
+  foreach(child build_config build_provisioning cpp_style)
+    if(TEST ${child})
+      set_property(TEST ${child} APPEND PROPERTY ENVIRONMENT
+        "FORGE_MEMORY_EVENT_EVIDENCE=" "FORGE_MEMORY_EVENT_CONFIGURATION=")
+    endif()
+  endforeach()
 endif()
 set(fixtures "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
 add_test(NAME fixtures COMMAND "${Python3_EXECUTABLE}" -B
