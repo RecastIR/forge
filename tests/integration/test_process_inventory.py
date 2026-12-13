@@ -208,23 +208,24 @@ class CommandInvocation(unittest.TestCase):
             row = configured(name, preset)
             command = list(map(relocate, row["command"]))
             command[0] = str(interpreter)
-            argv = " ".join(map(json.dumps, command))
+            argv = " ".join(json.dumps(word, ensure_ascii=False) for word in command)
             lines.append(f"add_test({name} {argv})")
             for prop in row.get("properties", []):
                 value = prop["value"]
                 if isinstance(value, list):
                     value = ";".join(value)
-                lines.append(f"set_tests_properties({name} PROPERTIES {prop['name']} {json.dumps(relocate(str(value)))})")
+                encoded = json.dumps(relocate(str(value)), ensure_ascii=False)
+                lines.append(f"set_tests_properties({name} PROPERTIES {prop['name']} {encoded})")
         (build / "CTestTestfile.cmake").write_text("\n".join(lines) + "\n")
         return build
 
     def test_ctest_producer_and_consumer(self):
         with tempfile.TemporaryDirectory(prefix="forge command ") as directory:
             root = Path(directory).resolve()
-            environment = root / "python environment"
+            environment = root / "python environment π"
             venv.EnvBuilder(with_pip=False, symlinks=True).create(environment)
             for preset, python in (("dev", environment / "bin/python"),
-                                   ("sanitize", Path(sys._base_executable)),
+                                   ("sanitize", sys.executable),
                                    ("release", environment / "bin/python")):
                 with self.subTest(preset=preset, interpreter=python):
                     build = self.configure(root / preset, preset, python)
@@ -275,7 +276,16 @@ class CommandInvocation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "wrong process producer"):
                 policy.validate_output(case, group, command=command, run=wrong_run, preset=wrong_preset)
 
-    def test_framework_launcher_checks(self):
+    def test_registration_probe(self):
+        probe = Path(__file__).with_name("probe_process_interpreter.py")
+        expected = b"sys.executable=" + sys.executable.encode("utf-8")
+        self.assertEqual(subprocess.check_output([sys.executable, "-B", probe], timeout=10), expected)
+        changed = subprocess.run([sys.executable, "-B", probe, "extra"], timeout=10, capture_output=True)
+        self.assertNotEqual(changed.returncode, 0)
+        self.assertIn(b"different Python command", changed.stderr)
+
+    @contextlib.contextmanager
+    def framework_launcher(self, arguments):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             version = f"{sys.version_info.major}.{sys.version_info.minor}"
@@ -287,22 +297,46 @@ class CommandInvocation(unittest.TestCase):
                 path.touch()
             launcher = root / "python"
             launcher.symlink_to(base)
-            arguments = ["-B", "/repo/test_process.py", "--group=process"]
             with (mock.patch.object(sys, "platform", "darwin"),
                   mock.patch.object(sys, "executable", str(launcher)),
                   mock.patch.object(sys, "_base_executable", str(base)),
                   mock.patch.object(sys, "orig_argv", [str(app), *arguments]),
                   mock.patch.dict(os.environ, {"PYTHONEXECUTABLE": ""})):
-                self.assertEqual(owner.command_digest(), policy.digest([str(launcher), *arguments]))
-                with (mock.patch.object(sys, "orig_argv", [str(app) + ".other", *arguments]),
-                      self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
-                    owner.command_digest()
-                with (mock.patch.object(sys, "_base_executable", str(app)),
-                      self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
-                    owner.command_digest()
-                with (mock.patch.dict(os.environ, {"PYTHONEXECUTABLE": str(launcher)}),
-                      self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
-                    owner.command_digest()
+                yield launcher, base, app
+
+    def test_framework_alias_receipt(self):
+        name = "guest_process"
+        command = configured(name, "sanitize")["command"]
+        with self.framework_launcher(command[1:]) as (launcher, base, _):
+            self.assertTrue(launcher.samefile(base))
+            command[0] = str(base)
+            case = ElementTree.Element("testcase", name=name)
+            add_stream(case, "sanitize")
+            stream = case.find("system-out")
+            lines = stream.text.splitlines()
+            terminal = json.loads(lines[-1].removeprefix(policy.PREFIX))
+            terminal[3]["command"] = owner.command_digest()
+            lines[-1] = policy.PREFIX + json.dumps(terminal)
+            stream.text = "\n".join(lines) + "\n"
+
+            visible = [str(launcher), *command[1:]]
+            policy.validate_output(case, "process", command=visible, run="synthetic", preset="sanitize")
+            with self.assertRaisesRegex(ValueError, "wrong process producer"):
+                policy.validate_output(case, "process", command=command, run="synthetic", preset="sanitize")
+
+    def test_framework_launcher_checks(self):
+        arguments = ["-B", "/repo/test_process.py", "--group=process"]
+        with self.framework_launcher(arguments) as (launcher, _, app):
+            self.assertEqual(owner.command_digest(), policy.digest([str(launcher), *arguments]))
+            with (mock.patch.object(sys, "orig_argv", [str(app) + ".other", *arguments]),
+                  self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
+                owner.command_digest()
+            with (mock.patch.object(sys, "_base_executable", str(app)),
+                  self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
+                owner.command_digest()
+            with (mock.patch.dict(os.environ, {"PYTHONEXECUTABLE": str(launcher)}),
+                  self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
+                owner.command_digest()
 
 
 class Interrupted(unittest.TestCase):
@@ -316,7 +350,7 @@ class Interrupted(unittest.TestCase):
     def test_timeout_keeps_actual_prefix_and_blocks_sibling(self):
         lines = []
         for name, mode, timeout in (("interrupted", "hold", 1), ("sibling", "next", 10)):
-            argv = " ".join(json.dumps(word) for word in [*self.command, mode])
+            argv = " ".join(json.dumps(word, ensure_ascii=False) for word in [*self.command, mode])
             lines += [f"add_test({name} {argv})",
                       f"set_tests_properties({name} PROPERTIES RESOURCE_LOCK guest_process TIMEOUT {timeout})"]
         (self.build / "CTestTestfile.cmake").write_text("\n".join(lines) + "\n")

@@ -1,0 +1,382 @@
+{
+ "accepted": "7c2784cf4134dda74d4d77e6b2f40eb7b1051729",
+ "active_count": 134,
+ "base": "926f4cf63af4954e0714babbeea0f9800341889c",
+ "build": {
+  "docs/research/compilation-backend-lifetimes/capture_contract.py": {
+   "after": "d8fc5d9cbf6c585879f09e991beb2f931b93cd73acfd639458e9b43d81556a16",
+   "before": "df67f516cbebaaf6e42c8a2157b5e8cb5e6403f17e0ffbf4c6bce216b7a0d9f5",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 147
+  },
+  "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": {
+   "after": "93b18182fe70c79f65476588890bfb2692f278a127d529e1d788fcba19f31dc8",
+   "before": "2b5d520e4c4e3858824f1a1c8789118fb21b05eed8a859276c3e580578bdd48b",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 222
+  },
+  "tests/benchmarks/compilation/verify.py": {
+   "after": "3e01564d88114f4196d6be9d16f9797ce9fa4e134cb028dfdcfb6a890a044f23",
+   "before": "8456a98d83caa6387f3b5fd27f7ba0b54cc098e1b197b6b5bed370e36bda3f9b",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 195
+  }
+ },
+ "count": 402,
+ "delta": {
+  "docs/research/tooling-architecture/tool-r6-1/assessment.py": [
+   null,
+   "4fa943bd3dbab327e2c51b572951efde6d0fff48194c09336298a1cf49278148"
+  ],
+  "docs/research/tooling-architecture/tool-r6-1/registration.py": [
+   null,
+   "2160f24001fd86acd54fa344ab70e7ba2d53e4a6310727f1abfd3c25416c1dad"
+  ],
+  "tests/CMakeLists.txt": [
+   "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+   "7e8a14a95f20f675d0385b0c68527b50af47cf7475c9768f9808b56b855666f9"
+  ],
+  "tests/integration/probe_process_interpreter.py": [
+   null,
+   "3fcb25ffc0f94be4e6554e55212a3ed19f037c1fb7467cbb5903c23fcef07b5c"
+  ],
+  "tests/integration/test_process_inventory.py": [
+   "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+   "d5c00d326dd5adf13aa033564536c0ecd1b13db35f9ba0bcbaf9771de5ea60b6"
+  ]
+ },
+ "direct": [
+  "Makefile",
+  "tests/CMakeLists.txt",
+  "tests/differential/test_coverage.py",
+  "tests/integration/lift_inventory.py",
+  "tests/integration/test_process_inventory.py",
+  "tools/native_oracles.py"
+ ],
+ "guard": "bddf97f485c4b0043c96c3d0025f30fed3455c6421fa30791abf2de5c0a66806",
+ "historical": {
+  "changes_requiring_review": [],
+  "contracts": {
+   "changed": 29
+  },
+  "forms": {
+   "stale": 31,
+   "unknown": 1
+  },
+  "mode": "historical-and-current",
+  "pilot": "validated",
+  "validation_failures": []
+ },
+ "inherited": "docs/research/tooling-architecture/tool-r6/evidence/qualification.json",
+ "inherited_count": 399,
+ "inherited_sha256": "7cc8606efa40e3af59b185127e42b156998a489f8a688a6c27ea365122e0a208",
+ "integrated": "02fd39b6a05bc034179c6054aa9e26334de2f6ac",
+ "owners": {
+  "LEGACY_SOURCE_PATHS": {
+   "after": "d6073ad489f0a7a47ec8c3fad30cca9e1735a0eb635ae5b83ecddeb246f4868d",
+   "before": "41b74287fdf7e96067a315680be53fa56621e6955111c779b7153e26a60ba480",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 19
+  },
+  "PRE_EXEC_SOURCE_PATHS": {
+   "after": "c0e793966feec90c21bfdb2a9c1dc2a304d599750070aaaaba1788e083701ef0",
+   "before": "a79a0bdd1ce28d532c265a03bb3256996646105494c880062e362a949503fd09",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 30
+  },
+  "PRE_HOST_SOURCE_PATHS": {
+   "after": "c8d37f7c870296c9f13ae89bcd86071fd65efbc68503a2ff37d42e577488d87d",
+   "before": "ac05e523c9edd09669182cd0237d81904d106ea0f1ecb642f3414d22bf286a09",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 26
+  },
+  "PRE_SPLIT_SOURCE_PATHS": {
+   "after": "3db4c1bd5712c3d4b37e63c2512996eabb2efa743d2348fe8e0e24c3320c4ffb",
+   "before": "26d6e8804e6449f0289174233a4031a09a1227814f69cd63d2a6aaee8dad6c9d",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 31
+  },
+  "SOURCE_PATHS": {
+   "after": "109ee6220710027b7f14a5b2603f9d116e8f15afe1589d7134fc607fbff6a0b9",
+   "before": "b2a08e14227ed7253fb2a00b3b885eb445f837fe6789576c1c430c491c3ad583",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 34
+  },
+  "native_differential": {
+   "after": "19bcdb48a6af9ab353405651cc6bcf80d67007fd88aae13b60b2b7e6d9514c2e",
+   "before": "1e109fcc288b5c454f67fef02da3a5b85302994b543facdacd528b5fff0e1aca",
+   "changed": [
+    "tests/CMakeLists.txt"
+   ],
+   "count": 102
+  }
+ },
+ "pilot": [
+  "tests/CMakeLists.txt",
+  "tests/differential/test_coverage.py",
+  "tests/integration/ctest_selections.py",
+  "tests/integration/lift_inventory.py",
+  "tests/integration/probe_process_interpreter.py",
+  "tests/integration/test_ctest_junit_provisioning.py",
+  "tests/integration/test_process_inventory.py"
+ ],
+ "projected": {
+  "managed.crossing-rejection.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.exact-width.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.memory-and32mi.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.memory-cmp32mi.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.memory-cmp32mr.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.memory-cmp64mi32.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.memory-or32rm.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.prior-store.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.rep-progress.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "managed.scalar-faults.ci6c1.v1": {
+   "count": 359,
+   "sha256": "1628ef8ee762a31ff2f46ab98fbe80ef573cb2b4127aeac5c3dfb393d12ec761"
+  },
+  "ordinary.arithmetic.flag_add.ci6c1.v1": {
+   "count": 380,
+   "sha256": "f7a8fe71621ce96134f2878b333f51552a86a767cccfce07acb78604827147f0"
+  },
+  "ordinary.arithmetic.imul_immediate.ci6c1.v1": {
+   "count": 387,
+   "sha256": "f23047f4e39bc579bbba70a5ea38575cae4edb14707e080281f5c70dffaf7950"
+  },
+  "ordinary.arithmetic.memory_and32mi.ci6c1.v1": {
+   "count": 387,
+   "sha256": "730fd5d48bbffb10becb37d33305f896c42d46099ac1ab675db8c0887dd1b57f"
+  },
+  "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": {
+   "count": 387,
+   "sha256": "730fd5d48bbffb10becb37d33305f896c42d46099ac1ab675db8c0887dd1b57f"
+  },
+  "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": {
+   "count": 387,
+   "sha256": "730fd5d48bbffb10becb37d33305f896c42d46099ac1ab675db8c0887dd1b57f"
+  },
+  "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": {
+   "count": 387,
+   "sha256": "730fd5d48bbffb10becb37d33305f896c42d46099ac1ab675db8c0887dd1b57f"
+  },
+  "ordinary.arithmetic.memory_or32rm.ci6c1.v1": {
+   "count": 387,
+   "sha256": "730fd5d48bbffb10becb37d33305f896c42d46099ac1ab675db8c0887dd1b57f"
+  },
+  "ordinary.arithmetic.observe_add_byte.ci6c1.v1": {
+   "count": 381,
+   "sha256": "e0351acccdf2d6bc730211e1211761442fbd19cb0f12591cfc466757bdb5cfa9"
+  },
+  "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": {
+   "count": 381,
+   "sha256": "e0351acccdf2d6bc730211e1211761442fbd19cb0f12591cfc466757bdb5cfa9"
+  },
+  "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": {
+   "count": 381,
+   "sha256": "e0351acccdf2d6bc730211e1211761442fbd19cb0f12591cfc466757bdb5cfa9"
+  },
+  "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": {
+   "count": 381,
+   "sha256": "e0351acccdf2d6bc730211e1211761442fbd19cb0f12591cfc466757bdb5cfa9"
+  },
+  "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": {
+   "count": 381,
+   "sha256": "e0351acccdf2d6bc730211e1211761442fbd19cb0f12591cfc466757bdb5cfa9"
+  },
+  "ordinary.arithmetic.sequence_alias.ci6c1.v1": {
+   "count": 381,
+   "sha256": "0e14f994b189a2402143f0dafeae7f9d255bd5204abb7258110ca83a581340ea"
+  },
+  "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": {
+   "count": 381,
+   "sha256": "0e14f994b189a2402143f0dafeae7f9d255bd5204abb7258110ca83a581340ea"
+  },
+  "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": {
+   "count": 381,
+   "sha256": "0e14f994b189a2402143f0dafeae7f9d255bd5204abb7258110ca83a581340ea"
+  },
+  "ordinary.arithmetic.sequence_join.ci6c1.v1": {
+   "count": 381,
+   "sha256": "0e14f994b189a2402143f0dafeae7f9d255bd5204abb7258110ca83a581340ea"
+  },
+  "ordinary.arithmetic.sequence_shift.ci6c1.v1": {
+   "count": 381,
+   "sha256": "0e14f994b189a2402143f0dafeae7f9d255bd5204abb7258110ca83a581340ea"
+  },
+  "ordinary.arithmetic.sequence_stack.ci6c1.v1": {
+   "count": 381,
+   "sha256": "0e14f994b189a2402143f0dafeae7f9d255bd5204abb7258110ca83a581340ea"
+  },
+  "ordinary.arithmetic.shift_dword.ci6c1.v1": {
+   "count": 380,
+   "sha256": "f7a8fe71621ce96134f2878b333f51552a86a767cccfce07acb78604827147f0"
+  }
+ },
+ "protected": 17,
+ "regression": {
+  "test_coverage": {
+   "main": {
+    "failing_assertions": 0,
+    "failing_methods": 0,
+    "failures": [],
+    "skips": 0,
+    "tests": 59
+   },
+   "matches_r6": true,
+   "ordered_methods_sha256": "bf9a582dcb5e89bf09c07d0137cb5a0c1f9708ad82cd0bd50304cddc49894a0d",
+   "r61": {
+    "failing_assertions": 9,
+    "failing_methods": 8,
+    "failures": [
+     {
+      "case": "test_cpu3c_named_claims_require_every_new_ordinary_configuration (__main__.HostedQualificationAcceptanceTests.test_cpu3c_named_claims_require_every_new_ordinary_configuration)",
+      "expression": "self.assertEqual(result, 0)",
+      "result": "AssertionError: 1 != 0"
+     },
+     {
+      "case": "test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases)",
+      "expression": "self.assertTrue(all(row[\"status\"] == \"unavailable\" for row in report[\"acceptance\"][\"claims\"]))",
+      "result": "AssertionError: False is not true"
+     },
+     {
+      "case": "test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base)",
+      "expression": "self.assertEqual(result, 0)",
+      "result": "AssertionError: 1 != 0"
+     },
+     {
+      "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='unavailable')",
+      "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+      "result": "AssertionError: 'stale' != 'unavailable'"
+     },
+     {
+      "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='missing')",
+      "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+      "result": "AssertionError: 'stale' != 'partial'"
+     },
+     {
+      "case": "test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report)",
+      "expression": "self.assertEqual(result, 0)",
+      "result": "AssertionError: 1 != 0"
+     },
+     {
+      "case": "test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim)",
+      "expression": "self.assertEqual(observation[\"status\"], \"qualified\")",
+      "result": "AssertionError: 'stale' != 'qualified'"
+     },
+     {
+      "case": "test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate (__main__.HostedQualificationAcceptanceTests.test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate)",
+      "expression": "self.assertEqual(result, 0)",
+      "result": "AssertionError: 1 != 0"
+     },
+     {
+      "case": "test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted)",
+      "expression": "self.assertEqual(len(report[\"acceptance\"][\"failures\"]), 2)",
+      "result": "AssertionError: 3 != 2"
+     }
+    ],
+    "skips": 0,
+    "tests": 59
+   }
+  },
+  "test_qualification_evidence": {
+   "main": {
+    "failing_assertions": 0,
+    "failing_methods": 0,
+    "failures": [],
+    "skips": 0,
+    "tests": 66
+   },
+   "matches_r6": true,
+   "ordered_methods_sha256": "7ddc8f6eab9c14ca5f2a5e32efd38beda564681c15b84211061aa9a608d2085a",
+   "r61": {
+    "failing_assertions": 4,
+    "failing_methods": 4,
+    "failures": [
+     {
+      "case": "test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)",
+      "expression": "self.assertEqual(forms[name][\"status\"], \"qualified\")",
+      "result": "AssertionError: 'stale' != 'qualified'"
+     },
+     {
+      "case": "test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims (__main__.HostedOrdinaryAssociationTests.test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims)",
+      "expression": "self.assertTrue(all(row[\"kind\"] == \"sequence\" and row[\"status\"] == \"qualified\" for row in sequences))",
+      "result": "AssertionError: False is not true"
+     },
+     {
+      "case": "test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)",
+      "expression": "self.assertEqual(len(qualified), 13)",
+      "result": "AssertionError: 0 != 13"
+     },
+     {
+      "case": "test_memory_instruction_requires_both_live_owners (__main__.HostedOrdinaryAssociationTests.test_memory_instruction_requires_both_live_owners)",
+      "expression": "self.assertEqual(passed[\"acceptance\"][\"status\"], \"passed\")",
+      "result": "AssertionError: 'failed' != 'passed'"
+     }
+    ],
+    "skips": 0,
+    "tests": 66
+   }
+  }
+ },
+ "retained": 459,
+ "sha256": "30ae6f70c1611343e67319e03ce13b640368cfb569a7914252f3a0667322d090",
+ "structural": {
+  "changes_requiring_review": [],
+  "contracts": {
+   "changed": 29
+  },
+  "forms": {
+   "stale": 29,
+   "unknown": 1,
+   "unqualified": 2
+  },
+  "mode": "structural-only",
+  "pilot": "not-run",
+  "validation_failures": []
+ },
+ "successors": [],
+ "tested": "8fccb4cb73252787a8698d6e520b68be67319c00",
+ "worker": "518c6680e20f1cfb3bdba37f5df0d72b4d4d348b8332a7dff217fc0fc9c1850a"
+}
