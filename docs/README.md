@@ -51,6 +51,9 @@ checks the second Debug switch and traces the next admission failure to the CRT 
 [Saved import-pointer investigation (A2.REC.2b)](research/application-workloads/a2-rec2b/README.md)
 identifies the missing service effects at the first `_stricmp` call and records opt-in recovery controls.
 
+[Native-suite scalability (A2.REC.2b.1c)](research/application-workloads/a2-rec2b1c/README.md)
+records first-launch timing, the interrupted Dev cohort and the remaining qualification decisions.
+
 [Legacy MSVCRT comparison (A2.CRT.1)](research/application-workloads/a2-crt1/README.md)
 records Windows results and the mapped errno write that limits `_stricmp` preservation proofs.
 

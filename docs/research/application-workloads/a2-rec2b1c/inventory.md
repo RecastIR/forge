@@ -85,7 +85,8 @@ Keep the older fault check with its own mutated IR, object, link and exact
 * **Process groups.** [test_process](../../../../tests/integration/test_process.py)
   and [the observer](../../../../tests/integration/process_execution.py) keep
   existing command owners, batch identities, deadline-specific operations
-  and exclusive `guest-process.active`. [The inventory](../../../../tests/integration/process_inventory.py)
+  and exclusive `guest-process.active`. Direct process helpers use
+  30 s calls and specific negative probes use 10 s. [The inventory](../../../../tests/integration/process_inventory.py)
   requires 27 ordinary methods, 162 subtests, 64 batches, 623 calls,
   146 products and 424 occurrences. Managed requires one method, 88
   subtests, 29 batches, 281 calls, 58 products and 206 occurrences.
@@ -136,3 +137,22 @@ and memory artifacts. Presets retain their own Release and Xcode checks.
 The [workflow](../../../../.github/workflows/ci.yml) supplies producer-bound
 inputs to the independent references and regression gate. Neither this
 inventory nor a diagnostic XML can supply any missing producer.
+
+## Companion and neighboring obligations
+
+[Stack](../../../../tests/integration/test_stack.py) owns 16 StackTests
+methods. [Image](../../../../tests/integration/test_image.py) has 31
+ImageTests methods plus two from [ImageScaling](../../../../tests/integration/image_scaling.py).
+Both use GuestExecution class cleanup and their own inspect, variants,
+harness objects and links. Preserve stack/register expectations, malformed
+and trap cases, image section, mapping, rebasing, loader, scaling and
+relocation observations, including deterministic duplicate emissions.
+The shared run helper uses 30 s, explicit traps 15 s and direct image
+negative probes include 10 s calls. The Dev [registration](evidence/dev.inventory.json.gz)
+supplies separate stack.exe and image.exe PEs, both harness objects and
+`FORGE_TEST_LIFT_CONTRACT`. Both tests have 180 s outer deadlines and
+no mutual exclusion with console. Their JUnits cannot establish method
+completion on timeout. Treat them as independent obligations in any
+scheduling change. Retain the separate portable, object, startup admission,
+readiness and external comparison paths in test_executable.py. The two
+threatened selections exercise only the three named classes above.

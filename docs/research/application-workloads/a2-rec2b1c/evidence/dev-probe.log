@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "$RESEARCH/docs/research/application-workloads/a2-rec2b1c/observe.py", line 280, in <module>
+    run(slot, Path(folder), prepared)
+  File "$RESEARCH/docs/research/application-workloads/a2-rec2b1c/observe.py", line 244, in run
+    require(sorted(p.name for p in work.glob("*/trace.jsonl")) == sorted(prior), "unexpected earlier attempts")
+  File "$RESEARCH/docs/research/application-workloads/a2-rec2b1c/history.py", line 27, in require
+    raise ValueError(label)
+ValueError: unexpected earlier attempts

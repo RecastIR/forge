@@ -1,0 +1,66 @@
+{
+  "role": "diagnostic only",
+  "application": "7f29434e5780cad7e36ef69deb12dcde00f3ceba",
+  "tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37",
+  "test_merge": {
+    "sha": "58cb82a6ef83806f4605e01aff624c53b8fa6950",
+    "parents": [
+      "827e96d753a96bbbc25a75735c802431c7b38947",
+      "7f29434e5780cad7e36ef69deb12dcde00f3ceba"
+    ],
+    "tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37"
+  },
+  "research": {
+    "bc379034dca8ce6e45dbbe01b93f5bc7ba9d69a1": "3262f6d157c933936db067a77d1237191714c99f",
+    "692949060ef95684ef43ea135b6b54df1bd62ab6": "f07c913ccf9503d5d049cc166e56411d0925b0e8"
+  },
+  "treatment": null,
+  "combined": null,
+  "pairs": [],
+  "host": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "llvm": "23.1.5",
+    "python": "3.12.16"
+  },
+  "dev": {
+    "cwd": "$APP",
+    "preset": "dev",
+    "configuration": "Debug",
+    "research": "692949060ef95684ef43ea135b6b54df1bd62ab6",
+    "run_id": "diagnostic-d2006c58-dbe4-47c7-baca-e375cc877c54",
+    "env": {
+      "BUILD_ROOT": "$WORK/cohorts",
+      "CMAKE_ARGS": "-DPython3_EXECUTABLE=/opt/homebrew/opt/python@3.12/bin/python3.12 -DCMAKE_EXE_LINKER_FLAGS=-Wl,-cache_path_lto,$WORK/cohorts/lto",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+      "CTEST_PARALLEL_LEVEL": "3",
+      "PYTHONPATH": "$TOOLS/venv/lib/python3.12/site-packages",
+      "PATH_prefix": "$TOOLS/venv/bin:$TOOLS/llvm-23.1.5/bin",
+      "LLVM_CONFIG": "$TOOLS/llvm-23.1.5/bin/llvm-config",
+      "LLVM_DIR": "$TOOLS/llvm-23.1.5/lib/cmake/llvm",
+      "CONAN_HOME": "$TOOLS/conan-cache"
+    },
+    "ctest": [
+      "ctest",
+      "--test-dir",
+      "$WORK/cohorts/dev",
+      "-C",
+      "Debug",
+      "--output-on-failure",
+      "--verbose",
+      "--no-tests=error",
+      "--stop-on-failure",
+      "--test-output-size-passed",
+      "1048576",
+      "--test-output-size-failed",
+      "1048576",
+      "--output-junit",
+      "$WORK/dev.xml",
+      "-R",
+      "^(native_console|guest_image|guest_stack)$"
+    ],
+    "complete": false,
+    "exit": 8,
+    "descendant_retirement": "unconfirmed"
+  }
+}
