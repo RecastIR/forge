@@ -1,12 +1,15 @@
 # A2.CRT.1 · Legacy MSVCRT byte comparison
 
-**Reference ready. Production admission remains blocked.** The missing fact at
-Release `0x174dd` is the effect of an actual `msvcrt.dll!_stricmp` call.
-The [prepared observer](reference.md) can measure this export independently
-of Forge. There are no Windows results for this corpus yet. The
-[returning-effect proposal](contract.md) needs architecture review before use.
+**Stage 1 complete. Stop for independent review.** On the
+[observed Windows build](stage1/README.md), startup and explicit C
+returned exact signed differences of ASCII-folded unsigned bytes.
+All three null combinations returned `INT_MAX` and set errno to 22.
+The [accepted architecture](contract.md) defaults to `Unknown`.
+That remains the only safe classification for the full service
+under the accepted design. Review the [proposed errno amendment](contract.md#null-returns-and-mapped-errno)
+before production work. No binding or saved-pointer proof is active.
 
-[Local checks and static admission](validation.md) · [Allocation proposal](hosted.md) · [Producer identity](evidence/producer.json)
+[Local checks and static admission](validation.md) · [Qualification stages](hosted.md) · [Producer identity](evidence/producer.json)
 
 ## Evidence boundary
 
@@ -18,13 +21,13 @@ the exact export. A caller testing only zero cannot establish the whole
 return value. A service selected by the catalogue can also be reached
 from other callers.
 
-| Subject | What the evidence establishes | Outstanding Windows observation |
+| Subject | Specification and probe design | Stage 1 result on legacy MSVCRT |
 | --- | --- | --- |
-| Interface | Microsoft declares two narrow string pointers and an `int` result. Under the [x64 convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention), RCX and RDX carry the addresses. Observe all 32 result bits in EAX as signed. | Preserve both orders and magnitudes. Unused RAX bits have no comparison meaning. |
-| Ordering | [Microsoft's comparison documentation](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/stricmp-wcsicmp-mbsicmp-stricmp-l-wcsicmp-l-mbsicmp-l) describes ordering after lowercase conversion under LC_CTYPE. It specifies the sign. ASCII 91–96 distinguish lowercase from uppercase comparison. | Determine exact magnitude, high-byte ordering, prefix results and stopping behavior in the system DLL. |
-| Locale | [Microsoft documents C at startup](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/setlocale-wsetlocale). The fixture enters without linked CRT startup. | Query the loaded legacy runtime before mutation. Compare startup to explicit C in another child. A separate .1252 child tests sensitivity. |
-| Validation | The current documentation describes an invalid-parameter handler for nulls, with EINVAL and a special return if execution continues. The [CRT was reorganized into the UCRT](https://learn.microsoft.com/en-us/cpp/c-runtime-library/crt-library-features). | Establish whether legacy nulls return, fault or terminate. Inspect callback counts only where observable. Unreadable storage and null are separate cases. |
-| Side effects | A const pointer constrains ordinary source use. It cannot establish global effects. | Measure errno, LastError, inputs and sentinels, including read-only pages. No claim about arbitrary process writes, hidden allocation or internal locks follows from these measurements. |
+| Interface | Microsoft declares two narrow string pointers and an `int` result. Under the [x64 convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention), RCX and RDX carry the addresses. Observe all 32 result bits in EAX as signed. | `A` against `z` returned −25 and the reverse returned +25. Unused RAX bits have no comparison meaning. |
+| Ordering | [Microsoft's comparison documentation](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/stricmp-wcsicmp-mbsicmp-stricmp-l-wcsicmp-l-mbsicmp-l) describes ordering after lowercase conversion under LC_CTYPE. It specifies the sign. ASCII 91–96 distinguish lowercase from uppercase comparison. | All 2,058 C results matched first folded difference or common NUL. The observed range was −255 to +255. |
+| Locale | [Microsoft documents C at startup](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/setlocale-wsetlocale). The fixture enters without linked CRT startup. | Initial and explicit C agreed. Selecting English .1252 changed 272 results. |
+| Validation | The current documentation describes an invalid-parameter handler for nulls, with EINVAL and a special return if execution continues. The [CRT was reorganized into the UCRT](https://learn.microsoft.com/en-us/cpp/c-runtime-library/crt-library-features). | Nulls returned with errno 22. Required inaccessible bytes gave four access-violation statuses. The handler setter was absent. |
+| Side effects | A const pointer constrains ordinary source use. It cannot establish global effects. | All returns preserved LastError and the two observed windows. Only null cases changed errno. Hidden effects remain unmeasured. |
 
 ### Supplementary Wine evidence
 
@@ -63,19 +66,17 @@ but no locale setter. Unresolved queries remain outside this proposal.
 An incomplete application graph cannot prove the behavior of all future
 providers.
 
-For admitted calls, propose a fixed byte mapping with ASCII A–Z converted
-to a–z and all other byte codes unchanged, **conditional** on the signed
-results and high-byte evidence. Do not consult the host locale. Test both
-positive and negative results, including comparisons against zero, before
-choosing widening and result arithmetic. Require agreement of the two C
-groups on defined effects. Any unsupported state change, ambiguous byte
-rule or different startup behavior blocks this profile. Reopen the decision
-before admitting locale mutation, writable conversion data, a new provider
-or broader callback authority.
+The Windows evidence supports a fixed mapping for non-null comparisons
+with ASCII A–Z converted to a–z and all other byte codes unchanged.
+Widen as unsigned before subtraction into signed I32. Do not consult
+the host locale. The non-C control shows why locale changes must stay
+excluded. Reopen the decision before admitting locale mutation,
+writable conversion data, a new provider or broader callback authority.
 
 ## Handoff to A2.REC.2b.1
 
-Keep discovery and spill analysis unchanged. After independent Windows
+Keep discovery and spill analysis unchanged. `Unknown` cannot authorize
+slot preservation at `0x174dd`. After independent Windows
 review, accepted effects, implementation, differential agreement and
 regression qualification, provide the resolved binding and its reviewed
 returning effects to the recovery owner. Recheck every intervening write,

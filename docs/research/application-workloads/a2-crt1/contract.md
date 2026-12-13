@@ -1,17 +1,22 @@
-# Proposed returning-service effects
+# Returning-service effects and the legacy comparison
 
-**Pending RTP, CRT, MEM and recovery review.** This is a proposed amendment
-to the [existing runtime contract](../../../runtime-architecture.md#from-pe-import-to-native-call).
-It grants no preservation fact in this revision.
+**Architecture accepted. No binding certified.** The owner accepted
+the [catalogue design](../../../runtime-architecture.md#returning-service-effects)
+at the Stage 1 authorization for revision
+`775e55f045275cccb29f6f31fabe07a6dc544c97`. Production work remains on hold.
+The [Windows null results](stage1/README.md#returns-faults-and-side-effects)
+change the proposed application to `_stricmp`.
 
-## Decision requested
+## Accepted architecture
 
 Add one trailing `ReturningEffects` value to
 [ServiceBinding](../../../../runtime/include/forge/service_signature.h).
 Default `Unknown` means that the catalogue supplies no whole-call
 preservation guarantee. Existing declarations retain their behavior.
-Explicit `ReadOnlyInputs` would certify the following **only on a successful
-normal return** in the admitted execution model.
+Explicit, individually reviewed `ReadOnlyInputs` certification covers
+the following **only on a successful normal return** in the admitted
+execution model. Include every guest-visible result published on that
+continuation, even when the result indicates a CRT error.
 
 * The only guest data reads are through declared input extents. All temporary
   borrows end before return. No guest pointer is retained or escapes.
@@ -45,16 +50,72 @@ A future consumer needs an actual resolved, authoritative binding for this
 attempt. Rejection, unknown effects, fault, unsupported outcome or terminal
 transfer supply no successful-return evidence.
 
+## Null returns and mapped errno
+
+All three tested null combinations returned `INT_MAX` and set errno to
+22. An exact bridge must publish both effects on a returning path. A
+guest CRT error is distinct from a failed bridge call. The generated
+continuation would see a successful runtime status and EAX `0x7fffffff`.
+At `0x174df` this result takes the branch toward the reload. Testing
+EAX for nonzero cannot exclude the error outcome.
+
+The [managed process](../../../../runtime/src/compat/process_state.cpp)
+owns a four-byte `crtErrno` cell for the primary guest thread.
+[`_errno`](../../../../runtime/src/compat/crt/process_heap.cpp) exposes
+its address. Updating it writes mapped guest memory. Even when the
+other argument is readable it could point into that cell. A hidden
+host errno variable would break guest visibility.
+
+**Keep the two accepted meanings unchanged.** A full binding must stay
+`Unknown` under them. The following are recommendations for independent
+review before implementation.
+
+1. Prefer a managed `Requirement::Process` binding that handles null
+   explicitly. Declare both checked input C strings nullable in the
+   [shared catalogue](../../../../runtime/include/forge/service_signature.h).
+   After validating process and invocation, handle absent arguments
+   before scanning. Use the occurrence's existing errno storage, preserve
+   LastError, and publish `INT_MAX` on the observed null cases. Mixed
+   null and unreadable inputs were untested. Review their precedence
+   before claiming support. Do not silently turn all nulls into faults.
+2. To recover a preservation guarantee for this full profile, the
+   smallest proposed extension is a separate, individually reviewed
+   returning effect within the same catalogue. Permit only declared
+   input reads and a possible write to the calling occurrence's exact
+   errno cell. Keep every other exclusion above. Require process scope,
+   typed checked nullable inputs, LastError preservation, no callback,
+   no pointer escape and no returned storage. Reject an unknown write
+   target or a wider store. Require implementation review of every path,
+   including null, access failure, aliasing and process retirement.
+   This additional effect is **unaccepted**.
+3. A narrower non-null-only profile could be considered for
+   `ReadOnlyInputs` only if null is explicitly excluded from every
+   continuing path by a reviewed admission rule. It would omit real
+   Windows returns. Neither an input annotation nor the reference-cell
+   load into RCX at `0x174c0–0x174ce` establishes that restriction here.
+   Never make an exception for qrencode or for this symbol.
+
+Require tests that read the mapped cell through `_errno`, isolate
+occurrences, seed both errors, exercise repeated valid and null calls,
+and distinguish an absent input from an inaccessible non-null one.
+For the latter, keep checked diagnostics and unmodified result storage.
+The Windows process statuses establish no guest fault address, read
+order or error state after termination. Refuse unreviewed handler and
+locale behavior.
+
 ## Candidate adapter and ownership audit
 
-The following traces existing mechanisms and the conditions for a future
-adapter. There is no `_stricmp` binding in this change.
+This audit from reference preparation describes the **non-null
+comparison path only**. The instance-only binding below cannot cover
+the returning null path. Apply the managed requirements above to a
+full binding. No `_stricmp` binding exists in this change.
 
 1. **ABI and composition.** Declare `forge_rt_msvcrt_stricmp` beside the
    [C byte services](../../../../runtime/include/forge/runtime.h) with an
    instance, thread token, two `uint64_t` guest addresses, native
    `int32_t *` and fault output. Add the [native ABI probe](../../../../compiler/probes/native_abi.c).
-   Use `bind<Value::I32, byteString, byteString>` for this exact name.
+   `bind<Value::I32, byteString, byteString>` describes only the strict
+   non-null case. Use reviewed nullable descriptors for the full case.
    Append the entry to `services` because [registration](../../../../runtime/src/managed_process.cpp)
    uses a catalogue index and 16-byte stride for opaque addresses. Check
    reservation growth, identity, rebasing and resource selection. A
@@ -79,8 +140,8 @@ adapter. There is no `_stricmp` binding in this change.
    `UINT64_MAX` ceiling keeps the loop counter finite. The locator checks
    remaining extent by subtraction, rejects null and detects VA addition
    overflow before addition. Null and overflow use the existing token
-   validation and diagnostic rules. A returning legacy invalid-parameter
-   path would need separate reconciliation before admission.
+   validation and diagnostic rules for ordinary checked reads. The
+   observed returning null path needs explicit handling before this loop.
 4. **Checked transfer.** [forge_rt_read_guest](../../../../runtime/src/core/guest_memory.cpp)
    passes only a host destination to `accessGuest`. Under
    [withInstance](../../../../runtime/src/core/instance.h), each transfer
@@ -99,7 +160,7 @@ adapter. There is no `_stricmp` binding in this change.
    The proposed comparison needs constant scratch and linear checked reads,
    no per-string allocation or lock across the call. The instance mutex
    serializes individual reads. No whole-string atomic snapshot is implied.
-   No path selects [mapped crtErrno](../../../../runtime/src/compat/process_state.cpp)
+   No non-null comparison path selects [mapped crtErrno](../../../../runtime/src/compat/process_state.cpp)
    for output or calls a last-error setter. A string can itself name readable
    mapped bytes. That does not grant write permission.
 6. **Publication and retirement.** [ServiceLocation](../../../../compiler/src/lift/service_location.h)
@@ -122,12 +183,20 @@ without renewed review.
 
 For caller RSP S the [observed store](../a2-rec2b/README.md) occupies
 `[S+56,S+64)`. The push writes `[S−8,S)` and home space is `[S,S+32)`.
-There are no stack arguments for this signature. The proposed whole-call
-guarantee would exclude a service write even through an input alias,
-including changes to marks and mapped error state. With the current
-execution restrictions and an unchanged frame this discharges the service
-part of preservation. It proves neither the original stored value nor
-agreement of every incoming path.
+There are no stack arguments for this signature. The accepted `Unknown`
+default discharges no part of the preservation proof. For an independently certified `ReadOnlyInputs`
+service the whole-call guarantee would exclude writes through any alias,
+including changes to marks and mapped error state.
+
+For the proposed errno-specific effect, separately prove the live
+parameter mapping and its backing disjoint from this activation's
+stack bytes and marks throughout the call. Check the unique process
+owner, stable address-space registration, no shared backing and no
+re-entry or concurrent writer. Only that proof together with the
+reviewed write bound could preserve the slot across **both** ordinary
+and null returns. Unknown aliasing or effects must still invalidate
+the fact. Neither proof establishes the original value or agreement
+of every incoming path. No recovery change is authorized.
 
 After approval test a full-width save of the ordinary imported address,
 a supported CALL through the still-live register and a **data** read of

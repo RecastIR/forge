@@ -64,6 +64,23 @@ establish guest unwind or resumability.
 3. **Bind process storage at registration.** An artifact can separately describe observed function IAT slots and CRT data imports. The runtime publishes stable opaque guest addresses for imported functions and guest cell addresses for supported data exports. A recovered register call checks the target against its IAT value before calling the linked adapter. Merely loading a function address does not request the process resources needed to *execute* that service. Artifact tables describe that artifact's uses. Introducing a second runtime signature registry would give those uses competing definitions. [Artifact contract](../runtime/include/forge/process.h) · [Imported function addresses](#imported-function-addresses)
 4. **Execute and return.** Win32 or CRT implements observable results, error state and side effects, using checked guest access and any required native operation. The native status reports bridge success or failure separately from the Windows return value. Generated code checks that status before consuming outputs or continuing. Managed terminal calls propagate a tagged result to the host without taking the guest fallthrough. [Service buffer helpers](../runtime/include/forge/service_memory.h) · [Execution checks](../compiler/src/lift/execution_checks.cpp)
 
+### Returning service effects
+
+**Accepted design, pending implementation.** The shared service catalogue
+will own `ReturningEffects`. Its default `Unknown` provides no preservation
+guarantee. Explicit `ReadOnlyInputs` certification requires individual
+review of the binding, adapter and all reachable helpers. It covers only
+successful normal returns. Guest reads are limited to declared input
+extents. No guest write, mapped error-state change, pointer retention,
+callback, deferred work, guest allocation or guest synchronization is
+permitted. The bridge's private outputs and CALL mechanics are separate.
+
+Count every outcome that can resume the guest with a published result,
+including a CRT error value. Faults, refused invocations and terminal
+transfers supply no return proof. Input direction alone establishes no
+whole-call guarantee. No binding is certified by this decision.
+[Review criteria and the legacy errno counterexample](research/application-workloads/a2-crt1/contract.md)
+
 ### Runtime source ownership
 
 At the source root, `managed_process.cpp` assembles the executable process inside `forge_runtime`. Shared `startup.cpp` and the Darwin native entry in `platform/darwin/startup.cpp` build into `forge_startup`. Shared orchestration drives the public process ABI; the platform entry owns native policy. Core, compatibility, private host contracts and Darwin each own the mechanisms or behavior below. [Runtime sources](../runtime/src/) · [R2 and R3 handoff](#r2-and-r3-handoff)

@@ -1,6 +1,7 @@
 # Reproducible legacy Windows observation
 
-**Prepared, never run on Windows in this revision.** The
+[Stage 1](stage1/README.md) ran this exact producer and observer once on
+Windows Server 2022. The
 [producer record](evidence/producer.json) pins the recipe, tools, sources,
 generated data, PE and inspections. [Protocol controls](evidence/protocol.log)
 use synthetic values, including intentionally changed error state. They
@@ -38,7 +39,9 @@ The [import report](evidence/imports.txt) shows AMD64 PE32+, zero
 timestamp, explicit entry at RVA `0x1000`, no delay directory and just
 14 KERNEL32 and three VERSION imports. The PE links no CRT startup,
 import library for a CRT, or SDK. Only the reference probe loads a DLL.
-Generated PE, object, definition files and disassembly stay in build storage.
+The isolated launch branch carried the digest-bound PE. The evidence
+PR retains its recipe, source and observations. Intermediate objects,
+definition files and disassembly stay in local build storage.
 
 The [probe](../../../../tests/differential/reference/stricmp/probe.c)
 uses the explicit-entry approach of the [legacy math reference](../../../../tests/differential/reference/matherr.c).

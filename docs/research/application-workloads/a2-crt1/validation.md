@@ -6,6 +6,11 @@ workflow, gate or historical evidence file changed. Local host was
 macOS arm64 26.7.3 (25G342), Xcode 27.2 (27B52), LLVM 23.1.5,
 Python 3.12.16 and Unicorn 2.1.4.
 
+These results apply to preparation revision
+`775e55f045275cccb29f6f31fabe07a6dc544c97`. See the
+[subsequent Stage 1 record](stage1/README.md) for the independent
+Windows capture and offline checks.
+
 ## Results
 
 | Check | Result |
@@ -18,7 +23,7 @@ Python 3.12.16 and Unicorn 2.1.4.
 | Quality | Formatting, C++ style, lint over 157 translation units and whitespace checks passed. Existing lint advisories include nesting and ignored-result warnings in unchanged targets. The cross-built C probe is outside that compilation database. |
 | A2.REC.2b | All 31 original synthetic control rows and both application traces matched the retained files byte for byte. These include existing ARM64 controls, with no execution through a reload-derived target. |
 
-No independent Windows call, Wine execution, native `_stricmp` comparison,
+During preparation no independent Windows call, Wine execution, native `_stricmp` comparison,
 new service cost measurement, hosted allocation, application execution or
 new A1 campaign took place. No production adapter exists to benchmark.
 
