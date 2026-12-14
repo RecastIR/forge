@@ -141,7 +141,17 @@ func perturb(m *machine, t trial, history []view) {
 	case "fork":
 		h, _ := decode[decision](img.History[3])
 		h.Request.Plan = "another-plan"
-		img.History[3] = encode(h)
+		prior, why := history[1].inspect()
+		if why != "" {
+			panic(why)
+		}
+		// Rebuild H including the grant's changed plan binding. Keep both
+		// independent anchor entries and the delivery record untouched.
+		_, raw, _, _, why := prior.records(h.Bind, img.Anchor[4], h.Request, h.Veto, h.Witness)
+		if why != "granted" {
+			panic("fork must remain grantable")
+		}
+		img.History[3] = raw
 	case "closing", "receipt", "restore", "invisible", "intent":
 		i := 1
 		if t.Change == "closing" {

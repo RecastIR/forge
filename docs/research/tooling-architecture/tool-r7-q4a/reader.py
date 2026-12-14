@@ -114,7 +114,11 @@ def observed(trial, trace, expected):
     elif change=="fork":
         candidate=parse(image["History"][-1])
         candidate["Request"]["Plan"]="another-plan"
-        image["History"][-1]=canonical(candidate)
+        prefix, reason = inspect(originals[1])
+        require(not reason, "fork-prefix")
+        records, _, decision = proposal(b, image["Anchor"][-3], prefix, candidate["Request"], False, "")
+        require(decision=="granted", "fork-request")
+        image["History"][-1]=records[1]
     elif change=="clear":
         facts["Exclusions"].pop(0)
     else:
@@ -170,7 +174,9 @@ def check(trial, trace, expected):
     same(trace["Probe"],action,"competing-decision")
     same(trace["End"],end,"post-probe-state")
     probe=action["Reason"]
-    same([classification,reason,probe],[expected[k] for k in ("Class","Reason","Probe")],"planned-outcome")
+    actual = [classification,reason,probe]
+    planned_result = [expected[k] for k in ("Class","Reason","Probe")]
+    same(actual,planned_result,f"planned-outcome {actual} != {planned_result}")
     return dict(Borrows=int(bool(state["Borrow"])),Capabilities=sum(r["Issued"] for r in view["Receipts"]),
                 Class=classification,Deliveries=sum(r["Delivered"] for r in view["Receipts"]),
                 Dispatches=list(prefix.decisions.values()).count("dispatched"),Eligible=probe=="granted",
