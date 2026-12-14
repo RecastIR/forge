@@ -55,17 +55,19 @@ This adds prerequisites to the [accepted migration direction](tool-r1/decisions.
 while preserving previous decision records. See the [owner matrix](tool-r7/transition.md#native-qualification-amendment)
 for authority and reuse boundaries.
 
-**Operational hold.** No heavy work on the affected host until independently
-verified clearance and maintainer acceptance. No step below grants an
-allocation or starts the next step. Offline design can proceed under
-separate authority. Keep at most two concurrent development tasks in
-total, including bounded compiler work, source analysis, architecture or
-portable controls that consume no held capacity.
+**December 14, 2026 · Operational clearance accepted.** The maintainer
+accepted the [independent review and final register](tool-r7-q3-0a-acceptance/README.md).
+Require separate authorization for each heavy-work allocation and recheck
+ownership, reservations and workspace separation before use. No step below
+grants an allocation or starts the next step. Offline design requires
+separate authority. Keep at most two concurrent development tasks in total,
+including bounded compiler work, source analysis, architecture or portable
+controls.
 
 | Order | Responsibility | Required evidence before advancement |
 | --- | --- | --- |
-| [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) | Interrupted allocation settlement and host clearance | Review historical, recovery, environmental and admission decisions separately. Keep operational closure pending until clearance is accepted. |
-| [TOOL.R7-Q3.0a](tool-r7-q3-0a-recovery/README.md) | Controlled recovery and operational clearance | Recovery verified within the inspected scope. History remains unconfirmed. Keep heavy work withheld until independent review and maintainer acceptance, then require separate authorization. |
+| [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) | Interrupted allocation settlement and host clearance | Historical settlement remains UNCONFIRMED. Preserve both claims and exclude both quarantines and their aliases. |
+| [TOOL.R7-Q3.0a](tool-r7-q3-0a-acceptance/README.md) | Controlled recovery and operational clearance | [Phase B](tool-r7-q3-0a-recovery/README.md) independently reviewed and accepted within scope. CUST-01 covers only the six missing temporary retirement sources. No additional recovery required. |
 | TOOL.R7-Q3 | Native suite process ownership and interruption safety | Map console, executable, stack and image lifetimes across interruption. Reserve before dispatch, latch failure, retain partial streams, prove direct consumption and family retirement, then release or quarantine. |
 | TOOL.R7-Q4 | Shared host-resource reservation and admission | Coordinate owner claims across jobs, builds and worktrees. Exclude conflicting or ambiguous operations through settlement. Preserve all existing owner restrictions. |
 | TOOL.R7-Q5 | Cumulative budgets and complete independent receipt reconciliation | Charge setup through cleanup and publication once per original suite. Preserve order and require one complete disjoint set of independently expected methods, subtests, commands, products, streams and effects. Reject missing, repeated, skipped, stale, truncated or unsettled work. |

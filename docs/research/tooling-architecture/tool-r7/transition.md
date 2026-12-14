@@ -46,8 +46,8 @@ a different producer.
 
 | Prerequisite | Reuse and remaining responsibility |
 | --- | --- |
-| [Q3.0](../tool-r7-q3-0/README.md) | Original operators retain evidence custody. Keep the host hold, both unresolved claims and the failed diagnostic intact. Require separate review of recovery. |
-| [Q3.0a](../tool-r7-q3-0a-recovery/README.md) | The new boot covers both local families. Keep both markers and quarantined roots intact and excluded. Review the missing temporary retirement sources and verified durable copies. Independent review and maintainer acceptance remain open. |
+| [Q3.0](../tool-r7-q3-0/README.md) | Historical settlement remains UNCONFIRMED. Original operators retain custody. Preserve both unresolved markers, quarantined resources and failures. Exclude both roots and all aliases from reuse. |
+| [Q3.0a](../tool-r7-q3-0a-acceptance/README.md) | The maintainer accepted the independent [Phase B](../tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six missing temporary originals. The custody contract stands. Each heavy-work allocation requires separate authorization and fresh owner and workspace checks. |
 | Q3 | R7 owns managed CTest and its handoff. Preserve existing Python guest, trial and differential owners. Extend the native driver boundary using BUILD.1-V exclusive wait and terminal consistency, Q1/Q1a family reconstruction and Q2 cancellation and retirement lessons. Assign each child to one waiter. |
 | Q4 | Coordinate admission across R7 physical reservations, Q1 dual claims, Q2 shared scratch and guest claims. Keep release authority with each creator. A free lock grants no recovery right. |
 | Q5 | Extend the configured inventory and independent native, process, lift, saved-dispatch and host evidence paths. Reuse Q1a replay, Q2 invocation and artifact correspondence and BUILD terminal checks where applicable. Preserve per-suite cumulative time and independent receipt authority. |
