@@ -56,59 +56,83 @@ fallback in a running job.
   review. Roll back only at a job boundary to a complete previously
   qualified bundle, preserving failed records and outstanding holds.
 
-## Proposed independent work packages
+## Canonical work packages
 
-The separate [Q3.0 roadmap amendment](https://github.com/RecastIR/forge/blob/509039bf41e3672747e4d80b63eb2f7263a0b1c7/docs/research/tooling-architecture/roadmap.md)
-assigns Q3 interruption safety, Q4 host admission, Q5 budgets and evidence,
-Q6 latency, Q7 scheduling, Q8 combined readiness and R8 transition.
-Use those track names for planning. Q3.1–Q3.6 below are local review
-references for this proposal. They map respectively to Q4, Q3, Q5,
-Q6 then Q7, Q8, and R8. Preserve Q3.0's operational hold.
+Follow the [Q3.0 roadmap amendment](https://github.com/RecastIR/forge/blob/509039bf41e3672747e4d80b63eb2f7263a0b1c7/docs/research/tooling-architecture/roadmap.md#native-qualification-prerequisites).
+The identifiers below abbreviate TOOL.R7-Q3 through TOOL.R7-Q8 and
+TOOL.R8. Lettered steps subdivide the existing responsibilities. Q3a is
+this architecture review. It implements none of them.
 
-Review the interruption contract first. Build the Q4 synthetic reservation
-fixture first so interruption tests can leave durable, inspectable holds.
-This proposes overlapping offline preparation only. Obtain explicit
-ordering approval before pulling that fixture forward. Complete Q3
-lifetime review before accepting Q4 caller enrollment. No new authority
-or parallel reservation implementation follows from this mapping.
+**Order of authorization.** Accept the Q3 interruption contract and Q3a
+corrections first. Separately authorize Q4a as the first implementation
+so offline interruption fixtures have inspectable holds. Complete the
+applicable Q3b and Q3c lifetime work before Q4b enrolls callers. Q3c
+proves ownership against a synthetic caller. The first real adapter joins
+that mechanism to enrollment in Q4b. Numbering alone grants no exception
+to any dependency. Q3.0 remains independent of synthetic work.
 
 Ranges are rough engineer-days for one implementer, excluding owner review,
-queue time, native allocation, CI and resolution of newly discovered defects.
-They indicate scope. Delivery dates remain open. Each row needs separate authorization.
-A parent row can close only after all its named increments pass.
+queue time, native allocation, CI and newly discovered defects. Preserve
+the original combined estimates where work spans multiple steps. Each
+step needs separate authorization. Parent acceptance requires all applicable
+increments. At most two development tasks and one heavy allocation may
+coexist. The affected host remains unavailable for heavy work.
 
 | Package | Scope and dependencies | Estimate and acceptance |
 | --- | --- | --- |
-| Q3.0 · Historical clearance | Separate resource-owner review of #132 and the older Dev guest claim. Independent of design and synthetic work. | No new native sample. Either documented hold or explicitly authorized clearance for future capacity. Never qualification. |
-| **Q3.1a · First implementation** | One durable cooperative reservation and read-only replay in an isolated synthetic registry. No production callers. | 3–5 days. Two tasks, one heavy grant, competing roots, crash points, alias refusal, non-start and release controls C01–C03 and C13. |
-| Q3.1b · Caller enrollment | After 1a and lifecycle review, inventory each heavy entry, prove nesting, cancellation and existing claim interaction. Opt-in private fixtures only. | 3–5 days. Demonstrate refusal of unsupported and unregistered paths in supported entry points, external holds and staged recovery. No blanket coverage claim. |
-| Q3.2a · Platform lifecycle | After design review, extract BUILD mechanism and bind both provenance closures. Independent of enrollment until integration. | 4–7 days. Existing BUILD witnesses, terminal conflicts, sealed wait, absence and historical replay C05–C07, C14. Separate Darwin control permission. |
-| Q3.2b · Delegation | Join 1b and 2a in one private fixture operation. Then review one native driver family at a time. | 6–10 days for first adapter. C03–C08, C13, forced driver loss at every boundary, output and scratch parity. Price other families after inventory. |
-| Q3.3a · Obligations | Parallel offline definition and independent reader against frozen inputs. No workload execution. | 4–7 days for threatened suites and companions. Ordered discovery, omissions, conditional paths, downloads and negative twins C08, C10–C12, C14. |
-| Q3.3b · Cumulative admission | Join 1a and 3a. Replay deadlines, pressure and costs. Integrate with 2b before any live test. | 3–5 days. Verify C09, overflow and clock errors. Price metadata, trace size, transport and refusal rate. |
-| Q3.4 · Investigation | Require safe available capacity, approved caller coverage, settlement and complete comparison evidence. Diagnose before selecting treatment. | 3–5 days to prepare and analyze a block plus [separate experiment costs](launch-latency.md). Stop without a credible feasible treatment. |
-| Q3.5 · Reconciliation and qualification | Audit main delta, attribution and observation impacts in parallel. Form and review the exact tooling integration only under new authority. | 5–10 days for initial reconciliation. Separately cost inherited repairs, replacements, real Darwin, matched hosts, archive replay and full gate campaigns. No fixed pass count guaranteed. |
-| Q3.6 · Transition | After successful 3.5, individual owner sign-off and protected approval. Independent verifier migration remains a different decision. | 2–4 days per operational cutover plus full requalification and rollback rehearsal. C15 and caller removal evidence before retiring any verifier. |
+| Q3.0 · Host clearance | Separate operator review of both unresolved claims. | No new sample. Hold pending verified recovery and explicit acceptance for future capacity only. |
+| **Q4a · Synthetic host reservation and independent replay** | After Q3 contract and Q3a acceptance, model one grant across competing roots, two tasks, distinct stores and independent Python replay. No production callers. | 3–5 days originally, re-estimate for [anchored history](history-integrity.md) before authorization. Require C01–C03, C13 and [C16–C30](evidence.md#reservation-history-witnesses), including every interruption cut. |
+| Q3b · Platform lifecycle extraction | After Q4a, extract the BUILD reserved-wait mechanism with its actual second consumer and bind both provenance closures. | 4–7 days. Existing BUILD witnesses, terminal conflicts, sealed wait, absence and historical replay C05–C07, C14. Separate Darwin permission. |
+| Q3c · Delegated operation ownership | After Q3b, use a private fixture caller under the Q4a grant. Prove single-waiter operation, refusal, driver loss at every boundary, pipe and scratch parity before supported enrollment. | C03–C08, C13. The original 6–10 days covers delegation through first adapter integration across Q3c and Q4b, counted once. |
+| Q4b · Supported caller enrollment and ownership integration | After Q4a and applicable Q3b/Q3c proof, inventory heavy entries, verify nesting, cancellation, existing claims and external holds. Integrate one driver family at a time under opt-in controls. | 3–5 days for enrollment plus the shared first-adapter estimate above. Refuse unsupported paths, verify staged recovery, repeat ownership controls on the adapter. No blanket coverage. |
+| Q5a · Obligations and independent receipts | Offline definition against frozen inputs can proceed independently under separate authority. | 4–7 days for threatened suites and companions. Ordered discovery, omissions, conditional paths, downloads and negative twins C08, C10–C12, C14. |
+| Q5b · Cumulative admission | Join Q4a and Q5a for offline replay. Require Q4b and its ownership integration before live use. | 3–5 days. C09, overflow, clock errors, pressure, trace size, transport and refusal cost. |
+| Q6 · Fresh launch attribution | Require authorized, cleared capacity, Q3–Q5 proof and complete comparison evidence. | 3–5 days to prepare and analyze a block plus [separate experiment costs](launch-latency.md). Diagnose before selecting treatment. |
+| Q7 · Scheduling and scalability | Use Q6 evidence to evaluate treatments against companion demand, suite and job limits. | Cost each paired design separately. Stop without a credible feasible treatment. No scheduling change without repeatable evidence. |
+| Q8 · Combined acceptance and readiness | Audit main delta and observation impacts offline. Require the preceding proofs for integrated acceptance and separate approval for any campaign. | 5–10 days for initial reconciliation. Separately cost inherited repairs, replacements, real Darwin, matched hosts, archive replay and full gates. |
+| TOOL.R8 · Production transition | After Q8, successful qualification, individual owner sign-off and protected approval. Independent verifier migration is a different decision. | 2–4 days per operational cutover plus full requalification and rollback rehearsal. C15 and removal evidence before retiring any verifier. |
 
-The two-task limit applies across tracks. Parallel here means independent
-dependencies, never simultaneous heavy allocations.
+### Historical labels only
+
+The [reviewed proposal](https://github.com/RecastIR/forge/blob/88767f4f1b98e3ef2923a67fb9671c24db515886/docs/research/tooling-architecture/tool-r7-q3/migration.md)
+used local labels. Read references at that pin using this crosswalk.
+
+| Original label | Canonical responsibility |
+| --- | --- |
+| Q3.1a / Q3.1b | Q4a / Q4b |
+| Q3.2a / Q3.2b | Q3b / Q3c, with the supported adapter joined in Q4b |
+| Q3.3a / Q3.3b | Q5a / Q5b |
+| Q3.4 | Q6 then Q7 |
+| Q3.5 | Q8 |
+| Q3.6 | TOOL.R8 |
 
 ## Critical paths
 
 ```mermaid
 flowchart TD
-    H[Q3.0 or separately cleared resource] --> F[Authorized safety fixtures]
-    A[Q3.1 admission and enrollment] --> F
-    B[Q3.2 platform and delegation] --> F
-    C[Q3.3 independent inventory and budgets] --> F
-    F --> L[Q3.4 diagnosis and paired tests]
-    L --> Q[Q3.5 tooling reconciliation and qualification]
-    Q --> T[Q3.6 per-owner production transition]
-    L --> E[Optional independently qualified infrastructure under Python]
+    A[Q3 contract and Q3a acceptance] --> B[Q4a synthetic reservation]
+    B --> C[Q3b lifecycle extraction]
+    C --> D[Q3c delegated operation fixture]
+    D --> E1[Q4b enrollment and adapter integration]
+    B --> E1
+    B --> I[Q5b cumulative budgets]
+    J[Q5a independent inventory] --> I
+    I --> F[Authorized integrated safety fixtures]
+    E1 --> F
+    H[Q3.0 clearance or separately cleared resource] --> F
+    F --> L[Q6 attribution]
+    L --> S[Q7 scheduling and paired tests]
+    S --> Q[Q8 combined acceptance and readiness]
+    Q --> T[Qualified and authorized TOOL.R8 cutover]
+    S --> E[Optional independently qualified infrastructure under Python]
     E --> P[Fresh authorized PR 129 qualification]
     T --> P
     P --> V[Parent integration then A2.REC.2c-V and successor review]
 ```
+
+All native work, including earlier platform controls, requires a separately
+cleared resource and explicit allocation. The graph shows dependencies,
+not permission to run those controls.
 
 The two incoming paths to #129 are alternatives. **An earlier path is
 possible in principle, unavailable today.** Complete migration of every

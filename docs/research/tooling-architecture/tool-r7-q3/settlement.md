@@ -42,6 +42,11 @@ review and explicit maintainer acceptance.
 
 ### Exceptional recovery, requiring a separate owner decision
 
+For an enrolled resource, first follow [transaction reconstruction](history-integrity.md#recovery-without-execution).
+A restored registry, a missing anchor or a changed incarnation cannot
+start a fresh available generation. The historical incidents predate
+this proposal. Never invent anchor records for those producers.
+
 1. Keep admission closed. Inventory only authorized original records by
    allocation, producer, host incarnation and storage identity. Preserve
    unmodified originals and record hashes and gaps. A missing record is
@@ -62,7 +67,8 @@ review and explicit maintainer acceptance.
    cannot be established, continue the hold.
 4. Record an independently reviewed **administrative clearance** for
    future capacity only, linked to the old unresolved allocation. Require
-   a new explicit admission decision. Never convert that clearance into
+   reviewed continuity or replacement enrollment and a new explicit
+   admission decision. Never convert that clearance into
    successful retirement, remove historical markers or resume an attempt.
 
 No such procedure is executed or authorized by Q3.

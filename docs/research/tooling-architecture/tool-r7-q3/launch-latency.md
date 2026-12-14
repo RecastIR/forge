@@ -19,13 +19,23 @@ The third row computes each pair's difference before aggregation.
 | Second required launch | 20 | 20.251 | 21.696 | 23.725 |
 | First minus second | 20 | 389.981 | 401.912 | 413.691 |
 
-The [probe breakdown](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/attribution.md)
-puts median first-launch construction at 2.637 ms and construction-end
-to first observed read at 421.314 ms for ten detailed launches. Only two
-of those ten emitted data. EOF on a silent pipe cannot date guest entry,
-kernel exit or validation completion. Child CPU and parent wall have
-different boundaries. The observer has a measurable cost. These facts
-motivate a publication hypothesis but identify no particular host service.
+For the ten detailed Sanitize first launches, the [raw-event replay](integration.md#offline-replay)
+matches the [original #132 probe breakdown](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/attribution.md#what-the-clock-sees).
+Each median uses per-launch differences, including silent calls.
+
+| Parent-observed interval | CSV field | Median |
+| --- | --- | ---: |
+| Request to exec-pipe handoff | `handoff` | 2.637 ms |
+| Request to process constructor completion | `constructor` | 2.708 ms |
+| Constructor completion to first observed pipe activity (data or EOF) | `to_read` | 421.314 ms |
+
+The first two intervals share a start. The handoff occurs within
+construction. Only two of the ten launches emitted data. A parent read
+can observe EOF on a silent pipe. Neither event dates guest entry,
+validation completion or actual kernel terminal time. Wait status is
+also a parent observation. Child CPU and parent wall have different
+boundaries. Observer cost remains relevant. The publication hypothesis
+is still unproven and no particular host service has been identified.
 
 ## Frozen unit and instrumentation
 
@@ -54,8 +64,9 @@ New file identity does not guarantee a cold host cache.
 
 Use one monotonic clock per job. Retain raw stamps for queue, link start,
 final close and publication, inspection, launch request, first acquired
-identity, constructor return, first data and EOF per stream, terminal
-visibility, collection, settlement and evidence close. Obtain terminal
+identity, exec-pipe handoff where observable, constructor return, first
+data and EOF per stream, terminal visibility, collection, settlement and
+evidence close. Obtain terminal
 facts from the existing sole owner. Observers may neither read a pipe nor
 wait or signal. Record parent and child CPU, scheduling delay if available,
 I/O and memory pressure separately. Use approved operation-scoped traces

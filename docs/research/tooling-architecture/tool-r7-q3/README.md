@@ -2,10 +2,16 @@
 
 **Recommendation for independent review.** Give each admitted native job
 one surviving operational owner for explicitly delegated commands.
-Start with **Q3.1a**, an isolated cooperative host reservation and independent
-replay tested with synthetic records. Keep Python in production, CTest in
+After acceptance of the interruption contract, start with **TOOL.R7-Q4a**,
+an isolated cooperative host reservation and independent replay using
+synthetic records. Keep Python in production, CTest in
 charge of test scheduling and the original owners in charge of their
 semantic observations. No qualification policy changes here.
+
+[Q3a review dispositions](decisions.md#q3a-review-findings) cover rollback,
+roadmap dependencies and timing attribution. A valid older history can
+hide a grant. Require an [independently retained commitment](history-integrity.md)
+before considering new work. No fixture or platform qualification has run.
 
 ## What must change first
 
@@ -79,7 +85,7 @@ in force.
 | --- | --- |
 | What already exists and who waits? | [Authority inventory](authorities.md) |
 | What can be concluded after interruption? | [Settlement, limits and recovery](settlement.md) |
-| How are multiple jobs excluded? | [Shared admission](admission.md) |
+| How are multiple jobs excluded after interruption or restore? | [Shared admission](admission.md) and [history integrity](history-integrity.md) |
 | How do we avoid displacing failures? | [Scheduling](scheduling.md) and [cumulative budgets](budgets.md) |
 | What evidence would distinguish causes? | [Bounded launch investigation](launch-latency.md) |
 | How is missing or contradictory work rejected? | [Independent receipts and control matrix](evidence.md) |

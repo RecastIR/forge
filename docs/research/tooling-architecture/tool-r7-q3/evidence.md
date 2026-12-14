@@ -30,6 +30,7 @@ flowchart LR
     S --> V
     A --> V
     H[Host admission history] --> V
+    K[Independent commitment and operator bindings] --> V
     V --> X[Resource disposition]
     V --> G[Producer and aggregate eligibility]
 ```
@@ -63,7 +64,9 @@ These are proposed interfaces. They change no current wire format.
    control still needs timely confirmed retirement. A watchdog failure of
    the enclosing suite can never satisfy that control.
 4. Replay [settlement](settlement.md) from raw events and [admission](admission.md)
-   from its independently retained history. Check time arithmetic and
+   from both [authoritative stores](history-integrity.md) and operator
+   bindings. A frozen matching archive establishes historical consistency
+   only. Live availability needs current evidence. Check time arithmetic and
    [cumulative limits](budgets.md) without resetting clocks. Require
    completed driver teardown, artifact publication and original CTest
    outcomes for qualification. Keep resource disposition independently
@@ -155,3 +158,46 @@ negative v3 keep their own readers. Preserve earlier differential and
 campaign generations at their pins. A future cross-owner envelope must
 reference the native evidence by digest and generation. Never rewrite
 or up-convert old evidence to make missing fields appear observed.
+
+### Reservation history witnesses
+
+Extend C01–C03 and C13 in **TOOL.R7-Q4a**. These are specifications only.
+Use synthetic stores, fixed enrollment, two tasks and distinct request IDs.
+Start from an available generation (G0), acquire for task A (G1), close
+dispatch (G2), then release with independently verified settlement (G3).
+Attempt a competing grant for B at each cut. The independent reader
+derives the expected state from the fixture plan, raw commitments and
+obligations, without trusting the writer's summary. Check the specific
+reason, capability count and retained records as well as admission.
+
+Each row starts with its intact counterpart. For semantic mutations
+rebuild every dependent digest in the altered stream, preserving the
+independent witness being challenged. In particular a restored prefix
+must pass standalone chain verification. Exercise torn bytes separately.
+
+| ID | Intact witness | Change and required independent observation |
+| --- | --- | --- |
+| C16 | G0 matches its anchor and passes ordinary policy | Add an external hold with both stores intact. Admission policy denies despite agreement. |
+| C17 | G1 and its anchor replay A's grant | Substitute the complete G0 history only. Reject the internally valid prefix against the newer commitment. |
+| C18 | G1 contains A's reservation | Remove the latest decision but keep its independent receipt. Reject the missing transaction even if all surviving files hash correctly. |
+| C19 | Independently readable G0 anchor at the pinned identity | Remove it, deny access or substitute another store. Refuse before granting or creating state. |
+| C20 | G1 matches the committed anchor | Restore the anchor to G0 only. History ahead, hold pending reconciliation. |
+| C21 | G3 matches both stores | Restore history to G1 with the G3 anchor. Anchor ahead, hold even though the anchor reports release. |
+| C22 | G1 binds A's exact request | Replace it with a different valid request at G1 and recompute history. Refuse the equal-generation fork by head and transaction binding. |
+| C23 | A receives one acknowledged G1 grant, B is excluded | Interrupt acquisition at every cut below. No competing grant while pending or committed. A proven untouched G0 permits only a new ordinary decision. |
+| C24 | A settles and commits G3, B may request admission | Interrupt release at every cut or remove the close witness. No reuse without definite commit, readback and independent settlement. A lost reply alone cannot reopen A's grant. |
+| C25 | G3 replay includes the verified release | Restore both records to G2. The surviving closing state excludes B even without knowledge of G3. Do not infer retirement. |
+| C26 | Explicit operator enrollment binds genesis and both stores | Empty, replace or reseed either store under a new epoch without approval. Reject the identity or enrollment gap. |
+| C27 | Same host incarnation and intact G0 pair | Change incarnation with both stores unchanged. Refuse and require the separate recovery procedure. |
+| C28 | Original G0 with no contrary evidence is eligible | Restore both stores to G0 after G1. A retained external grant or known restore must veto it. Remove every independent clue and demonstrate identical reader inputs to the original G0. Record undetectability, never claim rejection in that case. |
+| C29 | Clean release with known final barriers and readback | Model writer loss after C becomes visible but before directory sync. Give B no crash indication. Require fresh barriers, independent replay and locked comparison. Failed proof keeps the hold. |
+| C30 | G0 before any intent | Restore the anchor alone between P and H. Hold for review if intent survives or the restore is known. With no trace, show equivalence to G0 and prove no dispatch, grant or release could have escaped. |
+
+For C23 and C24 expand the [interruption table](history-integrity.md#interruption-table)
+across P, H and C. Pair each cut with a clean pass of the same request.
+Model missing, partial and complete staging bytes, visible unsynchronized
+names, barrier errors, readback failure, restart and lost delivery. Verify
+reconstruction cannot launch work, promote a pending release, repeat a
+grant or clear a quarantined root. A known administrative clearance with
+historical quarantine intact is the positive twin for an attempted rewrite
+of failed retirement. Reject the rewrite independently of current capacity.

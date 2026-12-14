@@ -11,10 +11,11 @@ an allocation. A native job may use its normal internal workers under
 one grant. This preserves concurrency inside the job and excludes a second
 independent build, benchmark, suite or campaign on the same resource.
 
-Start with a trusted Darwin host and one operator-provisioned local registry
-shared by all cooperating worktrees, shells and sessions. Bind the configured
-resource ID to the physical machine or operator-declared contention domain,
-registry directory identity, ownership, filesystem and current incarnation.
+Start with a trusted Darwin host. All cooperating worktrees, shells and
+sessions share one operator-provisioned local registry and independent
+anchor. Bind the configured resource ID to the physical machine or
+operator-declared contention domain, registry directory identity,
+ownership, filesystem and current incarnation.
 Keep the stable domain key across restarts. Treat a changed incarnation as
 a recovery input. A different account, VM, mounted alias or container sharing
 that machine must use the same authority or be excluded from supported
@@ -31,9 +32,11 @@ arbitrary same-user tools cannot be confined by this protocol.
 
 ## One serialized decision
 
-Use one stable registry lock file and one authoritative durable state
-history. The short lock protects **transitions**, never child waits. The
-history grants capacity. A process holding the lock alone cannot run work.
+Use one stable registry lock file for **transitions**, never child waits.
+The [history integrity contract](history-integrity.md) binds the single
+decision history to a separate latest commitment. Neither a lock nor a
+valid history alone grants capacity. A pending or uncertain transaction
+blocks admission from every state below.
 Open relative to a verified directory handle, refuse links, unexpected
 owners, replacement and multiple names for the lock, and recheck physical
 identity under the lock. Existing R7, trial and differential directory
@@ -41,7 +44,8 @@ locks protect different resources. Do not add a second lock on any of them.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Free: verified initial state
+    [*] --> Free: verified enrollment without holds
+    [*] --> Held: external or unresolved obligations
     Free --> Reserved: durable exclusive grant
     Reserved --> Running: bound caller and local claims
     Reserved --> Closing: refused before launch
@@ -50,11 +54,12 @@ stateDiagram-v2
     Reserved --> Held: uncertain construction
     Running --> Held: owner loss or ambiguous work
     Closing --> Held: missing proof or failed commit
-    Held --> Free: separately reviewed clearance
+    Held --> Free: reviewed clearance and verified new commitment
 ```
 
-1. Under the registry lock, replay the last valid state and check the
-   expected generation. Register a unique task identity before work. Two
+1. Require independent replay of the complete history and anchor. Under
+   the registry lock recheck the exact verified heads, enrollment, storage
+   identities and obligations. Register a unique task before work. Two
    registered tasks may read and design concurrently. Old task slots need
    explicit closure or administrative review on loss. Reconcile any
    externally tracked active tasks at deployment. An idle chat is no proof.
@@ -65,12 +70,10 @@ stateDiagram-v2
    the entire resource in one transaction before any heavy side effect.
 3. Record ordered events with generation, predecessor digest, monotonic
    offsets within a clock domain, request digest, disposition, reason,
-   affected owner and outstanding obligations. Write and synchronize a
-   complete record, atomically publish and synchronize the directory
-   before acknowledging. Use fresh identities for every generation.
-   Require a qualified local durability primitive. Partial writes,
-   sequence gaps, indeterminate commits and corrupt tails block new work
-   pending review. No rollback to an apparently free prefix.
+   affected owner and outstanding obligations. Apply the
+   [commit sequence](history-integrity.md#one-transaction-under-the-existing-lock)
+   to every decision. Never issue a grant from a prepared record, a
+   restored prefix or a commitment lacking verified readback.
 4. Supply a private capability through a protected channel. Retain only
    its binding in evidence. Validate the live grant, generation, narrower
    purpose, path ancestry and remaining limits on each delegation. Register
@@ -103,7 +106,7 @@ nobody can append a `Held` event. Availability loss is intentional.
 Acquire host capacity first, then local claims in their established order,
 then internal permits. Never wait for capacity while holding a conflicting
 directory lock. Release local borrows in reverse dependency order. Do not
-hold the registry transition lock across local acquisition, publication,
+hold the registry transition lock across local acquisition, workload publication,
 I/O on child streams or independent verification. On local acquisition
 failure close the host attempt with evidence of what was and was not
 acquired. Leave ambiguous partial acquisitions quarantined.
@@ -116,8 +119,10 @@ independent reader to reconstruct a complete grant-to-close history,
 all start/non-start decisions, terminal consistency, drain and absence,
 no outstanding writers or delegated work, and checked storage isolation.
 The original holder then rechecks generation and evidence digests under
-the lock and commits release. Failed release acknowledgement requires
-readback of that exact transaction, never another execution.
+the lock and commits release through the same anchored protocol. Require
+[reconstruction of that exact transaction](history-integrity.md#recovery-without-execution)
+on interruption or lost acknowledgment. Keep reuse blocked until the
+independent reader verifies release and settlement together.
 
 A failed assertion with confirmed settlement may return host capacity.
 A missing mandatory observation still fails qualification. A quarantined
@@ -129,7 +134,8 @@ Keep [exceptional recovery](settlement.md) outside ordinary release.
 Retain accepted and denied decisions in a separately readable archive,
 including the close witness and release record. The reader checks unique
 issuance, task and heavy limits, nesting, clock domains and non-overlap
-across worktrees. A digest chain detects inconsistent records within this
-trusted job model. It cannot establish honesty or detect deletion of an
-entire history without independent retained anchors. An unavailable
-registry must refuse locally and retain the failed request for review.
+across worktrees. Archived copies support historical review. Only the
+current independently retained anchor can establish agreement for live
+admission within the [specified trust limits](history-integrity.md#choice-and-failure-boundary).
+If either store is unavailable, refuse locally and retain the failed
+request for review.

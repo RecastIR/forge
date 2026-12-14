@@ -52,6 +52,42 @@ Its [second hold](settlement.md#separate-host-clearance-finding) and
 [roadmap assignments](migration.md) are review inputs only. Preserve both
 discovery links if the common index is later reconciled.
 
+## Q3a correction
+
+The [reviewed Q3 head](https://github.com/RecastIR/forge/commit/88767f4f1b98e3ef2923a67fb9671c24db515886)
+`88767f4f1b98e3ef2923a67fb9671c24db515886`, tree
+`db2593d61c76bb221d81c1212c2041e0fcd146cd`, remains the direct parent
+of this correction. Its original 12-path comparison and publication
+evidence remain at that pin. Q3a updates eight Q3 documents and adds
+[history integrity](history-integrity.md). The tooling index is unchanged
+from Q3. The combined comparison has 13 Markdown paths. Keep the updated
+commit, tree, test merge and workflow observations on [draft #135](https://github.com/RecastIR/forge/pull/135).
+Neither [#134](https://github.com/RecastIR/forge/pull/134) nor an application
+branch is integrated.
+
+The [dispositions](decisions.md#q3a-review-findings) are recommendations.
+An independent read-only Codex reviewer examined acquisition and release
+at the write, sync, publication, readback and acknowledgment cuts. That
+review identified two clarifications, now covered by C29 and C30. A
+successor may see a commit without proof of the directory barrier, and
+loss of an isolated prepare can leave the original pair unchanged.
+The independent recheck supported architectural closure.
+
+A separate bounded paper model enumerated 2,496 combinations. For each
+direction (acquire or release) and each publication (P, H or C), consider
+26 observations across 13 cuts. Before creation use the prior pair.
+From creation through close (empty, partial, written, syncing, synced,
+closing, closed), consider the prior pair with and without debris. At
+publication, visible name and directory sync in progress, also consider
+the new name. After durability and after record check use the new name.
+Cross each observation with four Boolean inputs for proven barriers,
+verified replay, external veto and settlement. Only proven, clean,
+unopposed inputs can pass. A competing request requires either an
+untouched available pair before acquisition or a complete release with
+settlement. The model found no other eligible combination. This checks
+the table's implications, without measuring platform behavior or running
+a Q4a fixture.
+
 ## Contract and dependency impact
 
 Rebuild the archived Q2a membership with the [Q2a.1 deltas](../tool-r7-q2a1/evidence/sources.json).
@@ -70,7 +106,9 @@ discovery, bootstrap or executable qualification.
 | Main to #129 | 100 | 9 | recovery.cpp and recovery.h / same two |
 | #129 to #133 | 17 | 4 | none / none |
 | Main to #132 | 69 | 0 | none / none |
-| Tooling to Q3 | 12 | 0 | none / none |
+| Tooling to reviewed Q3 | 12 | 0 | none / none |
+| Reviewed Q3 to Q3a | 9 | 0 | none / none |
+| Tooling to Q3a | 13 | 0 | none / none |
 
 The main delta includes CRT and reference work absent from this tooling
 base. #129 changes twelve non-documentation paths, including three absent
@@ -114,10 +152,10 @@ Release filter and independent graph checks.
 
 ## Publication and later integration
 
-1. Publish only this directory and its tooling index link on
-   `codex/tool-r7-q3` with `[skip ci]`. Target the exact tooling branch
-   with a draft. Record head, tree and GitHub test merge externally in
-   the PR, verify parents and absence of workflow runs and leave unmerged.
+1. Update the existing draft on `codex/tool-r7-q3` with `[skip ci]`.
+   Keep the tooling base and restrict the correction to this directory.
+   Record head, tree and GitHub test merge in the PR, verify parents and
+   absence of workflow runs and leave unmerged.
    Do not fold in the concurrent clearance publication.
 2. After design acceptance, follow [the independent stages](migration.md).
    Reconcile tooling with the then-approved main separately, review
@@ -147,7 +185,7 @@ Release filter and independent graph checks.
 
 ## Offline replay
 
-Use Bash or Zsh at a clean Q3 checkout with the named Git objects available. The following
+Use Bash or Zsh at the clean Q3a correction checkout with the named Git objects available. The following
 checks read tracked data only. The table arithmetic checks the declaration
 against reviewed inputs. It cannot measure new guest execution or reproduce
 private PE inspection. No interrupted directory is needed.
@@ -177,6 +215,8 @@ from xml.etree import ElementTree
 if not __debug__:
     raise RuntimeError("Replay requires assertions")
 
+B = "88767f4f1b98e3ef2923a67fb9671c24db515886"
+U = "509039bf41e3672747e4d80b63eb2f7263a0b1c7"
 T = "5419b91e1f55d9ddf07887530ccdb79bff8d933e"
 R = "398bf64ac5d9f8dd2902647c8c1329d9bebeaa15"
 P = "7f29434e5780cad7e36ef69deb12dcde00f3ceba"
@@ -198,6 +238,13 @@ assert len(manifest) == 67
 for line in manifest:
     expected, path = line.split(None, 1)
     assert digest(research(path)) == expected, path
+
+sibling = "docs/research/tooling-architecture/tool-r7-q3-0/"
+recovery = blob(U, sibling + "SHA256SUMS").decode().splitlines()
+assert len(recovery) == 6
+for line in recovery:
+    expected, path = line.split(None, 1)
+    assert digest(blob(U, sibling + path)) == expected, path
 
 inv = json.loads(gzip.decompress(research("inventory.json.gz")))
 driver = blob(P, "tests/integration/test_executable.py")
@@ -254,6 +301,8 @@ for label in ("console", "corrected"):
 timings = list(csv.DictReader(research("timings.csv").decode().splitlines()))
 assert len(timings) == 48
 pairs = []
+landmarks = {}
+emitting = 0
 for slot in ("sanitize-even", "sanitize-odd"):
     log = list(map(json.loads, research("evidence/" + slot + ".jsonl").splitlines()))
     assert log[0]["subject"] == P and log[-1]["complete"]
@@ -264,11 +313,31 @@ for slot in ("sanitize-even", "sanitize-odd"):
         assert (a["publication"], a["ordinal"], a["end"]-a["start"]) == tuple(
             int(b[k]) for k in ("publication", "ordinal", "wall"))
         assert a["exit"] == a["expected_exit"]
+        assert str(a["probe"]) == b["detailed"]
+        if a["ordinal"] == 1 and a["probe"]:
+            events = a["events"]
+            handoff, = [t for t, kind, *_ in events if kind == "exec_pipe"]
+            constructed, = [t for t, kind, *_ in events if kind == "constructed"]
+            reads = [e for e in events if e[1] == "read"]
+            assert a["start"] <= handoff <= constructed <= reads[0][0] <= a["end"]
+            ns = (handoff-a["start"], constructed-a["start"], reads[0][0]-constructed)
+            assert ns == tuple(int(b[k]) for k in ("handoff", "constructor", "to_read"))
+            key = (slot, a["publication"])
+            assert key not in landmarks
+            landmarks[key] = ns
+            data = [e[0] for e in reads if e[3] > 0]
+            assert b["first_data"] == (str(data[0]-a["start"]) if data else "")
+            emitting += bool(data)
     for x, y in zip(table[::2], table[1::2]):
         assert x["product"] == y["product"] and [x["ordinal"], y["ordinal"]] == ["1", "2"]
         pairs.append((int(x["wall"]), int(y["wall"])))
 for values in ([x for x,y in pairs], [y for x,y in pairs], [x-y for x,y in pairs]):
     print([round(f(values)/1e6, 3) for f in (min, median, max)])
+
+assert len(landmarks) == 10 and emitting == 2
+ms = [round(median(column)/1e6, 3) for column in zip(*landmarks.values())]
+assert ms == [2.637, 2.708, 421.314]
+print("Sanitize first, ms: handoff, constructor, constructor to first read", ms)
 
 xml = ElementTree.fromstring(gzip.decompress(research("evidence/dev.xml.gz")))
 tests = xml.findall("testcase")
@@ -329,14 +398,26 @@ workflow = blob(T, ".github/workflows/ci.yml").decode().replace("\\\n", " ")
 selectors = [shlex.split(x) for x in re.findall(
     r'if git diff --quiet "\$BASE" HEAD -- (.*?); then', workflow)]
 assert list(map(len, selectors)) == [24, 30]
+directory = "docs/research/tooling-architecture/tool-r7-q3/"
+correction = {directory + name + ".md" for name in (
+    "README", "admission", "settlement", "evidence", "history-integrity",
+    "migration", "decisions", "launch-latency", "integration")}
+assert subprocess.check_output(["git", "rev-parse", B+"^{tree}"]).decode().strip() == (
+    "db2593d61c76bb221d81c1212c2041e0fcd146cd")
+for ref, parent in (("HEAD", B), (B, T), (U, T)):
+    assert subprocess.check_output(["git", "show", "-s", "--format=%P", ref]).decode().split() == [parent]
 for base, head in [("d162439b4e30b2feffe8c388c75e24e6527afcff", main),
-                   (main, P), (P, S), (main, R), (T, "HEAD")]:
+                   (main, P), (P, S), (main, R), (T, B), (B, "HEAD"), (T, "HEAD")]:
     delta = set(subprocess.check_output(["git", "diff", "--name-only", base, head]).decode().splitlines())
     assert blob(head, ".github/workflows/ci.yml") == blob(T, ".github/workflows/ci.yml")
     hits = [subprocess.check_output(["git", "diff", "--name-only", base, head, "--", *paths])
             .decode().splitlines() for paths in selectors]
     print(head[:9], len(delta), len(delta.intersection(reviewed)), hits)
-    if head == "HEAD":
+    if head in (B, "HEAD"):
+        assert len(delta) == {(T, B): 12, (B, "HEAD"): 9, (T, "HEAD"): 13}[base, head]
+        assert all(name.endswith(".md") for name in delta) and not any(hits)
+        if base == B:
+            assert delta == correction
         assert not any(delta.intersection(paths) for paths in old.values())
         assert not delta.intersection(sources)
 print("Retained records consistent within these checks")
@@ -346,7 +427,7 @@ PY
 </details>
 
 The eight local manifests contain 149 entries. The Python block checks
-67 more from #132, method spans and command sequences against #129,
+67 more from #132 and six from #134, command and method data against #129,
 observed durations and failures, the #133 CSV and selected Q2a.1 records.
 Review the printed selector matches and cost scenarios against the tables.
 These checks do not run native processes under test, requalify observers,
