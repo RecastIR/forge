@@ -178,7 +178,7 @@ def validate(mode):
         run("gofmt","-l",PACKAGE)
         run("go","vet","-mod=vendor","-p=1",PACKAGE)
         if mode=="unit":
-            run("go","test","-mod=vendor","-count=1","-p=1","-run","TestEncoding|TestColdReopen|TestLifetime",PACKAGE)
+            run("go","test","-mod=vendor","-count=1","-p=1","-skip","TestFrozen",PACKAGE)
         else:
             for label in ("first","repeat"):
                 dest=root/label

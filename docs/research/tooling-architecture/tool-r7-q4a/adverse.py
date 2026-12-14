@@ -68,7 +68,8 @@ def exercise(root, dest):
 
     duplicate=copy.deepcopy(baseline["C23-clean"][2]["Recovery"]["Captured"])
     duplicate["Receipts"].append(duplicate["Receipts"][-1].copy())
-    reject("duplicate-grant-receipt","foreign-or-repeated-receipt",lambda:inspect(parse(canonical(duplicate))))
+    require(inspect(parse(canonical(duplicate)))[1]=="foreign-or-repeated-receipt","duplicate-grant-receipt")
+    outcomes["duplicate-grant-receipt"]="foreign-or-repeated-receipt"
     (dest/"duplicate.json").write_text(canonical(duplicate))
 
     trial=baseline["C23-clean"][0]
@@ -86,6 +87,11 @@ def exercise(root, dest):
                       ("1.0","counter"),("-1","counter"),("9223372036854775808","counter"),
                       ('"π"',"non-ascii"),('0 ',"noncanonical")]:
         reject("parse-"+str(len(outcomes)),diag,lambda:parse(text))
+
+    # The live verifier answers the same snapshot with a refusal and survives.
+    served=reader.verify_snapshot(parse(canonical(duplicate)))
+    require(served["Reason"]=="foreign-or-repeated-receipt" and not served["Witness"],"served-receipt-refusal")
+    outcomes["served-duplicate-receipt"]=served["Reason"]
 
     copy_root=dest/"transport"
     shutil.copytree(root,copy_root)

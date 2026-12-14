@@ -74,6 +74,7 @@ def validate_request(r):
         else:
             require(type(value) is str and value.isascii() and all(ch.isprintable() for ch in value), "identifier")
     require(r["Version"] == 1, "version")
+    require(r["Tx"], "identifier")
 
 
 def admit(state, r, generation, veto):
@@ -215,6 +216,14 @@ def admit(state, r, generation, veto):
     return "operation"
 
 
+def close_basis(view, decisions):
+    """Evidence a close witness binds: the journal, earlier witnesses and the
+    receipts of decisions already journaled. External facts are excluded, so
+    a later change to them cannot alter a verified release."""
+    return dict(Close=view["Close"], Enrollment=view["Enrollment"], Media=view["Media"],
+                Receipts=[r for r in view["Receipts"] if r["Tx"] in decisions])
+
+
 @dataclass
 class Prefix:
     head: str = ""
@@ -225,7 +234,7 @@ class Prefix:
         s = self.state
         if not s["Closed"] or s["Intent"] or s["Borrow"] or not s["Holder"]:
             return ""
-        return digest(f"close/{self.head}/{s['Grant']}/{sha(view)}")
+        return digest(f"close/{self.head}/{s['Grant']}/{sha(close_basis(view, self.decisions))}")
 
 
 def proposal(bind, parent, prefix, r, veto, witness):
@@ -270,10 +279,9 @@ def walk(view, prefix):
         require(anchor[2*i-1:2*i+1]==[raw[0],raw[2]],"anchor-link")
         if reason=="released":
             require(h["Witness"] and h["Witness"] in view["Close"],"close-witness")
-            earlier = dict(view, Close=view["Close"][:view["Close"].index(h["Witness"])],
-                           Receipts=[r for r in view["Receipts"] if r["Tx"] in prefix.decisions],
-                           External=dict(view["External"],Veto=h["Veto"]),
-                           Media=dict(History=history[:i],Anchor=anchor[:2*i-1],Residue=[]))
+            earlier = dict(Close=view["Close"][:view["Close"].index(h["Witness"])], Enrollment=bind,
+                           Media=dict(History=history[:i],Anchor=anchor[:2*i-1],Residue=[]),
+                           Receipts=view["Receipts"])
             require(h["Witness"]==prefix.witness(earlier),"close-witness")
         else:
             require(not h["Witness"],"unexpected-witness")
@@ -306,11 +314,15 @@ def inspect(view):
             (facts["Receipt"] and facts["Receipt"] not in prefix.decisions,"missing-decision")]:
         if failed:
             return prefix,refusal
+    # Inconsistent receipts are a refusal, never a reader failure, so the
+    # live verifier answers instead of terminating.
     seen = set()
     for receipt in view["Receipts"]:
         fields(receipt,"Delivered Issued Tx")
         tx = receipt["Tx"]
-        require(tx in prefix.decisions and tx not in seen,"foreign-or-repeated-receipt")
-        require(receipt["Issued"] == (receipt["Delivered"] and prefix.decisions[tx]=="granted"),"issuance")
+        if tx not in prefix.decisions or tx in seen:
+            return prefix,"foreign-or-repeated-receipt"
+        if receipt["Issued"] != (receipt["Delivered"] and prefix.decisions[tx]=="granted"):
+            return prefix,"issuance"
         seen.add(tx)
     return prefix,""

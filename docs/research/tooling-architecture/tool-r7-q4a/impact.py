@@ -87,8 +87,10 @@ def audit():
     git("merge-base","--is-ancestor",BASE,"HEAD")
     require(not git("status","--porcelain","--untracked-files=all","--","tools"),"dirty tooling")
     changed=set(git("diff","--name-only",BASE,"HEAD").splitlines())
-    require(all(p.startswith((PACKAGE,str(HERE.relative_to(ROOT))+"/")) or
-                p=="docs/research/tooling-architecture/README.md" for p in changed),"scope")
+    # Discovery and the recorded authorization. None of them is a source input.
+    discovery={"docs/research/tooling-architecture/"+name for name in
+               ("README.md","roadmap.md","tool-r7-q3/decisions.md","tool-r7-q3/readiness.md")}
+    require(all(p.startswith((PACKAGE,str(HERE.relative_to(ROOT))+"/")) or p in discovery for p in changed),"scope")
     additions=files(git("ls-tree","-r","--name-only","HEAD","--",PACKAGE).splitlines())
     require(additions and set(additions)=={k for k in changed if k.startswith("tools/")},"package membership")
     require(set(additions)=={str(p.relative_to(ROOT)) for p in (ROOT/PACKAGE).rglob("*") if p.is_file()},"untracked package file")

@@ -160,7 +160,7 @@ func (s state) apply(r request, generation int64, veto bool) (state, string) {
 				}
 				return s, "fifo"
 			}
-			s.Queue = append(slices.Clone(s.Queue), waiting{r.At + r.Budget, r, r.Task})
+			s.Queue = append(slices.Clone(s.Queue), waiting{Deadline: r.At + r.Budget, Original: r, Task: r.Task})
 			return s, "queued"
 		}
 		return s.reserve(r, generation, r.At+r.Budget)

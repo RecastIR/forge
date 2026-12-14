@@ -87,6 +87,20 @@ func (s *store) publish(part, raw string, index int, f interruption, log *[]stri
 	return true
 }
 
+// Fault a completed publication so that the final readback must refuse it.
+// A failed sync loses the commitment from the crash image while the writer
+// still sees it. A foreign staging name appears only in the visible store.
+func (s *store) corrupt(cut string) {
+	switch cut {
+	case "failed":
+		s.durable.Anchor = slices.Clone(s.durable.Anchor[:len(s.durable.Anchor)-1])
+	case "foreign":
+		s.visible.Residue = []string{"C", "foreign"}
+	default:
+		panic("unplanned readback fault")
+	}
+}
+
 // Re-establish durability now. Every successful directory barrier covers
 // the complete existing names in that store, never a fabricated suffix.
 func (s *store) barrier(failure string, log *[]string) string {

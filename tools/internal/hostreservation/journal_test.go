@@ -1,6 +1,8 @@
 package hostreservation
 
 import (
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -38,6 +40,76 @@ func TestColdReopen(t *testing.T) {
 		if (len(s.visible.Anchor) == 2) != (phase == "durable") {
 			t.Fatal("visibility confused with durability", phase)
 		}
+	}
+}
+
+// Canonical bytes depend on declaration order, because json v2 sorts only
+// map keys. Every encoded record must declare its fields in sorted order.
+func TestCanonicalFieldOrder(t *testing.T) {
+	for _, record := range []any{attempt{}, binding{}, closeBasis{}, commitment{}, decision{}, facts{}, image{},
+		interruption{}, receipt{}, recovery{}, request{}, state{}, trace{}, trial{}, verdict{}, verification{},
+		view{}, waiting{}} {
+		kind := reflect.TypeOf(record)
+		var names []string
+		for i := range kind.NumField() {
+			names = append(names, kind.Field(i).Name)
+		}
+
+		if !slices.IsSorted(names) {
+			t.Errorf("%s fields are not in canonical order: %v", kind.Name(), names)
+		}
+	}
+}
+
+// The verifier stub reuses the writer's own inspection. It is test support
+// for local guards only and provides no independent evidence.
+func selfVerified(b binding) *machine {
+	m := &machine{enrolled: b, external: facts{Access: "ok", Bind: b, Clearance: true,
+		Exclusions: []string{"old-1", "old-2", "scratch-1", "scratch-2"}, Historical: "unconfirmed", Originals: true}}
+	m.verify = func(raw string) verification {
+		v, ok := decode[view](raw)
+		if !ok {
+			panic("snapshot encoding")
+		}
+		return verification{Digest: digest(raw), Reason: inspectReason(v)}
+	}
+	m.store.durable = initial(b)
+	m.store.reopen()
+	return m
+}
+
+func TestUnproven(t *testing.T) {
+	b, _ := decode[binding](genesis)
+	m := selfVerified(b)
+	r := request{Version: 1, Tx: "t1", Clock: "ticks", Task: "A", Owner: "owner-A", Op: "register",
+		Plan: "plan", Producer: "test", Authorized: true}
+	if a := m.decide(r, interruption{}); a.Reason != "registered" {
+		t.Fatal(a.Reason)
+	}
+
+	// The crash image silently lost the committed registration.
+	m.store.durable = initial(b)
+	visible, durable := hash(m.store.visible), hash(m.store.durable)
+	r.At, r.Tx, r.Task, r.Owner = 1, "t2", "B", "owner-B"
+	a := m.decide(r, interruption{})
+	if a.Reason != "unproven" || len(a.Actions) != 0 || a.Delivered || a.Issued {
+		t.Fatalf("unproven store advanced: %+v", a)
+	}
+	if hash(m.store.visible) != visible || hash(m.store.durable) != durable || len(m.receipts) != 1 {
+		t.Fatal("local refusal changed the pair or receipts")
+	}
+}
+
+func TestBarrierReadback(t *testing.T) {
+	b, _ := decode[binding](genesis)
+	s := store{durable: initial(b)}
+	s.reopen()
+
+	// A crash image can hold staging debris that the live view never showed.
+	s.durable.Residue = []string{"P", "debris"}
+	var log []string
+	if why := s.barrier("", &log); why != "readback" || len(log) != 7 {
+		t.Fatal("reopen hid durable debris", why, log)
 	}
 }
 

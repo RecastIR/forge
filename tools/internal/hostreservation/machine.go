@@ -47,7 +47,8 @@ func (m *machine) snapshot() view {
 	}
 	external := m.external
 	external.Exclusions = slices.Clone(external.Exclusions)
-	return view{slices.Clone(m.close), m.enrolled, external, copyImage(m.store.visible), slices.Clone(m.receipts)}
+	return view{Close: slices.Clone(m.close), Enrollment: m.enrolled, External: external,
+		Media: copyImage(m.store.visible), Receipts: slices.Clone(m.receipts)}
 }
 
 // Return under the lock, including on refusal. The proof belongs to this
@@ -72,10 +73,11 @@ func (m *machine) review(v view, gap func(), interrupt bool) (prefix, verificati
 		check.Reason = "stale-snapshot"
 	}
 	// A failed exclusive create may have left no bytes in either store.
-	if m.fence != fence {
+	// Only a newly raised fence or fault can replace the reason.
+	if m.fence != fence && m.fence != "" {
 		check.Reason = m.fence
 	}
-	if m.store.fault != fault {
+	if m.store.fault != fault && m.store.fault != "" {
 		check.Reason = m.store.fault
 	}
 	return p, check
@@ -127,7 +129,7 @@ func (m *machine) decide(r request, f interruption) attempt {
 		if f.Part == "witness" {
 			check.Witness = ""
 		}
-		if check.Witness == "" || check.Witness != closeProof(p, v) {
+		if check.Witness == "" || check.Witness != closeProof(p, v.basis(decisions(v.Media, p.Generation))) {
 			a.Reason = "close-witness"
 			return a
 		}
@@ -149,16 +151,22 @@ func (m *machine) decide(r request, f interruption) attempt {
 	if f.Part == "read" || f.Part == "ack" && f.Cut != "after" {
 		m.fence = "recovery-required"
 	}
-	if f.Part == "read" {
+	if f.Part == "read" && f.Cut == "interrupted" {
 		a.Read = f.Cut
 		return a
 	}
+	if f.Part == "read" {
+		m.store.corrupt(f.Cut)
+	}
+
 	// Exact readback under the same lock is required even on the happy path.
+	// A mismatch means neither store can be trusted to advance.
 	expected := v.Media
-	expected.Anchor = append(expected.Anchor, prepare, c)
-	expected.History = append(expected.History, h)
+	expected.Anchor = append(slices.Clone(expected.Anchor), prepare, c)
+	expected.History = append(slices.Clone(expected.History), h)
 	if hash(expected) != hash(m.store.visible) || hash(expected) != hash(m.store.durable) {
-		a.Reason = "readback"
+		m.fence = "recovery-required"
+		a.Read, a.Reason = "failed", "readback"
 		return a
 	}
 	a.Read = "verified"
@@ -172,6 +180,6 @@ func (m *machine) decide(r request, f interruption) attempt {
 	}
 	a.Delivered = f.Part != "ack" || f.Cut == "after"
 	a.Issued = a.Delivered && reason == "granted"
-	m.receipts = append(m.receipts, receipt{a.Delivered, a.Issued, r.Tx})
+	m.receipts = append(m.receipts, receipt{Delivered: a.Delivered, Issued: a.Issued, Tx: r.Tx})
 	return a
 }

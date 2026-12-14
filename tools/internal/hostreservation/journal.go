@@ -80,17 +80,33 @@ type view struct {
 	Receipts   []receipt
 }
 
+// A close witness binds the journal, the earlier witnesses and the delivery
+// receipts of decisions already in that journal. External facts are
+// excluded: the writer must find them clear before any witness exists, and
+// a later change to them must not alter a verified release.
+type closeBasis struct {
+	Close      []string
+	Enrollment binding
+	Media      image
+	Receipts   []receipt
+}
+
 type prefix struct {
 	Generation int64
 	Head       string
 	State      state
 }
 
+// Canonical JSON order follows field declaration order, so composite
+// literals of encoded records stay keyed.
 func (p prefix) records(b binding, parent string, r request, veto bool, witness string) (string, string, string, state, string) {
 	n := p.Generation + 1
 	next, reason := p.State.apply(r, n, veto)
-	h := decision{b, n, hash(next), p.Head, reason, r, 1, veto, witness}
-	a := commitment{b, hash(h), "P", n, h.Obligations, r.Op, r.Owner, digest(parent), p.Head, n - 1, reason, hash(r), r.Tx, 1, witness}
+	h := decision{Bind: b, Generation: n, Obligations: hash(next), Previous: p.Head, Reason: reason,
+		Request: r, Version: 1, Veto: veto, Witness: witness}
+	a := commitment{Bind: b, Head: hash(h), Kind: "P", Next: n, Obligations: h.Obligations, Op: r.Op,
+		Owner: r.Owner, Parent: digest(parent), Previous: p.Head, Prior: n - 1, Reason: reason,
+		Request: hash(r), Tx: r.Tx, Version: 1, Witness: witness}
 	prepare := encode(a)
 	a.Kind, a.Parent = "C", digest(prepare)
 	return prepare, encode(h), encode(a), next, reason
@@ -138,13 +154,13 @@ func replay(v view) (prefix, string) {
 		if prepare != m.Anchor[2*i-1] || commit != m.Anchor[2*i] {
 			return p, "anchor-link"
 		}
-		if reason == "released" && (h.Witness == "" || !slices.Contains(v.Close, h.Witness)) {
+		if reason == "released" && !v.witnessed(p, i, h) {
 			return p, "close-witness"
 		}
 		if reason != "released" && h.Witness != "" {
 			return p, "unexpected-witness"
 		}
-		p = prefix{int64(i), digest(raw), next}
+		p = prefix{Generation: int64(i), Head: digest(raw), State: next}
 	}
 	if len(m.Residue) > 0 {
 		return p, "debris"
@@ -191,7 +207,59 @@ func (v view) inspect() (prefix, string) {
 	if f.Receipt != "" && !contains(v.Media, f.Receipt) {
 		return p, "missing-decision"
 	}
+
+	// Each delivery receipt answers one journaled decision, and only a
+	// delivered grant issues a capability.
+	decided := decisions(v.Media, p.Generation)
+	seen := map[string]bool{}
+	for _, r := range v.Receipts {
+		reason, ok := decided[r.Tx]
+		if !ok || seen[r.Tx] {
+			return p, "foreign-or-repeated-receipt"
+		}
+		if r.Issued != (r.Delivered && reason == "granted") {
+			return p, "issuance"
+		}
+		seen[r.Tx] = true
+	}
 	return p, ""
+}
+
+// Map each transaction of the validated journal prefix to its disposition.
+func decisions(m image, generation int64) map[string]string {
+	decided := map[string]string{}
+	for _, raw := range m.History[1 : generation+1] {
+		h, _ := decode[decision](raw)
+		decided[h.Request.Tx] = h.Reason
+	}
+	return decided
+}
+
+// Restrict a view to the evidence its close witness binds.
+func (v view) basis(decided map[string]string) closeBasis {
+	receipts := slices.DeleteFunc(slices.Clone(v.Receipts), func(r receipt) bool {
+		_, ok := decided[r.Tx]
+		return !ok
+	})
+	return closeBasis{Close: v.Close, Enrollment: v.Enrollment, Media: v.Media, Receipts: receipts}
+}
+
+// Rebuild the view the writer held before release i and require the
+// recorded witness to be the one derived from it, not just any member of
+// the witness list.
+func (v view) witnessed(p prefix, i int, h decision) bool {
+	at := slices.Index(v.Close, h.Witness)
+	if h.Witness == "" || at < 0 {
+		return false
+	}
+
+	earlier := view{
+		Close:      v.Close[:at],
+		Enrollment: v.Enrollment,
+		Media:      image{Anchor: v.Media.Anchor[:2*i-1], History: v.Media.History[:i]},
+		Receipts:   v.Receipts,
+	}
+	return h.Witness == closeProof(p, earlier.basis(decisions(earlier.Media, p.Generation)))
 }
 
 func contains(m image, tx string) bool {
@@ -223,6 +291,6 @@ func (v view) liveGrant(s state) bool {
 	return ok && v.delivered(h.Request.Tx)
 }
 
-func closeProof(p prefix, v view) string {
-	return digest("close/" + p.Head + "/" + strconv.FormatInt(p.State.Grant, 10) + "/" + hash(v))
+func closeProof(p prefix, basis closeBasis) string {
+	return digest("close/" + p.Head + "/" + strconv.FormatInt(p.State.Grant, 10) + "/" + hash(basis))
 }
