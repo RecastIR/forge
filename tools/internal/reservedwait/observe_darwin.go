@@ -1,6 +1,6 @@
 //go:build darwin
 
-package main
+package reservedwait
 
 import (
 	"fmt"
@@ -19,7 +19,7 @@ type darwinChildInfo struct {
 	_                       [10]uint64
 }
 
-func observeExit(pid int) (*termination, error) {
+func observeExit(pid int) (*Termination, error) {
 	if pid <= 1 || pid > math.MaxInt32 {
 		return nil, fmt.Errorf("invalid child identity %d", pid)
 	}

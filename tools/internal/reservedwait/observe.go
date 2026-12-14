@@ -1,6 +1,6 @@
 //go:build darwin || linux
 
-package main
+package reservedwait
 
 import (
 	"fmt"
@@ -10,7 +10,7 @@ import (
 // Both platforms use SIGCHLD and the same CLD_* values. A freshly zeroed
 // waitid buffer with no event is the only nonterminal success besides a
 // known stop/continue notification. No such event ever authorizes a reap.
-func waitIDOutcome(pid int, signo, code, gotPID, status int32) (*termination, error) {
+func waitIDOutcome(pid int, signo, code, gotPID, status int32) (*Termination, error) {
 	if signo == 0 && code == 0 && gotPID == 0 && status == 0 {
 		return nil, nil
 	}
@@ -29,11 +29,11 @@ func waitIDOutcome(pid int, signo, code, gotPID, status int32) (*termination, er
 	switch code {
 	case exited:
 		if status >= 0 && status <= 255 {
-			return &termination{Code: int(status)}, nil
+			return &Termination{Code: int(status)}, nil
 		}
 	case killed, dumped:
 		if status > 0 && status < 128 {
-			return &termination{Code: -1, Signal: int(status)}, nil
+			return &Termination{Code: -1, Signal: int(status)}, nil
 		}
 	case trapped, stopped, continued:
 		return nil, nil

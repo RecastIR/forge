@@ -405,7 +405,7 @@ func (c *capture) runBound(label string, argv []string, rejection string, inputs
 	if err := errors.Join(runErr, closeErr); err != nil {
 		return "", err
 	}
-	if row.TimedOut || c.ctx.Err() != nil || !row.Owner.clean() || row.ReturnCode == nil {
+	if row.TimedOut || c.ctx.Err() != nil || !clean(row.Owner) || row.ReturnCode == nil {
 		return "", fmt.Errorf("unexpected command outcome or surviving group member: %s", label)
 	}
 	code := *row.ReturnCode

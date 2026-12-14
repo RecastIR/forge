@@ -1,0 +1,3 @@
+# github.com/RecastIR/forge/tools/compilation-units
+# [github.com/RecastIR/forge/tools/compilation-units]
+vet: compilation-units/reserved_test.go:9:2: "syscall" imported and not used

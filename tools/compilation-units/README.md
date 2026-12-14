@@ -49,3 +49,10 @@ Linux controls require a complete local procfs view. Published historical
 v1–v4 evidence is pinned and read-only. See the [offline review steps](../../docs/research/compilation-units/retirement-f1/reproduction.md).
 The ownership model and F1 correction are accepted. Native mechanisms
 remain unqualified.
+
+The [shared wait mechanism](../internal/reservedwait/) serves the BUILD
+adapter and private CTest operation. Producer snapshots include both
+platforms, tests and test support. The observer fixtures now live in
+`internal/reservedwait`. Running whole package suites can launch live
+children and requires a separately cleared environment. See the
+[offline selection and limitations](../../docs/research/tooling-architecture/tool-r7-q3b/verification.md).

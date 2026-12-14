@@ -1,6 +1,6 @@
 //go:build darwin
 
-package main
+package reservedwait
 
 import (
 	"os"
@@ -59,8 +59,8 @@ if n != len(expected) or sorted(buf[:n]) != sorted(expected):
 	for _, pid := range want {
 		args = append(args, strconv.Itoa(pid))
 	}
-	check := observationChild(t, dir, termination{}, args...)
-	awaitObservation(t, check, termination{})
+	check := observationChild(t, dir, Termination{}, args...)
+	awaitObservation(t, check, Termination{})
 }
 
 func TestObserveDarwinParity(t *testing.T) {
@@ -84,7 +84,7 @@ with open("child", "w") as f:
     f.write(str(child))
 os._exit(19)
 `
-	want := termination{Code: 19}
+	want := Termination{Code: 19}
 	pid := observationChild(t, dir, want, "/usr/bin/python3", "-ISB", "-c", script)
 	kq, err := syscall.Kqueue()
 	if err != nil {

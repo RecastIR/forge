@@ -31,7 +31,8 @@ var builtSourceDigest, builtRevision, builtTree, builtSchemas string
 const producerSchemas = receiptSchema + "/" + buildSchema
 
 var captureInputPatterns = []string{"tools/go.mod", "tools/compilation-units/*.go",
-	"tools/internal/research/*.go", "docs/research/compilation-units/*.ll"}
+	"tools/internal/research/*.go", "tools/internal/reservedwait/*.go",
+	"tools/internal/reservedwait/testkit/*.go", "docs/research/compilation-units/*.ll"}
 
 type buildRecord struct {
 	Schema       string            `json:"schema"`
@@ -68,6 +69,24 @@ func sourceDigest(sources map[string]string) string {
 		fmt.Fprintf(hash, "%s\x00%s\n", path, sources[path])
 	}
 	return hex.EncodeToString(hash.Sum(nil))
+}
+
+// Check both directions. Matching every retained path to a blob cannot
+// detect the same omission in a local checkout and its retained snapshot.
+func committedInventory(list string, sources map[string]string) bool {
+	count := 0
+	for _, name := range strings.Split(strings.TrimSuffix(list, "\x00"), "\x00") {
+		for _, pattern := range captureInputPatterns {
+			if ok, _ := filepath.Match(pattern, name); ok {
+				if sources[name] == "" {
+					return false
+				}
+				count++
+				break
+			}
+		}
+	}
+	return count == len(sources) && count > 0
 }
 
 func trustedSources(root string) (map[string]string, error) {
@@ -471,9 +490,14 @@ func validateProducer(root, directory string, producer *producerIdentity, inputs
 	if !reflect.DeepEqual(row.Argv, expectedArgs) || !strings.HasSuffix(filepath.ToSlash(row.Directory), "/inputs/tools/compilation-units") {
 		return fmt.Errorf("runner build argv does not compile the retained snapshot")
 	}
-	observedTree, err := exec.Command("git", "-C", root, "rev-parse", record.Revision+"^{tree}").Output()
+	observedTree, err := exec.Command("git", "--no-replace-objects", "-C", root, "rev-parse", record.Revision+"^{tree}").Output()
 	if err != nil || strings.TrimSpace(string(observedTree)) != record.Tree {
 		return fmt.Errorf("trusted checkout lacks the declared producer revision/tree")
+	}
+	list, err := exec.Command("git", "--no-replace-objects", "-C", root, "ls-tree", "-rz", "--name-only", record.Revision,
+		"--", "tools", "docs/research/compilation-units").Output()
+	if err != nil || !committedInventory(string(list), record.Sources) {
+		return fmt.Errorf("source inventory differs from declared producing revision")
 	}
 	for path, hash := range record.Sources {
 		if filepath.IsAbs(path) || filepath.Clean(path) != path || strings.HasPrefix(path, "..") {
@@ -487,7 +511,7 @@ func validateProducer(root, directory string, producer *producerIdentity, inputs
 		if err != nil || snapshot != hash {
 			return fmt.Errorf("pre-build source snapshot differs: %s", path)
 		}
-		committed, err := exec.Command("git", "-C", root, "show", record.Revision+":"+path).Output()
+		committed, err := exec.Command("git", "--no-replace-objects", "-C", root, "show", record.Revision+":"+path).Output()
 		if err != nil {
 			return fmt.Errorf("source absent from declared producing revision: %s", path)
 		}

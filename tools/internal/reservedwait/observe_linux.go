@@ -1,6 +1,6 @@
 //go:build linux
 
-package main
+package reservedwait
 
 import (
 	"fmt"
@@ -18,7 +18,7 @@ import (
 // Linux waitid writes a 128-byte siginfo_t. As in Go 1.27.4's
 // internal/syscall/unix/siginfo_linux.go, the child union starts at
 // offset 16 on 64-bit systems and 12 on 32-bit systems.
-func observeExit(pid int) (*termination, error) {
+func observeExit(pid int) (*Termination, error) {
 	if pid <= 1 || pid > math.MaxInt32 {
 		return nil, fmt.Errorf("invalid child identity %d", pid)
 	}
@@ -84,7 +84,7 @@ func observeMembers(pid int, until time.Time) ([]int, error) {
 		return nil, err
 	}
 	// Bound the supported procfs view independently of machine size.
-	if cap := time.Now().Add(retirementBudget / 4); cap.Before(until) {
+	if cap := time.Now().Add(250 * time.Millisecond); cap.Before(until) {
 		until = cap
 	}
 	if !time.Now().Before(until) {

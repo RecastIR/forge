@@ -113,7 +113,7 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 		if err == nil && ctx.Err() == nil && r.Status == 0 && r.Make.status() == 0 {
 			// Real guest settlement requires independent evidence. Registration
 			// and bounded synthetic fixtures are the only releasable operations.
-			r.Quarantined = !(l.RegistrationOnly || l.Fixture && r.Execution.status() == 0 && a.checkEvidence() == nil)
+			r.Quarantined = !r.releasable(l, p.Gate) || !l.RegistrationOnly && a.checkEvidence() != nil
 		}
 		if r.Quarantined && r.Status == 0 {
 			r.Failure = "settlement unverified, preserve this build and use a fresh root"
@@ -154,7 +154,7 @@ func (a *operation) run(ctx context.Context, o Owner) error {
 	if err != nil {
 		return err
 	}
-	// A lost enclosing owner cancels only still-owned direct children.
+	// A lost enclosing owner requests cancellation. Only the CTest owner can intervene.
 	child, cancel := context.WithCancel(ctx)
 	defer cancel()
 	go func() {
@@ -184,7 +184,7 @@ func (a *operation) run(ctx context.Context, o Owner) error {
 	status := 1
 	if a.live.RegistrationOnly && err == nil {
 		status = 0
-	} else if r.Execution.Exit != nil {
+	} else if r.Execution.Exit != nil && (*r.Execution.Exit != 0 || r.Execution.settled()) {
 		status = *r.Execution.Exit
 	} else if r.Registration.Exit != nil && *r.Registration.Exit != 0 {
 		status = *r.Registration.Exit
@@ -207,11 +207,11 @@ func (o Owner) liveOutcome(ctx context.Context, a *operation, pub *publication, 
 		status = r.Execution.status()
 	}
 	if ctx.Err() != nil && (r.Make.Exit == nil || *r.Make.Exit == 0 || *r.Make.Exit == -int(syscall.SIGKILL)) &&
-		(r.Execution.Exit == nil || r.Execution.status() == 0 || *r.Execution.Exit < 0) {
+		(r.Execution.Exit == nil || *r.Execution.Exit <= 0) {
 		status = 130
 	}
 	result := Result{Preset: a.Gate, External: status, Status: status}
-	if r.Execution.Exit == nil || ctx.Err() != nil || a.lock == nil {
+	if r.Execution.Exit == nil || !r.Execution.settled() || ctx.Err() != nil || a.lock == nil {
 		if result.Status == 0 {
 			result.Status = 1
 		}

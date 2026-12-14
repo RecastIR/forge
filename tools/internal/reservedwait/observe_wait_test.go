@@ -1,6 +1,6 @@
 //go:build darwin || linux
 
-package main
+package reservedwait
 
 import (
 	"errors"
@@ -15,7 +15,7 @@ import (
 // The probe owns the child independently of processOwner. Its only consuming
 // wait occurs after the caller finishes observing. Every script either exits
 // immediately or has its own bounded rendezvous.
-func observationChild(t *testing.T, dir string, want termination, argv ...string) int {
+func observationChild(t *testing.T, dir string, want Termination, argv ...string) int {
 	t.Helper()
 	p, err := os.StartProcess(argv[0], argv, &os.ProcAttr{
 		Dir: dir, Files: []*os.File{nil, os.Stdout, os.Stderr},
@@ -53,7 +53,7 @@ func observationChild(t *testing.T, dir string, want termination, argv ...string
 	return pid
 }
 
-func awaitObservation(t *testing.T, pid int, want termination) {
+func awaitObservation(t *testing.T, pid int, want Termination) {
 	t.Helper()
 	for until := time.Now().Add(3 * time.Second); time.Now().Before(until); {
 		got, err := observeExit(pid)
@@ -76,11 +76,11 @@ func awaitObservation(t *testing.T, pid int, want termination) {
 func TestObserveImmediate(t *testing.T) {
 	for _, tc := range []struct {
 		script string
-		want   termination
+		want   Termination
 	}{
-		{"exit 0", termination{}},
-		{"exit 237", termination{Code: 237}},
-		{"kill -KILL $$", termination{Code: -1, Signal: int(syscall.SIGKILL)}},
+		{"exit 0", Termination{}},
+		{"exit 237", Termination{Code: 237}},
+		{"kill -KILL $$", Termination{Code: -1, Signal: int(syscall.SIGKILL)}},
 	} {
 		t.Run(tc.script, func(t *testing.T) {
 			pid := observationChild(t, t.TempDir(), tc.want, "/bin/sh", "-c", tc.script)
@@ -128,10 +128,10 @@ func TestObserveAmbiguity(t *testing.T) {
 // establish the actual stop independently, without consuming any status.
 // Only the owner resumes its direct child, before the final wait.
 func TestObserveStopped(t *testing.T) {
-	want := termination{Code: 43}
+	want := Termination{Code: 43}
 	pid := observationChild(t, t.TempDir(), want, "/bin/sh", "-c", "kill -STOP $$; exit 43")
 	var err error
-	var got *termination
+	var got *Termination
 	var stopped, lost bool
 	// Runs before observationChild's one final wait. If the child missed
 	// the rendezvous, do not leave it stopped indefinitely.
@@ -139,7 +139,7 @@ func TestObserveStopped(t *testing.T) {
 		if lost {
 			return
 		}
-		exit, err := retryInterrupted(time.Now().Add(time.Second), observeExit, pid)
+		exit, err := retryInterrupted(time.Now, time.Now().Add(time.Second), observeExit, pid)
 		if err != nil {
 			t.Error(err)
 			return

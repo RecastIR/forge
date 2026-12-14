@@ -152,3 +152,12 @@ func TestStageCommand(t *testing.T) {
 		t.Fatal("accepted root override")
 	}
 }
+
+func TestQ3bWorkerInputs(t *testing.T) {
+	const dir = "tools/internal/reservedwait/"
+	valid := []string{dir + "observe.go", dir + "observe_" + runtime.GOOS + ".go", dir + "owner.go"}
+	if !reservedInputs(valid) || reservedInputs(valid[:2]) || reservedInputs(append(valid, dir+"extra.go")) ||
+		reservedInputs([]string{valid[0], dir + "other.go", valid[2]}) {
+		t.Fatal("worker accepted invalid selection")
+	}
+}
