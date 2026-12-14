@@ -80,7 +80,8 @@ func collect(r io.Reader, cancel context.CancelFunc) *collection {
 
 type drain func(time.Time) (inventoryBuffer, error)
 
-func inventoryPipe(cancel context.CancelFunc) (*os.File, drain, error) {
+// The drain measures its remaining window on the owner's clock.
+func inventoryPipe(cancel context.CancelFunc, now func() time.Time) (*os.File, drain, error) {
 	r, w, err := os.Pipe()
 	if err != nil {
 		return nil, nil, err
@@ -95,7 +96,13 @@ func inventoryPipe(cancel context.CancelFunc) (*os.File, drain, error) {
 		if until.IsZero() {
 			return collector.take(), r.Close()
 		}
-		timer := time.NewTimer(max(0, time.Until(until)))
+		// A collector that already finished wins without racing the timer.
+		select {
+		case err := <-collector.done:
+			return collector.take(), errors.Join(err, r.Close())
+		default:
+		}
+		timer := time.NewTimer(max(0, until.Sub(now())))
 		defer timer.Stop()
 		select {
 		case err := <-collector.done:
@@ -111,6 +118,9 @@ func (a *operation) runCTest(ctx context.Context, p *process, exe string, args [
 	if !ok || diagnostic == nil {
 		return errors.New("CTest requires inherited stderr")
 	}
+	if a.platform.Start == nil {
+		return errors.New("CTest platform not bound")
+	}
 	launch := reservedwait.Launch{Path: exe, Args: args, Dir: a.live.Source, Env: environment(a.state.Environment), Stderr: diagnostic}
 	switch out := stdout.(type) {
 	case *os.File:
@@ -118,16 +128,16 @@ func (a *operation) runCTest(ctx context.Context, p *process, exe string, args [
 			return errors.New("missing CTest stdout")
 		}
 		launch.Stdout = out
-		return p.runReserved(ctx, reservedwait.Native(), launch, nil, nil)
+		return p.runReserved(ctx, a.platform, launch, nil, nil)
 	case *inventoryBuffer:
 		child, cancel := context.WithCancel(ctx)
 		defer cancel()
-		writer, finish, err := inventoryPipe(cancel)
+		writer, finish, err := inventoryPipe(cancel, a.platform.Now)
 		if err != nil {
 			return err
 		}
 		launch.Stdout, launch.AfterStart = writer, writer.Close
-		err = p.runReserved(child, reservedwait.Native(), launch, out, finish)
+		err = p.runReserved(child, a.platform, launch, out, finish)
 		if err != nil && out.data.Len() > 0 {
 			name := "inventory.partial"
 			if p == &a.record.FullRegistration {

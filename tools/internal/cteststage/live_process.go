@@ -17,6 +17,7 @@ import (
 
 	"github.com/RecastIR/forge/tools/internal/ctestadmission"
 	"github.com/RecastIR/forge/tools/internal/ctestreport"
+	"github.com/RecastIR/forge/tools/internal/reservedwait"
 )
 
 type process struct {
@@ -175,6 +176,8 @@ type operation struct {
 	state                          handoff
 	record                         *observation
 	inventory, report, full, claim evidenceFile
+	// The reserved-wait mechanism for every CTest child of this operation.
+	platform reservedwait.Platform
 }
 
 // Bind the CMake-generated registration files separately. A postflight

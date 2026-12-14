@@ -248,3 +248,148 @@ func TestQ3bWriterRelease(t *testing.T) {
 		}
 	}
 }
+
+// runCTest routes listing stdout through the owned pipe and borrows the
+// inherited descriptors directly. A failed listing keeps its prefix under
+// the gate, named for the listing that failed. Refusals precede launch.
+func TestQ3b1Routing(t *testing.T) {
+	for _, c := range []struct {
+		name, script, partial string
+		full, inherited       bool
+	}{
+		{"inventory", "normal", "", false, false},
+		{"registration-failure", "nonzero", "inventory.partial", false, false},
+		{"full-failure", "nonzero", "registered.partial", true, false},
+		{"inherited", "normal", "", false, true},
+		{"inherited-failure", "nonzero", "", false, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.Mkdir(dir+"/dev", 0700); err != nil {
+				t.Fatal(err)
+			}
+			diagnostic := createFile(t, dir+"/stderr")
+			x := testkit.New(t, c.script, false)
+			start := x.Platform.Start
+			x.Platform.Start = func(path string, args []string, attr *os.ProcAttr) (int, func() error, error) {
+				if attr.Files[2] != diagnostic {
+					t.Fatal("stderr not inherited")
+				}
+				if _, err := attr.Files[1].WriteString("listing\n"); err != nil {
+					t.Fatal(err)
+				}
+				return start(path, args, attr)
+			}
+			a := routed(dir, x.Platform)
+			p := &a.record.Registration
+			if c.full {
+				p = &a.record.FullRegistration
+			}
+			var buf inventoryBuffer
+			var stdout io.Writer = &buf
+			if c.inherited {
+				stdout = createFile(t, dir+"/stdout")
+			}
+			err := a.runCTest(context.Background(), p, "/inert", []string{"ctest"}, stdout, diagnostic)
+			good := c.script == "normal"
+			routing := map[bool]string{false: "inventory", true: "inherited"}[c.inherited]
+			// A nonzero listing still settles. Only its status fails.
+			if (err == nil) != good || !p.settled() || p.Lifecycle.Routing != routing || x.Releases != 1 {
+				t.Fatal("routing outcome", p, err)
+			}
+			listing := buf.data.String()
+			if c.inherited {
+				raw, e := os.ReadFile(dir + "/stdout")
+				if e != nil {
+					t.Fatal(e)
+				}
+				listing = string(raw)
+			}
+			if listing != "listing\n" {
+				t.Fatal("listing bytes changed", listing)
+			}
+			entries, e := os.ReadDir(dir + "/dev")
+			if e != nil {
+				t.Fatal(e)
+			}
+			if c.partial == "" && len(entries) != 0 || c.partial != "" && (len(entries) != 1 || entries[0].Name() != c.partial) {
+				t.Fatal("partial listing misplaced", entries)
+			}
+			if c.partial != "" {
+				if raw, e := os.ReadFile(dir + "/dev/" + c.partial); e != nil || string(raw) != "listing\n" {
+					t.Fatal("partial listing changed", e)
+				}
+			}
+		})
+	}
+	dir := t.TempDir()
+	diagnostic := createFile(t, dir+"/stderr")
+	for name, refused := range map[string]func(*operation) error{
+		"writer": func(a *operation) error {
+			return a.runCTest(context.Background(), &a.record.Registration, "/inert", nil, &bytes.Buffer{}, diagnostic)
+		},
+		"nil-stdout": func(a *operation) error {
+			return a.runCTest(context.Background(), &a.record.Registration, "/inert", nil, (*os.File)(nil), diagnostic)
+		},
+		"stderr": func(a *operation) error {
+			return a.runCTest(context.Background(), &a.record.Registration, "/inert", nil, &inventoryBuffer{}, io.Discard)
+		},
+		"platform": func(a *operation) error {
+			a.platform = rw.Platform{}
+			return a.runCTest(context.Background(), &a.record.Registration, "/inert", nil, &inventoryBuffer{}, diagnostic)
+		},
+	} {
+		x := testkit.New(t, "normal", false)
+		a := routed(dir, x.Platform)
+		if refused(a) == nil || len(x.Operations) != 0 || a.record.Registration.Lifecycle != nil {
+			t.Fatal("unsupported routing reached launch", name)
+		}
+	}
+}
+
+func routed(dir string, platform rw.Platform) *operation {
+	a := &operation{record: &observation{}, platform: platform}
+	a.Gate, a.live.Evidence, a.live.Source = "dev", dir, dir
+	return a
+}
+
+func createFile(t *testing.T, path string) *os.File {
+	t.Helper()
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { f.Close() })
+	return f
+}
+
+// The drain measures its window on the owner's clock, not the system clock.
+func TestQ3b1Drain(t *testing.T) {
+	origin := time.Unix(1, 0)
+	now := func() time.Time { return origin }
+	_, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	w, finish, err := inventoryPipe(cancel, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = w.WriteString("listing\n"); err != nil {
+		t.Fatal(err)
+	}
+	if err = w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	// On the system clock this deadline passed long ago.
+	data, err := finish(origin.Add(2 * time.Second))
+	if err != nil || data.data.String() != "listing\n" {
+		t.Fatal("drain used the system clock", err)
+	}
+	w, finish, err = inventoryPipe(cancel, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer w.Close()
+	if _, err = finish(origin); !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatal("expired drain waited for its writer", err)
+	}
+}

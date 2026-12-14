@@ -11,6 +11,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/RecastIR/forge/tools/internal/reservedwait"
 )
 
 // RunLive never decodes replay observations. Only one report is live at once.
@@ -65,7 +67,7 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 	stat := p.directory.Sys().(*syscall.Stat_t)
 	r := observation{Revision: l.Revision, SourceSHA: l.SourceSHA, Directory: p.dir, Preset: p.Gate, Config: p.config, RunID: l.RunID,
 		RegistrationOnly: l.RegistrationOnly, Fixture: l.Fixture, Device: uint64(stat.Dev), Inode: stat.Ino, Workers: p.Workers}
-	a := operation{plan: p, live: l, record: &r}
+	a := operation{plan: p, live: l, record: &r, platform: reservedwait.Native()}
 	err := a.run(ctx, o)
 	if a.lock != nil {
 		defer a.lock.Close()
