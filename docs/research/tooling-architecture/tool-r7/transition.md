@@ -32,3 +32,30 @@ After acceptance, switch one complete native responsibility at a time under a se
 | [Qualification assessment](qualification.md) and [local validation](validation.md) | Production registration and synthetic control results support review of this candidate. Fresh ordinary and managed producers, independent host and differential comparisons, a reviewed successor mapping, aggregate acceptance and specific authorization are still needed before any switch. Full application execution was excluded here. |
 
 **Recommended next task** — correct BUILD.1-V command retirement in a focused change. Keep the original result distinct from cleanup, preserve a valid ownership anchor through group settlement, and perform the final reap exactly once. Exercise normal exit, cancellation, timeout, a surviving writer, signal refusal, partial observation and failed cleanup on Darwin arm64 under separate authorization. Require independent review of the receipts before runner reuse. Review the parallel qualification-trial issue separately. Do not fold compiler integration or an R7 cutover into that correction.
+
+## Native qualification amendment
+
+**December 13, 2026 · Addendum to the independent prerequisite matrix.**
+The table above records the original R7 review. The candidate at `5419b91`
+includes [BUILD.1-V.2](../../compilation-units/integration/README.md),
+[Q1](../tool-r7-q1/README.md), [Q1a](../tool-r7-q1a/README.md),
+[Q2](../tool-r7-q2/README.md), [Q2a](../tool-r7-q2a/README.md) and
+[Q2a.1](../tool-r7-q2a1/README.md). Apply the [revised order](../roadmap.md#native-qualification-prerequisites)
+to future work. Their integration supplies no settlement observations for
+a different producer.
+
+| Prerequisite | Reuse and remaining responsibility |
+| --- | --- |
+| [Q3.0](../tool-r7-q3-0/README.md) | Historical settlement remains UNCONFIRMED. Original operators retain custody. Preserve both unresolved markers, quarantined resources and failures. Exclude both roots and all aliases from reuse. |
+| [Q3.0a](../tool-r7-q3-0a-acceptance/README.md) | The maintainer accepted the independent [Phase B](../tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six missing temporary originals. The custody contract stands. Each heavy-work allocation requires separate authorization and fresh owner and workspace checks. |
+| Q3 | R7 owns managed CTest and its handoff. Preserve existing Python guest, trial and differential owners. Extend the native driver boundary using BUILD.1-V exclusive wait and terminal consistency, Q1/Q1a family reconstruction and Q2 cancellation and retirement lessons. Assign each child to one waiter. |
+| Q4 | Coordinate admission across R7 physical reservations, Q1 dual claims, Q2 shared scratch and guest claims. Keep release authority with each creator. A free lock grants no recovery right. |
+| Q5 | Extend the configured inventory and independent native, process, lift, saved-dispatch and host evidence paths. Reuse Q1a replay, Q2 invocation and artifact correspondence and BUILD terminal checks where applicable. Preserve per-suite cumulative time and independent receipt authority. |
+| Q6 | TOOL owns a separately reviewed attribution experiment. Use identical command obligations, controlled observers and original driver owners. Keep comparison and retirement evidence separate. |
+| Q7 | Coordinate the existing CTest scheduler with Q4 admission and Q5 budgets. Include process locks, fixture order, stack, image and queue effects. Keep one scheduler. |
+| Q8 | BUILD, TOOL, application and qualification reviewers reconcile combined sources, producer compatibility, references, archives and regression-gate evidence. Require reviewed successor identities for changed contracts. No producer self-certification. |
+| R8 | Maintainer separately authorizes each production cutover after qualification and retirement review. Existing Python and independent verification authorities continue until then. |
+
+Disposition D remains in force. [BUILD1-NATIVE-1–7 and BUILD1-INTEGRATION-1–2](../../compilation-units/README.md#explicit-qualification-obligations)
+remain open. No inherited failure, observer binding or production gate
+changes through this amendment.

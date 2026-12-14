@@ -1,5 +1,9 @@
 # TOOL.0 · Repository tooling architecture
 
+**December 14, 2026 · [TOOL.R7-Q3.0a · Operational clearance accepted](tool-r7-q3-0a-acceptance/README.md).** The maintainer accepted the independent [Phase B](tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six temporary retirement records. Each heavy-work allocation requires separate authorization.
+
+The [original Q3.0 investigation](tool-r7-q3-0/README.md) remains the historical record. Settlement is **UNCONFIRMED**. Keep both quarantines intact and excluded. The [roadmap](roadmap.md#native-qualification-prerequisites) and [prerequisite matrix](tool-r7/transition.md#native-qualification-amendment) retain TOOL responsibility for native qualification infrastructure.
+
 The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acceptance) at [`be3c2a7`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) for the tracked, opt-in Make-to-Go integration and quarantine of managed builds within trusted jobs. Python retains production authority. [Independent prerequisites](tool-r7/transition.md#independent-prerequisite-matrix) remain open.
 
 [BUILD.1-V.2](../compilation-units/integration/README.md) compares the integrated process owner with the accepted TOOL.R7 F1 bindings and records the offline replay and inherited qualification failures.

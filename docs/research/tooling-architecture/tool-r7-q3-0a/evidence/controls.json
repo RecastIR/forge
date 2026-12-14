@@ -1,0 +1,114 @@
+{
+  "C01": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": true,
+    "eligible_for_review": true
+  },
+  "C02": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C03": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C04": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C05": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C06": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C07": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C08": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C09": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": true,
+    "eligible_for_review": true
+  },
+  "C10": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": false,
+    "eligible_for_review": false
+  },
+  "C11": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": true,
+    "eligible_for_review": false
+  },
+  "C12": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Withhold heavy work pending clearance acceptance.",
+    "historical_quarantine": true,
+    "eligible_for_review": true
+  },
+  "C13": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Eligible for separate heavy-work authorization.",
+    "historical_quarantine": true,
+    "eligible_for_review": true
+  },
+  "C14": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Eligible for separate heavy-work authorization.",
+    "historical_quarantine": true,
+    "eligible_for_review": true
+  }
+}
