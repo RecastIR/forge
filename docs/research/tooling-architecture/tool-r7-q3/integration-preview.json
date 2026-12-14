@@ -1,0 +1,32 @@
+{
+  "schema": "forge-q3a-preview-v1",
+  "tooling_base": "5419b91e1f55d9ddf07887530ccdb79bff8d933e",
+  "baseline_commit": "116b412630bb2e2c623538c56f4952b28a230b15",
+  "baseline_tree": "5b24c0603fd37ce242bf9058314dcafc78accb8b",
+  "reviewed_architecture": "d631527753f1c3b1f5802366b5d93568787e38d0",
+  "architecture_index_blob": "83d0229ef541ea572d4f3fdcb6a6817953ff93b9",
+  "patch_sha256": "63f012824a014d12500c347f6701cc32a3993eaeed5f309de0f66ff6e8427478",
+  "pages": [
+    {
+      "path": "docs/research/tooling-architecture/README.md",
+      "mode": "100644",
+      "preimage": "ba71985ba86269489499dd0ff40a407222e5f635",
+      "postimage": "c901049497afd955498f11e6880cc71ecf2e5bd4",
+      "sha256": "4efaa2f9e3d0b8bb6757c2b0e059600425b458669e452eb435f9d9cfc5a5a7fc"
+    },
+    {
+      "path": "docs/research/tooling-architecture/roadmap.md",
+      "mode": "100644",
+      "preimage": "b069bb0f6149e854770d29bdf1372ea16dcc2460",
+      "postimage": "a5fbe66f886bad365eaee13fad394679c8921ec7",
+      "sha256": "40216546f500675022090b06657f320ffbc6ee9fd5d6216c1175d055e4c76801"
+    },
+    {
+      "path": "docs/research/tooling-architecture/tool-r7/transition.md",
+      "mode": "100644",
+      "preimage": "28f0edabdf3dfb1224061d43e99c11b8493d4f94",
+      "postimage": "716931441c737d6f197fb307bf28f959171f846c",
+      "sha256": "35f6c57ee2b00eec86d46468a9fa55d517b4bd3f3d6dcd5bada46eebe2ee0178"
+    }
+  ]
+}
