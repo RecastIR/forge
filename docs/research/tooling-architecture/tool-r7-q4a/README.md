@@ -4,17 +4,17 @@
 
 ## Results
 
-The measured replay passed 2,661 planned cases across C01–C03, C13 and C16–C30. Two serial exports produced identical manifests. Three Python replays, including a relocated copy, produced identical [canonical verdicts](evidence/verdicts.jsonl.gz). All 21 additional reader challenges reached the intended invariant. [Commands and resources](evidence/resources.json) · [Artifact manifest](evidence/manifest.json) · [Reader challenges](evidence/adverse.json)
+The measured replay passed 2,673 planned cases across C01–C03, C13 and C16–C30. Two serial exports produced identical manifests. Three Python replays, including a relocated copy, produced identical [canonical verdicts](evidence/verdicts.jsonl.gz). All 23 additional reader challenges reached the intended invariant. [Commands and resources](evidence/resources.json) · [Artifact manifest](evidence/manifest.json) · [Reader challenges](evidence/adverse.json)
 
 | Original transaction | N | U | C | Fresh B eligible |
 | --- | ---: | ---: | ---: | ---: |
 | C23 paper acquisition | 44 | 1,184 | 20 | 22 |
 | C24 paper release | 44 | 1,194 | 10 | 5 |
-| All 2,661 cases | 92 | 2,463 | 106 | See per-case verdicts |
+| All 2,673 cases | 92 | 2,464 | 117 | See per-case verdicts |
 
-The 2,496 implementation rows enumerate both directions, three publications, 26 observations across 13 cuts and 16 assignments of barrier proof, replay, external veto and settlement. A fresh B grant was possible only for untouched available acquisition prefixes or committed releases with settlement. The settlement factor is immaterial for an acquisition from clean G0. The other 165 rows retain the intact twins, delivery and readback cuts, separate I/O faults, rebarrier failures, administrative exclusions, simultaneous requests in both orders, clock, ownership and delegation controls. A failed assertion with full settlement releases capacity. A passing assertion with a pending child leaves it held. Neither result changes a root exclusion.
+The 2,496 implementation rows enumerate both directions, three publications, 26 observations across 13 cuts and 16 assignments of barrier proof, replay, external veto and settlement. A fresh B grant was possible only for untouched available acquisition prefixes or committed releases with settlement. The settlement factor is immaterial for an acquisition from clean G0. The other 177 rows retain the intact twins, delivery and readback cuts, separate I/O faults, rebarrier failures, administrative exclusions, simultaneous requests in both orders, clock, ownership and delegation controls. A failed assertion with full settlement releases capacity. A passing assertion with a pending child leaves it held. Neither result changes a root exclusion.
 
-The measured full run took 50.319 seconds, with 328,302,592 peak sampled combined resident bytes and 122,860,928 peak scratch bytes. The [source comparison](evidence/impact.json) adds seven files and one guarded directory. Reviewed files increase from 1,942 to 1,949, application files from 1,821 to 1,828 and ordinary inputs from 1,039 to 1,046. The common prospective map increases from 339 to 346. All 29 active prospective identities change across 36 form links. The 459 direct contracts retain their inputs. The four targets each retain 54 worker compilation inputs.
+The measured full run took 50.281 seconds, with 324,878,336 peak sampled combined resident bytes and 123,039,072 peak scratch bytes. The [source comparison](evidence/impact.json) adds seven files and one guarded directory. Reviewed files increase from 1,942 to 1,949, application files from 1,821 to 1,828 and ordinary inputs from 1,039 to 1,046. The common prospective map increases from 339 to 346. All 29 active prospective identities change across 36 form links. The 459 direct contracts retain their inputs. The four targets each retain 54 worker compilation inputs.
 
 ## What to inspect
 
@@ -33,6 +33,15 @@ Version 1 uses compact UTF-8 JSON with ascending ASCII keys and ASCII identifier
 The plan is separate from the evidence stream. Raw snapshots, publication actions, readback, delivery, independent witnesses and the competing probe appear in the trace. The writer summary is separate. The reader compares both against the plan and byte-level reconstruction. A verdict reports the original transaction and the common validated prefix before the probe. Counts on uncertain rows describe retained evidence only. Eligibility describes the fresh B probe. A successful observation does not imply settlement or qualification.
 
 The visible C29 candidate can survive the writer without established directory durability. Each fresh proof attempts file and directory barriers in P/H/C order and reopens before independent comparison. A competing denial in the unlocked interval changes the snapshot and invalidates the verdict. The C28 and C30 no-clue views are compared byte for byte with intact G0. The external experiment retains the perturbation history separately from those reader inputs. Coordinated rollback of all trusted evidence is undetectable. An erased sole prepare could not have delivered a right.
+
+## Independent review corrections
+
+A separate read-only Codex reviewer examined `201e2c9ac1547bb474d01008f4a747cd4ef3703b` and requested changes. Its original evidence remains at that commit. The corrected inventory adds 12 cases while preserving the full paper cross product.
+
+- A start must have a delivered borrow and permit and fit the original permit deadline. The intended refusal is checked before any simulated dispatch. Outstanding unanswered intents stay held.
+- Rechecking the journal bytes alone could miss an intervening create failure. The locked comparison now includes the local fence and storage fault. C29-gap-fault retains P-create even when the journals have identical bytes.
+- The FIFO drops expired and cancelled requests without reclaiming capacity. The controls cover expiry with and without another request from the waiting owner.
+- A reused transaction and stale owner attempt after a lost release are exercised through the package. The independent reader rejects a duplicated grant receipt and a resealed boolean version. The resource runner now scopes failure cleanup to the validation command group.
 
 ## Limits and retained decisions
 

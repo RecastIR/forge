@@ -1,6 +1,6 @@
 # Reproduce Q4a offline
 
-The measured implementation is `718b1c5fb02a981123cac1eb38ac52fce866b321`, tree `bda1a4778e8c99c4577cac4187b8f5d8b6bfcbfb`. The candidate descends directly through the experiment commits from `ffecb4dd758630e1e1a0243cd1e334fdfaa97868`, tree `71f1b5b8d2de8ddbc246a196b59651acc9ddceb9`. Use a clean checkout of the publication. The publication adds evidence and discovery documentation. Keep historical workspaces, scratch, markers, aliases and real reservation state out of this exercise.
+The measured implementation is `542cf311b7e71135fedea475ba5f4cf938fdc433`, tree `5b74a293366fe5f8d14bd3affe77dd19d5202756`. The candidate descends directly through the experiment commits from `ffecb4dd758630e1e1a0243cd1e334fdfaa97868`, tree `71f1b5b8d2de8ddbc246a196b59651acc9ddceb9`. Use a clean checkout of the publication. The publication adds evidence and discovery documentation. Keep historical workspaces, scratch, markers, aliases and real reservation state out of this exercise.
 
 ## Toolchain decision
 
@@ -15,7 +15,7 @@ Q=docs/research/tooling-architecture/tool-r7-q4a
 python3.12 -I -B -S "$Q/validate.py" full
 ```
 
-The first output line names a new private directory. Retain it on failure. Set `O` to that directory. The harness runs gofmt listing, vendored go vet and two instances of `go test -mod=vendor -count=1 -p=1 ./internal/hostreservation` from the tools module. TestFrozen requires Q4A_PLAN, Q4A_PYTHON and private Q4A_OUT. An ordinary unit-only run without the export environment cannot satisfy this task. The harness then checks the repeated and relocated evidence, runs the deliberate [adverse tests](adverse.py), and evaluates source closure. The resealed foreign case intentionally prints a refusal for C01-clean on stderr. Its expected result is trace-identity. Read the recorded exits, not the presence of this diagnostic alone.
+The first output line names a new private directory. Retain it on failure. Set `O` to that directory. The harness runs gofmt listing, vendored go vet and two instances of `go test -mod=vendor -count=1 -p=1 ./internal/hostreservation` from the tools module. TestFrozen requires Q4A_PLAN, Q4A_PYTHON and private Q4A_OUT. An ordinary unit-only run without the export environment cannot satisfy this task. The harness then checks the repeated and relocated evidence, runs the deliberate [adverse tests](adverse.py), and evaluates source closure. Two deliberately resealed cases, a foreign identity and a boolean version, each print a refusal for C01-clean on stderr. Both must fail with trace-identity. The commands.log file in the private directory records the positive run outputs. Read the recorded exits, not the presence of this diagnostic alone.
 
 ```sh
 cmp "$O/first/manifest.json" "$Q/evidence/manifest.json"
@@ -37,9 +37,9 @@ gzip -dc "$Q/evidence/verdicts.jsonl.gz" | cmp - "$D/verdicts.jsonl"
 
 ## Accounting and interpretation
 
-The wall limit is 1,800 seconds per run. Combined working memory is limited to 1 GiB and disposable fixture scratch to 512 MiB. The [runner](validate.py) samples its own process tree with Darwin libproc, measures private cache, output and temporary tree sizes, and reserves margins at 1,740 seconds, 768 MiB and 448 MiB. Measurements include the validation driver and offline export and replay. The report retains elapsed times, sample count, maximum summed resident bytes, parent and child high-water marks and maximum scratch bytes. Sampling can miss short peaks. The Go memory target is advisory. These are bounded local measurements, not a proof of hard operating system quotas. Stop on a resource or coverage failure. Preserve partial output and do not silently retry.
+The wall limit is 1,800 seconds per run. Combined working memory is limited to 1 GiB and disposable fixture scratch to 512 MiB. The [runner](validate.py) samples its own process tree with Darwin libproc, measures private cache, output and temporary tree sizes, and reserves margins at 1,740 seconds, 768 MiB and 448 MiB. Measurements include the validation driver and offline export and replay. The report retains elapsed times, sample count, maximum summed resident bytes, parent and child high-water marks and maximum scratch bytes. Sampling can miss short peaks. The Go memory target is advisory. These measurements cannot prove hard operating system quotas. A monitoring failure stops the isolated validation command group before the direct command is reaped. No live exhaustion, detached-process or shutdown qualification was performed. Stop on a resource or coverage failure. Preserve partial output and do not silently retry.
 
-The source assessment reconstructs the 28 archived sets and checks current bytes. It enumerates the actual application roots and compiler-selected Go and embedded inputs, the complete tools tree, unchanged direct sources and workflow selectors. Other sets retain prior membership where their declarations and inputs are unchanged. The [result](evidence/impact.json) records static applicability and projected associations. No executable, sealed job, qualification suite, native build, Make lint or hosted gate was run.
+The source assessment reconstructs the 28 archived sets and checks current bytes. It enumerates the actual application roots and compiler-selected Go and embedded inputs, the complete tools tree, unchanged direct sources and workflow selectors. Other sets retain prior membership where their declarations and inputs are unchanged. The [result](evidence/impact.json) records static applicability and projected associations. No Forge executable, sealed job, qualification suite, native build, Make lint or hosted gate was run.
 
 ## Earlier runs
 
