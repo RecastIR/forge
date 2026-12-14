@@ -110,18 +110,8 @@ func (m *machine) decide(r request, f interruption) attempt {
 		a.Reason = "duplicate-transaction"
 		return a
 	}
-	if r.Op == "borrow" || r.Op == "permit" || r.Op == "start" || r.Op == "release" {
-		if !v.liveGrant(p.State) {
-			a.Reason = "no-delivery"
-			return a
-		}
-	}
-	if (r.Op == "permit" || r.Op == "start") && p.State.Borrow != "" && !v.received(p.State.Borrow) {
-		a.Reason = "borrow-undelivered"
-		return a
-	}
-	if r.Op == "start" && p.State.Intent != "" && !v.received(p.State.Intent) {
-		a.Reason = "permit-undelivered"
+	if why := v.deliveryRefusal(p.State, r.Op); why != "" {
+		a.Reason = why
 		return a
 	}
 	_, reason := p.State.apply(r, p.Generation+1, v.External.Veto)

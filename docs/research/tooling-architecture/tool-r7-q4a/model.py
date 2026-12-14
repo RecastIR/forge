@@ -124,6 +124,7 @@ def admit(state, r, generation, veto):
             original = waiting["Original"]
             if sha(original) != r["Proof"] or any(original[k]!=r[k] for k in ("Plan","Root","Producer","Purpose")):
                 return "queue-binding"
+            # Continuation fields cannot resize the original authorization.
             deadline = waiting["Deadline"]
             if now >= deadline:
                 queue.pop(0)
@@ -252,6 +253,49 @@ def proposal(bind, parent, prefix, r, veto, witness):
     return [canonical(obj) for obj in (prepare,h,commit)], state, reason
 
 
+def receipt_issue(item, granted):
+    fields(item, "Delivered Issued Tx")
+    issued = item["Delivered"] and granted
+    if type(item["Delivered"]) is not bool or item["Issued"] is not issued:
+        return "issuance"
+    return ""
+
+
+def local_refusal(view, prefix, request):
+    """Check the rights needed to submit a request, even one that would fail."""
+    if request["Tx"] in prefix.decisions:
+        return "duplicate-transaction"
+    op = request["Op"]
+    if op not in ("borrow", "permit", "start", "release"):
+        return ""
+
+    state = prefix.state
+    if not state["Grant"]:
+        return "no-delivery"
+    grant = parse(view["Media"]["History"][state["Grant"]])["Request"]["Tx"]
+    needed = [(grant, "no-delivery")]
+    if op in ("permit", "start") and state["Borrow"]:
+        needed.append((state["Borrow"], "borrow-undelivered"))
+    if op == "start" and state["Intent"]:
+        needed.append((state["Intent"], "permit-undelivered"))
+
+    for tx, missing in needed:
+        delivered = False
+        found = False
+        for item in view["Receipts"]:
+            if item["Tx"] != tx:
+                continue
+            if found:
+                return "foreign-or-repeated-receipt"
+            issue = receipt_issue(item, prefix.decisions[tx] == "granted")
+            if issue:
+                return issue
+            found, delivered = True, item["Delivered"]
+        if not delivered:
+            return missing
+    return ""
+
+
 def walk(view, prefix):
     media, bind = view["Media"], view["Enrollment"]
     anchor, history = media["Anchor"], media["History"]
@@ -267,14 +311,12 @@ def walk(view, prefix):
         except Invalid as exc:
             raise Invalid("history-record") from exc
         tx = h["Request"]["Tx"]
-        require(tx and tx not in prefix.decisions, "duplicate-transaction")
+        refusal = local_refusal(view, prefix, h["Request"])
+        # Repeated IDs precede link diagnostics. Rights apply only to a linked request.
+        require(refusal != "duplicate-transaction", refusal)
         require(h["Generation"]==i and h["Previous"]==prefix.head and h["Bind"]==bind,"history-link")
+        require(not refusal, refusal)
         raw, state, reason = proposal(bind,anchor[2*i-2],prefix,h["Request"],h["Veto"],h["Witness"])
-        delivered = {item["Tx"] for item in view["Receipts"] if item["Delivered"] and item["Tx"] in prefix.decisions}
-        if reason in ("permitted","dispatched"):
-            require(prefix.state["Borrow"] in delivered,"borrow-undelivered")
-        if reason=="dispatched":
-            require(prefix.state["Intent"] in delivered,"permit-undelivered")
         require(history[i]==raw[1],"decision")
         require(anchor[2*i-1:2*i+1]==[raw[0],raw[2]],"anchor-link")
         if reason=="released":
@@ -322,7 +364,8 @@ def inspect(view):
         tx = receipt["Tx"]
         if tx not in prefix.decisions or tx in seen:
             return prefix,"foreign-or-repeated-receipt"
-        if receipt["Issued"] != (receipt["Delivered"] and prefix.decisions[tx]=="granted"):
-            return prefix,"issuance"
+        issue = receipt_issue(receipt, prefix.decisions[tx]=="granted")
+        if issue:
+            return prefix, issue
         seen.add(tx)
     return prefix,""

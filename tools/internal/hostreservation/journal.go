@@ -61,6 +61,10 @@ type receipt struct {
 	Tx                string
 }
 
+func (r receipt) validIssuance(grant bool) bool {
+	return r.Issued == (r.Delivered && grant)
+}
+
 type facts struct {
 	Access               string
 	Bind                 binding
@@ -141,13 +145,10 @@ func replay(v view) (prefix, string) {
 		if h.Generation != int64(i) || h.Previous != p.Head || h.Bind != b {
 			return p, "history-link"
 		}
+		if why := v.deliveryRefusal(p.State, h.Request.Op); why != "" {
+			return p, why
+		}
 		prepare, raw, commit, next, reason := p.records(b, m.Anchor[2*i-2], h.Request, h.Veto, h.Witness)
-		if (reason == "permitted" || reason == "dispatched") && !v.received(p.State.Borrow) {
-			return p, "borrow-undelivered"
-		}
-		if reason == "dispatched" && !v.received(p.State.Intent) {
-			return p, "permit-undelivered"
-		}
 		if raw != m.History[i] {
 			return p, "decision"
 		}
@@ -217,7 +218,7 @@ func (v view) inspect() (prefix, string) {
 		if !ok || seen[r.Tx] {
 			return p, "foreign-or-repeated-receipt"
 		}
-		if r.Issued != (r.Delivered && reason == "granted") {
+		if !r.validIssuance(reason == "granted") {
 			return p, "issuance"
 		}
 		seen[r.Tx] = true
@@ -275,20 +276,56 @@ func contains(m image, tx string) bool {
 	return false
 }
 
-func (v view) received(tx string) bool {
-	return slices.ContainsFunc(v.Receipts, func(r receipt) bool { return r.Tx == tx && r.Delivered })
-}
-
-func (v view) delivered(tx string) bool {
-	return slices.ContainsFunc(v.Receipts, func(r receipt) bool { return r.Tx == tx && r.Delivered && r.Issued })
-}
-
-func (v view) liveGrant(s state) bool {
-	if s.Grant <= 0 || s.Grant >= int64(len(v.Media.History)) {
-		return false
+// The writer checks these prerequisites before state.apply, even if the
+// request would be denied. A history entry proves commitment only.
+func (v view) deliveryRefusal(s state, op string) string {
+	switch op {
+	case "borrow", "permit", "start", "release":
+	default:
+		return ""
 	}
-	h, ok := decode[decision](v.Media.History[s.Grant])
-	return ok && v.delivered(h.Request.Tx)
+
+	if s.Grant <= 0 || s.Grant >= int64(len(v.Media.History)) {
+		return "no-delivery"
+	}
+	grant, ok := decode[decision](v.Media.History[s.Grant])
+	if !ok || grant.Reason != "granted" {
+		return "no-delivery"
+	}
+	if why := v.checkDelivery(grant.Request.Tx, true, "no-delivery"); why != "" {
+		return why
+	}
+
+	if (op == "permit" || op == "start") && s.Borrow != "" {
+		if why := v.checkDelivery(s.Borrow, false, "borrow-undelivered"); why != "" {
+			return why
+		}
+	}
+	if op == "start" && s.Intent != "" {
+		return v.checkDelivery(s.Intent, false, "permit-undelivered")
+	}
+	return ""
+}
+
+func (v view) checkDelivery(tx string, grant bool, missing string) string {
+	found := false
+	delivered := false
+	for _, r := range v.Receipts {
+		if r.Tx != tx {
+			continue
+		}
+		if found {
+			return "foreign-or-repeated-receipt"
+		}
+		if !r.validIssuance(grant) {
+			return "issuance"
+		}
+		found, delivered = true, r.Delivered
+	}
+	if !delivered {
+		return missing
+	}
+	return ""
 }
 
 func closeProof(p prefix, basis closeBasis) string {

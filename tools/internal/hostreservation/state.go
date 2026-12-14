@@ -168,6 +168,8 @@ func (s state) apply(r request, generation int64, veto bool) (state, string) {
 		if index != 0 {
 			return s, "fifo"
 		}
+		// Deadline and Budget are structurally validated continuation fields.
+		// Only the bound wait authorizes time, including after dequeue.
 		w := s.Queue[0]
 		if r.Proof != hash(w.Original) || r.Root != w.Original.Root || r.Purpose != w.Original.Purpose || r.Plan != w.Original.Plan || r.Producer != w.Original.Producer {
 			return s, "queue-binding"

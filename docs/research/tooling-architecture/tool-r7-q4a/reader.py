@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from model import Invalid, canonical, digest, inspect, parse, proposal, require, same, sha, validate_request
+from model import Invalid, canonical, digest, inspect, local_refusal, parse, proposal, require, same, sha, validate_request
 
 STAGES = "before empty partial written syncing synced closing closed publishing visible directory durable checked".split()
 BARRIERS = "P-file P-directory H-file H-directory C-file C-directory reopen".split()
@@ -40,12 +40,15 @@ def transition(v, req, cut, expected=None):
     m = v["Media"]
     entry = dict(Ack="", Actions=[], Delivered=False, Issued=False, Read="", Reason="",
                  Request=req, Snapshot=sha(v), Witness="")
+    refusal = local_refusal(v, p, req)
+    if refusal:
+        require(expected in (None, refusal), "plan-disposition/"+req["Tx"]+"/"+refusal)
+        entry["Reason"] = refusal
+        return entry
+
     records, _, outcome = proposal(v["Enrollment"],m["Anchor"][-1],p,req,v["External"]["Veto"],"")
     if expected:
         require(outcome==expected, "plan-disposition/"+req["Tx"]+"/"+outcome+"/"+expected)
-    if outcome in ("borrowed","permitted","dispatched","released"):
-        grant = parse(m["History"][p.state["Grant"]])["Request"]["Tx"]
-        require(any(x["Tx"]==grant and x["Issued"] for x in v["Receipts"]),"undelivered-grant")
     if outcome=="released":
         witness = p.witness(v)
         require(witness,"close-not-proven")
@@ -224,20 +227,10 @@ def check(trial, trace, expected):
     same(trace["Gap"],gap,"unlocked-interleaving")
     for req,attempt,refusal in zip(trial["Follow"],trace["Follow"],expected["Follow"],strict=True):
         require(classification=="C","continuation-without-commit")
-        delivered={r["Tx"] for r in view["Receipts"] if r["Delivered"]}
-        if req["Tx"] in prefix.decisions:
-            denial="duplicate-transaction"
-        elif not state["Grant"] or parse(view["Media"]["History"][state["Grant"]])["Request"]["Tx"] not in delivered:
-            denial="no-delivery"
-        elif req["Op"] in ("permit","start") and state["Borrow"] not in delivered:
-            denial="borrow-undelivered"
-        elif req["Op"]=="start" and state["Intent"] not in delivered:
-            denial="permit-undelivered"
-        else:
-            raise Invalid("unexplained-local-refusal")
-        require(denial==refusal,"follow-up-invariant")
-        same(attempt,dict(Ack="",Actions=[],Delivered=False,Issued=False,Read="",Reason=denial,
-                          Request=req,Snapshot=sha(view),Witness=""),"follow-up-decision")
+        predicted = transition(end, req, CLEAN, refusal)
+        require(not predicted["Actions"] and predicted["Reason"] == refusal, "follow-up-invariant")
+        same(predicted, attempt, "follow-up-decision")
+        same(end, view, "follow-up-mutation")
     if classification=="U":
         action=dict(Ack="",Actions=[],Delivered=False,Issued=False,Read="",Reason=reason,
                     Request=trial["Probe"],Snapshot="",Witness="")

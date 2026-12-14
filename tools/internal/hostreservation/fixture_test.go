@@ -284,7 +284,12 @@ func exercise(t trial, reader func(string) verification) (trace, verdict) {
 	}
 	tr.Recovery = m.recover(t.Target, failure, gap)
 	for _, r := range t.Follow {
-		tr.Follow = append(tr.Follow, m.decide(r, interruption{}))
+		before, durable := capture(&m), hash(m.store.durable)
+		a := m.decide(r, interruption{})
+		if len(a.Actions) != 0 || a.Delivered || a.Issued || hash(capture(&m)) != hash(before) || hash(m.store.durable) != durable {
+			panic("local follow-up advanced the reservation")
+		}
+		tr.Follow = append(tr.Follow, a)
 	}
 	tr.Probe = m.decide(t.Probe, interruption{})
 	tr.End = capture(&m)
