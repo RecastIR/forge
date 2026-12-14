@@ -156,6 +156,8 @@ def scenarios():
                    probe="granted" if reason=="untouched" else reason)
     yield case(24,"no-proof",G2+[step("release","unsettled",Proof="")])
     yield case(24,"unavailable-witness",G3,cut=dict(EMPTY,Part="witness",Cut="missing"),result=("N","untouched"))
+    yield case(24,"two-releases",G3+[step("acquire","granted","B"),step("stop","closed","B",Grant=6),
+               step("release","released","B",Grant=6)],probe="granted")
     yield case(24,"missing-close",G3,settlement=False,result=("U","close-witness"),probe="close-witness")
     for fault in ["",*BARRIERS,"replay","gap"]:
         reason = {"":"released","replay":"replay-unavailable","gap":"stale-snapshot"}.get(fault,"barrier-"+fault)
@@ -180,7 +182,7 @@ def matrix():
         proof, replay, veto, settlement = flags
         untaken = part=="P" and outcome=="prior"
         committed = part=="C" and outcome=="new"
-        failure = "P-file" if not proof else "replay" if not replay else ""
+        failure = "P-file" if not proof else ""
         if outcome=="debris":
             result="U","debris"
         elif not (untaken or committed):
