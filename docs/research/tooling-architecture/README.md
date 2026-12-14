@@ -1,5 +1,7 @@
 # TOOL.0 · Repository tooling architecture
 
+**[TOOL.R7-Q4a · Synthetic host reservation and independent replay](tool-r7-q4a/README.md)** implements the private offline experiment for review. The accepted architecture and production responsibilities remain unchanged.
+
 **December 14, 2026 · [TOOL.R7-Q3.0a · Operational clearance accepted](tool-r7-q3-0a-acceptance/README.md).** The maintainer accepted the independent [Phase B](tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six temporary retirement records. Each heavy-work allocation requires separate authorization.
 
 The [original Q3.0 investigation](tool-r7-q3-0/README.md) remains the historical record. Settlement is **UNCONFIRMED**. Keep both quarantines intact and excluded. The [roadmap](roadmap.md#native-qualification-prerequisites) and [prerequisite matrix](tool-r7/transition.md#native-qualification-amendment) retain TOOL responsibility for native qualification infrastructure.

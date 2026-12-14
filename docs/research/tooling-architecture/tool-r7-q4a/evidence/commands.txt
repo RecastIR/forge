@@ -1,0 +1,8 @@
+ok  	github.com/RecastIR/forge/tools/internal/hostreservation	6.867s
+ok  	github.com/RecastIR/forge/tools/internal/hostreservation	1.030s
+{"Compared":61,"Failures":[]}
+{"Additional":241,"Cases":2737,"Controls":{"1":39,"2":20,"3":51,"13":3,"16":12,"17":2,"18":3,"19":4,"20":2,"21":2,"22":2,"23":1280,"24":1286,"25":2,"26":7,"27":2,"28":4,"29":12,"30":4},"Paper":2496,"Totals":{"C":155,"N":98,"U":2484,"eligible-paper":27}}
+ok  	github.com/RecastIR/forge/tools/internal/hostreservation	6.514s
+{"Additional":241,"Cases":2737,"Controls":{"1":39,"2":20,"3":51,"13":3,"16":12,"17":2,"18":3,"19":4,"20":2,"21":2,"22":2,"23":1280,"24":1286,"25":2,"26":7,"27":2,"28":4,"29":12,"30":4},"Paper":2496,"Totals":{"C":155,"N":98,"U":2484,"eligible-paper":27}}
+{"Additional":241,"Cases":2737,"Controls":{"1":39,"2":20,"3":51,"13":3,"16":12,"17":2,"18":3,"19":4,"20":2,"21":2,"22":2,"23":1280,"24":1286,"25":2,"26":7,"27":2,"28":4,"29":12,"30":4},"Paper":2496,"Totals":{"C":155,"N":98,"U":2484,"eligible-paper":27}}
+{"barrier":"reconstruction-or-barrier","bool-counter":"counter","double-issue":"publication-or-delivery/t5","duplicate-grant-receipt":"foreign-or-repeated-receipt","extra":"file-set","forged-disposition":"decision","implicit":"fields","missing":"file-set","missing-sync":"publication-or-delivery/t3","parse-11":"duplicate-key","parse-12":"noncanonical","parse-13":"counter","parse-14":"counter","parse-15":"counter","parse-16":"non-ascii","parse-17":"noncanonical","post-release-revival":"post-probe-state","resealed-bool-version":"trace-identity","resealed-foreign":"trace-identity","served-duplicate-receipt":"foreign-or-repeated-receipt","silent-skip":"publication-or-delivery/t6","size-digest":"artifact-binding","unknown":"fields","version":"version"}
