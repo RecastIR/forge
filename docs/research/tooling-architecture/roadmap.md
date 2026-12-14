@@ -65,6 +65,7 @@ portable controls that consume no held capacity.
 | Order | Responsibility | Required evidence before advancement |
 | --- | --- | --- |
 | [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) | Interrupted allocation settlement and host clearance | Review historical, recovery, environmental and admission decisions separately. Keep operational closure pending until clearance is accepted. |
+| [TOOL.R7-Q3.0a](tool-r7-q3-0a/README.md) | Controlled recovery and operational clearance | Phase A custody verified. Restart on hold for active work. Require renewed readiness, manual restart, independent verification and clearance acceptance before considering separate authorization. |
 | TOOL.R7-Q3 | Native suite process ownership and interruption safety | Map console, executable, stack and image lifetimes across interruption. Reserve before dispatch, latch failure, retain partial streams, prove direct consumption and family retirement, then release or quarantine. |
 | TOOL.R7-Q4 | Shared host-resource reservation and admission | Coordinate owner claims across jobs, builds and worktrees. Exclude conflicting or ambiguous operations through settlement. Preserve all existing owner restrictions. |
 | TOOL.R7-Q5 | Cumulative budgets and complete independent receipt reconciliation | Charge setup through cleanup and publication once per original suite. Preserve order and require one complete disjoint set of independently expected methods, subtests, commands, products, streams and effects. Reject missing, repeated, skipped, stale, truncated or unsettled work. |

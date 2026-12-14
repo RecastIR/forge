@@ -1,5 +1,7 @@
 # TOOL.0 · Repository tooling architecture
 
+**[TOOL.R7-Q3.0a · Phase A](tool-r7-q3-0a/README.md) — Restart on hold.** Evidence copies verified. Owner coordination remains open. No heavy work is admitted.
+
 **December 13, 2026 · [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) recommends recovery.** Heavy Forge work on the affected host remains on hold. The [revised roadmap](roadmap.md#native-qualification-prerequisites) and [prerequisite matrix](tool-r7/transition.md#native-qualification-amendment) record TOOL responsibility for native qualification infrastructure. Earlier entries below describe their publication baselines.
 
 The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acceptance) at [`be3c2a7`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) for the tracked, opt-in Make-to-Go integration and quarantine of managed builds within trusted jobs. Python retains production authority. [Independent prerequisites](tool-r7/transition.md#independent-prerequisite-matrix) remain open.
