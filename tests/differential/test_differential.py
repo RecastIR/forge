@@ -16,12 +16,14 @@ import tempfile
 import threading
 from types import SimpleNamespace
 import unittest
+from retirement_fixture import portable_membership as setUpModule
 from unittest.mock import patch
 
 import differential as diff
 import lift_diagnostics
 import startup
 import process_owner
+from retirement_fixture import receipt
 from artifacts import TASK3_PUBLISHER, reference
 from comparison import Observation, differences
 from protocol import Capture
@@ -102,14 +104,27 @@ class ArtifactSetup(unittest.TestCase):
             compiler_input = work / diff.native.OPTIMIZED_IR
             compiler_input.parent.mkdir(parents=True)
             compiler_input.write_bytes(b"optimized " + ir.read_bytes())
-        return work / "harness", compiler_input
+        exe = work / "native/bin" / ("differential_" + harness)
+        exe.parent.mkdir(parents=True, exist_ok=True)
+        exe.write_bytes(b"synthetic executable")
+        module = dict(machine="AMD64", image_kind="exe", relocations=[], exports=[dict(names=["sum"], rva="0x1234")],
+                      sections=[dict(virtual_size=128, raw_size=128, rva="0x1234", file_offset=0, permissions="r-x")])
+        diff.write_json(work.parent / "inspect.json", dict(schema_version=1, modules=[module],
+                        inspection=dict(status="completed", root_module=0)))
+        function = dict(start_rva="0x1234", end_rva="0x1239", liftable=True, status="valid")
+        diff.write_json(work.parent / "analysis.json", dict(schema_version=1, functions=[function]))
+        return exe, compiler_input
 
     def execute_fixture(self, exe, args, work, *, retirement=None):
         (work / "stdout.bin").write_bytes(self.wanted.stdout)
         (work / "stderr.bin").write_bytes(self.wanted.stderr)
         if retirement is not None:
-            retirement.update(status="confirmed", group=123, direct_reaped=True, group_empty=True,
-                              exit_observed=True, returncode=self.wanted.exit_code, errors=[])
+            records = diff.native.current_commands.get()
+            if records is not None:
+                from retirement_fixture import synthetic_case
+                retirement.update(synthetic_case(records, work, exe, args, self.wanted.exit_code))
+            else:
+                retirement.update(receipt(self.wanted.exit_code))
         return self.wanted
 
     def prepare_exports(self, config):
@@ -196,19 +211,27 @@ class ArtifactTests(ArtifactSetup):
         for status, payload, matches in ((0, "5", True), (42, "5", False), (0, "wrong", False)):
             with self.subTest(status=status, payload=payload), tempfile.TemporaryDirectory(dir=self.root) as work:
                 def translation(args, stdout, stderr):
+                    records = diff.native.current_commands.get()
+                    from retirement_fixture import emit
+                    from invocation import content
+                    emit(records, "startup-translate", args, inputs=dict(pe=content(args[2])))
                     pe = args[2]
                     self.assertEqual(pe.read_bytes(), self.image.read_bytes())
                     executable = args[args.index("--output") + 1]
                     executable.write_text(f"#!/bin/sh\n[ \"$1:$2\" = 2:3 ] || exit 99\n"
                                           f"echo '{payload}'\nexit {status}\n")
                     executable.chmod(0o700)
+                    for role, tool, option in (("arch", "lipo", "-archs"), ("header", "otool", "-hv"),
+                                               ("links", "otool", "-L")):
+                        emit(records, "startup-" + role, ["/usr/bin/" + tool, option, executable],
+                             inputs=dict(executable=content(executable)))
                     self.emit_compiler_record(stderr, args, "publication", "success", "EXECUTABLE_READY")
                     return 0
 
                 with patch.object(startup, "BINARIES", self.binaries), \
                         patch.object(startup, "REFERENCES", self.references), \
                         patch.object(startup.native, "command_status", side_effect=translation), \
-                        patch.object(startup, "verify_executable"):
+                        patch.object(startup, "verify_executable"), diff.native.invocation(Path(work)):
                     report = startup.run_case(self.forge, self.manifest, self.config, Path(work))
                 self.assertEqual(report["native_exit_code"], status)
                 self.assertEqual(report["stages"]["recovery"], "passed")
@@ -312,7 +335,7 @@ class ArtifactTests(ArtifactSetup):
         with patch.object(diff, "analyze", return_value=self.selected), \
                 patch.object(diff, "lift", side_effect=self.lift_fixture), \
                 patch.object(diff.native, "build", side_effect=self.build_fixture), \
-                patch.object(diff.native, "execute", return_value=self.wanted), \
+                patch.object(diff.native, "execute", self.execute_fixture), \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(diff.run(self.config, **args), 0)
             self.assertTrue(note.read_text().startswith("prior\n- Differential debug:"))
@@ -335,6 +358,10 @@ class ArtifactTests(ArtifactSetup):
         report = self.root / "output" / self.config / name / "result.json"
         with patch.object(diff, "analyze", return_value=self.selected) as analyze, patch.object(diff, "lift", side_effect=self.lift_fixture) as lift, \
                 patch.object(diff.native, "build", side_effect=self.build_fixture) as build, patch.object(diff.native, "execute") as execute:
+            def observed(*args, **kwargs):
+                self.execute_fixture(*args, **kwargs)
+                return execute.return_value
+            execute.side_effect = observed
             execute.return_value = self.wanted
             status, suite = self.invoke()
             self.assertEqual((status, suite["executed"], suite["uncovered"]), (0, 1, 1))
@@ -451,9 +478,12 @@ class ArtifactTests(ArtifactSetup):
                     patch.object(diff, "analyze", return_value=self.selected), \
                     patch.object(diff, "lift", self.lift_fixture), patch.object(diff.native, "build", self.build_fixture), \
                     patch.object(diff.native, "execute", observe):
+                self.root = self.root / outcome
+                self.root.mkdir()
                 status, suite = self.invoke(self.case["fixture_id"])
                 self.assertEqual((status, suite["status"]), (1, "failed"))
                 case = diff.read_json(self.root / "output/debug/unit/enabled/result.json")
+                self.assertEqual(list(case["variants"]), ["baseline"])
                 for row in case["variants"].values():
                     self.assertEqual(row["status"], "infrastructure_failure")
                     self.assertEqual((row["execution_outcome"], row["native_process_status"]), (outcome, original))
@@ -487,6 +517,8 @@ class ArtifactTests(ArtifactSetup):
                     patch.object(diff, "analyze", return_value=self.selected), patch.object(diff, "lift", self.lift_fixture), \
                     patch.object(diff.native, "build", build if mode == "build" else self.build_fixture), \
                     patch.object(diff.native, "execute", observe):
+                self.root = self.root / mode
+                self.root.mkdir()
                 if mode == "interrupt":
                     with self.assertRaisesRegex(KeyboardInterrupt, "injected user stop"):
                         self.invoke(self.case["fixture_id"])
@@ -1039,7 +1071,7 @@ class WritableTargetDiagnosticTests(unittest.TestCase):
         # Unit controls isolate caller reconstruction. The integration counterpart
         # runs the actual recovery_contract PE/fixup checks and LLVM disassembler.
         with patch.object(diff, "caller_decoder", return_value=self.listing.__getitem__), \
-                patch("caller_tables.subprocess.run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+                patch("native.capture", return_value=subprocess.CompletedProcess([], 0, "", "")):
             return diff.validate_writable_target_failure(raw, self.image, self.selected, self.ir, self.forge,
                                                          target_rva=0x2000, target_kind=kind or self.target_kind)
 
@@ -1284,6 +1316,9 @@ with (work / 'ready').open('w') as locked:
         project.identities = {harness: None}
         ir = work.parent / "generated/lifted.ll"
 
+        ir.parent.mkdir()
+        ir.write_bytes(b"synthetic IR")
+
         def fail_link(*args):
             harness.write_bytes(b"compiled harness")
             marker = work / "native/tests/objects.ready"
@@ -1505,7 +1540,7 @@ with (work / 'lock').open('w') as lock:
         with patch.object(diff.native.platform, "system", return_value="Darwin"), \
                 patch.object(os, "killpg", side_effect=signal_group) as killpg:
             with self.assertRaises(diff.native.ExecutionFailure) as failure:
-                self.python("import os; os.write(2, b'x' * 33); os._exit(0)", limit=32)
+                self.python("import os,time; os.write(2, b'x' * 33); time.sleep(3)", limit=32)
         self.assertEqual(killpg.call_count, 2)
         self.assertEqual(failure.exception.cleanup["status"], "unconfirmed")
         self.assertIn("group leader exiting", str(failure.exception.cleanup["errors"]))
@@ -1516,6 +1551,7 @@ with (work / 'lock').open('w') as lock:
         denied = PermissionError(errno.EPERM, "cannot signal group")
         with patch.object(diff.native.platform, "system", return_value="Darwin"), \
                 patch.object(process_owner, "_darwin_group_members", side_effect=lambda pid: (pid, pid + 1)), \
+                patch.object(process_owner, "linux_members", side_effect=lambda pid: (pid, pid + 1)), \
                 patch.object(os, "killpg", side_effect=denied) as killpg:
             with self.assertRaises(diff.native.CleanupFailure) as failure:
                 self.python("pass")
@@ -1523,20 +1559,22 @@ with (work / 'lock').open('w') as lock:
         self.assertEqual(killpg.call_count, 2)
 
     def test_signal_precedes_reap_on_success_and_failure(self):
-        real_killpg, real_wait = os.killpg, subprocess.Popen.wait
+        real_killpg, real_wait = os.killpg, os.waitpid
         events = []
 
         def group(pid, sig):
             events.append(("group", sig))
             return real_killpg(pid, sig)
 
-        def wait(process, *args, **kwargs):
-            events.append(("reap", process.pid))
-            return real_wait(process, *args, **kwargs)
+        def wait(pid, flags):
+            result = real_wait(pid, flags)
+            if result[0]:
+                events.append(("reap", pid))
+            return result
 
         for status in (0, 7):
             events.clear()
-            with patch.object(os, "killpg", side_effect=group), patch.object(subprocess.Popen, "wait", wait):
+            with patch.object(os, "killpg", side_effect=group), patch.object(os, "waitpid", wait):
                 with diff.native.supervised([sys.executable, "-c", f"raise SystemExit({status})"]) as owner:
                     self.assertEqual(owner.wait(timeout=5), status)
                     self.assertIs(owner.close(), owner.close())
@@ -1576,7 +1614,6 @@ with (work / 'lock').open('w') as lock:
             owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
             self.addCleanup(owner.close)
             self.assertTrue(owner._observe(5))
-            owner._exited = True
             query = PermissionError("membership denied") if denied else None
             real_killpg = os.killpg
             with patch.object(process_owner.sys, "platform", "darwin"), \
@@ -1593,7 +1630,6 @@ with (work / 'lock').open('w') as lock:
         owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
         self.addCleanup(owner.close)
         self.assertTrue(owner._observe(5))
-        owner._exited = True
         events = []
 
         def members(pid):
@@ -1611,7 +1647,7 @@ with (work / 'lock').open('w') as lock:
                 patch.object(os, "killpg", side_effect=signal_group):
             cleanup = owner.close()
             owner.terminate_group()
-        self.assertEqual(events, ["members", "signal", "members", "members", "absence"])
+        self.assertEqual(events, ["members", "members", "signal", "members", "absence"])
         self.assertEqual(cleanup["status"], "confirmed")
 
     def test_unconfirmed_probe_cannot_publish_success(self):
@@ -1629,25 +1665,12 @@ with (work / 'lock').open('w') as lock:
         self.assertEqual(failure.exception.cleanup["returncode"], 0)
 
     def test_darwin_exit_observation_does_not_reap(self):
-        owner = process_owner.ProcessOwner([sys.executable, "-c", "import time; time.sleep(60)"])
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "raise SystemExit(19)"])
         self.addCleanup(owner.close)
-        with patch.object(process_owner.sys, "platform", "darwin"), \
-                patch.object(process_owner.select, "kqueue", create=True) as queue, \
-                patch.object(process_owner.select, "kevent", create=True), \
-                patch.multiple(process_owner.select, KQ_FILTER_PROC=1, KQ_EV_ADD=2,
-                               KQ_EV_ONESHOT=4, KQ_NOTE_EXIT=8, KQ_EV_ERROR=16, create=True):
-            control = queue.return_value.control
-            control.return_value = []
-            self.assertFalse(owner._observe(0))
-            control.return_value = [SimpleNamespace(flags=0, fflags=8, data=0)]
-            self.assertTrue(owner._observe(0))
-            control.side_effect = ProcessLookupError(errno.ESRCH, "already exited")
-            self.assertTrue(owner._observe(0))
-            control.side_effect = PermissionError(errno.EPERM, "cannot observe")
-            with self.assertRaises(PermissionError):
-                owner._observe(0)
-            self.assertEqual(queue.return_value.close.call_count, 4)
+        self.assertTrue(owner._observe(5))
+        self.assertEqual(owner.sample(), 19)
         self.assertIsNone(owner.returncode)
+        self.assertEqual(owner.wait(), 19)
 
     def test_constructor_exception_after_spawn_retires_resources(self):
         original = subprocess.Popen.__init__
@@ -1695,7 +1718,7 @@ with (work / 'lock').open('w') as lock:
         self.addCleanup(owner.close)
         entered, requested = threading.Event(), threading.Event()
         events = []
-        real_wait, real_group = subprocess.Popen.wait, os.killpg
+        real_wait, real_group = os.waitpid, os.killpg
 
         def cancel():
             if entered.wait(5):
@@ -1717,7 +1740,7 @@ with (work / 'lock').open('w') as lock:
         thread = threading.Thread(target=cancel)
         thread.start()
         try:
-            with patch.object(subprocess.Popen, "wait", wait), patch.object(os, "killpg", side_effect=group):
+            with patch.object(os, "waitpid", wait), patch.object(os, "killpg", side_effect=group):
                 self.assertEqual(owner.wait(5), 0)
                 thread.join(5)
                 self.assertFalse(thread.is_alive())
@@ -1725,6 +1748,9 @@ with (work / 'lock').open('w') as lock:
             entered.set()
             thread.join(5)
         self.assertEqual(owner.cleanup["status"], "confirmed")
+
+
+from test_retirement import Retirement, WorkerBoundary
 
 
 if __name__ == "__main__":

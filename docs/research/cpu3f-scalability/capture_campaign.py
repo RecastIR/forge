@@ -23,6 +23,8 @@ sys.path[:0] = [str(ROOT / "tests/differential"), str(ROOT / "tests/integration"
                str(ROOT / "docs/research/cpu3d-sequences"), str(ROOT / "docs/research")]
 import campaign
 import campaign_execution as execution
+import native
+from invocation import producer
 import campaign_evidence
 import inspect_ir
 from evidence_revisions import History
@@ -87,16 +89,18 @@ class CampaignCommands(Recorder):
 
 class CampaignExperiment(inspect_ir.Experiment):
     def __init__(self, args):
-        super().__init__(args.output.resolve(), args.llvm_bin.resolve(), args.lift_probe.resolve(),
+        super().initialize(args.output.resolve(), args.llvm_bin.resolve(), args.lift_probe.resolve(),
                          args.producer_build_record.resolve())
         self.args = args
         self.definitions_by_tag = {}
-        self.report.update(schema="forge.cpu3f-experiment.v3", definitions=[], failures=[],
+        self.report.update(schema="forge.cpu3f-experiment.v5", definitions=[], failures=[],
                            stage_receipts=[], preparations={}, tools={}, images={},
                            generation={"tier": args.tier, "count": args.count, "seed": args.seed, "mode": args.mode},
                            capture_directory=str(self.output),
                            production_target="Windows x64 -> macOS ARM64",
                            qualification_effect="none: generated domains require explicit observation reassessment")
+        self.report["producer"] = producer("campaign", self.output, revision=self.report["source_revision"],
+                                           generation=self.report["generation"])
         self.recorder = CampaignCommands(self.report, self.output)
         self.images = {}
         self.reference_codes = {}
@@ -361,7 +365,8 @@ class CampaignExperiment(inspect_ir.Experiment):
                 self.artifact(bridge)
                 self.run("link-reference/" + case["name"], "reference_compilation", ["g++", harness, obj, bridge, "-o", executable])
                 self.preparation(key, planned)
-                result = execution.observe_batches(definition, executable)
+                result = execution.observe_batches(definition, executable, plan=self.report["producer"],
+                                                   configuration="native-linux-x64")
                 result["executable"] = self.report["artifacts"][executable.name]
                 result["object"] = self.report["artifacts"][obj.name]
                 result["bridge"] = self.report["artifacts"][bridge.name]
@@ -382,7 +387,8 @@ class CampaignExperiment(inspect_ir.Experiment):
                  [self.llvm / "clang++", self.output / "harness.o", obj, "-o", executable])
         definition = self.definitions_by_tag[label.rsplit(".", 1)[0]]
         campaign.require(inputs == definition["inputs"] and expected == definition["expected"], "variant input binding differs")
-        result = execution.observe_batches(definition, executable)
+        result = execution.observe_batches(definition, executable, plan=self.report["producer"],
+                                           configuration="forge-linux-" + label.rsplit(".", 1)[1].lower())
         result.update(status="matches" if result["summary"]["status"] == "complete" else result["summary"]["status"],
                       object=self.report["artifacts"][obj.name], executable=self.report["artifacts"][executable.name])
         self.cost("native_execution", sum(row["elapsed_seconds"] for row in result["batches"]))
@@ -529,7 +535,12 @@ def main():
     args = parser.parse_args()
     args.count = campaign.TIERS[args.tier] if args.count is None else args.count
     campaign.require(1 <= args.count <= campaign.MAX_INPUTS, "input budget must be 1..16384 per specimen")
-    experiment = CampaignExperiment(args)
+    with native.invocation(args.output, fresh=True):
+        experiment = CampaignExperiment(args)
+        return run_experiment(experiment)
+
+
+def run_experiment(experiment):
     try:
         campaign.require((platform.system(), platform.machine()) == ("Linux", "x86_64"),
                          "this existing supplemental producer requires Linux x64")
@@ -561,7 +572,10 @@ def main():
     except (OSError, ValueError, AssertionError, subprocess.SubprocessError) as error:
         experiment.report.update(status="failed", failure=str(error))
     finally:
-        experiment.finish()
+        if native.unsettled():
+            (experiment.output / "retirement-failure.json").write_bytes(campaign.canonical(experiment.report))
+        else:
+            experiment.finish()
     print(json.dumps({"status": experiment.report["status"], "report": str(experiment.output / "report.json")}))
     return int(experiment.report["status"] != "supplemental-complete")
 

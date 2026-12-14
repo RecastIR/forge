@@ -42,6 +42,7 @@ stage() (
     start=$(date +%s)
     rc=0
     FORGE_CI_TIMING_SUMMARY="${GITHUB_STEP_SUMMARY:-}" "$@" || rc=$?
+    ordinary_build "${GITHUB_OUTPUT:-}" "${GITHUB_STEP_SUMMARY:-}" "${FORGE_CI_TIMING_FILE:-}" || exit 1
     if test -n "${GITHUB_OUTPUT:-}"; then
         outcome=success
         if test "$rc" != 0; then outcome=failure; fi
@@ -59,6 +60,7 @@ stage() (
 )
 
 run_differential_stage() {
+    ordinary_build "$BUILD_ROOT/differential" || return 1
     case "$1" in
         debug)
             generator=${FORGE_DIFF_DEBUG_GENERATOR:-Xcode}

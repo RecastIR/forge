@@ -263,32 +263,31 @@ The CMake graph owns compiler settings, SDK selection, target architecture, sani
 
 To add coverage, capture passing Debug and Release Wine references, identify the callable export and its declared signature, then add the contract to `cases.json`. Use the decimal-pairs harness when the invocation fits. Harnesses in `tests/support/` parse inputs and format observations. The linked Forge output performs the computation.
 
-The differential command owner retains the unreaped group leader through its
-last destructive signal, then reaps it and confirms group absence. Darwin
-observes exit with kqueue and uses the existing bounded kernel membership query
-for an exited leader; Linux controls use non-reaping waitid. Cancellation shares
-the owner's cleanup lock. A denied or occupied cleanup boundary cannot produce
-a successful observation; original command status and any primary timeout or
-execution error remain separate from cleanup failure. Direct-child reaping must
-be exclusive and SIGCHLD must have its default disposition. Descendants must
-remain in the owned process group; deliberate detachment is outside this
-boundary. [Correction, controls and qualification status](../../docs/research/compilation-validation/build0d/owner-correction.md)
+One differential owner observes status with non-consuming waitid, checks
+group membership with the leader reserved, seals signals, reaps once and
+requires a separate ESRCH. A stop requests cleanup from that same waiter.
+The one-second cleanup deadline includes cancellation, settlement and release.
+EPERM, missing visibility and a busy group at expiry withhold results even
+after exit zero. Default SIGCHLD, exclusive waiting and group-contained
+children are prerequisites. Native qualification targets Darwin ARM64.
+Linux membership controls require a dedicated fixture namespace.
 
-Case `result.json` version 2 records one `execution_outcome` per owned attempt.
-For a native failure, `native_process_status` is the signed original exit status
-or JSON null. A successful execution keeps the existing `native_exit_code`.
-The `cleanup` object records `status`, `group`, `direct_reaped`, `group_empty`,
-`errors`, the reap `returncode` and whether exit was observed before destructive
-cleanup (`exit_observed`). A launch that acquired no resource records
-`not_applicable`. Timeout and overflow can have a null original status and a
-negative reap status. A denied absence probe fails qualification even after an
-observed zero exit. Group IDs are specific to the invocation.
+Native suite v2, case v4, negative suite v3, startup v3 and CPU.3f experiment v5 record
+`forge-differential-retirement-v3` events under each command's cleanup.
+Acquisition binds the planned producer, operation, position, inputs, ordered
+arguments and working directory. Reuse points to the original configuration
+event. The reader reconstructs the command plan and derives the cleanup summary.
+Negative scratch and reusable projects live under the differential reservation.
+Both selected tests and mandatory recording take that claim before setup.
+A timeout or overflow can have a null original status and a negative reap
+status. Use the original revision and reader for historical generations.
+Their missing facts remain unknown. Windows and Wine receipts are unchanged.
 
-CPU.3f experiment v3 records the same retirement facts per batch and validates
-them when reconstructing the observed prefix and incomplete summary. A process
-interruption retains the partial batch result before propagating the stop. Use
-the original producer and source bindings to replay v1 differential cases and
-v1/v2 campaigns. Historical missing retirement facts remain unknown.
+A remaining `.ctest-unsettled` reserves the differential output tree. Preserve
+it and related scratch paths for investigation. Use a fresh isolated build
+root after review. Do not remove markers or upload quarantined products.
+Run `python3 -B tests/differential/test_retirement.py` for focused controls. Also run
+`test_quarantine.py` and `test_invocation.py` in this directory.
 [Compound-outcome investigation](../../docs/research/compilation-validation/build0d/compound-outcomes.md)
 
 Use `python3 -B tests/differential/test_differential.py` for the Wine-free comparator, validator, supervisor and runner tests. With the full local artifacts available, `python3 -B tests/differential/test_native_differential.py` lifts and runs the weighted case twice in fresh directories and compares the generated IR and process observations. It checks instrumented harness linking with Unix Makefiles and Xcode. In private IR copies, it changes a return value in only one variant, truncates the right operand of the signed comparison, injects invalid IR, replaces signed word extension with zero extension, changes the indexed stack load’s stride from four bytes to one, and renames the callable wrapper to exercise mismatch, compilation, and link failures. It also sends a private baseline IR copy into a nonterminating loop, checks the native deadline and the independently passing O2 execution, and tests a failed harness invocation and a mismatched PE. The image provenance test changes one table element in a private copy of the Release PE, lifts it, removes the file, and checks the independently compiled baseline and O2 observations against the corresponding change to the Wine result. The continuation boundary tests run the same linked fixture with two additional inputs. Mode 3 reads an unmapped address derived from the continuation and mode 4 tries to overwrite its instruction bytes. The Wine probe checks for `STATUS_ACCESS_VIOLATION`, and the native probe checks for an isolated `SIGTRAP` in both variants and configurations. Isolated setter and getter bodies test runtime failures with null, zero, retired and foreign contexts. Balanced guest frames of 8, 32 and 40 bytes distinguish insufficient shadow space, misalignment and a successful call. The negative reports live under `build/differential/negative-tests/`.
@@ -334,6 +333,15 @@ FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-release
 ./tools/test-forge.sh --differential-negative
 ./tools/test-forge.sh --differential
 ```
+
+The mandatory negative reader checks the required nested results and artifacts
+against its command plan, both before publication and after download. Retained
+native executables must match the variant result and the invocation that
+actually acquired retirement. Retained compiler inputs include deliberately
+modified variant IR alongside canonical and optimized IR. Expected compilation
+and link failures have no executable. Scratch-only probes keep invocation and
+retirement evidence after their products are discarded. Expected startup
+rejections and pre-execution rejections retain their result records.
 
 Debug uses Sanitize Forge. Ordinary hosted Debug uses the pinned Ninja
 generator and the admitted Xcode 26.6 compiler and SDK 26.5. It sets the

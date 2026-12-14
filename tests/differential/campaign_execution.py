@@ -10,18 +10,25 @@ from pathlib import Path
 import selectors
 import subprocess
 import sys
-import tempfile
 import time
 
 import campaign
 
 sys.path.insert(0, str(campaign.ROOT / "tests/differential/reference"))
 from memory_events import file_identity
-from native import CleanupFailure, confirmed_cleanup, supervised
+from native import CleanupFailure, confirmed_cleanup, supervised, temporary_file, unsettled
+from hashlib import sha256
+from invocation import Attempt, producer, scope
+from native import commands
+from retirement import expected, replay, validate_attempt
 from unicorn_reference import ReferenceCode, execute
 
 
-def execute_batch(executable, inputs, *, timeout=10, limit=65536):
+def batch_inputs(before, data, first):
+    return dict(executable=before, stdin=sha256(data).hexdigest(), first=first)
+
+
+def execute_batch(executable, inputs, *, timeout=10, limit=65536, first=0):
     campaign.require(0 < len(inputs) <= campaign.MAX_BATCH, "invalid execution batch size")
     campaign.require(type(timeout) in (int, float) and 0 < timeout <= 60, "invalid batch timeout")
     campaign.require(type(limit) is int and 1024 <= limit <= 65536, "invalid batch output budget")
@@ -35,9 +42,12 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
     error_type = None
     cleanup = {"status": "not_applicable"}
     before = after = None
+    records = []
+    attempt = None
     try:
         before = file_identity(Path(executable))
-        with tempfile.TemporaryFile() as source:
+        with scope(operation="batch", inputs=batch_inputs(before, data, first)), commands() as records, temporary_file() as source:
+            attempt = Attempt.plan([str(executable)], None, records)
             source.write(data)
             source.seek(0)
             with supervised([str(executable)], stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
@@ -51,7 +61,9 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
                         if remaining <= 0:
                             status = "timeout"
                             break
-                        for key, _ in selected.select(remaining):
+                        if process.requested is not None:
+                            raise KeyboardInterrupt("differential worker cancelled")
+                        for key, _ in selected.select(min(.02, remaining)):
                             chunk = os.read(key.fd, 8192)
                             if not chunk:
                                 selected.unregister(key.fd)
@@ -64,12 +76,15 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
                                 break
                         if status == "output-limit":
                             break
+                    if status != "running":
+                        process.close(status.replace("-", "_"))
                     if status == "running":
                         try:
                             exit_code = process.wait(timeout=max(0.001, deadline - time.monotonic()))
                             status = "signaled" if exit_code < 0 else "exited" if exit_code else "completed"
                         except subprocess.TimeoutExpired:
                             status = "timeout"
+                            process.close(status)
             cleanup = process.cleanup
     except (Exception, KeyboardInterrupt) as failure:
         cleanup = getattr(failure, "cleanup", None) or (process.cleanup if process else None) or cleanup
@@ -84,9 +99,19 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
     except OSError as failure:
         if error is None:
             error, error_type = str(failure), type(failure).__name__
+    if records:
+        invocation = records[0]["invocation"]
+        cleanup = records[0]["cleanup"]
+    else:
+        if not attempt:
+            with scope(operation="batch", inputs=batch_inputs(before, data, first)):
+                attempt = Attempt.plan([str(executable)], None, None)
+        invocation = attempt.entry(None)["invocation"]
+        if cleanup["status"] == "not_applicable":
+            cleanup.update(launch="not_started", attempt=attempt.identity)
     row = campaign.parse_batch(inputs, bytes(streams["stdout"]), bytes(streams["stderr"]), exit_code, status)
     row.update(stdin=data.decode(), elapsed_seconds=time.monotonic() - started,
-               executable=str(executable), executable_before=before, executable_after=after,
+               invocation=invocation, executable=str(executable), executable_before=before, executable_after=after,
                timeout_seconds=timeout, output_limit_bytes=limit, cleanup=cleanup)
     settle_batch(row)
     if before != after and after is not None:
@@ -107,6 +132,7 @@ def settle_batch(row):
         campaign.require(row["process_status"] in ("unavailable", "interrupted") and row["exit_code"] is None,
                          "owned batch lacks retirement evidence")
     else:
+        replay(cleanup)
         for key in ("direct_reaped", "group_empty", "exit_observed"):
             campaign.require(type(cleanup.get(key)) is bool, "missing batch retirement observation: " + key)
         campaign.require(isinstance(cleanup.get("errors"), list) and
@@ -129,7 +155,10 @@ def settle_batch(row):
         row.update(status="incomplete", attempted_input_count=None)
 
 
-def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
+def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH, plan=None, configuration="local"):
+    local = plan is None
+    plan = plan or producer("campaign", Path(executable).absolute().parent)
+    variant = configuration.removeprefix("forge-linux-")
     campaign.require(type(batch_size) is int and 1 <= batch_size <= campaign.MAX_BATCH, "invalid batch size")
     rows, batches = [], []
     stop = False
@@ -140,7 +169,8 @@ def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
             break
         pairs = inputs[first:first + batch_size]
         try:
-            batch = execute_batch(executable, pairs)
+            with scope(producer=plan, fixture=definition["identity"], config=configuration, variant=variant):
+                batch = execute_batch(executable, pairs, first=first)
         except KeyboardInterrupt as error:
             if not hasattr(error, "batch"):
                 raise
@@ -162,6 +192,10 @@ def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
     if any(row["status"] != "completed" for row in batches):
         summary["status"] = "failed" if summary["failures"] else "incomplete"
     result = {"rows": rows, "batches": batches, "summary": summary}
+    if local:
+        result.update(local_plan=plan, local_executable=str(executable))
+    if interruption is None and unsettled():
+        interruption = KeyboardInterrupt("unsettled batch retirement")
     if interruption is not None:
         interruption.batch_result = dict(result, campaign_identity=definition["identity"], executable=str(executable))
         raise interruption
@@ -201,7 +235,20 @@ def missing(definition, reason, *, preparation=None, status="unavailable"):
     return result
 
 
-def validate_batch_evidence(definition, result, *, require_cleanup=False):
+def validate_batch_invocation(batch, plan, identity, config, executable, registered):
+    from invocation import digest
+    facts = batch["invocation"]
+    campaign.require(plan["stage"] == "campaign" and facts["producer"] == digest(plan)
+                     and facts["test"] is None and type(facts["ordinal"]) is int and facts["ordinal"] == 0
+                     and batch["executable"] == str(executable), "batch producer or executable")
+    entry = dict(command="batch", invocation=facts, cleanup=batch["cleanup"])
+    validate_attempt(entry, diagnostic=True, registered=registered)
+    expected(entry, "batch", [executable], plan, identity, config, config.removeprefix("forge-linux-"),
+             inputs=batch_inputs(batch["executable_before"], batch["stdin"].encode(), batch["first_index"]))
+    campaign.require(facts["command"] == "batch", "batch operation")
+
+
+def validate_batch_evidence(definition, result, *, require_cleanup=False, plan=None, configuration="local", executable=None):
     """Bind retained streams, input ranges, per-input rows and summary."""
     inputs, expected_rows = definition["inputs"], []
     stopped = False
@@ -221,6 +268,8 @@ def validate_batch_evidence(definition, result, *, require_cleanup=False):
                                       batch["exit_code"], batch["process_status"])
         if require_cleanup or "cleanup" in batch:
             campaign.require("cleanup" in batch, "missing producer batch cleanup")
+            validate_batch_invocation(batch, plan or result["local_plan"], definition["identity"], configuration,
+                                      executable or result["local_executable"], plan is not None)
             parsed.update(cleanup=batch["cleanup"], executable_before=batch["executable_before"],
                           executable_after=batch["executable_after"])
             settle_batch(parsed)
@@ -282,7 +331,7 @@ def main():
     parser.add_argument("--batch", type=int, help="replay this retained interrupted batch; attribution remains unlocalized")
     args = parser.parse_args()
     failure = json.loads(args.failure.read_bytes())
-    campaign.require(failure.get("schema") == "forge.cpu3f-failure.v1", "unknown failure schema")
+    campaign.require(failure.get("schema") in ("forge.cpu3f-failure.v1", "forge.cpu3f-failure.v2"), "unknown failure schema")
     if args.batch is not None:
         campaign.require(not args.reduced and args.configuration != "unicorn", "batch replay requires its native configuration")
         batches = failure["interrupted_batches"]
@@ -290,6 +339,13 @@ def main():
         selected = batches[args.batch]
         campaign.require(selected["configuration"] == args.configuration, "batch configuration differs")
         pairs, expected = selected["ordered_inputs"], selected["expected"]
+        if failure["schema"] == "forge.cpu3f-failure.v2":
+            plan = failure["producer"]
+            executable = Path(plan["root"]) / failure["execution_artifacts"][args.configuration]["executable"]["path"]
+            validate_batch_invocation(selected["batch"], plan, failure["campaign_identity"], args.configuration,
+                                      executable, True)
+            campaign.require(selected["batch"]["stdin"] == "".join(f"{a:x} {b:x}\n" for a, b in pairs),
+                             "interrupted batch input")
     else:
         campaign.require(failure["input"] is not None, "unlocalized process failure requires --batch")
         if args.reduced:

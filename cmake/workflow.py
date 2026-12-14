@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from build_guard import reject_publication, reject_unowned
+from build_guard import reject_nested, reject_publication, reject_unowned
 from ctest_owner import CLAIM, Handoff, initialize, vacant
 
 
@@ -233,6 +233,7 @@ def provision(action, name, generator, configs, directory, identity):
     # Generate at the final path because Conan embeds paths in its scripts. On a
     # failed install restore the previous complete set, including all Xcode types.
     folder = directory / "conan"
+    reject_nested(folder)
     with tempfile.TemporaryDirectory(prefix=".conan-", dir=directory) as tmp:
         previous = Path(tmp) / "previous"
         if folder.exists():
@@ -254,6 +255,7 @@ def workflow(action, name, configs, directory, identity, descriptor, live):
     if name == "lint" and action in ("test", "fixtures"):
         raise ValueError("PRESET=lint checks the compilation database. Run make lint or select a test preset.")
     if action == "clean":
+        reject_nested(directory)
         if cache.exists():
             run("cmake", "--build", directory, "--config", config, "--target", "clean")
         return

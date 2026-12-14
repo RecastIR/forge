@@ -127,6 +127,9 @@ class Experiment:
         if output.exists():
             raise ValueError("output must be a fresh directory; retain previous results separately")
         output.mkdir(parents=True)
+        self.initialize(output, llvm, probe, producer_record)
+
+    def initialize(self, output, llvm, probe, producer_record):
         self.output, self.llvm, self.probe = output, llvm, probe
         self.producer_record = producer_record
         self.started = time.monotonic()

@@ -1,5 +1,6 @@
 """Exclude private CTest roots and unsettled configurations from ordinary callers."""
 from pathlib import Path
+import os
 import stat
 import sys
 
@@ -31,6 +32,22 @@ def reject_unowned(path):
                 raise ValueError(f"Managed or unsettled build ({marker}). Preserve it and use a fresh BUILD_ROOT.")
     except (OSError, RuntimeError) as error:
         raise ValueError(f"Cannot establish build ownership for {path}: {error}") from error
+
+
+def reject_nested(path):
+    """Check a tree before a recursive reset, clean, rename or publication."""
+    def failed(error):
+        raise ValueError(f"Cannot establish subtree ownership: {error}") from error
+
+    path = Path(path)
+    if path.is_symlink():
+        raise ValueError(f"Refusing symbolic link in owned output: {path}")
+    if not os.path.lexists(path):
+        return
+    for directory, folders, files in os.walk(path, onerror=failed, followlinks=False):
+        for name in MARKERS:
+            if name in folders or name in files:
+                raise ValueError(f"Managed or unsettled build ({Path(directory) / name}). Preserve it.")
 
 
 def reject_publication(path):

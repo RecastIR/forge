@@ -1,0 +1,131 @@
+// Compile alongside the accepted integration functions in a private directory.
+package main
+
+import (
+	"fmt"
+	"maps"
+	"os"
+	"slices"
+	"strings"
+)
+
+const base = "d2b5e9850d423aacb5df9c34719a29a76c9d3e6c"
+const publication = "d2b5e9850d423aacb5df9c34719a29a76c9d3e6c"
+const q1 = tooling + "tool-r7-q1a/evidence/"
+
+func members(t tree, label string, outside files) map[string]files {
+	app, guard, all := t.guard()
+	sets := t.closures(label, all)
+	maps.Copy(sets, scopes(t))
+	check(maps.Equal(t.pick(slices.Collect(maps.Keys(outside))...), outside), "outside guard drift")
+	sets["application"], sets["guard"], sets["reviewed"] = app, all, union(guard, outside)
+	return sets
+}
+
+func main() {
+	revision := os.Getenv("WORKER_REV")
+	check(strings.TrimSpace(string(git("rev-parse", "HEAD"))) == revision, "wrong producer")
+	check(strings.TrimSpace(string(git("rev-parse", "HEAD^^"))) == publication, "wrong parent")
+	a, b, main := load(base), load(revision), load(laterMain)
+	hydrate(a, b, main)
+	old := parse[ledger](git("show", base+":"+r7+"evidence/qualification.json"))
+	for _, t := range []tree{a, b, main} {
+		check(len(old.Protected) == 17 && maps.Equal(t.pick(slices.Collect(maps.Keys(old.Protected))...), old.Protected), "protected evidence")
+	}
+	before, after := members(a, "baseline", old.Outside), members(b, "corrected", old.Outside)
+	history := parse[map[string]files](run("gzip", "-dc", q1+"membership.json.gz"))
+	check(id(before) == id(history) && len(before) == len(after), "Q1a membership drift")
+	sets := object{}
+	for name, x := range before {
+		y := after[name]
+		check(y != nil, "missing %s", name)
+		row := summarize(x, y)
+		if name == "application" || name == "compilation-units" {
+			row["before_source"], row["after_source"] = sourceID(x), sourceID(y)
+		}
+		sets[name] = row
+	}
+	exe := object{}
+	for _, label := range []string{"baseline", "corrected"} {
+		r := parse[sealed](read(label + ".sealed.json"))
+		exe[label] = object{"launcher": r.Owner.SHA256, "worker": r.Worker.SHA256,
+			"bootstrap_standard": r.Bootstrap.StandardSHA, "worker_standard": r.Compilation.StandardSHA}
+	}
+	publish("bindings.json", object{"baseline": base, "corrected": revision, "sets": sets, "executables": exe,
+		"protected": old.Protected, "directories": directories(after["guard"])})
+	publish("membership.json", after)
+
+	ref := parse[struct {
+		Contracts map[string]struct {
+			Forms       []string
+			Prospective struct {
+				Hash string `json:"combined_sha256"`
+			}
+		}
+		Forms        string `json:"forms_sha256"`
+		Observations string `json:"observations_sha256"`
+	}](git("show", publication+":"+q1+"qualification.json"))
+	projections := parse[struct{ Forms, Observations []object }](run("python3.12", "-B", "-c",
+		"import json,sys; sys.path.insert(0,'tests/differential'); import qualification as q; "+
+			"data=json.load(open('"+catalog+"')); print(json.dumps(dict(forms=q.contract_projection(data),observations=q.observation_projection(data))))"))
+	check(id(projections.Forms) == ref.Forms && id(projections.Observations) == ref.Observations, "historical projection drift")
+	previous := parse[struct {
+		Shared files `json:"corrected"`
+	}](git("show", publication+":"+q1+"prospective.json"))
+	var control []string
+	for p := range previous.Shared {
+		if !strings.HasPrefix(p, "tools/") {
+			control = append(control, p)
+		}
+	}
+	x, y := union(a.under("tools"), a.pick(control...)), union(b.under("tools"), b.pick(control...))
+	check(maps.Equal(x, previous.Shared), "prospective baseline")
+	// Prospective review also binds the new common reader, its controls,
+	// and the actual differential publication and reservation dependencies.
+	maps.Copy(y, b.pick("tests/differential/retirement.py", "tests/differential/retirement_fixture.py",
+		"tests/differential/test_retirement.py", "tests/differential/test_differential.py",
+		"tests/differential/process_owner.py", "tests/differential/native.py",
+		"tests/differential/differential.py", "tests/differential/test_native_differential.py",
+		"tests/differential/caller_tables.py", "tests/differential/lift_diagnostics.py",
+		"tests/differential/startup.py", "tests/differential/evidence.py", "cmake/build_guard.py",
+		".github/actions/differential-test/action.yml", "tests/benchmarks/compilation/profile_ownership.py"))
+	publish("prospective.json", object{"shared": summarize(x, y), "corrected": y})
+	cat := parse[struct {
+		Records []object `json:"observation_contracts"`
+	}](git("show", base+":"+catalog))
+	active, records := objectMap{}, objectMap{}
+	for _, r := range cat.Records {
+		records[r["id"].(string)] = r
+	}
+	contracts := object{}
+	links := 0
+	for _, p := range projections.Observations {
+		name := p["id"].(string)
+		r := records[name]
+		check(id(r) == p["contract_sha256"], "catalogue drift %s", name)
+		if p["active"] != true {
+			continue
+		}
+		active[name] = r
+		reviewed := files{}
+		for path, digest := range r["sources"].(object) {
+			reviewed[path] = digest.(string)
+		}
+		paths := slices.Collect(maps.Keys(reviewed))
+		left, right := a.pick(paths...), b.pick(paths...)
+		prior, next := union(x, left), union(y, right)
+		check(id(prior) == ref.Contracts[name].Prospective.Hash, "wrong prior %s", name)
+		links += len(ref.Contracts[name].Forms)
+		contracts[name] = object{"forms": ref.Contracts[name].Forms, "contract": id(r),
+			"direct": summarize(left, right), "reviewed_to_corrected": delta(reviewed, right),
+			"prospective": summarize(prior, next)}
+	}
+	results := object{"baseline": compareReports("baseline", a, active), "corrected": compareReports("corrected", b, active),
+		"comparison_main": compareReports("main", main, active), "contracts": contracts, "retained": len(records),
+		"form_links": links, "observations_sha256": ref.Observations, "forms_sha256": ref.Forms, "successors": []string{}}
+	publish("qualification.json", results)
+	fmt.Println("reviewed", len(after["reviewed"]), "guard", len(after["guard"])-len(directories(after["guard"])),
+		"directories", len(directories(after["guard"])), "application", len(after["application"]), "shared", len(y), "links", links)
+}
+
+type objectMap = map[string]object

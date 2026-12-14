@@ -1,0 +1,290 @@
+[
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "invocation",
+      "intact"
+    ],
+    "omission": "invocation",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "invocation_executable",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "invocation",
+      "altered"
+    ],
+    "omission": "invocation",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "6396f63b1c579ddef8877d9984f478118d000bbac9f804021bf18c3c289a8960",
+    "test": "invocation_executable",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "hashing",
+      "intact"
+    ],
+    "omission": "hashing",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "executable_bytes",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "hashing",
+      "altered"
+    ],
+    "omission": "hashing",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "2dc282844833c16fe2fd908fd6daa762bbc94ece1dff7dc4975c09c89abaa928",
+    "test": "executable_bytes",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "build_input",
+      "intact"
+    ],
+    "omission": "build_input",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "build_input",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "build_input",
+      "altered"
+    ],
+    "omission": "build_input",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "99341e2f8759ef4190acba37816ded93734bcc732481e7cef383e765ba528146",
+    "test": "build_input",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "presence",
+      "intact"
+    ],
+    "omission": "presence",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "missing_executable",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "presence",
+      "altered"
+    ],
+    "omission": "presence",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "b8f9ca4f504f5c90e13a0aa1becff40b462869a6207e25b3e45a6f763ec0594a",
+    "test": "missing_executable",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "nested_result",
+      "intact"
+    ],
+    "omission": "nested_result",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "missing_result",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "nested_result",
+      "altered"
+    ],
+    "omission": "nested_result",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "bb84f84e28c0dca277e4ea657f0682f6fb14531e9ad70c2d4eb39bf3b9e11be3",
+    "test": "missing_result",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "nested_suite",
+      "intact"
+    ],
+    "omission": "nested_suite",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "missing_suite",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "nested_suite",
+      "altered"
+    ],
+    "omission": "nested_suite",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "3ba2b6d05d2bef7da2a32d02d6827e82096e0fe4ab623cecd58732567eb8b436",
+    "test": "missing_suite",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "applicability",
+      "intact"
+    ],
+    "omission": "applicability",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "build_failures",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "applicability",
+      "altered"
+    ],
+    "omission": "applicability",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "8196e32146344d0148a64e632d862d050edfa78e23c46716868fb93e999e9e4e",
+    "test": "build_failures",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "timeout",
+      "intact"
+    ],
+    "omission": "timeout",
+    "mode": "intact",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0",
+    "test": "timeout",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "timeout",
+      "altered"
+    ],
+    "omission": "timeout",
+    "mode": "altered",
+    "source": "tests/differential/negative_plan.py",
+    "sha256": "5a0cd4a688f93b5ac598ff9ebccbc09399c6975e2773122c691181932f5f456a",
+    "test": "timeout",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "download",
+      "intact"
+    ],
+    "omission": "download",
+    "mode": "intact",
+    "source": "tests/differential/coverage_report.py",
+    "sha256": "936c35b944d1d5d79d023de5fd519f460f062c6787c17e9b460b227e695f18db",
+    "test": "publication",
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-B",
+      "docs/research/tooling-architecture/tool-r7-q2a1/omissions.py",
+      "download",
+      "altered"
+    ],
+    "omission": "download",
+    "mode": "altered",
+    "source": "tests/differential/coverage_report.py",
+    "sha256": "b01c8527f2050aa4d4ae5b5d96054122c9f9d42ca05fdf90952a8ad9ccb920b9",
+    "test": "publication",
+    "expected": "AssertionError: ValueError not raised",
+    "observed": "AssertionError: ValueError not raised"
+  }
+]

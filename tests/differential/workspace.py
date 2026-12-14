@@ -11,6 +11,8 @@ import re
 import struct
 
 from manifests import unique_keys
+from retirement import confirmed_cleanup
+from invocation import scope
 
 SIZE = 11184
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,7 +67,7 @@ def decode(stream, inputs):
 
 
 def settled(receipt, count, process):
-    if process.get('status') != 'confirmed' or process.get('errors') or not process.get('direct_reaped') or not process.get('group_empty') or process.get('returncode') != 0 or not process.get('exit_observed') or type(process.get('group')) is not int or process['group'] <= 0:
+    if not confirmed_cleanup(process, 0):
         raise ValueError('native process retirement unconfirmed')
     entries = [json.loads(line, object_pairs_hook=unique_keys) for line in receipt.splitlines()]
     phases = [entry['phase'] for entry in entries]
@@ -172,13 +174,15 @@ def run_controls(native, executable, args, work):
     controls.mkdir()
     receipt = controls / 'lifecycle.jsonl'
     process = {}
-    observed = native.execute(executable, [*args[:2], str(receipt.resolve()), '--controls'], controls,
-                              retirement=process)
+    with scope(operation="workspace-controls"):
+        observed = native.execute(executable, [*args[:2], str(receipt.resolve()), '--controls'], controls,
+                                  retirement=process)
     events = [json.loads(line, object_pairs_hook=unique_keys) for line in receipt.read_bytes().splitlines()]
 
     if (not CONTROL_PHASES <= {e['phase'] for e in events} or any(e.get('status', 0) or e.get('actual') != e.get('expected') for e in events)
             or observed.stdout or observed.stderr or not native.confirmed_cleanup(process, 0)):
         raise ValueError('workspace adverse controls incomplete')
+    rejections = {}
     for name, source, rva in (('truncated', Path(args[1]).read_bytes()[:-1], args[0]),
                               ('alignment', Path(args[1]).read_bytes(), str(int(args[0]) + 1))):
         rejected = work / ('workspace-' + name)
@@ -186,31 +190,32 @@ def run_controls(native, executable, args, work):
         source_path = rejected / 'input.bin'
         source_path.write_bytes(source)
         retirement = {}
-        result = native.execute(executable, [rva, str(source_path.resolve()),
-                                str((rejected / 'lifecycle.jsonl').resolve())], rejected,
-                                require_zero=False, retirement=retirement)
+        with scope(operation="workspace-" + name):
+            result = native.execute(executable, [rva, str(source_path.resolve()),
+                                    str((rejected / 'lifecycle.jsonl').resolve())], rejected,
+                                    require_zero=False, retirement=retirement)
         if result.exit_code != 2 or result.stdout or not native.confirmed_cleanup(retirement, 2):
             raise ValueError('invalid initialization or alignment was accepted')
+        rejections[name] = retirement
         (rejected / 'retirement.json').write_text(json.dumps(retirement) + '\n')
     trap = work / 'workspace-trap'
     trap.mkdir()
     try:
-        native.execute(executable, [*args[:2], str((trap / 'lifecycle.jsonl').resolve()), '--trap'], trap)
+        with scope(operation="workspace-trap"):
+            native.execute(executable, [*args[:2], str((trap / 'lifecycle.jsonl').resolve()), '--trap'], trap)
     except native.ExecutionFailure as error:
         if (error.outcome != 'signaled' or not native.confirmed_cleanup(error.cleanup, error.status)
                 or (trap / 'stdout.bin').read_bytes()):
             raise
-        return dict(controls=process, trap=native.failure_facts(error))
+        return dict(controls=process, trap=native.failure_facts(error), **rejections)
     raise ValueError('workspace guard trap did not terminate the process')
 
 
-def validate_controls(work):
+def validate_controls(work, controls):
     for name in ('truncated', 'alignment'):
         folder = work / ('workspace-' + name)
         retirement = json.loads((folder / 'retirement.json').read_bytes(), object_pairs_hook=unique_keys)
-        if (retirement.get('status') != 'confirmed' or retirement.get('returncode') != 2 or
-                not retirement.get('direct_reaped') or not retirement.get('group_empty') or retirement.get('errors') or
-                not retirement.get('exit_observed') or type(retirement.get('group')) is not int or retirement['group'] <= 0 or
+        if (retirement != controls[name] or not confirmed_cleanup(retirement, 2) or
                 (folder / 'stdout.bin').read_bytes()):
             raise ValueError('invalid-input rejection lacks confirmed retirement')
     events = [json.loads(line, object_pairs_hook=unique_keys) for line in (work / 'workspace-controls/lifecycle.jsonl').read_bytes().splitlines()]

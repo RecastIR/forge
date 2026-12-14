@@ -2,22 +2,21 @@
 import argparse
 from collections import Counter
 from contextlib import contextmanager
-import fcntl
 import json
 import os
 from pathlib import Path
 import re
-import shutil
 import signal
 import struct
-import subprocess
 import sys
-import tempfile
 import time
 import unittest
 from unittest.mock import patch
 
 import differential as diff
+from invocation import content, context, producer, scope
+from retirement import command_digest
+from negative_plan import validate_negative
 import startup
 from caller_tables import recovery_contract
 from calculate_driver_cases import CASES as CALCULATE_INPUTS
@@ -35,23 +34,26 @@ class NativeDifferentialTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        root = diff.BUILD / "tmp"
-        root.mkdir(parents=True, exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(dir=root)
-        cls.addClassCleanup(temporary.cleanup)
-        token = diff.native.negative_projects.set(diff.native.HarnessProjects(Path(temporary.name), cls.configuration_logs))
+        cls.enterClassContext(diff.native.invocation(OUTPUT.parent, borrow=True))
+        cls.scratch_root = Path(cls.enterClassContext(diff.native.scratch(OUTPUT.parent)))
+        projects = diff.native.HarnessProjects(cls.scratch_root / "projects", cls.configuration_logs)
+        token = diff.native.negative_projects.set(projects)
         cls.addClassCleanup(diff.native.negative_projects.reset, token)
 
     def setUp(self):
         self.slow_subtests = []
-        self.tmp = diff.BUILD / "tmp"
-        self.tmp.mkdir(parents=True, exist_ok=True)
+        self.tmp = self.scratch_root
+        plan = context.get().get("producer") or producer("negative", OUTPUT, self.forge)
+        self.enterContext(scope(test=self._testMethodName, producer=plan, config="debug"))
 
     @contextmanager
     def subTest(self, *args, **params):
+        if diff.native.unsettled():
+            raise ValueError("unsettled negative test prevents continuation")
         started = time.monotonic()
         try:
-            with super().subTest(*args, **params):
+            with super().subTest(*args, **params), scope(**{
+                    k: params[k] for k in ("config", "fixture", "variant") if k in params}):
                 yield
         finally:
             elapsed = time.monotonic() - started
@@ -61,10 +63,11 @@ class NativeDifferentialTests(unittest.TestCase):
     def check_startup_blocker(self, manifest, config, work, slot):
         report = startup.run_case(self.forge, manifest, config, work)
         evidence = None
-        if os.getenv("GITHUB_ACTIONS") == "true":
+        if context.get().get("retain_startup"):
             evidence = OUTPUT / "startup" / config / manifest.case["id"] / "result.json"
-            evidence.parent.mkdir(parents=True, exist_ok=True)
-            evidence.write_bytes((work / "result.json").read_bytes())
+            with diff.native.admission(evidence):
+                evidence.parent.mkdir(parents=True, exist_ok=True)
+                evidence.write_bytes((work / "result.json").read_bytes())
         self.assertEqual(report.get("failure_stage"), "translation", report.get("diagnostic"))
         self.assertEqual(report["stages"], dict(reference="passed", recovery="failed", translation="failed",
                                                 native_build="not_run", publication="not_run", artifact="not_run",
@@ -252,8 +255,8 @@ class NativeDifferentialTests(unittest.TestCase):
         struct.pack_into("<I", selected, Layout(data).opt + 16, tls_init)
         pe = work / "selected-tls-init.exe"
         pe.write_bytes(selected)
-        result = subprocess.run([self.forge, "lift", pe, "--executable", "--output", work / "independent",
-                                 "--diagnostics-format", "json"], capture_output=True, check=False)
+        result = diff.native.capture([self.forge, "lift", pe, "--executable", "--output", work / "independent",
+                                 "--diagnostics-format", "json"], role="startup-probe", inputs=dict(pe=content(pe)))
         self.assertEqual(result.returncode, 1)
         independent = json.loads(result.stderr)
         ctx = independent["context"]
@@ -299,7 +302,7 @@ class NativeDifferentialTests(unittest.TestCase):
                    if not (s["catalogued_service"] or s["catalogued_data_export"])]
         self.assertCountEqual(unbound, ["__C_specific_handler", "fprintf", "signal"])
 
-        observed = json.loads(subprocess.check_output([recovery_contract(self.forge), "--discovery-bindings", pe],
+        observed = json.loads(diff.native.checked_output([recovery_contract(self.forge), "--discovery-bindings", pe], role="discovery", inputs=dict(pe=content(pe)),
                                                       timeout=30))
         self.assertEqual((observed["failure"], observed["instruction"]), (independent["code"], hex(blocker)))
         leave = helper + 0x69
@@ -318,7 +321,7 @@ class NativeDifferentialTests(unittest.TestCase):
         discovered[0]["load"] = hex(load)
         report["independently_selected_tls_init"] = dict(entry_rva=hex(tls_init), discovered_imports=discovered)
         if evidence is not None:
-            evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            diff.write_json(evidence, report)
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):
@@ -358,7 +361,7 @@ class NativeDifferentialTests(unittest.TestCase):
         manifests = {m.case["id"]: m for m in diff.load_catalog()}
         for name, slot in slots.items():
             for config in ("debug", "release"):
-                with self.subTest(name=name, config=config), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+                with self.subTest(name=name, config=config), diff.native.scratch(self.tmp) as tmp:
                     self.check_startup_blocker(manifests["startup/" + name], config, Path(tmp), slot)
 
     def test_conventional_startup_readiness(self):
@@ -380,7 +383,7 @@ class NativeDifferentialTests(unittest.TestCase):
                           "free fwrite malloc memcpy signal strlen strncmp vfprintf",
         }
         for config, (digest, callbacks) in inputs.items():
-            with self.subTest(config=config), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+            with self.subTest(config=config), diff.native.scratch(self.tmp) as tmp:
                 work = Path(tmp)
                 report = self.check_startup_blocker(manifest, config, work, "0x81f0")
                 self.assertEqual(report["binary_sha256"], digest)
@@ -431,8 +434,8 @@ class NativeDifferentialTests(unittest.TestCase):
                 struct.pack_into("<I", probe, Layout(data).opt + 16, detach)
                 selected = work / "selected-tls-dtor.exe"
                 selected.write_bytes(probe)
-                result = subprocess.run([self.forge, "lift", selected, "--executable", "--output", work / "detach",
-                                         "--diagnostics-format", "json"], capture_output=True)
+                result = diff.native.capture([self.forge, "lift", selected, "--executable", "--output", work / "detach",
+                                         "--diagnostics-format", "json"], role="startup-probe", inputs=dict(pe=content(selected)))
                 self.assertEqual(result.returncode, 1)
                 detached = json.loads(result.stderr)["context"]
                 self.assertFalse(detached.get("branch_proofs"))
@@ -461,7 +464,7 @@ class NativeDifferentialTests(unittest.TestCase):
         original = (diff.BINARIES / "debug/crt_argc.exe").read_bytes()
         # Isolate each original argument sequence, import call and table. The startup
         # comparison above uses the untouched PE and reaches the second table’s initializer.
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             pe, output = Path(tmp) / "probe.exe", Path(tmp) / "translated"
             for start, site, slot in ((0x141c, 0x142a, 0x9008), (0x1480, 0x1494, 0x9020)):
                 for invalid in (False, True):
@@ -474,8 +477,8 @@ class NativeDifferentialTests(unittest.TestCase):
                         if invalid:
                             struct.pack_into("<Q", data, layout.file_offset(slot), 0x140009000)
                         pe.write_bytes(data)
-                        result = subprocess.run([self.forge, "lift", pe, "--executable", "--output", output,
-                                                 "--diagnostics-format", "json"], capture_output=True, timeout=30)
+                        result = diff.native.capture([self.forge, "lift", pe, "--executable", "--output", output,
+                                                 "--diagnostics-format", "json"], role="startup-probe", inputs=dict(pe=content(pe)), timeout=30)
                         record = startup.compiler_diagnostic(result.stderr, result.returncode, pe, output)
                         ctx = record["context"]
                         if not invalid:
@@ -511,7 +514,7 @@ class NativeDifferentialTests(unittest.TestCase):
         fixture = "imports/lstrlen"
         contract = lift_contract(self.forge)
         manifest = next(m for m in diff.load_catalog(diff.SUITE) if m.case["id"] == fixture)
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             output = Path(tmp)
             for config in diff.CONFIGS:
                 self.assertEqual(diff.run(config, fixture, output=output, forge=self.forge), 0)
@@ -520,47 +523,52 @@ class NativeDifferentialTests(unittest.TestCase):
                 rva = next(e["rva"] for e in module["exports"] if "string_length" in e["names"])
                 base = int(module["image_base_va"], 16) + 0x1000000
                 ir = case / "rebased.ll"
-                ir.write_bytes(subprocess.check_output([contract, "--emit-rebased-checked",
-                                                        case / "lstrlen.exe", rva, hex(base)], timeout=30))
+                with scope(config=config, fixture=fixture):
+                    ir.write_bytes(diff.native.checked_output([contract, "--emit-rebased-checked",
+                                                            case / "lstrlen.exe", rva, hex(base)], role="rebase",
+                                                            inputs=dict(pe=content(case / "lstrlen.exe")), timeout=30))
                 # The ordinary run verified the Wine publication before these comparisons.
                 expected = (case / "baseline/stdout.bin").read_bytes()
                 for variant in diff.VARIANTS:
-                    work = case / "rebased" / variant
-                    work.mkdir(parents=True)
-                    exe, _ = diff.native.build(ir, "runtime_pairs", work, config, variant)
-                    result = subprocess.run([exe, *manifest.case["args"]], capture_output=True, timeout=10)
-                    self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected, b""))
+                    with scope(variant=variant, config=config, fixture=fixture):
+                        work = case / "rebased" / variant
+                        work.mkdir(parents=True)
+                        exe, _ = diff.native.build(ir, "runtime_pairs", work, config, variant)
+                        result = diff.native.capture([exe, *manifest.case["args"]], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected, b""))
 
     def test_calculate_driver(self):
         fixture = "frames/calculate"
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             output = Path(tmp)
             for config in diff.CONFIGS:
                 self.assertEqual(diff.run(config, fixture, output=output, forge=self.forge), 0)
                 for variant in diff.VARIANTS:
-                    exe = output / config / fixture / variant / "native/bin/differential_calculate_pairs"
-                    for args, status, stdout in CALCULATE_INPUTS:
-                        with self.subTest(config=config, variant=variant, args=args):
-                            result = subprocess.run([exe, *args], capture_output=True, timeout=10)
-                            self.assertEqual((result.returncode, result.stdout, result.stderr), (status, stdout, b""))
+                    with scope(variant=variant, config=config, fixture=fixture):
+                        exe = output / config / fixture / variant / "native/bin/differential_calculate_pairs"
+                        for args, status, stdout in CALCULATE_INPUTS:
+                            with self.subTest(config=config, variant=variant, args=args):
+                                result = diff.native.capture([exe, *args], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                                self.assertEqual((result.returncode, result.stdout, result.stderr), (status, stdout, b""))
 
     def test_runtime_entry(self):
         fixture = "imports/last_error"
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             output = Path(tmp)
             for config in diff.CONFIGS:
                 self.assertEqual(diff.run(config, fixture, output=output, forge=self.forge), 0)
                 for variant in diff.VARIANTS:
-                    exe = output / config / fixture / variant / "native/bin/differential_runtime_pairs"
-                    for args, expected in ((["--probe", "isolation", "get"], 0),
-                                           (["5", "0", "bad", "0"], 2)):
-                        with self.subTest(config=config, variant=variant, args=args):
-                            result = subprocess.run([exe, *args], capture_output=True, timeout=10)
-                            self.assertEqual((result.returncode, result.stdout, result.stderr), (expected, b"", b""))
+                    with scope(variant=variant, config=config, fixture=fixture):
+                        exe = output / config / fixture / variant / "native/bin/differential_runtime_pairs"
+                        for args, expected in ((["--probe", "isolation", "get"], 0),
+                                               (["5", "0", "bad", "0"], 2)):
+                            with self.subTest(config=config, variant=variant, args=args):
+                                result = diff.native.capture([exe, *args], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                                self.assertEqual((result.returncode, result.stdout, result.stderr), (expected, b"", b""))
 
     def test_mixed_import_and_guest_call_evidence(self):
         image = diff.BINARIES / "release/last_error.exe"
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with scope(config="release"), diff.native.scratch(self.tmp) as tmp:
             work = Path(tmp)
             caller = diff.analyze(self.forge, image, "last_error", work)
             module = diff.read_json(work / "inspect.json")["modules"][0]
@@ -626,7 +634,7 @@ class NativeDifferentialTests(unittest.TestCase):
 
         for api, frame in ((None, None), ("SetLastError", 40), ("GetLastError", 40),
                            ("GetLastError", 8), ("GetLastError", 32)):
-            with self.subTest(api=api, frame=frame), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+            with self.subTest(api=api, frame=frame), diff.native.scratch(self.tmp) as tmp:
                 work = Path(tmp).resolve()
                 image = work / source.name
                 image.write_bytes(data)
@@ -647,48 +655,50 @@ class NativeDifferentialTests(unittest.TestCase):
                 ir.parent.mkdir()
                 diff.lift(self.forge, image, {"signature": "i64(i64,i64)", "harness": "runtime_pairs"}, entry, ir)
                 for variant in diff.VARIANTS:
-                    directory = work / variant
-                    directory.mkdir()
-                    exe, _ = diff.native.build(ir, "runtime_pairs", directory, config, variant)
-                    if api is None:
-                        result = subprocess.run([exe, "4294967295", "0", "0", "1"], capture_output=True, timeout=10)
-                        self.assertEqual((result.returncode, result.stdout), (0, b"4294967295\n4294967295\n"))
-                        continue
+                    with scope(variant=variant, config=config, fixture="imports/last_error"):
+                        directory = work / variant
+                        directory.mkdir()
+                        exe, _ = diff.native.build(ir, "runtime_pairs", directory, config, variant)
+                        if api is None:
+                            result = diff.native.capture([exe, "4294967295", "0", "0", "1"], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                            self.assertEqual((result.returncode, result.stdout), (0, b"4294967295\n4294967295\n"))
+                            continue
 
-                    result = subprocess.run([exe, "5", "0"], capture_output=True, timeout=10)
-                    if frame != 40:
-                        self.assertEqual(result.returncode, -signal.SIGTRAP)
-                        continue
+                        result = diff.native.capture([exe, "5", "0"], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                        if frame != 40:
+                            self.assertEqual(result.returncode, -signal.SIGTRAP)
+                            continue
 
-                    expected = b"7\n" if api == "SetLastError" else b"0\n"
-                    self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected, b""))
-                    for mode in ("zero", "foreign", "retired", "null"):
-                        with self.subTest(variant=variant, mode=mode):
-                            operation = "set" if api == "SetLastError" else "get"
-                            result = subprocess.run([exe, "--probe", mode, operation], capture_output=True, timeout=10)
-                            self.assertEqual((result.returncode, result.stdout), (-signal.SIGTRAP, b""))
+                        expected = b"7\n" if api == "SetLastError" else b"0\n"
+                        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected, b""))
+                        for mode in ("zero", "foreign", "retired", "null"):
+                            with self.subTest(variant=variant, mode=mode):
+                                operation = "set" if api == "SetLastError" else "get"
+                                result = diff.native.capture([exe, "--probe", mode, operation], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                                self.assertEqual((result.returncode, result.stdout), (-signal.SIGTRAP, b""))
 
     def test_continuation_faults(self):
         fixture = "functions/continuations"
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             output = Path(tmp).resolve()
             for config in diff.CONFIGS:
                 # The ordinary reads must match Wine in these exact native binaries.
                 self.assertEqual(diff.run(config, fixture, output=output, forge=self.forge), 0)
                 for variant in diff.VARIANTS:
-                    work = output / config / fixture / variant
-                    exe = work / "native/bin/differential_decimal_pairs"
-                    for mode in ("3", "4"):
-                        with self.subTest(config=config, variant=variant, mode=mode):
-                            with self.assertRaises(diff.native.ExecutionFailure) as raised:
-                                diff.native.execute(exe, ["0", mode], output)
-                            self.assertEqual(raised.exception.cleanup["status"], "confirmed")
-                            self.assertEqual((raised.exception.outcome, raised.exception.status),
-                                             ("signaled", -signal.SIGTRAP))
+                    with scope(variant=variant, config=config, fixture=fixture):
+                        work = output / config / fixture / variant
+                        exe = work / "native/bin/differential_decimal_pairs"
+                        for mode in ("3", "4"):
+                            with self.subTest(config=config, variant=variant, mode=mode):
+                                with self.assertRaises(diff.native.ExecutionFailure) as raised:
+                                    diff.native.execute(exe, ["0", mode], output)
+                                self.assertEqual(raised.exception.cleanup["status"], "confirmed")
+                                self.assertEqual((raised.exception.outcome, raised.exception.status),
+                                                 ("signaled", -signal.SIGTRAP))
 
     def test_undefined_af_at_shared_entry_and_return(self):
         for config in diff.CONFIGS:
-            with self.subTest(config=config), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+            with self.subTest(config=config), diff.native.scratch(self.tmp) as tmp:
                 work = Path(tmp)
                 source = diff.BINARIES / config / "call_flags.exe"
                 image = work / source.name
@@ -728,7 +738,7 @@ class NativeDifferentialTests(unittest.TestCase):
                         self.assertFalse(ir.exists())
 
     def test_inferred_diagnostic_call_sites(self):
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             work = Path(tmp)
             image = work / "source.exe"
             original = (diff.BINARIES / "debug/call_leaves.exe").read_bytes()
@@ -767,7 +777,7 @@ class NativeDifferentialTests(unittest.TestCase):
     def test_mutable_state_in_a_fresh_process(self):
         fixture = "globals/counters"
         manifest = next(m for m in diff.load_catalog() if m.case["id"] == fixture)
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             output = Path(tmp)
             for config in diff.CONFIGS:
                 self.assertEqual(diff.run(config, fixture, output=output, forge=self.forge), 0)
@@ -776,11 +786,12 @@ class NativeDifferentialTests(unittest.TestCase):
                 # Both endpoints use a zero update. Their different values witness the intervening calls.
                 self.assertNotEqual(observed.stdout.splitlines()[0], observed.stdout.splitlines()[-1])
                 for variant in diff.VARIANTS:
-                    with self.subTest(config=config, variant=variant):
-                        exe = output / config / fixture / variant / "native/bin/differential_decimal_pairs"
-                        repeated = subprocess.run([exe, *manifest.case["args"]], capture_output=True, timeout=10)
-                        self.assertEqual((repeated.returncode, repeated.stdout, repeated.stderr),
-                                         (observed.exit_code, observed.stdout, observed.stderr))
+                    with scope(variant=variant, config=config, fixture=fixture):
+                        with self.subTest(config=config, variant=variant):
+                            exe = output / config / fixture / variant / "native/bin/differential_decimal_pairs"
+                            repeated = diff.native.capture([exe, *manifest.case["args"]], timeout=10, role="probe", inputs=dict(executable=content(exe)))
+                            self.assertEqual((repeated.returncode, repeated.stdout, repeated.stderr),
+                                             (observed.exit_code, observed.stdout, observed.stderr))
 
     def negative(self, name, category, *, fixture=CASE, binaries=diff.BINARIES):
         output = OUTPUT / name
@@ -807,7 +818,7 @@ class NativeDifferentialTests(unittest.TestCase):
 
     def test_real_unsupported_instruction_diagnostic(self):
         manifest = next(m for m in diff.load_catalog() if m.case["id"] == CASE)
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             work = Path(tmp).resolve()
             image = work / manifest.case["binary"]
             data = bytearray((diff.BINARIES / "debug" / image.name).read_bytes())
@@ -830,7 +841,7 @@ class NativeDifferentialTests(unittest.TestCase):
 
     def test_image_spill_selects_only_the_table(self):
         for config in diff.CONFIGS:
-            with self.subTest(config=config), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+            with self.subTest(config=config), diff.native.scratch(self.tmp) as tmp:
                 work = Path(tmp)
                 image = diff.BINARIES / config / "image_spill.exe"
                 selected = diff.analyze(self.forge, image, "image_spill", work)
@@ -845,7 +856,7 @@ class NativeDifferentialTests(unittest.TestCase):
 
     def test_original_image_table(self):
         manifest = next(m for m in diff.load_catalog() if m.case["id"] == "image/lookup")
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with scope(config="release"), diff.native.scratch(self.tmp) as tmp:
             work = Path(tmp)
             image = work / "lookup.exe"
             data = bytearray((diff.BINARIES / "release" / image.name).read_bytes())
@@ -876,11 +887,12 @@ class NativeDifferentialTests(unittest.TestCase):
             expected = "".join(f"{value}\n" for value in lines).encode()
             self.assertNotEqual(expected, observed.stdout)
             for variant in diff.VARIANTS:
-                directory = work / variant
-                directory.mkdir()
-                exe, _ = diff.native.build(ir, "decimal_pairs", directory, "release", variant)
-                result = diff.native.execute(exe, args, directory)
-                self.assertEqual((result.stdout, result.stderr, result.exit_code), (expected, b"", 0))
+                with scope(variant=variant, config="release", fixture="image/lookup"):
+                    directory = work / variant
+                    directory.mkdir()
+                    exe, _ = diff.native.build(ir, "decimal_pairs", directory, "release", variant)
+                    result = diff.native.execute(exe, args, directory)
+                    self.assertEqual((result.stdout, result.stderr, result.exit_code), (expected, b"", 0))
 
     def test_changed_return(self):
         def change_return(source):
@@ -983,7 +995,7 @@ class NativeDifferentialTests(unittest.TestCase):
         token = diff.native.negative_projects.set(None)
         self.addCleanup(diff.native.negative_projects.reset, token)
         for generator in ("Unix Makefiles", "Xcode"):
-            with self.subTest(generator=generator), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+            with self.subTest(generator=generator), diff.native.scratch(self.tmp) as tmp:
                 output = Path(tmp).resolve()
                 flags = "-fsanitize=undefined"
                 link_map = output / "harness.map"
@@ -1016,7 +1028,7 @@ class NativeDifferentialTests(unittest.TestCase):
         # Exercise the Xcode Debug worker graph and its generated link source.
         for generator, config in (("Unix Makefiles", "release"), ("Xcode", "debug")):
             with self.subTest(generator=generator), patch.dict(os.environ, CMAKE_GENERATOR=generator), \
-                    tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+                    diff.native.scratch(self.tmp) as tmp:
                 output = Path(tmp).resolve()
                 with patch.object(diff, "lift", broken_wrapper), patch.object(diff, "load_catalog", return_value=selected), \
                         patch.object(diff, "case_definitions", return_value=definitions):
@@ -1036,7 +1048,7 @@ class NativeDifferentialTests(unittest.TestCase):
                 self.assertIn(f"CMAKE_GENERATOR:INTERNAL={generator}", caches[0].read_text())
 
     def test_weighted_repeatability(self):
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             observations = []
             for run in ("first", "second"):
                 output = Path(tmp).resolve() / run
@@ -1048,7 +1060,7 @@ class NativeDifferentialTests(unittest.TestCase):
                 # retirement fact after validating that invocation's group ID.
                 for row in report["variants"].values():
                     self.assertTrue(diff.native.confirmed_cleanup(row["cleanup"], row["native_exit_code"]))
-                    del row["cleanup"]["group"]
+                    del row["cleanup"]["group"], row["cleanup"]["retirement"]
                 observations.append((report["binary_sha256"], report["forge_sha256"], report["reference"],
                                      (work / "generated/lifted.ll").read_bytes(), report["variants"],
                                      [(work / v / file).read_bytes() for v in diff.VARIANTS
@@ -1086,7 +1098,7 @@ class NativeDifferentialTests(unittest.TestCase):
     def test_stale_reference(self):
         manifest = next(m for m in diff.load_catalog() if m.case["id"] == CASE)
         binary = manifest.case["binary"]
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        with diff.native.scratch(self.tmp) as tmp:
             root = Path(tmp).resolve()
             (root / "debug").mkdir()
             release = (diff.BINARIES / "release" / binary).read_bytes()
@@ -1109,6 +1121,8 @@ class MandatoryResult(unittest.TextTestResult):
 
     def startTest(self, test):
         super().startTest(test)
+        self.command_scope = diff.native.commands()
+        self.commands = self.command_scope.__enter__()
         self.started = time.monotonic()
         self.records.append(dict(name=test.id().rsplit(".", 1)[-1], status="incomplete"))
 
@@ -1117,6 +1131,10 @@ class MandatoryResult(unittest.TextTestResult):
         self.durations[name] = time.monotonic() - self.started
         for params, elapsed in getattr(test, "slow_subtests", ()):
             print(f"Negative {name} {params}: {elapsed:.2f}s", file=self.stream)
+        self.command_scope.__exit__(None, None, None)
+        self.records[-1].update(commands=self.commands, commands_sha256=command_digest(self.commands))
+        if diff.native.unsettled():
+            self.stop()
         super().stopTest(test)
 
     def addSuccess(self, test):
@@ -1144,23 +1162,32 @@ class MandatoryResult(unittest.TextTestResult):
 
 
 def run_mandatory(forge):
+    with diff.native.invocation(OUTPUT.parent, borrow=True):
+        return record_tests(forge)
+
+
+def record_tests(forge):
     for tool in (forge, recovery_contract(forge), lift_contract(forge)):
         if diff.contains_path(OUTPUT, tool):
             raise ValueError(f"negative evidence directory overlaps native tool: {tool}")
-    if OUTPUT.exists():
-        shutil.rmtree(OUTPUT)
-    OUTPUT.mkdir()
-    report = dict(schema_version=1, stage="negative_tests", status="failed", tests=[],
+    with diff.native.admission(OUTPUT):
+        if OUTPUT.exists():
+            diff.native.reset_tree(OUTPUT)
+        OUTPUT.mkdir()
+    report = dict(schema_version=3, stage="negative_tests", status="failed", tests=[],
                   run_id=os.environ.get("FORGE_TEST_RUN_ID"))
     try:
-        report.update(stage_inputs(forge))
+        inputs = stage_inputs(forge)
+        helpers = dict(recovery_contract=str(recovery_contract(forge)), lift_contract=str(lift_contract(forge)))
+        report.update(inputs, producer=producer("negative", OUTPUT, forge, helpers=helpers, **inputs))
         started = time.process_time()
         names = mandatory_tests()
         suite = unittest.TestSuite(NativeDifferentialTests(name) for name in names)
         totals = Counter()
         token = diff.native.current_timings.set(totals)
         try:
-            result = unittest.TextTestRunner(resultclass=MandatoryResult).run(suite)
+            with scope(producer=report["producer"], retain_startup=True):
+                result = unittest.TextTestRunner(resultclass=MandatoryResult).run(suite)
         finally:
             diff.native.current_timings.reset(token)
         for phase in ("configuration", "native build"):
@@ -1171,7 +1198,9 @@ def run_mandatory(forge):
         for name, elapsed in sorted(result.durations.items(), key=lambda item: -item[1]):
             print(f"Negative {name}: {elapsed:.2f}s", file=sys.stderr)
         expected = [dict(name=name, status="passed") for name in names]
-        if names and result.wasSuccessful() and result.records == expected:
+        if names and result.wasSuccessful() and not diff.native.unsettled() and [
+                dict(name=r["name"], status=r["status"]) for r in result.records] == expected:
+            validate_negative(dict(report, status="passed"), names, OUTPUT)
             report["status"] = "passed"
     except (OSError, ValueError) as error:
         report["diagnostic"] = str(error)
@@ -1190,15 +1219,14 @@ def main():
     reject_unowned(args.forge)
     reject_unowned(OUTPUT)
     NativeDifferentialTests.forge = args.forge.resolve()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with (OUTPUT.parent / ".negative-tests.lock").open("a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with diff.native.invocation(OUTPUT.parent):
         if OUTPUT.is_symlink():
             raise ValueError(f"refusing symbolic link in output path: {OUTPUT}")
         if args.record_suite:
             NativeDifferentialTests.configuration_logs = OUTPUT / "cmake-workers"
             return run_mandatory(NativeDifferentialTests.forge)
-        (OUTPUT / "suite.json").unlink(missing_ok=True)
+        with diff.native.admission(OUTPUT / "suite.json"):
+            (OUTPUT / "suite.json").unlink(missing_ok=True)
         unittest.main(argv=[sys.argv[0], *tests])
 
 

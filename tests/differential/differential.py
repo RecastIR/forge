@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import shutil
 import signal
 import struct
 import subprocess
@@ -27,6 +26,8 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import directory, file_sha256, reference
 from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verified_export
 import native
+from invocation import context, producer, scope
+from retirement import command_digest, validate_case
 import workspace
 from evidence import stage_inputs
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
@@ -52,6 +53,8 @@ def read_json(path):
 
 
 def write_json(path, data):
+    with native.admission(path, diagnostic=True):
+        pass
     stream = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
     temporary = Path(stream.name)
     try:
@@ -242,9 +245,12 @@ def inferred_window(module, analysis, rva):
 
 def analyze(forge, image, symbol, work):
     inspect_path, analysis_path = work / "inspect.json", work / "analysis.json"
-    native.command([forge, "inspect", image, "--format", "json"], work / "inspect.log", inspect_path)
-    native.command([forge, "analyze", image, "--functions", "--format", "json"],
-                   work / "analysis.log", analysis_path)
+    inputs = dict(pe=file_sha256(image))
+    with scope(operation="inspect", inputs=inputs):
+        native.command([forge, "inspect", image, "--format", "json"], work / "inspect.log", inspect_path)
+    with scope(operation="analyze", inputs=inputs):
+        native.command([forge, "analyze", image, "--functions", "--format", "json"],
+                       work / "analysis.log", analysis_path)
     return resolve_export(read_json(inspect_path), read_json(analysis_path), symbol)
 
 
@@ -258,7 +264,8 @@ def lift(forge, image, case, selected, ir):
     if case.get("harness") in ("runtime_pairs", "workspace"):
         args.append("--checked-memory" if case.get("checked_memory", False) else "--runtime")
     with stdout.open("wb") as output, log.open("wb") as errors:
-        status = native.command_status(args, output, errors)
+        with scope(operation="lift", inputs=dict(pe=file_sha256(image))):
+            status = native.command_status(args, output, errors)
 
     if stdout.stat().st_size:
         raise ValueError(f"forge lift exited {status} with unexpected stdout ({stdout.name})")
@@ -412,7 +419,8 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
     report = dict(identity, variant=variant, stages=stages)
     stage = "native_compilation"
     try:
-        work.mkdir(exist_ok=True)
+        with native.admission(work):
+            work.mkdir(exist_ok=True)
         executable, compiler_input = native.build(ir, harness, work, identity["build_config"], variant)
         report["compiler_ir_sha256"] = file_sha256(compiler_input)
         stages[stage] = "passed"
@@ -424,13 +432,15 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
             if harness == "workspace":
                 source, receipt = workspace.prepare(work)
                 native_args = [str(identity["workspace_rva"]), str(source), str(receipt)]
-            actual = native.execute(executable, native_args, work, retirement=retirement)
+            report["native_product_sha256"] = file_sha256(executable)
+            with scope(operation="workspace-main" if harness == "workspace" else "execute"):
+                actual = native.execute(executable, native_args, work, retirement=retirement)
+            native.require_execution(retirement, actual.exit_code)
             if harness == "workspace":
                 workspace.accept(actual.stdout, workspace.fixture_inputs(), receipt.read_bytes(),
                                  retirement, identity, identity, workspace.fixture_expected())
                 report["workspace_receipt_sha256"] = file_sha256(receipt)
                 report["workspace_input_sha256"] = file_sha256(source)
-                report["native_product_sha256"] = file_sha256(executable)
                 report["workspace_controls"] = workspace.run_controls(native, executable, native_args, work)
         report["native_exit_code"] = actual.exit_code
         report.update(execution_outcome="completed", cleanup=retirement)
@@ -457,7 +467,16 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
 
 
 def run_case(manifest, case, config, binaries, references, forge, work, timings):
-    report = dict(schema_version=2, fixture_id=manifest.case["id"], build_config=config,
+    with native.commands() as records, scope(fixture=manifest.case["id"], config=config):
+        result = observe_case(manifest, case, config, binaries, references, forge, work, timings, records)
+        result["commands_sha256"] = command_digest(records)
+        if result["status"] in ("passed", "behavioral_failure") and not context.get().get("test"):
+            validate_case(result, context.get()["producer"], manifest, case, worker=native.current_worker.get())
+        return result
+
+
+def observe_case(manifest, case, config, binaries, references, forge, work, timings, records):
+    report = dict(schema_version=4, producer=command_digest(context.get().get("producer")), commands=records, fixture_id=manifest.case["id"], build_config=config,
                   status="uncovered", scope=None)
     enabled = case is not None and "blocked_reason" not in case
     report.update(run_id=os.environ.get("FORGE_TEST_RUN_ID"), stages={"reference_validation": "not_run"})
@@ -506,9 +525,14 @@ def run_case(manifest, case, config, binaries, references, forge, work, timings)
         variants = report["variants"] = {}
         stage = "native_compilation"
         for variant in VARIANTS:
+            if native.unsettled():
+                break
             variant_work = work / variant
-            variants[variant] = run_variant(ir, case["harness"], manifest.case["args"], wanted,
-                                            variant_work, identity, variant, timings)
+            with scope(variant=variant):
+                variants[variant] = run_variant(ir, case["harness"], manifest.case["args"], wanted,
+                                                variant_work, identity, variant, timings)
+        if native.unsettled() and all(v["status"] == "passed" for v in variants.values()):
+            raise ValueError("unsettled peer prevents result admission")
         for name in NATIVE_STAGES:
             states = [r["stages"][name] for r in variants.values()]
             stages[name] = "failed" if "failed" in states else "not_run" if "not_run" in states else "passed"
@@ -532,6 +556,7 @@ def run_case(manifest, case, config, binaries, references, forge, work, timings)
                 report["variants"][variant["variant"]] = variant
                 report["stages"].update(variant["stages"])
                 report["failure_categories"] = variant["failure_categories"]
+            report["commands_sha256"] = command_digest(records)
             write_json(work / "result.json", report)
             raise
     return report
@@ -559,10 +584,12 @@ def contains_path(parent, path):
 def run_selection(selected, definitions, config, binaries, references, forge, folder, jobs, full_suite, step_summary,
                   standalone_cmake=False):
     workers = min(jobs, len(selected))
-    stop = native.ActiveProcesses()
+    stop = native.current_stop.get() or native.ActiveProcesses()
     started = time.monotonic()
     cpu_started = time.process_time()
     parent_timings = native.current_timings.get()
+
+    stage_context = context.get()
 
     def run_group(index):
         group = selected[index::workers]
@@ -574,20 +601,31 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             tree = (folder / "cmake-workers" / str(index + 1) if full_suite
                     else folder / group[0].case["id"] / "cmake-worker")
             compiler = native.SuiteBuild(tree, config, folder, cases, stop, timings, parallel=1 if workers > 1 else None)
+        admission = native.current_stop.set(stop)
         token = native.current_worker.set(compiler)
         timing_token = native.current_timings.set(timings)
         try:
             for manifest in group:
+                if stop.unsettled:
+                    break
+                stop.check()
                 name = manifest.case["id"]
                 work = folder / name
-                work.mkdir(parents=True, exist_ok=True)
-                result = run_case(manifest, definitions.get((name, config)), config, binaries, references,
-                                  forge, work, timings)
+                with native.admission(work):
+                    work.mkdir(parents=True, exist_ok=True)
+                with scope(**stage_context):
+                    result = run_case(manifest, definitions.get((name, config)), config, binaries, references,
+                                      forge, work, timings)
                 write_json(work / "result.json", result)
             return timings
+        except KeyboardInterrupt as error:
+            if stop.unsettled and str(error) == "differential worker cancelled":
+                return timings
+            raise
         finally:
             native.current_timings.reset(timing_token)
             native.current_worker.reset(token)
+            native.current_stop.reset(admission)
 
     if workers == 1:
         timings = run_group(0)
@@ -601,6 +639,8 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             except BaseException:
                 stop.cancel()
                 raise
+    if stop.unsettled:
+        return
     if parent_timings is not None:
         parent_timings.update(timings)
     elapsed = time.monotonic() - started
@@ -634,85 +674,118 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
     if jobs < 1:
         raise ValueError("jobs must be positive")
     folder = output / config
-    reject_unowned(folder)
+    if native.current_stop.get() is None:
+        reject_unowned(folder)
     if fixture is None and step_summary:
         reject_publication(step_summary)
     if record_tools:
         reject_unowned(forge)
-    output.mkdir(parents=True, exist_ok=True)
-    with (output / ("." + config + ".lock")).open("a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        for source in (binaries / config, references / config):
-            if contains_path(folder, source) or contains_path(source, folder):
-                raise ValueError(f"differential output overlaps input artifacts: {source}")
-        target = folder / fixture if fixture else folder
-        if target.absolute() != target.resolve():
-            raise ValueError(f"refusing symbolic link in output path: {target}")
-        summary_path = folder / "suite.json"
-        if contains_path(target, forge) or contains_path(summary_path, forge):
-            raise ValueError(f"differential output overlaps selected Forge executable: {forge}")
+    claim = output.parent if output == OUTPUT else output
+    with native.invocation(claim, borrow=True) as stop:
+        lock_path = output / ("." + config + ".lock")
+        with native.admission(folder, lock_path):
+            output.mkdir(parents=True, exist_ok=True)
+        with lock_path.open("a+b") as lock:
+            return run_locked(config, fixture, binaries, references, output, forge, suite, jobs,
+                              step_summary, record_tools, standalone_cmake, stop, lock)
+
+
+def run_locked(config, fixture, binaries, references, output, forge, suite, jobs,
+               step_summary, record_tools, standalone_cmake, stop, lock):
+    folder = output / config
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    for source in (binaries / config, references / config):
+        if contains_path(folder, source) or contains_path(source, folder):
+            raise ValueError(f"differential output overlaps input artifacts: {source}")
+    target = folder / fixture if fixture else folder
+    if target.absolute() != target.resolve():
+        raise ValueError(f"refusing symbolic link in output path: {target}")
+    summary_path = folder / "suite.json"
+    if contains_path(target, forge) or contains_path(summary_path, forge):
+        raise ValueError(f"differential output overlaps selected Forge executable: {forge}")
+    from build_guard import reject_nested
+    with native.admission(target, summary_path):
+        reject_nested(target)
         folder.mkdir(exist_ok=True)
         summary_path.unlink(missing_ok=True)
-        if target.exists():
-            shutil.rmtree(target)
-        folder.mkdir(exist_ok=True)
-        summary = dict(schema_version=1, build_config=config, selection=fixture or "all",
-                       status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
-                       run_id=os.environ.get("FORGE_TEST_RUN_ID"))
-        selected = []
-        try:
-            if record_tools:
-                summary.update(stage_inputs(forge))
-            catalog = load_catalog(suite)
-            cases = case_definitions(catalog, suite / "cases.json")
-            selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
-            if not selected:
-                raise ValueError(f"unknown fixture {fixture!r}")
+    if target.exists():
+        native.reset_tree(target)
+    folder.mkdir(exist_ok=True)
+    summary = dict(schema_version=2, build_config=config, selection=fixture or "all",
+                   status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
+                   run_id=os.environ.get("FORGE_TEST_RUN_ID"))
+    selected = []
+    try:
+        if record_tools:
+            summary.update(stage_inputs(forge))
+        catalog = load_catalog(suite)
+        cases = case_definitions(catalog, suite / "cases.json")
+        selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
+        if not selected:
+            raise ValueError(f"unknown fixture {fixture!r}")
+        plan = context.get().get("producer") or producer(
+            config, folder, forge, workers=min(jobs, len(selected)), selection=fixture or "all",
+            native_tools=summary.get("native_tools"), fixture_artifact_id=summary.get("fixture_artifact_id"))
+        summary["producer"] = plan
+        with scope(producer=plan):
             run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
                           step_summary, standalone_cmake)
+        if stop.unsettled:
+            summary["diagnostic"] = "unconfirmed differential retirement"
             for manifest in selected:
                 name = manifest.case["id"]
-                result = read_json(folder / name / "result.json")
-                index_result(summary, name, result)
-                status = result["status"]
-                label = f"{status.upper()} {name} [{config}]"
-                print(f"{label} {result['scope']}" if result["scope"] else label)
-                if "stages" in result:
-                    print("  " + ", ".join(f"{k}={v}" for k, v in result["stages"].items()))
-                if "reference" in result and result["scope"]:
-                    print(f"  {result['reference']['wine_version']} -> {result['native_target']}, "
-                          f"{result['function']} {result.get('function_rva', '(unresolved)')} {result['signature']}")
-                if "diagnostic" in result:
-                    print(result["diagnostic"])
-                for variant, evidence in result.get("variants", {}).items():
-                    print(f"  {variant}: {evidence['status']}")
-                    for mismatch in evidence.get("differences", []):
-                        print("  " + describe(mismatch))
-                        if "operands" in mismatch:
-                            print("  operands: " + ", ".join(mismatch["operands"]))
-            if not summary["executed"]:
-                raise ValueError("zero differential cases executed")
-            if summary["passed"] + summary["uncovered"] + summary["blocked"] == len(selected):
-                summary["status"] = "passed"
-        except KeyboardInterrupt as error:
-            # The pool has joined. Each interrupted worker settled its own child.
-            summary.update(status="failed", cases=[], executed=0, passed=0, uncovered=0, blocked=0)
-            for manifest in selected:
-                name = manifest.case["id"]
-                path = folder / name / "result.json"
-                if path.is_file():
-                    result = read_json(path)
-                    index_result(summary, name, result)
-            summary.update(diagnostic=str(error) or "differential run interrupted")
+                partial = folder / name / "result.json"
+                if partial.is_file():
+                    index_result(summary, name, read_json(partial))
             write_json(summary_path, summary)
-            raise
-        except (OSError, ValueError) as error:
-            summary["diagnostic"] = str(error)
-            print(error, file=sys.stderr)
+            return 1
+        graphs = {}
+        for manifest in selected:
+            name = manifest.case["id"]
+            result = read_json(folder / name / "result.json")
+            if result["status"] == "passed" and not context.get().get("test"):
+                validate_case(result, plan, manifest, cases[name, config], graphs=graphs,
+                              selected=selected, definitions=cases)
+            index_result(summary, name, result)
+            status = result["status"]
+            label = f"{status.upper()} {name} [{config}]"
+            print(f"{label} {result['scope']}" if result["scope"] else label)
+            if "stages" in result:
+                print("  " + ", ".join(f"{k}={v}" for k, v in result["stages"].items()))
+            if "reference" in result and result["scope"]:
+                print(f"  {result['reference']['wine_version']} -> {result['native_target']}, "
+                      f"{result['function']} {result.get('function_rva', '(unresolved)')} {result['signature']}")
+            if "diagnostic" in result:
+                print(result["diagnostic"])
+            for variant, evidence in result.get("variants", {}).items():
+                print(f"  {variant}: {evidence['status']}")
+                for mismatch in evidence.get("differences", []):
+                    print("  " + describe(mismatch))
+                    if "operands" in mismatch:
+                        print("  operands: " + ", ".join(mismatch["operands"]))
+        if not summary["executed"]:
+            raise ValueError("zero differential cases executed")
+        if summary["passed"] + summary["uncovered"] + summary["blocked"] == len(selected):
+            summary["status"] = "passed"
+    except KeyboardInterrupt as error:
+        # The pool has joined. Preserve incomplete retirement as diagnostic evidence.
+        summary.update(status="failed", cases=[], executed=0, passed=0, uncovered=0, blocked=0)
+        for manifest in selected:
+            name = manifest.case["id"]
+            path = folder / name / "result.json"
+            if path.is_file():
+                result = read_json(path)
+                index_result(summary, name, result)
+        summary.update(diagnostic=str(error) or "differential run interrupted")
         write_json(summary_path, summary)
-        print(f"{summary['passed']} passed, {summary['executed']} executed, "
-              f"{summary['uncovered']} reference only, {summary['blocked']} blocked. Report: {summary_path}")
-        return int(summary["status"] != "passed")
+        raise
+    except (OSError, ValueError) as error:
+        summary["diagnostic"] = str(error)
+        print(error, file=sys.stderr)
+    write_json(summary_path, summary)
+    print(f"{summary['passed']} passed, {summary['executed']} executed, "
+          f"{summary['uncovered']} reference only, {summary['blocked']} blocked. Report: {summary_path}")
+    return int(summary["status"] != "passed")
 
 
 def main(argv=None):

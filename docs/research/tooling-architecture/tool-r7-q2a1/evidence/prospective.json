@@ -1,0 +1,1798 @@
+{
+  "baseline_validation": {
+    "historical": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.exact-width.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-and32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mr.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp64mi32.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-or32rm.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.prior-store.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.rep-progress.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.scalar-faults.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 31,
+        "unknown": 1
+      },
+      "pilot": "validated",
+      "report_sha256": "3c4d28da5d904a8e226d081c217970b34cd0553d6a04bcef2921d415c6b8ab0d",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "a527f2c1357d457151d8adb326bb7637d307a5b16994b064e4acfd5b02c2486c",
+    "structural": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.exact-width.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-and32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mr.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp64mi32.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-or32rm.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.prior-store.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.rep-progress.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.scalar-faults.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "810fedd54d521a5978b344760c3ecfce5579b0058c3a96a25cb0d665659a24be"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 29,
+        "unknown": 1,
+        "unqualified": 2
+      },
+      "pilot": "not-run",
+      "report_sha256": "9bd01ee8003942129d7c6819e3b3bbe0140a66e915ef06e7ba1c67925a8a7bfa",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "contracts": {
+    "managed.crossing-rejection.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "combined_count": 89,
+        "combined_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0"
+    },
+    "managed.exact-width.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "combined_count": 89,
+        "combined_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.observation.managed-exact-width"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c"
+    },
+    "managed.memory-and32mi.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "combined_count": 90,
+        "combined_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961"
+    },
+    "managed.memory-cmp32mi.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "combined_count": 90,
+        "combined_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72"
+    },
+    "managed.memory-cmp32mr.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "combined_count": 90,
+        "combined_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5"
+    },
+    "managed.memory-cmp64mi32.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "combined_count": 90,
+        "combined_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67"
+    },
+    "managed.memory-or32rm.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 90,
+        "candidate_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "combined_count": 90,
+        "combined_sha256": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244"
+    },
+    "managed.prior-store.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "combined_count": 89,
+        "combined_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.sequence.managed-prior-store"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617"
+    },
+    "managed.rep-progress.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "combined_count": 89,
+        "combined_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.observation.managed-rep-progress"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8"
+    },
+    "managed.scalar-faults.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 89,
+        "candidate_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "combined_count": 89,
+        "combined_sha256": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+        "delta": {}
+      },
+      "forms": [
+        "x86-64.observation.managed-scalar-faults"
+      ],
+      "prospective": {
+        "candidate_count": 398,
+        "candidate_sha256": "3646beecab684a31c2ad7d1cf8ec48727c1ce7f486fb943ff16c374f7787a19f",
+        "combined_count": 399,
+        "combined_sha256": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c"
+    },
+    "ordinary.arithmetic.flag_add.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 111,
+        "candidate_sha256": "dc55d16399fb72f3679bcaa6cc03f241d12b662c7813327cf126ef0b86d52d9f",
+        "combined_count": 111,
+        "combined_sha256": "df3b2868370bcabc061af195b371eca5924460d28bac36681bcfa768be9b1d11",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-flag-add"
+      ],
+      "prospective": {
+        "candidate_count": 409,
+        "candidate_sha256": "a026ab641e2e1700f508171b5e825a48324fb5ad6ba67daeeee5b55bef18e93b",
+        "combined_count": 410,
+        "combined_sha256": "1bc2c4e84666a9227a23ca333a03bcb4a63e6f898cb740c8cf06602dfbc8c081",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f"
+    },
+    "ordinary.arithmetic.imul_immediate.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 118,
+        "candidate_sha256": "be1692f29ce3c03d8a8b2b00cc0d2b52f18f3f9d3ac3c87297474ae0092ce785",
+        "combined_count": 118,
+        "combined_sha256": "2039c469f5c75bb0d704b3bc00b181f0350899bdde94c8dd1a0bdef588e2044a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.imul.r32-r32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 416,
+        "candidate_sha256": "32c6af5f78ff53e64e1b6560d8ad910b73c3b73ba3e4e69029b16a532fd0b400",
+        "combined_count": 417,
+        "combined_sha256": "db4b008b88ba6fba455a1f6c3b406aeec6697681df0e70da75eb59094f261e34",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee"
+    },
+    "ordinary.arithmetic.memory_and32mi.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "cb7eb2b998a756bd77c8c72ba539b6caf281f953301ffd546007885a1f7f040f",
+        "combined_count": 119,
+        "combined_sha256": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 416,
+        "candidate_sha256": "2d21064d1e2c80aa08aaf533bd03c173c7773ea85aeffa0f699e02f63c7f6a85",
+        "combined_count": 417,
+        "combined_sha256": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9"
+    },
+    "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "cb7eb2b998a756bd77c8c72ba539b6caf281f953301ffd546007885a1f7f040f",
+        "combined_count": 119,
+        "combined_sha256": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 416,
+        "candidate_sha256": "2d21064d1e2c80aa08aaf533bd03c173c7773ea85aeffa0f699e02f63c7f6a85",
+        "combined_count": 417,
+        "combined_sha256": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814"
+    },
+    "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "cb7eb2b998a756bd77c8c72ba539b6caf281f953301ffd546007885a1f7f040f",
+        "combined_count": 119,
+        "combined_sha256": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "prospective": {
+        "candidate_count": 416,
+        "candidate_sha256": "2d21064d1e2c80aa08aaf533bd03c173c7773ea85aeffa0f699e02f63c7f6a85",
+        "combined_count": 417,
+        "combined_sha256": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc"
+    },
+    "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "cb7eb2b998a756bd77c8c72ba539b6caf281f953301ffd546007885a1f7f040f",
+        "combined_count": 119,
+        "combined_sha256": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "prospective": {
+        "candidate_count": 416,
+        "candidate_sha256": "2d21064d1e2c80aa08aaf533bd03c173c7773ea85aeffa0f699e02f63c7f6a85",
+        "combined_count": 417,
+        "combined_sha256": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323"
+    },
+    "ordinary.arithmetic.memory_or32rm.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 119,
+        "candidate_sha256": "cb7eb2b998a756bd77c8c72ba539b6caf281f953301ffd546007885a1f7f040f",
+        "combined_count": 119,
+        "combined_sha256": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "prospective": {
+        "candidate_count": 416,
+        "candidate_sha256": "2d21064d1e2c80aa08aaf533bd03c173c7773ea85aeffa0f699e02f63c7f6a85",
+        "combined_count": 417,
+        "combined_sha256": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427"
+    },
+    "ordinary.arithmetic.observe_add_byte.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "3e366e4de3d0f153bdc389cc893c625f6800bf4b60d4b0971daf8ab6da5343f4",
+        "combined_count": 112,
+        "combined_sha256": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-observe-add-byte"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "eb4406760f572725c7dbe1ac76bc1d9b3b8ea543a4939171bd11fe7421c745eb",
+        "combined_count": 411,
+        "combined_sha256": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93"
+    },
+    "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "3e366e4de3d0f153bdc389cc893c625f6800bf4b60d4b0971daf8ab6da5343f4",
+        "combined_count": 112,
+        "combined_sha256": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.mov.ah-dl.leaf",
+        "x86-64.observation.differential-observe-mov-ah"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "eb4406760f572725c7dbe1ac76bc1d9b3b8ea543a4939171bd11fe7421c745eb",
+        "combined_count": 411,
+        "combined_sha256": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e"
+    },
+    "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "3e366e4de3d0f153bdc389cc893c625f6800bf4b60d4b0971daf8ab6da5343f4",
+        "combined_count": 112,
+        "combined_sha256": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.mov.ax-dx.leaf",
+        "x86-64.observation.differential-observe-mov-ax"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "eb4406760f572725c7dbe1ac76bc1d9b3b8ea543a4939171bd11fe7421c745eb",
+        "combined_count": 411,
+        "combined_sha256": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585"
+    },
+    "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "3e366e4de3d0f153bdc389cc893c625f6800bf4b60d4b0971daf8ab6da5343f4",
+        "combined_count": 112,
+        "combined_sha256": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.mov.eax-edx.leaf",
+        "x86-64.observation.differential-observe-mov-eax"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "eb4406760f572725c7dbe1ac76bc1d9b3b8ea543a4939171bd11fe7421c745eb",
+        "combined_count": 411,
+        "combined_sha256": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30"
+    },
+    "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "3e366e4de3d0f153bdc389cc893c625f6800bf4b60d4b0971daf8ab6da5343f4",
+        "combined_count": 112,
+        "combined_sha256": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.differential-observe-shr-dword",
+        "x86-64.shr.r32-cl.leaf"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "eb4406760f572725c7dbe1ac76bc1d9b3b8ea543a4939171bd11fe7421c745eb",
+        "combined_count": 411,
+        "combined_sha256": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda"
+    },
+    "ordinary.arithmetic.sequence_alias.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "599354f60ea4df509ad277f28fc2e5a4e41fb94db1d0b1fbb36bef93d8f72161",
+        "combined_count": 112,
+        "combined_sha256": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-alias"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "03823243264d54d90a79ccca4812f2c0252cfb9052b8d0b819ceb329c0a0624a",
+        "combined_count": 411,
+        "combined_sha256": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73"
+    },
+    "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "599354f60ea4df509ad277f28fc2e5a4e41fb94db1d0b1fbb36bef93d8f72161",
+        "combined_count": 112,
+        "combined_sha256": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-carry-borrow"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "03823243264d54d90a79ccca4812f2c0252cfb9052b8d0b819ceb329c0a0624a",
+        "combined_count": 411,
+        "combined_sha256": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953"
+    },
+    "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "599354f60ea4df509ad277f28fc2e5a4e41fb94db1d0b1fbb36bef93d8f72161",
+        "combined_count": 112,
+        "combined_sha256": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-flag-preserve"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "03823243264d54d90a79ccca4812f2c0252cfb9052b8d0b819ceb329c0a0624a",
+        "combined_count": 411,
+        "combined_sha256": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b"
+    },
+    "ordinary.arithmetic.sequence_join.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "599354f60ea4df509ad277f28fc2e5a4e41fb94db1d0b1fbb36bef93d8f72161",
+        "combined_count": 112,
+        "combined_sha256": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-join"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "03823243264d54d90a79ccca4812f2c0252cfb9052b8d0b819ceb329c0a0624a",
+        "combined_count": 411,
+        "combined_sha256": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972"
+    },
+    "ordinary.arithmetic.sequence_shift.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "599354f60ea4df509ad277f28fc2e5a4e41fb94db1d0b1fbb36bef93d8f72161",
+        "combined_count": 112,
+        "combined_sha256": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-shift"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "03823243264d54d90a79ccca4812f2c0252cfb9052b8d0b819ceb329c0a0624a",
+        "combined_count": 411,
+        "combined_sha256": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d"
+    },
+    "ordinary.arithmetic.sequence_stack.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 112,
+        "candidate_sha256": "599354f60ea4df509ad277f28fc2e5a4e41fb94db1d0b1fbb36bef93d8f72161",
+        "combined_count": 112,
+        "combined_sha256": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.sequence.differential-sequence-stack"
+      ],
+      "prospective": {
+        "candidate_count": 410,
+        "candidate_sha256": "03823243264d54d90a79ccca4812f2c0252cfb9052b8d0b819ceb329c0a0624a",
+        "combined_count": 411,
+        "combined_sha256": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77"
+    },
+    "ordinary.arithmetic.shift_dword.ci6c1.v1": {
+      "direct": {
+        "candidate_count": 111,
+        "candidate_sha256": "dc55d16399fb72f3679bcaa6cc03f241d12b662c7813327cf126ef0b86d52d9f",
+        "combined_count": 111,
+        "combined_sha256": "df3b2868370bcabc061af195b371eca5924460d28bac36681bcfa768be9b1d11",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ]
+        }
+      },
+      "forms": [
+        "x86-64.observation.differential-shift-dword",
+        "x86-64.shr.r32-cl.leaf"
+      ],
+      "prospective": {
+        "candidate_count": 409,
+        "candidate_sha256": "a026ab641e2e1700f508171b5e825a48324fb5ad6ba67daeeee5b55bef18e93b",
+        "combined_count": 410,
+        "combined_sha256": "1bc2c4e84666a9227a23ca333a03bcb4a63e6f898cb740c8cf06602dfbc8c081",
+        "delta": {
+          ".github/actions/differential-test/action.yml": [
+            "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+            "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+          ],
+          "tests/differential/negative_plan.py": [
+            "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+            "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+          ],
+          "tests/differential/retirement_fixture.py": [
+            "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+            "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+          ],
+          "tests/differential/test_invocation.py": [
+            "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+            "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+          ],
+          "tests/differential/test_native_differential.py": [
+            "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+            "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+          ],
+          "tests/differential/test_negative_evidence.py": [
+            "",
+            "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+          ]
+        }
+      },
+      "reviewed_contract_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866"
+    }
+  },
+  "corrected": "8605686101f33480c2cfcef4ef530fef8f260eca",
+  "corrected_validation": {
+    "historical": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.exact-width.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-and32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mr.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp64mi32.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-or32rm.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.prior-store.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.rep-progress.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.scalar-faults.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 31,
+        "unknown": 1
+      },
+      "pilot": "validated",
+      "report_sha256": "02d9f042cdd84128c9caf1228791737f0a4189e8871f6973cbb66fe1f7104080",
+      "requiring_review": [],
+      "validation_failures": []
+    },
+    "rows_sha256": "d93aab0cd613215cb46c315227e69b1b5edfdb8522486c71a98dad140341aec9",
+    "structural": {
+      "changed": {
+        "managed.crossing-rejection.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.exact-width.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-and32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mi.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp32mr.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-cmp64mi32.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.memory-or32rm.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.prior-store.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.rep-progress.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "managed.scalar-faults.ci6c1.v1": "d7c4c5e23abd5c5c3c3e1d2ac9cc2ec7e2cf8434b6b61f8c142835ba30c61ac4",
+        "ordinary.arithmetic.flag_add.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.imul_immediate.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_alias.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_join.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_shift.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.sequence_stack.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412",
+        "ordinary.arithmetic.shift_dword.ci6c1.v1": "9f77e8475c2606474d3ef22af0d44cf6d21595d46b37db3722ada8ab3dea5412"
+      },
+      "changed_count": 29,
+      "forms": {
+        "stale": 29,
+        "unknown": 1,
+        "unqualified": 2
+      },
+      "pilot": "not-run",
+      "report_sha256": "10e469f143276c8a9b5034f483f4613920871f12f7aaea08419247cea1aec783",
+      "requiring_review": [],
+      "validation_failures": []
+    }
+  },
+  "form_links": 36,
+  "form_projections": {
+    "x86-64.add.r8-r8.low-byte.leaf": {
+      "ordinary.arithmetic.flag_add.ci6c1.v1": "1bc2c4e84666a9227a23ca333a03bcb4a63e6f898cb740c8cf06602dfbc8c081",
+      "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.and.m32-imm32": {
+      "managed.memory-and32mi.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+      "ordinary.arithmetic.memory_and32mi.ci6c1.v1": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d"
+    },
+    "x86-64.cmp.m32-imm32": {
+      "managed.memory-cmp32mi.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+      "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d"
+    },
+    "x86-64.cmp.m32-r32": {
+      "managed.memory-cmp32mr.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+      "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d"
+    },
+    "x86-64.cmp.m64-imm32": {
+      "managed.memory-cmp64mi32.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+      "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d"
+    },
+    "x86-64.imul.r32-r32-imm32": {
+      "ordinary.arithmetic.imul_immediate.ci6c1.v1": "db4b008b88ba6fba455a1f6c3b406aeec6697681df0e70da75eb59094f261e34"
+    },
+    "x86-64.mov.ah-dl.leaf": {
+      "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.mov.ax-dx.leaf": {
+      "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.mov.eax-edx.leaf": {
+      "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.observation.differential-flag-add": {
+      "ordinary.arithmetic.flag_add.ci6c1.v1": "1bc2c4e84666a9227a23ca333a03bcb4a63e6f898cb740c8cf06602dfbc8c081"
+    },
+    "x86-64.observation.differential-observe-add-byte": {
+      "ordinary.arithmetic.observe_add_byte.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.observation.differential-observe-mov-ah": {
+      "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.observation.differential-observe-mov-ax": {
+      "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.observation.differential-observe-mov-eax": {
+      "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.observation.differential-observe-shr-dword": {
+      "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd"
+    },
+    "x86-64.observation.differential-shift-dword": {
+      "ordinary.arithmetic.shift_dword.ci6c1.v1": "1bc2c4e84666a9227a23ca333a03bcb4a63e6f898cb740c8cf06602dfbc8c081"
+    },
+    "x86-64.observation.managed-crossing-rejection": {
+      "managed.crossing-rejection.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8"
+    },
+    "x86-64.observation.managed-exact-width": {
+      "managed.exact-width.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8"
+    },
+    "x86-64.observation.managed-rep-progress": {
+      "managed.rep-progress.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8"
+    },
+    "x86-64.observation.managed-scalar-faults": {
+      "managed.scalar-faults.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8"
+    },
+    "x86-64.or.r32-m32": {
+      "managed.memory-or32rm.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8",
+      "ordinary.arithmetic.memory_or32rm.ci6c1.v1": "6488d6faaf03be2ea6a8ab53a5582bbfcdf2a0c40b838a7b58ee94ab9015cf4d"
+    },
+    "x86-64.sequence.differential-sequence-alias": {
+      "ordinary.arithmetic.sequence_alias.ci6c1.v1": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a"
+    },
+    "x86-64.sequence.differential-sequence-carry-borrow": {
+      "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a"
+    },
+    "x86-64.sequence.differential-sequence-flag-preserve": {
+      "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a"
+    },
+    "x86-64.sequence.differential-sequence-join": {
+      "ordinary.arithmetic.sequence_join.ci6c1.v1": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a"
+    },
+    "x86-64.sequence.differential-sequence-shift": {
+      "ordinary.arithmetic.sequence_shift.ci6c1.v1": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a"
+    },
+    "x86-64.sequence.differential-sequence-stack": {
+      "ordinary.arithmetic.sequence_stack.ci6c1.v1": "0139f3f18497adf3bca9c5e26ed3a2734c514b993ffb7718d4928015c9102e2a"
+    },
+    "x86-64.sequence.managed-prior-store": {
+      "managed.prior-store.ci6c1.v1": "e81fbf02ca5da19d694de929254f2c6d43653cd5f7606769f1de348e9e84f1c8"
+    },
+    "x86-64.shr.r32-cl.leaf": {
+      "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": "d889625fce403f7723a1daff4912e062e288e09086eb28425bc72f08c2910dfd",
+      "ordinary.arithmetic.shift_dword.ci6c1.v1": "1bc2c4e84666a9227a23ca333a03bcb4a63e6f898cb740c8cf06602dfbc8c081"
+    }
+  },
+  "forms_sha256": "369f22b33b4d86959038361fe847e8456a2be29f806ad1c038d5c12f7e46e4e9",
+  "measured_q2a": "6aa3e561faf259dd6cd56a8614bec52921e1a957",
+  "observations_sha256": "88fb53634daad64e02353dad23f2d91c41947b39e0f471c44d98bed0aeffc270",
+  "retained": 459,
+  "shared": {
+    "candidate_count": 338,
+    "candidate_sha256": "f7fc56ae774495880a387beec0dfa25483f56f0c4e6d58893157862b9a492cfa",
+    "combined_count": 339,
+    "combined_sha256": "130d64c5c2f93c05a8af00b2601a9d409c777733dbf5d6453bdceec86b86ae2a",
+    "delta": {
+      ".github/actions/differential-test/action.yml": [
+        "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+        "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+      ],
+      "tests/differential/negative_plan.py": [
+        "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+        "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+      ],
+      "tests/differential/retirement_fixture.py": [
+        "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+        "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+      ],
+      "tests/differential/test_invocation.py": [
+        "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+        "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+      ],
+      "tests/differential/test_native_differential.py": [
+        "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+        "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+      ],
+      "tests/differential/test_negative_evidence.py": [
+        "",
+        "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+      ]
+    }
+  },
+  "successors": []
+}
