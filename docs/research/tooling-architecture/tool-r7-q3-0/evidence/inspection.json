@@ -1,0 +1,43 @@
+{
+  "inspection_date_local": "2026-12-13",
+  "scope": "Recorded Forge owners and local aggregate boot information only",
+  "allocation": {
+    "root": "build/tmp/rec2b1c",
+    "cohort": "cohorts/dev",
+    "branch": "codex/a2-rec2b1c-native-scalability",
+    "physical_worktree_and_configuration_match": true,
+    "active_equals_original_start": true,
+    "retained_local_hashes": 186,
+    "matched_export_files": 46,
+    "regular_files": 1325,
+    "regular_bytes": 241458433,
+    "directories_including_root": 227,
+    "preservation_snapshot_equal": true
+  },
+  "environment": {
+    "inspectable": true,
+    "same_local_execution_context": true,
+    "private_junit_hostname_matches": true,
+    "platform_matches": true,
+    "boot_relation": "before acquisition",
+    "independent_fresh_environment_record": false,
+    "original_owner_settlement_route_found": false,
+    "all_current_obligations_settled": false,
+    "reservations": "unresolved",
+    "quarantine_preserved": true,
+    "maintainer_clearance": false
+  },
+  "other_owners": {
+    "earlier_dev": {
+      "guest_process_active": true,
+      "bound_progress_matches": true,
+      "last_event": "launch",
+      "operation": 558,
+      "operation_return_observed": false
+    },
+    "earlier_sanitize": "configuration failure, no active claim observed at preset root",
+    "earlier_release_differential": "failed case retained, case cleanup reported by that producer",
+    "earlier_files_preserved": 6,
+    "tooling_markers": "Q2 baseline and corrected retired records present before acquisition. Q2a and Q2a.1 also have retained retirement markers. No conflicting active marker observed at inspected tooling roots."
+  }
+}

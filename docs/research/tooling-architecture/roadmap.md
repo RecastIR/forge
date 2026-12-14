@@ -45,3 +45,50 @@ On December 10, 2026, the maintainer accepted **TOOL-D01 through TOOL-D12** as w
 | TOOL.4 · retirement | Remove a completed migration's active compatibility wrapper/dependency after caller audit, rollback review and retirement criteria. | Preserve original code in historical commits/bundles, original reports and failed observations. Review dependency removal against all other tools. Stop whenever remaining exceptions are justified. | Small per cutover; historical provenance is a prerequisite |
 
 **Immediate A1 prerequisites** are the existing INT.3 release and qualification gates, pinned upstream source and MinGW toolchain, reproducible Debug/Release PE identity and inventory, and resolution of actual owner gaps before selected-computation comparison. **Parallel work** can use Slot B for TOOL.1 or a portable evidence corpus while Slot A inventories the unmodified zlib 1.3.1 routine. **Deferred work** includes wholesale build-wrapper consolidation, broad process ownership replacement and final aggregate migration. None is required to begin inventory on the evidence examined. TOOL.0 starts neither application implementation nor another native campaign. [INT.3 implementation sequence](../architecture-integration/int3/README.md)
+
+## Native qualification prerequisites
+
+**December 13, 2026 · TOOL.R7-Q3.0 amendment.** TOOL takes responsibility
+for the [infrastructure work identified by A2.REC.2b.1c](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/decisions.md).
+The application track retains compiler work and its semantic expectations.
+This adds prerequisites to the [accepted migration direction](tool-r1/decisions.md#migration-roadmap)
+while preserving previous decision records. See the [owner matrix](tool-r7/transition.md#native-qualification-amendment)
+for authority and reuse boundaries.
+
+**Operational hold.** No heavy work on the affected host until independently
+verified clearance and maintainer acceptance. No step below grants an
+allocation or starts the next step. Offline design can proceed under
+separate authority. Keep at most two concurrent development tasks in
+total, including bounded compiler work, source analysis, architecture or
+portable controls that consume no held capacity.
+
+| Order | Responsibility | Required evidence before advancement |
+| --- | --- | --- |
+| [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) | Interrupted allocation settlement and host clearance | Review historical, recovery, environmental and admission decisions separately. Keep operational closure pending until clearance is accepted. |
+| TOOL.R7-Q3 | Native suite process ownership and interruption safety | Map console, executable, stack and image lifetimes across interruption. Reserve before dispatch, latch failure, retain partial streams, prove direct consumption and family retirement, then release or quarantine. |
+| TOOL.R7-Q4 | Shared host-resource reservation and admission | Coordinate owner claims across jobs, builds and worktrees. Exclude conflicting or ambiguous operations through settlement. Preserve all existing owner restrictions. |
+| TOOL.R7-Q5 | Cumulative budgets and complete independent receipt reconciliation | Charge setup through cleanup and publication once per original suite. Preserve order and require one complete disjoint set of independently expected methods, subtests, commands, products, streams and effects. Reject missing, repeated, skipped, stale, truncated or unsettled work. |
+| TOOL.R7-Q6 | Fresh executable first-launch latency attribution | Compare controlled Python and Go invocations, preserving fresh publications, toolchains, variants, first and subsequent calls, semantics and observer controls. Attribute launch and collection intervals independently. |
+| TOOL.R7-Q7 | Coordinated native scheduling and workload scalability | Cost companion delays, queue time, contention and workload growth against original suite targets and whole-job limits. Require a falsifiable improvement prediction and paired evidence before changing scheduling. Defer work that cannot fit. |
+| TOOL.R7-Q8 | Combined infrastructure acceptance and qualification readiness | Review exact integration, producer identities, complete baseline and treatment pairs, repeatability, adverse controls, reference and aggregate verification, successor bindings and rollback. Require independent acceptance before a separate campaign. |
+| TOOL.R8 | Production authority transition | Separate authorization and qualification per responsibility. Preserve historical replay and prove safe retirement of displaced callers. |
+
+Go-only active project-owned tooling remains the strategic objective.
+**Go has not been demonstrated to remove the approximately 400 ms fresh
+executable first-launch penalty.** The [retained measurements](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/attribution.md)
+leave the mechanism unresolved. No comparison pair established a speedup.
+
+Keep the original drivers and registrations first. Any proposed grouping
+must preserve the [independent observations and budgets](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/architecture.md).
+Account for 101 methods on #129 versus 100 on its main reference,
+including 64 saved-dispatch executions per required configuration.
+Recompute discovery and association impacts on the actual future tree.
+Preserve Dev and Sanitize 89 each, selected Release 7, 3/2/1 workers,
+four differential workers, 55/65/40 minute jobs, all command and suite
+watchdogs, engineering targets, locks and independent qualification gates.
+No new partition timers, retries or time transfers.
+
+The A2 compiler findings and the prior watchdog investigation stay
+accepted. Native F2 remains open. Keep A2.REC.2c and affected production
+integration blocked until applicable prerequisites and separately
+authorized qualification are satisfied. Strict AOT only.

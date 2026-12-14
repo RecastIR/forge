@@ -1,0 +1,80 @@
+{
+  "C01": {
+    "H": "CONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Eligible for separate heavy-work authorization."
+  },
+  "C02": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "C03": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "C04": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "C05": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "C06": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "C07": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Withhold heavy work pending additional evidence."
+  },
+  "C08": {
+    "H": "UNCONFIRMED",
+    "R": "No additional recovery required.",
+    "E": "ESTABLISHED",
+    "A": "Eligible for separate heavy-work authorization."
+  },
+  "C09": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "C10": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "UNAVAILABLE FOR INSPECTION",
+    "A": "Withhold heavy work pending additional evidence."
+  },
+  "C11": {
+    "H": "UNCONFIRMED",
+    "R": "Recovery unavailable or unsupported.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending additional evidence."
+  },
+  "C12": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  },
+  "incident": {
+    "H": "UNCONFIRMED",
+    "R": "Supported operational recovery required.",
+    "E": "NOT ESTABLISHED",
+    "A": "Withhold heavy work pending recovery."
+  }
+}
