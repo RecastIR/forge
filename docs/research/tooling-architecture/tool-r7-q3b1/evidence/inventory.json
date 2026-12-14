@@ -1,0 +1,183 @@
+{
+  "base": "482f269d84f4a676a0ca1b2a531c671f6e13fdec",
+  "base_selected": [
+    "tools/compilation-units.FuzzRetirementReplay",
+    "tools/compilation-units.TestActualLinkInvocationRequiresExactObjectsAndTools",
+    "tools/compilation-units.TestActualObjectTailInspection",
+    "tools/compilation-units.TestChangedObjectBytesDoNotReuseAnInspectionIdentity",
+    "tools/compilation-units.TestCommandHelper",
+    "tools/compilation-units.TestCommandOrderPreservesPreconditionsAndInspectionBeforeLink",
+    "tools/compilation-units.TestDuplicateExperimentCannotReplaceFailure",
+    "tools/compilation-units.TestExecutedArtifactMustMatchBoundInput",
+    "tools/compilation-units.TestExpectedInventorySurvivesEarlyInputFailure",
+    "tools/compilation-units.TestExpectedRejectionRequiresNormalExitAndRetainsStreams",
+    "tools/compilation-units.TestFailFastPreservesO2AndNegativeInventory",
+    "tools/compilation-units.TestFailedNativeLaunchRetainsItsAttemptWithoutInventingOutput",
+    "tools/compilation-units.TestFailedRetirementReplay",
+    "tools/compilation-units.TestFailedTraceStillRequiresPredecessors",
+    "tools/compilation-units.TestGeneratedArtifactIsBoundAcrossConsumers",
+    "tools/compilation-units.TestInputsAreBoundBeforeAndAfterConsumer",
+    "tools/compilation-units.TestInstrumentedRetirement",
+    "tools/compilation-units.TestInterruptedCommandCannotCompleteCapture",
+    "tools/compilation-units.TestInterruptedPublication",
+    "tools/compilation-units.TestLinkedTailResolvesDirectEntryAndRejectsCallsOrStubs",
+    "tools/compilation-units.TestNativeCommandInventoryIsConfigurationComplete",
+    "tools/compilation-units.TestNativeCommandsCannotHideUnderPreconditions",
+    "tools/compilation-units.TestNativeContractRejectsDifferentConfigurationAndArtifact",
+    "tools/compilation-units.TestNativeHeaderMarkerDoesNotBecomeAFunctionBoundary",
+    "tools/compilation-units.TestNativePreconditionsRejectWrongHostAndToolchain",
+    "tools/compilation-units.TestObserveAmbiguity",
+    "tools/compilation-units.TestObserveDarwinInvalidMembership",
+    "tools/compilation-units.TestObserveDarwinParity",
+    "tools/compilation-units.TestObserveImmediate",
+    "tools/compilation-units.TestObserveStopped",
+    "tools/compilation-units.TestOfflineHistoricalPreflightsCannotBePromoted",
+    "tools/compilation-units.TestOfflineInventoryRejectsIncompleteAndContradictoryConfigurations",
+    "tools/compilation-units.TestOfflineInventoryRetainsO2AfterO0Failure",
+    "tools/compilation-units.TestOfflineJSONAndPathAmbiguitiesAreRejected",
+    "tools/compilation-units.TestOfflineOwnershipSensitivity",
+    "tools/compilation-units.TestOfflineProcessOutcomesRejectDiagnosticOnlySuccess",
+    "tools/compilation-units.TestOfflineReplayKeepsRealBlockedCaptureUnqualified",
+    "tools/compilation-units.TestOfflineReplayRejectsChangedObserverEvenAfterRehash",
+    "tools/compilation-units.TestOfflineReplayRejectsMissingRawObservation",
+    "tools/compilation-units.TestOfflineSubstantiveFailureIsNotJustHashRejection",
+    "tools/compilation-units.TestOwnerBoundaryChanges",
+    "tools/compilation-units.TestOwnerConstruction",
+    "tools/compilation-units.TestOwnerRendezvous",
+    "tools/compilation-units.TestOwnerRepeatedRetirementAndFiles",
+    "tools/compilation-units.TestOwnerResources",
+    "tools/compilation-units.TestOwnerSignalCancellation",
+    "tools/compilation-units.TestOwnerUnconfirmed",
+    "tools/compilation-units.TestPinnedBuildRetainsObservableSourceIdentity",
+    "tools/compilation-units.TestPositiveCommandRetainsExactRawObservation",
+    "tools/compilation-units.TestPositiveOnlyCannotCompleteRequiredInventory",
+    "tools/compilation-units.TestProducerArtifactRejectsChangedBytesLengthAndSymlinks",
+    "tools/compilation-units.TestProducerManifestRejectsAmbiguousJSON",
+    "tools/compilation-units.TestProducerSourceDigestBindsNamesBytesAndCompleteInventory",
+    "tools/compilation-units.TestQuotedInvocationDoesNotEvaluateShellSyntax",
+    "tools/compilation-units.TestRawObjectObservationMatchesExactInstructionAndRelocation",
+    "tools/compilation-units.TestRemainingDescendantCannotQualifyNegativeControl",
+    "tools/compilation-units.TestRunReleasesWaitAuthority",
+    "tools/compilation-units.TestTailObjectRejectsContradictoryMechanisms",
+    "tools/compilation-units.TestTerminalCapture",
+    "tools/compilation-units.TestTerminalFirstAtWait",
+    "tools/compilation-units.TestTerminalMembershipError",
+    "tools/compilation-units.TestTerminalOwner",
+    "tools/compilation-units.TestTerminalRepeatC13",
+    "tools/compilation-units.TestTerminalReplay",
+    "tools/compilation-units.TestTimeoutAndMissingToolCannotPassNegativeControl",
+    "tools/compilation-units.TestTrustedProducerInventoryMatchesSnapshot",
+    "tools/compilation-units.TestUnexpectedFailuresCannotQualifyNegativeControls",
+    "tools/compilation-units.TestUnselectedLLVMIsBlockedInsteadOfANegativePass"
+  ],
+  "base_selections": {
+    "test": [
+      "tools/compilation-units"
+    ],
+    "vet": [
+      "tools/compilation-units"
+    ]
+  },
+  "current": {
+    "declared": 244,
+    "missing": [],
+    "moved": {
+      "TestObserveAmbiguity": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait"
+      ],
+      "TestObserveDarwinInvalidMembership": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait"
+      ],
+      "TestObserveDarwinParity": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait"
+      ],
+      "TestObserveImmediate": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait"
+      ],
+      "TestObserveStopped": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait"
+      ]
+    },
+    "revision": "d57e97664733b7e38f62697f30a04ea5d1c4fb1f",
+    "selected": 76,
+    "selections": {
+      "test": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait/..."
+      ],
+      "vet": [
+        "tools/compilation-units",
+        "tools/internal/reservedwait/..."
+      ]
+    },
+    "unvetted": []
+  },
+  "extracted": {
+    "declared": 238,
+    "missing": [
+      "tools/compilation-units.TestObserveAmbiguity",
+      "tools/compilation-units.TestObserveDarwinInvalidMembership",
+      "tools/compilation-units.TestObserveDarwinParity",
+      "tools/compilation-units.TestObserveImmediate",
+      "tools/compilation-units.TestObserveStopped"
+    ],
+    "moved": {},
+    "revision": "700b679a1907d79076ac0538fbeb7c4e20143a0f",
+    "selected": 66,
+    "selections": {
+      "test": [
+        "tools/compilation-units"
+      ],
+      "vet": [
+        "tools/compilation-units"
+      ]
+    },
+    "unvetted": []
+  },
+  "not_on_runner": [
+    "tools/internal/reservedwait.TestObserveLinuxVisibility"
+  ],
+  "toolchain_listing": {
+    "names": 76,
+    "packages": [
+      "./compilation-units",
+      "./internal/reservedwait/..."
+    ]
+  },
+  "workflow": {
+    "added": [
+      "      - tools/internal/reservedwait/**",
+      "      - name: Test the shared reserved wait and its observers",
+      "        id: reservedwait-tests",
+      "        shell: bash",
+      "        run: |",
+      "          set +e",
+      "          go -C tools test ./internal/reservedwait/... \\",
+      "            > \"$CAPTURE_ROOT/reservedwait-test.stdout\" 2> \"$CAPTURE_ROOT/reservedwait-test.stderr\"",
+      "          result=$?",
+      "          printf '%s\\n' \"$result\" > \"$CAPTURE_ROOT/reservedwait-test.exit\"",
+      "          cat \"$CAPTURE_ROOT/reservedwait-test.stdout\"",
+      "          cat \"$CAPTURE_ROOT/reservedwait-test.stderr\" >&2",
+      "          exit \"$result\"",
+      "      - name: Vet the shared reserved wait",
+      "        id: reservedwait-vet",
+      "        shell: bash",
+      "        run: |",
+      "          set +e",
+      "          go -C tools vet ./internal/reservedwait/... \\",
+      "            > \"$CAPTURE_ROOT/reservedwait-vet.stdout\" 2> \"$CAPTURE_ROOT/reservedwait-vet.stderr\"",
+      "          result=$?",
+      "          printf '%s\\n' \"$result\" > \"$CAPTURE_ROOT/reservedwait-vet.exit\"",
+      "          cat \"$CAPTURE_ROOT/reservedwait-vet.stdout\"",
+      "          cat \"$CAPTURE_ROOT/reservedwait-vet.stderr\" >&2",
+      "          exit \"$result\""
+    ],
+    "added_lines": 25,
+    "removed_lines": 0
+  }
+}

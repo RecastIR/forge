@@ -1,0 +1,52 @@
+{
+  "original": "e522ad4ca3a8fabd7061b0346ff932ca1d22822f",
+  "restored": {
+    "tools/internal/cteststage/live.go": "f37572bb2711ef31839de581693fc6d5aa011f46ec0c4ee75ae6ab214106d999",
+    "tools/internal/cteststage/live_process.go": "aab05594d0a15093b2aaa3e5cf89e068b6fbfc9568cbe9009ffa1cb107be4283",
+    "tools/internal/cteststage/retirement.go": "ea319e47136e74c5e4712850c56fccee2a819114c82a887581cf4175a923dc10",
+    "tools/internal/cteststage/retirement_test.go": null,
+    "tools/internal/reservedwait/owner.go": "30346aa4ebd64d81f037e867c541df895d3c52b8c8ffa0870085359302acf219",
+    "tools/internal/reservedwait/owner_test.go": null
+  },
+  "revision": "d57e97664733b7e38f62697f30a04ea5d1c4fb1f",
+  "runs": {
+    "corrected": {
+      "command": [
+        "go",
+        "test",
+        "-mod=vendor",
+        "-buildvcs=false",
+        "-p=1",
+        "-parallel=1",
+        "-count=1",
+        "-v",
+        "-run",
+        "^TestQ3b1ExpiryWitness$",
+        "./internal/cteststage"
+      ],
+      "exit": 0,
+      "log": "=== RUN   TestQ3b1ExpiryWitness\n--- PASS: TestQ3b1ExpiryWitness (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.209s\n"
+    },
+    "original": {
+      "command": [
+        "go",
+        "test",
+        "-mod=vendor",
+        "-buildvcs=false",
+        "-p=1",
+        "-parallel=1",
+        "-count=1",
+        "-v",
+        "-run",
+        "^TestQ3b1ExpiryWitness$",
+        "-overlay=$OUT/overlay.json",
+        "./internal/cteststage"
+      ],
+      "exit": 1,
+      "log": "=== RUN   TestQ3b1ExpiryWitness\n    script.go:78: enclosing boundary ignored\n--- FAIL: TestQ3b1ExpiryWitness (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.213s\nFAIL\n"
+    }
+  },
+  "testkit_sha256": "05fb07cad2512c1a13b96c33a7d075aef667588785ae16e3506a629fda8ffe41",
+  "witness": "tools/internal/cteststage/boundary_test.go",
+  "witness_sha256": "8103993cd36761f2f90fc7ef09b555d29ebb525f6658da74de2fb94933f9ca10"
+}
