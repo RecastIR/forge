@@ -61,14 +61,14 @@ EMPTY = dict(Cut="", Fault="", Outcome="", Part="")
 
 def case(control, name, steps, *, twin="clean", change="", cut=None, fail="",
          veto=False, settlement=True, observe=True, target=None, result=None,
-         probe="busy", row=False, probe_root="root-b"):
+         probe="busy", row=False, replay=True, probe_root="root-b"):
     prefix = f"C{control:02}-"
     tx = target or "t" + str(len(steps))
     trial = dict(Bind=BIND, Change=change, Control=control, Cut=cut or EMPTY,
                  External=FACTS, Failure=fail, Genesis=sha(BIND), Id=prefix + name,
                  Observation=observe, Paper=row,
                  Probe=request(12, "acquire", "B", Tx="probe", Root=probe_root),
-                 Requests=sequence(steps), Settlement=settlement, Target=tx,
+                 Replay=replay, Requests=sequence(steps), Settlement=settlement, Target=tx,
                  Twin=prefix + twin, Version=1, Veto=veto)
     outcome = result or ("C", steps[-1][1])
     expected = dict(Class=outcome[0], Id=trial["Id"], Input=sha(trial),
@@ -97,6 +97,7 @@ def scenarios():
     yield case(1, "precedence", available + [step("acquire", "fifo")], probe="duplicate-request")
     yield case(1, "dequeue", available + [step("dequeue", "granted", "B", Proof=queue_hash)], probe="already-held")
     yield case(1, "leave", G1 + [step("leave", "left")])
+    yield case(1, "reuse-task", G1 + [step("leave","left"),step("register","reserved-task")])
     for name, reason, changes in [
         ("clock", "clock", dict(At=0)), ("domain", "clock", dict(Clock="other")),
         ("deadline", "budget", dict(Deadline=3)), ("overrun", "budget", dict(Budget=98)),
@@ -107,6 +108,7 @@ def scenarios():
     yield case(2, "clean", G1)
     yield case(2, "later", G1 + [step("acquire", "busy", "B")], target="t3", result=("C", "granted"))
     yield case(2, "lost", G1, cut=dict(EMPTY, Part="ack", Cut="lost"))
+    yield case(2, "disconnected", G1, change="disconnect", result=("U","owner-lost"), probe="owner-lost")
     yield case(2, "hold", G1, veto=True, probe="external-hold")
     yield case(3, "clean", RUN + CLOSE, probe="granted")
     yield case(3, "foreign", BORROW + [step("release", "foreign-owner", "B")])
@@ -116,6 +118,11 @@ def scenarios():
         step("stop", "closed"), step("start", "stopped", Proof="t5"),
         step("permit", "stopped", Proof="t4"), step("resolve", "resolved", Proof="t5/non-start"),
         step("return", "returned", Proof="t4"), step("release", "released")], probe="granted")
+    yield case(3, "stop-first", BORROW + [step("stop","closed"),step("permit","stopped",Proof="t4"),
+               step("return","returned",Proof="t4"),step("release","released")],probe="granted")
+    yield case(3, "missing-borrow", G1 + [step("permit","no-borrow")])
+    yield case(3, "foreign-producer", G1 + [step("borrow","grant-binding",Producer="sibling")])
+    yield case(3, "overrun", BORROW + [step("permit","borrow-budget",Proof="t4",Budget=36)])
     yield case(3, "outstanding", RUN + [step("return", "intent-open")])
     yield case(3, "false-nonstart", RUN + [step("resolve", "unsettled", Proof="t5/non-start")])
     yield case(13, "clean", RUN + CLOSE, probe="granted")
@@ -147,6 +154,8 @@ def scenarios():
         yield case(30,change,G1,change=change,cut=dict(EMPTY,Part="P",Cut="checked",Outcome="new"),
                    result=("N" if reason=="untouched" else "U",reason),
                    probe="granted" if reason=="untouched" else reason)
+    yield case(24,"no-proof",G2+[step("release","unsettled",Proof="")])
+    yield case(24,"unavailable-witness",G3,cut=dict(EMPTY,Part="witness",Cut="missing"),result=("N","untouched"))
     yield case(24,"missing-close",G3,settlement=False,result=("U","close-witness"),probe="close-witness")
     for fault in ["",*BARRIERS,"replay","gap"]:
         reason = {"":"released","replay":"replay-unavailable","gap":"stale-snapshot"}.get(fault,"barrier-"+fault)
@@ -190,7 +199,7 @@ def matrix():
         probe = result[1] if result[0]=="U" else "external-hold" if veto else "granted" if eligible else "busy"
         label = "-".join((part,phase,outcome,"".join(str(int(x)) for x in flags)))
         yield case(c,label,G1 if c==23 else G3,cut=dict(EMPTY,Part=part,Cut=phase,Outcome=outcome),
-                   fail=failure,veto=veto,settlement=settlement,result=result,probe=probe,row=True)
+                   fail=failure,replay=replay,veto=veto,settlement=settlement,result=result,probe=probe,row=True)
 
 
 def faults():
@@ -200,9 +209,9 @@ def faults():
                     ("sync","syncing","debris"),("close","closing","debris"),
                     ("publish-old","publishing","debris"),("publish-new","publishing","new"),
                     ("directory","directory","new"),("check","checked","new")]:
-                yield case(c, part+"-io-"+fault,steps,fail="integrity",
+                yield case(c, part+"-io-"+fault,steps,fail="",
                            cut=dict(Part=part,Cut=phase,Outcome=outcome,Fault=fault),
-                           result=("U","io-integrity"),probe="io-integrity")
+                           result=("U",part+"-"+fault),probe=part+"-"+fault)
         for part, phase in [("read","failed"),("read","interrupted"),("ack","before"),
                             ("ack","during"),("ack","after"),("ack","lost")]:
             yield case(c,part+"-"+phase,steps,cut=dict(EMPTY,Part=part,Cut=phase),
