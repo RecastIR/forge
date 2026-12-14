@@ -1,0 +1,108 @@
+{
+  "architecture": "arm64",
+  "history": {
+    "checksums": 45,
+    "retained_receipt_replays": 2
+  },
+  "producer": "8605686101f33480c2cfcef4ef530fef8f260eca",
+  "python": "3.12.16",
+  "quality": {
+    "actionlint": {
+      "command": "actionlint",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bash-n": {
+      "command": "bash -n tools/test-forge.sh",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format-check": {
+      "command": "make format-check",
+      "exit": 0,
+      "sha256": "8c11993146accc3e8c8fdbfe33d8ee291a308cd966360af22dfe4b4a83f052bb"
+    },
+    "lint": {
+      "command": "CACHE_ONLY=1 make provision PRESET=lint && make lint",
+      "exit": 0,
+      "notes": "157 Darwin translation units. Existing diagnostics were in unmodified C++ files.",
+      "sha256": "c118d8c1a7077b1b7a05c451ea1170ba63ebb5e0143d361f401ee5198e41a60f"
+    },
+    "shellcheck": {
+      "command": "shellcheck tools/test-forge.sh",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "readers": {
+    "test_coverage": {
+      "command": "python3.12 -B tests/differential/test_coverage.py -v",
+      "exit": 1,
+      "result": "FAILED (failures=9)",
+      "sha256": "0d649b7b1fbee3506e4212b2fa5eb08c827863a16d32ec8e38069651b5073a83",
+      "tests": 59
+    },
+    "test_differential": {
+      "command": "python3.12 -B tests/differential/test_differential.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "f30d72686d8df3c3cce0272d8eb753ecb31e4558ab06d1e77e6b61f1a5bedd9b",
+      "tests": 101
+    },
+    "test_invocation": {
+      "command": "python3.12 -B tests/differential/test_invocation.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "5d91599b5c0e31ea53961d3df67d3a3d736d39eed57edb4818f1a374c6515c1a",
+      "tests": 17
+    },
+    "test_negative_evidence": {
+      "command": "python3.12 -B tests/differential/test_negative_evidence.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "b86d00d470c8bfa25b5d508b31a790e0cc0883ee187f338fb6023f041ee36316",
+      "tests": 24
+    },
+    "test_qualification": {
+      "command": "python3.12 -B tests/differential/test_qualification.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "d492f5e368b4b24016854c70b1f01edff81b7b2f09cf4ed63f8d668b689c8994",
+      "tests": 78
+    },
+    "test_qualification_evidence": {
+      "command": "python3.12 -B tests/differential/test_qualification_evidence.py -v",
+      "exit": 1,
+      "result": "FAILED (failures=4)",
+      "sha256": "6d835e06d4862e8fcec37b2216b70287092be5c5afbc992aa42c034a58712939",
+      "tests": 66
+    },
+    "test_quarantine": {
+      "command": "python3.12 -B tests/differential/test_quarantine.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "34266aac553d78799b033af0ee4ec94cce756da8fd0020274cb71d5e5731fd40",
+      "tests": 5
+    },
+    "test_retirement": {
+      "command": "python3.12 -B tests/differential/test_retirement.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "0c7ad140185fed88092ce599be8ea0b87546d3355316de129cd240e77a927663",
+      "tests": 27
+    },
+    "test_workspace": {
+      "command": "python3.12 -B tests/differential/test_workspace.py -v",
+      "exit": 0,
+      "result": "OK",
+      "sha256": "da6183739473f82f0069fa11b3c9d1d19b6bdb10cd866cd3819caa86882df311",
+      "tests": 12
+    }
+  },
+  "sealed_tooling": {
+    "command": "sh docs/research/compilation-units/integration/sealed.sh \"$DISPOSABLE\" corrected",
+    "exit": 0,
+    "sha256": "84dd14e2e66515ac9abee5c6a11334452f28e5e5159bb930ca6d8b9ab03e45ee"
+  },
+  "system": "Darwin"
+}

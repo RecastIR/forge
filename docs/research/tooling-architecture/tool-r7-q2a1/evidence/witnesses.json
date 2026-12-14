@@ -1,0 +1,70 @@
+{
+  "baseline": "9cd7c5de181c1791d5a5c73319f3993c93f08023",
+  "baseline_reader_sha256": "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+  "scenarios": {
+    "build_input": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "invalid retirement: negative build input identity: changed-return/debug/arithmetic/add_i64/baseline",
+      "expected": "negative build input identity",
+      "retained_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "reviewed": "accepted",
+      "variant_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24"
+    },
+    "executable_bytes": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "invalid retirement: negative retained executable identity: invalid-operands/debug/arithmetic/add_i64/baseline",
+      "expected": "negative retained executable identity",
+      "retained_executable": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47",
+      "reviewed": "accepted",
+      "variant_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24"
+    },
+    "invocation_vs_variant": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "invalid retirement: negative invocation executable identity: invalid-operands/debug/arithmetic/add_i64/baseline",
+      "expected": "negative invocation executable identity",
+      "retained_executable": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47",
+      "reviewed": "accepted",
+      "variant_executable": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47"
+    },
+    "missing_executable": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "missing required negative artifact: invalid-operands/debug/arithmetic/add_i64/baseline/native/bin/differential_decimal_pairs",
+      "expected": "missing required negative artifact",
+      "retained_executable": null,
+      "reviewed": "accepted",
+      "variant_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24"
+    },
+    "missing_result": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "missing required negative artifact: invalid-operands/debug/arithmetic/add_i64/result.json",
+      "expected": "missing required negative artifact",
+      "retained_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "reviewed": "accepted",
+      "variant_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24"
+    },
+    "missing_suite": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "missing required negative artifact: invalid-operands/debug/suite.json",
+      "expected": "missing required negative artifact",
+      "retained_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "reviewed": "accepted",
+      "variant_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24"
+    },
+    "variant_digest": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "invalid retirement: negative invocation executable identity: invalid-operands/debug/arithmetic/add_i64/baseline",
+      "expected": "negative invocation executable identity",
+      "retained_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "reviewed": "accepted",
+      "variant_executable": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47"
+    },
+    "variant_swap": {
+      "acquired_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+      "corrected": "invalid retirement: negative retained executable identity: invalid-operands/debug/arithmetic/add_i64/baseline",
+      "expected": "negative retained executable identity",
+      "retained_executable": "9250b9912ee91d6b46e23299459ecd6eb8154451d62558a3a0a708a77926ad04",
+      "reviewed": "accepted",
+      "variant_executable": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24"
+    }
+  }
+}

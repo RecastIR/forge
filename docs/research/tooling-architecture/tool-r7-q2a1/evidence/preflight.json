@@ -1,0 +1,23 @@
+{
+  "method": "static binding comparison against observed Q2 failure",
+  "revisions": {
+    "6aa3e561faf259dd6cd56a8614bec52921e1a957": {
+      "case": "test_producer_and_preflight_require_both_references",
+      "expression": "with self.assertRaisesRegex(ValueError, \"incomplete capture: .*Release\"):",
+      "result": "AssertionError: \"incomplete capture: .*Release\" does not match \"bound source differs: .github/actions/native-test/action.yml\"",
+      "path": ".github/actions/native-test/action.yml",
+      "expected": "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+      "actual": "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c",
+      "diagnostic": "bound source differs: .github/actions/native-test/action.yml"
+    },
+    "8605686101f33480c2cfcef4ef530fef8f260eca": {
+      "case": "test_producer_and_preflight_require_both_references",
+      "expression": "with self.assertRaisesRegex(ValueError, \"incomplete capture: .*Release\"):",
+      "result": "AssertionError: \"incomplete capture: .*Release\" does not match \"bound source differs: .github/actions/native-test/action.yml\"",
+      "path": ".github/actions/native-test/action.yml",
+      "expected": "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+      "actual": "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c",
+      "diagnostic": "bound source differs: .github/actions/native-test/action.yml"
+    }
+  }
+}

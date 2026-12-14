@@ -1,0 +1,352 @@
+{
+  "corrected": "8605686101f33480c2cfcef4ef530fef8f260eca",
+  "guard_directories": 264,
+  "guard_files": 1823,
+  "measured_q2a": "6aa3e561faf259dd6cd56a8614bec52921e1a957",
+  "sealed": {
+    "corrected_launcher": "13f278bb8cb702c2758f33e58c847fbf95122f1ad99d14616a474d02589a9ec2",
+    "q2a_launcher": "591728e7dc90cf2d314c28fa0f993e7a85f89403fa52aec75b787f1e0ef5b07a",
+    "worker": "9343dd030b35b89672c36c01c235e1afd2b1f4aae03461d13cc032f692ed0f0e"
+  },
+  "sets": {
+    "LEGACY_SOURCE_PATHS": {
+      "candidate_count": 19,
+      "candidate_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "combined_count": 19,
+      "combined_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "delta": {}
+    },
+    "PRE_EXEC_SOURCE_PATHS": {
+      "candidate_count": 30,
+      "candidate_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "combined_count": 30,
+      "combined_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "delta": {}
+    },
+    "PRE_HOST_SOURCE_PATHS": {
+      "candidate_count": 26,
+      "candidate_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "combined_count": 26,
+      "combined_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "delta": {}
+    },
+    "PRE_SPLIT_SOURCE_PATHS": {
+      "candidate_count": 31,
+      "candidate_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "combined_count": 31,
+      "combined_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "delta": {}
+    },
+    "SOURCE_PATHS": {
+      "candidate_count": 34,
+      "candidate_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "combined_count": 34,
+      "combined_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "delta": {}
+    },
+    "application": {
+      "after_source": "8465624ecf30774cab0cdcd170b60c12e08f8b47be7f2658c134b89e9dbe6787",
+      "before_source": "20ff620c74220914ce840cf8a6a72b545069ba470724ddc8c0f889bc016004ef",
+      "candidate_count": 1820,
+      "candidate_sha256": "5eee6c5081fc51ad65caa2f7f6d2c2e9f92e6869990d19661182a9754d6ffc02",
+      "combined_count": 1821,
+      "combined_sha256": "830162d770fd6b916daacd40f86dc131d7cc8e4ed25eda343bb94ef73d9c5973",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+          "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+        ],
+        "tests/differential/README.md": [
+          "cd6a005be50b55523cb18f8b3bd9c8af8bf1ce506aa159fb0ee238bad7532ebe",
+          "fd93b428c5dd7f7769ea65232c72cdf96bece14b1ff2d7c1a1a8b76fca05aad8"
+        ],
+        "tests/differential/negative_plan.py": [
+          "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+          "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+          "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+        ],
+        "tests/differential/test_invocation.py": [
+          "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+          "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+          "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+        ],
+        "tests/differential/test_negative_evidence.py": [
+          "",
+          "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+        ]
+      }
+    },
+    "block-recovery": {
+      "candidate_count": 21,
+      "candidate_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "combined_count": 21,
+      "combined_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "delta": {}
+    },
+    "bootstrap": {
+      "candidate_count": 8,
+      "candidate_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "combined_count": 8,
+      "combined_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "delta": {}
+    },
+    "compilation-units": {
+      "candidate_count": 30,
+      "candidate_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "combined_count": 30,
+      "combined_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "delta": {}
+    },
+    "docs/research/compilation-backend-lifetimes/capture_contract.py": {
+      "candidate_count": 149,
+      "candidate_sha256": "384a9e73cc45ae496d3702dccdf5e78a2d9ca24042d57c0b5affe21d58e5985c",
+      "combined_count": 149,
+      "combined_sha256": "384a9e73cc45ae496d3702dccdf5e78a2d9ca24042d57c0b5affe21d58e5985c",
+      "delta": {}
+    },
+    "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": {
+      "candidate_count": 224,
+      "candidate_sha256": "d018705ce563392ed5d16707a467925b248954faccc539f04e7090549a7c5ac2",
+      "combined_count": 224,
+      "combined_sha256": "d018705ce563392ed5d16707a467925b248954faccc539f04e7090549a7c5ac2",
+      "delta": {}
+    },
+    "guard": {
+      "candidate_count": 2086,
+      "candidate_sha256": "e55a95336273a074a52a0357c1d5248e161400e1af9f9ae209353712ec96a5d4",
+      "combined_count": 2087,
+      "combined_sha256": "7dddf9ebed421201144a5b1a773701595e9c5851ec238892e748164f7e6aeab0",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+          "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+        ],
+        "tests/differential/README.md": [
+          "cd6a005be50b55523cb18f8b3bd9c8af8bf1ce506aa159fb0ee238bad7532ebe",
+          "fd93b428c5dd7f7769ea65232c72cdf96bece14b1ff2d7c1a1a8b76fca05aad8"
+        ],
+        "tests/differential/negative_plan.py": [
+          "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+          "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+          "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+        ],
+        "tests/differential/test_invocation.py": [
+          "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+          "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+          "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+        ],
+        "tests/differential/test_negative_evidence.py": [
+          "",
+          "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+        ]
+      }
+    },
+    "launcher": {
+      "candidate_count": 14,
+      "candidate_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "combined_count": 14,
+      "combined_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "delta": {}
+    },
+    "module": {
+      "candidate_count": 2,
+      "candidate_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "combined_count": 2,
+      "combined_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "delta": {}
+    },
+    "native_differential": {
+      "candidate_count": 102,
+      "candidate_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "combined_count": 102,
+      "combined_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "delta": {}
+    },
+    "ordinary_applicability": {
+      "candidate_count": 1038,
+      "candidate_sha256": "47e3020aa9df763c35426f6a083d5d092d015bd550e7838429f4d40fe5c4cd23",
+      "combined_count": 1039,
+      "combined_sha256": "fb4d94f62abbe3e79d1297f9a25f869eb980330444bbba240b665cfa1ec47891",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+          "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+        ],
+        "tests/differential/README.md": [
+          "cd6a005be50b55523cb18f8b3bd9c8af8bf1ce506aa159fb0ee238bad7532ebe",
+          "fd93b428c5dd7f7769ea65232c72cdf96bece14b1ff2d7c1a1a8b76fca05aad8"
+        ],
+        "tests/differential/negative_plan.py": [
+          "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+          "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+          "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+        ],
+        "tests/differential/test_invocation.py": [
+          "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+          "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+          "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+        ],
+        "tests/differential/test_negative_evidence.py": [
+          "",
+          "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+        ]
+      }
+    },
+    "pilot": {
+      "candidate_count": 853,
+      "candidate_sha256": "551d2f81b1b6d51d742eb83298a42b97a80c11e24c869853bb9152530ec12cdb",
+      "combined_count": 854,
+      "combined_sha256": "b9e71e5480bf42e41b43af398c8ad791e4eb68820f0de9dd789957879735c58d",
+      "delta": {
+        "tests/differential/README.md": [
+          "cd6a005be50b55523cb18f8b3bd9c8af8bf1ce506aa159fb0ee238bad7532ebe",
+          "fd93b428c5dd7f7769ea65232c72cdf96bece14b1ff2d7c1a1a8b76fca05aad8"
+        ],
+        "tests/differential/negative_plan.py": [
+          "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+          "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+          "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+        ],
+        "tests/differential/test_invocation.py": [
+          "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+          "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+          "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+        ],
+        "tests/differential/test_negative_evidence.py": [
+          "",
+          "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+        ]
+      }
+    },
+    "reviewed": {
+      "candidate_count": 1941,
+      "candidate_sha256": "e6df48b2b617ae46d8b840e47f6924b866da1f849e59f6bce8e5b84b97615f37",
+      "combined_count": 1942,
+      "combined_sha256": "6673c8c30310fb933da780496b996d92e945a027122c914db71eba20e796872c",
+      "delta": {
+        ".github/actions/differential-test/action.yml": [
+          "7fdf15adce8f8d21ed5540d6434d489e7abbe5ef49a30680727feae3023468ec",
+          "5cc930e214a74c961071fd2b41a7031803b11708e32c065d8941e64538e3af40"
+        ],
+        "tests/differential/README.md": [
+          "cd6a005be50b55523cb18f8b3bd9c8af8bf1ce506aa159fb0ee238bad7532ebe",
+          "fd93b428c5dd7f7769ea65232c72cdf96bece14b1ff2d7c1a1a8b76fca05aad8"
+        ],
+        "tests/differential/negative_plan.py": [
+          "19695e728bdaabc52a5f7c4d70472672219f2265d3b381c5b70feb35dda90439",
+          "f68868184547d8d17ee5c28a9ba91118cd89ae9a0009288422dd72dcb20b6ff0"
+        ],
+        "tests/differential/retirement_fixture.py": [
+          "5fff14c2a44696ca7b3add6fff3cd5177bc0ce21c3105733eb41f5710fe4dbb8",
+          "84a126bf46c2e52d9e9108f0ca1ffb82d463e0dd27d7368e0954e26c79f67025"
+        ],
+        "tests/differential/test_invocation.py": [
+          "434520932db801a119ff2cdee43585cd0eb1f412a7c0ae5a7477a1694457ba6c",
+          "04e513d93206695634e7f6004b8b91a8f19c00e4bf0b925199e18b10d67a2b1b"
+        ],
+        "tests/differential/test_native_differential.py": [
+          "9625eaadd604fed86f3ae11bc19bc5184de881b0f5be59d3643fb4eed170e8a2",
+          "10c89747f2f26213b4e00b9610b5fb89fa8a0c7ba34888df73f0e19c5d81004a"
+        ],
+        "tests/differential/test_negative_evidence.py": [
+          "",
+          "1978ebbf28e7424b866a980577e251d826bccc30a03fa3ed9e8ddeede35c683c"
+        ]
+      }
+    },
+    "runner/darwin": {
+      "candidate_count": 14,
+      "candidate_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "combined_count": 14,
+      "combined_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "delta": {}
+    },
+    "runner/linux": {
+      "candidate_count": 14,
+      "candidate_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "combined_count": 14,
+      "combined_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "delta": {}
+    },
+    "shared_scalar": {
+      "candidate_count": 21,
+      "candidate_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "combined_count": 21,
+      "combined_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "delta": {}
+    },
+    "tests/benchmarks/compilation/verify.py": {
+      "candidate_count": 197,
+      "candidate_sha256": "b7f343aa94067e1ac9c307051f9133926a14069db627e1646d061aa717a6d002",
+      "combined_count": 197,
+      "combined_sha256": "b7f343aa94067e1ac9c307051f9133926a14069db627e1646d061aa717a6d002",
+      "delta": {}
+    },
+    "vendor": {
+      "candidate_count": 26,
+      "candidate_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "combined_count": 26,
+      "combined_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "delta": {}
+    },
+    "worker": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/darwin/amd64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/darwin/arm64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/linux/amd64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    },
+    "worker/linux/arm64": {
+      "candidate_count": 54,
+      "candidate_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "combined_count": 54,
+      "combined_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "delta": {}
+    }
+  }
+}

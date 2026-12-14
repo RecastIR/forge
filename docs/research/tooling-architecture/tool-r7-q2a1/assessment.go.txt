@@ -1,0 +1,124 @@
+// Reuse the pinned Forge selectors and validators without changing their records.
+package main
+
+import (
+	"fmt"
+	"maps"
+	"os"
+	"slices"
+	"strings"
+)
+
+const measured = "6aa3e561faf259dd6cd56a8614bec52921e1a957"
+const reviewedQ2a = "9cd7c5de181c1791d5a5c73319f3993c93f08023"
+const q2a = tooling + "tool-r7-q2a/evidence/"
+
+func main() {
+	revision := os.Getenv("WORKER_REV")
+	check(strings.TrimSpace(string(git("rev-parse", "HEAD"))) == revision, "incorrect measured checkout")
+	git("merge-base", "--is-ancestor", measured, revision)
+	a, b := load(measured), load(revision)
+	hydrate(a, b)
+	archived := parse[map[string]files](run("gzip", "-dc", q2a+"membership.json.gz"))
+	previousScopes, nextScopes := scopes(a), scopes(b)
+	beforeApp, beforeFiles, beforeGuard := a.guard()
+	afterApp, afterFiles, afterGuard := b.guard()
+	check(maps.Equal(archived["application"], beforeApp) && maps.Equal(archived["guard"], beforeGuard),
+		"measured Q2a guard drift")
+	outside := files{}
+	for p, hash := range archived["reviewed"] {
+		if beforeFiles[p] == "" {
+			outside[p] = hash
+		}
+	}
+	check(maps.Equal(b.pick(slices.Collect(maps.Keys(outside))...), outside), "outside guard drift")
+	sets := maps.Clone(archived)
+	maps.Copy(sets, nextScopes)
+	sets["application"], sets["guard"], sets["reviewed"] = afterApp, afterGuard, union(afterFiles, outside)
+	for name, selection := range previousScopes {
+		check(maps.Equal(selection, archived[name]), "Q2a scope drift %s", name)
+	}
+	seal := parse[sealed](read("corrected.sealed.json"))
+	oldSeal := parse[sealed](read("baseline.sealed.json"))
+	check(seal.Revision == revision && maps.Equal(seal.Sources, afterGuard), "offline seal guard identity")
+	check(oldSeal.Revision == measured && maps.Equal(oldSeal.Sources, beforeGuard), "archived Q2a seal identity")
+	check(maps.Equal(b.selected(seal.Compilation.Packages), archived["worker"]), "native worker inputs drift")
+	check(seal.Worker.SHA256 == oldSeal.Worker.SHA256, "native worker executable drift")
+	check(seal.Bootstrap.StandardSHA == oldSeal.Bootstrap.StandardSHA &&
+		seal.Compilation.StandardSHA == oldSeal.Compilation.StandardSHA, "Go standard library drift")
+	check(maps.Equal(a.under("tools"), b.under("tools")), "Go inputs require new target selection")
+	for name, selection := range archived {
+		if strings.HasPrefix(name, "worker/") {
+			check(len(selection) == 54 && maps.Equal(b.pick(slices.Collect(maps.Keys(selection))...), selection),
+				"worker target inputs drift %s", name)
+		}
+	}
+	summary := object{}
+	for name, selection := range archived {
+		left, right := selection, sets[name]
+		row := summarize(left, right)
+		if name == "application" {
+			row["before_source"], row["after_source"] = sourceID(left), sourceID(right)
+		}
+		summary[name] = row
+	}
+	publish("sources.json", object{"measured_q2a": measured, "corrected": revision, "sets": summary,
+		"guard_files": len(afterFiles), "guard_directories": len(directories(afterGuard)),
+		"sealed": object{"worker": seal.Worker.SHA256, "q2a_launcher": oldSeal.Owner.SHA256,
+			"corrected_launcher": seal.Owner.SHA256}})
+
+	shared := parse[struct{ Corrected files }](git("show", reviewedQ2a+":"+q2a+"prospective.json")).Corrected
+	keys := slices.Collect(maps.Keys(shared))
+	check(maps.Equal(a.pick(keys...), shared), "Q2a prospective shared drift")
+	next := union(b.pick(keys...), b.pick("tests/differential/test_negative_evidence.py"))
+	prior := parse[struct {
+		Contracts map[string]struct {
+			Forms       []string
+			Prospective struct {
+				Hash string `json:"combined_sha256"`
+			}
+		}
+		FormLinks    int    `json:"form_links"`
+		Observations string `json:"observations_sha256"`
+		Forms        string `json:"forms_sha256"`
+	}](git("show", reviewedQ2a+":"+q2a+"qualification.json"))
+	check(len(prior.Contracts) == 29 && prior.FormLinks == 36, "reviewed Q2a membership")
+	check(maps.Equal(a.pick(catalog), b.pick(catalog)), "reviewed catalog drift")
+	records := parse[struct {
+		All []object `json:"observation_contracts"`
+	}](git("show", measured+":"+catalog))
+	active := map[string]object{}
+	prospective := object{}
+	formLinks := map[string]files{}
+	for _, record := range records.All {
+		name := record["id"].(string)
+		old, ok := prior.Contracts[name]
+		if !ok {
+			continue
+		}
+		active[name] = record
+		paths := slices.Collect(maps.Keys(record["sources"].(object)))
+		left, right := a.pick(paths...), b.pick(paths...)
+		previous, corrected := union(shared, left), union(next, right)
+		check(id(previous) == old.Prospective.Hash, "reviewed Q2a producer %s", name)
+		prospective[name] = object{"direct": summarize(left, right), "prospective": summarize(previous, corrected),
+			"forms": old.Forms, "reviewed_contract_sha256": id(record)}
+		for _, form := range old.Forms {
+			if formLinks[form] == nil {
+				formLinks[form] = files{}
+			}
+			formLinks[form][name] = id(corrected)
+		}
+	}
+	check(len(active) == 29 && len(records.All) == 459, "catalog inventory drift")
+	corrected := compareReports("corrected", b, active)
+	publish("prospective.json", object{"measured_q2a": measured, "corrected": revision,
+		"shared": summarize(shared, next), "contracts": prospective, "form_projections": formLinks,
+		"form_links": prior.FormLinks, "retained": len(records.All), "observations_sha256": prior.Observations,
+		"forms_sha256": prior.Forms, "baseline_validation": compareReports("baseline", a, active),
+		"corrected_validation": corrected, "successors": []string{}})
+	fmt.Println("reviewed", len(sets["reviewed"]), "guard files", len(afterFiles),
+		"guard directories", len(directories(afterGuard)), "application", len(afterApp),
+		"ordinary", len(sets["ordinary_applicability"]), "pilot", len(sets["pilot"]),
+		"worker", len(sets["worker"]), "shared", len(next), "contracts", len(active), "links", prior.FormLinks)
+}
