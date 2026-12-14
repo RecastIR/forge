@@ -1,0 +1,2222 @@
+{
+  "BUILD": "5d78a62994fc068b5f045b6142d853c2ef0b7f5e699663031fbe67217b903557",
+  "R7": "bf5d201a9736bdafd38e0b6f80c305f64733e15499e47ad49569c2df24263fcf",
+  "controls": {
+    "BUILD": {
+      "BUILD-F1": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": false
+      },
+      "BUILD-timeout": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": true
+      },
+      "C05-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-final-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-member": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "C05-persistent": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-stop-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-changed": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-gone": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-poll": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-authority": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-lost": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "C07-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-release": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-reuse": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-timeout": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "after": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "before": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": true
+      },
+      "ignored": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "interrupted": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "launch": {
+        "eligible": false,
+        "primary": "launch_failure",
+        "retired": false
+      },
+      "nonzero": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "normal": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "observe": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "pending-wait": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "pre-cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": false
+      },
+      "race": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "signal": {
+        "eligible": false,
+        "primary": "signaled",
+        "retired": true
+      }
+    },
+    "R7": {
+      "C05-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-final-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-member": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "C05-persistent": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-stop-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-changed": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-gone": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-poll": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-authority": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-lost": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "C07-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-release": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-reuse": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-timeout": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "R7-expiry": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "after": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "before": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": true
+      },
+      "ignored": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "interrupted": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "launch": {
+        "eligible": false,
+        "primary": "launch_failure",
+        "retired": false
+      },
+      "nonzero": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "normal": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "observe": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "pending-wait": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "pre-cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": false
+      },
+      "race": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "signal": {
+        "eligible": false,
+        "primary": "signaled",
+        "retired": true
+      }
+    }
+  },
+  "family": {
+    "committed absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": false,
+      "witnessed": true
+    },
+    "committed changed": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "committed error": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "committed present": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "denied": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    },
+    "discarded absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": true
+    },
+    "discarded changed": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "discarded error": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "discarded present": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "final": {
+      "grant": false,
+      "outstanding": [],
+      "retain_scratch": false
+    },
+    "identity_failure absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "identity_failure changed": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "identity_failure error": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "identity_failure present": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "memory_failure absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": true
+    },
+    "memory_failure changed": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "memory_failure error": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "memory_failure present": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "missing": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    },
+    "present": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    },
+    "replaced": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    }
+  },
+  "mutations": {
+    "BUILD/BUILD-F1/claim retirement": "retirement",
+    "BUILD/BUILD-F1/hide conflict": "conflict",
+    "BUILD/BUILD-F1/replace primary": "return",
+    "BUILD/C06-changed/claim retirement": "retirement",
+    "BUILD/C06-changed/hide conflict": "conflict",
+    "BUILD/C06-changed/replace primary": "return",
+    "BUILD/C06-gone/claim retirement": "retirement",
+    "BUILD/C06-gone/hide conflict": "conflict",
+    "BUILD/C06-gone/replace primary": "return",
+    "BUILD/C06-poll/claim retirement": "retirement",
+    "BUILD/C06-poll/hide conflict": "conflict",
+    "BUILD/C06-poll/replace primary": "return",
+    "BUILD/C06-reap/claim retirement": "retirement",
+    "BUILD/C06-reap/hide conflict": "conflict",
+    "BUILD/C06-reap/replace primary": "return",
+    "R7/C06-changed/claim retirement": "retirement",
+    "R7/C06-changed/hide conflict": "conflict",
+    "R7/C06-changed/replace primary": "return",
+    "R7/C06-gone/claim retirement": "retirement",
+    "R7/C06-gone/hide conflict": "conflict",
+    "R7/C06-gone/replace primary": "return",
+    "R7/C06-poll/claim retirement": "retirement",
+    "R7/C06-poll/hide conflict": "conflict",
+    "R7/C06-poll/replace primary": "return",
+    "R7/C06-reap/claim retirement": "retirement",
+    "R7/C06-reap/hide conflict": "conflict",
+    "R7/C06-reap/replace primary": "return"
+  },
+  "omissions": {
+    "BUILD": [
+      [
+        "normal",
+        "acquire"
+      ],
+      [
+        "normal",
+        "observe"
+      ],
+      [
+        "normal",
+        "members"
+      ],
+      [
+        "normal",
+        "settle"
+      ],
+      [
+        "normal",
+        "seal"
+      ],
+      [
+        "normal",
+        "reap"
+      ],
+      [
+        "normal",
+        "absent"
+      ],
+      [
+        "normal",
+        "release"
+      ],
+      [
+        "nonzero",
+        "acquire"
+      ],
+      [
+        "nonzero",
+        "observe"
+      ],
+      [
+        "nonzero",
+        "members"
+      ],
+      [
+        "nonzero",
+        "settle"
+      ],
+      [
+        "nonzero",
+        "seal"
+      ],
+      [
+        "nonzero",
+        "reap"
+      ],
+      [
+        "nonzero",
+        "absent"
+      ],
+      [
+        "nonzero",
+        "release"
+      ],
+      [
+        "signal",
+        "acquire"
+      ],
+      [
+        "signal",
+        "observe"
+      ],
+      [
+        "signal",
+        "members"
+      ],
+      [
+        "signal",
+        "settle"
+      ],
+      [
+        "signal",
+        "seal"
+      ],
+      [
+        "signal",
+        "reap"
+      ],
+      [
+        "signal",
+        "absent"
+      ],
+      [
+        "signal",
+        "release"
+      ],
+      [
+        "interrupted",
+        "acquire"
+      ],
+      [
+        "interrupted",
+        "observe"
+      ],
+      [
+        "interrupted",
+        "members"
+      ],
+      [
+        "interrupted",
+        "settle"
+      ],
+      [
+        "interrupted",
+        "seal"
+      ],
+      [
+        "interrupted",
+        "reap"
+      ],
+      [
+        "interrupted",
+        "absent"
+      ],
+      [
+        "interrupted",
+        "release"
+      ],
+      [
+        "pending-wait",
+        "acquire"
+      ],
+      [
+        "pending-wait",
+        "observe"
+      ],
+      [
+        "pending-wait",
+        "members"
+      ],
+      [
+        "pending-wait",
+        "settle"
+      ],
+      [
+        "pending-wait",
+        "seal"
+      ],
+      [
+        "pending-wait",
+        "reap"
+      ],
+      [
+        "pending-wait",
+        "absent"
+      ],
+      [
+        "pending-wait",
+        "release"
+      ],
+      [
+        "launch",
+        "launch"
+      ],
+      [
+        "after",
+        "acquire"
+      ],
+      [
+        "after",
+        "members"
+      ],
+      [
+        "after",
+        "authority"
+      ],
+      [
+        "after",
+        "kill"
+      ],
+      [
+        "after",
+        "settle"
+      ],
+      [
+        "after",
+        "seal"
+      ],
+      [
+        "after",
+        "reap"
+      ],
+      [
+        "after",
+        "absent"
+      ],
+      [
+        "after",
+        "release"
+      ],
+      [
+        "cancel",
+        "acquire"
+      ],
+      [
+        "cancel",
+        "observe"
+      ],
+      [
+        "cancel",
+        "members"
+      ],
+      [
+        "cancel",
+        "authority"
+      ],
+      [
+        "cancel",
+        "kill"
+      ],
+      [
+        "cancel",
+        "settle"
+      ],
+      [
+        "cancel",
+        "seal"
+      ],
+      [
+        "cancel",
+        "reap"
+      ],
+      [
+        "cancel",
+        "absent"
+      ],
+      [
+        "cancel",
+        "release"
+      ],
+      [
+        "race",
+        "acquire"
+      ],
+      [
+        "race",
+        "observe"
+      ],
+      [
+        "race",
+        "members"
+      ],
+      [
+        "race",
+        "settle"
+      ],
+      [
+        "race",
+        "seal"
+      ],
+      [
+        "race",
+        "reap"
+      ],
+      [
+        "race",
+        "absent"
+      ],
+      [
+        "race",
+        "release"
+      ],
+      [
+        "observe",
+        "acquire"
+      ],
+      [
+        "observe",
+        "observe"
+      ],
+      [
+        "observe",
+        "members"
+      ],
+      [
+        "observe",
+        "settle"
+      ],
+      [
+        "observe",
+        "seal"
+      ],
+      [
+        "observe",
+        "reap"
+      ],
+      [
+        "observe",
+        "absent"
+      ],
+      [
+        "observe",
+        "release"
+      ],
+      [
+        "C05-member",
+        "acquire"
+      ],
+      [
+        "C05-member",
+        "observe"
+      ],
+      [
+        "C05-member",
+        "members"
+      ],
+      [
+        "C05-member",
+        "authority"
+      ],
+      [
+        "C05-member",
+        "recheck"
+      ],
+      [
+        "C05-member",
+        "kill"
+      ],
+      [
+        "C05-member",
+        "settle"
+      ],
+      [
+        "C05-member",
+        "seal"
+      ],
+      [
+        "C05-member",
+        "reap"
+      ],
+      [
+        "C05-member",
+        "absent"
+      ],
+      [
+        "C05-member",
+        "release"
+      ],
+      [
+        "C05-persistent",
+        "acquire"
+      ],
+      [
+        "C05-persistent",
+        "observe"
+      ],
+      [
+        "C05-persistent",
+        "members"
+      ],
+      [
+        "C05-persistent",
+        "authority"
+      ],
+      [
+        "C05-persistent",
+        "recheck"
+      ],
+      [
+        "C05-persistent",
+        "kill"
+      ],
+      [
+        "C05-persistent",
+        "settlement_poll"
+      ],
+      [
+        "C05-persistent",
+        "additional"
+      ],
+      [
+        "C05-persistent",
+        "settle"
+      ],
+      [
+        "C05-persistent",
+        "seal"
+      ],
+      [
+        "C05-persistent",
+        "reap"
+      ],
+      [
+        "C05-persistent",
+        "absent"
+      ],
+      [
+        "C05-persistent",
+        "release"
+      ],
+      [
+        "C05-denied",
+        "acquire"
+      ],
+      [
+        "C05-denied",
+        "observe"
+      ],
+      [
+        "C05-denied",
+        "members"
+      ],
+      [
+        "C05-denied",
+        "settle"
+      ],
+      [
+        "C05-denied",
+        "seal"
+      ],
+      [
+        "C05-denied",
+        "reap"
+      ],
+      [
+        "C05-denied",
+        "absent"
+      ],
+      [
+        "C05-denied",
+        "release"
+      ],
+      [
+        "C05-stop-denied",
+        "acquire"
+      ],
+      [
+        "C05-stop-denied",
+        "observe"
+      ],
+      [
+        "C05-stop-denied",
+        "members"
+      ],
+      [
+        "C05-stop-denied",
+        "authority"
+      ],
+      [
+        "C05-stop-denied",
+        "recheck"
+      ],
+      [
+        "C05-stop-denied",
+        "kill"
+      ],
+      [
+        "C05-stop-denied",
+        "settle"
+      ],
+      [
+        "C05-stop-denied",
+        "seal"
+      ],
+      [
+        "C05-stop-denied",
+        "reap"
+      ],
+      [
+        "C05-stop-denied",
+        "absent"
+      ],
+      [
+        "C05-stop-denied",
+        "release"
+      ],
+      [
+        "C05-final-denied",
+        "acquire"
+      ],
+      [
+        "C05-final-denied",
+        "observe"
+      ],
+      [
+        "C05-final-denied",
+        "members"
+      ],
+      [
+        "C05-final-denied",
+        "settle"
+      ],
+      [
+        "C05-final-denied",
+        "seal"
+      ],
+      [
+        "C05-final-denied",
+        "reap"
+      ],
+      [
+        "C05-final-denied",
+        "absent"
+      ],
+      [
+        "C05-final-denied",
+        "release"
+      ],
+      [
+        "C06-changed",
+        "acquire"
+      ],
+      [
+        "C06-changed",
+        "observe"
+      ],
+      [
+        "C06-changed",
+        "members"
+      ],
+      [
+        "C06-changed",
+        "settle"
+      ],
+      [
+        "C06-changed",
+        "seal"
+      ],
+      [
+        "C06-changed",
+        "reap"
+      ],
+      [
+        "C06-changed",
+        "absent"
+      ],
+      [
+        "C06-changed",
+        "release"
+      ],
+      [
+        "C06-gone",
+        "acquire"
+      ],
+      [
+        "C06-gone",
+        "observe"
+      ],
+      [
+        "C06-gone",
+        "members"
+      ],
+      [
+        "C06-gone",
+        "settle"
+      ],
+      [
+        "C06-gone",
+        "seal"
+      ],
+      [
+        "C06-gone",
+        "reap"
+      ],
+      [
+        "C06-gone",
+        "absent"
+      ],
+      [
+        "C06-gone",
+        "release"
+      ],
+      [
+        "C06-reap",
+        "acquire"
+      ],
+      [
+        "C06-reap",
+        "observe"
+      ],
+      [
+        "C06-reap",
+        "members"
+      ],
+      [
+        "C06-reap",
+        "settle"
+      ],
+      [
+        "C06-reap",
+        "seal"
+      ],
+      [
+        "C06-reap",
+        "reap"
+      ],
+      [
+        "C06-reap",
+        "absent"
+      ],
+      [
+        "C06-reap",
+        "release"
+      ],
+      [
+        "C06-poll",
+        "acquire"
+      ],
+      [
+        "C06-poll",
+        "observe"
+      ],
+      [
+        "C06-poll",
+        "members"
+      ],
+      [
+        "C06-poll",
+        "authority"
+      ],
+      [
+        "C06-poll",
+        "recheck"
+      ],
+      [
+        "C06-poll",
+        "kill"
+      ],
+      [
+        "C06-poll",
+        "settlement_poll"
+      ],
+      [
+        "C06-poll",
+        "additional"
+      ],
+      [
+        "C06-poll",
+        "settle"
+      ],
+      [
+        "C06-poll",
+        "seal"
+      ],
+      [
+        "C06-poll",
+        "reap"
+      ],
+      [
+        "C06-poll",
+        "absent"
+      ],
+      [
+        "C06-poll",
+        "release"
+      ],
+      [
+        "C07-lost",
+        "acquire"
+      ],
+      [
+        "C07-lost",
+        "observe"
+      ],
+      [
+        "C07-lost",
+        "seal"
+      ],
+      [
+        "C07-lost",
+        "release"
+      ],
+      [
+        "C07-authority",
+        "acquire"
+      ],
+      [
+        "C07-authority",
+        "observe"
+      ],
+      [
+        "C07-authority",
+        "members"
+      ],
+      [
+        "C07-authority",
+        "authority"
+      ],
+      [
+        "C07-authority",
+        "seal"
+      ],
+      [
+        "C07-authority",
+        "release"
+      ],
+      [
+        "C07-reap",
+        "acquire"
+      ],
+      [
+        "C07-reap",
+        "observe"
+      ],
+      [
+        "C07-reap",
+        "members"
+      ],
+      [
+        "C07-reap",
+        "settle"
+      ],
+      [
+        "C07-reap",
+        "seal"
+      ],
+      [
+        "C07-reap",
+        "reap"
+      ],
+      [
+        "C07-reap",
+        "release"
+      ],
+      [
+        "C07-reuse",
+        "acquire"
+      ],
+      [
+        "C07-reuse",
+        "observe"
+      ],
+      [
+        "C07-reuse",
+        "members"
+      ],
+      [
+        "C07-reuse",
+        "settle"
+      ],
+      [
+        "C07-reuse",
+        "seal"
+      ],
+      [
+        "C07-reuse",
+        "reap"
+      ],
+      [
+        "C07-reuse",
+        "absent"
+      ],
+      [
+        "C07-reuse",
+        "release"
+      ],
+      [
+        "C07-release",
+        "acquire"
+      ],
+      [
+        "C07-release",
+        "observe"
+      ],
+      [
+        "C07-release",
+        "members"
+      ],
+      [
+        "C07-release",
+        "settle"
+      ],
+      [
+        "C07-release",
+        "seal"
+      ],
+      [
+        "C07-release",
+        "reap"
+      ],
+      [
+        "C07-release",
+        "absent"
+      ],
+      [
+        "C07-release",
+        "release"
+      ],
+      [
+        "C07-timeout",
+        "acquire"
+      ],
+      [
+        "C07-timeout",
+        "observe"
+      ],
+      [
+        "C07-timeout",
+        "members"
+      ],
+      [
+        "C07-timeout",
+        "settle"
+      ],
+      [
+        "C07-timeout",
+        "seal"
+      ],
+      [
+        "C07-timeout",
+        "reap"
+      ],
+      [
+        "C07-timeout",
+        "release"
+      ],
+      [
+        "BUILD-timeout",
+        "acquire"
+      ],
+      [
+        "BUILD-timeout",
+        "observe"
+      ],
+      [
+        "BUILD-timeout",
+        "members"
+      ],
+      [
+        "BUILD-timeout",
+        "authority"
+      ],
+      [
+        "BUILD-timeout",
+        "kill"
+      ],
+      [
+        "BUILD-timeout",
+        "settle"
+      ],
+      [
+        "BUILD-timeout",
+        "seal"
+      ],
+      [
+        "BUILD-timeout",
+        "reap"
+      ],
+      [
+        "BUILD-timeout",
+        "absent"
+      ],
+      [
+        "BUILD-timeout",
+        "release"
+      ],
+      [
+        "BUILD-F1",
+        "acquire"
+      ],
+      [
+        "BUILD-F1",
+        "observe"
+      ],
+      [
+        "BUILD-F1",
+        "members"
+      ],
+      [
+        "BUILD-F1",
+        "authority"
+      ],
+      [
+        "BUILD-F1",
+        "recheck"
+      ],
+      [
+        "BUILD-F1",
+        "settle"
+      ],
+      [
+        "BUILD-F1",
+        "seal"
+      ],
+      [
+        "BUILD-F1",
+        "reap"
+      ],
+      [
+        "BUILD-F1",
+        "absent"
+      ],
+      [
+        "BUILD-F1",
+        "release"
+      ]
+    ],
+    "R7": [
+      [
+        "normal",
+        "acquire"
+      ],
+      [
+        "normal",
+        "observe"
+      ],
+      [
+        "normal",
+        "members"
+      ],
+      [
+        "normal",
+        "settle"
+      ],
+      [
+        "normal",
+        "seal"
+      ],
+      [
+        "normal",
+        "reap"
+      ],
+      [
+        "normal",
+        "absent"
+      ],
+      [
+        "normal",
+        "release"
+      ],
+      [
+        "nonzero",
+        "acquire"
+      ],
+      [
+        "nonzero",
+        "observe"
+      ],
+      [
+        "nonzero",
+        "members"
+      ],
+      [
+        "nonzero",
+        "settle"
+      ],
+      [
+        "nonzero",
+        "seal"
+      ],
+      [
+        "nonzero",
+        "reap"
+      ],
+      [
+        "nonzero",
+        "absent"
+      ],
+      [
+        "nonzero",
+        "release"
+      ],
+      [
+        "signal",
+        "acquire"
+      ],
+      [
+        "signal",
+        "observe"
+      ],
+      [
+        "signal",
+        "members"
+      ],
+      [
+        "signal",
+        "settle"
+      ],
+      [
+        "signal",
+        "seal"
+      ],
+      [
+        "signal",
+        "reap"
+      ],
+      [
+        "signal",
+        "absent"
+      ],
+      [
+        "signal",
+        "release"
+      ],
+      [
+        "interrupted",
+        "acquire"
+      ],
+      [
+        "interrupted",
+        "observe"
+      ],
+      [
+        "interrupted",
+        "members"
+      ],
+      [
+        "interrupted",
+        "settle"
+      ],
+      [
+        "interrupted",
+        "seal"
+      ],
+      [
+        "interrupted",
+        "reap"
+      ],
+      [
+        "interrupted",
+        "absent"
+      ],
+      [
+        "interrupted",
+        "release"
+      ],
+      [
+        "pending-wait",
+        "acquire"
+      ],
+      [
+        "pending-wait",
+        "observe"
+      ],
+      [
+        "pending-wait",
+        "members"
+      ],
+      [
+        "pending-wait",
+        "settle"
+      ],
+      [
+        "pending-wait",
+        "seal"
+      ],
+      [
+        "pending-wait",
+        "reap"
+      ],
+      [
+        "pending-wait",
+        "absent"
+      ],
+      [
+        "pending-wait",
+        "release"
+      ],
+      [
+        "launch",
+        "launch"
+      ],
+      [
+        "after",
+        "acquire"
+      ],
+      [
+        "after",
+        "members"
+      ],
+      [
+        "after",
+        "authority"
+      ],
+      [
+        "after",
+        "kill"
+      ],
+      [
+        "after",
+        "settle"
+      ],
+      [
+        "after",
+        "seal"
+      ],
+      [
+        "after",
+        "reap"
+      ],
+      [
+        "after",
+        "absent"
+      ],
+      [
+        "after",
+        "release"
+      ],
+      [
+        "cancel",
+        "acquire"
+      ],
+      [
+        "cancel",
+        "observe"
+      ],
+      [
+        "cancel",
+        "members"
+      ],
+      [
+        "cancel",
+        "authority"
+      ],
+      [
+        "cancel",
+        "kill"
+      ],
+      [
+        "cancel",
+        "settle"
+      ],
+      [
+        "cancel",
+        "seal"
+      ],
+      [
+        "cancel",
+        "reap"
+      ],
+      [
+        "cancel",
+        "absent"
+      ],
+      [
+        "cancel",
+        "release"
+      ],
+      [
+        "race",
+        "acquire"
+      ],
+      [
+        "race",
+        "observe"
+      ],
+      [
+        "race",
+        "members"
+      ],
+      [
+        "race",
+        "settle"
+      ],
+      [
+        "race",
+        "seal"
+      ],
+      [
+        "race",
+        "reap"
+      ],
+      [
+        "race",
+        "absent"
+      ],
+      [
+        "race",
+        "release"
+      ],
+      [
+        "observe",
+        "acquire"
+      ],
+      [
+        "observe",
+        "observe"
+      ],
+      [
+        "observe",
+        "members"
+      ],
+      [
+        "observe",
+        "settle"
+      ],
+      [
+        "observe",
+        "seal"
+      ],
+      [
+        "observe",
+        "reap"
+      ],
+      [
+        "observe",
+        "absent"
+      ],
+      [
+        "observe",
+        "release"
+      ],
+      [
+        "C05-member",
+        "acquire"
+      ],
+      [
+        "C05-member",
+        "observe"
+      ],
+      [
+        "C05-member",
+        "members"
+      ],
+      [
+        "C05-member",
+        "authority"
+      ],
+      [
+        "C05-member",
+        "recheck"
+      ],
+      [
+        "C05-member",
+        "kill"
+      ],
+      [
+        "C05-member",
+        "settle"
+      ],
+      [
+        "C05-member",
+        "seal"
+      ],
+      [
+        "C05-member",
+        "reap"
+      ],
+      [
+        "C05-member",
+        "absent"
+      ],
+      [
+        "C05-member",
+        "release"
+      ],
+      [
+        "C05-persistent",
+        "acquire"
+      ],
+      [
+        "C05-persistent",
+        "observe"
+      ],
+      [
+        "C05-persistent",
+        "members"
+      ],
+      [
+        "C05-persistent",
+        "authority"
+      ],
+      [
+        "C05-persistent",
+        "recheck"
+      ],
+      [
+        "C05-persistent",
+        "kill"
+      ],
+      [
+        "C05-persistent",
+        "settlement_poll"
+      ],
+      [
+        "C05-persistent",
+        "additional"
+      ],
+      [
+        "C05-persistent",
+        "settle"
+      ],
+      [
+        "C05-persistent",
+        "seal"
+      ],
+      [
+        "C05-persistent",
+        "reap"
+      ],
+      [
+        "C05-persistent",
+        "absent"
+      ],
+      [
+        "C05-persistent",
+        "release"
+      ],
+      [
+        "C05-denied",
+        "acquire"
+      ],
+      [
+        "C05-denied",
+        "observe"
+      ],
+      [
+        "C05-denied",
+        "members"
+      ],
+      [
+        "C05-denied",
+        "settle"
+      ],
+      [
+        "C05-denied",
+        "seal"
+      ],
+      [
+        "C05-denied",
+        "reap"
+      ],
+      [
+        "C05-denied",
+        "absent"
+      ],
+      [
+        "C05-denied",
+        "release"
+      ],
+      [
+        "C05-stop-denied",
+        "acquire"
+      ],
+      [
+        "C05-stop-denied",
+        "observe"
+      ],
+      [
+        "C05-stop-denied",
+        "members"
+      ],
+      [
+        "C05-stop-denied",
+        "authority"
+      ],
+      [
+        "C05-stop-denied",
+        "recheck"
+      ],
+      [
+        "C05-stop-denied",
+        "kill"
+      ],
+      [
+        "C05-stop-denied",
+        "settle"
+      ],
+      [
+        "C05-stop-denied",
+        "seal"
+      ],
+      [
+        "C05-stop-denied",
+        "reap"
+      ],
+      [
+        "C05-stop-denied",
+        "absent"
+      ],
+      [
+        "C05-stop-denied",
+        "release"
+      ],
+      [
+        "C05-final-denied",
+        "acquire"
+      ],
+      [
+        "C05-final-denied",
+        "observe"
+      ],
+      [
+        "C05-final-denied",
+        "members"
+      ],
+      [
+        "C05-final-denied",
+        "settle"
+      ],
+      [
+        "C05-final-denied",
+        "seal"
+      ],
+      [
+        "C05-final-denied",
+        "reap"
+      ],
+      [
+        "C05-final-denied",
+        "absent"
+      ],
+      [
+        "C05-final-denied",
+        "release"
+      ],
+      [
+        "C06-changed",
+        "acquire"
+      ],
+      [
+        "C06-changed",
+        "observe"
+      ],
+      [
+        "C06-changed",
+        "members"
+      ],
+      [
+        "C06-changed",
+        "settle"
+      ],
+      [
+        "C06-changed",
+        "seal"
+      ],
+      [
+        "C06-changed",
+        "reap"
+      ],
+      [
+        "C06-changed",
+        "absent"
+      ],
+      [
+        "C06-changed",
+        "release"
+      ],
+      [
+        "C06-gone",
+        "acquire"
+      ],
+      [
+        "C06-gone",
+        "observe"
+      ],
+      [
+        "C06-gone",
+        "members"
+      ],
+      [
+        "C06-gone",
+        "settle"
+      ],
+      [
+        "C06-gone",
+        "seal"
+      ],
+      [
+        "C06-gone",
+        "reap"
+      ],
+      [
+        "C06-gone",
+        "absent"
+      ],
+      [
+        "C06-gone",
+        "release"
+      ],
+      [
+        "C06-reap",
+        "acquire"
+      ],
+      [
+        "C06-reap",
+        "observe"
+      ],
+      [
+        "C06-reap",
+        "members"
+      ],
+      [
+        "C06-reap",
+        "settle"
+      ],
+      [
+        "C06-reap",
+        "seal"
+      ],
+      [
+        "C06-reap",
+        "reap"
+      ],
+      [
+        "C06-reap",
+        "absent"
+      ],
+      [
+        "C06-reap",
+        "release"
+      ],
+      [
+        "C06-poll",
+        "acquire"
+      ],
+      [
+        "C06-poll",
+        "observe"
+      ],
+      [
+        "C06-poll",
+        "members"
+      ],
+      [
+        "C06-poll",
+        "authority"
+      ],
+      [
+        "C06-poll",
+        "recheck"
+      ],
+      [
+        "C06-poll",
+        "kill"
+      ],
+      [
+        "C06-poll",
+        "settlement_poll"
+      ],
+      [
+        "C06-poll",
+        "additional"
+      ],
+      [
+        "C06-poll",
+        "settle"
+      ],
+      [
+        "C06-poll",
+        "seal"
+      ],
+      [
+        "C06-poll",
+        "reap"
+      ],
+      [
+        "C06-poll",
+        "absent"
+      ],
+      [
+        "C06-poll",
+        "release"
+      ],
+      [
+        "C07-lost",
+        "acquire"
+      ],
+      [
+        "C07-lost",
+        "observe"
+      ],
+      [
+        "C07-lost",
+        "seal"
+      ],
+      [
+        "C07-lost",
+        "release"
+      ],
+      [
+        "C07-authority",
+        "acquire"
+      ],
+      [
+        "C07-authority",
+        "observe"
+      ],
+      [
+        "C07-authority",
+        "members"
+      ],
+      [
+        "C07-authority",
+        "authority"
+      ],
+      [
+        "C07-authority",
+        "seal"
+      ],
+      [
+        "C07-authority",
+        "release"
+      ],
+      [
+        "C07-reap",
+        "acquire"
+      ],
+      [
+        "C07-reap",
+        "observe"
+      ],
+      [
+        "C07-reap",
+        "members"
+      ],
+      [
+        "C07-reap",
+        "settle"
+      ],
+      [
+        "C07-reap",
+        "seal"
+      ],
+      [
+        "C07-reap",
+        "reap"
+      ],
+      [
+        "C07-reap",
+        "release"
+      ],
+      [
+        "C07-reuse",
+        "acquire"
+      ],
+      [
+        "C07-reuse",
+        "observe"
+      ],
+      [
+        "C07-reuse",
+        "members"
+      ],
+      [
+        "C07-reuse",
+        "settle"
+      ],
+      [
+        "C07-reuse",
+        "seal"
+      ],
+      [
+        "C07-reuse",
+        "reap"
+      ],
+      [
+        "C07-reuse",
+        "absent"
+      ],
+      [
+        "C07-reuse",
+        "release"
+      ],
+      [
+        "C07-release",
+        "acquire"
+      ],
+      [
+        "C07-release",
+        "observe"
+      ],
+      [
+        "C07-release",
+        "members"
+      ],
+      [
+        "C07-release",
+        "settle"
+      ],
+      [
+        "C07-release",
+        "seal"
+      ],
+      [
+        "C07-release",
+        "reap"
+      ],
+      [
+        "C07-release",
+        "absent"
+      ],
+      [
+        "C07-release",
+        "release"
+      ],
+      [
+        "C07-timeout",
+        "acquire"
+      ],
+      [
+        "C07-timeout",
+        "observe"
+      ],
+      [
+        "C07-timeout",
+        "members"
+      ],
+      [
+        "C07-timeout",
+        "settle"
+      ],
+      [
+        "C07-timeout",
+        "seal"
+      ],
+      [
+        "C07-timeout",
+        "reap"
+      ],
+      [
+        "C07-timeout",
+        "release"
+      ],
+      [
+        "R7-expiry",
+        "acquire"
+      ],
+      [
+        "R7-expiry",
+        "observe"
+      ],
+      [
+        "R7-expiry",
+        "members"
+      ],
+      [
+        "R7-expiry",
+        "settle"
+      ],
+      [
+        "R7-expiry",
+        "seal"
+      ],
+      [
+        "R7-expiry",
+        "reap"
+      ],
+      [
+        "R7-expiry",
+        "absent"
+      ],
+      [
+        "R7-expiry",
+        "release"
+      ]
+    ]
+  },
+  "streams": {
+    "complete": true,
+    "deadline": false,
+    "delayed-writer": false,
+    "denied": false,
+    "overflow": false
+  }
+}

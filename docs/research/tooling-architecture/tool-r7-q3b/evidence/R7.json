@@ -1,0 +1,2027 @@
+[
+  {
+    "Case": "normal",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": true,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "nonzero",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 60000
+    },
+    "Code": 7,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "signal",
+    "Trace": {
+      "pid": 41,
+      "primary": "signaled",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": -1,
+            "signal": 15
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": -1,
+            "signal": 15
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": -1,
+            "signal": 15
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 60000
+    },
+    "Code": -15,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "interrupted",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": true,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "pending-wait",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 2080000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": true,
+    "Budget": 5000000000,
+    "Elapsed": 2080000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "wait",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "before",
+    "Trace": {
+      "primary": "owner_failure",
+      "cancelled": false,
+      "steps": [],
+      "retired": false,
+      "retirement_ns": 0
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 0,
+    "Elapsed": 0,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 0,
+    "Operations": [
+      "open"
+    ]
+  },
+  {
+    "Case": "ignored",
+    "Trace": {
+      "primary": "owner_failure",
+      "cancelled": false,
+      "steps": [],
+      "retired": false,
+      "retirement_ns": 0
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 0,
+    "Elapsed": 0,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 0,
+    "Operations": null
+  },
+  {
+    "Case": "launch",
+    "Trace": {
+      "primary": "launch_failure",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "launch",
+          "error": "exec format error"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 0
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 0,
+    "Elapsed": 0,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 0,
+    "Operations": [
+      "open",
+      "start",
+      "close"
+    ]
+  },
+  {
+    "Case": "after",
+    "Trace": {
+      "pid": 41,
+      "primary": "owner_failure",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire",
+          "error": "input/output error"
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "authority"
+        },
+        {
+          "operation": "kill"
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 80000
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 80000,
+    "Stops": 1,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "members",
+      "exit",
+      "stop",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "pre-cancel",
+    "Trace": {
+      "primary": "cancelled",
+      "cancelled": true,
+      "steps": [],
+      "retired": false,
+      "retirement_ns": 0
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 0,
+    "Elapsed": 0,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 0,
+    "Operations": null
+  },
+  {
+    "Case": "cancel",
+    "Trace": {
+      "pid": 41,
+      "primary": "cancelled",
+      "cancelled": true,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe"
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "authority"
+        },
+        {
+          "operation": "kill"
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 90000
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 90000,
+    "Stops": 1,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "stop",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "race",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": true,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 60000
+    },
+    "Code": 7,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "observe",
+    "Trace": {
+      "pid": 41,
+      "primary": "observation_failure",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "error": "input/output error"
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 60000
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C05-member",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "authority",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "recheck",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "kill"
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": true,
+      "retirement_ns": 90000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 90000,
+    "Stops": 1,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "stop",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C05-persistent",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "authority",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "recheck",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "kill"
+        },
+        {
+          "operation": "settlement_poll",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "additional",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41,
+            42
+          ],
+          "error": "context deadline exceeded"
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 5000030000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 5000030000,
+    "Stops": 1,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "stop",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C05-denied",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "error": "operation not permitted"
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C05-stop-denied",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "authority",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "recheck",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "kill",
+          "error": "operation not permitted"
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 90000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 90000,
+    "Stops": 1,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "stop",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C05-final-denied",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent",
+          "error": "operation not permitted"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C06-changed",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "terminal_conflict": "changed",
+          "operation": "settle",
+          "exit": {
+            "code": -1,
+            "signal": 9
+          },
+          "error": "terminal status changed"
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 50000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 50000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C06-gone",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "terminal_conflict": "disappeared",
+          "operation": "settle",
+          "error": "terminal status disappeared"
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 50000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 50000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C06-reap",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "terminal_conflict": "changed",
+          "operation": "reap",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          },
+          "error": "terminal status changed"
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C06-poll",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "authority",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "recheck",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "kill"
+        },
+        {
+          "operation": "settlement_poll",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "additional",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "terminal_conflict": "changed",
+          "operation": "settle",
+          "exit": {
+            "code": 7,
+            "signal": 0
+          },
+          "error": "terminal status changed"
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 2100000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 2100000,
+    "Stops": 1,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "stop",
+      "exit",
+      "members",
+      "exit",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C07-lost",
+    "Trace": {
+      "pid": 41,
+      "primary": "observation_failure",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "ownership_lost": true,
+          "error": "no child processes"
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 10000
+    },
+    "Code": null,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 10000,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "release"
+    ]
+  },
+  {
+    "Case": "C07-authority",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41,
+            42
+          ]
+        },
+        {
+          "operation": "authority",
+          "ownership_lost": true,
+          "error": "no child processes"
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 30000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 30000,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "release"
+    ]
+  },
+  {
+    "Case": "C07-reap",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "ownership_lost": true,
+          "error": "no child processes"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 50000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 50000,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "release"
+    ]
+  },
+  {
+    "Case": "C07-reuse",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent",
+          "error": "group present after reap"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C07-release",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release",
+          "error": "input/output error"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 60000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 60000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  },
+  {
+    "Case": "C07-timeout",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "error": "direct child unreaped at retirement deadline"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 5000010000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 5000000000,
+    "Elapsed": 5000010000,
+    "Stops": 0,
+    "Consumed": 0,
+    "Absence": 0,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "release"
+    ]
+  },
+  {
+    "Case": "R7-expiry",
+    "Trace": {
+      "pid": 41,
+      "primary": "exited",
+      "cancelled": false,
+      "steps": [
+        {
+          "operation": "acquire"
+        },
+        {
+          "operation": "observe",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "members",
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "settle",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          },
+          "members": [
+            41
+          ]
+        },
+        {
+          "operation": "seal"
+        },
+        {
+          "operation": "reap",
+          "exit": {
+            "code": 0,
+            "signal": 0
+          }
+        },
+        {
+          "operation": "absent"
+        },
+        {
+          "operation": "release"
+        }
+      ],
+      "retired": false,
+      "retirement_ns": 2060000
+    },
+    "Code": 0,
+    "Timeout": false,
+    "Eligible": false,
+    "Budget": 1960000,
+    "Elapsed": 2060000,
+    "Stops": 0,
+    "Consumed": 1,
+    "Absence": 1,
+    "Releases": 1,
+    "Operations": [
+      "open",
+      "start",
+      "close",
+      "exit",
+      "members",
+      "exit",
+      "members",
+      "wait",
+      "absence",
+      "release"
+    ]
+  }
+]
