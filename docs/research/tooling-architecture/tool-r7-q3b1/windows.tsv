@@ -1,0 +1,10 @@
+case	window	timeout	cancelled	survivor	failures
+R7-no-room	none	0	0	0	-
+R7-cutoff	full	1	0	0	-
+R7-early-cancel	full	0	1	0	-
+R7-delayed	capped	1	0	0	-
+R7-race	full	1	0	0	-
+R7-acquire	capped	1	0	0	-
+R7-acquire-expiry	expired	1	0	0	observe,members,settle,reap
+R7-exhausted	full	1	0	1	settle,reap
+R7-stalled	full	1	0	0	settle,reap
