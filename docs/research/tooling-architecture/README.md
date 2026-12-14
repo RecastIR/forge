@@ -1,6 +1,6 @@
 # TOOL.0 · Repository tooling architecture
 
-**[TOOL.R7-Q3.0a · Phase A](tool-r7-q3-0a/README.md) — Ready for controlled restart.** The maintainer confirmed coordination. Await the manual restart and independent verification. Heavy work remains withheld.
+**[TOOL.R7-Q3.0a · Phase B](tool-r7-q3-0a-recovery/README.md) — Host recovery verified.** Independent clearance review and maintainer acceptance remain pending. Heavy work is withheld.
 
 **December 13, 2026 · [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) recommends recovery.** Heavy Forge work on the affected host remains on hold. The [revised roadmap](roadmap.md#native-qualification-prerequisites) and [prerequisite matrix](tool-r7/transition.md#native-qualification-amendment) record TOOL responsibility for native qualification infrastructure. Earlier entries below describe their publication baselines.
 
