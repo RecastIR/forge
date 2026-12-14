@@ -1,6 +1,12 @@
 # A2.REC.2c · Byte-guarded relative tables
 
-**IMPLEMENTED — READY FOR INDEPENDENT DEVELOPMENT REVIEW**
+**The maintainer accepted the bounded development work on December 13, 2026.**
+The accepted revision of [draft PR #133](https://github.com/RecastIR/forge/pull/133)
+is `8da7ecec4be7d65317f6ddd6ac00d7afc1a59e20` (tree
+`20211eb605406242093a4d1a24f4611df2decd7a`). Acceptance covers the
+recognizer, prepared controls and available development evidence.
+The [deferred comparison](application.md#deferred-static-procedure) and
+[production qualification](validation.md#deferred-checklist) remain open.
 
 The Release image contains a 42-way switch guarded by an unsigned byte
 comparison. [Recovery](../../../../compiler/src/lift/jump_table.cpp)
