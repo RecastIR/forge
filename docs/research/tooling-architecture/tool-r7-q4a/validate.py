@@ -180,7 +180,7 @@ def validate(mode):
         if mode=="unit":
             run("go","test","-mod=vendor","-count=1","-p=1","-skip","TestFrozen",PACKAGE)
         else:
-            for label in (("first",) if mode=="review" else ("first","repeat")):
+            for label in (("first","repeat") if mode=="full" else ("first",)):
                 dest=root/label
                 dest.mkdir()
                 env["Q4A_OUT"]=str(dest)
@@ -196,6 +196,8 @@ def validate(mode):
                 if label=="repeat":
                     demand((dest/"manifest.json").read_bytes()==(root/"first/manifest.json").read_bytes(),"writer drift")
                 run(PY,"-I","-B","-S",HERE/"reader.py","verify",dest,root/(label+".jsonl"))
+        if mode=="omissions":
+            run(PY,"-I","-B","-S",HERE/"omissions.py",root)
         if mode=="full":
             moved=root/"moved bundle"
             shutil.copytree(root/"first",moved)
@@ -217,5 +219,5 @@ def validate(mode):
 
 
 if __name__=="__main__":
-    demand(sys.argv[1:] in (["unit"],["review"],["full"]),"select unit, review or full")
+    demand(sys.argv[1:] in (["unit"],["review"],["omissions"],["full"]),"select unit, review, omissions or full")
     validate(sys.argv[1])
