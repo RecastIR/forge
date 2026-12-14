@@ -19,9 +19,11 @@ const ctestRetirement = 5 * time.Second
 type retirement struct {
 	Trace               reservedwait.Trace
 	BudgetNS, ElapsedNS int64
-	TimedOut            bool
-	Routing             string
-	Complete            bool
+	// Offsets from acquisition. Zero means the clock does not apply.
+	CutoffNS, RetiringNS, BoundaryNS int64 `json:",omitzero"`
+	TimedOut                         bool
+	Routing                          string
+	Complete                         bool
 }
 
 func (p process) settled() bool {
@@ -139,8 +141,17 @@ func (a *operation) runCTest(ctx context.Context, p *process, exe string, args [
 	}
 }
 
+func offset(from, at time.Time) int64 {
+	if at.IsZero() {
+		return 0
+	}
+	return at.Sub(from).Nanoseconds()
+}
+
 // Keep the primary CTest exit separate from the consumed cleanup status.
 // In particular cancellation before a terminal sample leaves Exit absent.
+// A context deadline is R7's hard completion boundary. The owner reserves
+// the retirement allowance before it and never acts at or after it.
 func (p *process) runReserved(ctx context.Context, platform reservedwait.Platform, launch reservedwait.Launch, out *inventoryBuffer, finish drain) error {
 	p.Argv = launch.Args
 	outer, _ := ctx.Deadline()
@@ -148,6 +159,10 @@ func (p *process) runReserved(ctx context.Context, platform reservedwait.Platfor
 	r := &retirement{Trace: owner.Trace, TimedOut: owner.TimedOut, Routing: "inherited"}
 	p.Lifecycle = r
 	p.PID, p.Started = owner.Trace.PID, owner.Started
+	if !owner.Started.IsZero() {
+		r.CutoffNS, r.RetiringNS = offset(owner.Started, owner.Cutoff), offset(owner.Started, owner.Retiring)
+		r.BoundaryNS = offset(owner.Started, outer)
+	}
 	var primary error
 	if x := owner.Terminal; x != nil {
 		code := x.Code

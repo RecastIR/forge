@@ -70,8 +70,18 @@ type Launch struct {
 	AfterStart     func() error
 }
 
-// A nil Execution leaves scheduling to the caller. A non-nil zero
-// duration still requires the final primary observation at the boundary.
+// Limits keeps the execution cutoff, cancellation request and retirement
+// deadline distinct. Execution bounds the primary wait from admission. A nil
+// Execution leaves scheduling to the caller. A non-nil zero duration still
+// requires the final primary observation at the cutoff. Cancellation only
+// latches a stop request. Retirement starts once and never extends Enclosing.
+//
+// A nonzero Enclosing is a hard completion boundary. Admission reserves the
+// whole Retirement allowance before it and refuses acquisition when the
+// execution window and that allowance cannot both fit. No lifecycle
+// observation or intervention is issued at or after the boundary. Reaching
+// it before settlement leaves retirement unresolved. Local descriptors and
+// the process handle are still released, but neither discharges the wait.
 type Limits struct {
 	Execution  *time.Duration
 	Retirement time.Duration
@@ -106,6 +116,51 @@ func Native() Platform {
 	}
 }
 
+// errBoundary marks a lifecycle operation refused at the enclosing boundary.
+var errBoundary = fmt.Errorf("enclosing boundary reached: %w", context.DeadlineExceeded)
+
+// bounded refuses every lifecycle observation and intervention at or after
+// a hard enclosing boundary. The check precedes the call. Input closure and
+// handle release are local cleanup and are not wrapped.
+func (p Platform) bounded(outer time.Time) Platform {
+	if outer.IsZero() {
+		return p
+	}
+	refused := func() bool { return !p.Now().Before(outer) }
+	exit, members, stop, reap, absence := p.Exit, p.Members, p.Stop, p.Reap, p.Absence
+	p.Exit = func(pid int) (*Termination, error) {
+		if refused() {
+			return nil, errBoundary
+		}
+		return exit(pid)
+	}
+	p.Members = func(pid int, until time.Time) ([]int, error) {
+		if refused() {
+			return nil, errBoundary
+		}
+		return members(pid, until)
+	}
+	p.Stop = func(pid int) error {
+		if refused() {
+			return errBoundary
+		}
+		return stop(pid)
+	}
+	p.Reap = func(pid int) (*Termination, error) {
+		if refused() {
+			return nil, errBoundary
+		}
+		return reap(pid)
+	}
+	p.Absence = func(pid int) error {
+		if refused() {
+			return errBoundary
+		}
+		return absence(pid)
+	}
+	return p
+}
+
 func reapOnce(pid int) (*Termination, error) {
 	var status syscall.WaitStatus
 	got, err := syscall.Wait4(pid, &status, syscall.WNOHANG, nil)
@@ -126,11 +181,13 @@ func reapOnce(pid int) (*Termination, error) {
 
 // Owner is returned only after closure. Terminal describes primary
 // execution only. A first terminal observed during cleanup stays in Trace.
+// Cutoff ends primary execution. It is zero when no execution limit or
+// enclosing boundary applies. Retiring and Until bound the one retirement.
 type Owner struct {
-	Trace                    Trace
-	Terminal                 *Termination
-	TimedOut                 bool
-	Started, Retiring, Until time.Time
+	Trace                            Trace
+	Terminal                         *Termination
+	TimedOut                         bool
+	Started, Cutoff, Retiring, Until time.Time
 
 	ops                  Platform
 	limits               Limits
@@ -190,7 +247,7 @@ func (o *Owner) record(op string, exit *Termination, members []int, err error) {
 // Run transfers exclusive authority at Start. Cancellation only latches
 // a request. There is no independent cancellation callback or Cmd.Wait.
 func (p Platform) Run(ctx context.Context, l Launch, limits Limits) (*Owner, error) {
-	o := &Owner{ops: p, ctx: ctx, limits: limits, Trace: Trace{Steps: []Observation{}}}
+	o := &Owner{ops: p.bounded(limits.Enclosing), ctx: ctx, limits: limits, Trace: Trace{Steps: []Observation{}}}
 	err := o.run(l)
 	o.closed = true
 	o.err = err
@@ -221,20 +278,14 @@ func (o *Owner) run(l Launch) (err error) {
 		r.Primary = "owner_failure"
 		return err
 	}
-	deadline := o.limits.Enclosing
-	if d := o.limits.Execution; d != nil {
-		end := o.ops.Now().Add(*d)
-		if deadline.IsZero() || end.Before(deadline) {
-			deadline = end
-		}
-	}
+	refusal := o.admit()
 	if o.ctx.Err() != nil {
 		r.Primary, r.Cancelled = "cancelled", true
 		return errors.Join(o.ctx.Err(), o.ops.CloseInput(stdin))
 	}
-	if !o.limits.Enclosing.IsZero() && !o.ops.Now().Before(o.limits.Enclosing) {
+	if refusal != nil {
 		r.Primary = "owner_failure"
-		return errors.Join(context.DeadlineExceeded, o.ops.CloseInput(stdin))
+		return errors.Join(refusal, o.ops.CloseInput(stdin))
 	}
 	r.PID, o.release, err = o.ops.Start(l.Path, l.Args, &os.ProcAttr{Dir: l.Dir, Env: l.Env, Files: []*os.File{stdin, l.Stdout, l.Stderr},
 		Sys: &syscall.SysProcAttr{Setsid: l.Session, Setpgid: !l.Session}})
@@ -259,24 +310,50 @@ func (o *Owner) run(l Launch) (err error) {
 			o.err = errors.Join(o.err, errors.New("invalid leader identity"))
 		}
 	} else {
-		o.waitForOutcome(deadline)
+		o.waitForOutcome()
 	}
 	return o.Close()
 }
 
-func (o *Owner) waitForOutcome(deadline time.Time) {
+// admit fixes the execution cutoff before acquisition. Under an enclosing
+// boundary the cutoff is no later than the boundary less the retirement
+// allowance, so execution cannot consume the reserved window.
+func (o *Owner) admit() error {
+	now := o.ops.Now()
+	if d := o.limits.Execution; d != nil {
+		o.Cutoff = now.Add(*d)
+	}
+	outer := o.limits.Enclosing
+	if outer.IsZero() {
+		return nil
+	}
+	latest := outer.Add(-o.limits.Retirement)
+	if !now.Before(latest) || !o.Cutoff.IsZero() && o.Cutoff.After(latest) {
+		return fmt.Errorf("execution and %v retirement do not fit before the enclosing boundary: %w",
+			o.limits.Retirement, context.DeadlineExceeded)
+	}
+	if o.Cutoff.IsZero() {
+		o.Cutoff = latest
+	}
+	return nil
+}
+
+func (o *Owner) waitForOutcome() {
 	r := &o.Trace
+	cutoff := o.Cutoff
 	for {
 		// A stop request always gets a final non-consuming observation. Preserve
 		// a visible natural exit even when admission is vetoed by a concurrent stop.
 		r.Cancelled = o.ctx.Err() != nil
-		if r.Cancelled && o.limits.Execution == nil {
+		o.TimedOut = !cutoff.IsZero() && !o.ops.Now().Before(cutoff)
+		// Under a boundary the cutoff opens the reserved window, so the final
+		// sample is charged to retirement like the last one after a stop.
+		if r.Cancelled && o.limits.Execution == nil || o.TimedOut && !o.limits.Enclosing.IsZero() {
 			o.beginRetirement()
 		}
-		o.TimedOut = !deadline.IsZero() && !o.ops.Now().Before(deadline)
 		exit, err := o.bindTerminal(o.ops.Exit(r.PID))
 		if exit != nil || err != nil {
-			o.TimedOut = !deadline.IsZero() && !o.ops.Now().Before(deadline)
+			o.TimedOut = !cutoff.IsZero() && !o.ops.Now().Before(cutoff)
 			r.Cancelled = o.ctx.Err() != nil
 		}
 		if errors.Is(err, syscall.EINTR) && !o.TimedOut && !r.Cancelled {
@@ -285,6 +362,9 @@ func (o *Owner) waitForOutcome(deadline time.Time) {
 		if exit != nil || err != nil || r.Cancelled || o.TimedOut {
 			o.record("observe", exit, nil, err)
 			switch {
+			case errors.Is(err, errBoundary):
+				// The owner withheld the sample. Execution ran out of time.
+				r.Primary = "timeout"
 			case err != nil:
 				r.Primary = "observation_failure"
 			case exit != nil:
@@ -301,8 +381,8 @@ func (o *Owner) waitForOutcome(deadline time.Time) {
 			return
 		}
 		delay := time.Millisecond
-		if !deadline.IsZero() {
-			delay = min(delay, max(0, deadline.Sub(o.ops.Now())))
+		if !cutoff.IsZero() {
+			delay = min(delay, max(0, cutoff.Sub(o.ops.Now())))
 		}
 		o.ops.Pause(o.ctx, delay)
 	}
@@ -450,6 +530,7 @@ func (o *Owner) confirmAbsence(until time.Time) {
 
 // Starting this clock twice must never extend retirement. The direct
 // CTest path charges its last cancellation observation to this same window.
+// The enclosing cap never moves later. Admission reserved the allowance.
 func (o *Owner) beginRetirement() {
 	if !o.Retiring.IsZero() {
 		return

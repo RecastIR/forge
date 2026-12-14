@@ -17,19 +17,34 @@ import (
 )
 
 func TestQ3bCTest(t *testing.T) {
+	if testkit.R7Retirement != ctestRetirement {
+		t.Fatal("script retirement policy")
+	}
 	testkit.Exercise(t, "R7", func(t *testing.T, x *testkit.Script) {
 		var p process
 		err := p.runReserved(x.Context, x.Platform, rw.Launch{}, nil, nil)
 		r := p.Lifecycle
 		x.Trace, x.Code, x.Timeout = r.Trace, p.Exit, r.TimedOut
 		x.Budget, x.Elapsed = r.BudgetNS, r.ElapsedNS
-		if p.PID != 0 {
-			if x.Case == "R7-expiry" {
-				if r.BudgetNS >= int64(2*time.Millisecond) || p.settled() {
-					t.Fatal("enclosing expiry ignored")
-				}
-			} else if r.BudgetNS != int64(5*time.Second) {
+		x.Cutoff, x.Retiring, x.Boundary = r.CutoffNS, r.RetiringNS, r.BoundaryNS
+		_, bounded := x.Context.Deadline()
+		switch {
+		case x.Case == "R7-no-room":
+			if p.PID != 0 || x.Releases != 0 || r.BudgetNS != 0 {
+				t.Fatal("admitted without a reserved window")
+			}
+		case p.PID == 0:
+		case !bounded:
+			if r.BudgetNS != int64(ctestRetirement) {
 				t.Fatal("R7 retirement window")
+			}
+		default:
+			boundaryWindow(t, x.Case, r)
+		}
+		switch x.Case {
+		case "R7-acquire-expiry", "R7-exhausted", "R7-stalled":
+			if p.settled() || r.Trace.Retired || x.Releases != 1 || err == nil {
+				t.Fatal("unresolved retirement reported as settled")
 			}
 		}
 		x.Eligible = err == nil && p.settled() && p.status() == 0
@@ -37,6 +52,71 @@ func TestQ3bCTest(t *testing.T) {
 			t.Fatal("primary failure lost")
 		}
 	})
+}
+
+// Every acquired boundary case reserves the allowance after the cutoff and
+// ends retirement no later than the boundary.
+func boundaryWindow(t *testing.T, name string, r *retirement) {
+	t.Helper()
+	allowance := int64(ctestRetirement)
+	if r.BoundaryNS == 0 || r.CutoffNS == 0 || r.CutoffNS+allowance > r.BoundaryNS {
+		t.Fatal("retirement allowance not reserved")
+	}
+	if r.RetiringNS == 0 || r.RetiringNS+r.BudgetNS > r.BoundaryNS {
+		t.Fatal("retirement extends the enclosing boundary")
+	}
+	switch name {
+	case "R7-delayed", "R7-acquire":
+		if r.BudgetNS <= 0 || r.BudgetNS >= allowance || r.RetiringNS+r.BudgetNS != r.BoundaryNS {
+			t.Fatal("capped retirement window")
+		}
+	case "R7-acquire-expiry":
+		if r.BudgetNS > 0 {
+			t.Fatal("retirement opened after the boundary")
+		}
+	default:
+		if r.BudgetNS != allowance {
+			t.Fatal("reserved retirement window")
+		}
+	}
+}
+
+// Handle release is local cleanup. Only a confirmed retirement may lift the
+// build-root claim or acknowledge success, even if the error were lost.
+func TestQ3b1Settlement(t *testing.T) {
+	for _, name := range []string{"normal", "C05-persistent", "R7-acquire-expiry", "R7-exhausted", "R7-stalled"} {
+		t.Run(name, func(t *testing.T) {
+			x := testkit.New(t, name, false)
+			var p process
+			err := p.runReserved(x.Context, x.Platform, rw.Launch{}, nil, nil)
+			settled := name == "normal"
+			if x.Releases != 1 || p.Lifecycle.Trace.Retired != settled || p.settled() != settled || (err == nil) != settled {
+				t.Fatal("handle release confused with settlement", p, err)
+			}
+			r := observation{Make: process{Exit: new(int)}, Registration: p, FullRegistration: p, Execution: p}
+			evidence := func() error { return nil }
+			for _, l := range []Live{{RegistrationOnly: true}, {Fixture: true}} {
+				if r.mayRelease(l, "dev", err, nil, evidence) != settled || r.mayRelease(l, "dev", nil, nil, evidence) != settled {
+					t.Fatal("unsettled release", l)
+				}
+			}
+			for _, registrationOnly := range []bool{false, true} {
+				for _, e := range []error{err, nil} {
+					if (r.acknowledgement(registrationOnly, e) == 0) != settled {
+						t.Fatal("unsettled acknowledgement", registrationOnly, e)
+					}
+				}
+			}
+			if settled {
+				return
+			}
+			o := Owner{Stderr: io.Discard, Now: time.Now}
+			result := o.liveOutcome(context.Background(), &operation{record: &r}, &publication{now: time.Now}, time.Now(), err)
+			if result.Status == 0 || result.Oracle != nil {
+				t.Fatal("unsettled admission", result)
+			}
+		})
+	}
 }
 
 func TestQ3bStreams(t *testing.T) {

@@ -18,7 +18,12 @@ import (
 const cases = `normal nonzero signal interrupted pending-wait before ignored launch after pre-cancel cancel race observe
 C05-member C05-persistent C05-denied C05-stop-denied C05-final-denied
 C06-changed C06-gone C06-reap C06-poll C07-lost C07-authority C07-reap C07-reuse C07-release C07-timeout
-BUILD-timeout BUILD-F1 R7-expiry`
+BUILD-timeout BUILD-F1
+R7-no-room R7-cutoff R7-early-cancel R7-delayed R7-race R7-acquire R7-acquire-expiry R7-exhausted R7-stalled`
+
+// R7Retirement mirrors the private CTest allowance. The R7 adapter test
+// requires equality, so a policy change cannot silently move the scripts.
+const R7Retirement = 5 * time.Second
 
 type Sample struct {
 	Case                               string
@@ -28,6 +33,8 @@ type Sample struct {
 	Budget, Elapsed                    int64
 	Stops, Consumed, Absence, Releases int
 	Operations                         []string
+	// Offsets from acquisition. Zero means the clock does not apply.
+	Cutoff, Retiring, Boundary int64 `json:",omitzero"`
 }
 
 type clockContext struct {
@@ -50,9 +57,30 @@ func New(t *testing.T, name string, build bool) *Script {
 	ctx, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 	x := &Script{Sample: Sample{Case: name}, Context: ctx, Cancel: cancel, Now: time.Unix(1, 0)}
-	if name == "R7-expiry" {
-		x.Context = clockContext{ctx, x.Now.Add(2 * time.Millisecond)}
+	// Boundary scripts put the cutoff 2 ms after the origin unless noted.
+	// Admission must leave the whole allowance between cutoff and boundary.
+	var end time.Time
+	switch name {
+	case "R7-no-room":
+		end = x.Now.Add(2 * time.Millisecond)
+	case "R7-early-cancel":
+		end = x.Now.Add(time.Hour)
+	case "R7-cutoff", "R7-delayed", "R7-race", "R7-acquire", "R7-acquire-expiry", "R7-exhausted", "R7-stalled":
+		end = x.Now.Add(R7Retirement + 2*time.Millisecond)
 	}
+	if !end.IsZero() {
+		x.Context = clockContext{ctx, end}
+	}
+	cutoff := end.Add(-R7Retirement)
+	// A lifecycle operation issued at or after the boundary fails the test.
+	lifecycle := func() {
+		if !end.IsZero() && !x.Now.Before(end) {
+			t.Fatal("enclosing boundary ignored")
+		}
+	}
+	// These children run until stopped and then die by SIGKILL.
+	running := strings.HasPrefix(name, "R7-") && name != "R7-race" && name != "R7-no-room"
+	stopped, stalled := false, false
 	if name == "pre-cancel" {
 		cancel()
 	}
@@ -102,8 +130,13 @@ func New(t *testing.T, name string, build bool) *Script {
 			if name == "launch" {
 				return 0, nil, syscall.ENOEXEC
 			}
-			if name == "cancel" {
+			switch name {
+			case "cancel":
 				cancel()
+			case "R7-acquire":
+				x.Now = cutoff.Add(time.Millisecond)
+			case "R7-acquire-expiry":
+				x.Now = end.Add(time.Millisecond)
 			}
 			return 41, func() error {
 				note("release")
@@ -115,6 +148,7 @@ func New(t *testing.T, name string, build bool) *Script {
 			}, nil
 		},
 		Exit: func(pid int) (*rw.Termination, error) {
+			lifecycle()
 			polls++
 			if polls < 6 {
 				note("exit")
@@ -163,10 +197,31 @@ func New(t *testing.T, name string, build bool) *Script {
 				if polls == 4 {
 					return status(7)
 				}
+			case "R7-race":
+				if x.Now.Before(cutoff) {
+					return nil, nil
+				}
 			}
-			return status(normal)
+			if !running {
+				return status(normal)
+			}
+			if name == "R7-early-cancel" && polls == 1 {
+				cancel()
+			}
+			if name == "R7-delayed" && polls == 1 {
+				x.Now = cutoff.Add(3 * time.Millisecond)
+			}
+			if !stopped {
+				return nil, nil
+			}
+			if name == "R7-stalled" && !stalled {
+				stalled = true
+				x.Now = end.Add(time.Millisecond)
+			}
+			return status(-9)
 		},
 		Members: func(pid int, until time.Time) ([]int, error) {
+			lifecycle()
 			groups++
 			if groups < 6 {
 				note("members")
@@ -176,7 +231,7 @@ func New(t *testing.T, name string, build bool) *Script {
 				if groups == 1 {
 					return nil, syscall.EPERM
 				}
-			case "C05-persistent":
+			case "C05-persistent", "R7-exhausted":
 				return []int{pid, 42}, nil
 			case "C05-member", "C05-stop-denied", "C07-authority":
 				if groups <= 2 {
@@ -190,17 +245,20 @@ func New(t *testing.T, name string, build bool) *Script {
 			return []int{pid}, nil
 		},
 		Stop: func(pid int) error {
+			lifecycle()
 			note("stop")
 			if x.Consumed != 0 || pid != 41 {
 				t.Fatal("invalid destructive authority")
 			}
 			x.Stops++
+			stopped = true
 			if name == "C05-stop-denied" {
 				return syscall.EPERM
 			}
 			return nil
 		},
 		Reap: func(pid int) (*rw.Termination, error) {
+			lifecycle()
 			waits++
 			if waits < 5 {
 				note("wait")
@@ -225,9 +283,13 @@ func New(t *testing.T, name string, build bool) *Script {
 			if name == "C06-reap" || name == "BUILD-F1" {
 				return status(7)
 			}
+			if running {
+				return status(-9)
+			}
 			return status(normal)
 		},
 		Absence: func(pid int) error {
+			lifecycle()
 			note("absence")
 			x.Absence++
 			if name == "C05-final-denied" {
@@ -235,9 +297,6 @@ func New(t *testing.T, name string, build bool) *Script {
 			}
 			if name == "C07-reuse" {
 				return nil
-			}
-			if name == "R7-expiry" {
-				x.Now = x.Now.Add(2 * time.Millisecond)
 			}
 			return syscall.ESRCH
 		},
