@@ -7,6 +7,7 @@ import os
 import platform
 import resource
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -146,7 +147,11 @@ def validate(mode):
         row=dict(command=[arg.replace(str(root),"$OUT").replace(str(ROOT),"$ROOT") for arg in cmd])
         report["steps"].append(row)
         sample()
-        with subprocess.Popen(cmd,env=env,cwd=ROOT/"tools") as child:
+        # Only the isolated validation command and its tools share this group.
+        # On a monitor error the original command is still unreaped.
+        stdout = root/"gofmt.log" if cmd[0]=="gofmt" else root/"commands.log"
+        with stdout.open("ab") as log, subprocess.Popen(cmd,env=env,cwd=ROOT/"tools",
+                                                       stdout=log,start_new_session=True) as child:
             try:
                 tick=0
                 while child.poll() is None:
@@ -154,10 +159,16 @@ def validate(mode):
                     tick+=1
                     time.sleep(.02)
             except BaseException:
-                child.terminate()
+                if child.returncode is None:
+                    try:
+                        os.killpg(child.pid,signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                 raise
             row.update(exit=child.returncode,seconds=round(time.monotonic()-before,3))
             demand(child.returncode==0,"command failed "+str(row))
+        if cmd[0]=="gofmt":
+            demand(not stdout.stat().st_size,"format differences")
         sample()
 
     try:

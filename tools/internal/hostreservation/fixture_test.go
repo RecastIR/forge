@@ -12,31 +12,33 @@ import (
 )
 
 type trial struct {
-	Bind                 binding
-	Change               string
-	Control              int64
-	Cut                  interruption
-	External             facts
-	Failure, Genesis, Id string
-	Observation, Paper   bool
-	Probe                request
-	Replay               bool
-	Requests             []request
-	Settlement           bool
-	Target, Twin         string
-	Version              int64
-	Veto                 bool
+	Bind               binding
+	Change             string
+	Control            int64
+	Cut                interruption
+	External           facts
+	Failure            string
+	Follow             []request
+	Genesis, Id        string
+	Observation, Paper bool
+	Probe              request
+	Replay             bool
+	Requests           []request
+	Settlement         bool
+	Target, Twin       string
+	Version            int64
+	Veto               bool
 }
 
 type trace struct {
-	Attempts  []attempt
-	Before    image
-	End       view
-	Gap       []attempt
-	Id, Input string
-	Probe     attempt
-	Recovery  recovery
-	Version   int64
+	Attempts    []attempt
+	Before      image
+	End         view
+	Follow, Gap []attempt
+	Id, Input   string
+	Probe       attempt
+	Recovery    recovery
+	Version     int64
 }
 
 type verdict struct {
@@ -206,11 +208,15 @@ func exercise(t trial, reader func(string) verification) (trace, verdict) {
 	perturb(&m, t, history)
 	tr.Before = copyImage(m.store.durable)
 	var gap func()
-	if t.Failure == "gap" {
+	if t.Failure == "gap" || t.Failure == "gap-fault" {
 		gap = func() {
 			r := t.Probe
 			r.Tx, r.Task, r.Owner, r.Op = "gap", "C", "owner-C", "register"
-			tr.Gap = append(tr.Gap, m.decide(r, interruption{}))
+			var cut interruption
+			if t.Failure == "gap-fault" {
+				cut = interruption{Part: "P", Cut: "before", Fault: "create", Outcome: "prior"}
+			}
+			tr.Gap = append(tr.Gap, m.decide(r, cut))
 		}
 	}
 	failure := t.Failure
@@ -218,6 +224,9 @@ func exercise(t trial, reader func(string) verification) (trace, verdict) {
 		failure = "replay"
 	}
 	tr.Recovery = m.recover(t.Target, failure, gap)
+	for _, r := range t.Follow {
+		tr.Follow = append(tr.Follow, m.decide(r, interruption{}))
+	}
 	tr.Probe = m.decide(t.Probe, interruption{})
 	tr.End = capture(&m)
 	return tr, report(t, tr.Recovery, tr.Probe.Reason)

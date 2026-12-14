@@ -37,7 +37,7 @@ type state struct {
 	Closed                  bool
 	Deadline, Grant         int64
 	Holder, Intent          string
-	Last                    int64
+	Last, PermitDeadline    int64
 	Plan, Producer, Purpose string
 	Queue                   []waiting
 	Root                    string
@@ -93,7 +93,13 @@ func (s state) apply(r request, generation int64, veto bool) (state, string) {
 	if r.Version != 1 || r.Tx == "" || r.Plan == "" || r.Producer == "" || r.Task == "" || r.Owner != "owner-"+r.Task || !r.Authorized {
 		return s, "identity"
 	}
+	// Deadlines retire pending requests, never a reservation. Keep an
+	// explicit dequeue of its own expired request observable as expired.
+	s.Queue = slices.DeleteFunc(slices.Clone(s.Queue), func(w waiting) bool {
+		return w.Deadline <= r.At && !(w.Task == r.Task && r.Op == "dequeue")
+	})
 	if r.Cancelled && r.Op != "withdraw" && r.Op != "stop" {
+		s.Queue = slices.DeleteFunc(s.Queue, func(w waiting) bool { return w.Task == r.Task })
 		return s, "cancelled"
 	}
 	if r.Op == "register" {
@@ -220,11 +226,15 @@ func (s state) apply(r request, generation int64, veto bool) (state, string) {
 			if s.Intent != "" || r.Proof != s.Borrow {
 				return s, "permit-binding"
 			}
+			s.PermitDeadline = r.At + r.Budget
 			s.Intent = r.Tx
 			return s, "permitted"
 		}
 		if s.Intent == "" || s.Started || r.Proof != s.Intent {
 			return s, "intent-binding"
+		}
+		if r.At+r.Budget > s.PermitDeadline {
+			return s, "permit-budget"
 		}
 		s.Started = true
 		return s, "dispatched"
@@ -239,6 +249,7 @@ func (s state) apply(r request, generation int64, veto bool) (state, string) {
 			return s, "unsettled"
 		}
 		s.Intent = ""
+		s.PermitDeadline = 0
 		s.Started = false
 		return s, "resolved"
 	case "return":

@@ -66,6 +66,11 @@ def exercise(root, dest):
     require(inspect(v)[1]=="decision","rehashed disposition")
     outcomes["forged-disposition"]="decision"
 
+    duplicate=copy.deepcopy(baseline["C23-clean"][2]["Recovery"]["Captured"])
+    duplicate["Receipts"].append(duplicate["Receipts"][-1].copy())
+    reject("duplicate-grant-receipt","foreign-or-repeated-receipt",lambda:inspect(parse(canonical(duplicate))))
+    (dest/"duplicate.json").write_text(canonical(duplicate))
+
     trial=baseline["C23-clean"][0]
     require(sha(trial["Bind"])=="93583d487ba3131d064ee660e11283234c8352b3c47b15a21a960ab632ed3e75","genesis vector")
     request=trial["Requests"][-1]
@@ -99,6 +104,7 @@ def exercise(root, dest):
     # Deliberately reseal a modified writer stream. Preserve the independent
     # input inventory, so the expected error is its first foreign occurrence.
     trace=next(reader.rows(root/"traces.gz"))
+    first=trace["Id"]
     trace["Id"]="foreign"
     with gzip.GzipFile(copy_root/"traces.gz","wb",mtime=0) as f:
         f.write((canonical(trace)+"\n").encode())
@@ -110,6 +116,16 @@ def exercise(root, dest):
     p.write_text(canonical(doc))
     reader.manifest(copy_root)
     reject("resealed-foreign","trace-identity",lambda:reader.verify(copy_root,dest/"refused.jsonl"))
+    trace.update(Id=first,Version=True)
+    with gzip.GzipFile(copy_root/"traces.gz","wb",mtime=0) as f:
+        f.write((canonical(trace)+"\n").encode())
+    for item in doc["Files"]:
+        if item["Path"]=="traces.gz":
+            data=(copy_root/"traces.gz").read_bytes()
+            item.update(SHA256=hashlib.sha256(data).hexdigest(),Size=len(data))
+    p.write_text(canonical(doc))
+    reader.manifest(copy_root)
+    reject("resealed-bool-version","trace-identity",lambda:reader.verify(copy_root,dest/"bool.jsonl"))
     print(canonical(outcomes))
     (dest/"adverse.json").write_text(canonical(outcomes))
 

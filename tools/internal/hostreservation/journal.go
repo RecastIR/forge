@@ -126,6 +126,12 @@ func replay(v view) (prefix, string) {
 			return p, "history-link"
 		}
 		prepare, raw, commit, next, reason := p.records(b, m.Anchor[2*i-2], h.Request, h.Veto, h.Witness)
+		if (reason == "permitted" || reason == "dispatched") && !v.received(p.State.Borrow) {
+			return p, "borrow-undelivered"
+		}
+		if reason == "dispatched" && !v.received(p.State.Intent) {
+			return p, "permit-undelivered"
+		}
 		if raw != m.History[i] {
 			return p, "decision"
 		}
@@ -199,6 +205,10 @@ func contains(m image, tx string) bool {
 		}
 	}
 	return false
+}
+
+func (v view) received(tx string) bool {
+	return slices.ContainsFunc(v.Receipts, func(r receipt) bool { return r.Tx == tx && r.Delivered })
 }
 
 func (v view) delivered(tx string) bool {

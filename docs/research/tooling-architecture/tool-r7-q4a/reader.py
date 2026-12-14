@@ -136,8 +136,8 @@ def observed(trial, trace, expected):
 
 def check(trial, trace, expected):
     identity=trial["Id"]
-    require(set(trace)==set("Attempts Before End Gap Id Input Probe Recovery Version".split()),"trace-fields")
-    require(trace["Id"]==identity and trace["Input"]==sha(trial) and trace["Version"]==1,"trace-identity")
+    require(set(trace)==set("Attempts Before End Follow Gap Id Input Probe Recovery Version".split()),"trace-fields")
+    require(trace["Id"]==identity and trace["Input"]==sha(trial) and type(trace["Version"]) is int and trace["Version"]==1,"trace-identity")
     view=observed(trial,trace,expected)
     prefix, reason=inspect(view)
     state=prefix.state
@@ -152,6 +152,8 @@ def check(trial, trace, expected):
             reason="barrier-"+flags
         elif flags=="replay" or not trial["Replay"]:
             reason="replay-unavailable"
+        elif flags=="gap-fault":
+            reason="P-create"
         elif flags=="gap":
             reason="stale-snapshot"
     tx=trial["Target"]
@@ -162,10 +164,27 @@ def check(trial, trace, expected):
     same(trace["Recovery"],recovery,"reconstruction-or-barrier")
     end=copy.deepcopy(view)
     gap=[]
-    if flags=="gap":
+    if flags in ("gap","gap-fault"):
         competing=dict(trial["Probe"],Tx="gap",Task="C",Owner="owner-C",Op="register")
-        gap.append(transition(end,competing,CLEAN,"task-limit"))
+        cut = dict(Part="P",Cut="before",Fault="create",Outcome="prior") if flags=="gap-fault" else CLEAN
+        gap.append(transition(end,competing,cut,"task-limit"))
     same(trace["Gap"],gap,"unlocked-interleaving")
+    for req,attempt,refusal in zip(trial["Follow"],trace["Follow"],expected["Follow"],strict=True):
+        require(classification=="C","continuation-without-commit")
+        delivered={r["Tx"] for r in view["Receipts"] if r["Delivered"]}
+        if req["Tx"] in prefix.decisions:
+            denial="duplicate-transaction"
+        elif not state["Grant"] or parse(view["Media"]["History"][state["Grant"]])["Request"]["Tx"] not in delivered:
+            denial="no-delivery"
+        elif req["Op"] in ("permit","start") and state["Borrow"] not in delivered:
+            denial="borrow-undelivered"
+        elif req["Op"]=="start" and state["Intent"] not in delivered:
+            denial="permit-undelivered"
+        else:
+            raise Invalid("unexplained-local-refusal")
+        require(denial==refusal,"follow-up-invariant")
+        same(attempt,dict(Ack="",Actions=[],Delivered=False,Issued=False,Read="",Reason=denial,
+                          Request=req,Snapshot=sha(view),Witness=""),"follow-up-decision")
     if classification=="U":
         action=dict(Ack="",Actions=[],Delivered=False,Issued=False,Read="",Reason=reason,
                     Request=trial["Probe"],Snapshot="",Witness="")

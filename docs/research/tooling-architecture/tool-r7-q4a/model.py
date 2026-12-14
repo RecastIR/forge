@@ -57,7 +57,7 @@ def fields(record, names):
 
 def empty():
     return dict(Borrow="", BorrowDeadline=0, Closed=False, Deadline=0, Grant=0, Holder="",
-                Intent="", Last=0, Plan="", Producer="", Purpose="", Queue=[], Root="", Settled=False, Started=False, Tasks=[])
+                Intent="", Last=0, PermitDeadline=0, Plan="", Producer="", Purpose="", Queue=[], Root="", Settled=False, Started=False, Tasks=[])
 
 
 EXCLUSIONS = ["old-1", "old-2", "scratch-1", "scratch-2"]
@@ -86,7 +86,9 @@ def admit(state, r, generation, veto):
     state["Last"] = now
     if not all(r[k] for k in ("Tx","Task","Plan","Producer","Authorized")) or r["Owner"] != "owner-"+who:
         return "identity"
+    queue[:] = [w for w in queue if w["Deadline"]>now or (w["Task"]==who and op=="dequeue")]
     if r["Cancelled"] and op not in ("withdraw","stop"):
+        queue[:] = [w for w in queue if w["Task"]!=who]
         return "cancelled"
     if op == "register":
         if who == state["Holder"] and who not in tasks:
@@ -179,10 +181,12 @@ def admit(state, r, generation, veto):
         if op=="permit":
             if state["Intent"] or proof != state["Borrow"]:
                 return "permit-binding"
-            state["Intent"] = r["Tx"]
+            state.update(Intent=r["Tx"],PermitDeadline=deadline)
             return "permitted"
         if not state["Intent"] or state["Started"] or state["Intent"] != proof:
             return "intent-binding"
+        if deadline>state["PermitDeadline"]:
+            return "permit-budget"
         state["Started"] = True
         return "dispatched"
     if op=="stop":
@@ -194,7 +198,7 @@ def admit(state, r, generation, veto):
         needed = "/terminal/drained/absent" if state["Started"] else "/non-start"
         if not state["Intent"] or proof != state["Intent"]+needed:
             return "unsettled"
-        state.update(Started=False,Intent="")
+        state.update(Started=False,Intent="",PermitDeadline=0)
         return "resolved"
     if op=="return":
         if state["Intent"]:
@@ -257,6 +261,11 @@ def walk(view, prefix):
         require(tx and tx not in prefix.decisions, "duplicate-transaction")
         require(h["Generation"]==i and h["Previous"]==prefix.head and h["Bind"]==bind,"history-link")
         raw, state, reason = proposal(bind,anchor[2*i-2],prefix,h["Request"],h["Veto"],h["Witness"])
+        delivered = {item["Tx"] for item in view["Receipts"] if item["Delivered"] and item["Tx"] in prefix.decisions}
+        if reason in ("permitted","dispatched"):
+            require(prefix.state["Borrow"] in delivered,"borrow-undelivered")
+        if reason=="dispatched":
+            require(prefix.state["Intent"] in delivered,"permit-undelivered")
         require(history[i]==raw[1],"decision")
         require(anchor[2*i-1:2*i+1]==[raw[0],raw[2]],"anchor-link")
         if reason=="released":

@@ -53,6 +53,7 @@ func (m *machine) snapshot() view {
 // Return under the lock, including on refusal. The proof belongs to this
 // snapshot alone. A concurrent decision can only invalidate it.
 func (m *machine) review(v view, gap func(), interrupt bool) (prefix, verification) {
+	fault, fence := m.store.fault, m.fence
 	raw := encode(v)
 	m.unlock()
 	check := m.verify(raw)
@@ -70,12 +71,22 @@ func (m *machine) review(v view, gap func(), interrupt bool) (prefix, verificati
 	if hash(m.snapshot()) != check.Digest {
 		check.Reason = "stale-snapshot"
 	}
+	// A failed exclusive create may have left no bytes in either store.
+	if m.fence != fence {
+		check.Reason = m.fence
+	}
+	if m.store.fault != fault {
+		check.Reason = m.store.fault
+	}
 	return p, check
 }
 
 func (m *machine) decide(r request, f interruption) attempt {
 	m.lock()
 	defer m.unlock()
+	if m.store.fault != "" {
+		return attempt{Request: r, Reason: m.store.fault}
+	}
 	if m.fence != "" {
 		return attempt{Request: r, Reason: m.fence}
 	}
@@ -102,6 +113,14 @@ func (m *machine) decide(r request, f interruption) attempt {
 			a.Reason = "no-delivery"
 			return a
 		}
+	}
+	if (r.Op == "permit" || r.Op == "start") && p.State.Borrow != "" && !v.received(p.State.Borrow) {
+		a.Reason = "borrow-undelivered"
+		return a
+	}
+	if r.Op == "start" && p.State.Intent != "" && !v.received(p.State.Intent) {
+		a.Reason = "permit-undelivered"
+		return a
 	}
 	_, reason := p.State.apply(r, p.Generation+1, v.External.Veto)
 	if reason == "released" {
