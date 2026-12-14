@@ -8,6 +8,12 @@ That decision closes architectural research. The operational decision
 below has its own evidence and scope. Neither grants permission to merge,
 allocate, implement Q4a, activate successors or change production authority.
 
+Pages in this directory were amended after that acceptance to bind the
+operational clearance and to move the package table to the shared roadmap.
+[Integration readiness](readiness.md#changes-after-architectural-acceptance)
+lists every amendment and its source. The `d631527` acceptance does not
+cover them. They need acceptance with the consolidated review.
+
 ## Q3a review findings
 
 | Finding | Disposition | Accepted basis and residual limit |
@@ -21,8 +27,10 @@ are architectural evidence only. The reviewer identified two boundary
 cases, visible commitment without directory-sync proof and loss of an
 isolated prepare. C29 and C30 retain them. No filesystem durability,
 platform lifecycle correctness, operational admission safety, performance
-improvement or native qualification follows. The application F1 correction
-and F2 investigation retain their acceptance. **Application F2 remains open.**
+improvement or native qualification follows. Application findings keep
+their own status. The application F1 correction and the F2 investigation
+remain accepted. **Application finding F2 remains open.** It is unrelated
+to the closed Q3a F2 above.
 
 ## Operational clearance
 
@@ -57,9 +65,9 @@ Refuse conflicts, substitutions, unknown claims or uncertain isolation.
 
 | Decision and responsible review | Default | Evidence needed to change state |
 | --- | --- | --- |
-| Consolidation · Maintainer | Keep both drafts unmerged. | Independent review of the exact [joint preview](readiness.md), then separate authorization for integration and verification against the landed foundation. |
+| Consolidation · Maintainer | Keep both drafts unmerged. | Independent review of the exact [joint preview](readiness.md), including acceptance of the [listed post-acceptance amendments](readiness.md#changes-after-architectural-acceptance), then separate authorization for integration and verification against the landed foundation. |
 | Q4a · TOOL and maintainer | No implementation without a new decision. | Approve the [synthetic scope and budget](q4a.md). Real enrollment, storage guarantees, host controls and extraordinary release require later owner review. |
-| Q3b/Q3c · BUILD and tooling | Share the accepted reserved-wait mechanism with an external operation owner. | Approve the actual second consumer, snapshot changes, bounded terminal policy for each caller, pipe parity, private communication and driver-loss controls. No live experiments without a separate grant. |
+| Q3b/Q3c · TOOL with BUILD review | Share the accepted reserved-wait mechanism with an external operation owner. TOOL owns the extracted mechanism. BUILD owns its policy adapter and reviews BUILD parity. | Approve the actual second consumer, snapshot changes, bounded terminal policy for each caller, pipe parity, private communication and driver-loss controls. No live experiments without a separate grant. |
 | Q4b · Supported caller owners | Enroll only after Q4a and applicable Q3b/Q3c proof. | Review the entry inventory, physical claims, refusal of unsupported paths, lifecycle parity and platform guarantees before live use. |
 | Q5a/Q5b · Test and qualification owners | Keep one reviewed semantic inventory and independent Python verification. | Approve missing occurrence definitions, dynamic applicability, raw artifact retention, transport ceilings, queue accounting, headroom rules and all negative twins. |
 | Q6/Q7 · Performance and CI | Withhold any scheduling change. Start only with a separately priced comparison of equivalent fresh launches after safety proof. | Review paired design, independent launchers, confounders, per-block budgets, safety of the baseline, stopping conditions, companion and full-job thresholds. Require repeatability before performance claims. |

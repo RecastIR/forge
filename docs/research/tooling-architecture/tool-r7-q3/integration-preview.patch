@@ -79,7 +79,7 @@ index b069bb0f6149e854770d29bdf1372ea16dcc2460..a5fbe66f886bad365eaee13fad394679
  Go-only active project-owned tooling remains the strategic objective.
  **Go has not been demonstrated to remove the approximately 400 ms fresh
 diff --git a/docs/research/tooling-architecture/tool-r7/transition.md b/docs/research/tooling-architecture/tool-r7/transition.md
-index 28f0edabdf3dfb1224061d43e99c11b8493d4f94..716931441c737d6f197fb307bf28f959171f846c 100644
+index 28f0edabdf3dfb1224061d43e99c11b8493d4f94..cc15886f732780e0c34bf30bea79d93d074efa07 100644
 --- a/docs/research/tooling-architecture/tool-r7/transition.md
 +++ b/docs/research/tooling-architecture/tool-r7/transition.md
 @@ -21,6 +21,8 @@ After acceptance, switch one complete native responsibility at a time under a se
@@ -109,7 +109,7 @@ index 28f0edabdf3dfb1224061d43e99c11b8493d4f94..716931441c737d6f197fb307bf28f959
 +| [Q3.0a](../tool-r7-q3-0a-acceptance/README.md) | The maintainer accepted the independent [Phase B](../tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six missing temporary originals. Environmental integrity is established within the inspected scope. No further recovery is required. The custody contract stands. Exclude former scratch paths as well as the claims and aliases above. Each heavy-work allocation requires separate authorization and fresh owner and workspace checks. |
  | Q3 | R7 owns managed CTest and its handoff. Preserve existing Python guest, trial and differential owners. Extend the native driver boundary using BUILD.1-V exclusive wait and terminal consistency, Q1/Q1a family reconstruction and Q2 cancellation and retirement lessons. Assign each child to one waiter. |
 +| Q3a | TOOL owns the interruption contract. Operators own the contention domain, enrollment and independent restore procedures. Architectural acceptance establishes no real durability, lifecycle proof or admission safety. |
-+| Q3b | BUILD and TOOL extract one reserved-wait mechanism for both consumers. Keep separate policies and deadlines. Verify both source closures, terminal consistency and single consumption independently. |
++| Q3b | TOOL owns the extracted reserved-wait mechanism for both consumers. BUILD owns its policy adapter and reviews BUILD parity. Keep separate policies and deadlines. Verify both source closures, terminal consistency and single consumption independently. |
 +| Q3c | The surviving operation owner alone starts and waits for delegated fixture commands. Drivers keep semantic observations. Independent replay checks ordered intents, stops, stream completion and retirement. Loss of authority preserves claims. |
  | Q4 | Coordinate admission across R7 physical reservations, Q1 dual claims, Q2 shared scratch and guest claims. Keep release authority with each creator. A free lock grants no recovery right. |
 +| Q4a | One synthetic writer owns task, grant and commitment transitions. A separate Python reader reconstructs history and settlement, with no mutation or release rights. Uncertain evidence blocks reuse. |

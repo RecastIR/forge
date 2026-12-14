@@ -32,15 +32,69 @@ The [accepted #134 decision](decisions.md#operational-clearance) controls
 current eligibility. Original observations, failed checks, historical
 review requests and rules for future ambiguous owners retain their scope.
 
-| Source at review | Reconciliation |
+The table covers every hunk of `git diff -U0` from that pin to the proposed
+head for the existing Q3 pages. "After" marks an insertion following that
+line. This page, the [Q4a specification](q4a.md), the patch and the manifest
+are new and have no preimage. Q3.0-A, E and R refer to the
+[accepted #134 register](decisions.md#operational-clearance) at `116b412`.
+
+| Page and lines at review | Change | Source |
+| --- | --- | --- |
+| README 3–9, 11–14, 16 | Replace the pending recommendation with the acceptance record. Link the register, preview, Q4a, shared roadmap and matrix, and the later amendments. | `d631527` acceptance |
+| README 19–26 | Replace the affected-host hold and future operator decision with the accepted clearance. Preserve both exclusions and former scratch. | Q3.0-A, Q3.0-E |
+| README 48, 79, 92 | Accepted design boundaries heading, application F2 label and navigation row. | Editorial |
+| Settlement 7, 12 | Scope the allocation hold to its producer and link current eligibility. | Q3.0-A |
+| Settlement 38–41 | Replace the unestablished environment and pending review with integrity established within scope after the verified restart. | Q3.0-E, Q3.0-R |
+| Settlement 74 | The administrative procedure describes future enrolled resources. The Q3.0a clearance creates no registry transaction. | Q3.0-A |
+| Admission 7, after 12 | Accepted design wording. Attribute the enrollment and hold rules to the later amendments. | `d631527` acceptance, Q3.0-A |
+| Admission 25–27 | Inventory both claims. Bind the clearance and continuing exclusions as separate inputs. The markers alone no longer veto capacity. Unknown obligations or missing clearance still block admission. | Q3.0-A |
+| Admission 47–48 | The initial held state applies to blocking external obligations. | Q3.0-A |
+| Admission 69–70 | The request check names outstanding capacity obligations and refuses unknown, new or changed obligations. | Q3.0-A |
+| Admission 131–132 | Uncertainty about current safety or about settlement needed for ordinary release keeps the host held. | Q3.0-A |
+| Authorities 3, 10 | Navigation label and pointer to the matrix amendment. | Editorial |
+| Decisions 1–32 | Consolidated register. Close F1–F3, note the later amendments, separate application F2 and replace the outstanding Q3.0 decision with H/R/E/A and CUST-01. The remaining decisions name the consolidation review, Q4a approval and TOOL ownership of the extracted Q3b mechanism. | `d631527` acceptance, Q3.0, maintainer direction for this revision |
+| Decisions 54 | The accepted Q3.0a clearance leaves the historical unknowns unresolved. | Q3.0-H |
+| Evidence 164 | Link the Q4a specification. | Editorial |
+| History integrity 5 | Accepted design status and pointer to the later enrollment amendment. | `d631527` acceptance |
+| History integrity 40 | Bind the administrative clearance separately from the continuing exclusions. Never seed records for a historical producer. | Q3.0-A |
+| Integration after 4, 45, 52–53, after 56, 63–66, 68 | Mark the ledger historical. Date the sibling hold, the correction scope and the original publication. Keep the 509039b discovery at its pin. | Editorial, `d631527` acceptance |
+| Integration 155–161, 188 | Point the original publication steps to this procedure. Run the original replay only at the detached correction commit. | Editorial |
+| Migration 20 | Record acceptance of option B. | `d631527` acceptance |
+| Migration 61–93 | Replace the package table and old gates with links to the shared roadmap, matrix and register. Keep the estimates and crosswalk. Replace the Q4a estimate. | Q3a F2, [Q4a specification](q4a.md) |
+| Migration 109–138 | Keep the critical-path graph at the reviewed pin. State the two application routes as alternatives. | Q3a F2 |
+| Migration 142 | The earlier Python route includes the applicable Q6 and Q7 evidence. | `d631527` graph edge from Q7 to that route |
+| Shared index and existing #135 description | Supersede pending Q1/Q1a and proposed Q3 status in the combined index. Replace “Both historical holds remain unresolved” as current PR guidance. Retain older publication text only under explicitly historical headings. | `d631527` acceptance, Q3.0-A |
+
+## Changes after architectural acceptance
+
+The maintainer accepted the design at `d631527`. The following amendments
+change its meaning and are not covered by that acceptance. They need
+acceptance with the consolidated review.
+
+| Amendment | Pages | Source |
+| --- | --- | --- |
+| The two historical markers no longer veto host capacity on their own. Enrollment binds the accepted clearance and both continuing exclusions as separate inputs. Unknown, new or changed obligations, missing clearance evidence or an inability to isolate either quarantine still block admission. | Admission 7, after 12, 25–27, 47–48, 69–70 and 131–132. History integrity 40. | Q3.0-A |
+| Environmental integrity is established within the inspected scope. No further recovery is required. The administrative procedure applies only to future enrolled resources. | Settlement 38–41 and 74 | Q3.0-E, Q3.0-R |
+| The earlier Python route to #129 includes the applicable Q6 and Q7 evidence. | Migration 142 | The `d631527` graph edge from Q7 to that route |
+| The shared roadmap and R7 matrix replace the local package table and graph. TOOL owns the extracted Q3b reserved-wait mechanism, and BUILD owns its policy adapter. | Migration 61–138, decisions, [patch](integration-preview.patch) | Q3a F2, maintainer direction for this revision |
+
+All other changes in the table above are editorial or restate the
+`d631527` acceptance.
+
+## Review response
+
+The [review of `b664a8e`](https://github.com/RecastIR/forge/pull/135#issuecomment-7705763143)
+recommended conditional readiness and raised six findings. This revision
+addresses them as follows. The maintainer has not accepted the amendments.
+
+| Finding | Response |
 | --- | --- |
-| Overview lines 3–14 and 20–26 | Replace the pending recommendation, affected-host hold and future operator decision with acceptance. Preserve both exclusions. |
-| Settlement lines 7–21 and 36–41 | Scope the allocation hold to its producer. Supersede the unestablished environment and pending review with the verified restart and bounded clearance. Retain the exceptional procedure for future incidents. |
-| Admission lines 25–30 and history integrity lines 38–44 | Inventory both historical claims. Remove their unconditional host veto. Require the administrative record, continuing isolation and fresh checks. Missing proof still blocks admission. |
-| Migration lines 61–84 and 113–135 | Replace outstanding acceptance, host unavailability, pending recovery and the old clearance gate with links to the current contracts. Retain estimates, crosswalk and conditional application path. |
-| Decisions lines 5–31 | Close F1–F3. Replace the outstanding Q3.0 operator decision with H/R/E/A and CUST-01. Keep separate future permissions. |
-| Integration lines 44–53, 63–68 and 155–160 | Date the sibling hold and original publication instructions. Keep the 509039b discovery and exact-parent replay at their original pins. |
-| Shared index and existing #135 description | Supersede pending Q1/Q1a and proposed Q3 status in the combined index. Replace “Both historical holds remain unresolved” as current PR guidance. Retain older publication text only under explicitly historical headings. |
+| F1 · Medium | Complete hunk inventory above, separate list of amendments after acceptance, and pointers from the register, overview, admission and history integrity. The admission request check refuses unknown, new or changed obligations. |
+| F2 · Low | The procedure requires the accepted pin as an ancestor, a linear update and Q3-only changes in every commit since that pin. |
+| F3 · Low | The blank-context encoding of the patch is documented below. |
+| F4 · Low | The external packet publishes digests of the three regenerated diffs. |
+| F5 · Low | TOOL owns the extracted reserved-wait mechanism. BUILD owns its policy adapter and reviews BUILD parity. |
+| F6 · Nit | Application F2 wording separated from Q3a F2. The patch and manifest are a frozen reconstruction record. |
 
 Do not edit the four Q3.0/Q3.0a bundles or their manifests. Operational
 clearance cannot fill either missing owner record. No private roots,
@@ -49,7 +103,8 @@ operator records or native workspace are needed for this comparison.
 ## Reproduce the preview
 
 The [patch](integration-preview.patch) and [verification manifest](integration-preview.json)
-are temporary integration artifacts. They extend #134's existing index,
+form a frozen reconstruction record. They remain in the integrated tree.
+Removing them requires separate review. They extend #134's existing index,
 roadmap and matrix. Only the resulting [roadmap](../roadmap.md) and
 [responsibility matrix](../tool-r7/transition.md) govern sequence and
 authority. The standalone architecture branch still has the earlier
@@ -60,6 +115,16 @@ status are incorporated in the patch against **#134's index**. Import only
 the complete Q3 research subtree from #135 before applying that patch.
 Applying the patch over the ordinary merged index would use the wrong
 preimage. Compare the ordinary merge separately.
+
+The stored patch has no trailing whitespace. Each blank context line is an
+empty line without the leading space that `git diff` emits. `git apply`
+reads an empty line as an empty context line. `patch_sha256` binds these
+stored bytes. Before comparing a freshly generated diff with the patch,
+replace each line consisting of a single space with an empty line.
+
+The proposed head may add several documentation commits after the accepted
+architecture pin. The history from that pin must stay linear, and every
+commit in it must change only the Q3 subtree.
 
 Use Git 2.56.1 and Python 3.12.16 with an isolated, trusted local object
 source containing the frozen revisions and proposed publication. Use the
@@ -117,11 +182,15 @@ for rev, want in [(base, "de679255adce3be304d37a1d87499282757c84c9"),
                   (arch, "76685ac71be9aa2c729137a53cb10454370c0803")]:
     check(tree(rev) == want, rev)
 check(value("merge-base", "--all", host, head) == base, "common base")
-check(value("show", "-s", "--format=%P", head) == arch, "publication parent")
+check(subprocess.run(["git", "merge-base", "--is-ancestor", arch, head]).returncode == 0,
+      "publication ancestry")
+updates = value("rev-list", "--reverse", arch + ".." + head).split()
+check(updates and not value("rev-list", "--merges", arch + ".." + head), "linear update")
 root = "docs/research/tooling-architecture/"
 q = root + "tool-r7-q3/"
 pages = [root + p for p in ("README.md", "roadmap.md", "tool-r7/transition.md")]
-check(all(p.startswith(q) for p in changed(arch, head)), "update scope")
+for rev in updates:
+    check(all(p.startswith(q) for p in changed(rev + "^", rev)), "update scope " + rev)
 check({p for p in changed(base, head) if not p.startswith(q)} == {pages[0]}, "index overlap")
 m = json.loads(git("show", head + ":" + q + "integration-preview.json"))
 patch = git("show", head + ":" + q + "integration-preview.patch")

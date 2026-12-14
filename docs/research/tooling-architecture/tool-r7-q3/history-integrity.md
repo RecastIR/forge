@@ -3,7 +3,8 @@
 [Admission policy](admission.md) · [Settlement](settlement.md) · [Q4a controls](evidence.md#reservation-history-witnesses)
 
 **Accepted Q3a design, pending implementation and platform proof.**
-An authentic prefix ending in “available” and
+The enrollment binding for the #134 clearance is a [later amendment](readiness.md#changes-after-architectural-acceptance)
+awaiting consolidated review. An authentic prefix ending in “available” and
 the original history at that instant have identical bytes. Replaying the
 chain alone accepts both. Require a second, independently retained
 commitment to the latest transition before using the first history.

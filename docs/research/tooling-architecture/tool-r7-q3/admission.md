@@ -10,6 +10,9 @@ one task holds a heavy allocation. Releasing a task slot cannot release
 an allocation. A native job may use its normal internal workers under
 one grant. This preserves concurrency inside the job and excludes a second
 independent build, benchmark, suite or campaign on the same resource.
+The enrollment and hold rules for the two historical claims bind the
+accepted Q3.0a clearance. They are [later amendments](readiness.md#changes-after-architectural-acceptance)
+awaiting consolidated review.
 
 Start with a trusted Darwin host. All cooperating worktrees, shells and
 sessions share one operator-provisioned local registry and independent
@@ -71,8 +74,9 @@ stateDiagram-v2
 2. A heavy request names task, immutable producer and plan, physical
    source/build/output roots or verified parents for new leaves, requested
    work, authorization, cancellation state and deadline. Check conflict,
-   queued precedence, outstanding capacity obligations and remaining budget. Reserve
-   the entire resource in one transaction before any heavy side effect.
+   queued precedence, outstanding capacity obligations and remaining budget.
+   Refuse any unknown, new or changed obligation as in [Boundary and authority](#boundary-and-authority).
+   Reserve the entire resource in one transaction before any heavy side effect.
 3. Record ordered events with generation, predecessor digest, monotonic
    offsets within a clock domain, request digest, disposition, reason,
    affected owner and outstanding obligations. Apply the

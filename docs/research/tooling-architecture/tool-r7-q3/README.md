@@ -7,7 +7,9 @@ one surviving operational owner for explicitly delegated commands. Preserve
 Python production and independent semantic authority, CTest scheduling
 and the original observation owners. This decision establishes a design.
 Platform guarantees, admission safety, performance and qualification
-remain unproven.
+remain unproven. Later amendments for the #134 clearance are [listed
+separately](readiness.md#changes-after-architectural-acceptance) and await
+the consolidated review.
 
 [Consolidated decisions](decisions.md) · [Integration preview and reproduction](readiness.md) · [Q4a specification](q4a.md)
 
