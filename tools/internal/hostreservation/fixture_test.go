@@ -154,6 +154,30 @@ func perturb(m *machine, t trial, history []view) {
 			panic("fork must remain grantable")
 		}
 		img.History[3] = raw
+	case "stale-witness":
+		// Rebuild the G3 release around a recorded witness the reader never
+		// derived for it. Every link stays consistent, so only the witness
+		// binding can refuse the release.
+		h, _ := decode[decision](img.History[5])
+		prior, why := history[3].inspect()
+		if why != "" {
+			panic(why)
+		}
+
+		stale := digest("stale-witness")
+		m.close = append(slices.Clone(m.close), stale)
+		prepare, raw, commit, _, why := prior.records(h.Bind, img.Anchor[8], h.Request, h.Veto, stale)
+		if why != "released" {
+			panic("stale witness must remain releasable")
+		}
+		img.History[5], img.Anchor[9], img.Anchor[10] = raw, prepare, commit
+	case "late-receipt":
+		f.Receipt = "t3"
+	case "duplicate-receipt":
+		m.receipts = append(slices.Clone(m.receipts), m.receipts[len(m.receipts)-1])
+	case "forged-issuance":
+		m.receipts = slices.Clone(m.receipts)
+		m.receipts[0].Issued = true
 	case "closing", "receipt", "restore", "invisible", "intent":
 		i := 1
 		if t.Change == "closing" {

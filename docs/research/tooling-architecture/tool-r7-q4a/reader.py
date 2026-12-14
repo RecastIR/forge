@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from model import Invalid, canonical, digest, inspect, parse, proposal, require, same, sha
+from model import Invalid, canonical, digest, inspect, parse, proposal, require, same, sha, validate_request
 
 STAGES = "before empty partial written syncing synced closing closed publishing visible directory durable checked".split()
 BARRIERS = "P-file P-directory H-file H-directory C-file C-directory reopen".split()
@@ -28,6 +28,13 @@ def serve():
 
 def transition(v, req, cut, expected=None):
     """Construct expected raw bytes and the exact shortest legal event prefix."""
+    try:
+        validate_request(req)
+    except Invalid:
+        # Refused before any snapshot, and never journaled.
+        require(expected in (None,"invalid-request"),"plan-disposition/"+req["Tx"]+"/invalid-request")
+        return dict(Ack="", Actions=[], Delivered=False, Issued=False, Read="", Reason="invalid-request",
+                    Request=req, Snapshot="", Witness="")
     p, issue = inspect(v)
     require(not issue, "decision-after-refusal/"+issue)
     m = v["Media"]
@@ -64,7 +71,14 @@ def transition(v, req, cut, expected=None):
             entry["Reason"]=name+"-"+cut["Fault"] if cut["Fault"] else "interrupted"
             return entry
     if cut["Part"]=="read":
-        entry["Read"]=cut["Cut"]
+        if cut["Cut"]=="interrupted":
+            entry["Read"]="interrupted"
+            return entry
+        # The final comparison itself refuses. A stray staging name differs
+        # in the visible store, a lost commitment in the durable image.
+        entry.update(Read="failed",Reason="readback")
+        if cut["Cut"]=="foreign":
+            m["Residue"]=["C","foreign"]
         return entry
     entry["Read"]="verified"
     reply = cut["Cut"] if cut["Part"]=="ack" else "after"
@@ -119,16 +133,33 @@ def observed(trial, trace, expected):
         records, _, decision = proposal(b, image["Anchor"][-3], prefix, candidate["Request"], False, "")
         require(decision=="granted", "fork-request")
         image["History"][-1]=records[1]
+    elif change=="stale-witness":
+        stale=digest("stale-witness")
+        candidate=parse(image["History"][-1])
+        prefix, reason = inspect(originals[3])
+        require(not reason, "stale-witness-prefix")
+        records, _, decision = proposal(b, image["Anchor"][-3], prefix, candidate["Request"], candidate["Veto"], stale)
+        require(decision=="released", "stale-witness-request")
+        image["History"][-1]=records[1]
+        image["Anchor"][-2:]=[records[0],records[2]]
+        v["Close"].append(stale)
+    elif change=="duplicate-receipt":
+        v["Receipts"].append(dict(v["Receipts"][-1]))
+    elif change=="forged-issuance":
+        v["Receipts"][0]["Issued"]=True
     elif change=="clear":
         facts["Exclusions"].pop(0)
     else:
-        facts.update({"restore":{"Restore":True},"receipt":{"Receipt":"t3"},"intent":{"Intent":"t3"},
+        facts.update({"restore":{"Restore":True},"receipt":{"Receipt":"t3"},"late-receipt":{"Receipt":"t3"},"intent":{"Intent":"t3"},
                       "disconnect":{"LostOwner":True},"rewrite":{"Historical":"settled"},"lost-owner":{"LostOwner":True},
                       "missing-original":{"Originals":False},"missing-clearance":{"Clearance":False},
                       "":{},"closing":{},"invisible":{}}[change])
     durable=copy.deepcopy(image)
-    if trial["Cut"]["Outcome"]=="warm":
+    read=trial["Cut"]["Part"]=="read"
+    if trial["Cut"]["Outcome"]=="warm" or read and trial["Cut"]["Cut"]=="failed":
         durable["Anchor"].pop()
+    if read and trial["Cut"]["Cut"]=="foreign":
+        durable["Residue"]=[]
     same(trace["Before"],durable,"durable-image")
     same(trace["Recovery"]["Captured"],v,"snapshot-bindings-or-raw-image")
     return trace["Recovery"]["Captured"]

@@ -183,6 +183,18 @@ def scenarios():
                    cut=dict(EMPTY,Part="C",Cut="visible",Outcome="warm"),
                    result=("U" if fault else "C",reason),probe=reason if fault else "granted")
 
+    # Second review. External facts that change after a verified release
+    # must not alter its close witness, and only the derived witness counts.
+    yield case(2,"released-owner-lost",G3,change="lost-owner",result=("U","owner-lost"),probe="owner-lost")
+    yield case(18,"receipt-present",G3,change="late-receipt",probe="granted")
+    yield case(24,"stale-witness",G3,change="stale-witness",result=("U","close-witness"),probe="close-witness")
+    # Both implementations refuse inconsistent delivery receipts.
+    yield case(2,"duplicate-receipt",G1,change="duplicate-receipt",
+               result=("U","foreign-or-repeated-receipt"),probe="foreign-or-repeated-receipt")
+    yield case(2,"forged-issuance",G1,change="forged-issuance",result=("U","issuance"),probe="issuance")
+    # A malformed request is refused locally and never journaled.
+    yield case(1,"empty-tx",G0+[step("acquire","invalid-request",Tx="")],result=("N","untouched"),probe="granted")
+
 
 def observations():
     for n, phase in enumerate(PHASES):
@@ -236,6 +248,9 @@ def faults():
                             ("ack","during"),("ack","after"),("ack","lost")]:
             yield case(c,part+"-"+phase,steps,cut=dict(EMPTY,Part=part,Cut=phase),
                        probe="busy" if c==23 else "granted")
+        # A stray staging name that is visible only after publication.
+        yield case(c,"read-foreign",steps,cut=dict(EMPTY,Part="read",Cut="foreign"),
+                   result=("U","debris"),probe="debris")
 
 
 def inventory():
