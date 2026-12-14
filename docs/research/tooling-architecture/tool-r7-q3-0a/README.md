@@ -1,6 +1,47 @@
 # TOOL.R7-Q3.0a · Controlled host recovery
 
-## December 14, 2026 · Coordination recheck
+## December 14, 2026 · Current Phase A decision
+
+**READY FOR CONTROLLED RESTART.** The maintainer confirmed that other Forge
+work is saved and paused, no local or delegated job needs to keep running,
+and heavy work will not automatically resume. This resolves the coordination
+hold recorded below. The maintainer will perform one full restart of the
+affected Mac after publication is verified. Keep heavy work withheld.
+
+After confirmation, the private hardware identity, hostname, boot-session
+identity and boot time matched the earlier observations. The boot predates
+both incidents. The new private observation is the comparison point for
+Phase B. No restart has been reported.
+
+- The #135 and application checkouts were clean. Only this task appeared
+  active among recent Forge sessions. Repository queries returned no visible
+  self-hosted runners or outstanding workflow runs. The maintainer supplied
+  the assurance about local work and resumption.
+- All 62 scoped locations and marker records matched the sealed inventory.
+  Both unresolved claims, all six retirement records and all 1,337 protected
+  copies verified. The historical replay, redacted export, 12 original
+  controls, incident and 14 recovery controls passed again.
+- The [private handoff procedure](reproduction.md#private-continuity) now
+  binds the new pre-restart observation, operator confirmation, checksums,
+  scope and publication receipt. If work resumes before restart, reassess
+  readiness. Keep the original roots and their markers intact.
+
+### Current decisions and remaining criteria
+
+**H** remains **UNCONFIRMED**. **R** still requires supported operational
+recovery. **E** remains **NOT ESTABLISHED**. **A** withholds heavy work
+pending clearance acceptance. No qualification or execution is authorized.
+
+Criteria 1–3 and 11 are satisfied for preparation. Criteria 4–5 await the
+operator report and independent verification of the new boot. Criteria 6–7
+require reconciliation of both process families and surviving external
+obligations. Criteria 8–9 require post-restart custody and reservation checks.
+Criterion 10 requires a separate workspace assessment without provisioning.
+Criteria 12–13 still require the final register and verified recovery
+publication. Check criterion 14 for zero hosted runs after each publication.
+Independent review and explicit maintainer acceptance remain outstanding.
+
+## December 14, 2026 · Earlier coordination recheck
 
 **NOT READY — ACTIVE WORK OR RESERVATION CONFLICT.** The #135 checkout
 is now clean. The maintainer's coordination hold remains in force.

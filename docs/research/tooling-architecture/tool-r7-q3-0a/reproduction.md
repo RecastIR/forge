@@ -60,9 +60,11 @@ Never replace historical evidence or reclaim a root. Report missing temporary
 records separately from protected copy integrity. No process census, numeric
 identity queries, lock acquisition or service intervention is involved.
 
-The current handoff resumes **Phase A on hold**. Require a fresh readiness
-publication and explicit maintainer report of the authorized full restart
-before Phase B. Compare independent pre/post hardware and boot evidence,
+The current handoff records **READY FOR CONTROLLED RESTART**. The two earlier
+holds remain historical records. Verify the newest private checksum index
+and publication receipt. Wait for the maintainer to report the full manual
+restart before Phase B. Use the observation taken after coordination as the
+pre-restart reference. Compare independent hardware and boot evidence,
 repeat custody and owner checks, and account for external obligations.
 Check a separate physical workspace proposal without provisioning it.
 Keep the original markers intact throughout. Missing or contradictory
