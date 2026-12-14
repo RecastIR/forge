@@ -1,0 +1,313 @@
+package hostreservation
+
+import (
+	"bufio"
+	"compress/gzip"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+type trial struct {
+	Bind                 binding
+	Change               string
+	Control              int64
+	Cut                  interruption
+	External             facts
+	Failure, Genesis, Id string
+	Observation, Paper   bool
+	Probe                request
+	Replay               bool
+	Requests             []request
+	Settlement           bool
+	Target, Twin         string
+	Version              int64
+	Veto                 bool
+}
+
+type trace struct {
+	Attempts  []attempt
+	Before    image
+	End       view
+	Gap       []attempt
+	Id, Input string
+	Probe     attempt
+	Recovery  recovery
+	Version   int64
+}
+
+type verdict struct {
+	Borrows, Capabilities  int
+	Class                  string
+	Deliveries, Dispatches int
+	Eligible               bool
+	Exclusions             []string
+	Generation             int64
+	Head                   string
+	Heavy                  int
+	Id                     string
+	Observation            bool
+	Probe, Reason          string
+	Settled                bool
+	Tasks                  int
+	Tx                     string
+	Version                int64
+}
+
+func report(t trial, r recovery, probe string) verdict {
+	v := r.Captured
+	p, _ := replay(v)
+	s := p.State
+	out := verdict{Class: r.Class, Eligible: probe == "granted", Exclusions: v.External.Exclusions,
+		Generation: r.Generation, Head: r.Head, Id: t.Id, Observation: t.Observation, Probe: probe, Reason: r.Reason,
+		Settled: s.Settled, Tasks: len(s.Tasks), Tx: t.Target, Version: 1}
+	if s.Holder != "" {
+		out.Heavy = 1
+	}
+	if s.Borrow != "" {
+		out.Borrows = 1
+	}
+	for _, receipt := range v.Receipts {
+		if receipt.Delivered {
+			out.Deliveries++
+		}
+		if receipt.Issued {
+			out.Capabilities++
+		}
+	}
+	for i := int64(1); i <= p.Generation; i++ {
+		h, _ := decode[decision](v.Media.History[i])
+		if h.Reason == "dispatched" {
+			out.Dispatches++
+		}
+	}
+	return out
+}
+
+// Only the fixture sees the discarded images. No case identifier, crash
+// oracle or cut instructions cross the replay boundary.
+func perturb(m *machine, t trial, history []view) {
+	f := &m.external
+	f.Veto = t.Veto
+	if !t.Settlement {
+		m.close = nil
+	}
+	img := &m.store.durable
+	switch t.Change {
+	case "":
+		return
+	case "torn":
+		raw := img.History[3]
+		img.History[3] = raw[:len(raw)/2]
+	case "lost-owner", "disconnect":
+		f.LostOwner = true
+	case "replace-anchor":
+		f.Bind.Anchor = "other"
+	case "replace-history":
+		f.Bind.History = "other"
+	case "rewrite":
+		f.Historical = "settled"
+	case "clear":
+		f.Exclusions = slices.Clone(f.Exclusions[1:])
+	case "missing-clearance":
+		f.Clearance = false
+	case "missing-original":
+		f.Originals = false
+	case "history-g0":
+		img.History = history[1].Media.History
+	case "history-g1":
+		img.History = history[2].Media.History
+	case "anchor-g0":
+		img.Anchor = history[1].Media.Anchor
+	case "missing", "unreadable":
+		f.Access = t.Change
+	case "empty-anchor":
+		img.Anchor = nil
+	case "empty-history":
+		img.History = nil
+	case "boot":
+		f.Bind.Incarnation = "next"
+	case "seed-anchor", "seed-history":
+		replacement := m.enrolled
+		replacement.Epoch = "unreviewed"
+		if t.Change == "seed-anchor" {
+			img.Anchor = []string{encode(replacement)}
+		} else {
+			img.History = []string{encode(replacement)}
+		}
+	case "fork":
+		h, _ := decode[decision](img.History[3])
+		h.Request.Plan = "another-plan"
+		img.History[3] = encode(h)
+	case "closing", "receipt", "restore", "invisible", "intent":
+		i := 1
+		if t.Change == "closing" {
+			i = 3
+		}
+		prior := history[i]
+		if t.Control == 30 {
+			img.Anchor = prior.Media.Anchor
+		} else {
+			*img = copyImage(prior.Media)
+		}
+		m.close = prior.Close
+		m.receipts = slices.Clone(prior.Receipts)
+		switch t.Change {
+		case "receipt":
+			f.Receipt = "t3"
+		case "restore":
+			f.Restore = true
+		case "intent":
+			f.Intent = "t3"
+		}
+	default:
+		panic("unplanned mutation")
+	}
+	m.store.reopen()
+}
+
+func capture(m *machine) view {
+	m.lock()
+	defer m.unlock()
+	return m.snapshot()
+}
+
+func exercise(t trial, reader func(string) verification) (trace, verdict) {
+	if t.Version != 1 || t.Bind.Version != 1 || hash(t.Bind) != t.Genesis || t.Bind != t.External.Bind || t.Bind.Anchor == t.Bind.History {
+		panic("enrollment")
+	}
+	m := machine{enrolled: t.Bind, external: t.External, verify: reader}
+	m.store.durable = initial(t.Bind)
+	m.store.reopen()
+	tr := trace{Id: t.Id, Input: hash(t), Version: 1}
+	var history []view
+	for i, r := range t.Requests {
+		var cut interruption
+		if i+1 == len(t.Requests) {
+			cut = t.Cut
+		}
+		a := m.decide(r, cut)
+		tr.Attempts = append(tr.Attempts, a)
+		history = append(history, capture(&m))
+	}
+	perturb(&m, t, history)
+	tr.Before = copyImage(m.store.durable)
+	var gap func()
+	if t.Failure == "gap" {
+		gap = func() {
+			r := t.Probe
+			r.Tx, r.Task, r.Owner, r.Op = "gap", "C", "owner-C", "register"
+			tr.Gap = append(tr.Gap, m.decide(r, interruption{}))
+		}
+	}
+	failure := t.Failure
+	if !t.Replay && failure == "" {
+		failure = "replay"
+	}
+	tr.Recovery = m.recover(t.Target, failure, gap)
+	tr.Probe = m.decide(t.Probe, interruption{})
+	tr.End = capture(&m)
+	return tr, report(t, tr.Recovery, tr.Probe.Reason)
+}
+
+// The reader remains a separate program. One synchronous exchange at a
+// time keeps the test fixture deterministic and the review lock-free.
+func oracle(t *testing.T, dir string) func(string) verification {
+	cmd := exec.Command(os.Getenv("Q4A_PYTHON"), "-I", "-B", "-S", "-u", filepath.Join(dir, "reader.py"), "serve")
+	cmd.Stderr = os.Stderr
+	in, err := cmd.StdinPipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := cmd.StdoutPipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := in.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := cmd.Wait(); err != nil {
+			t.Error(err)
+		}
+	})
+	answers := bufio.NewScanner(out)
+	return func(raw string) verification {
+		if _, err := io.WriteString(in, raw+"\n"); err != nil {
+			t.Fatal(err)
+		}
+		if !answers.Scan() {
+			t.Fatal("reader terminated", answers.Err())
+		}
+		reply, ok := decode[verification](answers.Text())
+		if !ok {
+			t.Fatal("invalid reader reply")
+		}
+		return reply
+	}
+}
+
+func output(t *testing.T, path string) *gzip.Writer {
+	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	z := gzip.NewWriter(file)
+	t.Cleanup(func() {
+		if err := z.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := file.Close(); err != nil {
+			t.Error(err)
+		}
+	})
+	return z
+}
+
+func TestFrozen(t *testing.T) {
+	dir, out := os.Getenv("Q4A_PLAN"), os.Getenv("Q4A_OUT")
+	if dir == "" && out == "" {
+		t.Skip("export requires private Q4A_PLAN and Q4A_OUT")
+	}
+	if !filepath.IsAbs(dir) || !filepath.IsAbs(out) {
+		t.Fatal("absolute fixture roots required")
+	}
+	file, err := os.Open(filepath.Join(dir, "inputs.gz"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	inputs, err := gzip.NewReader(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer inputs.Close()
+	reader := oracle(t, dir)
+	traces := output(t, filepath.Join(out, "traces.gz"))
+	summaries := output(t, filepath.Join(out, "writer.gz"))
+	rows := bufio.NewScanner(inputs)
+	seen := map[string]bool{}
+	for rows.Scan() {
+		trial, ok := decode[trial](rows.Text())
+		if !ok || seen[trial.Id] {
+			t.Fatalf("invalid or duplicate plan row %d", len(seen)+1)
+		}
+		seen[trial.Id] = true
+		tr, summary := exercise(trial, reader)
+		if _, err := io.WriteString(traces, encode(tr)+"\n"); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := io.WriteString(summaries, encode(summary)+"\n"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if rows.Err() != nil || len(seen) == 0 {
+		t.Fatal("incomplete plan", rows.Err())
+	}
+}
