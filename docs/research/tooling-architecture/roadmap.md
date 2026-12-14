@@ -1,5 +1,7 @@
 # Accepted decisions and implementation sequence
 
+For current TOOL.R7 work use [Native qualification prerequisites](#native-qualification-prerequisites). Earlier delivery slots and priorities below record the original decisions.
+
 ## Alternatives and decision register
 
 The current front doors are Make, CMake/CTest, focused commands, and Actions. A single new CLI would give common help and distribution, but would force unrelated Linux aggregation, Darwin process management and Windows references into the same binary build and version. Its size and cross-compilation cost would require measurement. Separate executables fit the existing five-command module and allow independent tests, lifecycle and platform dependencies. They require callers to select and build the right command. A hybrid front end could consolidate genuine shared configuration later; adding a second dispatcher now would duplicate Make and add bootstrap work. **Use focused binaries under one module, with existing developer entrypoints.** The shared-scalar binary is 5,359,378 bytes on the measured Darwin host. No size or latency claim is made for a hypothetical combined binary. [Module](../../../tools/go.mod) · [Developer front door](../../../Makefile) · [Measurements](validation.md)
@@ -45,3 +47,74 @@ On December 10, 2026, the maintainer accepted **TOOL-D01 through TOOL-D12** as w
 | TOOL.4 · retirement | Remove a completed migration's active compatibility wrapper/dependency after caller audit, rollback review and retirement criteria. | Preserve original code in historical commits/bundles, original reports and failed observations. Review dependency removal against all other tools. Stop whenever remaining exceptions are justified. | Small per cutover; historical provenance is a prerequisite |
 
 **Immediate A1 prerequisites** are the existing INT.3 release and qualification gates, pinned upstream source and MinGW toolchain, reproducible Debug/Release PE identity and inventory, and resolution of actual owner gaps before selected-computation comparison. **Parallel work** can use Slot B for TOOL.1 or a portable evidence corpus while Slot A inventories the unmodified zlib 1.3.1 routine. **Deferred work** includes wholesale build-wrapper consolidation, broad process ownership replacement and final aggregate migration. None is required to begin inventory on the evidence examined. TOOL.0 starts neither application implementation nor another native campaign. [INT.3 implementation sequence](../architecture-integration/int3/README.md)
+
+## Native qualification prerequisites
+
+**December 13, 2026 · TOOL.R7-Q3.0 amendment.** TOOL takes responsibility
+for the [infrastructure work identified by A2.REC.2b.1c](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/decisions.md).
+The application track retains compiler work and its semantic expectations.
+This adds prerequisites to the [accepted migration direction](tool-r1/decisions.md#migration-roadmap)
+while preserving previous decision records. See the [owner matrix](tool-r7/transition.md#native-qualification-amendment)
+for authority and reuse boundaries.
+
+**December 14, 2026 · Operational clearance accepted.** The maintainer
+accepted the [independent review and final register](tool-r7-q3-0a-acceptance/README.md).
+Require separate authorization for each heavy-work allocation and recheck
+ownership, reservations and workspace separation before use. No step below
+grants an allocation or starts the next step. Offline design requires
+separate authority. Keep at most two concurrent development tasks in total,
+including bounded compiler work, source analysis, architecture or portable
+controls.
+
+**December 14, 2026 · [Q3 and Q3a accepted](tool-r7-q3/decisions.md#q3a-review-findings).**
+This section governs dependencies. Q3–Q8 are parent responsibilities.
+Lettered increments split their work and may cross parent boundaries.
+A parent closes only after all applicable increments are accepted. The
+[historical crosswalk](tool-r7-q3/migration.md#historical-labels-only)
+interprets earlier identifiers. At most one heavy allocation may run
+across the two development slots. Inspect external obligations and physical
+identities afresh even on a cleared host. No implementation has been authorized here.
+
+| Package | Responsibility | Required evidence before advancement |
+| --- | --- | --- |
+| [TOOL.R7-Q3.0](tool-r7-q3-0/README.md) | Interrupted allocation settlement and host clearance | Historical settlement remains UNCONFIRMED. Preserve both claims and exclude both quarantines and their aliases. |
+| [TOOL.R7-Q3.0a](tool-r7-q3-0a-acceptance/README.md) | Controlled recovery and operational clearance | [Phase B](tool-r7-q3-0a-recovery/README.md) independently reviewed and accepted within scope. CUST-01 covers only the six missing temporary retirement sources. No additional recovery required. |
+| TOOL.R7-Q3 | Native suite process ownership and interruption safety | Map console, executable, stack and image lifetimes across interruption. Reserve before dispatch, latch failure, retain partial streams, prove direct consumption and family retirement, then release or quarantine. |
+| Q3a | Architecture and interruption contract | Accepted for design only. The independent commitment model leaves coordinated rollback of all trusted evidence undetectable. |
+| TOOL.R7-Q4 | Shared host-resource reservation and admission | Coordinate owner claims across jobs, builds and worktrees. Exclude conflicting or ambiguous operations through settlement. Preserve all existing owner restrictions. |
+| [Q4a](tool-r7-q3/q4a.md) | Synthetic host reservation and independent replay | First implementation after Q3/Q3a acceptance. Separate authorization remains outstanding. Require C01–C03, C13 and C16–C30 offline. No real callers. |
+| Q3b | Platform lifecycle extraction | After Q4a. Require a concrete second consumer, sealed source coverage, BUILD parity and separately authorized platform evidence. |
+| Q3c | Delegated operation ownership | After Q3b. Prove sole ownership, cancellation, driver loss, pipe and scratch behavior with a synthetic caller under the Q4a grant. |
+| Q4b | Supported caller enrollment and integration | After Q4a and applicable Q3b/Q3c proof. Verify platform guarantees, inventory entry paths and qualify the first adapter before admitting it. |
+| TOOL.R7-Q5 | Cumulative budgets and complete independent receipt reconciliation | Charge setup through cleanup and publication once per original suite. Preserve order and require one complete disjoint set of independently expected methods, subtests, commands, products, streams and effects. Reject missing, repeated, skipped, stale, truncated or unsettled work. |
+| Q5a | Obligations and independent receipts | Independently authorizable offline with frozen inputs. Require ordered occurrence definitions, companions and negative controls. |
+| Q5b | Cumulative admission | Q4a and Q5a suffice for offline replay. Live use also requires Q4b, qualified mechanisms, cleared capacity and an explicit allocation. |
+| TOOL.R7-Q6 | Fresh executable first-launch latency attribution | After applicable Q3–Q5 safety proofs and separate allocation. Compare controlled Python and Go invocations, preserving fresh publications, toolchains, variants, first and subsequent calls, semantics and observer controls. Attribute launch and collection intervals independently. |
+| TOOL.R7-Q7 | Coordinated native scheduling and workload scalability | Use Q6 evidence. Cost companion delays, queue time, contention and workload growth against original suite targets and whole-job limits. Require a falsifiable improvement prediction and paired evidence before changing scheduling. Defer work that cannot fit. |
+| TOOL.R7-Q8 | Combined infrastructure acceptance and qualification readiness | Offline delta review can start separately. Integrated acceptance requires Q7 and the preceding proofs. Review exact integration, producer identities, complete baseline and treatment pairs, repeatability, adverse controls, reference and aggregate verification, successor bindings and rollback. Require independent acceptance before a separate campaign. |
+| TOOL.R8 | Production authority transition | Require Q8, successful qualification, owner sign-off and separate authorization per responsibility. Preserve historical replay and prove safe retirement of displaced callers. |
+
+The [application paths](tool-r7-q3/migration.md#application-prerequisites)
+retain the alternative of independently qualified shared infrastructure
+under Python following the applicable safety and capacity proofs. Keep
+#129 and #133 frozen. No additional infrastructure track belongs under A2.
+
+Go-only active project-owned tooling remains the strategic objective.
+**Go has not been demonstrated to remove the approximately 400 ms fresh
+executable first-launch penalty.** The [retained measurements](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/attribution.md)
+leave the mechanism unresolved. No comparison pair established a speedup.
+
+Keep the original drivers and registrations first. Any proposed grouping
+must preserve the [independent observations and budgets](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/architecture.md).
+Account for 101 methods on #129 versus 100 on its main reference,
+including 64 saved-dispatch executions per required configuration.
+Recompute discovery and association impacts on the actual future tree.
+Preserve Dev and Sanitize 89 each, selected Release 7, 3/2/1 workers,
+four differential workers, 55/65/40 minute jobs, all command and suite
+watchdogs, engineering targets, locks and independent qualification gates.
+No new partition timers, retries or time transfers.
+
+The A2 compiler findings and the prior watchdog investigation stay
+accepted. Native F2 remains open. Keep A2.REC.2c and affected production
+integration blocked until applicable prerequisites and separately
+authorized qualification are satisfied. Strict AOT only.

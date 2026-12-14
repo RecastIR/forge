@@ -1,12 +1,20 @@
 # TOOL.0 · Repository tooling architecture
 
-The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acceptance) at [`be3c2a7`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) for the tracked, opt-in Make-to-Go integration and quarantine of managed builds within trusted jobs. Python retains production authority. [Independent prerequisites](tool-r7/transition.md#independent-prerequisite-matrix) remain open.
+**December 14, 2026 · [TOOL.R7-Q3.0a · Operational clearance accepted](tool-r7-q3-0a-acceptance/README.md).** The maintainer accepted the independent [Phase B](tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six temporary retirement records. Each heavy-work allocation requires separate authorization.
+
+The [original Q3.0 investigation](tool-r7-q3-0/README.md) remains the historical record. Settlement is **UNCONFIRMED**. Keep both quarantines intact and excluded. The [roadmap](roadmap.md#native-qualification-prerequisites) and [prerequisite matrix](tool-r7/transition.md#native-qualification-amendment) retain TOOL responsibility for native qualification infrastructure.
+
+The maintainer accepted [TOOL.R7 including F1](tool-r7/README.md#maintainer-acceptance) at [`be3c2a7`](https://github.com/RecastIR/forge/commit/be3c2a73f3fc8895766e481a2ad04c04abb5ba20) for the tracked, opt-in Make-to-Go integration and quarantine of managed builds within trusted jobs. Python retains production authority. See the [current responsibility matrix](tool-r7/transition.md#native-qualification-amendment) for outstanding gates.
 
 [BUILD.1-V.2](../compilation-units/integration/README.md) compares the integrated process owner with the accepted TOOL.R7 F1 bindings and records the offline replay and inherited qualification failures.
 
-[TOOL.R7-Q1](tool-r7-q1/README.md) proposes a correction to the independent Python qualification-trial owner. The [TOOL.R7-Q1a correction](tool-r7-q1a/README.md) adds v3 independent family attribution and clearance. Both await independent acceptance.
+The tooling candidate includes [Q1](tool-r7-q1/README.md), [Q1a](tool-r7-q1a/README.md) and the Q2 through Q2a.1 corrections. The [integration ledger](tool-r7-q3/integration.md) distinguishes their accepted bounds from outstanding qualification.
 
-[TOOL.R7-Q3](tool-r7-q3/README.md) proposes shared host admission, surviving native command ownership and cumulative qualification budgets. The [integration ledger](tool-r7-q3/integration.md) supersedes the earlier pending-review status above with the Q1 through Q2a.1 consolidations and records the remaining qualification holds.
+**December 14, 2026 · [TOOL.R7-Q3 and Q3a architecture accepted](tool-r7-q3/README.md).** The [decision register](tool-r7-q3/decisions.md) covers shared host admission, surviving native command ownership and cumulative budgets. Use the [roadmap](roadmap.md#native-qualification-prerequisites) for sequence and [responsibility matrix](tool-r7/transition.md#native-qualification-amendment) for authority. [Q4a](tool-r7-q3/q4a.md) is specified only. No implementation, production transition or qualification follows from these decisions.
+
+## Earlier decisions and investigation context
+
+Read the original delivery slots, pending work and recommendations below at their respective revisions. The linked native qualification amendment governs current work.
 
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
