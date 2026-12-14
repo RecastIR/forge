@@ -59,6 +59,10 @@ records the accepted F1 frame analysis and 13 provisional Release calls.
 The [F2 watchdog investigation](research/application-workloads/a2-rec2b1/watchdog-investigation/README.md)
 is accepted. F2 native qualification remains open.
 
+[Byte-guarded relative tables (A2.REC.2c)](research/application-workloads/a2-rec2c/README.md)
+records the accepted development work on the AL guard and its controls.
+Static recovery comparison and production qualification remain open.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 

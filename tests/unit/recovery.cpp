@@ -236,7 +236,7 @@ namespace {
         const llvm::MCDisassembler &decoder;
         const llvm::MCInstrInfo &info;
         const llvm::MCRegisterInfo &regs;
-        static constexpr uint32_t start = 0x1000;
+        const uint32_t start = 0x1000;
         std::optional<ImageInitialization> init = {};
         x86::BranchEvaluator branches{image, init};
         x86::JumpTableReader tables{image, regs};
@@ -370,7 +370,81 @@ namespace {
         }
     };
 
-    void checkSavedProofLimits(const RecoveredFunctionGroup &group, const ParsedImage &image) {
+    enum class BytePath { Complete, Restore, Resume, Conflict };
+
+    void checkByteEdges(FrameFixture &fixture, llvm::StringRef bytes, BytePath path) {
+        const auto start = fixture.start;
+        auto code = bytes.str();
+        check(code.size() == 88 && bytes.substr(15, 2) == "\x7e\x01" &&
+                  bytes.substr(55, 4) == "\x48\x8b\x05\xc2" && bytes.ends_with("\xeb\xba"),
+              "byte edge fixture layout changed");
+
+        if (path == BytePath::Restore) {
+            code[16] = '\x0c'; // Restored JLE targets MOVZX instead of CMP.
+        } else if (path == BytePath::Resume) {
+            code[87] = '\xc5'; // The suspended call's continuation jumps to MOVZX.
+        } else if (path == BytePath::Conflict) {
+            code[58] = '\xca'; // Only the table path saves a different slot.
+        }
+
+        auto cfg = fixture.discover(code);
+        const auto &imports = fixture.imports;
+        bool provisional = false;
+        const auto classify = [&](const x86::Step &step, auto) {
+            if (step.isDirectCall()) {
+                return x86::Flow::TerminalCall;
+            }
+
+            const auto &branch = cfg.steps().at(start + 15).branchProof;
+            check(step.rva == start + 72 && step.registerImport &&
+                      step.registerImport->slot == start &&
+                      step.registerImport->frameOffset == -16 && branch && !branch->taken &&
+                      !cfg.steps().contains(start + 55),
+                  "missing provisional saved call before table discovery");
+            provisional = true;
+            return x86::Flow::Fallthrough;
+        };
+        cfg.advance(classify, imports);
+        check(provisional && !cfg.steps().at(start + 15).branchProof &&
+                  cfg.steps().contains(start + 55) && !cfg.steps().contains(start + 86),
+              "table path failed to restore JLE or exposed a suspended continuation");
+        check(cfg.hasBypassedProof(imports) ==
+                  (path == BytePath::Restore || path == BytePath::Conflict),
+              "wrong proof status before resuming the call");
+        cfg.resume(start + 81);
+        cfg.advance(classify, imports);
+        check(cfg.steps().contains(start + 86) &&
+                  cfg.hasBypassedProof(imports) == (path != BytePath::Complete),
+              "wrong proof status after resuming the call");
+
+        try {
+            const auto graph = cfg.finish(imports);
+            const auto &saved = graph.at(start + 67).steps.at(1);
+            check(path == BytePath::Complete && graph.at(start + 22).successors.size() == 3 &&
+                      saved.registerImport && saved.registerImport->slot == start &&
+                      !saved.frameDepth,
+                  "incorrect byte edge publication");
+        } catch (const InspectionError &error) {
+            check(error.kind == FailureCode::UnsupportedControlFlow, "unexpected failure kind");
+
+            if (path == BytePath::Conflict) {
+                check(error.context.instructionRva == start + 72 &&
+                          error.context.importSlot == start &&
+                          llvm::StringRef(error.what())
+                              .ends_with(
+                                  "saved import lost on an incoming path: conflicting IAT slots"),
+                      "late slot conflict did not revoke the provisional saved call");
+            } else {
+                check(path != BytePath::Complete && error.context.instructionRva == start + 39 &&
+                          error.context.branchTarget == start + 29 &&
+                          llvm::StringRef(error.what()).contains("edge bypasses proof"),
+                      "late guard bypass did not identify the dispatch and MOVZX");
+            }
+        }
+    }
+
+    void checkSavedProofLimits(const RecoveredFunctionGroup &group, const ParsedImage &image,
+                               const ValidatedEntry &edges) {
         // The live group initialized the X86 target and owns the register metadata.
         const llvm::Triple triple("x86_64-pc-windows-msvc");
         std::string error;
@@ -425,6 +499,13 @@ namespace {
         expect({.tableEntries = 1, .backedge = true});
         expect({.backedge = true, .orphan = true}, "cyclic definition");
         expect({.tableEntries = 1, .backedge = true, .orphan = true}, "cyclic definition");
+
+        FrameFixture byteFixture{edges.analysis.image(), *decoder, *info, group.registers(),
+                                 edges.rva};
+        for (auto path : {BytePath::Complete, BytePath::Restore, BytePath::Resume,
+                          BytePath::Conflict, BytePath::Complete}) {
+            checkByteEdges(byteFixture, edges.code.bytes, path);
+        }
     }
 
     uint32_t exportedRva(const AnalyzedImage &analysis, llvm::StringRef name) {
@@ -1025,28 +1106,14 @@ namespace {
     struct ExpectedTable {
         unsigned count, duplicate;
         llvm::StringRef loadOpcode;
-        size_t calls = 0;
     };
 
-    void checkJumpTable(const AnalyzedImage &analysis, llvm::StringRef name,
-                        ExpectedTable expected) {
-        const auto [count, duplicate, loadOpcode, calls] = expected;
-        const auto entry = exportedRva(analysis, name);
-        const RecoveredFunctionGroup first(analysis, entry);
-        const RecoveredFunctionGroup repeated(analysis, entry);
-        const auto &function = first.function(entry);
-        checkRange(analysis, first, entry);
-        check(first.functions().size() == 1 + calls && function.calls.size() == calls &&
-                  function.incoming.empty(),
-              "table entries became call edges");
-
-        const auto dispatch = llvm::find_if(function.graph, [](const auto &item) {
-            return item.second.exit == x86::Flow::Indirect;
-        });
-        check(dispatch != function.graph.end(), "missing indirect terminator");
-        const auto &block = dispatch->second;
+    void checkDispatch(const AnalyzedImage &analysis, const x86::RecoveredFunction &function,
+                       const x86::GuestBlock &block, const x86::GuestBlock &again,
+                       ExpectedTable expected) {
+        const auto [count, duplicate, loadOpcode] = expected;
+        const auto start = block.steps.front().rva;
         const auto &jump = block.steps.back();
-        const auto &again = repeated.function(entry).graph.at(dispatch->first);
         const auto mapped = analysis.image().mapRva(jump.rva, jump.next - jump.rva);
         if (!block.table) {
             throw std::runtime_error("missing relative table proof");
@@ -1064,12 +1131,12 @@ namespace {
         const auto &guard = std::prev(after)->second;
         const auto *load = function.instructionContaining(table.loadRva);
         check(load && load->rva == table.loadRva && load->opcode == loadOpcode &&
-                  table.loadRva >= dispatch->first && table.loadRva < jump.rva,
+                  table.loadRva >= start && table.loadRva < jump.rva,
               "table read does not name the displacement load");
         check(guard.exit == x86::Flow::Conditional && guard.steps.size() >= 2 &&
                   guard.steps.back().rva == table.guardRva &&
                   guard.steps[guard.steps.size() - 2].rva == table.compareRva &&
-                  guard.successors.size() == 2 && guard.successors[1] == dispatch->first &&
+                  guard.successors.size() == 2 && guard.successors[1] == start &&
                   duplicate < count && block.successors[0] == block.successors[duplicate],
               "range guard or duplicate table edge lost");
 
@@ -1086,6 +1153,30 @@ namespace {
                       function.graph.at(target).steps.front().rva == target,
                   "table successor is not the linked entry's instruction boundary");
         }
+    }
+
+    void checkJumpTable(const AnalyzedImage &analysis, llvm::StringRef name,
+                        llvm::ArrayRef<ExpectedTable> tables, size_t calls = 0) {
+        const auto entry = exportedRva(analysis, name);
+        const RecoveredFunctionGroup first(analysis, entry);
+        const RecoveredFunctionGroup repeated(analysis, entry);
+        const auto &function = first.function(entry);
+        checkRange(analysis, first, entry);
+        check(first.functions().size() == 1 + calls && function.calls.size() == calls &&
+                  function.incoming.empty(),
+              "table entries became call edges");
+
+        size_t index = 0;
+        for (const auto &[start, block] : function.graph) {
+            if (block.exit == x86::Flow::Indirect) {
+                check(index < tables.size(), "unexpected indirect terminator");
+                checkDispatch(analysis, function, block, repeated.function(entry).graph.at(start),
+                              tables[index]);
+                ++index;
+            }
+        }
+
+        check(index == tables.size(), "missing indirect terminator");
     }
 
     void checkAnalysisFailure(const AnalyzedImage &analysis) {
@@ -1671,7 +1762,11 @@ int main(int argc, char **argv) try {
 
     // Destruction of an independent decoder must leave the first group's borrows intact.
     checkRepeatedCalls(analysis, first);
-    checkSavedProofLimits(first, analysis.image());
+    const AnalyzedImage jumps(
+        std::make_unique<ParsedImage>(InputFile(argv[3]), ParsePolicy::Inspection),
+        DebugInfo::Omit);
+    checkSavedProofLimits(first, analysis.image(),
+                          x86::validateEntry(jumps, exportedRva(jumps, "byte_edges")));
     checkEntryContracts(first);
     checkTailTransfer(analysis);
     checkSelfRecursion(analysis);
@@ -1699,15 +1794,12 @@ int main(int argc, char **argv) try {
     }
 
     checkLeaves(leaves, leafGroup);
-    const AnalyzedImage jumps(
-        std::make_unique<ParsedImage>(InputFile(argv[3]), ParsePolicy::Inspection),
-        DebugInfo::Omit);
-    checkJumpTable(jumps, "cfg_jump_table",
-                   {.count = 5, .duplicate = 1, .loadOpcode = "MOVSX64rm32"});
-    checkJumpTable(jumps, "frame_switch", {.count = 3, .duplicate = 2, .loadOpcode = "MOV32rm"});
-    checkJumpTable(jumps, "held_switch",
-                   {.count = 4, .duplicate = 2, .loadOpcode = "MOVSX64rm32", .calls = 2});
-    checkJumpTable(jumps, "register_switch", {.count = 4, .duplicate = 3, .loadOpcode = "MOV32rm"});
+    checkJumpTable(jumps, "cfg_jump_table", {{5, 1, "MOVSX64rm32"}});
+    checkJumpTable(jumps, "frame_switch", {{3, 2, "MOV32rm"}});
+    checkJumpTable(jumps, "held_switch", {{4, 2, "MOVSX64rm32"}}, 2);
+    checkJumpTable(jumps, "register_switch", {{4, 3, "MOV32rm"}});
+    checkJumpTable(jumps, "byte_switch",
+                   {{42, 41, "MOVSX64rm32"}, {129, 128, "MOVSX64rm32"}, {256, 255, "MOVSX64rm32"}});
     const AnalyzedImage indirect(
         std::make_unique<ParsedImage>(InputFile(argv[4]), ParsePolicy::Inspection),
         DebugInfo::Omit);
