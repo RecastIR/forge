@@ -201,10 +201,147 @@ class JumpTables(GuestExecution):
                 edits = [(self.layout.file_offset(table), struct.pack("<i", dest-table))]
                 self.rejects(root, jump, edits, reason, target=dest, code=code)
 
+    def test_byte_switch(self):
+        root = self.exports["byte_switch"]
+        table = self.layout.u32(self.headers[".jtbyte"] + 12)
+        words = struct.unpack_from("<256i", self.original, self.layout.file_offset(table))
+        destinations = [96, 106, 107] + [114]*38 + [96] + [114]*86 + [96] + [114]*126 + [96]
+        self.assertTrue(all(word < 0 for word in words))
+        self.assertEqual([table + word for word in words], [root + offset for offset in destinations])
+        ir = self.work / "byte.ll"
+        for base in (self.image_base, self.image_base + 0x3210000):
+            ir.write_bytes(run(os.environ["FORGE_TEST_LIFT_CONTRACT"], "--emit-rebased", IMAGE,
+                               hex(root), hex(base)))
+            self.assertEqual(image_stats(IMAGE, base, ir)["budgeted_initialized_bytes"], 1024)
+
+            # Evaluate the byte guard independently of the linked table and Forge's graph.
+            inputs, outputs = [], []
+            for path, bound in enumerate((41, 128, 255, 41)):
+                for high in (0, 0xffffffffffffff00):
+                    for low in (0, 1, 2, 3, 40, 41, 42, 126, 127, 128, 129, 254, 255):
+                        if low > bound:
+                            value = 81
+                        elif low == 1:
+                            value = base + root + 106
+                        elif low in (0, 2, 41, 128, 255):
+                            value = 27  # Slot 2 loops back to CMP with AL=41.
+                        else:
+                            value = 63
+                        inputs.append(f"{high | low:x} {path:x}\n")
+                        outputs.append(f"{value:x}\n")
+
+            for exe in self.compile_variants(ir):
+                self.assertEqual(run(exe, input="".join(inputs).encode()), "".join(outputs).encode())
+
+            for exe in self.corrupt_word(ir, ".jtbyte", 1024):
+                self.trap(exe, [(0, 0)])
+                self.assertEqual(run(exe, input=b"29 0\n2a 0\n"), b"1b\n51\n")
+
+    def test_byte_switch_refusals(self):
+        root = self.exports["byte_switch"]
+        start = self.layout.file_offset(root)
+        jump = root + 48
+        self.assertEqual(self.original[start+23:start+34], bytes.fromhex("3c 29 0f 87 81 00 00 00 48 8d 15"))
+        self.assertEqual(self.original[start+38:start+50], bytes.fromhex("0f b6 c0 48 63 04 82 48 01 d0 ff e0"))
+        for offset, patch in [
+                (26, "8f"),                  # Signed JG.
+                (33, "05"),                  # LEA clobbers the accumulator.
+                (33, "0d"),                  # LEA defines another base.
+                (38, "0f b6 c4"),            # MOVZX EAX, AH.
+                (38, "0f b6 c1"),            # MOVZX EAX, CL.
+                (38, "0f b6 c8"),            # MOVZX ECX, AL.
+                (38, "0f b6 c8 48 63 0c 8a 48 01 d1 ff e1"),  # Move all later roles to RCX.
+                (38, "0f be c0"),            # Sign-extend AL.
+                (38, "88 c0 90"),            # Byte self-copy.
+                (38, "b0 01 90"),            # Low-byte replacement.
+                (38, "89 c0 90"),            # Dword self-copy.
+                (38, "89 c8 90"),            # Unrelated dword copy.
+                (38, "90 90 90"),            # Missing extension.
+                (41, "48 8b 04 82"),         # Absolute qword entry.
+                (41, "40 8b 04 82"),         # Unsigned dword entry.
+                (44, "42"),                  # Scale two.
+                (44, "8a"),                  # Index RCX.
+                (44, "92"),                  # Base aliases index.
+                (47, "c8"),                  # Different ADD base.
+                (48, "ff e1"),               # Wrong JMP register.
+                (41, "48 63 0c 82 48 01 d1 ff e1")]:  # Separate target.
+            with self.subTest(offset=offset, patch=patch):
+                self.rejects(root, jump, [(start+offset, bytes.fromhex(patch))], "unrecognized")
+
+        # RSP cannot serve as the table base, even when all three uses agree.
+        self.rejects(root, jump, [(start+33, b"\x25"), (start+44, b"\x84"), (start+47, b"\xe0")],
+                     "unrecognized")
+
+        # Use a short JA to .Lbyte_other to make room for longer encodings.
+        table = self.layout.u32(self.headers[".jtbyte"] + 12)
+        for comparison, between, extend, load in [
+                ("80 fc 29", "", "0f b6 c0", "48 63 04 82"),  # AH.
+                ("80 f9 29", "", "0f b6 c0", "48 63 04 82"),  # CL.
+                ("3c 29 85 c9", "", "0f b6 c0", "48 63 04 82"),  # TEST changes flags.
+                ("3c 29", "b0 ff", "0f b6 c0", "48 63 04 82"),  # Change AL after JA.
+                ("3c 29", "", "66 0f b6 c0", "48 63 04 82"),  # AX leaves upper bits.
+                ("3c 29", "", "0f b6 c0", "48 63 44 82 04")]:  # Nonzero displacement.
+            with self.subTest(comparison=comparison, between=between, extend=extend, load=load):
+                prefix = bytes.fromhex(comparison)
+                prefix += bytes((0x77, 114 - (23 + len(prefix) + 2))) + bytes.fromhex(between)
+                prefix += bytes.fromhex("48 8d 15") + struct.pack("<i", table - (root+23+len(prefix)+7))
+                patch = prefix + bytes.fromhex(extend + load + "48 01 d0 ff e0")
+                self.assertLessEqual(len(patch), 27)
+                self.rejects(root, root+23+len(patch)-2, [(start+23, patch)], "unrecognized")
+
+        # The other inventoried dispatch compares and reloads a RIP-relative dword.
+        # Route the first two paths through it, leaving the third dispatch untouched.
+        cell = table + 32
+        patch = (b"\x83\x3d" + struct.pack("<i", cell-(root+30)) + b"\x0d\x77\x52"
+                 + b"\x8b\x05" + struct.pack("<i", cell-(root+38))
+                 + b"\x48\x8d\x15" + struct.pack("<i", table-(root+45))
+                 + bytes.fromhex("48 63 04 82 48 01 d0 ff e0"))
+        self.rejects(root, root+52, [(start+11, b"\x0b"), (start+23, patch)], "unproven")
+
+    def test_byte_switch_edges_and_storage(self):
+        root = self.exports["byte_switch"]
+        start = self.layout.file_offset(root)
+        jump = root + 48
+        header = self.headers[".jtbyte"]
+        table = self.layout.u32(header + 12)
+        word = self.layout.file_offset(table)
+        self.assertEqual(self.original[start+5:start+7], b"\x74\x10")
+        for offset in (25, 31, 38, 41, 45, 48):
+            # Entry 42 is outside the first dispatch. Only a later table read admits it.
+            for edit in [(start+6, bytes([offset-7])), (word+42*4, struct.pack("<i", root+offset-table))]:
+                with self.subTest(offset=offset, position=edit[0]):
+                    self.rejects(root, jump, [edit], "bypasses proof", target=root+offset)
+
+        for flag in (0x80000000, 0x20000000):
+            perm = header + 36
+            self.rejects(root, jump, [(perm, struct.pack("<I", self.layout.u32(perm) | flag))],
+                         "stable, read-only")
+        self.rejects(root, jump, [(self.layout.directories+12*8, struct.pack("<II", table+4, 4))],
+                     "entry 1: loader-written")
+        fixup = self.layout.u32(self.headers[".jtfix"] + 12)
+        for base, reason in [(fixup, "entry 0: loader-written or relocated"),
+                             (table+215*4, "entry 41: unmapped or truncated")]:
+            edits = [(start+34, struct.pack("<i", base-(root+38)))]
+            if base != fixup:
+                # Keep all complete entries valid relative to the shifted table.
+                edits.append((self.layout.file_offset(base), struct.pack("<i", root+96-base)*41))
+            self.rejects(root, jump, edits, reason)
+
+        for dest, reason, code in [(root+22, "invalid or truncated", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (root+42, "enters an instruction", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (table, "outside executable", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (self.exports["entry"], "outside validated function",
+                                    "LIFT_UNSUPPORTED_CONTROL_FLOW")]:
+            edits = [(word, struct.pack("<i", dest-table))]
+            self.rejects(root, jump, edits, reason, target=dest, code=code)
+
     def corrupt_first_entry(self, name, section, size):
         ir = self.work / "mismatch.ll"
         run(FORGE, "lift", IMAGE, "--rva", hex(self.exports[name]),
             "--signature", "i64(i64,i64)", "--output", ir)
+        return self.corrupt_word(ir, section, size)
+
+    def corrupt_word(self, ir, section, size):
         # Entry 0 now points at the table VA. Its duplicate still names the original target.
         table = self.layout.u32(self.headers[section] + 12)
         start = self.layout.file_offset(table)
@@ -488,6 +625,14 @@ class JumpTables(GuestExecution):
         fifth = root + 4*stride
         jump = fifth + stride - 2
         self.rejects(root, jump, [(self.layout.file_offset(fourth), struct.pack("<i", fifth-fourth))],
+                     "function jump-table recovery budget exceeded")
+
+        # The byte form must consume the same cumulative budget after 4096 duplicate entries.
+        self.assertEqual(stride, 25)
+        code = (bytes.fromhex("3c ff 77 15 48 8d 15") + struct.pack("<i", fourth+4096-(fifth+11))
+                + bytes.fromhex("0f b6 c0 48 63 04 82 48 01 d0 ff e0"))
+        self.rejects(root, fifth+21, [(self.layout.file_offset(fourth), struct.pack("<i", fifth-fourth)),
+                                     (self.layout.file_offset(fifth), code)],
                      "function jump-table recovery budget exceeded")
 
     def test_dynamic_relocations_prevent_register_call_proof(self):

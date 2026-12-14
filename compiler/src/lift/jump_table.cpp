@@ -100,6 +100,23 @@ namespace forge::x86 {
             return prefix.checkedBound(cmp, width, *guard, load, tableRva);
         }
 
+        // The intervening LEA must leave AL intact. MOVZX consumes that exact byte
+        // and a dword write clears all remaining bits of the address index.
+        bool guardedByte(const Step &cmp, const Step &guard, const Step &extend,
+                         const InstructionOperands &ops, unsigned index) {
+            const auto op = integerInstruction(cmp.opcode);
+            if (!above(guard) || !op || op->op != Op::Cmp || op->form != Form::Accumulator ||
+                op->width != 8) {
+                return false;
+            }
+
+            const auto compared = ops.destination(cmp, *op);
+            const auto source = ops.reg(extend, extend.inst.getOperand(1), 8);
+            return source.index == compared.index && source.offset == compared.offset &&
+                   compared.index == index &&
+                   ops.reg(extend, extend.inst.getOperand(0), 32).index == index;
+        }
+
         // CMP bounds only the low dword. Its in-range edge must clear the upper
         // bits of the same register before the full-width address calculation.
         bool guardedSelfCopy(const Step &cmp, const Step &guard, const Step &copy,
@@ -255,17 +272,31 @@ namespace forge::x86 {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
-        const auto &lea = prefix.take(unknown);
-        if (lea.opcode != "LEA64r") {
-            return heldTable(prefix, jump, load, lea, operands, reachingLea);
+        const auto &setup = prefix.take(unknown);
+        if (setup.opcode == "MOVZX32rr8") {
+            const auto &lea = prefix.take(unknown);
+            const auto &guard = prefix.take(unknown);
+            const auto &cmp = prefix.take(unknown);
+
+            if (lea.opcode != "LEA64r" || lea.inst.getOperand(0).getReg() != base ||
+                address.base->index == rspIndex || load.inst.getOperand(3).getReg() != target ||
+                !guardedByte(cmp, guard, setup, operands, address.index->index)) {
+                jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+            }
+
+            return prefix.checkedBound(cmp, 8, guard, load, prefix.tableAddress(lea, operands));
         }
 
-        if (lea.inst.getOperand(0).getReg() != base) {
+        if (setup.opcode != "LEA64r") {
+            return heldTable(prefix, jump, load, setup, operands, reachingLea);
+        }
+
+        if (setup.inst.getOperand(0).getReg() != base) {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
         return boundedTable(prefix, jump, operands, address.index->index, load,
-                            prefix.tableAddress(lea, operands));
+                            prefix.tableAddress(setup, operands));
     }
 
     SmallVector<uint32_t, 2> JumpTableReader::targets(const Step &jump, RelativeTable table,

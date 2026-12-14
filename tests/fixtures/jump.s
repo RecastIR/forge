@@ -309,3 +309,120 @@ register_switch:
     .long .Lregister_default-.Lregister_table, .Lregister_shared-.Lregister_table
 .section .drectve
 .ascii " -export:register_switch"
+
+# All three ranges share the same signed words. Path 3 clears the high bits
+# before the first CMP. Path 0 can bring arbitrary high bits to that CMP.
+.macro byte_dispatch bound
+    cmpb $\bound, %al
+    ja .Lbyte_default
+    leaq .Lbyte_table(%rip), %rdx
+    movzbl %al, %eax
+    movslq (%rdx,%rax,4), %rax
+    addq %rdx, %rax
+    jmp *%rax
+.endm
+
+.text
+.globl byte_switch
+.seh_proc byte_switch
+byte_switch:
+    .seh_endprologue
+    movq %rcx, %rax
+    testl %edx, %edx
+    je .Lbyte_guard
+    cmpl $1, %edx
+    je .Lbyte_middle
+    cmpl $2, %edx
+    je .Lbyte_full
+    movzbl %cl, %eax
+    jmp .Lbyte_guard
+    .byte 0x06  # Invalid in 64-bit mode. Only a malformed table targets it.
+.Lbyte_guard:
+    byte_dispatch 41
+.Lbyte_middle:
+    byte_dispatch 128
+.Lbyte_full:
+    byte_dispatch 255
+.Lbyte_shared:
+    movl $26, %eax
+    adcq $0, %rax  # At each inclusive bound CMP clears carry and ADD sets it.
+    ret
+.Lbyte_va:
+    ret
+.Lbyte_repeat:
+    movl $41, %eax
+    jmp .Lbyte_guard
+.Lbyte_other:
+    movl $63, %eax
+    ret
+    .space 40, 0x90  # Keep the first JA in near form, like the observed dispatch.
+.Lbyte_default:
+    movl $81, %eax
+    ret
+.seh_endproc
+.section .jtbyte,"dr"
+.Lbyte_table:
+    .long .Lbyte_shared-.Lbyte_table, .Lbyte_va-.Lbyte_table, .Lbyte_repeat-.Lbyte_table
+    .rept 38
+    .long .Lbyte_other-.Lbyte_table
+    .endr
+    .long .Lbyte_shared-.Lbyte_table
+    .rept 86
+    .long .Lbyte_other-.Lbyte_table
+    .endr
+    .long .Lbyte_shared-.Lbyte_table
+    .rept 126
+    .long .Lbyte_other-.Lbyte_table
+    .endr
+    .long .Lbyte_shared-.Lbyte_table
+.section .drectve
+.ascii " -export:byte_switch"
+
+# Discovery-only fixture. The classifier supplies call flow, as in FrameFixture.
+# The RIP-relative reads model slot identities, with no service binding or execution.
+.text
+.globl byte_edges
+.seh_proc byte_edges
+byte_edges:
+    subq $72, %rsp
+    .seh_stackalloc 72
+    .seh_endprologue
+    movq %rcx, %rax
+    movl $42, %ecx
+.Ledge_compare:
+    cmpl $1, %ecx
+    jle .Ledge_guard  # Initially pruned. A table path bypasses the MOV above.
+    nop
+.Ledge_guard:
+    cmpb $2, %al
+    ja .Ledge_first
+    leaq .Ledge_table(%rip), %rdx
+    movzbl %al, %eax
+    movslq (%rdx,%rax,4), %rax
+    addq %rdx, %rax
+    jmp *%rax
+.Ledge_first:
+    movq byte_edges(%rip), %rax
+    movq %rax, 56(%rsp)
+    jmp .Ledge_reload
+.Ledge_later:
+    movq byte_edges(%rip), %rax
+    movq %rax, 56(%rsp)
+.Ledge_reload:
+    movq 56(%rsp), %rax
+    callq *%rax
+    addq $72, %rsp
+    ret
+.Ledge_restore:
+    jmp .Ledge_compare
+.Ledge_resume:
+    callq .Ledge_helper
+    jmp .Ledge_guard
+.seh_endproc
+.Ledge_helper:
+    ret
+.section .jtedge,"dr"
+.Ledge_table:
+    .long .Ledge_later-.Ledge_table, .Ledge_restore-.Ledge_table, .Ledge_resume-.Ledge_table
+.section .drectve
+.ascii " -export:byte_edges"
