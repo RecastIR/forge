@@ -53,6 +53,10 @@ remain unqualified.
 The [shared wait mechanism](../internal/reservedwait/) serves the BUILD
 adapter and private CTest operation. Producer snapshots include both
 platforms, tests and test support. The observer fixtures now live in
-`internal/reservedwait`. Running whole package suites can launch live
-children and requires a separately cleared environment. See the
-[offline selection and limitations](../../docs/research/tooling-architecture/tool-r7-q3b/verification.md).
+`internal/reservedwait`. The native workflow tests and vets that package
+in separate steps. Running whole package suites can launch live children
+and requires a separately cleared environment. The
+[Q3b.1 correction](../../docs/research/tooling-architecture/tool-r7-q3b1/README.md)
+supersedes the original
+[offline selection](../../docs/research/tooling-architecture/tool-r7-q3b/verification.md)
+for acceptance.
