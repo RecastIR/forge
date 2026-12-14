@@ -334,6 +334,15 @@ FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-release
 ./tools/test-forge.sh --differential
 ```
 
+The mandatory negative reader checks the required nested results and artifacts
+against its command plan, both before publication and after download. Retained
+native executables must match the variant result and the invocation that
+actually acquired retirement. Retained compiler inputs include deliberately
+modified variant IR alongside canonical and optimized IR. Expected compilation
+and link failures have no executable. Scratch-only probes keep invocation and
+retirement evidence after their products are discarded. Expected startup
+rejections and pre-execution rejections retain their result records.
+
 Debug uses Sanitize Forge. Ordinary hosted Debug uses the pinned Ninja
 generator and the admitted Xcode 26.6 compiler and SDK 26.5. It sets the
 same 26.5 Mach-O deployment target as the qualified Xcode harnesses. Local

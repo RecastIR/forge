@@ -139,16 +139,17 @@ class Binding(unittest.TestCase):
         for path in (forge, helpers / "recovery_contract", helpers / "lift_contract"):
             path.write_text(path.name)
             path.chmod(0o700)
-        report = negative_suite(self.root / "negative", forge, "fresh", "10")
+        folder = self.root / "negative"
+        report = negative_suite(folder, forge, "fresh", "10")
         names = [entry["name"] for entry in report["tests"]]
-        validate_negative(report, names, self.root)
+        validate_negative(report, names, folder)
         first = report["tests"][0]
         row = first["commands"][0]
         row["invocation"]["test"] = names[1]
         rebind(row)
         seal(first)
         with self.assertRaisesRegex(ValueError, "command role or test"):
-            validate_negative(report, names, self.root)
+            validate_negative(report, names, folder)
 
     def test_campaign(self):
         from campaign_execution import batch_inputs, validate_batch_invocation

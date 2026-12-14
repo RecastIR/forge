@@ -63,7 +63,7 @@ class NativeDifferentialTests(unittest.TestCase):
     def check_startup_blocker(self, manifest, config, work, slot):
         report = startup.run_case(self.forge, manifest, config, work)
         evidence = None
-        if os.getenv("GITHUB_ACTIONS") == "true":
+        if context.get().get("retain_startup"):
             evidence = OUTPUT / "startup" / config / manifest.case["id"] / "result.json"
             with diff.native.admission(evidence):
                 evidence.parent.mkdir(parents=True, exist_ok=True)
@@ -321,7 +321,7 @@ class NativeDifferentialTests(unittest.TestCase):
         discovered[0]["load"] = hex(load)
         report["independently_selected_tls_init"] = dict(entry_rva=hex(tls_init), discovered_imports=discovered)
         if evidence is not None:
-            evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            diff.write_json(evidence, report)
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):
@@ -1186,7 +1186,7 @@ def record_tests(forge):
         totals = Counter()
         token = diff.native.current_timings.set(totals)
         try:
-            with scope(producer=report["producer"]):
+            with scope(producer=report["producer"], retain_startup=True):
                 result = unittest.TextTestRunner(resultclass=MandatoryResult).run(suite)
         finally:
             diff.native.current_timings.reset(token)

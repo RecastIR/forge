@@ -92,6 +92,8 @@ runs:
           ${{ steps.layout.outputs.path }}/**/configuration.log
           ${{ steps.layout.outputs.path }}/**/compilation.log
           ${{ steps.layout.outputs.path }}/**/generated/*.ll
+          ${{ steps.layout.outputs.path }}/**/baseline/*.ll
+          ${{ steps.layout.outputs.path }}/**/o2/*.ll
           ${{ steps.layout.outputs.path }}/**/native/tests/optimized.ll
           ${{ steps.layout.outputs.path }}/**/native/bin/differential_*
           ${{ steps.layout.outputs.path }}/**/workspace-input.bin

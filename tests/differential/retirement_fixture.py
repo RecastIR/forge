@@ -114,6 +114,25 @@ def ordinary(root, name="unit/x", plan=None, previous=None, names=None, harness=
     return dict(identity, schema_version=4, producer=digest(plan), function_rva="0x1000", status="passed",
                 variants=variants, commands=list(rows), commands_sha256=digest(rows)), options
 
+def negative_non_launch(root, plan):
+    import differential as diff
+    name = "arithmetic/add_i64"
+    folder = root / "stale-pe/debug"
+    work = folder / name
+    work.mkdir(parents=True)
+    stages = dict.fromkeys(diff.STAGES, "not_run")
+    stages["reference_validation"] = "failed"
+    result = dict(schema_version=4, producer=digest(plan), fixture_id=name, build_config="debug",
+                  run_id=plan["run_id"], scope="function", status="infrastructure_failure",
+                  commands=[], commands_sha256=digest([]), stages=stages,
+                  diagnostic="reference binary_sha256 mismatch", failure_categories=["reference_validation_failure"])
+    diff.write_json(work / "result.json", result)
+    suite = dict(schema_version=2, producer=plan, build_config="debug", selection=name, run_id=plan["run_id"],
+                 status="failed", cases=[], passed=0, uncovered=0, blocked=0, executed=0)
+    diff.index_result(suite, name, result)
+    diff.write_json(folder / "suite.json", suite)
+
+
 def negative_suite(root, forge, run_id, artifact):
     from invocation import History, producer
     from evidence import native_tools
@@ -129,5 +148,6 @@ def negative_suite(root, forge, run_id, artifact):
                  work / "translated", "--diagnostics-format", "json"], inputs=dict(pe=str(i)*64), code=1)
     tests = [dict(name=name, status="passed", commands=list(records), commands_sha256=digest(records)),
              dict(name="test_stale_reference", status="passed", commands=[], commands_sha256=digest([]))]
+    negative_non_launch(root, plan)
     return dict(schema_version=3, stage="negative_tests", status="passed", run_id=run_id,
                 producer=plan, tests=tests, **inputs)
