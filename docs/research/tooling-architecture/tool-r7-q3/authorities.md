@@ -1,13 +1,15 @@
 # Who owns each decision today?
 
-[Q3 overview](README.md) · [Revision ledger](integration.md) · [Proposed changes](migration.md)
+[Q3 overview](README.md) · [Revision ledger](integration.md) · [Design rationale](migration.md)
 
 This is the arrangement at tooling merge `5419b91` unless a row names
 another subject. The application drivers are read at their own revisions.
 Reading old recommendations as descriptions of today's code would revive
 the pre-Q1 trial defect and the pre-V.1 BUILD defect in the
 [R7 transition assessment](../tool-r7/transition.md). Read the merged
-implementations and their later controls first.
+implementations and their later controls first. The [R7 matrix](../tool-r7/transition.md)
+governs responsibility and retirement. Its [combined amendment](readiness.md)
+adds the accepted design to the existing owners.
 
 ## Caller and lifetime inventory
 

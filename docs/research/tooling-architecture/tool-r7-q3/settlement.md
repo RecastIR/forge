@@ -4,12 +4,15 @@
 
 ## Decision on the stopped allocation
 
-Hold allocation `b933973e-4a81-4da0-8bfd-cb0a88faa048`. Preserve the
+These findings address the original producer. For later host eligibility
+see [operational clearance](decisions.md#operational-clearance).
+
+Quarantine allocation `b933973e-4a81-4da0-8bfd-cb0a88faa048`. Preserve the
 original private `build/tmp/rec2b1c` including `cohorts/dev`, marker,
 scratch and logs. This judgment uses only the
 [retained #132 export](https://github.com/RecastIR/forge/tree/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/evidence)
 and [execution record](https://github.com/RecastIR/forge/blob/398bf64ac5d9f8dd2902647c8c1329d9bebeaa15/docs/research/application-workloads/a2-rec2b1c/experiments.md).
-The separate settlement investigation owns any additional record review.
+The separate settlement investigation reviewed additional records.
 No live root or process inspection was used here.
 
 | Question | Finding for this producer | What would be needed |
@@ -35,10 +38,14 @@ shows guest operation 558 pending at 94.451423 s. This earlier
 `guest-process.active` claim belongs to a different producer from
 the three #132 timeouts. Q3.0 found no supported adoption procedure
 or verified intervening recovery. Neither marker proves a process is
-currently alive. Apply [its clearance predicate](https://github.com/RecastIR/forge/blob/509039bf41e3672747e4d80b63eb2f7263a0b1c7/docs/research/tooling-architecture/tool-r7-q3-0/README.md)
-to **both** holds. Current environmental integrity remains unestablished.
-Withhold heavy work on the affected host pending independent clearance
-review and explicit maintainer acceptance.
+currently alive. The original [clearance predicate](https://github.com/RecastIR/forge/blob/509039bf41e3672747e4d80b63eb2f7263a0b1c7/docs/research/tooling-architecture/tool-r7-q3-0/README.md#clearance-predicate)
+applied to both claims.
+
+The [independent review accepted in #134](decisions.md#operational-clearance)
+established environmental integrity within scope after a verified restart.
+No further recovery is required. Neither original owner supplied missing
+retirement proof. Keep both historical allocations excluded and require
+fresh authorization and checks for any new allocation.
 
 ### Exceptional recovery, requiring a separate owner decision
 
@@ -71,7 +78,8 @@ this proposal. Never invent anchor records for those producers.
    admission decision. Never convert that clearance into
    successful retirement, remove historical markers or resume an attempt.
 
-No such procedure is executed or authorized by Q3.
+This procedure describes future enrolled resources. The separate Q3.0a
+clearance predates enrollment and creates no registry transaction.
 
 ## Alternatives for future work
 

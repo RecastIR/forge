@@ -161,7 +161,7 @@ or up-convert old evidence to make missing fields appear observed.
 
 ### Reservation history witnesses
 
-Extend C01–C03 and C13 in **TOOL.R7-Q4a**. These are specifications only.
+Extend C01–C03 and C13 in [TOOL.R7-Q4a](q4a.md). These are specifications only.
 Use synthetic stores, fixed enrollment, two tasks and distinct request IDs.
 Start from an available generation (G0), acquire for task A (G1), close
 dispatch (G2), then release with independently verified settlement (G3).

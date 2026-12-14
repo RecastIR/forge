@@ -2,6 +2,11 @@
 
 [Overview](README.md) · [Review gates](decisions.md) · [Offline replay](#offline-replay)
 
+**Historical ledger.** The branch observations below describe Q3 and Q3a
+at their pins. The [accepted decisions](decisions.md) govern current
+status. See [integration readiness](readiness.md) for the later comparison,
+shared pages and publication procedure.
+
 ## Branch identities
 
 The December 13, 2026 preflight read the remote branches and PR heads,
@@ -42,17 +47,19 @@ bounded #133 development acceptance only. Both application drafts are
 now frozen. No application branch is a Q3 parent.
 
 Q3 and the separate host-clearance investigation occupied the two visible
-Forge task slots at preflight. Both can review evidence independently.
+Forge task slots at preflight. Both could review evidence independently.
 Task visibility cannot grant capacity. Q3 has no native allocation
 and no authority over the other investigation's decision.
 
 The publication recheck found the [Q3.0 host-clearance sibling](https://github.com/RecastIR/forge/blob/509039bf41e3672747e4d80b63eb2f7263a0b1c7/docs/research/tooling-architecture/tool-r7-q3-0/README.md)
 at `509039bf41e3672747e4d80b63eb2f7263a0b1c7` on the same tooling parent.
 Its [second hold](settlement.md#separate-host-clearance-finding) and
-[roadmap assignments](migration.md) are review inputs only. Preserve both
-discovery links if the common index is later reconciled.
+[roadmap assignments](migration.md) were inputs to that review. The
+[clearance decision](decisions.md#operational-clearance) followed it.
 
 ## Q3a correction
+
+This section describes [the correction at d631527](https://github.com/RecastIR/forge/commit/d631527753f1c3b1f5802366b5d93568787e38d0).
 
 The [reviewed Q3 head](https://github.com/RecastIR/forge/commit/88767f4f1b98e3ef2923a67fb9671c24db515886)
 `88767f4f1b98e3ef2923a67fb9671c24db515886`, tree
@@ -60,12 +67,12 @@ The [reviewed Q3 head](https://github.com/RecastIR/forge/commit/88767f4f1b98e3ef
 of this correction. Its original 12-path comparison and publication
 evidence remain at that pin. Q3a updates eight Q3 documents and adds
 [history integrity](history-integrity.md). The tooling index is unchanged
-from Q3. The combined comparison has 13 Markdown paths. Keep the updated
-commit, tree, test merge and workflow observations on [draft #135](https://github.com/RecastIR/forge/pull/135).
-Neither [#134](https://github.com/RecastIR/forge/pull/134) nor an application
-branch is integrated.
+from Q3. The comparison at that pin had 13 Markdown paths. [Draft #135](https://github.com/RecastIR/forge/pull/135)
+recorded the original commit, tree, test merge and workflow observations.
+That revision included neither [#134](https://github.com/RecastIR/forge/pull/134)
+nor an application branch.
 
-The [dispositions](decisions.md#q3a-review-findings) are recommendations.
+The [recommendations were subsequently accepted](decisions.md#q3a-review-findings).
 An independent read-only Codex reviewer examined acquisition and release
 at the write, sync, publication, readback and acknowledgment cuts. That
 review identified two clarifications, now covered by C29 and C30. A
@@ -152,13 +159,10 @@ Release filter and independent graph checks.
 
 ## Publication and later integration
 
-1. Update the existing draft on `codex/tool-r7-q3` with `[skip ci]`.
-   Keep the tooling base and restrict the correction to this directory.
-   Record head, tree and GitHub test merge in the PR, verify parents and
-   absence of workflow runs and leave unmerged.
-   Do not fold in the concurrent clearance publication.
-2. After design acceptance, follow [the independent stages](migration.md).
-   Reconcile tooling with the then-approved main separately, review
+1. The [original publication procedure](https://github.com/RecastIR/forge/blob/d631527753f1c3b1f5802366b5d93568787e38d0/docs/research/tooling-architecture/tool-r7-q3/integration.md#publication-and-later-integration)
+   applied to the standalone Q3a correction. Follow the [preview procedure](readiness.md)
+   for the subsequent documentation update.
+2. Reconcile tooling with the then-approved main separately, review
    contract effects, qualify actual producers, obtain protected review
    and explicitly authorize any authority change. The earlier path has
    its own infrastructure acceptance requirements. A later comparison
@@ -185,7 +189,9 @@ Release filter and independent graph checks.
 
 ## Offline replay
 
-Use Bash or Zsh at the clean Q3a correction checkout with the named Git objects available. The following
+Use Bash or Zsh at the clean **detached correction commit**
+`d631527753f1c3b1f5802366b5d93568787e38d0` with the named objects available.
+The exact parent and path counts below apply only at that pin. The following
 checks read tracked data only. The table arithmetic checks the declaration
 against reviewed inputs. It cannot measure new guest execution or reproduce
 private PE inspection. No interrupted directory is needed.

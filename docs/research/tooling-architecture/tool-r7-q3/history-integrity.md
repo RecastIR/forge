@@ -2,7 +2,8 @@
 
 [Admission policy](admission.md) · [Settlement](settlement.md) · [Q4a controls](evidence.md#reservation-history-witnesses)
 
-**Q3a proposal for review.** An authentic prefix ending in “available” and
+**Accepted Q3a design, pending implementation and platform proof.**
+An authentic prefix ending in “available” and
 the original history at that instant have identical bytes. Replaying the
 chain alone accepts both. Require a second, independently retained
 commitment to the latest transition before using the first history.
@@ -37,7 +38,9 @@ Neither journal confines a nonparticipant.
 
 Only explicit first enrollment under exclusive operator control may seed a
 matching genesis, after inventory of both [historical holds](settlement.md#separate-host-clearance-finding)
-and other obligations. Keep admission disabled through provisioning and
+and other obligations. Bind the [administrative clearance](decisions.md#operational-clearance)
+separately from the continuing exclusions. Never seed records on behalf of
+a historical producer. Keep admission disabled through provisioning and
 independent readback. Partial enrollment, empty stores, new identities,
 changed incarnation or a known restore require review. Never initialize
 on open or infer availability from silence. Exact replay retains its epoch.

@@ -17,7 +17,7 @@ crossed. No native performance treatment was measured.
 | Implementation and compatibility | Moderate near-term cost. Good fit for existing drivers and native verification. A later port repeats platform proof and deployment work. | Higher initial cost. Extract the existing BUILD mechanism with its provenance, qualify a private operation protocol, preserve Make, CTest and Python interfaces. | Lowest local change. Repeated process, queue, release and replay work grows with every caller. |
 | Migration and maintenance | Longer-lived second orchestration path alongside accepted R7. Needs a credible retirement plan. | Fits R1's typed operation packages and R7 handoff. One mechanism per responsibility, separate semantic owners, explicit retirement gates. | Low cutover risk per owner, high ongoing cost to enforce global invariants and cross-version parity. |
 
-**Recommend B for new operational work**, starting with admission.
+**The maintainer accepted B for new operational work**, starting with admission.
 The decisive property is a surviving owner with a single grant and bounded
 delegated commands. Python could implement that too. Go is justified by
 the existing sealed R7 operation, the second consumer for the accepted
@@ -58,39 +58,28 @@ fallback in a running job.
 
 ## Canonical work packages
 
-Follow the [Q3.0 roadmap amendment](https://github.com/RecastIR/forge/blob/509039bf41e3672747e4d80b63eb2f7263a0b1c7/docs/research/tooling-architecture/roadmap.md#native-qualification-prerequisites).
-The identifiers below abbreviate TOOL.R7-Q3 through TOOL.R7-Q8 and
-TOOL.R8. Lettered steps subdivide the existing responsibilities. Q3a is
-this architecture review. It implements none of them.
+Use [the tooling roadmap](../roadmap.md) for prerequisites and the
+[R7 matrix](../tool-r7/transition.md) for assignment, reuse and retirement.
+Their [preview amendments](readiness.md#reproduce-the-preview) extend the
+[accepted #134 foundation](https://github.com/RecastIR/forge/blob/116b412630bb2e2c623538c56f4952b28a230b15/docs/research/tooling-architecture/roadmap.md#native-qualification-prerequisites).
+The [decision register](decisions.md) distinguishes acceptance from authority
+to start. The original work-package table and graph remain at the
+[reviewed pin](https://github.com/RecastIR/forge/blob/d631527753f1c3b1f5802366b5d93568787e38d0/docs/research/tooling-architecture/tool-r7-q3/migration.md#canonical-work-packages).
 
-**Order of authorization.** Accept the Q3 interruption contract and Q3a
-corrections first. Separately authorize Q4a as the first implementation
-so offline interruption fixtures have inspectable holds. Complete the
-applicable Q3b and Q3c lifetime work before Q4b enrolls callers. Q3c
-proves ownership against a synthetic caller. The first real adapter joins
-that mechanism to enrollment in Q4b. Numbering alone grants no exception
-to any dependency. Q3.0 remains independent of synthetic work.
+Estimates are engineer-days for one implementer, excluding review,
+queues, native allocations, CI and newly discovered defects. The
+[revised Q4a estimate](q4a.md#effort-and-offline-limits) replaces 3–5 days.
+The other planning allowances retain their reviewed scope.
 
-Ranges are rough engineer-days for one implementer, excluding owner review,
-queue time, native allocation, CI and newly discovered defects. Preserve
-the original combined estimates where work spans multiple steps. Each
-step needs separate authorization. Parent acceptance requires all applicable
-increments. At most two development tasks and one heavy allocation may
-coexist. The affected host remains unavailable for heavy work.
-
-| Package | Scope and dependencies | Estimate and acceptance |
-| --- | --- | --- |
-| Q3.0 · Host clearance | Separate operator review of both unresolved claims. | No new sample. Hold pending verified recovery and explicit acceptance for future capacity only. |
-| **Q4a · Synthetic host reservation and independent replay** | After Q3 contract and Q3a acceptance, model one grant across competing roots, two tasks, distinct stores and independent Python replay. No production callers. | 3–5 days originally, re-estimate for [anchored history](history-integrity.md) before authorization. Require C01–C03, C13 and [C16–C30](evidence.md#reservation-history-witnesses), including every interruption cut. |
-| Q3b · Platform lifecycle extraction | After Q4a, extract the BUILD reserved-wait mechanism with its actual second consumer and bind both provenance closures. | 4–7 days. Existing BUILD witnesses, terminal conflicts, sealed wait, absence and historical replay C05–C07, C14. Separate Darwin permission. |
-| Q3c · Delegated operation ownership | After Q3b, use a private fixture caller under the Q4a grant. Prove single-waiter operation, refusal, driver loss at every boundary, pipe and scratch parity before supported enrollment. | C03–C08, C13. The original 6–10 days covers delegation through first adapter integration across Q3c and Q4b, counted once. |
-| Q4b · Supported caller enrollment and ownership integration | After Q4a and applicable Q3b/Q3c proof, inventory heavy entries, verify nesting, cancellation, existing claims and external holds. Integrate one driver family at a time under opt-in controls. | 3–5 days for enrollment plus the shared first-adapter estimate above. Refuse unsupported paths, verify staged recovery, repeat ownership controls on the adapter. No blanket coverage. |
-| Q5a · Obligations and independent receipts | Offline definition against frozen inputs can proceed independently under separate authority. | 4–7 days for threatened suites and companions. Ordered discovery, omissions, conditional paths, downloads and negative twins C08, C10–C12, C14. |
-| Q5b · Cumulative admission | Join Q4a and Q5a for offline replay. Require Q4b and its ownership integration before live use. | 3–5 days. C09, overflow, clock errors, pressure, trace size, transport and refusal cost. |
-| Q6 · Fresh launch attribution | Require authorized, cleared capacity, Q3–Q5 proof and complete comparison evidence. | 3–5 days to prepare and analyze a block plus [separate experiment costs](launch-latency.md). Diagnose before selecting treatment. |
-| Q7 · Scheduling and scalability | Use Q6 evidence to evaluate treatments against companion demand, suite and job limits. | Cost each paired design separately. Stop without a credible feasible treatment. No scheduling change without repeatable evidence. |
-| Q8 · Combined acceptance and readiness | Audit main delta and observation impacts offline. Require the preceding proofs for integrated acceptance and separate approval for any campaign. | 5–10 days for initial reconciliation. Separately cost inherited repairs, replacements, real Darwin, matched hosts, archive replay and full gates. |
-| TOOL.R8 · Production transition | After Q8, successful qualification, individual owner sign-off and protected approval. Independent verifier migration is a different decision. | 2–4 days per operational cutover plus full requalification and rollback rehearsal. C15 and removal evidence before retiring any verifier. |
+| Work | Estimate and evidence to budget |
+| --- | --- |
+| Q3b | 4–7 days, including BUILD witnesses, C05–C07 and C14. |
+| Q3c and the first Q4b adapter | 6–10 days **once** across both. Repeat C03–C08 and C13 against the adapter. |
+| Q4b enrollment | 3–5 additional days for entry inventory, refusals and staged recovery. |
+| Q5a and Q5b | 4–7 days for C08, C10–C12 and C14, then 3–5 days for C09 and cumulative limits. These estimates imply no dependency on live enrollment for offline work. |
+| Q6 and Q7 | 3–5 days to prepare and analyze one Q6 block plus [experiment costs](launch-latency.md). Price each Q7 paired design separately. |
+| Q8 | 5–10 days for initial reconciliation. Price repairs, replacements, platform proof, matched hosts, archive replay and full gates separately. |
+| TOOL.R8 | 2–4 days per operational cutover plus requalification and rollback rehearsal. Verifier retirement needs C15. |
 
 ### Historical labels only
 
@@ -106,40 +95,18 @@ used local labels. Read references at that pin using this crosswalk.
 | Q3.5 | Q8 |
 | Q3.6 | TOOL.R8 |
 
-## Critical paths
+## Application prerequisites
 
-```mermaid
-flowchart TD
-    A[Q3 contract and Q3a acceptance] --> B[Q4a synthetic reservation]
-    B --> C[Q3b lifecycle extraction]
-    C --> D[Q3c delegated operation fixture]
-    D --> E1[Q4b enrollment and adapter integration]
-    B --> E1
-    B --> I[Q5b cumulative budgets]
-    J[Q5a independent inventory] --> I
-    I --> F[Authorized integrated safety fixtures]
-    E1 --> F
-    H[Q3.0 clearance or separately cleared resource] --> F
-    F --> L[Q6 attribution]
-    L --> S[Q7 scheduling and paired tests]
-    S --> Q[Q8 combined acceptance and readiness]
-    Q --> T[Qualified and authorized TOOL.R8 cutover]
-    S --> E[Optional independently qualified infrastructure under Python]
-    E --> P[Fresh authorized PR 129 qualification]
-    T --> P
-    P --> V[Parent integration then A2.REC.2c-V and successor review]
-```
+All native work requires separately cleared resources and explicit allocation.
+The full TOOL.R8 route and the conditional Python route to #129 are alternatives.
 
-All native work, including earlier platform controls, requires a separately
-cleared resource and explicit allocation. The graph shows dependencies,
-not permission to run those controls.
-
-The two incoming paths to #129 are alternatives. **An earlier path is
-possible in principle, unavailable today.** Complete migration of every
+**An earlier path is possible in principle, unavailable today.**
+Complete migration of every
 active Python responsibility is unnecessary if a separately reviewed,
 main-compatible infrastructure slice can demonstrate admission, surviving
 ownership, original workload completeness and reliable capacity under the
-current Python gate. Reuse exactly the same reviewed mechanism. Do not
+current Python gate, including the applicable Q6 and Q7 evidence.
+Reuse exactly the same reviewed mechanism. Do not
 backport an independent owner, resume suspended #112, silently substitute
 the consolidated candidate or weaken any active contract.
 

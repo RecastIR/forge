@@ -1,29 +1,32 @@
 # TOOL.R7-Q3 · Native qualification ownership and capacity
 
-**Recommendation for independent review.** Give each admitted native job
-one surviving operational owner for explicitly delegated commands.
-After acceptance of the interruption contract, start with **TOOL.R7-Q4a**,
-an isolated cooperative host reservation and independent replay using
-synthetic records. Keep Python in production, CTest in
-charge of test scheduling and the original owners in charge of their
-semantic observations. No qualification policy changes here.
+**Architecture accepted on December 14, 2026.** The maintainer accepted
+the Q3 contract and [Q3a corrections](decisions.md#q3a-review-findings) at
+`d631527753f1c3b1f5802366b5d93568787e38d0`. Give each admitted native job
+one surviving operational owner for explicitly delegated commands. Preserve
+Python production and independent semantic authority, CTest scheduling
+and the original observation owners. This decision establishes a design.
+Platform guarantees, admission safety, performance and qualification
+remain unproven.
 
-[Q3a review dispositions](decisions.md#q3a-review-findings) cover rollback,
-roadmap dependencies and timing attribution. A valid older history can
-hide a grant. Require an [independently retained commitment](history-integrity.md)
-before considering new work. No fixture or platform qualification has run.
+[Consolidated decisions](decisions.md) · [Integration preview and reproduction](readiness.md) · [Q4a specification](q4a.md)
 
-## What must change first
+The [shared roadmap](../roadmap.md) governs sequencing and the
+[R7 matrix](../tool-r7/transition.md) governs authority. On the standalone
+architecture branch, use the [preview](readiness.md#reproduce-the-preview)
+to read their reconciled amendments. No implementation is authorized.
+
+## Historical settlement and current clearance
 
 [PR #132](https://github.com/RecastIR/forge/pull/132) recorded three Dev
-watchdog failures after fixture setup. CTest returned 8. No retained
-record establishes retirement of every descendant. **Keep the interrupted
-allocation and root quarantined.** [Q3.0 also found an earlier unresolved
-Dev guest claim](settlement.md#separate-host-clearance-finding). Keep both
-roots protected and heavy work on the affected host on hold.
-A later operator decision can address
-host availability without completing that producer. Neither waiting
-longer nor rerunning the suite can recover the lost evidence.
+watchdog failures and CTest exit 8. The [earlier Dev guest claim](settlement.md#separate-host-clearance-finding)
+belongs to a different producer. Retirement remains **UNCONFIRMED**.
+Preserve both claims and exclude both roots, aliases and former scratch.
+The [accepted clearance](decisions.md#operational-clearance) settles future
+host eligibility within the inspected scope. It grants no allocation.
+Neither waiting longer nor rerunning the suite can recover lost evidence.
+
+## Design and limits
 
 Three distinct problems require different tests.
 
@@ -45,7 +48,7 @@ one permit spanning publication through first use would cover 171.660 s
 of Dev console work alone, leaving just 8.340 s in a common 180 s window
 for both companions' protected work. Actual overlap costs are unknown.
 
-## Proposed boundaries
+## Accepted design boundaries
 
 ```mermaid
 flowchart TD
@@ -76,7 +79,7 @@ watchdogs and independent references.
 qualified shared infrastructure slice under Python could precede full Go
 migration. It still needs demonstrated capacity, safe admission, settlement,
 independent receipts, reviewed contracts and new authorization. No such
-path is ready today. Keep #129 and #133 frozen, F2 open and Disposition D
+path is ready today. Keep #129 and #133 frozen, application F2 open and Disposition D
 in force.
 
 ## Review guide
@@ -89,7 +92,7 @@ in force.
 | How do we avoid displacing failures? | [Scheduling](scheduling.md) and [cumulative budgets](budgets.md) |
 | What evidence would distinguish causes? | [Bounded launch investigation](launch-latency.md) |
 | How is missing or contradictory work rejected? | [Independent receipts and control matrix](evidence.md) |
-| What should be implemented, in what order and at what cost? | [Migration alternatives and stages](migration.md) |
+| What determines sequence and cost? | [Shared roadmap](../roadmap.md), [preview](readiness.md) and [estimates](migration.md) |
 | What still requires approval? | [Decision register](decisions.md) |
 | Which revisions, checks and debts apply? | [Integration ledger and offline reproduction](integration.md) |
 

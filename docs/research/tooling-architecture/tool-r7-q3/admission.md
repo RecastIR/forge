@@ -4,7 +4,7 @@
 
 ## Boundary and authority
 
-Propose a single host admission protocol for supported Forge tasks. Limit
+The accepted design uses one admission protocol for supported Forge tasks. Limit
 active development tasks to two, including lightweight sessions. At most
 one task holds a heavy allocation. Releasing a task slot cannot release
 an allocation. A native job may use its normal internal workers under
@@ -22,9 +22,14 @@ that machine must use the same authority or be excluded from supported
 heavy execution. Separate runner names do not prove physical separation.
 
 No per-checkout registry, caller-selected namespace, temporary-directory
-fallback or implicit bootstrap. Onboarding must inventory pre-existing
-holds including #132 and the separate earlier Dev guest claim and retain them as blocking external obligations
-without touching the original files. Require an explicit operator record
+fallback or implicit bootstrap. Inventory #132 and the earlier Dev guest
+claim without touching their files. Bind both continuing exclusions and
+the [accepted administrative clearance](decisions.md#operational-clearance)
+as separate inputs. The two historical markers alone no longer veto future
+capacity on this host within that scope. Never treat them as settled,
+reuse their resources or generalize CUST-01. Unknown or changed obligations,
+missing clearance evidence or an inability to isolate either quarantine
+block admission. Require fresh owner checks and an explicit operator record
 of exclusive coverage before first use. Missing or split configuration,
 unknown physical sharing, inaccessible state or unsupported storage denies
 admission. This is cooperative exclusion. Unregistered processes and
@@ -44,8 +49,8 @@ locks protect different resources. Do not add a second lock on any of them.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Free: verified enrollment without holds
-    [*] --> Held: external or unresolved obligations
+    [*] --> Free: verified enrollment without blocking holds
+    [*] --> Held: blocking external obligations
     Free --> Reserved: durable exclusive grant
     Reserved --> Running: bound caller and local claims
     Reserved --> Closing: refused before launch
@@ -66,7 +71,7 @@ stateDiagram-v2
 2. A heavy request names task, immutable producer and plan, physical
    source/build/output roots or verified parents for new leaves, requested
    work, authorization, cancellation state and deadline. Check conflict,
-   queued precedence, unresolved obligations and remaining budget. Reserve
+   queued precedence, outstanding capacity obligations and remaining budget. Reserve
    the entire resource in one transaction before any heavy side effect.
 3. Record ordered events with generation, predecessor digest, monotonic
    offsets within a clock domain, request digest, disposition, reason,
@@ -128,8 +133,8 @@ A failed assertion with confirmed settlement may return host capacity.
 A missing mandatory observation still fails qualification. A quarantined
 root can remain excluded after host clearance only if its owner contract
 allows isolation and inactivity is independently established. Any
-uncertain settlement or evidence needed for safety keeps the host held.
-Keep [exceptional recovery](settlement.md) outside ordinary release.
+uncertainty about current safety or settlement needed for ordinary release
+keeps the host held. Keep [exceptional recovery](settlement.md) outside ordinary release.
 
 Retain accepted and denied decisions in a separately readable archive,
 including the close witness and release record. The reader checks unique
