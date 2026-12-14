@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -154,6 +155,40 @@ func perturb(m *machine, t trial, history []view) {
 			panic("fork must remain grantable")
 		}
 		img.History[3] = raw
+	case "omit-t1", "omit-t3", "omit-t4", "omit-t5", "omit-t6", "lost-t3", "lost-t4", "lost-t5", "misissued-t3", "repeat-t3":
+		kind, tx, _ := strings.Cut(t.Change, "-")
+		i := slices.IndexFunc(m.receipts, func(r receipt) bool { return r.Tx == tx })
+		if i < 0 {
+			panic("missing receipt for mutation")
+		}
+		m.receipts = slices.Clone(m.receipts)
+		switch kind {
+		case "omit":
+			m.receipts = slices.Delete(m.receipts, i, i+1)
+		case "lost":
+			m.receipts[i] = receipt{Tx: tx}
+		case "misissued":
+			m.receipts[i].Issued = false
+		case "repeat":
+			m.receipts = append(m.receipts, m.receipts[i])
+		}
+	case "unanswered-release":
+		// Rebind the release to a closed prefix without a grant receipt.
+		// A stale witness must not explain this refusal.
+		earlier := history[3]
+		earlier.Receipts = slices.Delete(slices.Clone(earlier.Receipts), 2, 3)
+		prior, why := earlier.inspect()
+		if why != "" {
+			panic(why)
+		}
+		proof := closeProof(prior, earlier.basis(decisions(earlier.Media, prior.Generation)))
+		prepare, raw, commit, _, why := prior.records(t.Bind, img.Anchor[8], t.Requests[4], false, proof)
+		if why != "released" {
+			panic("invalid release fixture")
+		}
+		m.receipts = slices.Delete(slices.Clone(m.receipts), 2, 3)
+		m.close = []string{proof}
+		img.History[5], img.Anchor[9], img.Anchor[10] = raw, prepare, commit
 	case "stale-witness":
 		// Rebuild the G3 release around a recorded witness the reader never
 		// derived for it. Every link stays consistent, so only the witness
@@ -352,5 +387,46 @@ func TestFrozen(t *testing.T) {
 	}
 	if rows.Err() != nil || len(seen) == 0 {
 		t.Fatal("incomplete plan", rows.Err())
+	}
+}
+
+// Inspect the captured bytes in Go alone. The independent comparison runs
+// after this test and receives both observations separately.
+func TestCapturedSnapshots(t *testing.T) {
+	dir := os.Getenv("Q4A_CAPTURED")
+	if dir == "" {
+		t.Skip("requires a private export")
+	}
+	file, err := os.Open(filepath.Join(dir, "traces.gz"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	stream, err := gzip.NewReader(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stream.Close()
+	out := output(t, filepath.Join(filepath.Dir(dir), "go-inspection.gz"))
+	rows := bufio.NewScanner(stream)
+	rows.Buffer(nil, 1024*1024)
+	for rows.Scan() {
+		tr, ok := decode[trace](rows.Text())
+		if !ok {
+			t.Fatal("invalid trace")
+		}
+		v := tr.Recovery.Captured
+		p, reason := v.inspect()
+		result := struct {
+			Digest           string
+			Generation       int64
+			Head, Id, Reason string
+		}{hash(v), p.Generation, p.Head, tr.Id, reason}
+		if _, err := io.WriteString(out, encode(result)+"\n"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
 	}
 }

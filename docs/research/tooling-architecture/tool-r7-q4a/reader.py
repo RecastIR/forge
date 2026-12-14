@@ -133,6 +133,28 @@ def observed(trial, trace, expected):
         records, _, decision = proposal(b, image["Anchor"][-3], prefix, candidate["Request"], False, "")
         require(decision=="granted", "fork-request")
         image["History"][-1]=records[1]
+    elif change.startswith(("omit-", "lost-t", "misissued-", "repeat-")):
+        operation, tx = change.split("-")
+        receipts = v["Receipts"]
+        item, = [r for r in receipts if r["Tx"] == tx]
+        if operation == "omit":
+            receipts.remove(item)
+        elif operation == "repeat":
+            receipts.append(dict(item))
+        else:
+            item.update(Delivered=operation=="misissued", Issued=False)
+    elif change == "unanswered-release":
+        earlier = originals[3]
+        for snapshot in (earlier, v):
+            snapshot["Receipts"] = [r for r in snapshot["Receipts"] if r["Tx"] != "t3"]
+        prefix, reason = inspect(earlier)
+        require(not reason, "unanswered-prefix")
+        proof = prefix.witness(earlier)
+        records, _, decision = proposal(b, image["Anchor"][-3], prefix, trial["Requests"][-1], False, proof)
+        require(proof and decision=="released", "unanswered-release")
+        image["History"][-1] = records[1]
+        image["Anchor"][-2:] = [records[0], records[2]]
+        v["Close"] = [proof]
     elif change=="stale-witness":
         stale=digest("stale-witness")
         candidate=parse(image["History"][-1])

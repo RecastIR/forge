@@ -180,7 +180,7 @@ def validate(mode):
         if mode=="unit":
             run("go","test","-mod=vendor","-count=1","-p=1","-skip","TestFrozen",PACKAGE)
         else:
-            for label in ("first","repeat"):
+            for label in (("first",) if mode=="review" else ("first","repeat")):
                 dest=root/label
                 dest.mkdir()
                 env["Q4A_OUT"]=str(dest)
@@ -188,9 +188,15 @@ def validate(mode):
                     shutil.copyfile(HERE/name,dest/name)
                 run("go","test","-mod=vendor","-count=1","-p=1",PACKAGE)
                 seal(dest)
+                if label=="first":
+                    env["Q4A_CAPTURED"]=str(dest)
+                    run("go","test","-mod=vendor","-count=1","-p=1","-run","^TestCapturedSnapshots$",PACKAGE)
+                    del env["Q4A_CAPTURED"]
+                    run(PY,"-I","-B","-S",HERE/"compare.py",root)
                 if label=="repeat":
                     demand((dest/"manifest.json").read_bytes()==(root/"first/manifest.json").read_bytes(),"writer drift")
                 run(PY,"-I","-B","-S",HERE/"reader.py","verify",dest,root/(label+".jsonl"))
+        if mode=="full":
             moved=root/"moved bundle"
             shutil.copytree(root/"first",moved)
             run(PY,"-I","-B","-S",HERE/"reader.py","verify",moved,root/"moved.jsonl")
@@ -211,5 +217,5 @@ def validate(mode):
 
 
 if __name__=="__main__":
-    demand(sys.argv[1:] in (["unit"],["full"]),"select unit or full")
+    demand(sys.argv[1:] in (["unit"],["review"],["full"]),"select unit, review or full")
     validate(sys.argv[1])

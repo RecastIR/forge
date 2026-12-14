@@ -253,10 +253,88 @@ def faults():
                    result=("U","debris"),probe="debris")
 
 
+def corrections():
+    # F1. Fork intact histories. The mutation changes only receipt evidence
+    # except where a release also needs a fresh, consistent witness and links.
+    stopped = BORROW + [step("stop", "closed"), step("permit", "stopped", Proof="t4")]
+    late = INTENT + [step("start", "intent-binding", Proof="other")]
+    second = G3 + [step("acquire", "granted", "B"),
+                   step("borrow", "borrowed", "B", Grant=6, Root="root-b/child")]
+    for name, steps, mutations in [
+        ("borrow", BORROW, [("omit-t3", "no-delivery"), ("lost-t3", "no-delivery"),
+                            ("misissued-t3", "issuance"), ("repeat-t3", "foreign-or-repeated-receipt")]),
+        ("permit", INTENT, [("omit-t4", "borrow-undelivered"), ("lost-t4", "borrow-undelivered")]),
+        ("start", RUN, [("omit-t5", "permit-undelivered"), ("lost-t5", "permit-undelivered")]),
+        ("denied-borrow", G1 + [step("borrow", "scope", Root="other")], [("omit-t3", "no-delivery")]),
+        ("denied-permit", stopped, [("omit-t4", "borrow-undelivered")]),
+        ("denied-start", late, [("omit-t5", "permit-undelivered")]),
+        ("denied-release", G1 + [step("release", "unsettled")], [("omit-t3", "no-delivery")]),
+        ("release", G3, [("unanswered-release", "no-delivery")]),
+        ("second", second, [("omit-t6", "no-delivery")]),
+    ]:
+        twin = "history-" + name
+        probe = "granted" if steps == G3 else "already-held" if steps == second else "busy"
+        yield case(3, twin, steps, twin=twin, probe=probe)
+        for change, refusal in mutations:
+            yield case(3, twin+"-"+change, steps, twin=twin, change=change,
+                       result=("U", refusal), probe=refusal)
+
+    for name, steps, change in [
+        ("held", G1, "omit-t3"), ("stop", G2, "omit-t3"),
+        ("return", BORROW + [step("return", "returned", Proof="t4")], "omit-t4"),
+        ("resolve", INTENT + [step("resolve", "resolved", Proof="t5/non-start")], "omit-t5"),
+        ("registration", RUN, "omit-t1"),
+    ]:
+        twin = "independent-" + name
+        yield case(3, twin, steps, twin=twin)
+        yield case(3, twin+"-"+change, steps, twin=twin, change=change)
+
+    # F2. A local refusal has no transaction of its own in either store.
+    for op in ("borrow", "permit", "start", "release"):
+        yield case(2, "local-"+op, G0 + [step(op, "no-delivery")],
+                   result=("N", "untouched"), probe="granted")
+    yield case(2, "local-duplicate", G0 + [step("borrow", "duplicate-transaction", Tx="t1")],
+               target="t1", result=("C", "registered"), probe="granted")
+    yield case(2, "local-reuse", G3 + [step("borrow", "no-delivery")],
+               result=("N", "untouched"), probe="granted")
+    yield case(2, "lost-release-request", G1, cut=dict(EMPTY, Part="ack", Cut="lost"),
+               follow=(request(4, "release"), "no-delivery"))
+    yield case(3, "start-after-lost-borrow", BORROW, cut=dict(EMPTY, Part="ack", Cut="lost"),
+               follow=(request(5, "start"), "borrow-undelivered"))
+    yield case(3, "absent-intent", BORROW + [step("start", "intent-binding")])
+
+    # F3. The wait at 4 buys time through 84. A continuation cannot resize it.
+    queued = G1 + [step("wait", "queued", "B")]
+    proof = sha(sequence(queued)[-1])
+    available = queued + G3[3:]
+    for name, fields in [
+        ("zero", dict(Budget=0)), ("expired", dict(Deadline=6)),
+        ("short", dict(Budget=1, Deadline=8)), ("large", dict(Budget=2**63-1)),
+        ("late", dict(At=83, Budget=80, Deadline=100)),
+    ]:
+        grant = available + [step("dequeue", "granted", "B", Proof=proof, **fields)]
+        for end, reason in [(84, "borrowed"), (85, "budget")]:
+            child = step("borrow", reason, "B", Grant=7, Root="root-b/child",
+                         At=83, Deadline=end, Budget=end-83)
+            yield case(1, f"continue-{name}-{end}", grant + [child],
+                       twin="dequeue", probe="already-held", probe_at=84)
+    for name, fields, reason in [
+        ("expiry", dict(At=84, Deadline=200, Budget=100), "expired"),
+        ("plan", dict(Plan="changed"), "queue-binding"),
+        ("authorization", dict(Authorized=False), "identity"),
+        ("proof", dict(Proof="other"), "queue-binding"),
+    ]:
+        continuation = step("dequeue", reason, "B", **(dict(Proof=proof) | fields))
+        expired = reason == "expired"
+        yield case(1, "continue-"+name, available + [continuation], twin="dequeue",
+                   probe="granted" if expired else "duplicate-request", probe_at=85 if expired else 12)
+
+
 def inventory():
     yield from scenarios()
     yield from matrix()
     yield from faults()
+    yield from corrections()
 
 
 def freeze():
