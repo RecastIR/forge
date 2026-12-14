@@ -255,6 +255,9 @@ func Exercise(t *testing.T, consumer string, run func(*testing.T, *Script)) {
 			x := New(t, name, consumer == "BUILD")
 			run(t, x)
 			acquired := x.Trace.PID != 0
+			if (name == "C07-lost" || name == "C07-authority") && (x.Consumed != 0 || x.Absence != 0) {
+				t.Fatal("consumed after authority loss")
+			}
 			if acquired != (x.Releases == 1) || x.Consumed != x.Absence || x.Stops > 1 {
 				t.Fatal("inconsistent release or consumption", x.Sample)
 			}

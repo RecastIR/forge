@@ -1,4 +1,5 @@
 """Reopen pinned evidence as data only. No extraction or binary execution."""
+import gzip
 import hashlib
 import json
 import subprocess
@@ -55,7 +56,7 @@ def load(label):
     raw = {}
     with tarfile.open(archive,"r|gz") as stream:
         for entry in stream:
-            if entry.isdir():
+            if entry.isdir() or entry.name.startswith(("validation/", "development/", "checks/", "tool/")):
                 continue
             path = entry.name.removeprefix("capture/")
             check(entry.isfile() and path != entry.name and path not in raw, "archive member")
@@ -112,6 +113,46 @@ def replay(label, data):
                 runner=b["executable"]["sha256"], preparation=p["status"], status=n["status"], commands=len(commands))
 
 
+
+def r7():
+    archive = ROOT/"docs/research/compilation-units/integration/evidence.tar.gz"
+    with tarfile.open(archive,"r:gz") as stream:
+        saved = json.load(stream.extractfile("checks/integrated.sealed.json"))
+    rev = PINS["integration"][0]
+    check(saved["revision"] == rev and saved["Schema"] == 2 and saved["Target"] == "darwin/arm64", "R7 pin")
+    official = json.loads(git("show",rev+":tools/ctest-junit-go-distributions.json"))
+    check(saved["Release"] == official["go1.27.4"]["darwin/arm64"],"R7 distribution")
+    def projection(key):
+        paths = [p for files in saved[key]["Packages"].values() for p in files]
+        check(len(paths)==len(set(paths)), "duplicate selection")
+        return {p:sha(git("show",rev+":"+p)) for p in paths}
+    launcher, worker = projection("Bootstrap"), projection("Compilation")
+    check(len(launcher)==8 and len(worker)==54, "historical selection")
+    def bound(revision, selected, sources):
+        return (revision == rev and selected == worker and
+                all(sources.get(p)==v for p,v in (launcher|selected).items()))
+    check(bound(rev, worker, saved["sources"]), "historical worker")
+    path = "tools/internal/cteststage/live_process.go"
+    current = sha((ROOT/path).read_bytes())
+    check(not bound(git("rev-parse","HEAD").decode().strip(),worker,saved["sources"]), "relabel")
+    check(not bound(rev, worker|{path:current},saved["sources"]|{path:current}), "mixed worker")
+    folder = HERE.parent/"tool-r7/evidence"
+    sums = (folder/"SHA256SUMS").read_text().splitlines()
+    captures = {}
+    for mode in ("explicit","standard"):
+        names = {}
+        for case,count in (("dev-inventory",89),("sanitize-inventory",89),("release-registered",88),("release-inventory",7)):
+            name = f"captures/{mode}-{case}.json.gz"
+            data = (folder/name).read_bytes()
+            check(sha(data)+"  "+name in sums,"R7 retained digest")
+            names[case] = [r["name"] for r in json.loads(gzip.decompress(data))["tests"]]
+            check(len(set(names[case]))==len(names[case])==count,"registration count")
+            captures[name] = dict(sha256=sha(data),count=count)
+        check(set(names["release-inventory"]) < set(names["release-registered"]),"Release subset")
+    return dict(revision=rev,worker=saved["Worker"]["SHA256"],inputs=digest(worker),
+                captures=captures,rejected=["relabel","mixed worker"])
+
+
 def main():
     all_data = {label:load(label) for label in PINS}
     result = {label:replay(label,data) for label,data in all_data.items()}
@@ -142,7 +183,7 @@ def main():
                 refusals[label+"/"+case] = str(error)
             else:
                 raise ValueError("accepted "+case)
-    return dict(pinned=result, rejected=refusals)
+    return dict(pinned=result, rejected=refusals, R7=r7())
 
 
 if __name__ == "__main__":

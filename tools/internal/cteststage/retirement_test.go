@@ -121,3 +121,50 @@ func TestQ3bPartial(t *testing.T) {
 		t.Fatal("late writer changed evidence")
 	}
 }
+
+func TestQ3bOutcome(t *testing.T) {
+	for _, tc := range []struct {
+		makeStatus, code int
+		cancel           bool
+		want             int
+	}{
+		{0, 0, true, 130}, {0, 7, true, 7}, {2, 0, true, 2}, {0, 0, false, 5}, {0, -15, false, 143},
+	} {
+		ctx, cancel := context.WithCancel(context.Background())
+		if tc.cancel {
+			cancel()
+		}
+		r := &observation{Make: process{Exit: &tc.makeStatus}, Execution: process{Exit: &tc.code, Error: "unconfirmed", Lifecycle: &retirement{}}}
+		o := Owner{Stderr: io.Discard, Now: time.Now}
+		result := o.liveOutcome(ctx, &operation{record: r}, &publication{now: time.Now}, time.Now(), errors.New("unconfirmed"))
+		cancel()
+		if result.Status != tc.want || result.Oracle != nil {
+			t.Fatal(tc, result)
+		}
+	}
+}
+
+func TestQ3bWriterRelease(t *testing.T) {
+	for _, name := range []string{"before", "ignored", "pre-cancel", "launch", "after", "normal"} {
+		x := testkit.New(t, name, false)
+		var p process
+		var out inventoryBuffer
+		drops := 0
+		l := rw.Launch{AfterStart: func() error {
+			drops++
+			if name == "normal" {
+				return io.ErrClosedPipe
+			}
+			return nil
+		}}
+		err := p.runReserved(x.Context, x.Platform, l, &out, func(until time.Time) (inventoryBuffer, error) {
+			if drops != 1 || until.IsZero() != (x.Releases == 0) {
+				t.Fatal("writer lifetime", name)
+			}
+			return inventoryBuffer{}, nil
+		})
+		if err == nil || p.settled() || drops != 1 {
+			t.Fatal("false success", name)
+		}
+	}
+}

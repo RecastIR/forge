@@ -30,6 +30,7 @@ func TestQ3bCancellationWindow(t *testing.T) {
 		now = now.Add(time.Millisecond)
 		return &Termination{}, nil
 	}
+	o.ops.Members = func(int, time.Time) ([]int, error) { return []int{41}, nil }
 	o.ops.Reap = func(int) (*Termination, error) { return &Termination{}, nil }
 	o.ops.Absence = func(int) error { return syscall.ESRCH }
 	o.waitForOutcome(time.Time{})

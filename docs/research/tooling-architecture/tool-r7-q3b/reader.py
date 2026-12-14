@@ -106,6 +106,13 @@ def verify(consumer, row, expected):
     check(conflicts == {k: by[k]["terminal_conflict"] for k in ops if "terminal_conflict" in by[k]}, "conflict")
     if name.startswith("C06-") or name == "BUILD-F1":
         check(first == 0 and conflicts and not trace["retired"], "missing contradiction")
+    expected_errors = {
+        "C05-denied":"members", "C05-stop-denied":"kill", "C05-final-denied":"absent",
+        "C05-persistent":"settle","C07-reuse":"absent","C07-release":"release","C07-timeout":"reap",
+        "after":"acquire","observe":"observe",
+    }
+    failures = {k for k in ops if by[k].get("error")}
+    check(failures == (set(conflicts) | {s for s in (lost,expected_errors.get(name)) if s}), "failure phase")
     if name == "BUILD-F1":
         check(set(conflicts) == {"settle","reap"} and "kill" not in ops, "F1")
     for k in ops:
@@ -139,6 +146,15 @@ def outside_group():
     outside = {r["pid"] for r in rows if r["parent"] == 42 and r["group"] != 42}
     check(outside == {43}, "detached fixture")
     results = {}
+    for phase in ("committed","discarded","memory_failure","identity_failure"):
+        for result in ("present","changed","error","absent"):
+            sample = old["sampler"][phase+" "+result]
+            # A boolean without a bound final lookup cannot discharge a family.
+            witnessed = (sample["lookups"] == [43,43] and sample["outside"] == {"43":[43,123,456]}
+                         and result == "absent")
+            check(witnessed == (phase != "identity_failure" and result == "absent"),"family witness")
+            results[phase+" "+result] = dict(reported=sample["family_clear"], witnessed=witnessed,
+                                             retain_scratch=not witnessed or phase!="committed",grant=False)
     for label, lookup in (("missing",{}), ("denied",{43:"error"}), ("present",{43:"present"}),
                           ("replaced",{43:"changed"}), ("final",{43:"absent"})):
         unresolved = sorted(pid for pid in outside if lookup.get(pid) != "absent")
@@ -152,6 +168,7 @@ def main(folder):
         expected = list(csv.reader(stream, delimiter="\t"))[1:]
     result = {"controls":{}, "omissions":{}, "family":outside_group(),
               "streams":verify_streams(folder/"streams.json")}
+    result["mutations"] = {}
     for who in ("BUILD","R7"):
         path = folder/(who+".json")
         records = read(path)
@@ -170,6 +187,22 @@ def main(folder):
                     mutations.append([name,step["operation"]])
                 else:
                     raise ValueError(f"accepted omission {who} {name} {step}")
+            if name.startswith("C06-") or name == "BUILD-F1":
+                for action in ("hide conflict","claim retirement","replace primary"):
+                    changed = copy.deepcopy(row)
+                    if action == "hide conflict":
+                        for s in changed["Trace"]["steps"]:
+                            s.pop("terminal_conflict",None)
+                    elif action == "claim retirement":
+                        changed["Trace"]["retired"] = True
+                    else:
+                        changed["Code"] = 7
+                    try:
+                        verify(who,changed,want)
+                    except ValueError as error:
+                        result["mutations"][who+"/"+name+"/"+action] = str(error)
+                    else:
+                        raise ValueError("accepted "+action)
         result["controls"][who] = verdicts
         result["omissions"][who] = mutations
         result[who] = hashlib.sha256(path.read_bytes()).hexdigest()

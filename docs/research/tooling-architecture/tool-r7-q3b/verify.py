@@ -30,7 +30,7 @@ TESTS = {
                   "ProducerArtifactRejectsChangedBytesLengthAndSymlinks"],
     PACKAGES[1]: ["ObserveDarwinInvalidMembership","Q3bSealed","Q3bCancellationWindow","Q3bWaitEvents"],
     PACKAGES[4]: ["Q3bWorkerInputs"],
-    PACKAGES[3]: ["Q3bCTest", "Q3bStreams","Q3bPartial", "LivePlan", "LiveCapture", "LivePreservesEarlierMakeFailure"],
+    PACKAGES[3]: ["Q3bOutcome", "Q3bWriterRelease", "Q3bCTest", "Q3bStreams","Q3bPartial", "LivePlan", "LiveCapture", "LivePreservesEarlierMakeFailure"],
 }
 
 
