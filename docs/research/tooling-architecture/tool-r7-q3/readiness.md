@@ -77,6 +77,7 @@ acceptance with the consolidated review.
 | Environmental integrity is established within the inspected scope. No further recovery is required. The administrative procedure applies only to future enrolled resources. | Settlement 38–41 and 74 | Q3.0-E, Q3.0-R |
 | The earlier Python route to #129 includes the applicable Q6 and Q7 evidence. | Migration 142 | The `d631527` graph edge from Q7 to that route |
 | The shared roadmap and R7 matrix replace the local package table and graph. TOOL owns the extracted Q3b reserved-wait mechanism, and BUILD owns its policy adapter. | Migration 61–138, decisions, [patch](integration-preview.patch) | Q3a F2, maintainer direction for this revision |
+| The maintainer authorized the private synthetic Q4a implementation and offline validation with one development slot, no heavy allocation and the installed Homebrew Go 1.27.4 distribution for its private tests. No merge, sealed or platform qualification follows. | Decisions, Q4a row. [Roadmap](../roadmap.md#native-qualification-prerequisites) Q4a row. | Maintainer authorization recorded with #136 |
 
 All other changes in the table above are editorial or restate the
 `d631527` acceptance.
