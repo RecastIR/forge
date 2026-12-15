@@ -1,5 +1,7 @@
 # TOOL.0 · Repository tooling architecture
 
+**[TOOL.R7-Q3b-V.0a · Qualification harness corrections](tool-r7-q3b-v0a/README.md)** reconciles uncapped calls, paired CTest operations and listing deadlines. The offline harness is ready for independent review. [Darwin allocation remains blocked](tool-r7-q3b-v0a/allocation.md).
+
 **[TOOL.R7-Q3b-V.0 · Darwin qualification readiness](tool-r7-q3b-v0/README.md)** records 61 offline case executions. [Allocation is blocked](tool-r7-q3b-v0/allocation.md) by preparation time and missing independent containment evidence. No live authority has been granted.
 
 **[TOOL.R7-Q4a · Synthetic host reservation and independent replay](tool-r7-q4a/README.md)** implements the private offline experiment for review. The accepted architecture and production responsibilities remain unchanged.
