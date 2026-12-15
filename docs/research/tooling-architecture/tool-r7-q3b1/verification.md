@@ -1,27 +1,31 @@
 # Q3b.1 offline verification record
 
-**Measured revision:** [`d57e97664733b7e38f62697f30a04ea5d1c4fb1f`](https://github.com/RecastIR/forge/commit/d57e97664733b7e38f62697f30a04ea5d1c4fb1f).
+**Measured revision:** [`ee9d89036ab510ec8feef4126ee03a48e2023c45`](https://github.com/RecastIR/forge/commit/ee9d89036ab510ec8feef4126ee03a48e2023c45).
 
 | Item | Value |
 | --- | --- |
-| Tree | `e1a8bf007e6bedec8b7bd4bcab3554f6e2e456e8` |
-| Tools subtree | `359f57f8e59a0511464d92b31fbb1ae7f492f1ba` |
+| Tree | `41050eff2967d2501e2a7b92a266f37505d287bb` |
+| Tools subtree | `420390d74adf0fa96dd39063a5c7e6bd32883368` |
 | `.github` subtree | `ad956d65625cc4ece06e0277dc24081571e15ad3` |
 
 - **Clean tree.** Every run started from a clean working tree at that revision.
-- **Frozen expectations.** [Expected observations](expected.tsv), [windows](windows.tsv) and the [boundary contract](boundary.md) were frozen in `c19826c56bf0ff730bd8b0d8285e0ded3fcd3521` before any correction. The runner refuses to start if any of those three files differs from that commit.
-- **Superseded campaign.** The [Q3b campaign](../tool-r7-q3b/verification.md) at `e522ad4` is superseded. It is not repeated or recounted here. Every figure below belongs to this campaign alone.
+- **Frozen expectations.** The runner refuses to start if any frozen file differs from its freeze commit.
+  - [Expected observations](expected.tsv), [windows](windows.tsv) and the [boundary contract](boundary.md) were frozen in `c19826c56bf0ff730bd8b0d8285e0ded3fcd3521` before the F1 correction.
+  - The [lifecycle contract](lifecycle.md) and [mutation catalogue](mutations.tsv) were frozen in `89c95609d4ae4522bf688f3790ffa1c8020f7939` before the F5 and F6 corrections.
+- **Superseded campaign.** The [Q3b campaign](../tool-r7-q3b/verification.md) at `e522ad4` is superseded. It is not repeated or recounted here.
+- **Replaced run.** This record's first campaign, measured at `d57e976` and published in `4e586f6`, was replaced in place. Its evidence stays in Git history and is not counted.
+- **Scope of figures.** Every figure below belongs to the amended campaign alone.
 
 ## Results
 
 ### Selected tests
 
-The [full log](evidence/commands.log.gz) contains two passes of **28 selected top-level tests**, with 160 passing test and subtest entries per pass. No test was skipped or failed.
+The [full log](evidence/commands.log.gz) contains two passes of **28 selected top-level tests**, with 162 passing test and subtest entries per pass. No test was skipped or failed.
 
 | Package | New tests | What they cover |
 | --- | --- | --- |
 | reservedwait | `TestQ3b1Admission`, `TestQ3b1Bounded` | Admission windows and refusal of lifecycle calls at the boundary |
-| cteststage | `TestQ3b1Settlement` | Handle cleanup versus settlement |
+| cteststage | `TestQ3b1Settlement` | Handle cleanup versus settlement, and the settlement guard before admission (F6) |
 | cteststage | `TestQ3b1Routing`, `TestQ3b1Drain` | Stream routing and the drain |
 | cteststage | `TestQ3b1ExpiryWitness` | The F1 witness |
 
@@ -35,6 +39,8 @@ The [full log](evidence/commands.log.gz) contains two passes of **28 selected to
 - **Byte-identical repeats.** [Repeated and relocated hashes](evidence/repeat.txt) match byte for byte. This covers the producer input map and the reader verdict.
 
 ### Parity with the superseded campaign
+
+The BUILD, R7, stream and snapshot records are also byte-identical to the replaced run's. The amendment changed no production source.
 
 | Record | Result |
 | --- | --- |
@@ -73,7 +79,78 @@ For every boundary row it checks:
 | R7-exhausted | Group member persists | One stop. Settlement and reap refused at the boundary. Handle released. Unresolved. |
 | R7-stalled | Observation after the stop arrives after the boundary | Settlement and reap refused. Handle released. Unresolved. |
 
-In `TestQ3b1Settlement`, each unresolved record keeps quarantine, refuses Make acknowledgement and refuses admission, with and without the run error. Released handles do not count as settlement there. The normal record releases.
+In `TestQ3b1Settlement`, each unresolved record keeps quarantine and refuses Make acknowledgement, with and without the run error. Released handles do not count as settlement there. The normal record releases.
+
+### Lifecycle reconciliation (F5)
+
+For every launched row, the reader reconciles four sources under the frozen [lifecycle contract](lifecycle.md):
+- the ordered trace;
+- the platform call log;
+- the stop, consumption and probe counts;
+- the boundary clocks.
+
+The reconciliation has these parts:
+- **Envelope and phase order.** The call log must have the right outer shape, and its phases must come in order.
+- **Step-by-step parse.** The calls must parse against the trace steps, with calls past the test kit's recording cap consumed invisibly.
+- **Waits.** The recorded waits must match the fixture exactly.
+- **Boundary refusal.** It must be monotonic.
+- **Pre-start boundary.** If the boundary preceded the lifecycle, no lifecycle call may appear.
+
+All 67 recorded rows pass. The frozen [catalogue](mutations.tsv) generated 794 call-log variants across both consumers:
+
+| Control | Applied | Result |
+| --- | ---: | --- |
+| `exit-after-launch` (`R7-acquire-expiry`) | 1 | Rejected: lifecycle after boundary |
+| `drop-cutoff-wait` (`R7-cutoff`) | 1 | Rejected: waits |
+| `wait-after-absence` (`R7-race`) | 1 | Rejected: call order |
+| `wait-before-absence` (`R7-race`) | 1 | Rejected: waits |
+| `late-call`, each lifecycle kind before release in the three boundary-failure rows | 15 | All rejected |
+| `pre-start-call`, each lifecycle kind after launch in `R7-acquire-expiry` | 5 | All rejected |
+| `drop-consuming-wait`, every consumed row | 47 | All rejected |
+| `probe-then-wait`, every row with an absence probe | 47 | All rejected |
+| `extra-wait`, every row with a wait | 51 | All rejected |
+| `delete-call`, every single call of every launched row | 625 | 604 rejected. 21 removed one of two adjacent identical polls and were accepted as indistinguishable histories, as the contract allows. |
+
+The 21 indistinguishable deletions are all repeated polls:
+- **Primary exit polls:** in `interrupted` for both consumers, and in `R7-cutoff`, `R7-delayed`, `R7-early-cancel`, `R7-race` and `R7-stalled`.
+- **Settlement membership polls:** in `R7-exhausted`, past the exit cap.
+
+Every rejection and its reason is listed in [verdicts](evidence/verdicts.json).
+
+### F5 witness
+
+[witness.py](witness.py) loads the reader of the replaced run from Git at `d57e976`. Both readers read the same frozen tables and the same recorded R7 observations.
+
+| Reader | Accepts the four named contradictions |
+| --- | --- |
+| `d57e976` | Yes, all four |
+| Measured | No, all four rejected |
+
+Both readers accept the unmodified rows. [Reader witness](evidence/reader-witness.json).
+
+### F6 witness and settlement guard
+
+`TestQ3b1Settlement` drives `liveOutcome` with a fixture that is admissible up to the settlement guard:
+- a real plan with a lock on its directory;
+- a successful Make outcome and exit zero;
+- a live context.
+
+The live claim is deliberately absent. The lock check after the guard therefore reports "missing live claim", which is the sentinel. Each case runs with the run error preserved and suppressed. No valid report, inventory, products, executable or admission policy is involved.
+
+| Case | Result |
+| --- | --- |
+| `normal`, settled | Reaches the sentinel |
+| `C05-persistent`, `C07-reuse`, `C07-timeout`: exit zero, unresolved | Return before the sentinel, with nonzero status and no oracle |
+| `R7-acquire-expiry`, `R7-exhausted`, `R7-stalled`: no exit | Return before the sentinel |
+
+[witness.py](witness.py) removes the guard (`|| !r.Execution.settled()`) in an overlay:
+
+| Test | Result with the guard removed |
+| --- | --- |
+| `d57e976` test | Still passes. The nil lock masked the guard. |
+| Measured test | Fails with "unsettled admission" |
+
+[Witness record](evidence/witness.json). End-to-end admission qualification remains a separate obligation.
 
 ### F1 witness
 
@@ -90,7 +167,7 @@ In `TestQ3b1Settlement`, each unresolved record keeps quarantine, refuses Make a
 
 ### Implementation omissions
 
-[omissions.py](omissions.py) removed 18 checks, each in a separate disposable overlay. In every case the intact selection passed and the mutant failed for its named reason. The harness rejects a skip, build failure, panic or unrelated diagnostic.
+[omissions.py](omissions.py) removed 19 checks, each in a separate disposable overlay. In every case the intact selection passed and the mutant failed for its named reason. The harness rejects a skip, build failure, panic or unrelated diagnostic.
 
 The ten checks carried over from Q3b are:
 - terminal binding;
@@ -106,7 +183,7 @@ The ten checks carried over from Q3b are:
 
 The enclosing-expiry check now targets `R7-cutoff`.
 
-The eight new checks are:
+The nine Q3b.1 checks are:
 
 | Check | What is removed |
 | --- | --- |
@@ -118,6 +195,7 @@ The eight new checks are:
 | Acknowledgement | Settlement in the acknowledgement decision |
 | Registration acknowledgement | The registration-only acknowledgement guard |
 | Routing | Routing of the full registration listing |
+| Settlement guard | The settlement guard before admission in `liveOutcome` (F6). Fails `TestQ3b1Settlement/C05-persistent` with "unsettled admission". |
 
 [Overlay hashes and logs](evidence/omissions.json).
 
@@ -203,9 +281,9 @@ Sampling, stop margins and maxima are the same as in Q3b:
 
 | Run | Seconds | Peak combined resident bytes | Peak scratch bytes |
 | --- | ---: | ---: | ---: |
-| Unit | 25.004 | 323,715,072 | 185,628,224 |
-| Full, including repeat, relocation, history, impact and reconciliation | 32.635 | 328,466,432 | 182,169,856 |
-| Omissions: 18 paired overlays and the F1 witness | 42.815 | 341,671,936 | 173,435,872 |
+| Unit | 24.755 | 324,452,352 | 182,924,000 |
+| Full, including repeat, relocation, history, impact, reconciliation and the F5 witness | 33.265 | 329,187,328 | 182,924,000 |
+| Omissions: 19 paired overlays and the F1 and F6 witnesses | 46.381 | 340,901,888 | 173,435,872 |
 
 ### Not run
 
@@ -216,28 +294,33 @@ Sampling, stop margins and maxima are the same as in Q3b:
 - application suites;
 - race and sanitizer campaigns;
 - tool-discovery tests;
-- whole package suites.
+- whole package suites;
+- end-to-end admission with a valid report, inventory, products, executable and admission policy.
 
 During development only, `go test -race -count=50` covered the routing, drain and stream tests in `cteststage`. That run is not part of this campaign's evidence.
 
 ## Development failures
 
-Q3b.1 development failed four times before the measured revision. These were terminal observations, recorded here. Their raw output was not saved to files, and none of these runs is counted above.
+Q3b.1 development failed four times before the replaced measurement. These were terminal observations, recorded here. Their raw output was not saved to files, and none of these runs is counted above.
 
 1. `go vet` rejected an existing `owner_test.go` call to `waitForOutcome` after its parameter was removed. The call was updated to the new signature without changing the assertion.
 2. The first `TestQ3b1Routing` expectation assumed that a nonzero listing is unsettled. The implementation, unchanged from Q3b, settles a completed nonzero listing and fails it only by status. The test now asserts that status.
 3. The first `inventory.py` keyed tests by name alone and took the "before" selection from the wrong revision. It was rewritten to key by package and name and to use the base selection.
 4. `reader.py` parity raised `KeyError` on rows that never launched. It now requires `Retiring` to be present exactly when a process exists.
 
+The amendment added no development failure. Before the measured revision, these trial runs passed in scratch directories:
+- the guard removal, which made the new test fail and the old test pass;
+- the reader over the published records;
+- the witnesses and omission overlays.
+
 ## Publication boundary
 
-The publication commit follows the measured revision and adds only the following:
+The publication commit follows the measured revision and changes only:
 - this directory's documents;
 - `evidence/`;
-- `SHA256SUMS`;
-- the [roadmap](../roadmap.md) entry.
+- `SHA256SUMS`.
 
 Before and after committing, these checks passed:
-- `git diff --name-only d57e976 HEAD` names no path under `tools/` or `.github/`, no verifier script and no frozen expectation file;
+- `git diff --name-only ee9d890 HEAD` names no path under `tools/` or `.github/`, no verifier script and no frozen expectation file;
 - `git diff 700b679 HEAD -- docs/research/tooling-architecture/tool-r7-q3b` is empty;
 - `shasum -a 256 -c SHA256SUMS` passes in both bundles.

@@ -25,15 +25,15 @@ The independent selector hashes the Git tree and compares the result with [the a
 - **BUILD digest:** `f0e3b08109125dc361218bbd06ce70da8bf20df61920e3d4e8eb419b10884031`;
 - **superseded Q3b digest:** `f38abef4a3a186b4ff3ba3091547c85fda7cb302fecd79ca130ef6e6110f1dc5`.
 
-The BUILD trace is byte-identical to Q3b's because BUILD supplies no enclosing boundary. Its source identity still changes, and a producer cannot reuse the superseded identity.
+The BUILD trace is byte-identical to Q3b's because BUILD supplies no enclosing boundary. Its source identity still changes, and a producer cannot reuse the superseded identity. The F5 and F6 amendment changed no BUILD input, so this digest equals the replaced run's.
 
 For both ARM64 targets, the offline dependency listing still selects 15 project files: one platform observer and no test support.
 
 ## R7
 
 The [guarded checkout](../../../../tools/internal/ctestsession/source.go) and application projection are unchanged in method.
-- **Application SHA-256:** `542a1df04a1d95b210662f0b4fdd1e3bae1cf2392f548a0410122819f46f720a`. The superseded value was `3aa41fcc…`.
-- **Projection contents:** it now includes the native workflow change and `cteststage/boundary_test.go`.
+- **Application SHA-256:** `2aedeb0d441e1ff7a87cc3ac2f0c1b19af1b964cd0f9db68de3903930fe489f9`. The superseded Q3b value was `3aa41fcc…`, and the replaced Q3b.1 run's was `542a1df0…`.
+- **Projection contents:** it now includes the native workflow change, `cteststage/boundary_test.go` and the amended `retirement_test.go`.
 
 Worker inputs keep the same membership on all four targets. The bytes of these inputs change:
 - `reservedwait/owner.go`;

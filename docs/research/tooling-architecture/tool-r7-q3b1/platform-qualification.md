@@ -8,9 +8,9 @@ The Q3b proposal froze `e522ad4`, which is superseded. If an allocation is appro
 
 | Item | Value |
 | --- | --- |
-| Revision | [`d57e97664733b7e38f62697f30a04ea5d1c4fb1f`](https://github.com/RecastIR/forge/commit/d57e97664733b7e38f62697f30a04ea5d1c4fb1f) |
-| Tree | `e1a8bf007e6bedec8b7bd4bcab3554f6e2e456e8` |
-| Tools subtree | `359f57f8e59a0511464d92b31fbb1ae7f492f1ba` |
+| Revision | [`ee9d89036ab510ec8feef4126ee03a48e2023c45`](https://github.com/RecastIR/forge/commit/ee9d89036ab510ec8feef4126ee03a48e2023c45) |
+| Tree | `41050eff2967d2501e2a7b92a266f37505d287bb` |
+| Tools subtree | `420390d74adf0fa96dd39063a5c7e6bd32883368` |
 | Expected input maps | [impact.json](evidence/impact.json) |
 
 A later revision needs a new review and an explicit binding, even if its tools bytes are identical.

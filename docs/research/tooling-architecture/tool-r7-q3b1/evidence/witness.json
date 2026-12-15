@@ -8,7 +8,7 @@
     "tools/internal/reservedwait/owner.go": "30346aa4ebd64d81f037e867c541df895d3c52b8c8ffa0870085359302acf219",
     "tools/internal/reservedwait/owner_test.go": null
   },
-  "revision": "d57e97664733b7e38f62697f30a04ea5d1c4fb1f",
+  "revision": "ee9d89036ab510ec8feef4126ee03a48e2023c45",
   "runs": {
     "corrected": {
       "command": [
@@ -25,7 +25,7 @@
         "./internal/cteststage"
       ],
       "exit": 0,
-      "log": "=== RUN   TestQ3b1ExpiryWitness\n--- PASS: TestQ3b1ExpiryWitness (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.209s\n"
+      "log": "=== RUN   TestQ3b1ExpiryWitness\n--- PASS: TestQ3b1ExpiryWitness (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.216s\n"
     },
     "original": {
       "command": [
@@ -43,8 +43,53 @@
         "./internal/cteststage"
       ],
       "exit": 1,
-      "log": "=== RUN   TestQ3b1ExpiryWitness\n    script.go:78: enclosing boundary ignored\n--- FAIL: TestQ3b1ExpiryWitness (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.213s\nFAIL\n"
+      "log": "=== RUN   TestQ3b1ExpiryWitness\n    script.go:78: enclosing boundary ignored\n--- FAIL: TestQ3b1ExpiryWitness (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.210s\nFAIL\n"
     }
+  },
+  "settlement": {
+    "live_sha256": "d10af1bc772a897c20a56259c0b9126672cf8f931a47f2f64c7ded9d7ef9c02e",
+    "mutant_sha256": "529d1d54ccae7e7ad0fc5b877dd802d25ef405fa70e806c661b556736577e46b",
+    "prior": "d57e97664733b7e38f62697f30a04ea5d1c4fb1f",
+    "prior_test_sha256": "ba7ab0f3e29c2702140b15d4d5a6e6ffbdc70e283b1683447d7f3915380a6fc8",
+    "runs": {
+      "current test": {
+        "command": [
+          "go",
+          "test",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^C05-persistent$",
+          "-overlay=$OUT/settlement/current.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/C05-persistent\n    retirement_test.go:136: unsettled admission {dev 5 5 <nil> <nil> <nil>} settle: context deadline exceeded\n        context deadline exceeded\n        context deadline exceeded\n--- FAIL: TestQ3b1Settlement (0.00s)\n    --- FAIL: TestQ3b1Settlement/C05-persistent (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.213s\nFAIL\n"
+      },
+      "prior test": {
+        "command": [
+          "go",
+          "test",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^C05-persistent$",
+          "-overlay=$OUT/settlement/prior.json",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/C05-persistent\n--- PASS: TestQ3b1Settlement (0.00s)\n    --- PASS: TestQ3b1Settlement/C05-persistent (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.221s\n"
+      }
+    },
+    "test_sha256": "c7ab18843863a172d24babaa98d0100f4683ed6fef0e22d630e4675006155d25"
   },
   "testkit_sha256": "05fb07cad2512c1a13b96c33a7d075aef667588785ae16e3506a629fda8ffe41",
   "witness": "tools/internal/cteststage/boundary_test.go",

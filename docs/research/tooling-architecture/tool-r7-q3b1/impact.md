@@ -1,10 +1,11 @@
 # Q3b.1 source and contract impact
 
-This compares base `482f269d84f4a676a0ca1b2a531c671f6e13fdec` with the [measured revision](https://github.com/RecastIR/forge/commit/d57e97664733b7e38f62697f30a04ea5d1c4fb1f).
+This compares base `482f269d84f4a676a0ca1b2a531c671f6e13fdec` with the [measured revision](https://github.com/RecastIR/forge/commit/ee9d89036ab510ec8feef4126ee03a48e2023c45).
 
 - **Evidence:** [full map hashes, path changes, old and new file hashes, forms and inherited failures](evidence/impact.json).
 - **Method:** [provenance](provenance.md).
 - **Superseded comparison:** [Q3b impact](../tool-r7-q3b/impact.md). Each prospective identity is paired with its superseded value under `superseded_prospective`.
+- **Amendment:** the F6 test change edits `cteststage/retirement_test.go`. Relative to the replaced run at `d57e976`, the selection counts below are unchanged. The reviewed, application, guard, ordinary applicability and prospective common hashes change again, as do all 29 prospective identities. The BUILD, worker, runner, launcher and bootstrap hashes do not.
 
 ## Selections
 
