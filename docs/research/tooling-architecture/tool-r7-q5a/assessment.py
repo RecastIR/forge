@@ -41,7 +41,7 @@ class Assessment:
         try:
             with bundle(path) as root:
                 journal, sizes = verifier.read(root, snapshot)
-            decisions = owners.validate(self.work, self.folder, snapshot, verifier.watchdogs)
+            decisions = owners.validate(self.work, self.folder, snapshot, verifier.watchdogs, verifier.lock_order)
         except Rejected as error:
             return verdict(profile, discrepancies=[error.record])
         except Discrepancies as error:

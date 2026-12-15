@@ -2,6 +2,7 @@
 from collections import Counter
 from io import BytesIO
 import json
+from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from mutations import Mutation, audit_seals
@@ -77,6 +78,10 @@ def record_example(output, case, original, mutant, wire, verdict):
         targets.append(mutant.ctest)
     record = dict(id=case["id"], intact=collect(original, targets), changed=collect(wire, targets),
                   first=verdict["discrepancies"][0])
+    if mutant.key in ("artifact-binding", "lock-clock"):
+        document = ET.fromstring(mutant.files[mutant.reports[mutant.target]])
+        record["markers"] = {case.get("name"): case.findtext("system-out").splitlines()[-1]
+                             for case in document if case.get("name").startswith("guest_process")}
     if mutant.key == "watchdog-clean":
         record["xml"] = mutant.files[mutant.reports[mutant.ctest]].decode()
         record["disposition"] = verdict
@@ -102,7 +107,7 @@ def challenge(assessment, case, intact, expected, path, original, output):
     if mutant.key in {"wrong-trap", "pipe-reader", "merged-route", "timeout-late", "watchdog-clean",
                       "duplicate-replaces", "identical-bytes", "invalid-command-hash",
                       "zero-execution", "duplicate-case", "managed-product", "reference-observation",
-                      "missing-trace", "missing-observed-ir"}:
+                      "missing-trace", "missing-observed-ir", "lock-overlap", "lock-clock", "artifact-binding"}:
         record_example(output, case, original, mutant, wire, verdict)
     if mutant.key == "wrong-interpreter":
         # A separate, intentionally invalid submission for the command-line

@@ -18,8 +18,17 @@ def interleave(rows):
     pending = {}
     children = defaultdict(list)
     ready = deque()
+    completed = {r["identity"]["lane"]: rid for rid, r in rows.items() if r["identity"]["kind"] == "complete"}
+    last = {}
     for rid, row in rows.items():
-        edges = row["request"]["after"]
+        edges = row["request"]["after"].copy()
+        key = row["identity"]
+        if key["kind"] == "driver":
+            for lock in row["request"]["inputs"]["properties"].get("RESOURCE_LOCK", []):
+                slot = key["lane"].split("/")[0], lock
+                if slot in last:
+                    edges.append(last[slot])
+                last[slot] = completed[key["lane"]]
         pending[rid] = len(edges)
         for edge in edges:
             children[edge].append(rid)

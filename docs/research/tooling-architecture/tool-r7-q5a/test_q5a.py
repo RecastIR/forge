@@ -1,4 +1,4 @@
-"""Focused offline tests. The full 97-control campaign is separate."""
+"""Focused offline tests. The full 100-control campaign is separate."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
@@ -88,6 +88,27 @@ class Cases(unittest.TestCase):
         self.assertNotEqual(a["observations"], b["observations"])
         for key in ("expectation", "outcomes", "owners", "file_sizes", "semantic", "completeness"):
             self.assertEqual(a[key], b[key])
+
+    def test_both_lock_orders(self):
+        from obligations import Work
+        from reader import exclusion, order
+        import registration
+        from synthetic import interleave
+
+        graph = Work("parent", dict(roles=self.work.sources), self.work.argv_digest)
+        for preset in ("dev", "sanitize", "release"):
+            selected = registration.start(graph, self.folder, preset)
+            registration.close(graph, preset, selected)
+        primary = list(interleave(graph.rows))
+        first, second = "dev/guest_process", "dev/guest_process_managed"
+        swap = {first: second, second: first}
+        reverse = [swap.get(lane, lane)+"#"+suffix for lane, suffix in (rid.split("#") for rid in primary)]
+        for sequence, suites in ((primary, [first, second]), (reverse, [second, first])):
+            order(graph, sequence)
+            locks = exclusion(graph, sequence)
+            self.assertEqual(locks["dev"]["guest_process"], [name.split("/")[1] for name in suites])
+            self.assertEqual(locks["sanitize"]["guest_process"], ["guest_process", "guest_process_managed"])
+            self.assertEqual(locks["release"]["guest_process"], ["guest_process"])
 
     def test_repeat(self):
         a, verdict = self.intact()

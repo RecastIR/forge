@@ -29,6 +29,7 @@ PROCESS = "63cfe2f17927601176bbf9902e69d3f801c0d762"
 PROCESS_FILES = ("managed_cases.py", "managed_fields.py", "process_detail.py", "retirement_cases.py",
                  "retirement_samples.py", "process-detail.json", "process-sources.json", "retirement-inputs.json",
                  "process-detail.md")
+DELIVERY = "9a35f66614aed5c5a22c6d1dc175e06b157edbca"
 DIRECTORY = TOOL + "tool-r7-q5a"
 ALL = (*schedule.PROFILES, "history")
 
@@ -40,12 +41,14 @@ def pin():
     check(git("rev-parse", SUPPLEMENT+"^").decode().strip() == FREEZE, "supplement ancestry")
     check(git("merge-base", SUPPLEMENT, LIFT).decode().strip() == SUPPLEMENT, "lift ancestry")
     check(git("merge-base", LIFT, PROCESS).decode().strip() == LIFT, "process ancestry")
-    check(git("merge-base", PROCESS, revision).decode().strip() == PROCESS, "reader ancestry")
+    check(git("merge-base", PROCESS, DELIVERY).decode().strip() == PROCESS, "delivery ancestry")
+    check(git("merge-base", DELIVERY, revision).decode().strip() == DELIVERY, "reader ancestry")
     for pin, count in ((FREEZE, 30), (SUPPLEMENT, 35)):
         files = git("ls-tree", "-r", "--name-only", pin, "--", DIRECTORY).decode().splitlines()
         check(len(files) == count and not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *files),
               "expectation freeze changed")
-    for pin, required in ((LIFT, LIFT_FILES), (PROCESS, PROCESS_FILES)):
+    for pin, required in ((LIFT, LIFT_FILES), (PROCESS, PROCESS_FILES),
+                          (DELIVERY, ("delivery.json", "delivery.md"))):
         extra = git("diff", "--no-ext-diff", "--name-only", pin+"^", pin).decode().splitlines()
         check(sorted(extra) == sorted(DIRECTORY+"/"+name for name in required) and
               not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *extra), "changed freeze "+pin)
@@ -58,6 +61,7 @@ def pin():
         check(not path.is_symlink() and path.read_bytes() == git("show", revision+":"+DIRECTORY+"/"+name), name)
     tree = git("rev-parse", revision+"^{tree}").decode().strip()
     return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT, lift_detail=LIFT,
+                delivery=DELIVERY, delivery_digest=sha((HERE/"delivery.json").read_bytes()),
                 process_detail=PROCESS, process_digest=sha((HERE/"process-detail.json").read_bytes()),
                 lift_digest=sha((HERE/"lift-detail.json").read_bytes()),
                 freeze_digest=sha((HERE/"freeze.json").read_bytes()),
@@ -84,6 +88,26 @@ def prepare(guard):
     return binding, folder, catalogue
 
 
+def expected_work(folder, catalogue, profile):
+    work = process_detail.frozen(folder, catalogue, profile)
+    if profile == "witness":
+        return work
+    locks = {}
+    cells = Counter()
+    roles = {"differential": "ordinary", "managed": "managed", "cpu3a": "pilot"}
+    for row in work.rows.values():
+        key = row["identity"]
+        if key["kind"] == "driver":
+            preset, suite = key["lane"].split("/")
+            for lock in row["request"]["inputs"]["properties"].get("RESOURCE_LOCK", []):
+                locks.setdefault(preset, {}).setdefault(lock, []).append(suite)
+        if key["kind"] == "qualification-cell" and row["expect"]["effects"]["status"] == "passed":
+            cells[roles[key["label"].split("/")[0]]] += 1
+    checks = json.loads((HERE/"delivery.json").read_bytes())["checks"]
+    check(encode(dict(cells, locks=locks)) == encode(checks), "delivery commitments")
+    return work
+
+
 def controls():
     rows = json.loads((HERE/"negative-controls.json").read_bytes())["controls"]
     supplement = json.loads((HERE/"supplement.json").read_bytes())
@@ -95,7 +119,10 @@ def controls():
     process = json.loads((HERE/"process-detail.json").read_bytes())
     check(process["lift"] == LIFT and process["version"] == 2, "process binding")
     rows.extend(process["controls"])
-    check(len({row["id"] for row in rows}) == len(rows) == 97, "case names")
+    delivery = json.loads((HERE/"delivery.json").read_bytes())
+    check(delivery["process"] == PROCESS and delivery["version"] == 1, "delivery binding")
+    rows.extend(delivery["controls"])
+    check(len({row["id"] for row in rows}) == len(rows) == 100, "case names")
     return rows
 
 
@@ -151,7 +178,7 @@ def recheck(guard, folder, catalogue, supplied):
     cases = [c for c in controls() if c["id"].startswith("C12.")]
     check({c["profile"] for c in cases} == {"parent", "witness"}, "C12 profiles")
     for profile in ("witness", "parent"):
-        work = process_detail.frozen(folder, catalogue, profile)
+        work = expected_work(folder, catalogue, profile)
         reader = Assessment(work, folder, guard)
         path = guard.root / ("copy-"+profile)
 
@@ -196,7 +223,7 @@ def reconcile(mode, guard, binding, folder, catalogue, supplied=None, profile=No
     for name in schedule.PROFILES:
         if profile and profile != name and not (profile == "history" and name == "parent"):
             continue
-        work = process_detail.frozen(folder, catalogue, name)
+        work = expected_work(folder, catalogue, name)
         members = [name, "history"] if name == "parent" else [name]
         for member in members:
             if profile and profile != member:

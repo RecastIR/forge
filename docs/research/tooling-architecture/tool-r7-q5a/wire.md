@@ -62,6 +62,13 @@ environment, input dependencies, deadline, reference, lane position and
 parent slice. Logical operations have no physical request. This is how
 a reference refusal can forbid launch and still require a terminal.
 
+[Delivery checks](delivery.md) use the committed CTest properties as
+the source of lock membership. In the execution section, the interval
+from `driver` through `complete` excludes a second user of the same
+lock in that preset. Either order is valid. The process intervals in
+JUnit must use the same order. Cross-preset and unlocked drivers
+remain independent.
+
 A terminal binds acquisition events, primary outcome and status, routed
 streams, effects, retirement and publication. Each present stream has
 exact hex bytes, length, digest and EOF. An absent stream is null.
@@ -83,7 +90,10 @@ The service and saved-dispatch readers consume the physical XML.
 Coverage receives the submitted result and separate coverage fields,
 reopened products and streams, reference observations and retirement
 receipts. Recheck the five report roles using the pinned associations
-and original evaluation rules.
+and original evaluation rules. [The gate checks](gate_checks.py)
+join ordinary and managed inputs to their respective replays, identify
+pilot cells as evaluator inputs only and rehash every retained package
+against its owner list.
 
 The [process adapter](process_checks.py) reopens both owner publications.
 Require 36 ordinary records and their manifest marker in JUnit. Its

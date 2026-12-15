@@ -3,6 +3,7 @@ from collections import Counter
 import json
 
 import claims
+import gate_checks
 import junit
 import lift_checks
 from origins import imports, sha
@@ -103,12 +104,13 @@ def independent(work, root, snapshot):
     return checks
 
 
-def gate(work, root, snapshot):
+def gate(work, root, snapshot, verified):
     gate = snapshot / "gate"
     spec = work.tallies["claims"]
     pilot = spec["independent"]
     names = spec["ordinary"] + spec["managed"]
     inputs = read(gate / "inputs.json")
+    cells = gate_checks.bindings(snapshot, inputs, verified)
     rows = claims.evaluate(root, inputs, names)
     failed = claims.evaluate(root, inputs, [], control=True)
     paired = {k: sha((snapshot / "differential" / k / "suite.json").read_bytes()) for k in pairings.NATIVE}
@@ -119,7 +121,7 @@ def gate(work, root, snapshot):
     for name, report in zip(claims.REPORTS, expected, strict=True):
         equal(report, read(gate / name), "gate.report", name)
     return dict(selections=names, reports=list(claims.REPORTS), exits=[r["exit"] for r in expected],
-                control=claims.CONTROL, independent="passed", source="simulated")
+                control=claims.CONTROL, independent="passed", source="simulated", cells=cells)
 
 
 def generated_file(snapshot, row):
@@ -184,17 +186,18 @@ def companions(work, folder, snapshot):
                 imports=dict(imports_checked), reference="controlled arithmetic, no Unicorn execution")
 
 
-def validate(work, folder, snapshot, watchdogs):
-    decisions = {}
+def validate(work, folder, snapshot, watchdogs, lock_order):
+    decisions = dict(locks=lock_order)
     try:
-        decisions["junit"] = junit.validate(work, folder, snapshot, watchdogs)
+        decisions["junit"] = junit.validate(work, folder, snapshot, watchdogs, lock_order)
         decisions["differential"] = differential(work, folder, snapshot)
         if work.name != "witness":
             decisions["companions"] = companions(work, folder, snapshot)
             decisions["process"] = process_checks.validate(work, folder, snapshot)
             decisions["lift"] = lift_checks.validate(work, folder, snapshot)
             decisions["independent"] = independent(work, folder / "parent", snapshot)
-            decisions["gate"] = gate(work, folder / "parent", snapshot)
+            decisions["packages"] = gate_checks.packages(work, snapshot)
+            decisions["gate"] = gate(work, folder / "parent", snapshot, decisions)
     except (ValueError, KeyError, IndexError, TypeError) as error:
         raise Rejected("owner.refused", work.name) from error
     return decisions

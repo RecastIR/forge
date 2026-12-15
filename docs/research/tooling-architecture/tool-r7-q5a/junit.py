@@ -76,11 +76,11 @@ def inventory_stream(owner, case, rid, group, receipt=None, records=()):
     equal("\n".join(lines)+"\n", case.findtext("system-out"), "junit.inventory", rid)
 
 
-def process_case(owner, case, rid, lane, rows, snapshot, receipts):
+def process_case(owner, case, rid, lane, rows, snapshot, receipts, order):
     preset, name = lane.split("/")
     group = owner.GROUPS[name]
     marker = receipts[group]
-    start = 1 if group == "process" else 2_000_000_001
+    start = 1 + order.index(name)*2_000_000_000
     equal([start, start+10**9], [marker["start_ns"], marker["end_ns"]], "process.clock", rid)
     root = snapshot / lane
     equal(owner.inventory()[group], json.loads((root/"methods.json").read_bytes()), "process.methods", rid)
@@ -102,7 +102,7 @@ def process_case(owner, case, rid, lane, rows, snapshot, receipts):
     inventory_stream(owner, case, rid, group, marker, records)
 
 
-def validate(work, folder, snapshot, watchdogs):
+def validate(work, folder, snapshot, watchdogs, lock_order):
     lanes = defaultdict(list)
     selected = {}
     for row in work.rows.values():
@@ -140,7 +140,8 @@ def validate(work, folder, snapshot, watchdogs):
                     name = case.attrib["name"]
                     lane = preset + "/" + name
                     if name in native.process.GROUPS:
-                        process_case(native.process, case, rid, lane, lanes[lane], snapshot, receipts)
+                        process_case(native.process, case, rid, lane, lanes[lane], snapshot, receipts,
+                                     lock_order[preset]["guest_process"])
                     elif name in lift.GROUPS:
                         lift.validate_output(name, case.findtext("system-out"))
                         inventory_stream(lift, case, rid, name)

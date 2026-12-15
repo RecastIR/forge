@@ -41,7 +41,7 @@ class Mutation(Submission):
         elif key == "duplicate-replaces":
             self.ids[self.ids.index(self.other)] = rid
             self.changed = True
-        elif key in ("orphan", "reorder"):
+        elif key in ("orphan", "reorder", "lock-overlap"):
             # Leave the plan intact. Submit a bad order of actual terminals.
             ids = self.orders["execution"] = self.ids.copy()
             ids.remove(rid)
@@ -59,6 +59,8 @@ class Mutation(Submission):
                            run="another-run", producer="macos-sanitize", attempt=True if key == "bool-attempt" else 2)
                 self.context["lanes"][rid][field] = new[field]
             self.changed = True
+        elif key in ("lock-clock", "artifact-binding"):
+            self.process_publication()
         elif key == "watchdog-clean":
             self.outcome = "failed"
             preset, name = self.row["identity"]["lane"].split("/")
@@ -86,6 +88,29 @@ class Mutation(Submission):
         elif key == "unexpected-file":
             self.files[rid] = b"unexpected"
             self.changed = True
+
+    def process_publication(self):
+        path = self.reports[self.target]
+        root = ET.fromstring(self.files[path])
+        prefix = "process record "
+        for case in root:
+            suite = case.get("name")
+            if suite not in ("guest_process", "guest_process_managed"):
+                continue
+            output = case.find("system-out")
+            lines = output.text.splitlines()
+            terminal = json.loads(lines[-1].removeprefix(prefix))
+            item = terminal[-1]
+            if self.key == "lock-clock":
+                start = 2_000_000_001 if suite == "guest_process" else 1
+                item.update(start_ns=start, end_ns=start+10**9)
+            elif suite == "guest_process_managed":
+                item["artifact"] = sha(self.files["dev/guest_process_managed/methods.json"])
+            lines[-1] = prefix + encode(terminal).decode()
+            output.text = "\n".join(lines)+"\n"
+        altered = ET.tostring(root, encoding="utf-8")+b"\n"
+        self.changed = altered != self.files[path]
+        self.files[path] = altered
 
     def swap(self):
         a, b = [self.work.rows[rid]["artifacts"][0]["path"] for rid in (self.target, self.other)]

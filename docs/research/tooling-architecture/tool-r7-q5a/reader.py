@@ -157,6 +157,30 @@ def order(work, ids):
         seen.add(rid)
 
 
+def exclusion(work, ids):
+    """A lock is local to one CTest. Permit either order, never an overlap."""
+    held, schedule = {}, {}
+    for rid in ids:
+        row = work.rows[rid]
+        key = row["identity"]
+        if key["kind"] not in ("driver", "complete"):
+            continue
+        lane = key["lane"]
+        preset, suite = lane.split("/")
+        if key["kind"] == "driver":
+            for lock in row["request"]["inputs"]["properties"].get("RESOURCE_LOCK", []):
+                slot = preset, lock
+                require(slot not in held, "order.lock", rid, "free", held.get(slot))
+                held[slot] = lane
+                schedule.setdefault(preset, {}).setdefault(lock, []).append(suite)
+        else:
+            for slot, owner in list(held.items()):
+                if owner == lane:
+                    del held[slot]
+    require(not held, "order.unfinished", work.name)
+    return schedule
+
+
 def inventory(work, archive, section, validate):
     """Membership dominates all secondary differences caused by a joint omission."""
     fingerprints = {}
@@ -279,6 +303,7 @@ class Verifier:
         context(self.work, journal.one("context"))
         self.plan_hashes = inventory(self.work, journal, "plan", self.plan)
         self.evidence_hashes = inventory(self.work, journal, "execution", self.execution)
+        self.lock_order = exclusion(self.work, self.evidence_hashes)
         self.declared = {}
         inventory(self.work, journal, "manifest", self.manifest)
         counts = Counter(row["identity"]["kind"] for row in self.work.rows.values())
