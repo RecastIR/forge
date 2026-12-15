@@ -1,0 +1,369 @@
+"""Test-only single-property changes, with new producer-side seals."""
+from copy import deepcopy
+from io import BytesIO
+import json
+import os
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+from origins import check, encode, sha
+from synthetic import Submission, stream
+
+
+DROP = {"joint-omission", "missing-byte-trap", "missing-fixture", "skip-reference-only",
+        "missing-setup", "missing-teardown", "missing-harness"}
+LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result"}
+CONTEXT = {"wrong-revision", "wrong-tree", "wrong-run", "wrong-attempt", "wrong-producer",
+           "bool-attempt", "unsupported-generation"}
+ENTRY = {"duplicate-owner", "wrong-size", "path-traversal", "repeated-path", "malformed-sha"}
+
+
+class Mutation(Submission):
+    def __init__(self, work, folder, case):
+        self.key = key = case["id"].split(".")[1]
+        self.target = rid = case["occurrence"]
+        self.other = case.get("other")
+        super().__init__(work, folder, omit=rid if key in DROP or key == "partial-green-xml" else None)
+        self.row = work.rows.get(rid)
+        self.changed = False
+        self.deletions = set()
+        self.context = deepcopy(self.context)
+        if key in DROP:
+            self.changed = True
+            self.ids.remove(rid)
+            self.deletions.update(a["path"] for a in self.row["artifacts"])
+            self.deletions.update(self.views.get(rid, {}))
+            self.relink = self.links()
+        elif key == "partial-green-xml":
+            self.changed = True
+        elif key == "duplicate-replaces":
+            self.ids[self.ids.index(self.other)] = rid
+            self.changed = True
+        elif key in ("orphan", "reorder"):
+            # Leave the plan intact. Submit a bad order of actual terminals.
+            ids = self.orders["execution"] = self.ids.copy()
+            ids.remove(rid)
+            ids.insert(ids.index(self.other), rid)
+            self.changed = True
+        elif key == "manifest-omission":
+            self.orders["manifest"] = [item for item in self.ids if item != rid]
+            self.changed = True
+        elif key in CONTEXT:
+            if key == "unsupported-generation":
+                self.context["version"] += 1
+            else:
+                field = key.split("-")[1]
+                new = dict(revision=work.sources["main"]["revision"], tree=work.sources["main"]["tree"],
+                           run="another-run", producer="macos-sanitize", attempt=True if key == "bool-attempt" else 2)
+                self.context["lanes"][rid][field] = new[field]
+            self.changed = True
+        elif key == "watchdog-clean":
+            self.outcome = "failed"
+            preset, name = self.row["identity"]["lane"].split("/")
+            self.ctest = work.last[preset+"/ctest"]
+            junit = self.reports[self.ctest]
+            root = ET.fromstring(self.files[junit])
+            timed_out, = [case for case in root if case.get("name") == name]
+            timed_out.set("time", str(self.row["request"]["deadline_s"]))
+            ET.SubElement(timed_out, "failure", message="Timeout")
+            root.set("failures", "1")
+            self.files[junit] = ET.tostring(root, encoding="utf-8") + b"\n"
+        elif key in LOST:
+            index = -1 if key == "missing-closed-loop" else 0
+            path = self.row["artifacts"][index]["path"]
+            self.deletions.add(path)
+            self.changed = True
+        elif key == "reference-order":
+            path = self.row["artifacts"][0]["path"]
+            lines = self.files[path].splitlines(keepends=True)
+            lines[0], lines[1] = lines[1], lines[0]
+            self.files[path] = b"".join(lines)
+            self.changed = self.files[path] != work.artifacts[path]
+        elif key == "swapped-products":
+            self.swap()
+        elif key == "unexpected-file":
+            self.files[rid] = b"unexpected"
+            self.changed = True
+
+    def swap(self):
+        a, b = [self.work.rows[rid]["artifacts"][0]["path"] for rid in (self.target, self.other)]
+        check("/baseline/native/bin/" in a and "/o2/native/bin/" in b and self.files[a] != self.files[b], "swap")
+        self.files[a], self.files[b] = self.files[b], self.files[a]
+        # Post-execution storage substitution. Keep the acquisition facts.
+        path = a.split("/baseline/")[0] + "/result.json"
+        record = json.loads(self.files[path])
+        for variant, product in (("baseline", a), ("o2", b)):
+            record["variants"][variant]["native_product_sha256"] = sha(self.files[product])
+        self.files[path] = encode(record)+b"\n"
+        self.changed = True
+
+    def links(self):
+        """Recompute all command indices and parent slices around an omitted observation."""
+        edits = {}
+        target = self.target
+        lane = self.row["identity"]["lane"]
+        for rid, row in self.work.rows.items():
+            request = row["request"]
+            before = request["after"]
+            changes = {}
+            if target in before:
+                changes["after"] = list(dict.fromkeys(
+                    predecessor for step in before for predecessor in
+                    (self.row["request"]["after"] if step == target else [step])))
+            if row["identity"]["lane"] == lane and "argv" in request and "argv" in self.row["request"]:
+                if request["command_index"] > self.row["request"]["command_index"]:
+                    changes["command_index"] = request["command_index"]-1
+                if row["identity"]["parent"] == self.row["identity"]["parent"] and rid != target:
+                    group = [i for i in self.work.groups[lane, row["identity"]["parent"]] if i != target]
+                    changes.update(parent_position=group.index(rid), parent_count=len(group), parent_slice=sha(encode(group)))
+            if changes:
+                edits[rid] = changes
+        return edits
+
+    def record(self, section, rid):
+        original = super().record(section, rid)
+        if self.key in DROP and rid in self.relink and section != "manifest":
+            if section == "plan":
+                original["request"] = dict(original["request"], **self.relink[rid])
+            elif original["actual"]:
+                original["actual"] = [dict(original["actual"][0], **self.relink[rid])]
+        if self.key == "watchdog-clean" and rid == self.ctest and section == "execution":
+            original["terminals"][0]["effects"] = dict(exit=8, skipped=[], watchdogs=[self.row["identity"]["label"]])
+        if rid != self.target:
+            return original
+        row = deepcopy(original)
+        key = self.key
+        if section == "manifest":
+            if key in ENTRY:
+                self.descriptor(row["files"][0])
+            elif key in LOST:
+                row["files"] = [entry for entry in row["files"] if entry["path"] not in self.deletions]
+        elif section == "plan":
+            if key in ("duplicate-ordinal", "wrong-parent", "wrong-variant"):
+                identity = row["identity"]
+                if key == "duplicate-ordinal":
+                    identity["ordinal"] = self.work.rows[self.other]["identity"]["ordinal"]
+                elif key == "wrong-parent":
+                    identity["parent"] = self.other
+                else:
+                    identity["variant"] = "baseline.o2.ll"
+            elif key == "wrong-branch":
+                row["request"]["branch"] = "reference-accepted"
+            elif key == "wrong-registration":
+                row["request"]["inputs"]["name"] = "unregistered"
+            elif key == "invalid-command-hash":
+                row["request"]["argv_sha256"] = "z"*64
+        else:
+            self.execution(row)
+        self.changed |= encode(row) != encode(original)
+        return row
+
+    def descriptor(self, entry):
+        key = self.key
+        if key == "malformed-sha":
+            entry["sha256"] = "f"*63
+        if key == "wrong-size":
+            entry["size"] += 1
+        if key == "path-traversal":
+            entry["path"] = "../"+entry["path"]
+        if key == "repeated-path":
+            entry["path"] = entry["path"].replace("/", "//", 1)
+        if key == "duplicate-owner":
+            entry["path"] = "dev/products/pe-images"
+
+    def execution(self, row):
+        key = self.key
+        term = row["terminals"][0]
+        if key == "missing-terminal":
+            row["terminals"] = []
+        elif key == "second-terminal":
+            row["terminals"] *= 2
+        elif key == "unexpected-command":
+            row["actual"] *= 2
+        elif key == "acquired-refusal":
+            term["acquisition"] = ["planned", "constructing", "acquired"]
+        elif key == "foreign-execution":
+            row["producer"] = self.producers["dev/native_console"]
+        elif key in {"wrong-trap", "pipe-reader", "pipe-prefix", "merged-route", "merged-stderr",
+                     "timeout-exit", "timeout-late", "watchdog-clean", "wrong-fault", "unexpected-output",
+                     "missing-eof", "unknown-absence", "conflicting-cleanup", "forbidden-publication",
+                     "skipped", "truncated-tail", "gate-exit", "import-preservation"}:
+            self.terminal(term)
+        elif row["actual"]:
+            self.command(row["actual"][0])
+
+    def command(self, request):
+        key = self.key
+        if key in ("wrong-interpreter", "wrong-command"):
+            if key == "wrong-interpreter":
+                request["argv"][0] = "/bin/python3.11"
+            else:
+                request["argv"].append("-different")
+            request["argv_sha256"] = self.work.argv_digest(request["argv"])
+        if key == "invalid-command-hash":
+            request["argv_sha256"] = "z"*64
+        if key == "wrong-fixture":
+            request["inputs"]["fixture"] = ["dev/fixtures#0"]
+        if key == "reference-swap":
+            check(request["reference"] == "parent:tests/integration/unicorn_reference.py", "wrong reference target")
+            request["reference"] = "parent:tests/integration/test_native.py"
+        if key == "wrong-reference":
+            request["reference"] = "parent:tests/integration/test_executable.py"
+        if key in ("wrong-executable", "identical-bytes"):
+            inputs = request["inputs"]
+            left, right = [self.work.rows[k]["artifacts"][0] for k in (inputs["executable"], self.other)]
+            check((left["sha256"] == right["sha256"]) == (key == "identical-bytes"), key)
+            inputs["executable"] = self.other
+        if key == "wrong-cwd":
+            request["cwd"] += "/sibling"
+        if key == "wrong-environment":
+            request["env"] = []
+        if key in ("missing-consumption", "configuration-splice"):
+            request["inputs"]["consumes"]["configuration"] = self.other
+        if key == "bad-slice":
+            request["parent_slice"] = sha(encode([self.target]))
+
+    def terminal(self, term):
+        key = self.key
+        primary, data, retired = term["primary"], term["streams"], term["retirement"]
+        if key == "wrong-trap":
+            primary["status"] = retired["exit"] = -6
+        elif key == "import-preservation":
+            check(term["effects"]["preserved"] == "previous module", "wrong preservation target")
+            term["effects"]["preserved"] = "changed"
+        elif key == "pipe-reader":
+            term["effects"]["reader_closed"] = False
+        elif key in ("pipe-prefix", "truncated-tail"):
+            role = "stdout" if key == "pipe-prefix" else "stderr"
+            data[role] = stream(data[role]["hex"][:-2])
+        elif key == "merged-route":
+            data["routing"] = "separate"
+        elif key == "merged-stderr":
+            data["stderr"] = stream("")
+        elif key == "timeout-exit":
+            primary.update(outcome="exit", status=0)
+            retired.update(exit=0, primary_ns=1, cleanup_ns=13, events=retired["events"][2:])
+        elif key == "timeout-late":
+            retired["cleanup_ns"] = retired["primary_ns"] + 10**9
+        elif key == "watchdog-clean":
+            primary.update(outcome="watchdog", status=None)
+            cutoff = self.row["request"]["deadline_s"] * 10**9
+            retired.update(exit=-9, primary_ns=cutoff, cleanup_ns=cutoff+12, events=["stop", "kill"]+retired["events"])
+        elif key == "wrong-fault":
+            data["stderr"] = stream(b"forge: guest memory fault\n".hex())
+        elif key == "unexpected-output":
+            data["stdout"] = stream("00")
+        elif key == "missing-eof":
+            data["stdout"]["eof"] = False
+        elif key == "unknown-absence":
+            retired["absence"] = None
+        elif key == "conflicting-cleanup":
+            retired["exit"] = 0
+        elif key == "forbidden-publication":
+            term["effects"]["published"] = True
+        elif key == "skipped":
+            primary.update(outcome="skipped", status=None)
+        elif key == "gate-exit":
+            term["effects"]["exit"] = 0
+
+    def serialize(self, name, data):
+        if self.key == "duplicate-key" and name == "context":
+            self.changed = True
+            return b'{"version":1,' + data[1:]
+        if self.key == "bad-count" and name == "summary":
+            self.changed = True
+            self.summary["occurrences"] += 1
+            return encode(self.summary)+b"\n"
+        if self.key == "truncated-row" and name == "execution":
+            self.changed = True
+            return data[:-1]
+        return data
+
+    def install(self, root, intact):
+        """Edit only this campaign's generated copy. Keep it on unexpected rejection."""
+        journal = self.journal()
+        if self.key == "archive-truncation":
+            journal = journal[:-11]
+            self.changed = True
+        if self.key == "archive-tail":
+            journal += b"tail"
+            self.changed = True
+        (root / "receipts.zip").write_bytes(journal)
+        self.undo = []
+        for name, raw in self.files.items():
+            if name in self.deletions or intact.files.get(name) != raw:
+                path = root / name
+                self.undo.append((path, intact.files.get(name)))
+                if name in self.deletions:
+                    path.unlink()
+                else:
+                    path.write_bytes(raw)
+        if self.key in ("hardlink", "symlink", "alias-directory", "nonregular", "missing-bytes"):
+            name = self.row["artifacts"][0]["path"]
+            path = root / name
+            if self.key == "alias-directory":
+                path = path.parent
+            backup = root.parent / "isolated-target"
+            if self.key == "hardlink":
+                os.link(path, backup)
+            else:
+                path.rename(backup)
+                if self.key == "nonregular":
+                    path.mkdir()
+                elif self.key == "missing-bytes":
+                    # Lose the final byte in storage without changing the file length.
+                    check(self.files[name][-1:] != b"\0", "missing byte already zero")
+                    path.write_bytes(self.files[name][:-1]+b"\0")
+                else:
+                    path.symlink_to(backup)
+            self.attachment = path, backup
+            self.changed = True
+        check(self.changed, self.key+" had no effect")
+        return journal
+
+    def restore(self, root, original):
+        if hasattr(self, "attachment"):
+            path, backup = self.attachment
+            if self.key == "hardlink":
+                backup.unlink()
+            else:
+                if self.key == "nonregular":
+                    path.rmdir()
+                else:
+                    path.unlink()
+                backup.rename(path)
+        for path, previous in self.undo:
+            if previous is None:
+                path.unlink()
+            else:
+                path.write_bytes(previous)
+        (root / "receipts.zip").write_bytes(original)
+
+
+def audit_seals(data, *, omit=None):
+    """Check the producer's new internal consistency apart from deliberate framing defects."""
+    with ZipFile(BytesIO(data)) as archive:
+        summary = json.loads(archive.read("summary.json"))
+        for name, expected in summary["sha256"].items():
+            check(sha(archive.read(name)) == expected, "fixture seal " + name)
+        if omit:
+            check(summary["result"] == "passed", "omission did not keep a green summary")
+            ids = []
+            for section in ("plan", "execution"):
+                records = {}
+                for line in archive.open(section+".jsonl"):
+                    rid = json.loads(line)["id"]
+                    check(rid not in records and rid != omit, rid)
+                    records[rid] = sha(line[:-1])
+                ids.append(records)
+            files = size = count = 0
+            for line in archive.open("manifest.jsonl"):
+                row = json.loads(line)
+                rid = row["id"]
+                check(rid != omit and ids[0].pop(rid) == row["plan"] and ids[1].pop(rid) == row["execution"], rid)
+                files += len(row["files"])
+                size += sum(f["size"] for f in row["files"])
+                count += 1
+            check(not any(ids) and count == summary["occurrences"] == summary["terminals"]
+                  and (files, size) == (summary["files"], summary["bytes"]), "omission reseal")
+        return summary

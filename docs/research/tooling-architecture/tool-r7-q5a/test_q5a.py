@@ -1,0 +1,259 @@
+"""Focused offline tests. The full 87-control campaign is separate."""
+from copy import deepcopy
+from pathlib import Path
+import tempfile
+import unittest
+
+from assessment import Assessment
+from limits import LimitExceeded
+from mutations import Mutation
+from origins import check, encode, sha
+from records import positives, write
+from companions import frozen
+from synthetic import Submission
+
+
+class Probe(Submission):
+    """Reseal a focused test's producer assertions just like an ordinary submission."""
+    def __init__(self, work, folder):
+        super().__init__(work, folder)
+        self.filter_row = lambda section, document: None
+        self.filter_bytes = lambda name, data: data
+        self.removed = set()
+
+    def record(self, section, rid):
+        value = deepcopy(super().record(section, rid))
+        self.filter_row(section, value)
+        if section == "manifest":
+            value["files"] = [f for f in value["files"] if f["path"] not in self.removed]
+        return value
+
+    def serialize(self, name, data):
+        return self.filter_bytes(name, data)
+
+    def write(self, path):
+        super().write(path)
+        for name in self.removed:
+            (path/name).unlink()
+
+
+class Cases(unittest.TestCase):
+    def path(self):
+        return Path(tempfile.mkdtemp(dir=self.guard.root, prefix="focused-")) / "input"
+
+    def intact(self, mixed=True):
+        path = self.path()
+        producer = Submission(self.work, self.folder, mixed=mixed)
+        producer.write(path)
+        result = self.reader.verify(path)
+        self.assertTrue(result["accepted"], result["discrepancies"][:1])
+        self.assertEqual(result["semantic"], "passed")
+        self.assertEqual(result["qualification"], "denied")
+        self.assertFalse(result["claim_clearance"])
+        self.reader.release()
+        return producer, result
+
+    def reject(self, rule, rid, change):
+        original, _ = self.intact()
+        probe = Probe(self.work, self.folder)
+        self.assertEqual(probe.context, original.context)
+        change(probe)
+        path = self.path()
+        probe.write(path)
+        result = self.reader.verify(path)
+        self.assertFalse(result["accepted"])
+        first = result["discrepancies"][0]
+        self.assertEqual((first["rule"], first["occurrence"]), (rule, rid))
+        self.assertFalse(result["claim_clearance"])
+        self.assertEqual(result["capacity"], "unassessed")
+        self.reader.release()
+
+    def test_frozen(self):
+        summary = self.work.index()
+        self.assertEqual(summary["rows"], 729)
+        self.assertEqual(summary["lanes"], 16)
+        self.assertEqual(summary["files"], 279)
+        witness = positives(self.work)
+        self.assertEqual(witness["refusal"], "negative/controls#12")
+        self.assertEqual(len(witness["shared"]["dev/fixtures#1"]), 3)
+        self.assertEqual(len(witness["repeated"]), 2)
+
+    def test_worker_orders(self):
+        fifo, a = self.intact()
+        serial, b = self.intact(mixed=False)
+        self.assertNotEqual(fifo.ids, serial.ids)
+        self.assertNotEqual(a["observations"], b["observations"])
+        for key in ("expectation", "outcomes", "owners", "file_sizes", "semantic", "completeness"):
+            self.assertEqual(a[key], b[key])
+
+    def test_repeat(self):
+        a, verdict = self.intact()
+        b, repeated = self.intact()
+        self.assertEqual(a.journal(), b.journal())
+        self.assertEqual(encode(verdict), encode(repeated))
+
+    def test_declared_without_file(self):
+        # Q2a.1. Neither the original IR nor the claimed timeout can replace this input.
+        rid = "negative/controls#5"
+        path = self.work.rows[rid]["artifacts"][0]["path"]
+        self.assertTrue(path.endswith("/baseline/closed-loop.ll"))
+        self.reject("file.missing", rid, lambda probe: probe.removed.add(path))
+
+    def test_nested_suite(self):
+        row = next(r for r in self.work.rows.values() if r["identity"]["kind"] == "nested-suite")
+        self.reject("file.missing", row["id"], lambda probe: probe.removed.add(row["artifacts"][0]["path"]))
+
+    def test_physical_stream(self):
+        name = "differential/release/arithmetic/add_i64/baseline/stdout.bin"
+        self.reject("file.missing", "release/worker-1#6", lambda probe: probe.removed.add(name))
+
+    def test_retained_file_even_without_descriptor(self):
+        rid = "dev/native_executable#11"
+
+        def change(probe):
+            def update(section, row):
+                if section == "manifest" and row["id"] == rid:
+                    row["files"].clear()
+            probe.filter_row = update
+
+        self.reject("manifest.files", rid, change)
+
+    def test_manifest_must_match_original_plan(self):
+        rid = "dev/native_executable#16"
+
+        def change(probe):
+            def update(section, row):
+                if section == "manifest" and row["id"] == rid:
+                    row["plan"] = sha(b"substituted")
+            probe.filter_row = update
+
+        self.reject("manifest.plan", rid, change)
+
+    def test_ordered_retirement(self):
+        rid = "dev/native_executable#16"
+
+        def change(probe):
+            def update(section, row):
+                if section == "execution" and row["id"] == rid:
+                    events = row["terminals"][0]["retirement"]["events"]
+                    events[0], events[1] = events[1], events[0]
+            probe.filter_row = update
+
+        self.reject("retirement.sequence", rid, change)
+
+    def test_terminal_digest(self):
+        rid = "dev/native_executable#16"
+
+        def change(probe):
+            def update(section, row):
+                if section == "execution" and row["id"] == rid:
+                    row["terminals"][0]["streams"]["stdout"]["sha256"] = "0"*64
+            probe.filter_row = update
+
+        self.reject("stream.digest", rid, change)
+
+    def test_number_types(self):
+        rid = "dev/native_executable#14"
+
+        def change(probe):
+            def update(section, row):
+                if section == "execution" and row["id"] == rid:
+                    row["terminals"][0]["primary"]["status"] = False
+            probe.filter_row = update
+
+        self.reject("terminal.status", rid, change)
+
+    def test_nonfinite_json(self):
+        def change(probe):
+            probe.filter_bytes = lambda k, b: b.replace(b'"attempt":1', b'"attempt":NaN', 1) if k == "context" else b
+        self.reject("json.number", "context", change)
+
+    def test_partial_method_stream(self):
+        def change(probe):
+            path = "dev/junit.xml"
+            probe.files[path] = probe.files[path].replace(b"test_saved_import_dispatch (Native) ... ok\n", b"", 1)
+        self.reject("junit.observation", "dev/native_executable#1", change)
+
+    def test_ctest_truncation(self):
+        def change(probe):
+            path = "dev/junit.xml"
+            probe.files[path] = probe.files[path].replace(b"complete dev/fixtures", b"removed since it exceeds")
+        self.reject("junit.truncated", "dev/ctest#0", change)
+
+    def test_xml_declarations(self):
+        def change(probe):
+            path = "dev/junit.xml"
+            probe.files[path] = b"<!DOCTYPE testsuite>\n" + probe.files[path]
+        self.reject("junit.format", "dev/ctest#0", change)
+
+    def test_watchdog_must_not_leave_green_xml(self):
+        intact, _ = self.intact()
+        case = dict(id="C08.watchdog-clean", occurrence="dev/native_console#0")
+        changed = Mutation(self.work, self.folder, case)
+        report = changed.reports[changed.ctest]
+        changed.files[report] = intact.files[report]
+        path = self.path()
+        changed.write(path)
+        result = self.reader.verify(path)
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["discrepancies"][0]["rule"], "junit.summary")
+        self.assertEqual(result["completeness"], "incomplete")
+        self.reader.release()
+
+    def test_archive_local_name(self):
+        self.intact()
+        path = self.path()
+        Submission(self.work, self.folder).write(path)
+        archive = path / "receipts.zip"
+        data = archive.read_bytes()
+        self.assertEqual(data[30:42], b"context.json")
+        archive.write_bytes(data[:30] + b"Context.json" + data[42:])
+        result = self.reader.verify(path)
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["discrepancies"][0]["rule"], "archive.name")
+        self.reader.release()
+
+    def test_archive_bound_before_inflation(self):
+        self.intact()
+        path = self.path()
+        Submission(self.work, self.folder).write(path)
+        archive = path / "receipts.zip"
+        data = archive.read_bytes()
+        start = int.from_bytes(data[-6:-2], "little") + 24
+        archive.write_bytes(data[:start]+(1048577).to_bytes(4, "little")+data[start+4:])
+        result = self.reader.verify(path)
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["discrepancies"][0]["rule"], "archive.entry")
+        self.reader.release()
+
+    def test_conditional_helper(self):
+        rid = positives(self.work)["refusal"]
+
+        def change(probe):
+            def update(section, row):
+                if section == "execution" and row["id"] == rid:
+                    row["actual"] = [{"argv": ["substituted"]}]
+            probe.filter_row = update
+
+        self.reject("execution.unplanned", rid, change)
+
+    def test_offline_policy(self):
+        # Test the guard as a pure decision. No socket or subprocess is attempted.
+        self.assertFalse(self.guard.allow_git)
+        for event in ("socket.__new__", "os.system", "os.fork", "os.exec"):
+            with self.assertRaises(LimitExceeded):
+                self.guard.audit(event, ())
+        with self.assertRaises(LimitExceeded):
+            self.guard.audit("subprocess.Popen", ("git", [], None, {}))
+
+
+def run(guard, binding, folder, catalogue):
+    Cases.guard, Cases.folder = guard, folder
+    Cases.work = frozen(folder, catalogue, "witness")
+    Cases.reader = Assessment(Cases.work, folder, guard)
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Cases)
+    tests = [case._testMethodName for case in suite]
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    check(result.testsRun == len(tests) and not result.skipped, "focused coverage")
+    write(guard.root / "focused.json", dict(binding, tests=tests, passed=result.wasSuccessful()))
+    return 0 if result.wasSuccessful() else 1

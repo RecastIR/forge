@@ -1,0 +1,254 @@
+"""Private TOOL.R7-Q5a entry point. Run from the top of a clean Forge checkout."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import argparse
+from collections import Counter
+import gc
+import json
+import os
+import shutil
+import zlib
+
+from assessment import Assessment
+import companions
+import historical
+from limits import monitored
+from origins import HERE, TOOL, check, encode, git, sha, sources
+import records
+import schedule
+
+FREEZE = "cac9b10406bc71181fb9e83f272198efaaf5ef3d"
+SUPPLEMENT = "d201026c677d1915cd865ca2be6c3b1ddc772d7d"
+DIRECTORY = TOOL + "tool-r7-q5a"
+ALL = (*schedule.PROFILES, "history")
+
+
+def pin():
+    check(Path.cwd()/DIRECTORY == HERE, "run from repository root")
+    check(not git("status", "--porcelain=v1", "--untracked-files=all"), "use a clean checkout")
+    revision = git("log", "-1", "--format=%H", "--", DIRECTORY+"/*.py").decode().strip()
+    check(git("rev-parse", SUPPLEMENT+"^").decode().strip() == FREEZE, "supplement ancestry")
+    check(git("merge-base", SUPPLEMENT, revision).decode().strip() == SUPPLEMENT, "reader ancestry")
+    for pin, count in ((FREEZE, 30), (SUPPLEMENT, 35)):
+        files = git("ls-tree", "-r", "--name-only", pin, "--", DIRECTORY).decode().splitlines()
+        check(len(files) == count and not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *files),
+              "expectation freeze changed")
+    paths = git("ls-tree", "-r", "--name-only", revision, "--", DIRECTORY).decode().splitlines()
+    python = {Path(path).name for path in paths if path.endswith(".py")}
+    check(python == {path.name for path in HERE.glob("*.py")}, "reader source set changed")
+    for name in sorted(python | {Path(p).name for p in files}):
+        path = HERE / name
+        check(not path.is_symlink() and path.read_bytes() == git("show", revision+":"+DIRECTORY+"/"+name), name)
+    tree = git("rev-parse", revision+"^{tree}").decode().strip()
+    return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT,
+                freeze_digest=sha((HERE/"freeze.json").read_bytes()),
+                supplement_digest=sha((HERE/"supplement.json").read_bytes()))
+
+
+def prepare(guard):
+    binding = pin()
+    records.write(guard.root / "environment.json", dict(binding, python=sys.version, zlib=zlib.ZLIB_RUNTIME_VERSION,
+                  git=git("version").decode().strip(), checkout=git("rev-parse", "HEAD").decode().strip()))
+    frozen = json.loads((HERE/"freeze.json").read_bytes())
+    for key, name in (("sources", "sources"), ("controls", "negative-controls"), ("historical", "historical")):
+        check(sha((HERE / (name+".json")).read_bytes()) == frozen[key], "commitment "+key)
+    folder = guard.root / "definitions"
+    catalogue = sources(folder)
+    guard.allow_git = False
+    historical.bindings(catalogue)
+    guard.sample()
+    return binding, folder, catalogue
+
+
+def controls():
+    rows = json.loads((HERE/"negative-controls.json").read_bytes())["controls"]
+    supplement = json.loads((HERE/"supplement.json").read_bytes())
+    check(supplement["primary"] == FREEZE and supplement["version"] == 1, "supplement binding")
+    rows.extend(supplement["controls"])
+    check(len({row["id"] for row in rows}) == len(rows) == 87, "case names")
+    return rows
+
+
+def save_control(output, row):
+    with (output / "controls.jsonl").open("ab") as stream:
+        stream.write(encode(row)+b"\n")
+    print(row["id"], row["first"]["rule"], row["first"]["occurrence"], file=sys.stderr, flush=True)
+
+
+def exercise(assessment, path, output, cases):
+    import campaign
+    from synthetic import Submission
+    work = assessment.work
+    sub = Submission(work, assessment.folder)
+    check(sub.ids != list(work.rows), "missing interleaving")
+    sub.write(path)
+    wire = (path/"receipts.zip").read_bytes()
+    good = assessment.verify(path, export=records.export(work, output/work.name))
+    check(good["accepted"], (work.name, good["discrepancies"][:2]))
+    assessment.release()
+    for case in cases:
+        result = campaign.challenge(assessment, case, sub, good, path, wire, output)
+        save_control(output, result)
+    return good
+
+
+def exercise_history(assessment, path, output, cases):
+    import historical_fixtures
+    source = assessment.guard.root / "historical-materialization"
+    source.mkdir()
+    _, samples = historical.replay(assessment.folder, assessment.catalogue, assessment.parent, source)
+    historical_fixtures.write(path, samples)
+    expected = assessment.verify(path)
+    check(expected["accepted"], expected["discrepancies"])
+    for case in cases:
+        result = historical_fixtures.challenge(assessment, path, samples, expected, case)
+        save_control(output, result)
+    return expected
+
+
+def relocated(supplied):
+    check(supplied.is_absolute() and supplied.parts[-2:] == ("relocated", "bundles")
+          and not os.path.lexists(supplied.parents[1]/"generated"), "original root still available")
+
+
+def recheck(guard, folder, catalogue, supplied):
+    """Re-exercise C12 on a private copy of the *observed* relocated files."""
+    import campaign
+    from synthetic import Submission
+    relocated(supplied)
+    output = guard.root / "records"
+    output.mkdir()
+    cases = [c for c in controls() if c["id"].startswith("C12.")]
+    check({c["profile"] for c in cases} == {"parent", "witness"}, "C12 profiles")
+    for profile in ("witness", "parent"):
+        work = companions.frozen(folder, catalogue, profile)
+        reader = Assessment(work, folder, guard)
+        path = guard.root / ("copy-"+profile)
+
+        def journal_copy(journal, sizes):
+            check(len(sizes) > 0, "empty relocated copy")
+            (reader.temporary/"receipts.zip").write_bytes(journal.raw)
+
+        positive = reader.verify(supplied/profile, export=journal_copy)
+        check(positive["accepted"], (profile, positive["discrepancies"][:1]))
+        reader.temporary.rename(path)
+        reader.temporary = None
+        wire = (path/"receipts.zip").read_bytes()
+        sub = Submission(work, folder)
+        check(wire == sub.journal() and all((path/p).read_bytes() == b for p, b in sub.files.items()),
+              "fixture differs from relocated input")
+        for case in cases:
+            if case["profile"] == profile:
+                result = campaign.challenge(reader, case, sub, positive, path, wire, output)
+                save_control(output, result)
+        check(encode(reader.verify(path)) == encode(positive), "restored copy differs")
+        reader.release()
+        shutil.rmtree(path)
+        del reader, work, sub, wire
+        gc.collect()
+    relocated(supplied)
+    check(len((output/"controls.jsonl").read_bytes().splitlines()) == len(cases), "C12 count")
+    records.write(guard.root/"index.json", records.inventory(output))
+    return 0
+
+
+def reconcile(mode, guard, binding, folder, catalogue, supplied=None, profile=None):
+    output = guard.root / "records"
+    output.mkdir()
+    full = mode == "exercise"
+    generated = guard.root / "generated"
+    if full:
+        generated.mkdir()
+    if mode == "replay":
+        relocated(supplied)
+    cases = controls() if full else []
+    verdicts, positive = {}, {}
+    for name in schedule.PROFILES:
+        if profile and profile != name and not (profile == "history" and name == "parent"):
+            continue
+        work = companions.frozen(folder, catalogue, name)
+        members = [name, "history"] if name == "parent" else [name]
+        for member in members:
+            if profile and profile != member:
+                continue
+            path = generated/member if full else supplied if profile else supplied/member
+            pending = [c for c in cases if c["profile"] == member]
+            if member == "history":
+                assessment = historical.History(folder, catalogue, work, guard)
+                value = exercise_history(assessment, path, output, pending) if full else assessment.verify(path)
+            else:
+                assessment = Assessment(work, folder, guard)
+                records.expected(work, output/member, assessment.index)
+                positive[member] = records.positives(work)
+                if full:
+                    value = exercise(assessment, path, output, pending)
+                else:
+                    value = assessment.verify(path, export=records.export(work, output/member))
+                    if value["accepted"]:
+                        assessment.release()
+            verdicts[member] = value
+            records.write(output / (member+".json"), value)
+            print(member, value["semantic"], value["completeness"], value["settlement"], file=sys.stderr, flush=True)
+            del assessment
+        del work
+        gc.collect()
+        guard.sample()
+    if full:
+        results = list(map(json.loads, (output/"controls.jsonl").read_bytes().splitlines()))
+        check(Counter(row["id"] for row in results) == Counter(row["id"] for row in cases), "control coverage")
+        # Only rename this run's disposable simulations. A second interpreter
+        # reads them from a deeper root with no access to the old path.
+        alternate = guard.root / "relocated"
+        alternate.mkdir()
+        generated.rename(alternate/"bundles")
+        check(not os.path.lexists(generated), "original root still exists")
+    if not full:
+        check(not {"campaign", "mutations", "synthetic", "historical_fixtures"}.intersection(sys.modules),
+              "fixture package loaded during independent verification")
+    if mode != "check":
+        check(set(verdicts) == set(ALL), "profile coverage")
+    if mode == "replay":
+        relocated(supplied)
+    summary = dict(binding, profiles=verdicts, witnesses=positive)
+    records.write(output/"verdict.json", summary)
+    index = records.inventory(output)
+    records.write(guard.root/"index.json", index)
+    if mode == "check":
+        print(encode(verdicts[profile]).decode())
+    else:
+        print(encode(dict(binding, verdict=index["verdict.json"], files=len(index))).decode())
+    return 0 if all(v["accepted"] for v in verdicts.values()) else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_subparsers(dest="mode", required=True)
+    modes.add_parser("focused", help="small isolated tests")
+    modes.add_parser("exercise", help="generate simulations and execute all positive and negative controls")
+    modes.add_parser("replay", help="reopen a relocated set without the generator").add_argument("source", type=Path)
+    modes.add_parser("recheck", help="repeat C12 on relocated bytes").add_argument("source", type=Path)
+    compare = modes.add_parser("compare", help="compare two exercises, replay and recheck byte for byte")
+    compare.add_argument("roots", type=Path, nargs=4, metavar="RUN")
+    single = modes.add_parser("check", help="verify a submission against a trusted profile")
+    single.add_argument("profile", choices=ALL)
+    single.add_argument("source", type=Path)
+    options = parser.parse_args()
+    with monitored(options.mode) as guard:
+        binding, folder, catalogue = prepare(guard)
+        if options.mode == "recheck":
+            return recheck(guard, folder, catalogue, options.source)
+        if options.mode == "compare":
+            import repeat
+            return repeat.compare(guard, binding, options.roots, controls())
+        if options.mode == "focused":
+            import test_q5a
+            return test_q5a.run(guard, binding, folder, catalogue)
+        return reconcile(options.mode, guard, binding, folder, catalogue,
+                         getattr(options, "source", None), getattr(options, "profile", None))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

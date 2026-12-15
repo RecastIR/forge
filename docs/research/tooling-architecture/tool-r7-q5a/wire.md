@@ -1,0 +1,125 @@
+# Private offline receipt format v1
+
+Use a trusted command-line profile. Reconstruct [the definitions](contract.md)
+and [supplement](supplement.md) first. The submitted directory has no role
+in selecting the Python modules, source generation, expectations, control
+outcomes or policy. The input contract here applies only to these controlled
+bundles. Production has no reader or writer for this format.
+
+## Input
+
+Supply an absolute path without symlinks. Python 3.12.16 runs in isolated
+mode. Keep the root private and quiescent. The reader opens each component
+relative to a held directory descriptor. It requires a regular file with a
+single link, checks identity and size before and after reading it and
+reconciles the directory again at the end. It never follows a path from
+a receipt into a build, an earlier download or the checkout. It rejects
+unexpected files, directories, alternate spellings, repeated or empty path
+parts and missing files. This is a consistency check for a stable download.
+It cannot protect a live tree against a concurrent writer.
+
+* `witness`, `parent` and `jump` have one `receipts.zip` plus their
+  required files. File obligations come from [the expansion](schedule.py),
+  [additional commands](companions.py), [retention views](retained.py)
+  and one JUnit document at each selected CTest occurrence. All
+  descriptors use relative POSIX paths, exact lengths in bytes and
+  lowercase 64-digit SHA-256. Paths and file sets are exact. Copies of
+  the same bytes have distinct owners. A transient exception names
+  the absent product in the expected request. Its acquisition and use
+  still require producer testimony.
+* The [journal](journal.py) is an ordinary single-disk ZIP with the
+  exact five DEFLATE members below in the listed order, no comments,
+  descriptors, encryption, extras, alternative names, gaps or ZIP64.
+  Require matching local and central headers, version 2.0, Unix creator,
+  mode 0600, the DOS epoch, full deflate consumption and CRC. No member
+  is extracted to its named path. The archive limit is 32 MiB. Other
+  files have a 4 MiB limit each and the aggregate read limit is 96 MiB
+  per bundle. These are local format bounds only.
+* JSON is canonical as in the freeze. One object per LF-terminated line.
+  No duplicate keys, non-finite numbers, boolean substitutions for
+  integers, partial lines, or ignored fields. Each JSONL member has at
+  most 40,000 rows of at most 3 MiB each. The journal reader checks
+  inflation against both the declared length and the following bounds.
+
+| Member | Limit | Comparison |
+| --- | ---: | --- |
+| `context.json` | 1 MiB | Version, trusted profile, unknowns and exact lane map with producer, job, attempt, preset, suite, subject, revision and tree |
+| `plan.jsonl` | 64 MiB | `id`, complete `identity`, and `request`. Reconcile membership before dependent differences. |
+| `execution.jsonl` | 96 MiB | `id`, hash of lane facts, `actual` request list and exactly one entry in `terminals` |
+| `manifest.jsonl` | 24 MiB | `id`, plan and execution SHA-256 over each canonical row without LF, and ordered `files` |
+| `summary.json` | 1 MiB | Primary result, per-kind counts, occurrences, terminals, files, bytes, and hashes of the first four members including LFs |
+
+The [reader](reader.py) treats the plan and execution orders as two
+independent topological sorts. Each contains every ID exactly once. The
+manifest is a keyed inventory. The definition order is canonical only for
+hashing and export. The consumer must follow the shared producer, supply
+its own consumption evidence and finish its own assertions. Physical
+requests bind argv, the owner's argument digest, the interpreter, cwd,
+environment, input dependencies, deadline, reference, lane position and
+parent slice. Logical operations have no physical request. This is how
+a reference refusal can forbid launch and still require a terminal.
+
+A terminal binds acquisition events, primary outcome and status, routed
+streams, effects, retirement and publication. Each present stream has
+exact hex bytes, length, digest and EOF. An absent stream is null.
+The two local clock values are integer nanoseconds relative to a
+simulated acquisition. Expected timeout needs the exact deadline and
+a confirmed cleanup less than a second later. The driver watchdog
+control also requires a failed test in XML, CTest exit 8, a failed
+summary and the original cleanup exit. A fully recorded timeout of
+that driver remains a semantic failure. Confirmation here only means
+the simulated event sequence is present.
+
+The [owner adapters](owners.py) operate on private copies made from
+verified bytes. The [XML checks](junit.py) require a closed, bounded
+UTF-8 subset with exact membership, streams, attributes and serialization.
+No DTD, processing instruction or arbitrary XML extension is supported.
+Neither stream may bypass the 1 MiB CTest bound. Simulated durations
+are fixed. Process and lift markers go back to the inventory readers.
+The service and saved-dispatch readers consume the physical XML.
+Coverage receives the submitted result and separate coverage fields,
+reopened products and streams, reference observations and retirement
+receipts. Recheck the five report roles using the pinned associations
+and original evaluation rules.
+
+## History
+
+The separate `history` profile supplies `history.json` and selected
+raw samples. The record map contains the exact [frozen roles](historical.json)
+plus `sample`, either null or the descriptor of `ROLE.json`. Seal the
+canonical map without an LF under `sha256` in the version 1 envelope.
+[Historical verification](historical.py) binds every source digest,
+reopens retained Git material and invokes the applicable original readers
+or the disclosed partial reconstruction. A sample cannot override the
+original, select its own parser or replace a failed run. No field from
+a later generation fills an earlier gap.
+
+## Results
+
+The last stdout line of `check` is the canonical profile verdict. An
+invalid submission exits 1. A complete recorded watchdog failure also
+exits 1. A correctly preserved historical failure is a valid history
+submission and exits 0 with `semantic=failed`, `completeness=incomplete`
+and `settlement=UNCONFIRMED`. Interpret `accepted` as admission to
+this offline record only. A source mismatch, resource stop or failed
+test assertion terminates the run without certifying its results.
+
+`discrepancies` gives the first violated rule and occurrence at each
+detected conflict, with small values or content hashes. Missing IDs and
+duplicates have priority over secondary field differences in that
+section. Invalid framing, order, or a failed stage stops dependent
+interpretation. No attempt is made to infer facts from later untrusted
+sections. An invalid submission keeps settlement unknown, evaluation
+unassessed and completeness incomplete. All profiles deny qualification
+and claim clearance. Capacity is always unassessed.
+
+`records/PROFILE/` has `index.json`, `scope.json`, `expected.jsonl.gz`,
+`observed.zip`, `file-sizes.json` and `handoff.jsonl.gz` after successful
+synthetic readback. The first decompressed expectation line is the
+context. Each subsequent line is the complete obligation. SHA-256 of
+the decompressed stream must equal its frozen commitment. The observed
+ZIP preserves the submitted journal exactly. Full product bytes remain
+under the relocated bundle. The run-level `index.json` seals the output
+files, including `records/verdict.json` and any exercised controls.
+Machine versions, paths and measured resource samples are outside the
+canonical verdict. Keep partial roots for diagnosis on a stop.
