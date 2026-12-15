@@ -1,0 +1,62 @@
+id	phase	case	repetition	invocations	companion	observer	inputs
+S01.1	shared	S01	1	zero before after launch pre-cancel	-	reserved+libproc	inputs.sha256
+S01.2	shared	S01	2	zero before after launch pre-cancel	-	reserved+libproc	inputs.sha256
+S02.1	shared	S02	1	seven	-	reserved+libproc	inputs.sha256
+S02.2	shared	S02	2	seven	-	reserved+libproc	inputs.sha256
+S03.1	shared	S03	1	signal	-	reserved+libproc	inputs.sha256
+S03.2	shared	S03	2	signal	-	reserved+libproc	inputs.sha256
+S04.1	shared	S04	1	continued	-	reserved+libproc	inputs.sha256
+S04.2	shared	S04	2	continued	-	reserved+libproc	inputs.sha256
+S05.1	shared	S05	1	delayed	-	reserved+libproc	inputs.sha256
+S05.2	shared	S05	2	delayed	-	reserved+libproc	inputs.sha256
+S06.1	shared	S06	1	race	-	reserved+libproc	inputs.sha256
+S06.2	shared	S06	2	race	-	reserved+libproc	inputs.sha256
+S07.1	shared	S07	1	child	-	reserved+libproc	inputs.sha256
+S07.2	shared	S07	2	child	-	reserved+libproc	inputs.sha256
+S08.1	shared	S08	1	survivor	-	reserved+libproc	inputs.sha256
+S08.2	shared	S08	2	survivor	-	reserved+libproc	inputs.sha256
+S09.1	shared	S09	1	denied-observe	-	reserved+libproc	inputs.sha256
+S09.2	shared	S09	2	denied-observe	-	reserved+libproc	inputs.sha256
+S10.1	shared	S10	1	denied-stop	-	reserved+libproc	inputs.sha256
+S10.2	shared	S10	2	denied-stop	-	reserved+libproc	inputs.sha256
+S11.1	shared	S11	1	missing	-	reserved+libproc	inputs.sha256
+S11.2	shared	S11	2	missing	-	reserved+libproc	inputs.sha256
+S12.1	shared	S12	1	reused	-	reserved+libproc	inputs.sha256
+S12.2	shared	S12	2	reused	-	reserved+libproc	inputs.sha256
+C01.1	build	C01	1	C01-natural	-	BUILD+libproc	inputs.sha256
+C02.1	build	C02	1	C02-timeout	-	BUILD+libproc	inputs.sha256
+C03.1	build	C03	1	C03-cancel	-	BUILD+libproc	inputs.sha256
+C04.1	build	C04	1	C04-authority-settle F1	-	BUILD+libproc	inputs.sha256
+C05.1	build	C05	1	C05-authority-wait	-	BUILD+libproc	inputs.sha256
+C06.1	build	C06	1	C06-settle-wait	-	BUILD+libproc	inputs.sha256
+C07.1	build	C07	1	C07-authority C07-settle	-	BUILD+libproc	inputs.sha256
+C08.1	build	C08	1	C08-signal C08-two-signals	-	BUILD+libproc	inputs.sha256
+C09.1	build	C09	1	C09-gone C09-authority	-	BUILD+libproc	inputs.sha256
+C10.1	build	C10	1	C10-intermediate C10-gone C10-compressed	-	BUILD+libproc	inputs.sha256
+C11.1	build	C11	1	C11-latched	-	BUILD+libproc	inputs.sha256
+C12.1	build	C12	1	C12-absent first-at-wait interrupted-wait	-	BUILD+libproc	inputs.sha256
+C13.1	build	C13	1	C13-repeat	-	BUILD+libproc	inputs.sha256
+C14.1	build	C14	1	C14-stream	-	BUILD+libproc	inputs.sha256
+C15.1	build	C15	1	C15-negative	-	BUILD+libproc	inputs.sha256
+C16.1	build	C16	1	C16-observer membership capture	-	BUILD+libproc	inputs.sha256
+C17.1	build	C17	1	C17-build	-	BUILD+libproc	inputs.sha256
+T01.1	ctest	T01	1	list	-	R7+libproc	inputs.sha256
+T01.2	ctest	T01	2	list	-	R7+libproc	inputs.sha256
+T02.1	ctest	T02	1	full selected	-	R7+libproc	inputs.sha256
+T02.2	ctest	T02	2	full selected	-	R7+libproc	inputs.sha256
+T03.1	ctest	T03	1	list xml	-	R7+libproc	inputs.sha256
+T03.2	ctest	T03	2	list xml	-	R7+libproc	inputs.sha256
+T04.1	ctest	T04	1	list diagnostic	-	R7+libproc	inputs.sha256
+T04.2	ctest	T04	2	list diagnostic	-	R7+libproc	inputs.sha256
+T05.1	ctest	T05	1	cancel	-	R7+libproc	inputs.sha256
+T05.2	ctest	T05	2	cancel	-	R7+libproc	inputs.sha256
+T06.1	ctest	T06	1	writer	-	R7+libproc	inputs.sha256
+T06.2	ctest	T06	2	writer	-	R7+libproc	inputs.sha256
+T07.1	ctest	T07	1	overflow	-	R7+libproc	inputs.sha256
+T07.2	ctest	T07	2	overflow	-	R7+libproc	inputs.sha256
+T08.1	ctest	T08	1	denied	-	R7+libproc	inputs.sha256
+T08.2	ctest	T08	2	denied	-	R7+libproc	inputs.sha256
+T09.1	ctest	T09	1	no-room	acquire	R7+libproc	inputs.sha256
+T09.2	ctest	T09	2	no-room	exit-race	R7+libproc	inputs.sha256
+T10.1	ctest	T10	1	exhausted	-	R7+libproc	inputs.sha256
+T10.2	ctest	T10	2	exhausted	-	R7+libproc	inputs.sha256

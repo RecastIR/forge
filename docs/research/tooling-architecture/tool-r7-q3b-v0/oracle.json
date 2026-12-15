@@ -1,0 +1,144 @@
+{
+  "traces": {
+    "normal": "acquire observe members settle seal reap absent release",
+    "authority": "acquire observe members authority settle seal reap absent release",
+    "recheck": "acquire observe members authority recheck settle seal reap absent release",
+    "stop": "acquire observe members authority kill settle seal reap absent release",
+    "survivor": "acquire observe members authority recheck kill settle seal reap absent release",
+    "poll": "acquire observe members authority kill settlement_poll additional settle seal reap absent release",
+    "none": "",
+    "launch": "launch",
+    "rollback": "acquire members authority kill settle seal reap absent release",
+    "exhausted": "acquire observe members authority kill settlement_poll additional settle seal reap release"
+  },
+  "bytes": {
+    "empty": [
+      "",
+      "",
+      ""
+    ],
+    "positive": [
+      "observed\n",
+      "",
+      ""
+    ],
+    "negative": [
+      "",
+      "undefined symbol build1_direct_b",
+      ""
+    ],
+    "git": [
+      "ee9d89036ab510ec8feef4126ee03a48e2023c45\n",
+      "",
+      ""
+    ],
+    "capture": [
+      "terminal fixture\n",
+      "",
+      ""
+    ],
+    "listing": [
+      "{\"kind\":\"ctestInfo\",\"version\":{\"major\":1,\"minor\":0},\"tests\":[{\"name\":\"cli\"}]}\n",
+      "",
+      ""
+    ],
+    "full": [
+      "{\"kind\":\"ctestInfo\",\"version\":{\"major\":1,\"minor\":0},\"tests\":[{\"name\":\"cli\"},{\"name\":\"extra\"}]}\n",
+      "",
+      ""
+    ],
+    "xml": [
+      "fixture passed\n",
+      "",
+      "<testsuite name=\"fixture\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"0\"><testcase name=\"cli\" classname=\"cli\" time=\"0\"/></testsuite>\n"
+    ],
+    "failed": [
+      "",
+      "fixture failed\n",
+      ""
+    ],
+    "prefix": [
+      "prefix\n",
+      "",
+      ""
+    ]
+  },
+  "phases": {
+    "prepare": 600,
+    "shared": 480,
+    "build": 480,
+    "ctest": 600,
+    "replay": 240,
+    "custody": 300
+  },
+  "helper_s": 10,
+  "outer_s": 15,
+  "build_s": [
+    120,
+    20,
+    1
+  ],
+  "r7_s": 5,
+  "abort": [
+    "unknown-owner",
+    "drift",
+    "missing-evidence",
+    "insufficient-reserve",
+    "unexpected",
+    "unresolved"
+  ],
+  "evidence": [
+    "argv",
+    "cwd",
+    "clock",
+    "calls",
+    "trace",
+    "birth",
+    "group",
+    "session",
+    "identity",
+    "streams",
+    "eof",
+    "absence",
+    "claim",
+    "cleanup"
+  ],
+  "ctest_complete": [
+    "list",
+    "full",
+    "selected",
+    "xml",
+    "diagnostic"
+  ],
+  "ctest_ack_zero": [
+    "list",
+    "full",
+    "selected",
+    "xml"
+  ],
+  "partial": [
+    "writer",
+    "overflow"
+  ],
+  "additional_controls": {
+    "C13.1": [
+      "repeat-close-1",
+      "repeat-close-2",
+      "repeat-close-3"
+    ],
+    "C14.1": [
+      "reject-final-streams"
+    ],
+    "C15.1": [
+      "reject-passed",
+      "reject-concealed"
+    ],
+    "C16.1": [
+      "honest-failure"
+    ],
+    "C17.1": [
+      "reject-git-conflict",
+      "reject-build-conflict"
+    ]
+  }
+}
