@@ -1,7 +1,7 @@
 """Adapted from V.0 controls. Reconcile the original catalogue by label. Every negative must fail at the named check."""
 from copy import deepcopy
 
-from bindings import require, digest, load, sha
+from bindings import SUBJECT, git, require, digest, load, sha
 from driver import HERE, MIB, Recorder, admit, sequence, price
 from reader import producers, check_schedule
 from replay import compare, reconcile
@@ -12,7 +12,12 @@ import operations
 import uncapped
 
 
-def exercise(rows, outside, sources, schedule, decisions, faults):
+# V.0's only check of a supplied drain deadline, in its own overlay.
+V0_PREDICATE = "if until.Sub(x.Now) > ctestRetirement {"
+RETIREMENT = "const ctestRetirement = 5 * time.Second"
+
+
+def exercise(rows, outside, sources, schedule, decisions, faults, sidecar):
     rejected = {}
     identical = []
 
@@ -89,10 +94,11 @@ def exercise(rows, outside, sources, schedule, decisions, faults):
             op, legs = by_owner[who], groups[who]
             if op["Claim"] and source is legs[-1]:
                 names = [r["ID"] for r in legs]
+                # Inherited labels and reasons on the renamed decision fields.
                 for label, why, change_op in (
                         ("lost-claim", "logical claim", dict(Claim=False)),
-                        ("cleanup-as-release", "false release", dict(SilentRelease=True)),
-                        ("false-ack", "Make acknowledgement", dict(Ack=0))):
+                        ("cleanup-as-release", "false release", dict(SilentHelperRelease=True)),
+                        ("false-ack", "Make acknowledgement", dict(ComputedAck=0))):
                     reject(name+"/"+label, why,
                            lambda: operations.operation(dict(op, **change_op), legs, names))
             if name.endswith("/exit-race"):
@@ -185,15 +191,35 @@ def exercise(rows, outside, sources, schedule, decisions, faults):
     result = dict(inherited=rejected.copy(), inherited_count=len(rejected),
                   relocated=moved, superseded=[], adjacent_identical_polls=identical, partial=partial,
                   complete_live_campaign=False)
-    before = witnesses()
-    added = additions(reject, groups, by_owner, outside, rows, faults)
+    before = witnesses(faults)
+    relabel, amendment = catalogue()
+    added, relabelled = additions(reject, groups, by_owner, outside, rows, faults, relabel)
+    amended = amend(reject, groups, decisions, faults, sidecar, amendment)
     new = {k:v for k, v in rejected.items() if k not in original["rejected"]}
-    require(set(new) == added, "unmapped additions")
-    result.update(before=before, added=new, added_count=len(new), count=len(rejected))
+    require(set(new) == added | amended and not added & amended, "unmapped additions")
+    require(len(added) == 194 and len(relabelled) == 4 and len(amended) == 230, "amendment counts")
+    result.update(before=before, added={k: new[k] for k in sorted(added)}, added_count=len(added),
+                  relabelled=relabelled, amended={k: new[k] for k in sorted(amended)},
+                  amended_count=len(amended), count=len(rejected))
     return result
 
 
-def witnesses():
+def catalogue():
+    """Split the frozen amendment catalogue into relabels and new controls."""
+    with (baseline.HERE/"continuity.tsv").open() as f:
+        rows = list(csv.reader(f, delimiter="\t"))
+    require(rows[0] == ["finding", "selection", "mutation", "required check", "replaces"], "amendment catalogue")
+    relabel, amendment = {}, []
+    for finding, selection, mutation, why, replaces in rows[1:]:
+        if replaces == "-":
+            amendment.append((finding, selection, mutation, why))
+        else:
+            require((finding, selection, mutation) not in relabel, "amendment catalogue")
+            relabel[finding, selection, mutation] = replaces, why
+    return relabel, amendment
+
+
+def witnesses(faults):
     """Reopen V.0 raw inputs, never overwrite the published verdict."""
     old = baseline.BUNDLE
     records = [r for phase in ("shared", "BUILD", "R7") for r in load(old/(phase+".json"))]
@@ -221,12 +247,26 @@ def witnesses():
         if name.startswith(("T02", "T03", "T04")):
             result[name] = {k: row[k] for k in ("Ack","Release","Claim","LockClosed","Started","Boundary")}
         if name.startswith("T06"):
+            # Apply V.0's duration predicate, bound to its source text, to the
+            # recorded restart trial. V.0a must reject the same record.
             entry = row["Calls"][-1]["End"]
             original = row["Retiring"] + row["Budget"]
-            restarted = entry + 5_000_000_000
-            require((original, restarted) == (5_000_040_000, 5_000_100_000), "original T06")
-            result[name] = dict(released=entry, until=original, restarted=restarted,
-                                permitted_by_duration_only=restarted-entry <= 5_000_000_000,
+            require(V0_PREDICATE in (baseline.V0/"ctest.go.txt").read_text() and RETIREMENT in git(
+                "show", SUBJECT+":tools/internal/cteststage/retirement.go").decode().splitlines(), "V.0 predicate")
+            trial = faults[operations.owner(name)+"/restart"]["Children"][0]
+            drained = trial["Drain"]
+            accepted = not drained["Supplied"] - drained["Entry"] > 5_000_000_000
+            require(accepted and drained["Entry"] == entry and original == 5_000_040_000 and
+                    drained["Supplied"] > original, "original T06")
+            try:
+                operations.drain(deepcopy(trial), "writer")
+            except ValueError as e:
+                require(str(e) == "original deadline", "restart failed elsewhere")
+            else:
+                raise AssertionError("accepted restarted deadline")
+            result[name] = dict(released=entry, until=original, entry=drained["Entry"],
+                                supplied=drained["Supplied"], v0_predicate=V0_PREDICATE,
+                                accepted_v0=accepted, rejected_v0a="original deadline",
                                 diagnostic=row["Failure"])
     require(len(result) == 16, "before witnesses")
     return result
@@ -322,25 +362,36 @@ def corrupt_drain(mutation, row, proof):
         raise ValueError(mutation)
 
 
-def additions(reject, groups, by_owner, outside, rows, faults):
-    added = set()
+def additions(reject, groups, by_owner, outside, rows, faults, relabel):
+    added, relabelled = set(), {}
     proofs = {w["id"]: w for w in outside}
     pairs = [k for k,v in groups.items() if len(v) == 2]
     listings = [r for group in groups.values() for r in group if r["Drain"] is not None]
     require(len(pairs) == 6 and len(listings) == 16, "control families")
     with (baseline.HERE/"mutations.tsv").open() as f:
-        catalogue = list(csv.reader(f, delimiter="\t"))[1:]
-    for finding, selection, mutation, why in catalogue:
+        frozen = list(csv.reader(f, delimiter="\t"))[1:]
+    used = set()
+    for finding, selection, mutation, frozen_why in frozen:
+        why = frozen_why
+        if (finding, selection, mutation) in relabel:
+            replaces, why = relabel[finding, selection, mutation]
+            require(replaces == frozen_why, "amendment catalogue")
+            used.add((finding, selection, mutation))
+
         def test(identity, action):
             label = f"{finding}/{identity}/{mutation}"
             reject(label, why, action)
             added.add(label)
+            if why != frozen_why:
+                relabelled[label] = dict(frozen=frozen_why, required=why)
 
+        # Every control first replays its intact input in the same call.
         if finding == "F1":
             selected = [r for r in rows if (r["ID"].startswith("T10") if selection == "T10 both"
                                              else r["ID"].endswith("/interrupted-wait"))]
             require(len(selected) == (2 if selection == "T10 both" else 1), "call controls")
             for source in selected:
+                uncapped.replay(deepcopy(source))
                 row = deepcopy(source)
                 corrupt_calls(row, mutation)
                 test(row["ID"], lambda: uncapped.replay(row))
@@ -355,24 +406,102 @@ def additions(reject, groups, by_owner, outside, rows, faults):
                 else:
                     op, legs = deepcopy(by_owner[name]), deepcopy(groups[name])
                 names = [r["ID"] for r in groups[name]]
+                operations.operation(deepcopy(op), deepcopy(legs), names, fault)
                 corrupt_operation(mutation, op, legs)
                 test(name, lambda: operations.operation(op, legs, names, fault))
         else:
             require(finding == "F3", "unknown finding")
+            fault = ""
             if selection == "all scheduled listings":
                 targets = listings
             elif selection == "T06 both":
                 targets = [r for r in listings if r["ID"].startswith("T06")]
             else:
-                suffix = {"late EOF":"late", "capped":"capped", "refusal":"refusal"}[selection]
-                targets = faults["T01.1/"+suffix]["Children"]
+                fault = {"late EOF":"late", "capped":"capped", "refusal":"refusal"}[selection]
+                targets = faults["T01.1/"+fault]["Children"]
             require(targets, "drain controls")
             for source in targets:
-                row = deepcopy(source)
-                name = row["ID"]
-                proof = deepcopy(proofs[name])
+                name = source["ID"]
+                key = name.split("/")[1]
+                # A fault child has no outside proof of its own.
+                proof = None if fault else proofs[name]
+                operations.drain(deepcopy(source), key, deepcopy(proof), fault)
+                row, proof = deepcopy(source), deepcopy(proof)
                 if mutation == "restarted-substitution":
-                    row = faults[operations.owner(name)+"/restart"]["Children"][0]
+                    row = deepcopy(faults[operations.owner(name)+"/restart"]["Children"][0])
                 corrupt_drain(mutation, row, proof)
-                test(name, lambda: operations.drain(row, name.split("/")[1], proof))
-    return added
+                test(name, lambda: operations.drain(row, key, proof, fault))
+    require(used == set(relabel), "unused relabel")
+    return added, relabelled
+
+
+def corrupt_identity(mutation, raw, records, name, sidecar, following):
+    entry = raw[1]
+    if mutation == "lock-descriptor":
+        entry["Lock"]["Inode"] += 1
+    elif mutation == "directory-replacement":
+        entry["Lock"]["Inode"] += 1
+        entry["Directory"]["Inode"] += 1
+    elif mutation == "marker-gap":
+        entry["Marker"] = None
+    elif mutation == "marker-replacement":
+        entry["Marker"]["Inode"] += 1
+    elif mutation == "marker-rewrite":
+        entry["Marker"]["SHA256"] = "0" * 64
+    elif mutation == "retained-after-release":
+        raw[-1]["Marker"] = deepcopy(raw[0]["Marker"])
+    elif mutation == "lost-claim-marker":
+        raw[-1]["Marker"] = None
+    elif mutation == "missing-identity":
+        raw.pop()
+    elif mutation == "ordinal-drift":
+        records[name]["Events"][1]["MarkerIdentity"] = 2
+    elif mutation == "shared-identity":
+        other = sidecar[following][0]
+        for e in raw:
+            e["Lock"], e["Directory"] = deepcopy(other["Lock"]), deepcopy(other["Directory"])
+    else:
+        raise ValueError(mutation)
+
+
+def amend(reject, groups, decisions, faults, sidecar, amendment):
+    """Run the amendment controls after the whole pass checks intact."""
+    amended = set()
+    records = {op["ID"]: op for op in decisions}
+    records.update((k, v["Operation"]) for k, v in faults.items())
+    operations.identities(records, sidecar)
+    order = [op["ID"] for op in decisions]
+    by_owner = {op["ID"]: op for op in decisions}
+    selections = {
+        "all operations": order,
+        "released operations": [k for k in order if by_owner[k]["HelperRelease"]],
+        "retained operations": [k for k in order if not by_owner[k]["HelperRelease"]],
+        **{f"{case} both": [k for k in order if k.startswith(case+".") and "/" not in k]
+           for case in ("T02", "T03", "T04")}}
+    require([len(selections[k]) for k in ("all operations", "released operations", "retained operations",
+                                           "T02 both", "T03 both", "T04 both")] == [22, 6, 16, 2, 2, 2],
+            "amendment selections")
+    probes = {"unreached-evidence": ("Reached", False), "released-evidence": ("HelperRelease", True),
+              "silent-evidence": ("Error", ""), "reached-registration": ("Reached", True),
+              "reached-diagnostic": ("Reached", True)}
+    for finding, selection, mutation, why in amendment:
+        for name in selections[selection]:
+            label = f"{finding}/{name}/{mutation}"
+            legs = groups[name]
+            names = [r["ID"] for r in legs]
+            op = deepcopy(by_owner[name])
+            if mutation == "legacy-decision" or mutation in probes:
+                operations.operation(deepcopy(op), deepcopy(legs), names)
+                if mutation == "legacy-decision":
+                    op["Release"] = op["HelperRelease"]
+                else:
+                    field, value = probes[mutation]
+                    op["EvidenceProbe"][field] = value
+                reject(label, why, lambda: operations.operation(op, deepcopy(legs), names))
+            else:
+                side, recs = deepcopy(sidecar), deepcopy(records)
+                following = order[(order.index(name)+1) % len(order)]
+                corrupt_identity(mutation, side[name], recs, name, sidecar, following)
+                reject(label, why, lambda: operations.identities(recs, side))
+            amended.add(label)
+    return amended

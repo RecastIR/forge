@@ -113,7 +113,6 @@ def validate(mode):
                 file=root/(leaf+"_"+name+"_test.go")
                 file.write_text(data)
                 key=src/package/("v0_"+name+"_test.go")
-                demand(not key.exists(),"overlay shadow")
                 overlay[str(key)]=str(file)
         write(root/"overlay.json",{"Replace":overlay})
         if mode=="format":
@@ -122,20 +121,30 @@ def validate(mode):
             return
         run("gofmt","-l",*overlay.values())
         script("baseline.py",root)
+        # Only the staged subject can shadow an overlay file.
+        for key in overlay:
+            demand(Path(key).parent.is_dir() and not Path(key).exists(),"overlay shadow")
         flags=["-mod=vendor","-p=1","-buildvcs=false","-overlay="+str(root/"overlay.json")]
         run("go","vet",*flags,*("./"+p for p in SELECT),cwd=src)
         for label in (("first","repeat") if mode=="full" else ("first",)):
             bundle=root/label
             bundle.mkdir()
-            env["V0_OUT"]=str(bundle)
+            # Raw identities differ by pass. Keep them outside every bundle.
+            sidecar=root/(label+"-identities.json")
+            demand(not sidecar.exists(),"stale sidecar")
+            env["V0_OUT"],env["V0_IDENTITIES"]=str(bundle),str(sidecar)
+            # Recreate both copies so no mutation from a pass survives.
             for variant in ("git-conflict","build-conflict"):
-                shutil.copytree(root/"archive/intact",root/"archive"/variant,dirs_exist_ok=True)
+                if (root/"archive"/variant).exists():
+                    shutil.rmtree(root/"archive"/variant)
+                shutil.copytree(root/"archive/intact",root/"archive"/variant)
             script("record.py",bundle)
             for package,names in SELECT.items():
                 run("go","test",*flags,"-count=1","-parallel=1","-v","-run",
                     "^Test("+"|".join(names)+")$","./"+package,cwd=src)
+            demand(sidecar.is_file(),"missing sidecar")
             if mode!="unit":
-                script("replay.py",bundle,mode)
+                script("replay.py",bundle,mode,sidecar)
         log=(root/"commands.log").read_text()
         for names in SELECT.values():
             for name in names:
@@ -144,7 +153,7 @@ def validate(mode):
         if mode=="full":
             moved=root/"moved bundle"
             shutil.copytree(root/"first",moved)
-            script("replay.py",moved,mode)
+            script("replay.py",moved,mode,root/"first-identities.json")
             inventories=[{f.name:limits.digest(f) for f in (root/path).iterdir()}
                          for path in ("first","repeat","moved bundle")]
             demand(inventories[0]==inventories[1]==inventories[2],"replay changed")

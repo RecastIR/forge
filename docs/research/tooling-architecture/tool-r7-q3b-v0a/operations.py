@@ -12,6 +12,10 @@ DRAIN_ERRORS = {"writer": "context deadline exceeded", "overflow": "configured i
                 "denied": "unexpected EOF"}
 SECOND = {"selected", "xml", "diagnostic"}
 PAIR = {"T02", "T03", "T04"}
+# The first failing evidence check in a synthetic workspace. Later checks
+# are not reached, so refusal does not identify every missing input.
+NO_RECIPE = "open Makefile: no such file or directory"
+LEGACY = {"Ack", "SilentAck", "Release", "SilentRelease"}
 
 
 def owner(name):
@@ -53,14 +57,14 @@ def drain(row, key, outside=None, fault=""):
                 require(not row["Complete"] and "deadline exceeded" in row["Failure"], "late completion")
             expected = deadline + 1 if fault == "late" else deadline if key == "writer" else entry
             require(completed == expected and entry <= completed, "drain completion")
-        require(row["Completed"] == completed, "drain completion")
+        require(row["Completed"] == completed, "completion record")
         require(data["Error"] == DRAIN_ERRORS.get(key, ""), "drain outcome")
         if outside is not None:
             require(outside.get("drain_ns") == [entry, supplied, completed], "outside drain")
     elapsed = row["Completed"] - row["Retiring"] if row["Started"] else 0
     require(type(row.get("Elapsed")) is int and row["Elapsed"] == elapsed, "elapsed")
     if row["Complete"]:
-        require(row["EOF"] and row["Started"] and elapsed <= row["Budget"], "late completion")
+        require(row["EOF"] and row["Started"] and elapsed <= row["Budget"], "completion window")
 
 
 def transport(row, key, fault):
@@ -90,16 +94,16 @@ def child(row, outside, fault=""):
     vector = v0.VECTORS[name]
     expected = (None, "") if script == "no-room" else (vector["argv"], vector["cwd"])
     require((row["Argv"], row["Cwd"]) == expected, "command binding")
-    require(not {"Ack", "SilentAck", "Release", "SilentRelease", "LockClosed", "Claim"} & row.keys(),
-            "premature decision")
-    require(row["Field"] == field(key), "observation field")
+    require(not {*LEGACY, "ComputedAck", "SilentComputedAck", "HelperRelease", "SilentHelperRelease",
+                 "LockClosed", "Claim"} & row.keys(), "premature decision")
+    require(row["Field"] == field(key), "child field")
     # The legacy projection still checks the frozen per-child expectations.
     # Every invocation additionally passes the uncapped protocol parser.
     if fault == "second-no-room":
         require(row["Trace"] == dict(primary="owner_failure", cancelled=False, steps=[], retired=False,
                                       retirement_ns=0) and row["Code"] is None and not row["Timeout"]
                 and not any(row[k] for k in ("Started", "Retiring", "Budget", "Cutoff"))
-                and [c["Result"] for c in row["Calls"]] == ["", ""], "admission refusal")
+                and [c["Result"] for c in row["Calls"]] == ["", ""], "refused child")
     else:
         v0.lifecycle(row, script, v0.RULES[script])
     uncapped.replay(row, script)
@@ -128,7 +132,8 @@ def child(row, outside, fault=""):
 def operation(op, legs, names, fault=""):
     ident = owner(names[0])
     case = ident[:3]
-    require(op["ID"] == (ident + "/" + fault if fault else ident), "owner continuity")
+    require(not LEGACY & op.keys(), "legacy decision field")
+    require(op["ID"] == (ident + "/" + fault if fault else ident), "operation identity")
     if fault == "failed-first":
         require(len(legs) == 1 and legs[0]["Code"] == 7, "first-leg veto")
         names = names[:1]
@@ -140,7 +145,7 @@ def operation(op, legs, names, fault=""):
     events = op["Events"]
     kinds = ["acquire"] + ["begin", "end"] * len(legs) + ["ack", "make-complete", "decision", "close"]
     require([e["Kind"] for e in events] == kinds, "operation order")
-    require([e["Leg"] for e in events] == [""] + [n for n in names for _ in range(2)] + [""]*4, "leg order")
+    require([e["Leg"] for e in events] == [""] + [n for n in names for _ in range(2)] + [""]*4, "event legs")
     for e in events:
         require(e["Owner"] == op["ID"]+"/make", "owner continuity")
         require(e["Lock"] == op["ID"]+"/lock", "lock continuity")
@@ -154,7 +159,7 @@ def operation(op, legs, names, fault=""):
         start = 10*NS if fault == "second-no-room" and i else times[-1]
         require(r["Calls"][0]["Begin"] == start and r["Completed"] >= start, "shared clock")
         times.extend([start, r["Completed"]])
-    require([e["At"] for e in events] == times + [times[-1]]*4, "shared clock")
+    require([e["At"] for e in events] == times + [times[-1]]*4, "event clock")
     if case in PAIR:
         require(times[-1] <= op["Boundary"], "case expiry")
 
@@ -171,17 +176,99 @@ def operation(op, legs, names, fault=""):
         return r is not None and r["Complete"] and r["Code"] == 0 and not r["Failure"]
 
     registration_only = case in ("T01", "T02", "T06", "T07", "T08")
-    allowed = successful(reg) and (case != "T02" or successful(full))
-    allowed = allowed and (registration_only or successful(execution) and op["Report"])
+    prerequisites = successful(reg) and (case != "T02" or successful(full))
+    prerequisites = prerequisites and (registration_only or successful(execution))
+    allowed = prerequisites and (registration_only or op["Report"])
     require(op["MakeStatus"] == 0, "Make prerequisite")
     ack = 0 if allowed else 1
     if execution and execution["Code"] not in (None, 0):
         ack = execution["Code"]
     elif reg and reg["Code"] not in (None, 0):
         ack = reg["Code"]
-    require(type(op["Ack"]) is type(op["SilentAck"]) is int and
-            op["Ack"] == op["SilentAck"] == ack, "Make acknowledgement")
-    require(op["Release"] is allowed and op["SilentRelease"] is allowed, "false release")
+    # Inherited reason names. They check the computed acknowledgement and
+    # the synthetic helper release, not a delivered or production outcome.
+    require(type(op["ComputedAck"]) is type(op["SilentComputedAck"]) is int and
+            op["ComputedAck"] == op["SilentComputedAck"] == ack, "Make acknowledgement")
+    require(op["HelperRelease"] is allowed and op["SilentHelperRelease"] is allowed, "false release")
     require(op["Claim"] is (not allowed) and op["ReuseRefused"] is (not allowed), "logical claim")
-    require(events[-1]["Claim"] == ("" if allowed else op["ID"]+"/claim"), "claim continuity")
+    require(events[-1]["Claim"] == ("" if allowed else op["ID"]+"/claim"), "closing claim")
+
+    # The real checkEvidence callback runs only for a fixture execution
+    # that passed every earlier veto. It must refuse the synthetic evidence.
+    probe = op["EvidenceProbe"]
+    reached = prerequisites and not registration_only
+    require(set(probe) == {"Reached", "HelperRelease", "Error"} and probe["Reached"] is reached,
+            "evidence callback")
+    require(probe["HelperRelease"] is (prerequisites and registration_only), "evidence refusal")
+    require(probe["Error"] == (NO_RECIPE if reached else ""), "evidence error")
+    marker = [e["MarkerIdentity"] for e in events]
+    require([(e["LockIdentity"], e["DirectoryIdentity"]) for e in events] == [(1, 1)] * len(events)
+            and marker == [1] * (len(events)-1) + [0 if allowed else 1], "identity pattern")
     return allowed
+
+
+def ordinals(values):
+    seen = []
+    for value in values:
+        if value is not None and value not in seen:
+            seen.append(value)
+    return [0 if value is None else seen.index(value) + 1 for value in values]
+
+
+KEYS = {"Lock": ("Device", "Inode"), "Directory": ("Device", "Inode"), "Marker": ("Device", "Inode", "SHA256")}
+
+
+def well_formed(records, sidecar):
+    """One raw entry of the recorded shape per checkpoint of every operation."""
+    if not isinstance(sidecar, dict) or set(sidecar) != set(records):
+        return False
+    for name, op in records.items():
+        raw = sidecar[name]
+        if not isinstance(raw, list) or len(raw) != len(op["Events"]):
+            return False
+        for entry in raw:
+            if not isinstance(entry, dict) or set(entry) != set(KEYS) or entry["Lock"] is None \
+                    or entry["Directory"] is None:
+                return False
+            for kind, keys in KEYS.items():
+                value = entry[kind]
+                if value is not None and not (isinstance(value, dict) and tuple(value) == keys and all(
+                        type(value[k]) is (str if k == "SHA256" else int) for k in keys)):
+                    return False
+    return True
+
+
+def identity(entry, kind):
+    value = entry[kind]
+    return None if value is None else tuple(value[k] for k in KEYS[kind])
+
+
+def continuity(op, raw):
+    """Check one well-formed operation's raw identities against its bundle record."""
+    events = op["Events"]
+    locks = [identity(e, "Lock") for e in raw]
+    directories = [identity(e, "Directory") for e in raw]
+    markers = [identity(e, "Marker") for e in raw]
+    require(locks == directories, "lock descriptor")
+    require(len(set(locks)) == 1, "lock identity")
+    held = markers[:-1]
+    require(None not in held, "held marker")
+    require(len({m[:2] for m in held}) == 1, "marker identity")
+    require(len({m[2] for m in held}) == 1, "marker digest")
+    released = op["HelperRelease"]
+    require((markers[-1] is None) if released else (markers[-1] == held[0]), "marker release")
+    for kind, values in (("LockIdentity", locks), ("DirectoryIdentity", directories), ("MarkerIdentity", markers)):
+        require([e[kind] for e in events] == ordinals(values), "identity ordinal")
+    return {"lock": set(locks), "marker": {m for m in markers if m is not None}}
+
+
+def identities(records, sidecar):
+    """Check every operation of one pass, then their mutual disjointness."""
+    require(well_formed(records, sidecar), "identity record")
+    seen = {"lock": set(), "marker": set()}
+    for name, op in records.items():
+        found = continuity(op, sidecar[name])
+        for kind, values in found.items():
+            require(not values & seen[kind], "shared identity")
+            seen[kind] |= values
+    return len(records)

@@ -39,7 +39,7 @@ class Calls:
         require(call["PID"] == pid, "call identity")
         require(call["Begin"] == self.now and call["End"] == finish, "poll clock")
         if op in ("exit", "members", "stop", "wait", "absence"):
-            require(not self.row["Boundary"] or self.now < self.row["Boundary"], "boundary refusal")
+            require(not self.row["Boundary"] or self.now < self.row["Boundary"], "boundary call")
         self.now = finish
         return call["Result"]
 
@@ -117,7 +117,7 @@ class Calls:
             if err or members == [41]:
                 return
         require(self.now < self.until, "stop deadline")
-        self.step("kill", error=self.take("stop", "stop authority"))
+        self.step("kill", error=self.take("stop", "stop call"))
 
     def pause(self):
         self.now = min(self.now + 2 * MS, self.until)
@@ -133,7 +133,7 @@ class Calls:
                 if self.now >= self.until:
                     err = DEADLINE
                 else:
-                    members, err = self.group("settlement order")
+                    members, err = self.group("settlement poll order")
             if err or members == [41]:
                 expected = next(s for s in self.row["Trace"]["steps"] if s["operation"] == "settle")
                 if expected.get("error") == DEADLINE and expected.get("members") == [41, 42]:
@@ -159,7 +159,7 @@ class Calls:
             values = [c["Result"] for c in self.raw[self.i:self.i + 2]]
             require(values == [INTR, "pending"], "wait retry")
         while True:
-            value = self.retry("wait", "wait retry")
+            value = self.retry("wait", "wait order")
             if value != "pending":
                 break
             require(self.pause(), "wait deadline")

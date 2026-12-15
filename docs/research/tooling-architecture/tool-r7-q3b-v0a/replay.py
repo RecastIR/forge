@@ -70,8 +70,10 @@ def validate_faults(groups, faults):
                 operations.child(row, None, "" if fault == "second-no-room" and not i else fault)
 
 
-def validate(bundle, mode):
+def validate(bundle, mode, identities):
     verify_pins()
+    # Raw identities differ between passes. Keep them out of the bundle.
+    require(identities.resolve().parent != bundle.resolve(), "sidecar inside the bundle")
     require(load(bundle/"amendment.json") == baseline.pins(), "amendment binding")
     sources = load(bundle/"sources.json")
     v0.producers(sources)
@@ -98,13 +100,13 @@ def validate(bundle, mode):
     decisions = load(bundle/"operations.json")
     owners = [r for r in schedule["platform"] if r["role"] == "Make"]
     require(len(owners) == len(grouped) == len(decisions) == 22, "owner inventory")
-    releases = 0
+    helper_releases = 0
     for owner, (name, legs), decision in zip(owners, grouped.items(), decisions):
         require(owner["id"] == name+"/make" and owner["executable"] == "/usr/bin/make"
                 and owner["wait"] == "makeProcess" and owner["owner"] == legs[0]["ID"]
                 and all(row["MakeArgv"] == owner["argv"] and v0.VECTORS[row["ID"]]["cwd"] == owner["cwd"]
                         for row in legs), "Make owner")
-        releases += operations.operation(decision, legs, [r["ID"] for r in legs])
+        helper_releases += operations.operation(decision, legs, [r["ID"] for r in legs])
     for role in schedule["platform"]:
         if role["role"] == "writer":
             require(role["id"] == role["owner"]+"/writer" and role["limit"] == 4 and
@@ -112,15 +114,24 @@ def validate(bundle, mode):
                     role["argv"] == ["$PY","-I","-B","-S","$FIXTURE","writer"], "nested writer")
     faults = load(bundle/"faults.json")
     validate_faults(grouped, faults)
+    sidecar = load(identities)
+    records = {op["ID"]: op for op in decisions}
+    records.update((k, v["Operation"]) for k, v in faults.items())
+    probes = [op["EvidenceProbe"] for op in records.values()]
     result = dict(kind="synthetic", cases=61, invocations=len(rows), live_credit=0,
-                  calls=sum(len(r["Calls"]) for r in rows), owners=len(decisions), releases=releases,
-                  extra_fixtures=len(faults), max_seconds=schedule["seconds"],
+                  calls=sum(len(r["Calls"]) for r in rows), owners=len(decisions),
+                  helper_releases=helper_releases, extra_fixtures=len(faults), max_seconds=schedule["seconds"],
+                  identity_operations=operations.identities(records, sidecar),
+                  evidence_callbacks=sum(p["Reached"] for p in probes),
+                  evidence_refusals=sum(p["Reached"] and not p["HelperRelease"] for p in probes),
                   raw={p.name:sha(p.read_bytes()) for p in bundle.iterdir() if p.name != "verdict.json"})
+    require((helper_releases, result["identity_operations"], result["evidence_callbacks"],
+             result["evidence_refusals"]) == (6, 39, 2, 2), "amendment outcome")
     if mode == "controls":
         import adverse
-        result["controls"] = adverse.exercise(rows, outside, sources, schedule, decisions, faults)
+        result["controls"] = adverse.exercise(rows, outside, sources, schedule, decisions, faults, sidecar)
     save(bundle/"verdict.json", result)
 
 
 if __name__ == "__main__":
-    validate(Path(sys.argv[1]), sys.argv[2])
+    validate(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]))

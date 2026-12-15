@@ -5,6 +5,8 @@ package cteststage
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
@@ -43,21 +45,94 @@ type childRecord struct {
 	Sentinel                                                        bool
 }
 
+// Labels are occurrence-local. The ordinals number the distinct lock,
+// directory and marker identities of one operation in order of first
+// appearance. Zero means the marker is absent. Raw values go to the sidecar.
 type checkpoint struct {
-	Kind, Owner, Lock, Claim, Leg string
-	At                            int64
+	Kind, Owner, Lock, Claim, Leg                   string
+	At                                              int64
+	LockIdentity, DirectoryIdentity, MarkerIdentity int
 }
 
+// The acknowledgement is computed and never delivered to Make. The release
+// is a synthetic helper outcome under the substitutions in continuity.md.
 type operationRecord struct {
-	ID                           string
-	Boundary                     int64
-	Events                       []checkpoint
-	Ack, MakeStatus              int
-	Release, Claim, ReuseRefused bool
-	SilentAck                    int
-	SilentRelease                bool
-	Full, Registered, Executed   bool
-	Report                       bool
+	ID                                 string
+	Boundary                           int64
+	Events                             []checkpoint
+	ComputedAck, MakeStatus            int
+	HelperRelease, Claim, ReuseRefused bool
+	SilentComputedAck                  int
+	SilentHelperRelease                bool
+	Full, Registered, Executed         bool
+	Report                             bool
+	EvidenceProbe                      evidenceProbe
+}
+
+// A repeated decision with the operation's real checkEvidence callback.
+type evidenceProbe struct {
+	Reached, HelperRelease bool
+	Error                  string
+}
+
+type fileIdentity struct {
+	Device int64
+	Inode  uint64
+}
+
+type markerIdentity struct {
+	fileIdentity
+	SHA256 string
+}
+
+type rawIdentity struct {
+	Lock, Directory fileIdentity
+	Marker          *markerIdentity
+}
+
+// One fixture per operation, created on the top-level test goroutine so
+// every operation directory of a pass coexists until the test ends.
+type operationFixture struct {
+	l  Live
+	pl plan
+}
+
+func newOperationFixture(t *testing.T) operationFixture {
+	l, pl := liveFixture(t)
+	return operationFixture{l, pl}
+}
+
+func identify(info os.FileInfo) fileIdentity {
+	st := info.Sys().(*syscall.Stat_t)
+	return fileIdentity{int64(st.Dev), st.Ino}
+}
+
+// Read the held descriptor, the physical directory and the marker without
+// relying on any label or binding recorded by the operation.
+func identities(t *testing.T, lock *os.File, dir, marker string) rawIdentity {
+	held, err := lock.Stat()
+	mustV0(t, err)
+	physical, err := os.Lstat(dir)
+	mustV0(t, err)
+	r := rawIdentity{Lock: identify(held), Directory: identify(physical)}
+	info, err := os.Lstat(marker)
+	if errors.Is(err, os.ErrNotExist) {
+		return r
+	}
+	mustV0(t, err)
+	data, err := os.ReadFile(marker)
+	mustV0(t, err)
+	sum := sha256.Sum256(data)
+	r.Marker = &markerIdentity{identify(info), hex.EncodeToString(sum[:])}
+	return r
+}
+
+func ordinal[T comparable](seen *[]T, value T) int {
+	if i := slices.Index(*seen, value); i >= 0 {
+		return i + 1
+	}
+	*seen = append(*seen, value)
+	return len(*seen)
 }
 
 type trial struct {
@@ -67,8 +142,12 @@ type trial struct {
 
 func TestV0aCTest(t *testing.T) {
 	base := os.Getenv("V0_OUT")
-	if base == "" {
+	sidecar := os.Getenv("V0_IDENTITIES")
+	if base == "" || sidecar == "" {
 		t.Fatal("missing destination")
+	}
+	if rel, e := filepath.Rel(base, sidecar); e != nil || !strings.HasPrefix(rel, "..") {
+		t.Fatal("sidecar inside the bundle")
 	}
 	raw, err := os.ReadFile(filepath.Join(base, "R7.in"))
 	mustV0(t, err)
@@ -77,6 +156,7 @@ func TestV0aCTest(t *testing.T) {
 	var operations []operationRecord
 	var children []childRecord
 	faults := make(map[string]trial)
+	recorded := make(map[string][]rawIdentity)
 	for len(rows) > 0 {
 		first := rows[0]
 		name, _, _ := strings.Cut(first.ID, "/")
@@ -91,23 +171,28 @@ func TestV0aCTest(t *testing.T) {
 		}
 		legs := rows[:count]
 		rows = rows[count:]
+		var controls []string
+		switch {
+		case count == 2:
+			controls = []string{"failed-first", "second-no-room"}
+		case first.Key == "writer":
+			controls = []string{"restart"}
+		case name == "T01.1":
+			controls = []string{"capped", "refusal", "late"}
+		}
+		fixtures := map[string]operationFixture{"": newOperationFixture(t)}
+		for _, fault := range controls {
+			fixtures[fault] = newOperationFixture(t)
+		}
 		t.Run(name, func(t *testing.T) {
-			result := runOperation(t, name, legs, "")
+			result, seen := runOperation(t, name, legs, "", fixtures[""])
 			operations = append(operations, result.Operation)
 			children = append(children, result.Children...)
-			var controls []string
-			switch {
-			case count == 2:
-				controls = []string{"failed-first", "second-no-room"}
-			case first.Key == "writer":
-				controls = []string{"restart"}
-			case name == "T01.1":
-				controls = []string{"capped", "refusal", "late"}
-			}
+			recorded[name] = seen
 			for _, fault := range controls {
 				t.Run(fault, func(t *testing.T) {
 					id := name + "/" + fault
-					faults[id] = runOperation(t, id, legs, fault)
+					faults[id], recorded[id] = runOperation(t, id, legs, fault, fixtures[fault])
 				})
 			}
 		})
@@ -117,10 +202,13 @@ func TestV0aCTest(t *testing.T) {
 		mustV0(t, e)
 		mustV0(t, os.WriteFile(filepath.Join(base, file+".json"), data, 0600))
 	}
+	data, e := json.Marshal(recorded)
+	mustV0(t, e)
+	mustV0(t, writeNew(sidecar, data))
 }
 
-func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial {
-	l, pl := liveFixture(t)
+func runOperation(t *testing.T, id string, legs []stimulus, fault string, fx operationFixture) (trial, []rawIdentity) {
+	l, pl := fx.l, fx.pl
 	if legs[0].Key == "full" {
 		l.ReleaseFilter = "^(cli)$"
 		var e error
@@ -151,15 +239,30 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 	op.ID = id
 	now := time.Unix(1, 0)
 
-	// Labels are occurrence-local. Verify the actual descriptor, physical
-	// directory and original marker at every transition before recording.
+	var raw []rawIdentity
+	var locks, directories []fileIdentity
+	var markers []markerIdentity
+	record := func(kind, leg, remaining string) {
+		seen := identities(t, lock, pl.dir, marker)
+		raw = append(raw, seen)
+		c := checkpoint{Kind: kind, Owner: id + "/make", Lock: id + "/lock", Claim: remaining, Leg: leg,
+			At: stamp(now), LockIdentity: ordinal(&locks, seen.Lock),
+			DirectoryIdentity: ordinal(&directories, seen.Directory)}
+		if seen.Marker != nil {
+			c.MarkerIdentity = ordinal(&markers, *seen.Marker)
+		}
+		op.Events = append(op.Events, c)
+	}
+
+	// Verify the actual descriptor, physical directory and original marker
+	// at every transition before recording their raw identities.
 	note := func(kind, leg string) {
 		if a.lock != lock || a.record != &obs || closed {
 			t.Fatal("lost operation")
 		}
 		mustV0(t, a.verifyLock(lock))
 		mustV0(t, claim.verify())
-		op.Events = append(op.Events, checkpoint{kind, id + "/make", id + "/lock", id + "/claim", leg, stamp(now)})
+		record(kind, leg, id+"/claim")
 	}
 	note("acquire", "")
 
@@ -207,7 +310,7 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 
 	op.Full, op.Registered, op.Executed = obs.FullRegistration.settled(), obs.Registration.settled(), obs.Execution.settled()
 	op.Report = a.report.path != ""
-	op.Ack = obs.acknowledgement(l.RegistrationOnly, runErr)
+	op.ComputedAck = obs.acknowledgement(l.RegistrationOnly, runErr)
 	note("ack", "")
 
 	// Separate synthetic Make completion. The successful Make prerequisite
@@ -222,14 +325,28 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 		}
 		return a.report.verify()
 	}
-	op.Release = obs.mayRelease(l, pl.Gate, runErr, nil, verifyReport)
+	op.HelperRelease = obs.mayRelease(l, pl.Gate, runErr, nil, verifyReport)
 	note("decision", "")
+
+	// Repeat the decision with the operation's real evidence callback. The
+	// probe releases nothing and stays outside the event stream.
+	probe := &op.EvidenceProbe
+	evidence := func() error {
+		probe.Reached = true
+		err := a.checkEvidence()
+		probe.Error = failureText(err)
+		return err
+	}
+	probe.HelperRelease = obs.mayRelease(l, pl.Gate, runErr, nil, evidence)
+	if probe.HelperRelease && !l.RegistrationOnly {
+		t.Fatal("synthetic evidence accepted")
+	}
 
 	// Counterfactuals are pure helper probes, never a second handoff.
 	copyObs := obs
-	op.SilentAck = copyObs.acknowledgement(l.RegistrationOnly, nil)
-	op.SilentRelease = copyObs.mayRelease(l, pl.Gate, nil, nil, func() error { return nil })
-	if pl.Gate == "release" && op.Release {
+	op.SilentComputedAck = copyObs.acknowledgement(l.RegistrationOnly, nil)
+	op.SilentHelperRelease = copyObs.mayRelease(l, pl.Gate, nil, nil, func() error { return nil })
+	if pl.Gate == "release" && op.HelperRelease {
 		copyObs.FullRegistration = process{}
 		if copyObs.mayRelease(l, pl.Gate, nil, nil, verifyReport) {
 			t.Fatal("full Release prerequisite")
@@ -242,27 +359,28 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 	}
 
 	remaining := id + "/claim"
-	if op.Release {
+	if op.HelperRelease {
 		mustV0(t, claim.verify())
 		mustV0(t, os.Remove(marker))
 		remaining = ""
 	}
+	// Capture the closing identities while the descriptor is still open.
+	record("close", "", remaining)
 	e = lock.Close()
 	closed = true
 	mustV0(t, e)
-	op.Events = append(op.Events, checkpoint{"close", id + "/make", id + "/lock", remaining, "", stamp(now)})
 	_, e = l.plan(pl.Gate)
 	op.ReuseRefused = e != nil && strings.Contains(e.Error(), ".ctest-unsettled")
-	if !op.Release {
+	if !op.HelperRelease {
 		mustV0(t, claim.verify())
 		op.Claim = true
 	} else if e != nil {
 		t.Fatal(e)
 	}
-	if fault != "" && (op.Release || op.Ack == 0 || !op.ReuseRefused) {
+	if fault != "" && (op.HelperRelease || op.ComputedAck == 0 || !op.ReuseRefused) {
 		t.Fatal("fault released", fault)
 	}
-	return result
+	return result, raw
 }
 
 func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault string) (childRecord, error) {
