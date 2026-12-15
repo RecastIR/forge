@@ -3,11 +3,14 @@
 Adapted from the superseded Q3b reader. Boundary rows also follow the
 frozen windows.tsv. BUILD rows must match the superseded campaign byte for
 byte, and shared R7 rows may differ only by the added retirement offset.
+Every launched row also reconciles its ordered trace with the platform call
+log, counts and boundary clocks under the frozen lifecycle.md contract.
 """
 import copy
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -66,6 +69,120 @@ def boundary(row, rule):
         check(rule == "expired" and budget <= 0, "expired window")
 
 
+CALLS = ("open","start","close","exit","members","stop","wait","absence","release")
+# The test kit records only the first calls of each polled kind (script.go).
+CAP = {"exit": 5, "members": 5, "wait": 4}
+COUNTED = ("exit", "members", "wait")
+LIFECYCLE = ("observe","members","authority","recheck","kill","stop_expired",
+             "settlement_poll","additional","settle","reap","absent")
+
+
+def boundary_refused(row, step):
+    error = step.get("error") or ""
+    if "enclosing boundary reached" in error:
+        return True
+    if None in (row.get("Retiring"), row.get("Boundary")):
+        return False
+    return "deadline exceeded" in error and row["Retiring"] + row["Budget"] == row["Boundary"]
+
+
+def account(row, steps, body, first):
+    # Parse the lifecycle calls step by step. A state is the log position and
+    # the recorded count of each capped kind. Calls past the cap are issued
+    # but not recorded, so the parse consumes them invisibly.
+    def emit(states, kind):
+        out = set()
+        for pos, counts in states:
+            if kind in CAP and counts[COUNTED.index(kind)] >= CAP[kind]:
+                out.add((pos, counts))
+            elif pos < len(body) and body[pos] == kind:
+                if kind in CAP:
+                    i = COUNTED.index(kind)
+                    counts = counts[:i] + (counts[i] + 1,) + counts[i+1:]
+                out.add((pos + 1, counts))
+        return out
+
+    def run(states, kinds):
+        for kind in kinds:
+            states = emit(states, kind)
+        return states
+
+    def repeat(states, kinds, least):
+        for _ in range(least):
+            states = run(states, kinds)
+        seen = frontier = set(states)
+        while frontier:
+            frontier = run(frontier, kinds) - seen
+            seen = seen | frontier
+        return seen
+
+    states = {(0, (0, 0, 0))}
+    known = False
+    i = 0
+    while i < len(steps):
+        step = steps[i]
+        op = step["operation"]
+        refused = boundary_refused(row, step)
+        if op not in LIFECYCLE or first is not None and i > first:
+            pass
+        elif op == "observe":
+            states = repeat(states, ["exit"], 0 if refused else 1)
+        elif op in ("members", "recheck"):
+            states = states if refused else emit(states, "members")
+        elif op == "authority":
+            states = states if refused else emit(states, "exit")
+        elif op == "kill":
+            states = states if refused else emit(states, "stop")
+        elif op in ("settlement_poll", "settle"):
+            group = [s["operation"] for s in steps[i:i+3]]
+            witnessed = op == "settlement_poll"
+            check(group == ["settlement_poll","additional","settle"] if witnessed else True, "settlement group")
+            if not known:
+                states = repeat(states, ["exit"], 0)
+            if witnessed:
+                states = repeat(run(states, ["exit","members"]), ["exit","members"], 0)
+                i += 2
+            final = steps[i]
+            if "members" in final:
+                states = run(states, ["exit","members"])
+            elif boundary_refused(row, final):
+                states = run(states, ["exit"]) | (set() if "exit" in final else states)
+            elif "terminal_conflict" in final or not final.get("error"):
+                states = run(states, ["exit"])
+            else:
+                states = run(states, ["exit"]) | run(states, ["exit","members"])
+            step = final
+        elif op == "reap":
+            states = repeat(states, ["wait"], 0 if refused else 1)
+        elif op == "absent":
+            states = states if refused else emit(states, "absence")
+        known = known or "exit" in step
+        i += 1
+    return any(pos == len(body) for pos, _ in states)
+
+
+def reconcile(name, row, steps, ops, by, calls):
+    check(set(calls) <= set(CALLS), "call kind")
+    check(calls[:3] == ["open","start","close"] and calls[-1] == "release" and
+          all(calls.count(k) == 1 for k in ("open","start","close","release")), "envelope")
+    body = calls[3:-1]
+    phases = "".join("w" if k == "wait" else "a" if k == "absence" else "o" for k in body)
+    check(re.fullmatch("o*w*a?", phases), "call order")
+    refusals = [i for i, s in enumerate(steps) if s["operation"] in LIFECYCLE and boundary_refused(row, s)]
+    first = refusals[0] if refusals else None
+    if first is not None:
+        check(all(boundary_refused(row, s) for s in steps[first:] if s["operation"] in LIFECYCLE), "monotonic boundary")
+    if row.get("Boundary") is not None and row["Boundary"] <= 0:
+        check(body == [], "lifecycle after boundary")
+    blocked = first is not None and "reap" in ops and ops.index("reap") > first
+    waits = 3 if name == "pending-wait" else 4 if name == "C07-timeout" else 0 if "reap" not in ops or blocked else 1
+    check(calls.count("wait") == waits, "waits")
+    consumed = "exit" in by.get("reap", {})
+    check(row["Consumed"] == int(consumed) and (waits > 0 or not consumed), "consumption")
+    check(row["Stops"] == calls.count("stop") and row["Absence"] == calls.count("absence"), "probe counts")
+    check(account(row, steps, body, first), "call accounting")
+
+
 def verify(consumer, row, expected):
     name, primary, code, retired, stops, consumed, absence = expected
     rule = WINDOWS.get(name)
@@ -100,6 +217,7 @@ def verify(consumer, row, expected):
     check(ops[0] == "acquire" and ops[-1] == "release" and "seal" in ops, "authority")
     ranks = "acquire observe members authority recheck kill settlement_poll additional settle seal reap absent release".split()
     check(ops == sorted(ops, key=ranks.index), "order")
+    reconcile(name, row, steps, ops, by, calls)
     check(("observe" in ops) == (name != "after"), "observation")
     check(signed(by.get("observe", {}).get("exit")) == row["Code"], "primary sample")
     check(("kill" in ops) == bool(int(stops)), "stop")
@@ -231,6 +349,73 @@ def parity(folder):
 BOUNDARY_MUTATIONS = ("claim retirement","extend window","earlier boundary","late cutoff","hide refusal")
 
 
+def catalogue():
+    with (HERE/"mutations.tsv").open() as stream:
+        rows = list(csv.reader(stream, delimiter="\t"))
+    check(rows[0] == ["control","consumer","selection","action","calls","where","expected"], "catalogue header")
+    return rows[1:]
+
+
+def selected(selection, who, row):
+    calls = row["Operations"] or []
+    rule = WINDOWS.get(row["Case"]) if who == "R7" else None
+    families = {
+        "boundary-failure": bool(rule and rule["failures"]),
+        "pre-start": row.get("Boundary") is not None and row["Boundary"] <= 0,
+        "consumed": row["Consumed"] == 1,
+        "absence": "absence" in calls,
+        "waited": "wait" in calls,
+        "launched": bool(row["Trace"].get("pid")),
+    }
+    return families[selection] if selection in families else selection == row["Case"]
+
+
+def place(calls, where):
+    last = len(calls) - 1 - calls[::-1].index("wait") if "wait" in calls else None
+    return {"after:close": calls.index("close") + 1, "before:release": len(calls) - 1,
+            "after:absence": calls.index("absence") + 1 if "absence" in calls else None,
+            "before:absence": calls.index("absence") if "absence" in calls else None,
+            "last:wait": last, "after:last:wait": None if last is None else last + 1}[where]
+
+
+def variants(control, row):
+    name, _, _, action, kinds, where, expected = control
+    calls = row["Operations"]
+    if action == "insert":
+        check(expected == "reject", "catalogue expectation")
+        at = place(calls, where)
+        for kind in kinds.split(","):
+            yield name+"/"+kind, calls[:at] + [kind] + calls[at:], False
+    elif where == "each":
+        check(action == "delete" and kinds == "any" and expected == "reject-unless-adjacent-poll", "catalogue sweep")
+        for at, kind in enumerate(calls):
+            poll = kind in ("exit","members") and kind in calls[max(0, at-1):at] + calls[at+1:at+2]
+            yield f"{name}/{at}:{kind}", calls[:at] + calls[at+1:], poll
+    else:
+        check(action == "delete" and expected == "reject", "catalogue expectation")
+        at = place(calls, where)
+        check(calls[at] == kinds, "catalogue position")
+        yield name, calls[:at] + calls[at+1:], False
+
+
+def lifecycle_controls(who, row, want, result):
+    for control in catalogue():
+        if control[1] not in ("both", who) or not selected(control[2], who, row):
+            continue
+        for label, calls, poll in variants(control, row):
+            changed = copy.deepcopy(row)
+            changed["Operations"] = calls
+            key = who+"/"+row["Case"]+"/"+label
+            result["applied"][control[0]] = result["applied"].get(control[0], 0) + 1
+            try:
+                verify(who, changed, want)
+            except (ValueError, KeyError) as error:
+                result["rejected"][key] = str(error)
+            else:
+                check(poll, "accepted "+key)
+                result["indistinguishable"].append(key)
+
+
 def mutate(row, action):
     changed = copy.deepcopy(row)
     if action == "claim retirement":
@@ -253,6 +438,7 @@ def main(folder):
     result = {"controls":{}, "omissions":{}, "family":outside_group(),
               "streams":verify_streams(folder/"streams.json")}
     result["mutations"] = {}
+    result["lifecycle"] = dict(applied={}, rejected={}, indistinguishable=[])
     for who in ("BUILD","R7"):
         path = folder/(who+".json")
         records = read(path)
@@ -262,6 +448,7 @@ def main(folder):
             verify(who,row,want)
             name = want[0]
             verdicts[name] = dict(primary=want[1],retired=bool(int(want[3])),eligible=row["Eligible"])
+            lifecycle_controls(who, row, want, result["lifecycle"])
             for i,step in enumerate(row["Trace"]["steps"]):
                 changed = copy.deepcopy(row)
                 del changed["Trace"]["steps"][i]
@@ -300,6 +487,13 @@ def main(folder):
         result["omissions"][who] = mutations
         result[who] = hashlib.sha256(path.read_bytes()).hexdigest()
     check(set(WINDOWS) == {r[0] for r in expected if r[0].startswith("R7-")}, "frozen windows")
+    # Every catalogue control must apply. A named control applies once.
+    applied = result["lifecycle"]["applied"]
+    for control in catalogue():
+        families = ("boundary-failure","pre-start","consumed","absence","waited","launched")
+        check(applied.get(control[0], 0) >= 1, "unapplied control "+control[0])
+        if control[2] not in families:
+            check(applied[control[0]] == 1, "named control "+control[0])
     result["parity"] = parity(folder)
     (folder/"verdicts.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
 
