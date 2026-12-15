@@ -1,0 +1,210 @@
+{
+  "controls": [
+    {
+      "id": "C08.zero-execution",
+      "occurrence": "dev/guest_process#310",
+      "profile": "parent",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C10.duplicate-case",
+      "occurrence": "dev/guest_process_managed#59",
+      "profile": "parent",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C11.managed-product",
+      "occurrence": "dev/guest_process_managed#59",
+      "other": "dev/guest_process_managed#63",
+      "profile": "parent",
+      "rule": "request.inputs"
+    },
+    {
+      "id": "C11.reference-observation",
+      "occurrence": "dev/guest_process_managed#8",
+      "profile": "parent",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C12.missing-trace",
+      "occurrence": "dev/guest_process#305",
+      "profile": "parent",
+      "rule": "file.missing"
+    },
+    {
+      "id": "C12.missing-observed-ir",
+      "occurrence": "dev/guest_process_managed#83",
+      "profile": "parent",
+      "rule": "file.missing"
+    }
+  ],
+  "lift": "1b8cf7598936a0706193cb20a24e57fc4dd05ae0",
+  "profiles": {
+    "jump": {
+      "bytes": 18664869,
+      "commitment": "0a03b899b94d1ef3e42eabd8978279d9ce0909605e41db9b77c44ed02ea78778",
+      "files": 14700,
+      "lanes": 245,
+      "occurrences": 38459,
+      "primary": "d70e1d05c4123cef7d5327918b3ca49c74c2a156353b9212226ce728cfbf30df",
+      "streams": {
+        "dev/guest_process": {
+          "cases": 424,
+          "changes": {
+            "bindings": 182,
+            "effects": 183,
+            "new_files": 175,
+            "products": 171,
+            "streams": 48
+          },
+          "records": 36
+        },
+        "dev/guest_process_managed": {
+          "cases": 206,
+          "changes": {
+            "bindings": 373,
+            "controlled_rvas": 87,
+            "effects": 361,
+            "new_files": 244,
+            "products": 203,
+            "streams": 107
+          },
+          "managed": {
+            "commands": 266,
+            "families": 10,
+            "groups": 29,
+            "mutations": 5,
+            "references": 31
+          }
+        },
+        "release/guest_process": {
+          "cases": 424,
+          "changes": {
+            "bindings": 182,
+            "effects": 183,
+            "new_files": 175,
+            "products": 171,
+            "streams": 48
+          },
+          "records": 36
+        },
+        "sanitize/guest_process": {
+          "cases": 424,
+          "changes": {
+            "bindings": 182,
+            "effects": 183,
+            "new_files": 175,
+            "products": 171,
+            "streams": 48
+          },
+          "records": 36
+        },
+        "sanitize/guest_process_managed": {
+          "cases": 206,
+          "changes": {
+            "bindings": 373,
+            "controlled_rvas": 87,
+            "effects": 361,
+            "new_files": 244,
+            "products": 203,
+            "streams": 107
+          },
+          "managed": {
+            "commands": 266,
+            "families": 10,
+            "groups": 29,
+            "mutations": 5,
+            "references": 31
+          }
+        }
+      }
+    },
+    "parent": {
+      "bytes": 18620957,
+      "commitment": "d7982b21a498ab7eee5485d0012dff168fd4af560492a3d32e12da3b592bf4ba",
+      "files": 14605,
+      "lanes": 247,
+      "occurrences": 38499,
+      "primary": "1bac5c77df96bd97c8f575a4a311e317c544c42fcb07746a73791e309b8827cd",
+      "streams": {
+        "dev/guest_process": {
+          "cases": 424,
+          "changes": {
+            "bindings": 182,
+            "effects": 183,
+            "new_files": 175,
+            "products": 171,
+            "streams": 48
+          },
+          "records": 36
+        },
+        "dev/guest_process_managed": {
+          "cases": 206,
+          "changes": {
+            "bindings": 373,
+            "controlled_rvas": 87,
+            "effects": 361,
+            "new_files": 244,
+            "products": 203,
+            "streams": 107
+          },
+          "managed": {
+            "commands": 266,
+            "families": 10,
+            "groups": 29,
+            "mutations": 5,
+            "references": 31
+          }
+        },
+        "release/guest_process": {
+          "cases": 424,
+          "changes": {
+            "bindings": 182,
+            "effects": 183,
+            "new_files": 175,
+            "products": 171,
+            "streams": 48
+          },
+          "records": 36
+        },
+        "sanitize/guest_process": {
+          "cases": 424,
+          "changes": {
+            "bindings": 182,
+            "effects": 183,
+            "new_files": 175,
+            "products": 171,
+            "streams": 48
+          },
+          "records": 36
+        },
+        "sanitize/guest_process_managed": {
+          "cases": 206,
+          "changes": {
+            "bindings": 373,
+            "controlled_rvas": 87,
+            "effects": 361,
+            "new_files": 244,
+            "products": 203,
+            "streams": 107
+          },
+          "managed": {
+            "commands": 266,
+            "families": 10,
+            "groups": 29,
+            "mutations": 5,
+            "references": 31
+          }
+        }
+      }
+    },
+    "witness": {
+      "bytes": 273588,
+      "commitment": "47ee2fb6d25c84a50d6bad5626439e3829240b67fc2b07baa0a7ad3f585f9a94",
+      "files": 279,
+      "lanes": 16,
+      "occurrences": 729
+    }
+  },
+  "version": 2
+}
