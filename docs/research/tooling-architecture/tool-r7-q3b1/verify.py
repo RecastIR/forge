@@ -19,6 +19,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 SUPERSEDED = HERE.parent/"tool-r7-q3b"
 FROZEN = "c19826c56bf0ff730bd8b0d8285e0ded3fcd3521"
+# The lifecycle reconciliation contract was frozen before the F5 and F6 fixes.
+LIFECYCLE = "89c95609d4ae4522bf688f3790ffa1c8020f7939"
 # Reuse the retained local installation fingerprint and private process-tree
 # sampler only. Never call the historical task's validation entry point.
 spec = importlib.util.spec_from_file_location("limits", HERE.parent / "tool-r7-q4a/validate.py")
@@ -107,6 +109,8 @@ def validate(mode):
         # Expectations frozen before the correction stay byte for byte.
         demand(subprocess.run(["git","diff","--quiet",FROZEN,"--",*(str(HERE/n) for n in
                ("expected.tsv","windows.tsv","boundary.md"))],cwd=ROOT).returncode==0,"frozen expectations")
+        demand(subprocess.run(["git","diff","--quiet",LIFECYCLE,"--",*(str(HERE/n) for n in
+               ("lifecycle.md","mutations.tsv"))],cwd=ROOT).returncode==0,"frozen lifecycle contract")
         fmt = ["./internal/reservedwait", "./compilation-units/owner.go",
                "./compilation-units/reserved_test.go", "./compilation-units/provenance.go",
                "./compilation-units/owner_test.go", "./internal/cteststage/retirement.go",
@@ -145,6 +149,7 @@ def validate(mode):
             run(PY,"-I","-B","-S",SUPERSEDED/"history.py",root/"history.json")
             run(PY,"-I","-B","-S",HERE/"impact.py",root/"impact.json")
             run(PY,"-I","-B","-S",HERE/"inventory.py",root/"inventory.json","--list")
+            run(PY,"-I","-B","-S",HERE/"witness.py",root,"--reader",root/"first")
         if mode=="omissions":
             run(PY,"-I","-B","-S",HERE/"omissions.py",root)
             run(PY,"-I","-B","-S",HERE/"witness.py",root)

@@ -1,7 +1,8 @@
 """Q3b.1 single-check omissions in disposable Go overlays, using only injected tests.
 
 The first ten repeat the original Q3b controls. The R7 expiry control now
-targets R7-cutoff. The rest cover the enclosing boundary correction.
+targets R7-cutoff. The rest cover the enclosing boundary correction and the
+settlement guard before admission.
 """
 import hashlib
 import json
@@ -54,6 +55,9 @@ CASES = [
      R7,"Q3b1Settlement/R7-exhausted","unsettled acknowledgement"),
     ("routing", CTEST, "if p == &a.record.FullRegistration {", "if false {",
      R7,"Q3b1Routing/full-failure","partial listing misplaced"),
+    ("guard", LIVE, "r.Execution.Exit == nil || !r.Execution.settled() || ctx.Err()",
+     "r.Execution.Exit == nil || ctx.Err()",
+     R7,"Q3b1Settlement/C05-persistent","unsettled admission"),
 ]
 
 
