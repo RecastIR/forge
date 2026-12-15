@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -84,7 +85,8 @@ func boundaryWindow(t *testing.T, name string, r *retirement) {
 // Handle release is local cleanup. Only a confirmed retirement may lift the
 // build-root claim or acknowledge success, even if the error were lost.
 func TestQ3b1Settlement(t *testing.T) {
-	for _, name := range []string{"normal", "C05-persistent", "R7-acquire-expiry", "R7-exhausted", "R7-stalled"} {
+	cases := []string{"normal", "C05-persistent", "C07-reuse", "C07-timeout", "R7-acquire-expiry", "R7-exhausted", "R7-stalled"}
+	for _, name := range cases {
 		t.Run(name, func(t *testing.T) {
 			x := testkit.New(t, name, false)
 			var p process
@@ -107,13 +109,32 @@ func TestQ3b1Settlement(t *testing.T) {
 					}
 				}
 			}
-			if settled {
-				return
+
+			// Admissible up to the settlement guard: successful Make, a live
+			// context, a real plan and a lock on its directory. The live claim
+			// is deliberately absent, so the lock check after the guard fails
+			// visibly. Reaching that diagnostic is the sentinel.
+			l, plan := liveFixture(t)
+			lock, e := os.Open(plan.dir)
+			if e != nil {
+				t.Fatal(e)
 			}
-			o := Owner{Stderr: io.Discard, Now: time.Now}
-			result := o.liveOutcome(context.Background(), &operation{record: &r}, &publication{now: time.Now}, time.Now(), err)
-			if result.Status == 0 || result.Oracle != nil {
-				t.Fatal("unsettled admission", result)
+			defer lock.Close()
+
+			for _, e := range []error{err, nil} {
+				var stderr bytes.Buffer
+				o := Owner{Stderr: &stderr, Now: time.Now}
+				record := r
+				a := operation{plan: plan, live: l, lock: lock, record: &record}
+				result := o.liveOutcome(context.Background(), &a, &publication{now: time.Now}, time.Now(), e)
+				reached := strings.Contains(stderr.String(), "missing live claim")
+
+				if settled && !reached {
+					t.Fatal("settled run did not reach verification", result, stderr.String())
+				}
+				if !settled && (reached || result.Status == 0 || result.Oracle != nil) {
+					t.Fatal("unsettled admission", result, e)
+				}
 			}
 		})
 	}
