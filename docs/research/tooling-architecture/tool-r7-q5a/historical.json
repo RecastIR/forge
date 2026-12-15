@@ -1,0 +1,814 @@
+{
+  "generations": {
+    "build4": {
+      "attempt": null,
+      "expected": "blocked",
+      "files": [
+        {
+          "sha256": "1b126427315530e83577635e6dce7f692a35fa6b5e13beb7e594933ffd39b02d",
+          "source": "build4record:docs/research/compilation-units/retirement/evidence.tar.gz"
+        },
+        {
+          "sha256": "c0d6c8f57e7ed317fd781cfcd000a44c5d97455c3a48a6563e05947bfaa82dbb",
+          "source": "build4record:docs/research/compilation-units/retirement/SHA256SUMS"
+        },
+        {
+          "sha256": "73dae1a8f39bf197b0abd5e712d3334c08215847bc5285105a34f581a290345d",
+          "source": "build4record:docs/research/compilation-units/retirement/review.json"
+        }
+      ],
+      "gaps": [
+        "Go verifier not run",
+        "all nine BUILD obligations remain open"
+      ],
+      "generation": [
+        "forge-build1-native-mechanism-v4",
+        "forge-build1-runner-build-v2"
+      ],
+      "producer": {
+        "revision": "afe5209af0896f266e1ddb78521cb753bddf045d",
+        "tree": "183b31d392eaff1dc8f8af86a6460265c15cd73f"
+      },
+      "publication": {
+        "revision": "d04c48292d173587a19da757d519af5b62e1b801",
+        "tree": "cd49a1b2005595150577a2f7ace32faa28a36105"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "afe5209af0896f266e1ddb78521cb753bddf045d",
+        "tree": "183b31d392eaff1dc8f8af86a6460265c15cd73f"
+      }
+    },
+    "build5": {
+      "attempt": null,
+      "expected": "blocked",
+      "files": [
+        {
+          "sha256": "69cc0d1ceca2d24c9a6efb6e165f060b5286fb4f613712a91d727a19baf436cc",
+          "source": "build5record:docs/research/compilation-units/retirement-f1/evidence.tar.gz"
+        },
+        {
+          "sha256": "68d5c6418b5619371ea7cecdf889289850058dc7c6b8cd9a0606e0cd11a3b3fd",
+          "source": "build5record:docs/research/compilation-units/retirement-f1/SHA256SUMS"
+        },
+        {
+          "sha256": "f24b33df68f87c9bdbd411ed2446031cbe69bffc627aa146b1ae265954ec7e42",
+          "source": "build5record:docs/research/compilation-units/retirement-f1/review.json"
+        }
+      ],
+      "gaps": [
+        "Go verifier not run",
+        "all nine BUILD obligations remain open"
+      ],
+      "generation": [
+        "forge-build1-native-mechanism-v5",
+        "forge-build1-runner-build-v3"
+      ],
+      "producer": {
+        "revision": "9d714ca5143b59d6401995bb652bb3b427136dd6",
+        "tree": "16d46b811bab341f5abbaa1bbb790d5d23d16c4d"
+      },
+      "publication": {
+        "revision": "516efc832c220bebbe49f684df12c36d5f1afda8",
+        "tree": "47ee2177ab8c7e9ccf83522a4cb397e633cdf8cc"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "9d714ca5143b59d6401995bb652bb3b427136dd6",
+        "tree": "16d46b811bab341f5abbaa1bbb790d5d23d16c4d"
+      }
+    },
+    "cohort": {
+      "attempt": null,
+      "expected": "failed",
+      "files": [
+        {
+          "sha256": "b124d0baef3918884120c1c5aec4ba0d33282bcd3600b9aa5aad8fd7a548bc16",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/SHA256SUMS"
+        },
+        {
+          "sha256": "085a57c8d235afb22d3f26fa56d9f503e29a7674258541c5305c9997e0bca0a3",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/context.json"
+        },
+        {
+          "sha256": "af74a2019cbf1fe8b13d8da37d23394942974c60a0449bcf4782f1f92fe96a50",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/plan.json"
+        },
+        {
+          "sha256": "f87f8bd08f7a4973940d533a9d72b82c4a8603ff351116aa3144694e960b1651",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/dev.xml.gz"
+        },
+        {
+          "sha256": "b78e365979171749627363b64fb2cf810f37ef4fb1d243ec0baa32553b089b4a",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/dev.ctest.log.gz"
+        },
+        {
+          "sha256": "663d4e1157b65ad0dbe44feb8c7bb1bb963c46f5bcce1704f40c0396bbe8c5ea",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/dev.LastTest.log.gz"
+        },
+        {
+          "sha256": "a7419c547db742d8e4d8470220b444a0d4f9663d1c9789b8a15b5f6634592a76",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/dev.inventory.json.gz"
+        },
+        {
+          "sha256": "9ebd26dbba5ba54010039aa897bbbd962287887974f5a5025fb70be62c69eeb7",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/end.json"
+        },
+        {
+          "sha256": "54cd976ca37f10a15680537e9721675268cb78015601262ce4e4021d69a85eea",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/halted"
+        },
+        {
+          "sha256": "54cd976ca37f10a15680537e9721675268cb78015601262ce4e4021d69a85eea",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/evidence/watchdog"
+        }
+      ],
+      "gaps": [
+        "prefix only",
+        "descendants UNCONFIRMED",
+        "treatment, combined and pairs unstarted"
+      ],
+      "generation": [
+        "diagnostic-ctest"
+      ],
+      "producer": {
+        "revision": "692949060ef95684ef43ea135b6b54df1bd62ab6",
+        "tree": "f07c913ccf9503d5d049cc166e56411d0925b0e8"
+      },
+      "publication": {
+        "revision": "398bf64ac5d9f8dd2902647c8c1329d9bebeaa15",
+        "tree": "be16b62e648c4bc9f4f44d5f39d9097a9c76abda"
+      },
+      "qualification": "denied",
+      "run": "diagnostic-d2006c58-dbe4-47c7-baca-e375cc877c54",
+      "subject": {
+        "revision": "7f29434e5780cad7e36ef69deb12dcde00f3ceba",
+        "tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37"
+      }
+    },
+    "console": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "11207ff529f91c49e6e908fd27503719dcae1aa9486b2c0cbb3d1248b63f5580",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/console.jsonl.gz"
+        },
+        {
+          "sha256": "4ebde235c10e612ad1c8e17dd9e53b9ab983d3f40e10c958849df7f2a2d19210",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/console.profile.json.gz"
+        },
+        {
+          "sha256": "7251105dccc70c2869203cb851d0b55eda42bbf9a0b04260f03caaeb260de4d0",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/attribution.json"
+        }
+      ],
+      "gaps": [
+        "no full argv, JUnit bytes or settlement chain",
+        "innermost active labels only"
+      ],
+      "generation": [
+        "profile-native"
+      ],
+      "producer": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      },
+      "publication": {
+        "revision": "c5dfdf15f276c0c7bf4a5075b4a23e0ea56c683d",
+        "tree": "150647e93dcf9ce60e01f8d290580e34758827c5"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      }
+    },
+    "controls": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "6af5de96863ceb905dffcf2697b22bb8e7e63099f712a0ae73315c11ed18fde8",
+          "source": "controlrecord:docs/research/application-workloads/a2-rec2b1/follow-up/controls.json"
+        },
+        {
+          "sha256": "59c484d25d1d50ce07dc2eeefebf584646e3213ebb310954e794aaaffc0c45af",
+          "source": "controlrecord:docs/research/application-workloads/a2-rec2b1/follow-up/omissions.json"
+        }
+      ],
+      "gaps": [
+        "raw tools and non-published mutant outputs absent"
+      ],
+      "generation": [
+        "saved-controls",
+        "omissions"
+      ],
+      "producer": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      },
+      "publication": {
+        "revision": "840b54ce1503d635f5fb0e830c3f2d8363b98b0e",
+        "tree": "53d539bc0cc1690dc8fa5099cdf48ebdb750e701"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      }
+    },
+    "corrected": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "1a6b4fbfe91cf0332e7d1894d0d6da92874d057213db11282aff2dc5969a70f2",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/corrected.jsonl.gz"
+        },
+        {
+          "sha256": "a355193beb335240151b9242d9f96a030d77310759a5acaf9db65257c7a849a1",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/corrected.profile.json.gz"
+        },
+        {
+          "sha256": "7251105dccc70c2869203cb851d0b55eda42bbf9a0b04260f03caaeb260de4d0",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/attribution.json"
+        }
+      ],
+      "gaps": [
+        "no full argv, JUnit bytes or settlement chain",
+        "innermost active labels only"
+      ],
+      "generation": [
+        "profile-native"
+      ],
+      "producer": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      },
+      "publication": {
+        "revision": "c5dfdf15f276c0c7bf4a5075b4a23e0ea56c683d",
+        "tree": "150647e93dcf9ce60e01f8d290580e34758827c5"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      }
+    },
+    "crt": {
+      "attempt": 1,
+      "expected": "reference-only",
+      "files": [
+        {
+          "sha256": "9fd15d59d3f84203f6d826a904b2feb30e6ec7d3560e274c3110a3c582df42ed",
+          "source": "crtpublication:docs/research/application-workloads/a2-crt1/native/receipts.json"
+        },
+        {
+          "sha256": "88bd01db55878b993b41374133481d08f6516c06f8669da9cb473d2f1e259e14",
+          "source": "crtpublication:docs/research/application-workloads/a2-crt1/native/observations.bin.gz"
+        },
+        {
+          "sha256": "27af7b0dc7e8992ec58c7de155d787b6a5031d2c4df18f7724e425e1d5b96984",
+          "source": "crtpublication:docs/research/application-workloads/a2-crt1/stage1/windows.zip"
+        }
+      ],
+      "gaps": [
+        "independent Windows run ID only"
+      ],
+      "generation": [
+        "forge.stricmp.native.v1"
+      ],
+      "producer": {
+        "revision": "c28e877e53770114f81e2dd5fdd49dfa15fbe90d",
+        "tree": "d95c5627c469cf4a4a1a24903dc364cd67cb9476"
+      },
+      "publication": {
+        "revision": "7c949ee04479f457a87716c8d2975cf1d6be36f3",
+        "tree": "b7cab1efe71ecafc6f051d64bd7855cbaec55feb"
+      },
+      "qualification": "denied",
+      "run": "49121648299",
+      "subject": {
+        "revision": "ab378a5b5571addd0bbc3ffbfe381c7401556a75",
+        "tree": "eb4af6c35cc7f735655d9d7148042a6786f76447"
+      }
+    },
+    "early": {
+      "attempt": null,
+      "expected": "failed",
+      "files": [
+        {
+          "sha256": "47902dfc1daa30e561a984f47d2f897d297af1e1d74de4c48bdf10886c0e61fb",
+          "source": "prior:docs/research/application-workloads/a2-rec2b1/dispatch.json"
+        },
+        {
+          "sha256": "12b60b64ba21e3522cb0fdbb6d1ede731e8ba63a7a8f38e788b79390ac49c813",
+          "source": "prior:docs/research/application-workloads/a2-rec2b1/crt.json"
+        },
+        {
+          "sha256": "b42423369a3aa3f47c41ce1f7a289d4bf7f1bc5c02b0f3f93063dba7f2f785cc",
+          "source": "prior:docs/research/application-workloads/a2-rec2b1/validation.md"
+        }
+      ],
+      "gaps": [
+        "no original JUnits",
+        "Release and Xcode are not Dev or Sanitize"
+      ],
+      "generation": [
+        "dispatch-summary",
+        "forge.stricmp.native.v1"
+      ],
+      "producer": {
+        "revision": "b03f906a72a9ff3a88a61bc03363995ef9c6e0f7",
+        "tree": "7917673a349a3efe98b76540f3105c47eb43132b"
+      },
+      "publication": {
+        "revision": "3e6105148dd437e97d2b4304b1b361899e0b2557",
+        "tree": "73e421acb94fa5d71f8e0b2ff0661c76566c9071"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "b03f906a72a9ff3a88a61bc03363995ef9c6e0f7",
+        "tree": "7917673a349a3efe98b76540f3105c47eb43132b"
+      }
+    },
+    "focus-cohort": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "b124d0baef3918884120c1c5aec4ba0d33282bcd3600b9aa5aad8fd7a548bc16",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/SHA256SUMS"
+        },
+        {
+          "sha256": "af74a2019cbf1fe8b13d8da37d23394942974c60a0449bcf4782f1f92fe96a50",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/plan.json"
+        },
+        {
+          "sha256": "80b138f709f836ed6b0389588a66df23f4158fe5280f4937da66f9e7b3f9abe3",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/timings.csv"
+        },
+        {
+          "sha256": "7ad87386c25238ff05be38575e5a77cac194c028f329c4f67fc79aba656c4b31",
+          "source": "cohort:docs/research/application-workloads/a2-rec2b1c/observe.py"
+        }
+      ],
+      "gaps": [
+        "producer-specific slots only",
+        "main comparison at main"
+      ],
+      "generation": [
+        "diagnostic-focus"
+      ],
+      "producer": {
+        "revision": "692949060ef95684ef43ea135b6b54df1bd62ab6",
+        "tree": "f07c913ccf9503d5d049cc166e56411d0925b0e8"
+      },
+      "publication": {
+        "revision": "398bf64ac5d9f8dd2902647c8c1329d9bebeaa15",
+        "tree": "be16b62e648c4bc9f4f44d5f39d9097a9c76abda"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "7f29434e5780cad7e36ef69deb12dcde00f3ceba",
+        "tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37"
+      }
+    },
+    "focus-first": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "b124d0baef3918884120c1c5aec4ba0d33282bcd3600b9aa5aad8fd7a548bc16",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/SHA256SUMS"
+        },
+        {
+          "sha256": "af74a2019cbf1fe8b13d8da37d23394942974c60a0449bcf4782f1f92fe96a50",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/plan.json"
+        },
+        {
+          "sha256": "80b138f709f836ed6b0389588a66df23f4158fe5280f4937da66f9e7b3f9abe3",
+          "source": "investigation:docs/research/application-workloads/a2-rec2b1c/timings.csv"
+        },
+        {
+          "sha256": "ec40cafe749f3f8db576ace10005b3448cdcf430946ddfb9670a08070bcfb232",
+          "source": "first:docs/research/application-workloads/a2-rec2b1c/observe.py"
+        }
+      ],
+      "gaps": [
+        "producer-specific slots only",
+        "first slot only"
+      ],
+      "generation": [
+        "diagnostic-focus"
+      ],
+      "producer": {
+        "revision": "bc379034dca8ce6e45dbbe01b93f5bc7ba9d69a1",
+        "tree": "3262f6d157c933936db067a77d1237191714c99f"
+      },
+      "publication": {
+        "revision": "398bf64ac5d9f8dd2902647c8c1329d9bebeaa15",
+        "tree": "be16b62e648c4bc9f4f44d5f39d9097a9c76abda"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "7f29434e5780cad7e36ef69deb12dcde00f3ceba",
+        "tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37"
+      }
+    },
+    "negative": {
+      "attempt": null,
+      "expected": "passed",
+      "files": [
+        {
+          "sha256": "32f838d48870e76fd071dff01fbb7da8508ac90f5650346c6aa6e7eadaee02ba",
+          "source": "failurerecord:docs/research/application-workloads/a2-rec2b1/follow-up/differential/negative-tests/suite.json"
+        }
+      ],
+      "gaps": [
+        "legacy aggregate only",
+        "no Q2a.1 invocation chain"
+      ],
+      "generation": [
+        "negative-v1"
+      ],
+      "producer": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      },
+      "publication": {
+        "revision": "5cd85b9f5ebd4dad0e244af62c20c7fdd8c3eaba",
+        "tree": "155be21d17aecf61925c43c6a7ec0936ae97b1e7"
+      },
+      "qualification": "denied",
+      "run": "8D5DB8EA-D402-4EE1-8E79-B6030470F8DC",
+      "subject": {
+        "revision": "c5dfdf15f276c0c7bf4a5075b4a23e0ea56c683d",
+        "tree": "150647e93dcf9ce60e01f8d290580e34758827c5"
+      }
+    },
+    "pairs": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "7acd09694c4dce836e5c4a00b2ebe6a0013475530f9e5c82045ab54102c86499",
+          "source": "watch:docs/research/application-workloads/a2-rec2b1/watchdog-investigation/pairs.jsonl"
+        },
+        {
+          "sha256": "bc46e34e9dc38db454c9dc53ef5144260585947a701a864e4263976c5043527f",
+          "source": "watch:docs/research/application-workloads/a2-rec2b1/watchdog-investigation/plan.json"
+        },
+        {
+          "sha256": "4a66959d83a4bc37afbe2a4769f3dc14991eb3486badf618ccd6d5bc81c81ad5",
+          "source": "watch:docs/research/application-workloads/a2-rec2b1/watchdog-investigation/summary.json"
+        },
+        {
+          "sha256": "90f6cf0d5c73b2d4c9eed791182f8757c34481a367c20ae5d085be930e6cfe04",
+          "source": "watch:docs/research/application-workloads/a2-rec2b1/watchdog-investigation/static.json"
+        }
+      ],
+      "gaps": [
+        "distinct base, reviewed and corrected subjects",
+        "no replacement credit"
+      ],
+      "generation": [
+        "suite-v1",
+        "case-v2",
+        "serial-control"
+      ],
+      "producer": {
+        "revision": "729656860676ddc6c75814702d81cbc95a3cef77",
+        "tree": "591803530123784bdac7a32a5b59e503363b77f9"
+      },
+      "publication": {
+        "revision": "729656860676ddc6c75814702d81cbc95a3cef77",
+        "tree": "591803530123784bdac7a32a5b59e503363b77f9"
+      },
+      "qualification": "denied",
+      "run": "441c3337-03e2-4ebd-a388-9eb5d36ce126",
+      "subject": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      }
+    },
+    "prior-progress": {
+      "attempt": null,
+      "expected": "incomplete",
+      "files": [
+        {
+          "sha256": "20c2c8c9013f6965bbd7dfa76343096c5229b05bb5db59d096d1ff2cfb229bd3",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/old-progress.json"
+        }
+      ],
+      "gaps": [
+        "pending occurrence",
+        "no release or root reuse"
+      ],
+      "generation": [
+        "progress-summary"
+      ],
+      "producer": {
+        "revision": "b03f906a72a9ff3a88a61bc03363995ef9c6e0f7",
+        "tree": "7917673a349a3efe98b76540f3105c47eb43132b"
+      },
+      "publication": {
+        "revision": "c5dfdf15f276c0c7bf4a5075b4a23e0ea56c683d",
+        "tree": "150647e93dcf9ce60e01f8d290580e34758827c5"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "b03f906a72a9ff3a88a61bc03363995ef9c6e0f7",
+        "tree": "7917673a349a3efe98b76540f3105c47eb43132b"
+      }
+    },
+    "q1": {
+      "attempt": null,
+      "expected": "partial",
+      "files": [
+        {
+          "sha256": "aea27e5379f139c96ebf0cdd445a3b1bbdbd9d4c5874c4ba5f2a8ceb80f403b9",
+          "source": "q1publication:docs/research/tooling-architecture/tool-r7-q1/evidence/controls.json"
+        }
+      ],
+      "gaps": [
+        "original process stream discarded",
+        "owner observations only"
+      ],
+      "generation": [
+        "forge-ctest-trial-v2"
+      ],
+      "producer": {
+        "revision": "b9b3e34d7f3163df70af11668155b84691cb4193",
+        "tree": "a291280425c737ced7136a4235006017110f3f5b"
+      },
+      "publication": {
+        "revision": "478aa9966a6b72d4386ff12b324983ebaa7403b6",
+        "tree": "c69f2af9283a524db7209a4b5a9fe527ff299b86"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "b9b3e34d7f3163df70af11668155b84691cb4193",
+        "tree": "a291280425c737ced7136a4235006017110f3f5b"
+      }
+    },
+    "regression": {
+      "attempt": null,
+      "expected": "failed",
+      "files": [
+        {
+          "sha256": "48907e81bd656c2b97f3aa84505e034ea20905fec4d5414a147b4a93ead1bde6",
+          "source": "q2publication:docs/research/tooling-architecture/tool-r7-q2a1/evidence/regression.json"
+        },
+        {
+          "sha256": "845600ffffc75d3eb76e4fb95b34bad4c31a82ca0545a76a40e4b98cc248b799",
+          "source": "q2publication:docs/research/tooling-architecture/tool-r7-q2a1/evidence/checks.json"
+        },
+        {
+          "sha256": "e079cf69a6c729d394944bf2ae7fabc2fa8c089be1f4a302e882dce623342545",
+          "source": "q2publication:docs/research/tooling-architecture/tool-r7-q2a1/evidence/preflight.json"
+        }
+      ],
+      "gaps": [
+        "retained nine coverage and four evidence failures",
+        "no rerun or disposition change"
+      ],
+      "generation": [
+        "Q2a.1"
+      ],
+      "producer": {
+        "revision": "8605686101f33480c2cfcef4ef530fef8f260eca",
+        "tree": "dfd213e390e936b3c839c834cfd1f7b0a7cb5ce5"
+      },
+      "publication": {
+        "revision": "34a43514a4b8d774e028652659b0795d902029e2",
+        "tree": "de679255adce3be304d37a1d87499282757c84c9"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "8605686101f33480c2cfcef4ef530fef8f260eca",
+        "tree": "dfd213e390e936b3c839c834cfd1f7b0a7cb5ce5"
+      }
+    },
+    "release": {
+      "attempt": null,
+      "expected": "failed",
+      "files": [
+        {
+          "sha256": "55bcab964e928f555045d7b30e100d0d43439eaa15a67ac1f0216b0e0eb23e4d",
+          "source": "failurerecord:docs/research/application-workloads/a2-rec2b1/follow-up/differential/windows-x64/release/suite.json"
+        },
+        {
+          "sha256": "20a4dd3d0b55c53b5082f297f6402fa53af56772c9b881bc5188b074c8dba824",
+          "source": "failurerecord:docs/research/application-workloads/a2-rec2b1/follow-up/differential/windows-x64/release/arithmetic/memory_or32rm/result.json"
+        },
+        {
+          "sha256": "ff609feef2a0a72415609f95e4244ec680c44275f63be205611b90a5f356c227",
+          "source": "failurerecord:docs/research/application-workloads/a2-rec2b1/follow-up/differential/release.log.txt"
+        },
+        {
+          "sha256": "1f5f2bb3e5156a41bf7ac30763d8952caadfa64d93d81d22dfc3f04516bf4073",
+          "source": "watch:docs/research/application-workloads/a2-rec2b1/watchdog-investigation/original.json"
+        }
+      ],
+      "gaps": [
+        "private archive and input ZIP not opened",
+        "only one retained result",
+        "no raw retirement stream"
+      ],
+      "generation": [
+        "suite-v1",
+        "case-v2"
+      ],
+      "producer": {
+        "revision": "fd30bef63792dcf47bac99bc71c45b9edc634d2d",
+        "tree": "2f30355dde05fbf598daf13397f07d9edb88ea80"
+      },
+      "publication": {
+        "revision": "5cd85b9f5ebd4dad0e244af62c20c7fdd8c3eaba",
+        "tree": "155be21d17aecf61925c43c6a7ec0936ae97b1e7"
+      },
+      "qualification": "denied",
+      "run": "D3F98532-DC8B-4814-B6F0-B36143ADD245",
+      "subject": {
+        "revision": "c5dfdf15f276c0c7bf4a5075b4a23e0ea56c683d",
+        "tree": "150647e93dcf9ce60e01f8d290580e34758827c5"
+      }
+    },
+    "reviewed": {
+      "attempt": null,
+      "expected": "observed",
+      "files": [
+        {
+          "sha256": "1722b9a506f64aed9693b0731598f95b9844da7e3711abe5820d6d1536babeab",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/reviewed.jsonl.gz"
+        },
+        {
+          "sha256": "ff3ab0bb85f022b4565d24fe6612109dd7942680743f68ec9f621383b64ca4f6",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/reviewed.profile.json.gz"
+        },
+        {
+          "sha256": "7251105dccc70c2869203cb851d0b55eda42bbf9a0b04260f03caaeb260de4d0",
+          "source": "release:docs/research/application-workloads/a2-rec2b1/follow-up/attribution.json"
+        }
+      ],
+      "gaps": [
+        "no full argv, JUnit bytes or settlement chain",
+        "innermost active labels only"
+      ],
+      "generation": [
+        "profile-native"
+      ],
+      "producer": {
+        "revision": "3e6105148dd437e97d2b4304b1b361899e0b2557",
+        "tree": "73e421acb94fa5d71f8e0b2ff0661c76566c9071"
+      },
+      "publication": {
+        "revision": "c5dfdf15f276c0c7bf4a5075b4a23e0ea56c683d",
+        "tree": "150647e93dcf9ce60e01f8d290580e34758827c5"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "3e6105148dd437e97d2b4304b1b361899e0b2557",
+        "tree": "73e421acb94fa5d71f8e0b2ff0661c76566c9071"
+      }
+    },
+    "successor": {
+      "attempt": null,
+      "expected": "deferred",
+      "files": [
+        {
+          "sha256": "f1cb8afdcb24e7abd37bc9c6eda4edb6d7b79b01c1bfc24dfa8c50720f416589",
+          "source": "acceptance:docs/research/application-workloads/a2-rec2c/README.md"
+        },
+        {
+          "sha256": "611339108a231bb40a9a456b377afa386a7025df395130991314744923770678",
+          "source": "jump:docs/research/application-workloads/a2-rec2c/tables.csv"
+        },
+        {
+          "sha256": "5ccf4575eab7201d977d5144de9939b9d18c94ca1302167224e60d04ef447edd",
+          "source": "jump:docs/research/application-workloads/a2-rec2c/integration.md"
+        },
+        {
+          "sha256": "bbd155af3bc68f0dc77e2b0b67677f2629149cb78d4f775c9ef4030a3f5f7da7",
+          "source": "jump:docs/research/application-workloads/a2-rec2c/validation.md"
+        },
+        {
+          "sha256": "5e0c9abde6cf6b0251559e51c573b399a57005c6381ba17ce3bf442ed4a70863",
+          "source": "jump:docs/research/application-workloads/a2-rec2c/cost.md"
+        }
+      ],
+      "gaps": [
+        "private inputs not reopened",
+        "comparison and all qualification deferred"
+      ],
+      "generation": [
+        "development"
+      ],
+      "producer": {
+        "revision": "a817bc39d2e330c7cfe92597a4bc3ecafc861b8d",
+        "tree": "ff1f42f63447fa8f2cb7cad3412f6efe06eb93e5"
+      },
+      "publication": {
+        "revision": "828095c8554852159a90d307a2edf708375686f3",
+        "tree": "097899a40662114a755ef1e11c981cd70abf687f"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "8da7ecec4be7d65317f6ddd6ac00d7afc1a59e20",
+        "tree": "20211eb605406242093a4d1a24f4611df2decd7a"
+      }
+    },
+    "trial2": {
+      "attempt": {
+        "round": 1,
+        "workers": 1
+      },
+      "expected": "partial",
+      "files": [
+        {
+          "sha256": "04542ff3dd5e5dd2a75f46d0eac45ea2825abaf2ba92bf91165574132e471cf3",
+          "source": "trials:docs/research/tooling-architecture/tool-r7-q1a/evidence/checks.tar.gz"
+        },
+        {
+          "sha256": "4fca61696ccf16d6694394cbd4bd9963d07ece2e88fe01f879d92304c1079060",
+          "source": "trials:docs/research/tooling-architecture/tool-r7-q1a/evidence/v2-replay.json"
+        }
+      ],
+      "gaps": [
+        "guest unconfirmed",
+        "isolated miniature only"
+      ],
+      "generation": [
+        "forge-ctest-trial-v2"
+      ],
+      "producer": {
+        "revision": "b9b3e34d7f3163df70af11668155b84691cb4193",
+        "tree": "a291280425c737ced7136a4235006017110f3f5b"
+      },
+      "publication": {
+        "revision": "f8845b7091416f3847f3f69785edf51ef4d439de",
+        "tree": "e1257bf558477e11075d40bb11733ca00eacf702"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "b9b3e34d7f3163df70af11668155b84691cb4193",
+        "tree": "a291280425c737ced7136a4235006017110f3f5b"
+      }
+    },
+    "trial3": {
+      "attempt": {
+        "round": 1,
+        "workers": 1
+      },
+      "expected": "partial",
+      "files": [
+        {
+          "sha256": "04542ff3dd5e5dd2a75f46d0eac45ea2825abaf2ba92bf91165574132e471cf3",
+          "source": "trials:docs/research/tooling-architecture/tool-r7-q1a/evidence/checks.tar.gz"
+        },
+        {
+          "sha256": "0926d8e4b58469ca38c4c14973f8f44266ad41c18263443419829562a207f3c7",
+          "source": "trials:docs/research/tooling-architecture/tool-r7-q1a/evidence/v3-replay.json"
+        }
+      ],
+      "gaps": [
+        "guest unconfirmed",
+        "isolated miniature only"
+      ],
+      "generation": [
+        "forge-ctest-trial-v3"
+      ],
+      "producer": {
+        "revision": "9fc59a8f18ccfa56177639c173a68cb4b4faac10",
+        "tree": "f065b117da5dc5e63de0dfd6d8b4b47c174f468f"
+      },
+      "publication": {
+        "revision": "f8845b7091416f3847f3f69785edf51ef4d439de",
+        "tree": "e1257bf558477e11075d40bb11733ca00eacf702"
+      },
+      "qualification": "denied",
+      "run": null,
+      "subject": {
+        "revision": "9fc59a8f18ccfa56177639c173a68cb4b4faac10",
+        "tree": "f065b117da5dc5e63de0dfd6d8b4b47c174f468f"
+      }
+    }
+  },
+  "version": 1
+}

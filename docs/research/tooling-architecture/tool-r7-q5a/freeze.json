@@ -1,0 +1,3031 @@
+{
+  "controls": "bd610cffb028672d5d64ed86a839b984e1e12a3e169f52f8856bb387faa50202",
+  "historical": "83dd6785a1749ca8c9b1ce1aea5adb3c54bbce7547cb1484516dbbd6428a03cb",
+  "profiles": {
+    "jump": {
+      "commitment": "65b64fcbb88f1a035260e53378d7141ead2ac7023d45f55d4898da61f84ad046",
+      "derived": {
+        "claims": {
+          "deliberate": "x86-64.mov.ah-dl.leaf",
+          "exit": 2,
+          "independent": [
+            "x86-64.add.r8-r8.low-byte.leaf",
+            "x86-64.mov.ah-dl.leaf",
+            "x86-64.mov.ax-dx.leaf",
+            "x86-64.mov.eax-edx.leaf",
+            "x86-64.shr.r32-cl.leaf",
+            "x86-64.sequence.cmp-mov-lea-jb.leaf",
+            "x86-64.observation.stack-overlap-readback.leaf"
+          ],
+          "managed": [
+            "x86-64.observation.managed-scalar-faults",
+            "x86-64.observation.managed-exact-width",
+            "x86-64.sequence.managed-prior-store",
+            "x86-64.observation.managed-rep-progress",
+            "x86-64.observation.managed-crossing-rejection"
+          ],
+          "ordinary": [
+            "x86-64.and.m32-imm32",
+            "x86-64.cmp.m32-r32",
+            "x86-64.cmp.m32-imm32",
+            "x86-64.cmp.m64-imm32",
+            "x86-64.or.r32-m32",
+            "x86-64.imul.r32-r32-imm32",
+            "x86-64.observation.differential-flag-add",
+            "x86-64.observation.differential-shift-dword",
+            "x86-64.observation.differential-observe-add-byte",
+            "x86-64.observation.differential-observe-mov-ah",
+            "x86-64.observation.differential-observe-mov-ax",
+            "x86-64.observation.differential-observe-mov-eax",
+            "x86-64.observation.differential-observe-shr-dword",
+            "x86-64.sequence.differential-sequence-alias",
+            "x86-64.sequence.differential-sequence-carry-borrow",
+            "x86-64.sequence.differential-sequence-flag-preserve",
+            "x86-64.sequence.differential-sequence-shift",
+            "x86-64.sequence.differential-sequence-join",
+            "x86-64.sequence.differential-sequence-stack"
+          ],
+          "reference": "passed",
+          "reports": [
+            "cpu3c-independent.json",
+            "cpu3c-failure-control.json",
+            "coverage.json",
+            "qualification.json",
+            "cpu3e-memory-events.json"
+          ]
+        },
+        "debug/differential-suite": {
+          "configurations": 4,
+          "excluded": 2,
+          "function": 82,
+          "paired_with": "sanitize",
+          "reference-only": 16,
+          "references": 100,
+          "variants": 164
+        },
+        "dev/ctest": {
+          "registered": 89,
+          "selected": [
+            "runtime_contract",
+            "runtime_process_admission",
+            "runtime_memory_qualification",
+            "runtime_sleep_adapter",
+            "runtime_reservation",
+            "runtime_host_output",
+            "runtime_startup_contract",
+            "runtime_c_smoke",
+            "runtime_ir_smoke",
+            "integer_semantics",
+            "asm_info_lifetime",
+            "native_abi_contract",
+            "execution_observation",
+            "runtime_target_profile",
+            "compilation_scalability_harness",
+            "compilation_scalability_summary",
+            "compilation_lifetime_evidence",
+            "compilation_ir_evidence",
+            "windows_fixture_manifests",
+            "windows_fixture_manifest_validation",
+            "windows_fixture_shape",
+            "windows_reference_runner",
+            "windows_provider_pair_reference",
+            "windows_fatal_reference",
+            "windows_reference_lifecycle",
+            "windows_reference_reliability",
+            "windows_reference_symbolize",
+            "windows_entry_lifecycle",
+            "entry_lifecycle_observer",
+            "windows_differential_runner",
+            "differential_coverage",
+            "instruction_qualification",
+            "instruction_qualification_validation",
+            "instruction_qualification_evidence",
+            "unicorn_reference_reset",
+            "architectural_observations",
+            "workspace_observations",
+            "workspace_reference",
+            "imul_reference",
+            "memory_operand_observations",
+            "imul_observations",
+            "sequence_observations",
+            "independent_cpu_reference",
+            "research_evidence",
+            "provider_pair_evidence",
+            "reference_reliability_evidence",
+            "entry_lifecycle_evidence",
+            "build_config",
+            "build_provisioning",
+            "cpp_style",
+            "fixtures",
+            "reference_process_exit",
+            "provider_pair_shape",
+            "input_lifetime",
+            "memory_operand_contract",
+            "imul_contract",
+            "recovery_contract",
+            "lift_contract",
+            "lift_command",
+            "target_contract",
+            "backend_lifetime",
+            "native_archive_contract",
+            "executable_contract",
+            "executable_object",
+            "executable_readiness",
+            "metadata",
+            "dependencies",
+            "malformed",
+            "cli",
+            "discovery",
+            "guest_imports",
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code",
+            "provider_pair_boundary",
+            "codegen",
+            "native",
+            "differential",
+            "native_executable",
+            "native_console",
+            "guest_stack",
+            "guest_image",
+            "guest_jump",
+            "guest_indirect",
+            "guest_checked_memory",
+            "guest_service_abi",
+            "guest_lstrlen",
+            "guest_process",
+            "guest_process_managed"
+          ]
+        },
+        "dev/executable_contract": {
+          "methods": 16,
+          "subtest_rows": 59
+        },
+        "dev/executable_object": {
+          "methods": 6,
+          "subtest_rows": 16
+        },
+        "dev/executable_readiness": {
+          "methods": 59,
+          "subtest_rows": 188
+        },
+        "dev/guest_checked_memory": {
+          "methods": 1,
+          "subtest_rows": 2
+        },
+        "dev/guest_image": {
+          "methods": 33,
+          "subtest_rows": 4
+        },
+        "dev/guest_imports": {
+          "methods": 22,
+          "subtest_rows": 88
+        },
+        "dev/guest_imports/saved-refusals": 34,
+        "dev/guest_indirect": {
+          "methods": 10,
+          "subtest_rows": 27
+        },
+        "dev/guest_jump": {
+          "methods": 25,
+          "subtest_rows": 114
+        },
+        "dev/guest_jump/delta": {
+          "calls": 87,
+          "kinds": {
+            "byte-lift": 2,
+            "byte-link": 8,
+            "byte-object": 8,
+            "byte-opt": 4,
+            "byte-query": 2,
+            "byte-refusal": 51,
+            "byte-return": 8,
+            "byte-trap": 4
+          },
+          "returns": 424
+        },
+        "dev/guest_lstrlen": {
+          "methods": 3,
+          "subtest_rows": 3
+        },
+        "dev/guest_process": {
+          "batches": 64,
+          "calls": 623,
+          "methods": 27,
+          "occurrences": 424,
+          "products": 146,
+          "retirements": 36,
+          "subtests": 162
+        },
+        "dev/guest_process_managed": {
+          "batches": 29,
+          "calls": 281,
+          "methods": 1,
+          "occurrences": 206,
+          "products": 58,
+          "retirements": 0,
+          "subtests": 88
+        },
+        "dev/guest_process_managed/matrix": {
+          "families": [
+            "scalar-faults",
+            "exact-width",
+            "prior-store",
+            "rep-progress",
+            "crossing-rejection",
+            "memory-and32mi",
+            "memory-cmp32mr",
+            "memory-cmp32mi",
+            "memory-cmp64mi32",
+            "memory-or32rm"
+          ],
+          "references": [
+            [
+              "cases",
+              "exact-width-1-0"
+            ],
+            [
+              "cases",
+              "exact-width-1-1"
+            ],
+            [
+              "cases",
+              "exact-width-2-0"
+            ],
+            [
+              "cases",
+              "exact-width-2-1"
+            ],
+            [
+              "cases",
+              "exact-width-4-0"
+            ],
+            [
+              "cases",
+              "exact-width-4-1"
+            ],
+            [
+              "cases",
+              "exact-width-8-0"
+            ],
+            [
+              "cases",
+              "exact-width-8-1"
+            ],
+            [
+              "cases",
+              "prior-store-0-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-0-1"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1"
+            ],
+            [
+              "cases",
+              "scalar-first"
+            ],
+            [
+              "cases",
+              "scalar-second"
+            ],
+            [
+              "cases",
+              "scalar-last-permitted"
+            ],
+            [
+              "cases",
+              "scalar-unmapped"
+            ],
+            [
+              "cases",
+              "scalar-readonly"
+            ],
+            [
+              "cases",
+              "memory-and32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-and32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-image"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-readonly"
+            ],
+            [
+              "cases",
+              "memory-or32rm-stack"
+            ],
+            [
+              "cases",
+              "memory-or32rm-image"
+            ],
+            [
+              "cases",
+              "memory-or32rm-readonly"
+            ],
+            [
+              "mutations",
+              "missing-prior-write"
+            ],
+            [
+              "mutations",
+              "incorrect-access-width"
+            ],
+            [
+              "mutations",
+              "removed-terminal-fault"
+            ],
+            [
+              "mutations",
+              "incorrect-fault-site"
+            ],
+            [
+              "mutations",
+              "access-beyond-extent"
+            ]
+          ]
+        },
+        "dev/guest_service_abi": {
+          "methods": 6,
+          "subtest_rows": 71
+        },
+        "dev/guest_service_abi/stricmp": {
+          "checked_faults": 4,
+          "exact_returns": 4120,
+          "groups": {
+            "explicit-c": 2058,
+            "inaccessible-left": 1,
+            "inaccessible-right": 1,
+            "mismatch-before-guard": 1,
+            "null-both": 1,
+            "null-left": 1,
+            "null-right": 1,
+            "startup": 2058,
+            "unterminated-left": 1,
+            "unterminated-right": 1
+          }
+        },
+        "dev/guest_stack": {
+          "methods": 16,
+          "subtest_rows": 3
+        },
+        "dev/lift": {
+          "cases": 27,
+          "direct": 528,
+          "in_process": 29,
+          "subtests": 244
+        },
+        "dev/native_console": {
+          "methods": 53,
+          "subtest_rows": 359
+        },
+        "dev/native_executable": {
+          "methods": 48,
+          "subtest_rows": 250
+        },
+        "dev/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "dev/recovery_contract": {
+          "main_calls": 29,
+          "proof_limits": 12,
+          "saved_frames": 6,
+          "source": "26c7723fefca48869517c534e0343443a1bf0d6ed018c0de7e01eb2df6267f8c"
+        },
+        "executable-methods": {
+          "added": "Native.test_saved_import_dispatch",
+          "main": {
+            "native_console": [
+              "Console.test_api_results",
+              "Console.test_binary_redirection_and_count",
+              "Console.test_bounded_call",
+              "Console.test_bounded_live_failures",
+              "Console.test_bounded_zero_filled_terminator",
+              "Console.test_branch_proofs_and_fault",
+              "Console.test_call_input_paths",
+              "Console.test_call_input_replay_native",
+              "Console.test_cmp16mi",
+              "Console.test_compiled_noreturn_helper",
+              "Console.test_counted_scan_escape",
+              "Console.test_critical_section_lifecycle",
+              "Console.test_crt_app_type",
+              "Console.test_crt_fatal_exit",
+              "Console.test_crt_fatal_exit_redirected_handles",
+              "Console.test_crt_fatal_exit_skips_marker",
+              "Console.test_crt_puts",
+              "Console.test_crt_puts_loader_visible_terminators",
+              "Console.test_crt_puts_output_failures",
+              "Console.test_crt_stream_failures",
+              "Console.test_crt_streams",
+              "Console.test_crt_vfprintf",
+              "Console.test_cursor_readiness_rows",
+              "Console.test_cursor_zero_filled_terminator",
+              "Console.test_embedded_abort_result",
+              "Console.test_file_size_limit",
+              "Console.test_forward_all_terminal",
+              "Console.test_forward_empty_section_boundary",
+              "Console.test_forward_function_diagnostics",
+              "Console.test_forward_live_targets",
+              "Console.test_forward_store_image_selection",
+              "Console.test_forward_store_read_only_slot",
+              "Console.test_forwarded_stack_argument",
+              "Console.test_gui_subsystem_before_setter",
+              "Console.test_hello",
+              "Console.test_host_failures",
+              "Console.test_import_tail",
+              "Console.test_legacy_abort",
+              "Console.test_math_error_registration",
+              "Console.test_math_error_registration_boundaries",
+              "Console.test_persistent_cursor_execution",
+              "Console.test_persistent_cursor_faults",
+              "Console.test_preflight_before_output",
+              "Console.test_read_only_output",
+              "Console.test_same_artifact_in_two_processes",
+              "Console.test_tail_jump",
+              "Console.test_termination",
+              "Console.test_vfprintf_conservative_image_selection",
+              "Console.test_vfprintf_literal_image_selection",
+              "Console.test_virtual_protect",
+              "Console.test_virtual_query",
+              "Console.test_virtual_query_joined_lengths",
+              "Console.test_virtual_query_relocation_footprint"
+            ],
+            "native_executable": [
+              "Native.test_archive_admission_failure_preserves_destination",
+              "Native.test_cli_releases_owners_before_backend",
+              "Native.test_compiled_programs",
+              "Native.test_crt_arguments_and_heap",
+              "Native.test_detached_execution_equivalence",
+              "Native.test_detached_native_backend_failures",
+              "Native.test_dword_exit",
+              "Native.test_dynamic_buffers",
+              "Native.test_dynamic_tls",
+              "Native.test_finite_cleanup_depth",
+              "Native.test_full_process_result_and_isolation",
+              "Native.test_guarded_call",
+              "Native.test_header_permissions_and_bounds",
+              "Native.test_header_reads_and_rebase",
+              "Native.test_immutable_specialized_targets_execute",
+              "Native.test_import_register_loop_and_identity",
+              "Native.test_initializer_order_rebasing_and_isolation",
+              "Native.test_initializer_outcomes",
+              "Native.test_initializer_spill_and_zero_filled_endpoint",
+              "Native.test_initializer_spill_with_reachable_callback",
+              "Native.test_initializer_unsupplied_arguments",
+              "Native.test_installed_filter_preserves_terminal_fault",
+              "Native.test_legacy_stricmp",
+              "Native.test_linker_import_thunks",
+              "Native.test_narrowed_command_line_pointer",
+              "Native.test_nonnull_tail_registration",
+              "Native.test_null_registration_and_wrapper_diagnostics",
+              "Native.test_prefixed_nop",
+              "Native.test_primary_tib",
+              "Native.test_process_command_line",
+              "Native.test_publication_failures",
+              "Native.test_repeated_cross_block_initializer_ranges",
+              "Native.test_scalar_only_import_does_not_consume_arguments",
+              "Native.test_service_buffer_image_selection",
+              "Native.test_startup_failures",
+              "Native.test_startup_info",
+              "Native.test_startup_title_encoding_at_call",
+              "Native.test_termination_callback_guards",
+              "Native.test_termination_matches_windows",
+              "Native.test_termination_rebased_dword",
+              "Native.test_termination_rejects_image_base_callback",
+              "Native.test_termination_requires_crt_stream_support",
+              "Native.test_top_level_filter_registration",
+              "Native.test_unproved_heap_string_offsets",
+              "EntryLifecycle.test_managed_entry_result_keeps_the_full_register",
+              "EntryLifecycle.test_thread_and_loader_services_are_refused",
+              "EntryLifecycle.test_translated_single_thread_fixtures"
+            ]
+          },
+          "parent": {
+            "native_console": [
+              "Console.test_api_results",
+              "Console.test_binary_redirection_and_count",
+              "Console.test_bounded_call",
+              "Console.test_bounded_live_failures",
+              "Console.test_bounded_zero_filled_terminator",
+              "Console.test_branch_proofs_and_fault",
+              "Console.test_call_input_paths",
+              "Console.test_call_input_replay_native",
+              "Console.test_cmp16mi",
+              "Console.test_compiled_noreturn_helper",
+              "Console.test_counted_scan_escape",
+              "Console.test_critical_section_lifecycle",
+              "Console.test_crt_app_type",
+              "Console.test_crt_fatal_exit",
+              "Console.test_crt_fatal_exit_redirected_handles",
+              "Console.test_crt_fatal_exit_skips_marker",
+              "Console.test_crt_puts",
+              "Console.test_crt_puts_loader_visible_terminators",
+              "Console.test_crt_puts_output_failures",
+              "Console.test_crt_stream_failures",
+              "Console.test_crt_streams",
+              "Console.test_crt_vfprintf",
+              "Console.test_cursor_readiness_rows",
+              "Console.test_cursor_zero_filled_terminator",
+              "Console.test_embedded_abort_result",
+              "Console.test_file_size_limit",
+              "Console.test_forward_all_terminal",
+              "Console.test_forward_empty_section_boundary",
+              "Console.test_forward_function_diagnostics",
+              "Console.test_forward_live_targets",
+              "Console.test_forward_store_image_selection",
+              "Console.test_forward_store_read_only_slot",
+              "Console.test_forwarded_stack_argument",
+              "Console.test_gui_subsystem_before_setter",
+              "Console.test_hello",
+              "Console.test_host_failures",
+              "Console.test_import_tail",
+              "Console.test_legacy_abort",
+              "Console.test_math_error_registration",
+              "Console.test_math_error_registration_boundaries",
+              "Console.test_persistent_cursor_execution",
+              "Console.test_persistent_cursor_faults",
+              "Console.test_preflight_before_output",
+              "Console.test_read_only_output",
+              "Console.test_same_artifact_in_two_processes",
+              "Console.test_tail_jump",
+              "Console.test_termination",
+              "Console.test_vfprintf_conservative_image_selection",
+              "Console.test_vfprintf_literal_image_selection",
+              "Console.test_virtual_protect",
+              "Console.test_virtual_query",
+              "Console.test_virtual_query_joined_lengths",
+              "Console.test_virtual_query_relocation_footprint"
+            ],
+            "native_executable": [
+              "Native.test_archive_admission_failure_preserves_destination",
+              "Native.test_cli_releases_owners_before_backend",
+              "Native.test_compiled_programs",
+              "Native.test_crt_arguments_and_heap",
+              "Native.test_detached_execution_equivalence",
+              "Native.test_detached_native_backend_failures",
+              "Native.test_dword_exit",
+              "Native.test_dynamic_buffers",
+              "Native.test_dynamic_tls",
+              "Native.test_finite_cleanup_depth",
+              "Native.test_full_process_result_and_isolation",
+              "Native.test_guarded_call",
+              "Native.test_header_permissions_and_bounds",
+              "Native.test_header_reads_and_rebase",
+              "Native.test_immutable_specialized_targets_execute",
+              "Native.test_import_register_loop_and_identity",
+              "Native.test_initializer_order_rebasing_and_isolation",
+              "Native.test_initializer_outcomes",
+              "Native.test_initializer_spill_and_zero_filled_endpoint",
+              "Native.test_initializer_spill_with_reachable_callback",
+              "Native.test_initializer_unsupplied_arguments",
+              "Native.test_installed_filter_preserves_terminal_fault",
+              "Native.test_legacy_stricmp",
+              "Native.test_linker_import_thunks",
+              "Native.test_narrowed_command_line_pointer",
+              "Native.test_nonnull_tail_registration",
+              "Native.test_null_registration_and_wrapper_diagnostics",
+              "Native.test_prefixed_nop",
+              "Native.test_primary_tib",
+              "Native.test_process_command_line",
+              "Native.test_publication_failures",
+              "Native.test_repeated_cross_block_initializer_ranges",
+              "Native.test_saved_import_dispatch",
+              "Native.test_scalar_only_import_does_not_consume_arguments",
+              "Native.test_service_buffer_image_selection",
+              "Native.test_startup_failures",
+              "Native.test_startup_info",
+              "Native.test_startup_title_encoding_at_call",
+              "Native.test_termination_callback_guards",
+              "Native.test_termination_matches_windows",
+              "Native.test_termination_rebased_dword",
+              "Native.test_termination_rejects_image_base_callback",
+              "Native.test_termination_requires_crt_stream_support",
+              "Native.test_top_level_filter_registration",
+              "Native.test_unproved_heap_string_offsets",
+              "EntryLifecycle.test_managed_entry_result_keeps_the_full_register",
+              "EntryLifecycle.test_thread_and_loader_services_are_refused",
+              "EntryLifecycle.test_translated_single_thread_fixtures"
+            ]
+          }
+        },
+        "negative/controls": {
+          "commands": 449,
+          "suites": 9,
+          "tests": [
+            "test_both_conventional_initializer_tables",
+            "test_bound_iat_and_external_call_frames",
+            "test_calculate_driver",
+            "test_changed_return",
+            "test_continuation_faults",
+            "test_conventional_startup_readiness",
+            "test_harness_failure",
+            "test_image_spill_selects_only_the_table",
+            "test_inferred_diagnostic_call_sites",
+            "test_instrumented_harness_link",
+            "test_lstrlen_rebased_reference",
+            "test_mixed_import_and_guest_call_evidence",
+            "test_mutable_state_in_a_fresh_process",
+            "test_native_build_failures",
+            "test_nonterminating_lifted_loop",
+            "test_original_image_table",
+            "test_other_conventional_startup_blockers",
+            "test_real_unsupported_instruction_diagnostic",
+            "test_runtime_entry",
+            "test_signed_comparison_with_truncated_right_operand",
+            "test_stack_index_scale",
+            "test_stale_reference",
+            "test_suite_build_isolates_native_link_failures",
+            "test_undefined_af_at_shared_entry_and_return",
+            "test_weighted_repeatability",
+            "test_word_sign_extension"
+          ]
+        },
+        "release/ctest": {
+          "registered": 88,
+          "selected": [
+            "runtime_contract",
+            "runtime_process_admission",
+            "execution_observation",
+            "fixtures",
+            "cli",
+            "native_executable",
+            "guest_process"
+          ]
+        },
+        "release/differential-suite": {
+          "configurations": 4,
+          "excluded": 2,
+          "function": 82,
+          "paired_with": "dev",
+          "reference-only": 16,
+          "references": 100,
+          "variants": 164
+        },
+        "release/guest_process": {
+          "batches": 64,
+          "calls": 623,
+          "methods": 27,
+          "occurrences": 424,
+          "products": 146,
+          "retirements": 36,
+          "subtests": 162
+        },
+        "release/native_executable": {
+          "methods": 48,
+          "subtest_rows": 250
+        },
+        "release/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "sanitize/ctest": {
+          "registered": 89,
+          "selected": [
+            "runtime_contract",
+            "runtime_process_admission",
+            "runtime_memory_qualification",
+            "runtime_sleep_adapter",
+            "runtime_reservation",
+            "runtime_host_output",
+            "runtime_startup_contract",
+            "runtime_c_smoke",
+            "runtime_ir_smoke",
+            "integer_semantics",
+            "asm_info_lifetime",
+            "native_abi_contract",
+            "execution_observation",
+            "runtime_target_profile",
+            "compilation_scalability_harness",
+            "compilation_scalability_summary",
+            "compilation_lifetime_evidence",
+            "compilation_ir_evidence",
+            "windows_fixture_manifests",
+            "windows_fixture_manifest_validation",
+            "windows_fixture_shape",
+            "windows_reference_runner",
+            "windows_provider_pair_reference",
+            "windows_fatal_reference",
+            "windows_reference_lifecycle",
+            "windows_reference_reliability",
+            "windows_reference_symbolize",
+            "windows_entry_lifecycle",
+            "entry_lifecycle_observer",
+            "windows_differential_runner",
+            "differential_coverage",
+            "instruction_qualification",
+            "instruction_qualification_validation",
+            "instruction_qualification_evidence",
+            "unicorn_reference_reset",
+            "architectural_observations",
+            "workspace_observations",
+            "workspace_reference",
+            "imul_reference",
+            "memory_operand_observations",
+            "imul_observations",
+            "sequence_observations",
+            "independent_cpu_reference",
+            "research_evidence",
+            "provider_pair_evidence",
+            "reference_reliability_evidence",
+            "entry_lifecycle_evidence",
+            "build_config",
+            "build_provisioning",
+            "cpp_style",
+            "fixtures",
+            "reference_process_exit",
+            "provider_pair_shape",
+            "input_lifetime",
+            "memory_operand_contract",
+            "imul_contract",
+            "recovery_contract",
+            "lift_contract",
+            "lift_command",
+            "target_contract",
+            "backend_lifetime",
+            "native_archive_contract",
+            "executable_contract",
+            "executable_object",
+            "executable_readiness",
+            "metadata",
+            "dependencies",
+            "malformed",
+            "cli",
+            "discovery",
+            "guest_imports",
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code",
+            "provider_pair_boundary",
+            "codegen",
+            "native",
+            "differential",
+            "native_executable",
+            "native_console",
+            "guest_stack",
+            "guest_image",
+            "guest_jump",
+            "guest_indirect",
+            "guest_checked_memory",
+            "guest_service_abi",
+            "guest_lstrlen",
+            "guest_process",
+            "guest_process_managed"
+          ]
+        },
+        "sanitize/executable_contract": {
+          "methods": 16,
+          "subtest_rows": 59
+        },
+        "sanitize/executable_object": {
+          "methods": 6,
+          "subtest_rows": 16
+        },
+        "sanitize/executable_readiness": {
+          "methods": 59,
+          "subtest_rows": 188
+        },
+        "sanitize/guest_checked_memory": {
+          "methods": 1,
+          "subtest_rows": 2
+        },
+        "sanitize/guest_image": {
+          "methods": 33,
+          "subtest_rows": 4
+        },
+        "sanitize/guest_imports": {
+          "methods": 22,
+          "subtest_rows": 88
+        },
+        "sanitize/guest_imports/saved-refusals": 34,
+        "sanitize/guest_indirect": {
+          "methods": 10,
+          "subtest_rows": 27
+        },
+        "sanitize/guest_jump": {
+          "methods": 25,
+          "subtest_rows": 114
+        },
+        "sanitize/guest_jump/delta": {
+          "calls": 87,
+          "kinds": {
+            "byte-lift": 2,
+            "byte-link": 8,
+            "byte-object": 8,
+            "byte-opt": 4,
+            "byte-query": 2,
+            "byte-refusal": 51,
+            "byte-return": 8,
+            "byte-trap": 4
+          },
+          "returns": 424
+        },
+        "sanitize/guest_lstrlen": {
+          "methods": 3,
+          "subtest_rows": 3
+        },
+        "sanitize/guest_process": {
+          "batches": 64,
+          "calls": 623,
+          "methods": 27,
+          "occurrences": 424,
+          "products": 146,
+          "retirements": 36,
+          "subtests": 162
+        },
+        "sanitize/guest_process_managed": {
+          "batches": 29,
+          "calls": 281,
+          "methods": 1,
+          "occurrences": 206,
+          "products": 58,
+          "retirements": 0,
+          "subtests": 88
+        },
+        "sanitize/guest_process_managed/matrix": {
+          "families": [
+            "scalar-faults",
+            "exact-width",
+            "prior-store",
+            "rep-progress",
+            "crossing-rejection",
+            "memory-and32mi",
+            "memory-cmp32mr",
+            "memory-cmp32mi",
+            "memory-cmp64mi32",
+            "memory-or32rm"
+          ],
+          "references": [
+            [
+              "cases",
+              "exact-width-1-0"
+            ],
+            [
+              "cases",
+              "exact-width-1-1"
+            ],
+            [
+              "cases",
+              "exact-width-2-0"
+            ],
+            [
+              "cases",
+              "exact-width-2-1"
+            ],
+            [
+              "cases",
+              "exact-width-4-0"
+            ],
+            [
+              "cases",
+              "exact-width-4-1"
+            ],
+            [
+              "cases",
+              "exact-width-8-0"
+            ],
+            [
+              "cases",
+              "exact-width-8-1"
+            ],
+            [
+              "cases",
+              "prior-store-0-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-0-1"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1"
+            ],
+            [
+              "cases",
+              "scalar-first"
+            ],
+            [
+              "cases",
+              "scalar-second"
+            ],
+            [
+              "cases",
+              "scalar-last-permitted"
+            ],
+            [
+              "cases",
+              "scalar-unmapped"
+            ],
+            [
+              "cases",
+              "scalar-readonly"
+            ],
+            [
+              "cases",
+              "memory-and32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-and32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-image"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-readonly"
+            ],
+            [
+              "cases",
+              "memory-or32rm-stack"
+            ],
+            [
+              "cases",
+              "memory-or32rm-image"
+            ],
+            [
+              "cases",
+              "memory-or32rm-readonly"
+            ],
+            [
+              "mutations",
+              "missing-prior-write"
+            ],
+            [
+              "mutations",
+              "incorrect-access-width"
+            ],
+            [
+              "mutations",
+              "removed-terminal-fault"
+            ],
+            [
+              "mutations",
+              "incorrect-fault-site"
+            ],
+            [
+              "mutations",
+              "access-beyond-extent"
+            ]
+          ]
+        },
+        "sanitize/guest_service_abi": {
+          "methods": 6,
+          "subtest_rows": 71
+        },
+        "sanitize/guest_service_abi/stricmp": {
+          "checked_faults": 4,
+          "exact_returns": 4120,
+          "groups": {
+            "explicit-c": 2058,
+            "inaccessible-left": 1,
+            "inaccessible-right": 1,
+            "mismatch-before-guard": 1,
+            "null-both": 1,
+            "null-left": 1,
+            "null-right": 1,
+            "startup": 2058,
+            "unterminated-left": 1,
+            "unterminated-right": 1
+          }
+        },
+        "sanitize/guest_stack": {
+          "methods": 16,
+          "subtest_rows": 3
+        },
+        "sanitize/lift": {
+          "cases": 27,
+          "direct": 528,
+          "in_process": 29,
+          "subtests": 244
+        },
+        "sanitize/native_console": {
+          "methods": 53,
+          "subtest_rows": 359
+        },
+        "sanitize/native_executable": {
+          "methods": 48,
+          "subtest_rows": 250
+        },
+        "sanitize/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "sanitize/recovery_contract": {
+          "main_calls": 29,
+          "proof_limits": 12,
+          "saved_frames": 6,
+          "source": "26c7723fefca48869517c534e0343443a1bf0d6ed018c0de7e01eb2df6267f8c"
+        },
+        "workflow": {
+          "jobs": [
+            "runners",
+            "dynamic-tls-windows",
+            "dynamic-tls-wine",
+            "critical-section-windows",
+            "critical-section-wine",
+            "matherr-windows",
+            "macos-dev",
+            "legacy-windows-capture",
+            "wine-query-capture",
+            "macos-sanitize",
+            "macos-presets",
+            "quality-linux",
+            "windows-fixtures",
+            "windows-integer-reference",
+            "windows-executable-reference",
+            "regression-gate"
+          ],
+          "linux_lint": 0,
+          "macos_lint": 157,
+          "selections": {
+            "legacy": false,
+            "query": false,
+            "scalar": false
+          },
+          "skipped": [
+            "legacy-windows-capture",
+            "wine-query-capture"
+          ],
+          "uploads": {
+            "amsg-observer": "windows-fixtures",
+            "cpu3c-reference-inputs-a1": "macos-dev",
+            "cpu3c-target-outcomes-a1": "macos-dev",
+            "cpu3c-windows-reference-a1": "windows-integer-reference",
+            "critical-section-windows-a1": "critical-section-windows",
+            "critical-section-wine-a1": "critical-section-wine",
+            "diagnostics-presets-a1": "macos-presets",
+            "dynamic-tls-windows-a1": "dynamic-tls-windows",
+            "dynamic-tls-wine-a1": "dynamic-tls-wine",
+            "entry-lifecycle-inputs": "macos-dev",
+            "executable-reference-inputs": "macos-dev",
+            "execution-retirement-windows-a1": "windows-integer-reference",
+            "imul-windows-a1": "windows-integer-reference",
+            "macos-arm64-differential-debug-a1": "macos-sanitize",
+            "macos-arm64-differential-negative-a1": "macos-dev",
+            "macos-arm64-differential-release-a1": "macos-dev",
+            "matherr-reference-a1": "matherr-windows",
+            "matherr-wine-a1": "windows-executable-reference",
+            "memory-operands-windows-a1": "windows-integer-reference",
+            "native-timings-dev-a1": "macos-dev",
+            "native-timings-sanitize-a1": "macos-sanitize",
+            "quality-diagnostics-linux": "quality-linux",
+            "quality-presets-a1": "macos-presets",
+            "regression-coverage": "regression-gate",
+            "tested-macos-arm64-dev-a1": "macos-dev",
+            "tested-macos-arm64-sanitize-a1": "macos-sanitize",
+            "windows-crt-stream-observations-a1": "windows-integer-reference",
+            "windows-x64-inputs": "windows-fixtures",
+            "wine-crt-stream-observations-a1": "windows-executable-reference",
+            "workspace-windows-a1": "windows-integer-reference"
+          }
+        },
+        "xcode-debug/ctest": {
+          "registered": 88,
+          "selected": [
+            "fixtures",
+            "cli"
+          ]
+        },
+        "xcode-release/ctest": {
+          "registered": 88,
+          "selected": [
+            "fixtures",
+            "cli"
+          ]
+        }
+      },
+      "files": 9901,
+      "kinds": {
+        "abi-cleanup": 42,
+        "abi-emit": 42,
+        "abi-execute": 120,
+        "abi-inspect": 2,
+        "abi-refusal": 14,
+        "abort": 13,
+        "assemble": 116,
+        "assertions": 644,
+        "batch": 250,
+        "behavior": 210,
+        "behavior-variant": 350,
+        "block": 2,
+        "block-records": 4,
+        "build": 1196,
+        "build-refusal": 10,
+        "build-stage": 5,
+        "byte-lift": 4,
+        "byte-link": 16,
+        "byte-object": 16,
+        "byte-opt": 8,
+        "byte-query": 4,
+        "byte-refusal": 102,
+        "byte-return": 16,
+        "byte-trap": 8,
+        "caller": 40,
+        "capture-selection": 1,
+        "case-result": 200,
+        "class-cleanup": 8,
+        "class-setup": 14,
+        "compile": 45,
+        "compile-refusal": 136,
+        "complete": 189,
+        "contract": 90,
+        "copy": 60,
+        "created-file": 18,
+        "ctest": 5,
+        "decode": 76,
+        "diagnostic-check": 66,
+        "differential-call": 1172,
+        "differential-suite": 2,
+        "dispatch": 192,
+        "driver": 189,
+        "edge-attempt": 10,
+        "emit": 70,
+        "excluded": 4,
+        "function": 164,
+        "gate-input": 1,
+        "gate-report": 5,
+        "gate-selection": 24,
+        "guest-return": 1268,
+        "host-link": 8,
+        "host-object": 2,
+        "image-stats": 40,
+        "imports-inspect": 42,
+        "inspect": 168,
+        "invalid-file": 1,
+        "invalid-image": 4,
+        "invalid-rebase": 8,
+        "isolation": 9,
+        "job": 16,
+        "job-dependencies": 4,
+        "job-result": 14,
+        "library": 16,
+        "lifecycle-check": 53,
+        "lift": 384,
+        "lift-method": 54,
+        "lift-operations": 54,
+        "lift-subtest": 488,
+        "lift-token": 1114,
+        "link": 1207,
+        "link-pe": 116,
+        "lint": 2,
+        "llvm-directory": 76,
+        "managed-reference": 72,
+        "mandatory-negative": 26,
+        "merged": 8,
+        "metadata-consumer": 18,
+        "method": 644,
+        "modified-image": 423,
+        "modified-ir": 117,
+        "move": 30,
+        "native-reference": 14,
+        "negative-call": 449,
+        "negative-completion": 26,
+        "negative-suite": 1,
+        "nested-result": 11,
+        "nested-suite": 9,
+        "non-launch": 1,
+        "not-started": 6,
+        "object": 1207,
+        "opt": 602,
+        "package": 2,
+        "pipe": 20,
+        "platform-reference": 6,
+        "popen": 30,
+        "process-call": 2431,
+        "process-completion": 83,
+        "process-ir": 250,
+        "process-method": 83,
+        "process-publication": 5,
+        "process-subtest": 662,
+        "program": 1332,
+        "proof-limit": 24,
+        "protection-errors": 2,
+        "protection-reference": 90,
+        "provider-reference": 24,
+        "puts-baseline": 64,
+        "qualification-cell": 211,
+        "recovered": 4,
+        "recovery": 58,
+        "reference-inputs": 1,
+        "reference-method": 13,
+        "reference-only": 32,
+        "reference-receipt": 7,
+        "regenerated": 5,
+        "registered": 442,
+        "rejected-lift": 90,
+        "repeat-emit": 56,
+        "resolver": 10,
+        "retirement-publication": 3,
+        "retirement-record": 108,
+        "retirement-reference": 8,
+        "saved-frame": 12,
+        "saved-refusal": 68,
+        "selection": 5,
+        "service-control": 14,
+        "service-group": 20,
+        "service-row": 8248,
+        "setup": 516,
+        "shared": 5,
+        "source-ir": 90,
+        "stage": 3,
+        "startup-failure": 9,
+        "startup-result": 16,
+        "stream-reference": 215,
+        "stricmp": 2,
+        "stricmp-build": 2,
+        "stricmp-cleanup": 2,
+        "subtest": 2618,
+        "teardown": 516,
+        "tool": 100,
+        "trace-ir": 54,
+        "trap": 820,
+        "upload": 30,
+        "vectors": 6,
+        "vfprintf": 127,
+        "windows-stage": 15,
+        "wine-reference": 200,
+        "xcode-test": 1
+      },
+      "lanes": 231,
+      "profile": "jump",
+      "rows": 34657,
+      "synthetic_bytes": 11899682,
+      "unknowns": [
+        "No platform attestation, original hosted ZIPs, allocation or independently observed settlement.",
+        "No inference from simulated binaries, PE layout, toolchain paths, owner traces, effects or timestamps.",
+        "No measurement of native work, compressed hosted size, transfer or readback time.",
+        "Methods without inner traces retain static assertion sites and a producer claim only.",
+        "PE-dependent labels can retain expressions. No proof of unobserved helper paths or real transient bytes.",
+        "No fresh CPU3c pilot, Windows/Wine observers, Unicorn execution or hosted gate inputs.",
+        "No production replay of process trees, BUILD claims or forensic reservation history."
+      ]
+    },
+    "parent": {
+      "commitment": "26e2df904e99fd1ca3eaf9e3b7e88eed8ee01bcddc1034d4a6eba53f84e888bf",
+      "derived": {
+        "claims": {
+          "deliberate": "x86-64.mov.ah-dl.leaf",
+          "exit": 2,
+          "independent": [
+            "x86-64.add.r8-r8.low-byte.leaf",
+            "x86-64.mov.ah-dl.leaf",
+            "x86-64.mov.ax-dx.leaf",
+            "x86-64.mov.eax-edx.leaf",
+            "x86-64.shr.r32-cl.leaf",
+            "x86-64.sequence.cmp-mov-lea-jb.leaf",
+            "x86-64.observation.stack-overlap-readback.leaf"
+          ],
+          "managed": [
+            "x86-64.observation.managed-scalar-faults",
+            "x86-64.observation.managed-exact-width",
+            "x86-64.sequence.managed-prior-store",
+            "x86-64.observation.managed-rep-progress",
+            "x86-64.observation.managed-crossing-rejection"
+          ],
+          "ordinary": [
+            "x86-64.and.m32-imm32",
+            "x86-64.cmp.m32-r32",
+            "x86-64.cmp.m32-imm32",
+            "x86-64.cmp.m64-imm32",
+            "x86-64.or.r32-m32",
+            "x86-64.imul.r32-r32-imm32",
+            "x86-64.observation.differential-flag-add",
+            "x86-64.observation.differential-shift-dword",
+            "x86-64.observation.differential-observe-add-byte",
+            "x86-64.observation.differential-observe-mov-ah",
+            "x86-64.observation.differential-observe-mov-ax",
+            "x86-64.observation.differential-observe-mov-eax",
+            "x86-64.observation.differential-observe-shr-dword",
+            "x86-64.sequence.differential-sequence-alias",
+            "x86-64.sequence.differential-sequence-carry-borrow",
+            "x86-64.sequence.differential-sequence-flag-preserve",
+            "x86-64.sequence.differential-sequence-shift",
+            "x86-64.sequence.differential-sequence-join",
+            "x86-64.sequence.differential-sequence-stack"
+          ],
+          "reference": "passed",
+          "reports": [
+            "cpu3c-independent.json",
+            "cpu3c-failure-control.json",
+            "coverage.json",
+            "qualification.json",
+            "cpu3e-memory-events.json"
+          ]
+        },
+        "comparison/discovery": {
+          "additional": 18,
+          "crt_successors": 3,
+          "originals": 31
+        },
+        "comparison/omissions": 13,
+        "debug/differential-suite": {
+          "configurations": 4,
+          "excluded": 2,
+          "function": 82,
+          "paired_with": "sanitize",
+          "reference-only": 16,
+          "references": 100,
+          "variants": 164
+        },
+        "dev/ctest": {
+          "registered": 89,
+          "selected": [
+            "runtime_contract",
+            "runtime_process_admission",
+            "runtime_memory_qualification",
+            "runtime_sleep_adapter",
+            "runtime_reservation",
+            "runtime_host_output",
+            "runtime_startup_contract",
+            "runtime_c_smoke",
+            "runtime_ir_smoke",
+            "integer_semantics",
+            "asm_info_lifetime",
+            "native_abi_contract",
+            "execution_observation",
+            "runtime_target_profile",
+            "compilation_scalability_harness",
+            "compilation_scalability_summary",
+            "compilation_lifetime_evidence",
+            "compilation_ir_evidence",
+            "windows_fixture_manifests",
+            "windows_fixture_manifest_validation",
+            "windows_fixture_shape",
+            "windows_reference_runner",
+            "windows_provider_pair_reference",
+            "windows_fatal_reference",
+            "windows_reference_lifecycle",
+            "windows_reference_reliability",
+            "windows_reference_symbolize",
+            "windows_entry_lifecycle",
+            "entry_lifecycle_observer",
+            "windows_differential_runner",
+            "differential_coverage",
+            "instruction_qualification",
+            "instruction_qualification_validation",
+            "instruction_qualification_evidence",
+            "unicorn_reference_reset",
+            "architectural_observations",
+            "workspace_observations",
+            "workspace_reference",
+            "imul_reference",
+            "memory_operand_observations",
+            "imul_observations",
+            "sequence_observations",
+            "independent_cpu_reference",
+            "research_evidence",
+            "provider_pair_evidence",
+            "reference_reliability_evidence",
+            "entry_lifecycle_evidence",
+            "build_config",
+            "build_provisioning",
+            "cpp_style",
+            "fixtures",
+            "reference_process_exit",
+            "provider_pair_shape",
+            "input_lifetime",
+            "memory_operand_contract",
+            "imul_contract",
+            "recovery_contract",
+            "lift_contract",
+            "lift_command",
+            "target_contract",
+            "backend_lifetime",
+            "native_archive_contract",
+            "executable_contract",
+            "executable_object",
+            "executable_readiness",
+            "metadata",
+            "dependencies",
+            "malformed",
+            "cli",
+            "discovery",
+            "guest_imports",
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code",
+            "provider_pair_boundary",
+            "codegen",
+            "native",
+            "differential",
+            "native_executable",
+            "native_console",
+            "guest_stack",
+            "guest_image",
+            "guest_jump",
+            "guest_indirect",
+            "guest_checked_memory",
+            "guest_service_abi",
+            "guest_lstrlen",
+            "guest_process",
+            "guest_process_managed"
+          ]
+        },
+        "dev/executable_contract": {
+          "methods": 16,
+          "subtest_rows": 59
+        },
+        "dev/executable_object": {
+          "methods": 6,
+          "subtest_rows": 16
+        },
+        "dev/executable_readiness": {
+          "methods": 59,
+          "subtest_rows": 188
+        },
+        "dev/guest_checked_memory": {
+          "methods": 1,
+          "subtest_rows": 2
+        },
+        "dev/guest_image": {
+          "methods": 33,
+          "subtest_rows": 4
+        },
+        "dev/guest_imports": {
+          "methods": 22,
+          "subtest_rows": 88
+        },
+        "dev/guest_imports/saved-refusals": 34,
+        "dev/guest_indirect": {
+          "methods": 10,
+          "subtest_rows": 27
+        },
+        "dev/guest_jump": {
+          "methods": 22,
+          "subtest_rows": 75
+        },
+        "dev/guest_lstrlen": {
+          "methods": 3,
+          "subtest_rows": 3
+        },
+        "dev/guest_process": {
+          "batches": 64,
+          "calls": 623,
+          "methods": 27,
+          "occurrences": 424,
+          "products": 146,
+          "retirements": 36,
+          "subtests": 162
+        },
+        "dev/guest_process_managed": {
+          "batches": 29,
+          "calls": 281,
+          "methods": 1,
+          "occurrences": 206,
+          "products": 58,
+          "retirements": 0,
+          "subtests": 88
+        },
+        "dev/guest_process_managed/matrix": {
+          "families": [
+            "scalar-faults",
+            "exact-width",
+            "prior-store",
+            "rep-progress",
+            "crossing-rejection",
+            "memory-and32mi",
+            "memory-cmp32mr",
+            "memory-cmp32mi",
+            "memory-cmp64mi32",
+            "memory-or32rm"
+          ],
+          "references": [
+            [
+              "cases",
+              "exact-width-1-0"
+            ],
+            [
+              "cases",
+              "exact-width-1-1"
+            ],
+            [
+              "cases",
+              "exact-width-2-0"
+            ],
+            [
+              "cases",
+              "exact-width-2-1"
+            ],
+            [
+              "cases",
+              "exact-width-4-0"
+            ],
+            [
+              "cases",
+              "exact-width-4-1"
+            ],
+            [
+              "cases",
+              "exact-width-8-0"
+            ],
+            [
+              "cases",
+              "exact-width-8-1"
+            ],
+            [
+              "cases",
+              "prior-store-0-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-0-1"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1"
+            ],
+            [
+              "cases",
+              "scalar-first"
+            ],
+            [
+              "cases",
+              "scalar-second"
+            ],
+            [
+              "cases",
+              "scalar-last-permitted"
+            ],
+            [
+              "cases",
+              "scalar-unmapped"
+            ],
+            [
+              "cases",
+              "scalar-readonly"
+            ],
+            [
+              "cases",
+              "memory-and32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-and32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-image"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-readonly"
+            ],
+            [
+              "cases",
+              "memory-or32rm-stack"
+            ],
+            [
+              "cases",
+              "memory-or32rm-image"
+            ],
+            [
+              "cases",
+              "memory-or32rm-readonly"
+            ],
+            [
+              "mutations",
+              "missing-prior-write"
+            ],
+            [
+              "mutations",
+              "incorrect-access-width"
+            ],
+            [
+              "mutations",
+              "removed-terminal-fault"
+            ],
+            [
+              "mutations",
+              "incorrect-fault-site"
+            ],
+            [
+              "mutations",
+              "access-beyond-extent"
+            ]
+          ]
+        },
+        "dev/guest_service_abi": {
+          "methods": 6,
+          "subtest_rows": 71
+        },
+        "dev/guest_service_abi/stricmp": {
+          "checked_faults": 4,
+          "exact_returns": 4120,
+          "groups": {
+            "explicit-c": 2058,
+            "inaccessible-left": 1,
+            "inaccessible-right": 1,
+            "mismatch-before-guard": 1,
+            "null-both": 1,
+            "null-left": 1,
+            "null-right": 1,
+            "startup": 2058,
+            "unterminated-left": 1,
+            "unterminated-right": 1
+          }
+        },
+        "dev/guest_stack": {
+          "methods": 16,
+          "subtest_rows": 3
+        },
+        "dev/lift": {
+          "cases": 27,
+          "direct": 528,
+          "in_process": 29,
+          "subtests": 244
+        },
+        "dev/native_console": {
+          "methods": 53,
+          "subtest_rows": 359
+        },
+        "dev/native_executable": {
+          "methods": 48,
+          "subtest_rows": 250
+        },
+        "dev/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "dev/recovery_contract": {
+          "main_calls": 28,
+          "proof_limits": 12,
+          "saved_frames": 6,
+          "source": "5022665bfede59c440309948918e69505b90fe0c2d95ed0a089ae9dd280a945a"
+        },
+        "executable-methods": {
+          "added": "Native.test_saved_import_dispatch",
+          "main": {
+            "native_console": [
+              "Console.test_api_results",
+              "Console.test_binary_redirection_and_count",
+              "Console.test_bounded_call",
+              "Console.test_bounded_live_failures",
+              "Console.test_bounded_zero_filled_terminator",
+              "Console.test_branch_proofs_and_fault",
+              "Console.test_call_input_paths",
+              "Console.test_call_input_replay_native",
+              "Console.test_cmp16mi",
+              "Console.test_compiled_noreturn_helper",
+              "Console.test_counted_scan_escape",
+              "Console.test_critical_section_lifecycle",
+              "Console.test_crt_app_type",
+              "Console.test_crt_fatal_exit",
+              "Console.test_crt_fatal_exit_redirected_handles",
+              "Console.test_crt_fatal_exit_skips_marker",
+              "Console.test_crt_puts",
+              "Console.test_crt_puts_loader_visible_terminators",
+              "Console.test_crt_puts_output_failures",
+              "Console.test_crt_stream_failures",
+              "Console.test_crt_streams",
+              "Console.test_crt_vfprintf",
+              "Console.test_cursor_readiness_rows",
+              "Console.test_cursor_zero_filled_terminator",
+              "Console.test_embedded_abort_result",
+              "Console.test_file_size_limit",
+              "Console.test_forward_all_terminal",
+              "Console.test_forward_empty_section_boundary",
+              "Console.test_forward_function_diagnostics",
+              "Console.test_forward_live_targets",
+              "Console.test_forward_store_image_selection",
+              "Console.test_forward_store_read_only_slot",
+              "Console.test_forwarded_stack_argument",
+              "Console.test_gui_subsystem_before_setter",
+              "Console.test_hello",
+              "Console.test_host_failures",
+              "Console.test_import_tail",
+              "Console.test_legacy_abort",
+              "Console.test_math_error_registration",
+              "Console.test_math_error_registration_boundaries",
+              "Console.test_persistent_cursor_execution",
+              "Console.test_persistent_cursor_faults",
+              "Console.test_preflight_before_output",
+              "Console.test_read_only_output",
+              "Console.test_same_artifact_in_two_processes",
+              "Console.test_tail_jump",
+              "Console.test_termination",
+              "Console.test_vfprintf_conservative_image_selection",
+              "Console.test_vfprintf_literal_image_selection",
+              "Console.test_virtual_protect",
+              "Console.test_virtual_query",
+              "Console.test_virtual_query_joined_lengths",
+              "Console.test_virtual_query_relocation_footprint"
+            ],
+            "native_executable": [
+              "Native.test_archive_admission_failure_preserves_destination",
+              "Native.test_cli_releases_owners_before_backend",
+              "Native.test_compiled_programs",
+              "Native.test_crt_arguments_and_heap",
+              "Native.test_detached_execution_equivalence",
+              "Native.test_detached_native_backend_failures",
+              "Native.test_dword_exit",
+              "Native.test_dynamic_buffers",
+              "Native.test_dynamic_tls",
+              "Native.test_finite_cleanup_depth",
+              "Native.test_full_process_result_and_isolation",
+              "Native.test_guarded_call",
+              "Native.test_header_permissions_and_bounds",
+              "Native.test_header_reads_and_rebase",
+              "Native.test_immutable_specialized_targets_execute",
+              "Native.test_import_register_loop_and_identity",
+              "Native.test_initializer_order_rebasing_and_isolation",
+              "Native.test_initializer_outcomes",
+              "Native.test_initializer_spill_and_zero_filled_endpoint",
+              "Native.test_initializer_spill_with_reachable_callback",
+              "Native.test_initializer_unsupplied_arguments",
+              "Native.test_installed_filter_preserves_terminal_fault",
+              "Native.test_legacy_stricmp",
+              "Native.test_linker_import_thunks",
+              "Native.test_narrowed_command_line_pointer",
+              "Native.test_nonnull_tail_registration",
+              "Native.test_null_registration_and_wrapper_diagnostics",
+              "Native.test_prefixed_nop",
+              "Native.test_primary_tib",
+              "Native.test_process_command_line",
+              "Native.test_publication_failures",
+              "Native.test_repeated_cross_block_initializer_ranges",
+              "Native.test_scalar_only_import_does_not_consume_arguments",
+              "Native.test_service_buffer_image_selection",
+              "Native.test_startup_failures",
+              "Native.test_startup_info",
+              "Native.test_startup_title_encoding_at_call",
+              "Native.test_termination_callback_guards",
+              "Native.test_termination_matches_windows",
+              "Native.test_termination_rebased_dword",
+              "Native.test_termination_rejects_image_base_callback",
+              "Native.test_termination_requires_crt_stream_support",
+              "Native.test_top_level_filter_registration",
+              "Native.test_unproved_heap_string_offsets",
+              "EntryLifecycle.test_managed_entry_result_keeps_the_full_register",
+              "EntryLifecycle.test_thread_and_loader_services_are_refused",
+              "EntryLifecycle.test_translated_single_thread_fixtures"
+            ]
+          },
+          "parent": {
+            "native_console": [
+              "Console.test_api_results",
+              "Console.test_binary_redirection_and_count",
+              "Console.test_bounded_call",
+              "Console.test_bounded_live_failures",
+              "Console.test_bounded_zero_filled_terminator",
+              "Console.test_branch_proofs_and_fault",
+              "Console.test_call_input_paths",
+              "Console.test_call_input_replay_native",
+              "Console.test_cmp16mi",
+              "Console.test_compiled_noreturn_helper",
+              "Console.test_counted_scan_escape",
+              "Console.test_critical_section_lifecycle",
+              "Console.test_crt_app_type",
+              "Console.test_crt_fatal_exit",
+              "Console.test_crt_fatal_exit_redirected_handles",
+              "Console.test_crt_fatal_exit_skips_marker",
+              "Console.test_crt_puts",
+              "Console.test_crt_puts_loader_visible_terminators",
+              "Console.test_crt_puts_output_failures",
+              "Console.test_crt_stream_failures",
+              "Console.test_crt_streams",
+              "Console.test_crt_vfprintf",
+              "Console.test_cursor_readiness_rows",
+              "Console.test_cursor_zero_filled_terminator",
+              "Console.test_embedded_abort_result",
+              "Console.test_file_size_limit",
+              "Console.test_forward_all_terminal",
+              "Console.test_forward_empty_section_boundary",
+              "Console.test_forward_function_diagnostics",
+              "Console.test_forward_live_targets",
+              "Console.test_forward_store_image_selection",
+              "Console.test_forward_store_read_only_slot",
+              "Console.test_forwarded_stack_argument",
+              "Console.test_gui_subsystem_before_setter",
+              "Console.test_hello",
+              "Console.test_host_failures",
+              "Console.test_import_tail",
+              "Console.test_legacy_abort",
+              "Console.test_math_error_registration",
+              "Console.test_math_error_registration_boundaries",
+              "Console.test_persistent_cursor_execution",
+              "Console.test_persistent_cursor_faults",
+              "Console.test_preflight_before_output",
+              "Console.test_read_only_output",
+              "Console.test_same_artifact_in_two_processes",
+              "Console.test_tail_jump",
+              "Console.test_termination",
+              "Console.test_vfprintf_conservative_image_selection",
+              "Console.test_vfprintf_literal_image_selection",
+              "Console.test_virtual_protect",
+              "Console.test_virtual_query",
+              "Console.test_virtual_query_joined_lengths",
+              "Console.test_virtual_query_relocation_footprint"
+            ],
+            "native_executable": [
+              "Native.test_archive_admission_failure_preserves_destination",
+              "Native.test_cli_releases_owners_before_backend",
+              "Native.test_compiled_programs",
+              "Native.test_crt_arguments_and_heap",
+              "Native.test_detached_execution_equivalence",
+              "Native.test_detached_native_backend_failures",
+              "Native.test_dword_exit",
+              "Native.test_dynamic_buffers",
+              "Native.test_dynamic_tls",
+              "Native.test_finite_cleanup_depth",
+              "Native.test_full_process_result_and_isolation",
+              "Native.test_guarded_call",
+              "Native.test_header_permissions_and_bounds",
+              "Native.test_header_reads_and_rebase",
+              "Native.test_immutable_specialized_targets_execute",
+              "Native.test_import_register_loop_and_identity",
+              "Native.test_initializer_order_rebasing_and_isolation",
+              "Native.test_initializer_outcomes",
+              "Native.test_initializer_spill_and_zero_filled_endpoint",
+              "Native.test_initializer_spill_with_reachable_callback",
+              "Native.test_initializer_unsupplied_arguments",
+              "Native.test_installed_filter_preserves_terminal_fault",
+              "Native.test_legacy_stricmp",
+              "Native.test_linker_import_thunks",
+              "Native.test_narrowed_command_line_pointer",
+              "Native.test_nonnull_tail_registration",
+              "Native.test_null_registration_and_wrapper_diagnostics",
+              "Native.test_prefixed_nop",
+              "Native.test_primary_tib",
+              "Native.test_process_command_line",
+              "Native.test_publication_failures",
+              "Native.test_repeated_cross_block_initializer_ranges",
+              "Native.test_saved_import_dispatch",
+              "Native.test_scalar_only_import_does_not_consume_arguments",
+              "Native.test_service_buffer_image_selection",
+              "Native.test_startup_failures",
+              "Native.test_startup_info",
+              "Native.test_startup_title_encoding_at_call",
+              "Native.test_termination_callback_guards",
+              "Native.test_termination_matches_windows",
+              "Native.test_termination_rebased_dword",
+              "Native.test_termination_rejects_image_base_callback",
+              "Native.test_termination_requires_crt_stream_support",
+              "Native.test_top_level_filter_registration",
+              "Native.test_unproved_heap_string_offsets",
+              "EntryLifecycle.test_managed_entry_result_keeps_the_full_register",
+              "EntryLifecycle.test_thread_and_loader_services_are_refused",
+              "EntryLifecycle.test_translated_single_thread_fixtures"
+            ]
+          }
+        },
+        "negative/controls": {
+          "commands": 449,
+          "suites": 9,
+          "tests": [
+            "test_both_conventional_initializer_tables",
+            "test_bound_iat_and_external_call_frames",
+            "test_calculate_driver",
+            "test_changed_return",
+            "test_continuation_faults",
+            "test_conventional_startup_readiness",
+            "test_harness_failure",
+            "test_image_spill_selects_only_the_table",
+            "test_inferred_diagnostic_call_sites",
+            "test_instrumented_harness_link",
+            "test_lstrlen_rebased_reference",
+            "test_mixed_import_and_guest_call_evidence",
+            "test_mutable_state_in_a_fresh_process",
+            "test_native_build_failures",
+            "test_nonterminating_lifted_loop",
+            "test_original_image_table",
+            "test_other_conventional_startup_blockers",
+            "test_real_unsupported_instruction_diagnostic",
+            "test_runtime_entry",
+            "test_signed_comparison_with_truncated_right_operand",
+            "test_stack_index_scale",
+            "test_stale_reference",
+            "test_suite_build_isolates_native_link_failures",
+            "test_undefined_af_at_shared_entry_and_return",
+            "test_weighted_repeatability",
+            "test_word_sign_extension"
+          ]
+        },
+        "release/ctest": {
+          "registered": 88,
+          "selected": [
+            "runtime_contract",
+            "runtime_process_admission",
+            "execution_observation",
+            "fixtures",
+            "cli",
+            "native_executable",
+            "guest_process"
+          ]
+        },
+        "release/differential-suite": {
+          "configurations": 4,
+          "excluded": 2,
+          "function": 82,
+          "paired_with": "dev",
+          "reference-only": 16,
+          "references": 100,
+          "variants": 164
+        },
+        "release/guest_process": {
+          "batches": 64,
+          "calls": 623,
+          "methods": 27,
+          "occurrences": 424,
+          "products": 146,
+          "retirements": 36,
+          "subtests": 162
+        },
+        "release/native_executable": {
+          "methods": 48,
+          "subtest_rows": 250
+        },
+        "release/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "sanitize/ctest": {
+          "registered": 89,
+          "selected": [
+            "runtime_contract",
+            "runtime_process_admission",
+            "runtime_memory_qualification",
+            "runtime_sleep_adapter",
+            "runtime_reservation",
+            "runtime_host_output",
+            "runtime_startup_contract",
+            "runtime_c_smoke",
+            "runtime_ir_smoke",
+            "integer_semantics",
+            "asm_info_lifetime",
+            "native_abi_contract",
+            "execution_observation",
+            "runtime_target_profile",
+            "compilation_scalability_harness",
+            "compilation_scalability_summary",
+            "compilation_lifetime_evidence",
+            "compilation_ir_evidence",
+            "windows_fixture_manifests",
+            "windows_fixture_manifest_validation",
+            "windows_fixture_shape",
+            "windows_reference_runner",
+            "windows_provider_pair_reference",
+            "windows_fatal_reference",
+            "windows_reference_lifecycle",
+            "windows_reference_reliability",
+            "windows_reference_symbolize",
+            "windows_entry_lifecycle",
+            "entry_lifecycle_observer",
+            "windows_differential_runner",
+            "differential_coverage",
+            "instruction_qualification",
+            "instruction_qualification_validation",
+            "instruction_qualification_evidence",
+            "unicorn_reference_reset",
+            "architectural_observations",
+            "workspace_observations",
+            "workspace_reference",
+            "imul_reference",
+            "memory_operand_observations",
+            "imul_observations",
+            "sequence_observations",
+            "independent_cpu_reference",
+            "research_evidence",
+            "provider_pair_evidence",
+            "reference_reliability_evidence",
+            "entry_lifecycle_evidence",
+            "build_config",
+            "build_provisioning",
+            "cpp_style",
+            "fixtures",
+            "reference_process_exit",
+            "provider_pair_shape",
+            "input_lifetime",
+            "memory_operand_contract",
+            "imul_contract",
+            "recovery_contract",
+            "lift_contract",
+            "lift_command",
+            "target_contract",
+            "backend_lifetime",
+            "native_archive_contract",
+            "executable_contract",
+            "executable_object",
+            "executable_readiness",
+            "metadata",
+            "dependencies",
+            "malformed",
+            "cli",
+            "discovery",
+            "guest_imports",
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code",
+            "provider_pair_boundary",
+            "codegen",
+            "native",
+            "differential",
+            "native_executable",
+            "native_console",
+            "guest_stack",
+            "guest_image",
+            "guest_jump",
+            "guest_indirect",
+            "guest_checked_memory",
+            "guest_service_abi",
+            "guest_lstrlen",
+            "guest_process",
+            "guest_process_managed"
+          ]
+        },
+        "sanitize/executable_contract": {
+          "methods": 16,
+          "subtest_rows": 59
+        },
+        "sanitize/executable_object": {
+          "methods": 6,
+          "subtest_rows": 16
+        },
+        "sanitize/executable_readiness": {
+          "methods": 59,
+          "subtest_rows": 188
+        },
+        "sanitize/guest_checked_memory": {
+          "methods": 1,
+          "subtest_rows": 2
+        },
+        "sanitize/guest_image": {
+          "methods": 33,
+          "subtest_rows": 4
+        },
+        "sanitize/guest_imports": {
+          "methods": 22,
+          "subtest_rows": 88
+        },
+        "sanitize/guest_imports/saved-refusals": 34,
+        "sanitize/guest_indirect": {
+          "methods": 10,
+          "subtest_rows": 27
+        },
+        "sanitize/guest_jump": {
+          "methods": 22,
+          "subtest_rows": 75
+        },
+        "sanitize/guest_lstrlen": {
+          "methods": 3,
+          "subtest_rows": 3
+        },
+        "sanitize/guest_process": {
+          "batches": 64,
+          "calls": 623,
+          "methods": 27,
+          "occurrences": 424,
+          "products": 146,
+          "retirements": 36,
+          "subtests": 162
+        },
+        "sanitize/guest_process_managed": {
+          "batches": 29,
+          "calls": 281,
+          "methods": 1,
+          "occurrences": 206,
+          "products": 58,
+          "retirements": 0,
+          "subtests": 88
+        },
+        "sanitize/guest_process_managed/matrix": {
+          "families": [
+            "scalar-faults",
+            "exact-width",
+            "prior-store",
+            "rep-progress",
+            "crossing-rejection",
+            "memory-and32mi",
+            "memory-cmp32mr",
+            "memory-cmp32mi",
+            "memory-cmp64mi32",
+            "memory-or32rm"
+          ],
+          "references": [
+            [
+              "cases",
+              "exact-width-1-0"
+            ],
+            [
+              "cases",
+              "exact-width-1-1"
+            ],
+            [
+              "cases",
+              "exact-width-2-0"
+            ],
+            [
+              "cases",
+              "exact-width-2-1"
+            ],
+            [
+              "cases",
+              "exact-width-4-0"
+            ],
+            [
+              "cases",
+              "exact-width-4-1"
+            ],
+            [
+              "cases",
+              "exact-width-8-0"
+            ],
+            [
+              "cases",
+              "exact-width-8-1"
+            ],
+            [
+              "cases",
+              "prior-store-0-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-0-1"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1879052256"
+            ],
+            [
+              "cases",
+              "prior-store-8877388612-1"
+            ],
+            [
+              "cases",
+              "scalar-first"
+            ],
+            [
+              "cases",
+              "scalar-second"
+            ],
+            [
+              "cases",
+              "scalar-last-permitted"
+            ],
+            [
+              "cases",
+              "scalar-unmapped"
+            ],
+            [
+              "cases",
+              "scalar-readonly"
+            ],
+            [
+              "cases",
+              "memory-and32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-and32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mr-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-image"
+            ],
+            [
+              "cases",
+              "memory-cmp32mi-readonly"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-stack"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-image"
+            ],
+            [
+              "cases",
+              "memory-cmp64mi32-readonly"
+            ],
+            [
+              "cases",
+              "memory-or32rm-stack"
+            ],
+            [
+              "cases",
+              "memory-or32rm-image"
+            ],
+            [
+              "cases",
+              "memory-or32rm-readonly"
+            ],
+            [
+              "mutations",
+              "missing-prior-write"
+            ],
+            [
+              "mutations",
+              "incorrect-access-width"
+            ],
+            [
+              "mutations",
+              "removed-terminal-fault"
+            ],
+            [
+              "mutations",
+              "incorrect-fault-site"
+            ],
+            [
+              "mutations",
+              "access-beyond-extent"
+            ]
+          ]
+        },
+        "sanitize/guest_service_abi": {
+          "methods": 6,
+          "subtest_rows": 71
+        },
+        "sanitize/guest_service_abi/stricmp": {
+          "checked_faults": 4,
+          "exact_returns": 4120,
+          "groups": {
+            "explicit-c": 2058,
+            "inaccessible-left": 1,
+            "inaccessible-right": 1,
+            "mismatch-before-guard": 1,
+            "null-both": 1,
+            "null-left": 1,
+            "null-right": 1,
+            "startup": 2058,
+            "unterminated-left": 1,
+            "unterminated-right": 1
+          }
+        },
+        "sanitize/guest_stack": {
+          "methods": 16,
+          "subtest_rows": 3
+        },
+        "sanitize/lift": {
+          "cases": 27,
+          "direct": 528,
+          "in_process": 29,
+          "subtests": 244
+        },
+        "sanitize/native_console": {
+          "methods": 53,
+          "subtest_rows": 359
+        },
+        "sanitize/native_executable": {
+          "methods": 48,
+          "subtest_rows": 250
+        },
+        "sanitize/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "sanitize/recovery_contract": {
+          "main_calls": 28,
+          "proof_limits": 12,
+          "saved_frames": 6,
+          "source": "5022665bfede59c440309948918e69505b90fe0c2d95ed0a089ae9dd280a945a"
+        },
+        "workflow": {
+          "jobs": [
+            "runners",
+            "dynamic-tls-windows",
+            "dynamic-tls-wine",
+            "critical-section-windows",
+            "critical-section-wine",
+            "matherr-windows",
+            "macos-dev",
+            "legacy-windows-capture",
+            "wine-query-capture",
+            "macos-sanitize",
+            "macos-presets",
+            "quality-linux",
+            "windows-fixtures",
+            "windows-integer-reference",
+            "windows-executable-reference",
+            "regression-gate"
+          ],
+          "linux_lint": 0,
+          "macos_lint": 157,
+          "selections": {
+            "legacy": true,
+            "query": true,
+            "scalar": false
+          },
+          "skipped": [],
+          "uploads": {
+            "abort-inputs": "macos-dev",
+            "amsg-observer": "windows-fixtures",
+            "cpu3c-reference-inputs-a1": "macos-dev",
+            "cpu3c-target-outcomes-a1": "macos-dev",
+            "cpu3c-windows-reference-a1": "windows-integer-reference",
+            "critical-section-windows-a1": "critical-section-windows",
+            "critical-section-wine-a1": "critical-section-wine",
+            "diagnostics-presets-a1": "macos-presets",
+            "dynamic-tls-windows-a1": "dynamic-tls-windows",
+            "dynamic-tls-wine-a1": "dynamic-tls-wine",
+            "entry-lifecycle-inputs": "macos-dev",
+            "executable-reference-inputs": "macos-dev",
+            "execution-retirement-windows-a1": "windows-integer-reference",
+            "imul-windows-a1": "windows-integer-reference",
+            "legacy-windows-observations": "legacy-windows-capture",
+            "macos-arm64-differential-debug-a1": "macos-sanitize",
+            "macos-arm64-differential-negative-a1": "macos-dev",
+            "macos-arm64-differential-release-a1": "macos-dev",
+            "matherr-reference-a1": "matherr-windows",
+            "matherr-wine-a1": "windows-executable-reference",
+            "memory-operands-windows-a1": "windows-integer-reference",
+            "native-timings-dev-a1": "macos-dev",
+            "native-timings-sanitize-a1": "macos-sanitize",
+            "quality-diagnostics-linux": "quality-linux",
+            "quality-presets-a1": "macos-presets",
+            "query-inputs": "macos-dev",
+            "regression-coverage": "regression-gate",
+            "termination-inputs": "macos-dev",
+            "tested-macos-arm64-dev-a1": "macos-dev",
+            "tested-macos-arm64-sanitize-a1": "macos-sanitize",
+            "windows-crt-abort-observations": "legacy-windows-capture",
+            "windows-crt-stream-observations-a1": "windows-integer-reference",
+            "windows-query-observations": "legacy-windows-capture",
+            "windows-x64-inputs": "windows-fixtures",
+            "wine-crt-stream-observations-a1": "windows-executable-reference",
+            "wine-query-observations": "wine-query-capture",
+            "workspace-windows-a1": "windows-integer-reference"
+          }
+        },
+        "workflow/legacy-windows-capture/query": {
+          "cases": 40,
+          "rows": 89
+        },
+        "workflow/wine-query-capture/query": {
+          "cases": 40,
+          "rows": 89
+        },
+        "xcode-debug/ctest": {
+          "registered": 88,
+          "selected": [
+            "fixtures",
+            "cli"
+          ]
+        },
+        "xcode-release/ctest": {
+          "registered": 88,
+          "selected": [
+            "fixtures",
+            "cli"
+          ]
+        }
+      },
+      "files": 9806,
+      "kinds": {
+        "abi-cleanup": 42,
+        "abi-emit": 42,
+        "abi-execute": 120,
+        "abi-inspect": 2,
+        "abi-refusal": 14,
+        "abort": 26,
+        "assemble": 116,
+        "assertions": 638,
+        "batch": 250,
+        "behavior": 210,
+        "behavior-variant": 350,
+        "block": 2,
+        "block-records": 4,
+        "build": 1196,
+        "build-refusal": 10,
+        "build-stage": 5,
+        "caller": 40,
+        "capture-selection": 1,
+        "case-result": 200,
+        "class-cleanup": 8,
+        "class-setup": 14,
+        "compile": 45,
+        "compile-refusal": 136,
+        "complete": 189,
+        "contract": 90,
+        "control": 52,
+        "control-observer": 2,
+        "copy": 60,
+        "created-file": 18,
+        "ctest": 5,
+        "decode": 76,
+        "diagnostic-check": 66,
+        "differential-call": 1172,
+        "differential-suite": 2,
+        "dispatch": 192,
+        "driver": 189,
+        "emit": 70,
+        "excluded": 4,
+        "function": 164,
+        "gate-input": 1,
+        "gate-report": 5,
+        "gate-selection": 24,
+        "guest-return": 1268,
+        "host-link": 8,
+        "host-object": 2,
+        "image-stats": 40,
+        "imports-inspect": 42,
+        "inspect": 168,
+        "invalid-file": 1,
+        "invalid-image": 4,
+        "invalid-rebase": 8,
+        "isolation": 9,
+        "job": 16,
+        "job-dependencies": 4,
+        "job-result": 16,
+        "library": 16,
+        "lifecycle-check": 53,
+        "lift": 384,
+        "lift-method": 54,
+        "lift-operations": 54,
+        "lift-subtest": 488,
+        "lift-token": 1114,
+        "link": 1207,
+        "link-pe": 116,
+        "lint": 2,
+        "llvm-directory": 76,
+        "managed-reference": 72,
+        "mandatory-negative": 26,
+        "merged": 8,
+        "metadata-consumer": 18,
+        "method": 638,
+        "modified-image": 423,
+        "modified-ir": 117,
+        "move": 30,
+        "native-reference": 14,
+        "negative-call": 449,
+        "negative-completion": 26,
+        "negative-suite": 1,
+        "nested-result": 11,
+        "nested-suite": 9,
+        "non-launch": 1,
+        "not-started": 6,
+        "object": 1207,
+        "omission": 13,
+        "omission-contract": 9,
+        "omission-image": 10,
+        "opt": 602,
+        "original-binding": 8,
+        "package": 5,
+        "pipe": 20,
+        "platform-reference": 6,
+        "popen": 30,
+        "process-call": 2431,
+        "process-completion": 83,
+        "process-ir": 250,
+        "process-method": 83,
+        "process-publication": 5,
+        "process-subtest": 662,
+        "program": 1332,
+        "proof-limit": 24,
+        "protection-errors": 2,
+        "protection-reference": 90,
+        "provider-reference": 24,
+        "puts-baseline": 64,
+        "qualification-cell": 211,
+        "rebase": 104,
+        "recovery": 56,
+        "reference-inputs": 1,
+        "reference-method": 13,
+        "reference-only": 32,
+        "reference-receipt": 7,
+        "registered": 442,
+        "rejected-lift": 90,
+        "repeat-emit": 56,
+        "resolver": 10,
+        "retirement-publication": 3,
+        "retirement-record": 108,
+        "retirement-reference": 8,
+        "saved-frame": 12,
+        "saved-refusal": 68,
+        "sdk-layout": 1,
+        "selection": 5,
+        "service-control": 14,
+        "service-group": 20,
+        "service-row": 8248,
+        "setup": 516,
+        "shared": 5,
+        "source-ir": 90,
+        "stage": 3,
+        "startup-failure": 9,
+        "startup-result": 16,
+        "stream-reference": 215,
+        "stricmp": 2,
+        "stricmp-build": 2,
+        "stricmp-cleanup": 2,
+        "subtest": 2540,
+        "teardown": 516,
+        "termination": 21,
+        "tool": 100,
+        "trace-ir": 54,
+        "trap": 820,
+        "upload": 37,
+        "vectors": 6,
+        "vfprintf": 127,
+        "virtual-query": 80,
+        "windows-stage": 15,
+        "wine-reference": 200,
+        "xcode-test": 1
+      },
+      "lanes": 233,
+      "profile": "parent",
+      "rows": 34697,
+      "synthetic_bytes": 11855676,
+      "unknowns": [
+        "No platform attestation, original hosted ZIPs, allocation or independently observed settlement.",
+        "No inference from simulated binaries, PE layout, toolchain paths, owner traces, effects or timestamps.",
+        "No measurement of native work, compressed hosted size, transfer or readback time.",
+        "Methods without inner traces retain static assertion sites and a producer claim only.",
+        "PE-dependent labels can retain expressions. No proof of unobserved helper paths or real transient bytes.",
+        "No fresh CPU3c pilot, Windows/Wine observers, Unicorn execution or hosted gate inputs.",
+        "No production replay of process trees, BUILD claims or forensic reservation history."
+      ]
+    },
+    "witness": {
+      "commitment": "47ee2fb6d25c84a50d6bad5626439e3829240b67fc2b07baa0a7ad3f585f9a94",
+      "derived": {
+        "dev/ctest": {
+          "registered": 89,
+          "selected": [
+            "fixtures",
+            "native_executable",
+            "native_console",
+            "guest_stack"
+          ]
+        },
+        "dev/guest_stack": {
+          "methods": 1,
+          "subtest_rows": 0
+        },
+        "dev/native_console": {
+          "methods": 2,
+          "subtest_rows": 12
+        },
+        "dev/native_executable": {
+          "methods": 1,
+          "subtest_rows": 79
+        },
+        "dev/native_executable/dispatch": {
+          "bases": [
+            "0x140000000",
+            "0x143210000"
+          ],
+          "calls": 316,
+          "faults": 4,
+          "modes": 15,
+          "normal": 60
+        },
+        "executable-methods": {
+          "added": "Native.test_saved_import_dispatch",
+          "main": {
+            "native_console": [
+              "Console.test_api_results",
+              "Console.test_binary_redirection_and_count",
+              "Console.test_bounded_call",
+              "Console.test_bounded_live_failures",
+              "Console.test_bounded_zero_filled_terminator",
+              "Console.test_branch_proofs_and_fault",
+              "Console.test_call_input_paths",
+              "Console.test_call_input_replay_native",
+              "Console.test_cmp16mi",
+              "Console.test_compiled_noreturn_helper",
+              "Console.test_counted_scan_escape",
+              "Console.test_critical_section_lifecycle",
+              "Console.test_crt_app_type",
+              "Console.test_crt_fatal_exit",
+              "Console.test_crt_fatal_exit_redirected_handles",
+              "Console.test_crt_fatal_exit_skips_marker",
+              "Console.test_crt_puts",
+              "Console.test_crt_puts_loader_visible_terminators",
+              "Console.test_crt_puts_output_failures",
+              "Console.test_crt_stream_failures",
+              "Console.test_crt_streams",
+              "Console.test_crt_vfprintf",
+              "Console.test_cursor_readiness_rows",
+              "Console.test_cursor_zero_filled_terminator",
+              "Console.test_embedded_abort_result",
+              "Console.test_file_size_limit",
+              "Console.test_forward_all_terminal",
+              "Console.test_forward_empty_section_boundary",
+              "Console.test_forward_function_diagnostics",
+              "Console.test_forward_live_targets",
+              "Console.test_forward_store_image_selection",
+              "Console.test_forward_store_read_only_slot",
+              "Console.test_forwarded_stack_argument",
+              "Console.test_gui_subsystem_before_setter",
+              "Console.test_hello",
+              "Console.test_host_failures",
+              "Console.test_import_tail",
+              "Console.test_legacy_abort",
+              "Console.test_math_error_registration",
+              "Console.test_math_error_registration_boundaries",
+              "Console.test_persistent_cursor_execution",
+              "Console.test_persistent_cursor_faults",
+              "Console.test_preflight_before_output",
+              "Console.test_read_only_output",
+              "Console.test_same_artifact_in_two_processes",
+              "Console.test_tail_jump",
+              "Console.test_termination",
+              "Console.test_vfprintf_conservative_image_selection",
+              "Console.test_vfprintf_literal_image_selection",
+              "Console.test_virtual_protect",
+              "Console.test_virtual_query",
+              "Console.test_virtual_query_joined_lengths",
+              "Console.test_virtual_query_relocation_footprint"
+            ],
+            "native_executable": [
+              "Native.test_archive_admission_failure_preserves_destination",
+              "Native.test_cli_releases_owners_before_backend",
+              "Native.test_compiled_programs",
+              "Native.test_crt_arguments_and_heap",
+              "Native.test_detached_execution_equivalence",
+              "Native.test_detached_native_backend_failures",
+              "Native.test_dword_exit",
+              "Native.test_dynamic_buffers",
+              "Native.test_dynamic_tls",
+              "Native.test_finite_cleanup_depth",
+              "Native.test_full_process_result_and_isolation",
+              "Native.test_guarded_call",
+              "Native.test_header_permissions_and_bounds",
+              "Native.test_header_reads_and_rebase",
+              "Native.test_immutable_specialized_targets_execute",
+              "Native.test_import_register_loop_and_identity",
+              "Native.test_initializer_order_rebasing_and_isolation",
+              "Native.test_initializer_outcomes",
+              "Native.test_initializer_spill_and_zero_filled_endpoint",
+              "Native.test_initializer_spill_with_reachable_callback",
+              "Native.test_initializer_unsupplied_arguments",
+              "Native.test_installed_filter_preserves_terminal_fault",
+              "Native.test_legacy_stricmp",
+              "Native.test_linker_import_thunks",
+              "Native.test_narrowed_command_line_pointer",
+              "Native.test_nonnull_tail_registration",
+              "Native.test_null_registration_and_wrapper_diagnostics",
+              "Native.test_prefixed_nop",
+              "Native.test_primary_tib",
+              "Native.test_process_command_line",
+              "Native.test_publication_failures",
+              "Native.test_repeated_cross_block_initializer_ranges",
+              "Native.test_scalar_only_import_does_not_consume_arguments",
+              "Native.test_service_buffer_image_selection",
+              "Native.test_startup_failures",
+              "Native.test_startup_info",
+              "Native.test_startup_title_encoding_at_call",
+              "Native.test_termination_callback_guards",
+              "Native.test_termination_matches_windows",
+              "Native.test_termination_rebased_dword",
+              "Native.test_termination_rejects_image_base_callback",
+              "Native.test_termination_requires_crt_stream_support",
+              "Native.test_top_level_filter_registration",
+              "Native.test_unproved_heap_string_offsets",
+              "EntryLifecycle.test_managed_entry_result_keeps_the_full_register",
+              "EntryLifecycle.test_thread_and_loader_services_are_refused",
+              "EntryLifecycle.test_translated_single_thread_fixtures"
+            ]
+          },
+          "parent": {
+            "native_console": [
+              "Console.test_api_results",
+              "Console.test_binary_redirection_and_count",
+              "Console.test_bounded_call",
+              "Console.test_bounded_live_failures",
+              "Console.test_bounded_zero_filled_terminator",
+              "Console.test_branch_proofs_and_fault",
+              "Console.test_call_input_paths",
+              "Console.test_call_input_replay_native",
+              "Console.test_cmp16mi",
+              "Console.test_compiled_noreturn_helper",
+              "Console.test_counted_scan_escape",
+              "Console.test_critical_section_lifecycle",
+              "Console.test_crt_app_type",
+              "Console.test_crt_fatal_exit",
+              "Console.test_crt_fatal_exit_redirected_handles",
+              "Console.test_crt_fatal_exit_skips_marker",
+              "Console.test_crt_puts",
+              "Console.test_crt_puts_loader_visible_terminators",
+              "Console.test_crt_puts_output_failures",
+              "Console.test_crt_stream_failures",
+              "Console.test_crt_streams",
+              "Console.test_crt_vfprintf",
+              "Console.test_cursor_readiness_rows",
+              "Console.test_cursor_zero_filled_terminator",
+              "Console.test_embedded_abort_result",
+              "Console.test_file_size_limit",
+              "Console.test_forward_all_terminal",
+              "Console.test_forward_empty_section_boundary",
+              "Console.test_forward_function_diagnostics",
+              "Console.test_forward_live_targets",
+              "Console.test_forward_store_image_selection",
+              "Console.test_forward_store_read_only_slot",
+              "Console.test_forwarded_stack_argument",
+              "Console.test_gui_subsystem_before_setter",
+              "Console.test_hello",
+              "Console.test_host_failures",
+              "Console.test_import_tail",
+              "Console.test_legacy_abort",
+              "Console.test_math_error_registration",
+              "Console.test_math_error_registration_boundaries",
+              "Console.test_persistent_cursor_execution",
+              "Console.test_persistent_cursor_faults",
+              "Console.test_preflight_before_output",
+              "Console.test_read_only_output",
+              "Console.test_same_artifact_in_two_processes",
+              "Console.test_tail_jump",
+              "Console.test_termination",
+              "Console.test_vfprintf_conservative_image_selection",
+              "Console.test_vfprintf_literal_image_selection",
+              "Console.test_virtual_protect",
+              "Console.test_virtual_query",
+              "Console.test_virtual_query_joined_lengths",
+              "Console.test_virtual_query_relocation_footprint"
+            ],
+            "native_executable": [
+              "Native.test_archive_admission_failure_preserves_destination",
+              "Native.test_cli_releases_owners_before_backend",
+              "Native.test_compiled_programs",
+              "Native.test_crt_arguments_and_heap",
+              "Native.test_detached_execution_equivalence",
+              "Native.test_detached_native_backend_failures",
+              "Native.test_dword_exit",
+              "Native.test_dynamic_buffers",
+              "Native.test_dynamic_tls",
+              "Native.test_finite_cleanup_depth",
+              "Native.test_full_process_result_and_isolation",
+              "Native.test_guarded_call",
+              "Native.test_header_permissions_and_bounds",
+              "Native.test_header_reads_and_rebase",
+              "Native.test_immutable_specialized_targets_execute",
+              "Native.test_import_register_loop_and_identity",
+              "Native.test_initializer_order_rebasing_and_isolation",
+              "Native.test_initializer_outcomes",
+              "Native.test_initializer_spill_and_zero_filled_endpoint",
+              "Native.test_initializer_spill_with_reachable_callback",
+              "Native.test_initializer_unsupplied_arguments",
+              "Native.test_installed_filter_preserves_terminal_fault",
+              "Native.test_legacy_stricmp",
+              "Native.test_linker_import_thunks",
+              "Native.test_narrowed_command_line_pointer",
+              "Native.test_nonnull_tail_registration",
+              "Native.test_null_registration_and_wrapper_diagnostics",
+              "Native.test_prefixed_nop",
+              "Native.test_primary_tib",
+              "Native.test_process_command_line",
+              "Native.test_publication_failures",
+              "Native.test_repeated_cross_block_initializer_ranges",
+              "Native.test_saved_import_dispatch",
+              "Native.test_scalar_only_import_does_not_consume_arguments",
+              "Native.test_service_buffer_image_selection",
+              "Native.test_startup_failures",
+              "Native.test_startup_info",
+              "Native.test_startup_title_encoding_at_call",
+              "Native.test_termination_callback_guards",
+              "Native.test_termination_matches_windows",
+              "Native.test_termination_rebased_dword",
+              "Native.test_termination_rejects_image_base_callback",
+              "Native.test_termination_requires_crt_stream_support",
+              "Native.test_top_level_filter_registration",
+              "Native.test_unproved_heap_string_offsets",
+              "EntryLifecycle.test_managed_entry_result_keeps_the_full_register",
+              "EntryLifecycle.test_thread_and_loader_services_are_refused",
+              "EntryLifecycle.test_translated_single_thread_fixtures"
+            ]
+          }
+        },
+        "negative/controls": {
+          "commands": 8,
+          "suites": 2,
+          "tests": [
+            "test_nonterminating_lifted_loop",
+            "test_stale_reference"
+          ]
+        },
+        "release/differential-suite": {
+          "configurations": 4,
+          "function": 5,
+          "paired_with": "dev",
+          "reference-only": 1,
+          "references": 6,
+          "variants": 10
+        }
+      },
+      "files": 279,
+      "kinds": {
+        "assemble": 15,
+        "assertions": 4,
+        "build": 16,
+        "build-stage": 1,
+        "case-result": 6,
+        "class-cleanup": 1,
+        "class-setup": 1,
+        "compile": 15,
+        "complete": 4,
+        "contract": 30,
+        "ctest": 1,
+        "differential-call": 39,
+        "differential-suite": 1,
+        "dispatch": 64,
+        "driver": 4,
+        "function": 5,
+        "guest-return": 10,
+        "inspect": 16,
+        "library": 2,
+        "lift": 4,
+        "link": 72,
+        "link-pe": 15,
+        "mandatory-negative": 2,
+        "merged": 4,
+        "method": 4,
+        "modified-ir": 3,
+        "negative-call": 8,
+        "negative-completion": 2,
+        "negative-suite": 1,
+        "nested-result": 2,
+        "nested-suite": 2,
+        "non-launch": 1,
+        "object": 72,
+        "opt": 36,
+        "pipe": 10,
+        "program": 17,
+        "reference-only": 1,
+        "registered": 89,
+        "selection": 1,
+        "setup": 3,
+        "shared": 1,
+        "source-ir": 30,
+        "stage": 2,
+        "subtest": 91,
+        "teardown": 3,
+        "trap": 6,
+        "wine-reference": 12
+      },
+      "lanes": 16,
+      "profile": "witness",
+      "rows": 729,
+      "synthetic_bytes": 273588,
+      "unknowns": [
+        "No platform attestation, original hosted ZIPs, allocation or independently observed settlement.",
+        "No inference from simulated binaries, PE layout, toolchain paths, owner traces, effects or timestamps.",
+        "No measurement of native work, compressed hosted size, transfer or readback time.",
+        "Methods without inner traces retain static assertion sites and a producer claim only.",
+        "PE-dependent labels can retain expressions. No proof of unobserved helper paths or real transient bytes.",
+        "No fresh CPU3c pilot, Windows/Wine observers, Unicorn execution or hosted gate inputs.",
+        "No production replay of process trees, BUILD claims or forensic reservation history.",
+        "Controlled excerpt only, with a local worker partition. No suite completeness claim."
+      ]
+    }
+  },
+  "schema": "forge-q5a-expectations-v1",
+  "sources": "d5e97c266989786ea7e6bea77433cf4512596944894c1e6574c59c63618ec25e"
+}

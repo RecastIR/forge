@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "controls": [
+    {
+      "id": "C08.wrong-trap",
+      "profile": "witness",
+      "occurrence": "dev/guest_stack#9",
+      "rule": "terminal.signal"
+    },
+    {
+      "id": "C08.pipe-reader",
+      "profile": "witness",
+      "occurrence": "dev/native_console#6",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C08.pipe-prefix",
+      "profile": "witness",
+      "occurrence": "dev/native_console#14",
+      "rule": "stream.stdout"
+    },
+    {
+      "id": "C08.merged-route",
+      "profile": "witness",
+      "occurrence": "dev/native_console#50",
+      "rule": "stream.routing"
+    },
+    {
+      "id": "C08.merged-stderr",
+      "profile": "witness",
+      "occurrence": "dev/native_console#50",
+      "rule": "stream.stderr"
+    },
+    {
+      "id": "C08.timeout-exit",
+      "profile": "witness",
+      "occurrence": "negative/controls#6",
+      "rule": "terminal.outcome"
+    },
+    {
+      "id": "C08.timeout-late",
+      "profile": "witness",
+      "occurrence": "negative/controls#6",
+      "rule": "retirement.deadline"
+    },
+    {
+      "id": "C08.watchdog-clean",
+      "profile": "witness",
+      "occurrence": "dev/native_console#0",
+      "rule": "terminal.watchdog"
+    },
+    {
+      "id": "C08.wrong-fault",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#161",
+      "rule": "stream.stderr"
+    },
+    {
+      "id": "C08.unexpected-output",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "stream.stdout"
+    },
+    {
+      "id": "C08.missing-eof",
+      "profile": "witness",
+      "occurrence": "dev/native_console#50",
+      "rule": "stream.incomplete"
+    },
+    {
+      "id": "C08.unknown-absence",
+      "profile": "witness",
+      "occurrence": "dev/guest_stack#9",
+      "rule": "retirement.unconfirmed"
+    },
+    {
+      "id": "C08.conflicting-cleanup",
+      "profile": "witness",
+      "occurrence": "dev/guest_stack#9",
+      "rule": "retirement.exit"
+    },
+    {
+      "id": "C08.forbidden-publication",
+      "profile": "parent",
+      "occurrence": "dev/native_executable#610",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C10.joint-omission",
+      "profile": "parent",
+      "occurrence": "dev/native_executable#1057",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C10.partial-green-xml",
+      "profile": "parent",
+      "occurrence": "dev/ctest#0",
+      "rule": "junit.partial"
+    },
+    {
+      "id": "C10.duplicate-replaces",
+      "profile": "witness",
+      "occurrence": "dev/native_console#5",
+      "rule": "plan.duplicate",
+      "other": "dev/native_console#7"
+    },
+    {
+      "id": "C10.duplicate-ordinal",
+      "profile": "witness",
+      "occurrence": "dev/native_console#7",
+      "rule": "identity.ordinal",
+      "other": "dev/native_console#5"
+    },
+    {
+      "id": "C10.reorder",
+      "profile": "witness",
+      "occurrence": "dev/native_console#7",
+      "rule": "order.lane",
+      "other": "dev/native_console#5"
+    },
+    {
+      "id": "C10.skipped",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "terminal.skip"
+    },
+    {
+      "id": "C10.missing-setup",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#2",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C10.missing-teardown",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#431",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C10.wrong-branch",
+      "profile": "witness",
+      "occurrence": "negative/controls#12",
+      "rule": "request.branch"
+    },
+    {
+      "id": "C10.orphan",
+      "profile": "witness",
+      "occurrence": "dev/native_console#0",
+      "rule": "order.dependency",
+      "other": "dev/fixtures#1"
+    },
+    {
+      "id": "C10.missing-consumption",
+      "profile": "witness",
+      "occurrence": "release/worker-1#14",
+      "rule": "request.configuration"
+    },
+    {
+      "id": "C10.missing-terminal",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "terminal.missing"
+    },
+    {
+      "id": "C10.second-terminal",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "terminal.duplicate"
+    },
+    {
+      "id": "C10.unexpected-command",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "terminal.extra"
+    },
+    {
+      "id": "C10.acquired-refusal",
+      "profile": "witness",
+      "occurrence": "negative/controls#12",
+      "rule": "acquisition.state"
+    },
+    {
+      "id": "C10.wrong-registration",
+      "profile": "witness",
+      "occurrence": "dev/registration#1",
+      "rule": "request.inputs"
+    },
+    {
+      "id": "C10.missing-fixture",
+      "profile": "witness",
+      "occurrence": "dev/fixtures#1",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C10.skip-reference-only",
+      "profile": "witness",
+      "occurrence": "release/worker-2#0",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C10.bad-slice",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "request.parent_slice"
+    },
+    {
+      "id": "C10.missing-byte-trap",
+      "profile": "jump",
+      "occurrence": "dev/guest_jump#29",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C11.wrong-revision",
+      "profile": "witness",
+      "occurrence": "dev/native_executable",
+      "rule": "context.revision"
+    },
+    {
+      "id": "C11.wrong-tree",
+      "profile": "witness",
+      "occurrence": "dev/native_executable",
+      "rule": "context.tree"
+    },
+    {
+      "id": "C11.wrong-run",
+      "profile": "witness",
+      "occurrence": "dev/native_executable",
+      "rule": "context.run"
+    },
+    {
+      "id": "C11.wrong-attempt",
+      "profile": "witness",
+      "occurrence": "dev/native_executable",
+      "rule": "context.attempt"
+    },
+    {
+      "id": "C11.wrong-producer",
+      "profile": "witness",
+      "occurrence": "dev/native_executable",
+      "rule": "context.producer"
+    },
+    {
+      "id": "C11.wrong-interpreter",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#0",
+      "rule": "request.interpreter"
+    },
+    {
+      "id": "C11.wrong-command",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#14",
+      "rule": "request.argv"
+    },
+    {
+      "id": "C11.wrong-fixture",
+      "profile": "witness",
+      "occurrence": "dev/native_console#0",
+      "rule": "request.fixture"
+    },
+    {
+      "id": "C11.wrong-reference",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "request.reference"
+    },
+    {
+      "id": "C11.wrong-variant",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "identity.variant"
+    },
+    {
+      "id": "C11.wrong-executable",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#161",
+      "rule": "request.executable",
+      "other": "dev/native_executable#15"
+    },
+    {
+      "id": "C11.identical-bytes",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "request.executable",
+      "other": "dev/native_executable#19"
+    },
+    {
+      "id": "C11.wrong-cwd",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "request.cwd"
+    },
+    {
+      "id": "C11.wrong-environment",
+      "profile": "witness",
+      "occurrence": "dev/guest_stack#0",
+      "rule": "request.env"
+    },
+    {
+      "id": "C11.wrong-parent",
+      "profile": "witness",
+      "occurrence": "dev/native_console#6",
+      "rule": "identity.parent",
+      "other": "dev/native_console#7"
+    },
+    {
+      "id": "C11.foreign-execution",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#16",
+      "rule": "execution.producer"
+    },
+    {
+      "id": "C12.swapped-products",
+      "profile": "witness",
+      "occurrence": "release/worker-1#5",
+      "rule": "file.content",
+      "other": "release/worker-1#7"
+    },
+    {
+      "id": "C12.missing-modified-ir",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#156",
+      "rule": "file.missing"
+    },
+    {
+      "id": "C12.missing-closed-loop",
+      "profile": "witness",
+      "occurrence": "negative/controls#5",
+      "rule": "file.missing"
+    },
+    {
+      "id": "C12.missing-nested-result",
+      "profile": "witness",
+      "occurrence": "negative/controls#9",
+      "rule": "file.missing"
+    },
+    {
+      "id": "C12.configuration-splice",
+      "profile": "witness",
+      "occurrence": "release/worker-1#14",
+      "rule": "request.configuration",
+      "other": "release/worker-2#6"
+    },
+    {
+      "id": "C12.archive-truncation",
+      "profile": "witness",
+      "occurrence": "archive",
+      "rule": "archive.truncated"
+    },
+    {
+      "id": "C12.archive-tail",
+      "profile": "witness",
+      "occurrence": "archive",
+      "rule": "archive.tail"
+    },
+    {
+      "id": "C12.malformed-sha",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "digest.syntax"
+    },
+    {
+      "id": "C12.path-traversal",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.path"
+    },
+    {
+      "id": "C12.symlink",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.alias"
+    },
+    {
+      "id": "C12.hardlink",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.alias"
+    },
+    {
+      "id": "C12.duplicate-key",
+      "profile": "witness",
+      "occurrence": "context",
+      "rule": "json.duplicate"
+    },
+    {
+      "id": "C12.truncated-tail",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#161",
+      "rule": "stream.stderr"
+    },
+    {
+      "id": "C12.manifest-omission",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "manifest.missing"
+    },
+    {
+      "id": "C12.wrong-size",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.size"
+    },
+    {
+      "id": "C12.missing-bytes",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.digest"
+    },
+    {
+      "id": "C12.unexpected-file",
+      "profile": "witness",
+      "occurrence": "extra.bin",
+      "rule": "file.extra"
+    },
+    {
+      "id": "C12.alias-directory",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.alias"
+    },
+    {
+      "id": "C12.nonregular",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.type"
+    },
+    {
+      "id": "C12.duplicate-owner",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.duplicate"
+    },
+    {
+      "id": "C12.bad-count",
+      "profile": "witness",
+      "occurrence": "archive",
+      "rule": "summary.counts"
+    },
+    {
+      "id": "C12.invalid-command-hash",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#14",
+      "rule": "digest.syntax"
+    },
+    {
+      "id": "C12.bool-attempt",
+      "profile": "witness",
+      "occurrence": "dev/native_executable",
+      "rule": "context.attempt"
+    },
+    {
+      "id": "C12.truncated-row",
+      "profile": "witness",
+      "occurrence": "archive",
+      "rule": "json.tail"
+    },
+    {
+      "id": "C12.repeated-path",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#11",
+      "rule": "file.path"
+    },
+    {
+      "id": "C12.unsupported-generation",
+      "profile": "witness",
+      "occurrence": "context",
+      "rule": "context.version"
+    },
+    {
+      "id": "C12.gate-exit",
+      "profile": "parent",
+      "occurrence": "workflow/regression-gate#238",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C14.relabel",
+      "profile": "history",
+      "occurrence": "trial2",
+      "rule": "historical.generation",
+      "other": "trial3"
+    },
+    {
+      "id": "C14.mixed-trials",
+      "profile": "history",
+      "occurrence": "trial3",
+      "rule": "historical.producer",
+      "other": "trial2"
+    },
+    {
+      "id": "C14.mixed-build",
+      "profile": "history",
+      "occurrence": "build5",
+      "rule": "historical.source",
+      "other": "build4"
+    },
+    {
+      "id": "C14.later-success",
+      "profile": "history",
+      "occurrence": "release",
+      "rule": "historical.source",
+      "other": "pairs"
+    },
+    {
+      "id": "C14.erase-stop",
+      "profile": "history",
+      "occurrence": "cohort",
+      "rule": "historical.verdict"
+    },
+    {
+      "id": "C14.acceptance-subject",
+      "profile": "history",
+      "occurrence": "successor",
+      "rule": "historical.subject"
+    }
+  ]
+}
