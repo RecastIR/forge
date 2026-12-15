@@ -4,6 +4,7 @@ import json
 
 import claims
 import junit
+import lift_checks
 from origins import imports, sha
 import pairings
 import references
@@ -189,6 +190,7 @@ def validate(work, folder, snapshot, watchdogs):
         decisions["differential"] = differential(work, folder, snapshot)
         if work.name != "witness":
             decisions["companions"] = companions(work, folder, snapshot)
+            decisions["lift"] = lift_checks.validate(work, folder, snapshot)
             decisions["independent"] = independent(work, folder / "parent", snapshot)
             decisions["gate"] = gate(work, folder / "parent", snapshot)
     except (ValueError, KeyError, IndexError, TypeError) as error:

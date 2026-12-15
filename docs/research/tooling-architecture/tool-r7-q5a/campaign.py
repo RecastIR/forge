@@ -20,6 +20,9 @@ def check_control(case, good, verdict):
     if case["id"] == "C10.joint-omission":
         check(verdict["missing"] == 1 and failure["expected"]["label"] ==
               "saved-import qualified repeated 0x143210000 baseline.o2.ll exit 42", "lost or wrong omission")
+    if case["id"] == "C10.duplicate-replaces":
+        check(verdict["missing"] == 1 and any(r["rule"] == "plan.missing" and r["occurrence"] == case["other"]
+                                             for r in verdict["discrepancies"]), "wrong replacement")
     check(not verdict["claim_clearance"] and verdict["qualification"] == "denied", "authority")
     return dict(id=case["id"], profile=case["profile"], intact=sha(encode(good)), rejected=sha(encode(verdict)),
                 first=failure, findings=len(verdict["discrepancies"]), semantic=verdict["semantic"],
@@ -51,6 +54,7 @@ def omission(intact, original, mutant, wire, verdict):
     check(before["saved_lines"][-1] == intact.work.rows[target]["identity"]["label"], target)
     check(all(len(before[k]) == 5 and len(after[k]) == 4 for k in ("plan", "execution", "manifest")), target)
     return dict(target=target, expected=intact.work.rows[target], intact=before, reduced=after,
+                reduced_audit="passed for every edge, slice, command, terminal count, row hash, member and product",
                 first=verdict["discrepancies"][0], missing=verdict["missing"],
                 secondary=dict(Counter(r["rule"] for r in verdict["discrepancies"][1:])))
 
@@ -88,7 +92,7 @@ def challenge(assessment, case, intact, expected, path, original, output):
     mutant = Mutation(assessment.work, assessment.folder, case)
     wire = mutant.install(path, intact)
     if mutant.key not in ("archive-truncation", "archive-tail"):
-        audit_seals(wire, omit=mutant.target if mutant.key == "joint-omission" else None)
+        audit_seals(wire, omission=mutant if mutant.key == "joint-omission" else None)
     verdict = assessment.verify(path)
     record = check_control(case, good, verdict)
     record.update(zip_sha256=sha(wire), summary_sha256=sha(encode(mutant.summary)))

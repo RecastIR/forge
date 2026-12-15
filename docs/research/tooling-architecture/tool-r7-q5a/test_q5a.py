@@ -1,15 +1,18 @@
-"""Focused offline tests. The full 87-control campaign is separate."""
+"""Focused offline tests. The full 91-control campaign is separate."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
 
 from assessment import Assessment
+import lift_checks
+import lift_decoder
 from limits import LimitExceeded
 from mutations import Mutation
-from origins import check, encode, sha
+from origins import check, encode, imports, sha
 from records import positives, write
-from companions import frozen
+from lift_requests import frozen
+from strict import Rejected
 from synthetic import Submission
 
 
@@ -236,6 +239,42 @@ class Cases(unittest.TestCase):
             probe.filter_row = update
 
         self.reject("execution.unplanned", rid, change)
+
+    def test_decoder_responses_consumed_once(self):
+        root = self.path()
+        root.mkdir()
+        base = lift_decoder.BASE
+        data, listing, _, _ = lift_decoder.window("lea_register_target", 4096, 8192)
+        first, last = base+4096, base+4096+len(data)
+        launch = dict(id="sample", request=dict(argv=["/build/dev/forge", "lift", "/task/image"]))
+        rows = []
+        for name, args, out in [
+                ("cmake", ["cmake", "--log-level=ERROR", "-P", "/source/cmake/llvm.cmake"], b"/llvm/bin\n"),
+                ("listing", ["/llvm/bin/llvm-objdump", "-d", "--disassemble-zeroes", "--x86-asm-syntax=intel",
+                             f"--start-address={first}", f"--stop-address={last}", "/task/image"], listing)]:
+            (root / name).mkdir()
+            (root / name / "stdout").write_bytes(out)
+            rows.append(dict(id=name, request=dict(argv=args, deadline_s=30), expect=dict(status=0, stdout=out.hex()),
+                             artifacts=[dict(path=name+"/stdout")]))
+
+        folder = self.folder/"parent"
+        with imports(folder):
+            import caller_tables
+            import lift_diagnostics
+            previous = caller_tables.subprocess, lift_diagnostics.subprocess
+
+            def consume(entries):
+                transcript = lift_checks.Transcript(root, folder, root, launch, entries)
+                with lift_checks.commands(transcript):
+                    decode = lift_diagnostics.caller_decoder(root/"input", first, last)
+                    self.assertEqual(decode(first+7), ("call rax", first+9))
+
+            for changed, rule in ((rows[:-1], "lift.unplanned"), (rows+rows[-1:], "lift.unconsumed")):
+                consume(rows)
+                with self.assertRaises(Rejected) as caught:
+                    consume(changed)
+                self.assertEqual(caught.exception.record["rule"], rule)
+                self.assertEqual(previous, (caller_tables.subprocess, lift_diagnostics.subprocess))
 
     def test_offline_policy(self):
         # Test the guard as a pure decision. No socket or subprocess is attempted.

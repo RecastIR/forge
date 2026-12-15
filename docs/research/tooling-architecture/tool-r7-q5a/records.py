@@ -110,7 +110,7 @@ def scope(work):
         if counts["process-method"]:
             level = "method summaries, commands and consumers"
         elif counts["lift-method"]:
-            level = "methods, subtests and operation multisets"
+            level = "methods, subtests, operation multisets, projected requests and diagnostic decisions"
         elif counts["inner_commands"]:
             level = "projected commands and declared effects"
         elif counts["method"] or counts["recovery"]:

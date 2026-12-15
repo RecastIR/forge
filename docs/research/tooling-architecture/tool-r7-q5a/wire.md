@@ -1,7 +1,8 @@
 # Private offline receipt format v1
 
-Use a trusted command-line profile. Reconstruct [the definitions](contract.md)
-and [supplement](supplement.md) first. The submitted directory has no role
+Use a trusted command-line profile. Reconstruct [the definitions](contract.md),
+[supplement](supplement.md) and [lift details](lift-detail.md) first.
+The submitted directory has no role
 in selecting the Python modules, source generation, expectations, control
 outcomes or policy. The input contract here applies only to these controlled
 bundles. Production has no reader or writer for this format.
@@ -20,7 +21,7 @@ It cannot protect a live tree against a concurrent writer.
 
 * `witness`, `parent` and `jump` have one `receipts.zip` plus their
   required files. File obligations come from [the expansion](schedule.py),
-  [additional commands](companions.py), [retention views](retained.py)
+  [companion commands](companions.py), [lift requests](lift_requests.py), [retention views](retained.py)
   and one JUnit document at each selected CTest occurrence. All
   descriptors use relative POSIX paths, exact lengths in bytes and
   lowercase 64-digit SHA-256. Paths and file sets are exact. Copies of
@@ -81,6 +82,16 @@ Coverage receives the submitted result and separate coverage fields,
 reopened products and streams, reference observations and retirement
 receipts. Recheck the five report roles using the pinned associations
 and original evaluation rules.
+
+The [lift adapter](lift_checks.py) binds each inventory token once and
+passes the checked field views to the original Python transfer observer.
+Only its two external command interfaces receive simulated responses.
+Match their requests, options, outputs, order and exact consumption.
+Remap the verified logical image, source and preset helper paths into
+isolated storage. A regular non-executable layout marker selects the
+preset helper location. The observer cannot invoke that marker. Restore
+the two modules' subprocess references on both success and refusal.
+These controlled decisions establish no live PE or disassembler evidence.
 
 ## History
 

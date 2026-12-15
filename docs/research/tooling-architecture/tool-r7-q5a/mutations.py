@@ -1,4 +1,5 @@
 """Test-only single-property changes, with new producer-side seals."""
+from collections import Counter, defaultdict
 from copy import deepcopy
 from io import BytesIO
 import json
@@ -11,8 +12,8 @@ from synthetic import Submission, stream
 
 
 DROP = {"joint-omission", "missing-byte-trap", "missing-fixture", "skip-reference-only",
-        "missing-setup", "missing-teardown", "missing-harness"}
-LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result"}
+        "missing-setup", "missing-teardown", "missing-harness", "lift-launch"}
+LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result", "lift-previous"}
 CONTEXT = {"wrong-revision", "wrong-tree", "wrong-run", "wrong-attempt", "wrong-producer",
            "bool-attempt", "unsupported-generation"}
 ENTRY = {"duplicate-owner", "wrong-size", "path-traversal", "repeated-path", "malformed-sha"}
@@ -187,7 +188,7 @@ class Mutation(Submission):
         elif key in {"wrong-trap", "pipe-reader", "pipe-prefix", "merged-route", "merged-stderr",
                      "timeout-exit", "timeout-late", "watchdog-clean", "wrong-fault", "unexpected-output",
                      "missing-eof", "unknown-absence", "conflicting-cleanup", "forbidden-publication",
-                     "skipped", "truncated-tail", "gate-exit", "import-preservation"}:
+                     "skipped", "truncated-tail", "gate-exit", "import-preservation", "lift-preservation"}:
             self.terminal(term)
         elif row["actual"]:
             self.command(row["actual"][0])
@@ -199,6 +200,10 @@ class Mutation(Submission):
                 request["argv"][0] = "/bin/python3.11"
             else:
                 request["argv"].append("-different")
+            request["argv_sha256"] = self.work.argv_digest(request["argv"])
+        if key == "lift-decoder":
+            check(request["argv"][-4:] == ["--forward-target", "0x2008", "0x2010", "0x5012"], "pointer proof")
+            request["argv"][-1] = "0x5013"
             request["argv_sha256"] = self.work.argv_digest(request["argv"])
         if key == "invalid-command-hash":
             request["argv_sha256"] = "z"*64
@@ -228,6 +233,9 @@ class Mutation(Submission):
         primary, data, retired = term["primary"], term["streams"], term["retirement"]
         if key == "wrong-trap":
             primary["status"] = retired["exit"] = -6
+        elif key == "lift-preservation":
+            check(term["effects"]["preserved"] == sha(b"old contents"), "lift sentinel")
+            term["effects"]["preserved"] = sha(b"new contents")
         elif key == "import-preservation":
             check(term["effects"]["preserved"] == "previous module", "wrong preservation target")
             term["effects"]["preserved"] = "changed"
@@ -340,30 +348,59 @@ class Mutation(Submission):
         (root / "receipts.zip").write_bytes(original)
 
 
-def audit_seals(data, *, omit=None):
-    """Check the producer's new internal consistency apart from deliberate framing defects."""
+def audit_omission(archive, summary, missing, products):
+    """Audit the reduced producer on its own terms, without an expected ledger."""
+    check(summary["result"] == "passed", "omission did not keep a green summary")
+    plans, executions, requests = {}, {}, {}
+    groups = defaultdict(list)
+    counts, positions = Counter(), Counter()
+    with archive.open("plan.jsonl") as stream:
+        for line in stream:
+            row = json.loads(line)
+            rid, key, request = row["id"], row["identity"], row["request"]
+            check(rid not in plans and rid != missing and all(k in plans for k in request["after"]), rid)
+            plans[rid] = sha(line[:-1])
+            counts[key["kind"]] += 1
+            requests[rid] = sha(encode([request] if "argv" in request else []))
+            if "argv" in request:
+                lane = key["lane"]
+                check(request["command_index"] == positions[lane], rid)
+                positions[lane] += 1
+                group = groups[lane, key["parent"]]
+                check(request["parent_position"] == len(group), rid)
+                group.append((rid, request["parent_slice"], request["parent_count"]))
+    for group in groups.values():
+        digest = sha(encode([rid for rid, _, _ in group]))
+        check(all(stamp == digest and count == len(group) for _, stamp, count in group), "stale slice")
+    with archive.open("execution.jsonl") as stream:
+        for line in stream:
+            row = json.loads(line)
+            rid = row["id"]
+            check(rid in requests and requests.pop(rid) == sha(encode(row["actual"])), rid)
+            check(len(row["terminals"]) == 1, rid)
+            executions[rid] = sha(line[:-1])
+    files = dict(products)
+    with archive.open("manifest.jsonl") as stream:
+        for line in stream:
+            row = json.loads(line)
+            rid = row["id"]
+            check(rid in executions and plans.pop(rid) == row["plan"] and executions.pop(rid) == row["execution"], rid)
+            for item in row["files"]:
+                data = files.pop(item["path"])
+                check(len(data) == item["size"] and sha(data) == item["sha256"], item["path"])
+    check(not any((files, requests, plans, executions)), "omission coverage")
+    check(counts == summary["kinds"] and counts.total() == summary["occurrences"] == summary["terminals"]
+          and len(products) == summary["files"] and sum(map(len, products.values())) == summary["bytes"],
+          "omission reseal")
+
+
+def audit_seals(data, *, omission=None):
+    """Check member seals separately from the expected rejection."""
     with ZipFile(BytesIO(data)) as archive:
         summary = json.loads(archive.read("summary.json"))
         for name, expected in summary["sha256"].items():
             check(sha(archive.read(name)) == expected, "fixture seal " + name)
-        if omit:
-            check(summary["result"] == "passed", "omission did not keep a green summary")
-            ids = []
-            for section in ("plan", "execution"):
-                records = {}
-                for line in archive.open(section+".jsonl"):
-                    rid = json.loads(line)["id"]
-                    check(rid not in records and rid != omit, rid)
-                    records[rid] = sha(line[:-1])
-                ids.append(records)
-            files = size = count = 0
-            for line in archive.open("manifest.jsonl"):
-                row = json.loads(line)
-                rid = row["id"]
-                check(rid != omit and ids[0].pop(rid) == row["plan"] and ids[1].pop(rid) == row["execution"], rid)
-                files += len(row["files"])
-                size += sum(f["size"] for f in row["files"])
-                count += 1
-            check(not any(ids) and count == summary["occurrences"] == summary["terminals"]
-                  and (files, size) == (summary["files"], summary["bytes"]), "omission reseal")
+        if omission:
+            check(not omission.deletions, "this dispatch owns no products")
+            audit_omission(archive, summary, omission.target, omission.files)
         return summary

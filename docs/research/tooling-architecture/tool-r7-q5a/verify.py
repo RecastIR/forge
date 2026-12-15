@@ -13,7 +13,7 @@ import shutil
 import zlib
 
 from assessment import Assessment
-import companions
+import lift_requests
 import historical
 from limits import monitored
 from origins import HERE, TOOL, check, encode, git, sha, sources
@@ -22,6 +22,9 @@ import schedule
 
 FREEZE = "cac9b10406bc71181fb9e83f272198efaaf5ef3d"
 SUPPLEMENT = "d201026c677d1915cd865ca2be6c3b1ddc772d7d"
+LIFT = "1b8cf7598936a0706193cb20a24e57fc4dd05ae0"
+LIFT_FILES = ("lift_requests.py", "lift_cases.py", "lift_decoder.py", "lift_tables.py", "lift-detail.json",
+              "lift-detail.md")
 DIRECTORY = TOOL + "tool-r7-q5a"
 ALL = (*schedule.PROFILES, "history")
 
@@ -31,11 +34,16 @@ def pin():
     check(not git("status", "--porcelain=v1", "--untracked-files=all"), "use a clean checkout")
     revision = git("log", "-1", "--format=%H", "--", DIRECTORY+"/*.py").decode().strip()
     check(git("rev-parse", SUPPLEMENT+"^").decode().strip() == FREEZE, "supplement ancestry")
-    check(git("merge-base", SUPPLEMENT, revision).decode().strip() == SUPPLEMENT, "reader ancestry")
+    check(git("merge-base", SUPPLEMENT, LIFT).decode().strip() == SUPPLEMENT, "lift ancestry")
+    check(git("merge-base", LIFT, revision).decode().strip() == LIFT, "reader ancestry")
     for pin, count in ((FREEZE, 30), (SUPPLEMENT, 35)):
         files = git("ls-tree", "-r", "--name-only", pin, "--", DIRECTORY).decode().splitlines()
         check(len(files) == count and not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *files),
               "expectation freeze changed")
+    extra = git("diff", "--no-ext-diff", "--name-only", LIFT+"^", LIFT).decode().splitlines()
+    check(sorted(extra) == sorted(DIRECTORY+"/"+name for name in LIFT_FILES) and
+          not git("diff", "--no-ext-diff", "--name-only", LIFT, "HEAD", "--", *extra), "lift freeze changed")
+    files.extend(extra)
     paths = git("ls-tree", "-r", "--name-only", revision, "--", DIRECTORY).decode().splitlines()
     python = {Path(path).name for path in paths if path.endswith(".py")}
     check(python == {path.name for path in HERE.glob("*.py")}, "reader source set changed")
@@ -43,7 +51,8 @@ def pin():
         path = HERE / name
         check(not path.is_symlink() and path.read_bytes() == git("show", revision+":"+DIRECTORY+"/"+name), name)
     tree = git("rev-parse", revision+"^{tree}").decode().strip()
-    return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT,
+    return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT, lift_detail=LIFT,
+                lift_digest=sha((HERE/"lift-detail.json").read_bytes()),
                 freeze_digest=sha((HERE/"freeze.json").read_bytes()),
                 supplement_digest=sha((HERE/"supplement.json").read_bytes()))
 
@@ -68,7 +77,10 @@ def controls():
     supplement = json.loads((HERE/"supplement.json").read_bytes())
     check(supplement["primary"] == FREEZE and supplement["version"] == 1, "supplement binding")
     rows.extend(supplement["controls"])
-    check(len({row["id"] for row in rows}) == len(rows) == 87, "case names")
+    lift = json.loads((HERE/"lift-detail.json").read_bytes())
+    check(lift["supplement"] == SUPPLEMENT and lift["version"] == 1, "lift binding")
+    rows.extend(lift["controls"])
+    check(len({row["id"] for row in rows}) == len(rows) == 91, "case names")
     return rows
 
 
@@ -124,7 +136,7 @@ def recheck(guard, folder, catalogue, supplied):
     cases = [c for c in controls() if c["id"].startswith("C12.")]
     check({c["profile"] for c in cases} == {"parent", "witness"}, "C12 profiles")
     for profile in ("witness", "parent"):
-        work = companions.frozen(folder, catalogue, profile)
+        work = lift_requests.frozen(folder, catalogue, profile)
         reader = Assessment(work, folder, guard)
         path = guard.root / ("copy-"+profile)
 
@@ -169,7 +181,7 @@ def reconcile(mode, guard, binding, folder, catalogue, supplied=None, profile=No
     for name in schedule.PROFILES:
         if profile and profile != name and not (profile == "history" and name == "parent"):
             continue
-        work = companions.frozen(folder, catalogue, name)
+        work = lift_requests.frozen(folder, catalogue, name)
         members = [name, "history"] if name == "parent" else [name]
         for member in members:
             if profile and profile != member:
