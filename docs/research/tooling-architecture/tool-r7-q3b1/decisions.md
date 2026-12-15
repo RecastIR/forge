@@ -1,5 +1,36 @@
 # Q3b.1 review dispositions and decisions still required
 
+## Maintainer acceptance
+
+**December 14, 2026 · Accepted within its demonstrated scope.** The maintainer's decision: “Accept the private offline implementation within its demonstrated scope.”
+
+| Item | Value |
+| --- | --- |
+| Measured revision | [`ee9d89036ab510ec8feef4126ee03a48e2023c45`](https://github.com/RecastIR/forge/commit/ee9d89036ab510ec8feef4126ee03a48e2023c45) |
+| Tree | `41050eff2967d2501e2a7b92a266f37505d287bb` |
+| Tools subtree | `420390d74adf0fa96dd39063a5c7e6bd32883368` |
+| `.github` subtree | `ad956d65625cc4ece06e0277dc24081571e15ad3` |
+| Evidence | Published in [`e2982904742d660f5f4e4eb1d11072d81c6ea733`](https://github.com/RecastIR/forge/commit/e2982904742d660f5f4e4eb1d11072d81c6ea733) |
+
+The acceptance covers what the [offline campaign](verification.md) demonstrated, with scripted platforms and the recorded offline toolchain:
+- the shared reserved-wait owner and the private BUILD and sealed CTest adapters;
+- the hard enclosing boundary and the reserved retirement allowance;
+- settlement before release, Make acknowledgement and admission;
+- CTest stream routing, the drain and partial listings;
+- the independent reader, omission controls and witnesses that verify those behaviors;
+- the native workflow change as statically reconciled. It has not run.
+
+It does not cover anything the campaign did not run or measure:
+- live platform behavior: the Darwin campaign, live observers, Make, CTest, sealed bootstrap, the worker, guests and application suites;
+- hosted or native workflow execution;
+- end-to-end admission with a valid report, inventory, products, executable and policy;
+- duration and intervention policies: the experimental five-second R7 allowance, BUILD's one-second policy and 1 ms polling (F3);
+- race, sanitizer and whole package suites;
+- activation of any prospective producer identity or observation successor;
+- production authority, which the [responsibility matrix](../tool-r7/transition.md) still assigns to existing owners.
+
+Q3c, Q4b enrollment and Q4a operational activation remain closed. A later revision needs a new review and an explicit binding, even if its tools bytes are identical.
+
 ## Review findings
 
 | Finding | Disposition | Where |
@@ -27,17 +58,15 @@
 
 ## Decisions still required
 
-1. **Independent review of Q3b.1.** It must cover:
-   - the boundary and lifecycle contracts and their frozen expectations;
-   - the owner and adapter corrections;
-   - the reader reconciliation and settlement test;
-   - the workflow change;
-   - this amended campaign and the superseded record's status.
+The [acceptance](#maintainer-acceptance) settles the review of the private offline implementation. Within that scope, it settles item 1 of the [Q3b decisions](../tool-r7-q3b/decisions.md) and the offline part of item 2. Still open:
+- Q3b item 2: its duration and intervention policies;
+- Q3b items 3 to 5: the Darwin proposal, producer identity qualification and the remaining platform gaps.
 
-   No acceptance follows from the author's own review. The open items in [Q3b decisions](../tool-r7-q3b/decisions.md) remain open, except those resolved above.
-2. **End-to-end admission qualification.** F6 shows only that unresolved retirement prevents entry into downstream admission. Admission with a valid report, inventory, products, executable and policy remains a separate obligation.
-3. **Q4 heavy-capacity retention.** Future Q4 operational integration must retain the corresponding heavy-capacity obligation while retirement is unresolved. It is not implemented in Q3b or Q3b.1.
-4. **Darwin campaign.** Approve, revise or decline the [amended Darwin proposal](platform-qualification.md). It must be re-bound to an exact revision before any allocation.
-5. **Hosted native workflow.** Decide whether and when it may run with the new steps. Hosted use requires its own authorization. No dispatch is requested here.
+F2 corrected the native workflow path coverage named in Q3b item 4. Its hosted use is item 4 below.
+
+1. **End-to-end admission qualification.** F6 shows only that unresolved retirement prevents entry into downstream admission. Admission with a valid report, inventory, products, executable and policy remains a separate obligation.
+2. **Q4 heavy-capacity retention.** Future Q4 operational integration must retain the corresponding heavy-capacity obligation while retirement is unresolved. It is not implemented in Q3b or Q3b.1.
+3. **Darwin campaign.** Approve, revise or decline the [amended Darwin proposal](platform-qualification.md). It must be re-bound to an exact revision before any allocation.
+4. **Hosted native workflow.** Decide whether and when it may run with the new steps. Hosted use requires its own authorization. No dispatch is requested here.
 
 No final Q3b closure is proposed.

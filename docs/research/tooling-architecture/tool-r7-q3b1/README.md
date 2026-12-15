@@ -1,6 +1,6 @@
 # TOOL.R7-Q3b.1 · Enclosing boundary and native coverage corrections
 
-**Draft corrections for renewed independent review. Platform qualification pending.**
+**[Accepted](decisions.md#maintainer-acceptance) on December 14, 2026 as a private offline implementation, within its demonstrated scope. Platform qualification pending.**
 
 An independent review of [Q3b](../tool-r7-q3b/README.md) in [#137](https://github.com/RecastIR/forge/pull/137) requested changes. The maintainer accepted two blocking findings and one improvement:
 
@@ -33,6 +33,8 @@ The publication commit follows the measured revision. It changes only:
 
 It changes no file under `tools/` or `.github/`, no verifier and no frozen expectation. [Verification](verification.md#publication-boundary) records that check.
 
+A later documentation-only commit records the maintainer's acceptance in this record and the [roadmap](../roadmap.md). It changes no measured input, evidence file, verifier or frozen expectation.
+
 ## Replaced Q3b.1 run
 
 This record was amended in place. Its first campaign, measured at `d57e976` and published in `4e586f6`, used the reader that F5 found insufficient. Its evidence files were replaced here and remain in Git history at `4e586f6`. Every figure in this record comes from the amended campaign alone, and no figure from the replaced run is counted.
@@ -49,7 +51,7 @@ The [Q3b campaign](../tool-r7-q3b/README.md) at `e522ad4` is superseded for acce
 | [Lifecycle contract](lifecycle.md) and [mutation catalogue](mutations.tsv) | Frozen before the F5 and F6 corrections. Reconciliation rules, required controls and the settlement sentinel. |
 | [Verification](verification.md) and [evidence](evidence/) | It covers:<br>• 67 process scripts across two consumers<br>• 503 rejected trace omissions and 62 rejected semantic mutations<br>• 773 rejected lifecycle contradictions<br>• 19 paired implementation omissions<br>• the F1, F5 and F6 witnesses<br>• test reconciliation, resources and commands |
 | [Provenance](provenance.md) and [impact](impact.md) | Producer inputs, the `.github` delta, 459 unchanged direct contracts and 29 recomputed prospective identities |
-| [Decisions](decisions.md) and [platform amendment](platform-qualification.md) | Resolved and still-open owner decisions. Revised Darwin proposal, still unapproved. |
+| [Decisions](decisions.md) and [platform amendment](platform-qualification.md) | The maintainer's acceptance and its exact scope, resolved and still-open owner decisions. Revised Darwin proposal, still unapproved. |
 | [Checksums](SHA256SUMS) | From this directory, run `shasum -a 256 -c SHA256SUMS` |
 
 ## What changed
