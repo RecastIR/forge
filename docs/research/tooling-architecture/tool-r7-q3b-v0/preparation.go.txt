@@ -1,0 +1,68 @@
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+// Only data from the immutable V.1a archive is supplied. Never launch it.
+func TestV0Preparation(t *testing.T) {
+	base := os.Getenv("V0_OUT")
+	var schedule struct {
+		Prepare []struct{ Argv []string }
+	}
+	raw, err := os.ReadFile(filepath.Join(base, "schedule.json"))
+	mustV0(t, err)
+	mustV0(t, json.Unmarshal(raw, &schedule))
+	c := testCapture(t)
+	record := buildRecord{
+		Revision:     "ee9d89036ab510ec8feef4126ee03a48e2023c45",
+		Tree:         "41050eff2967d2501e2a7b92a266f37505d287bb",
+		SourceDigest: sourceDigest(c.report.Inputs),
+	}
+	if !slices.Equal(schedule.Prepare[6].Argv[12:], goBuildArguments(record, "$JOB/producer/runner")) {
+		t.Fatal("runner vector")
+	}
+	for i, label := range []string{"intact", "git-conflict", "build-conflict"} {
+		dir := filepath.Join(filepath.Dir(base), "archive", label)
+		raw, err := os.ReadFile(filepath.Join(dir, "build.json"))
+		mustV0(t, err)
+		var b buildRecord
+		mustV0(t, decodeBuildRecord(raw, &b))
+		if b.Revision != "9d714ca5143b59d6401995bb652bb3b427136dd6" {
+			t.Fatal("foreign historical preparation")
+		}
+		if i == 0 {
+			mustV0(t, validatePreparation(dir, b))
+			continue
+		}
+		path := filepath.Join(dir, "receipt.json")
+		data, err := os.ReadFile(path)
+		mustV0(t, err)
+		var prep receipt
+		mustV0(t, decodeCurrent(data, &prep))
+		n := []int{0, 1, 4}[i]
+		cmd := &prep.Commands[n]
+		cmd.Owner.Steps[3].Exit = &termination{Code: 7}
+		if i == 2 {
+			b.BuildCommand = *cmd
+			data, err = json.Marshal(b)
+			mustV0(t, err)
+			mustV0(t, os.WriteFile(filepath.Join(dir, "build.json"), data, 0600))
+			prep.RetainedFiles["build.json"] = fmt.Sprintf("%x", sha256.Sum256(data))
+		}
+		data, err = json.Marshal(prep)
+		mustV0(t, err)
+		mustV0(t, os.WriteFile(path, data, 0600))
+		err = validatePreparation(dir, b)
+		if err == nil || err.Error() != "invalid preparation command "+cmd.Label {
+			t.Fatal(label, err)
+		}
+		t.Log(label, err)
+	}
+}

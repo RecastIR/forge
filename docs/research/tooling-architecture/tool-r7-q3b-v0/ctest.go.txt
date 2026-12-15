@@ -1,0 +1,211 @@
+package cteststage
+
+import (
+	"bytes"
+	"context"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/RecastIR/forge/tools/internal/ctestadmission"
+	"github.com/RecastIR/forge/tools/internal/ctestreport"
+	rw "github.com/RecastIR/forge/tools/internal/reservedwait"
+	"github.com/RecastIR/forge/tools/internal/reservedwait/testkit"
+)
+
+func TestV0CTest(t *testing.T) {
+	runTable(t, "R7", func(t *testing.T, s stimulus, x *testkit.Script, r *sample) {
+		live, plan := liveFixture(t)
+		if s.Key == "full" || s.Key == "selected" {
+			live.ReleaseFilter = "^(cli)$"
+			var err error
+			plan, err = live.plan("release")
+			mustV0(t, err)
+		}
+		r.MakeArgv = slices.Clone(plan.Argv)
+		for i, v := range r.MakeArgv {
+			r.MakeArgv[i] = strings.Replace(v, live.Source, s.Cwd, 1)
+		}
+		reg := slices.Contains(s.Argv, "--show-only=json-v1")
+		args := slices.Clone(plan.execution)
+		if reg {
+			args = slices.Clone(plan.registration)
+		}
+		if s.Key == "full" {
+			args = append(args[:len(args)-3], "--show-only=json-v1")
+		}
+		for i, v := range args {
+			args[i] = strings.Replace(v, live.Source, s.Cwd, 1)
+		}
+		if !slices.Equal(args, s.Argv) {
+			t.Fatal("plan vector", args, s.Argv)
+		}
+		if r.Boundary == 0 {
+			x.Context = syntheticEnd{x.Context}
+			end, _ := x.Context.Deadline()
+			r.Boundary = stamp(end)
+		}
+		dir := t.TempDir()
+		mustV0(t, os.Mkdir(dir+"/dev", 0700))
+		out := createFile(t, dir+"/stdout")
+		diag := createFile(t, dir+"/stderr")
+		raw := ""
+		if reg {
+			raw = "{\"kind\":\"ctestInfo\",\"version\":{\"major\":1,\"minor\":0},\"tests\":[{\"name\":\"cli\"}]}\n"
+			if s.Key == "full" {
+				raw = strings.Replace(raw, "]}", ",{\"name\":\"extra\"}]}", 1)
+			}
+		}
+		report := ""
+		start := x.Platform.Start
+		x.Platform.Start = func(path string, argv []string, attr *os.ProcAttr) (int, func() error, error) {
+			if path != "/control/ctest" || attr.Files[2] != diag {
+				t.Fatal("wrong transport")
+			}
+			var err error
+			switch s.Key {
+			case "xml":
+				report = "<testsuite name=\"fixture\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"0\"><testcase name=\"cli\" classname=\"cli\" time=\"0\"/></testsuite>\n"
+				mustV0(t, writeNew(dir+"/required-tests.xml", []byte(report)))
+				_, err = attr.Files[1].WriteString("fixture passed\n")
+			case "diagnostic":
+				_, err = attr.Files[2].WriteString("fixture failed\n")
+			case "list", "full", "selected":
+				_, err = attr.Files[1].WriteString(raw)
+			}
+			mustV0(t, err)
+			return start(path, argv, attr)
+		}
+		a := routed(dir, x.Platform)
+		a.live.Source = s.Cwd
+		p := &a.record.Execution
+		var buf inventoryBuffer
+		var err error
+		if reg {
+			p = &a.record.Registration
+			if s.Key == "full" {
+				p = &a.record.FullRegistration
+			}
+			if s.Key == "overflow" || s.Key == "denied" || s.Key == "writer" {
+				// Supply a failed drain without starting a real asynchronous writer.
+				finish := func(until time.Time) (inventoryBuffer, error) {
+					var b inventoryBuffer
+					if until.Sub(x.Now) > ctestRetirement {
+						t.Fatal("second window")
+					}
+					switch s.Key {
+					case "overflow":
+						_, e := b.Write([]byte("prefix\n"))
+						mustV0(t, e)
+						_, e = b.Write(make([]byte, ctestadmission.MaxConfiguredBytes))
+						return b, e
+					case "writer":
+						_, e := b.Write([]byte(raw))
+						mustV0(t, e)
+						x.Now = until
+						return b, context.DeadlineExceeded
+					default:
+						return b, io.ErrUnexpectedEOF
+					}
+				}
+				launch := rw.Launch{Path: "/control/ctest", Args: args, Dir: s.Cwd, Stdout: out, Stderr: diag}
+				err = p.runReserved(x.Context, x.Platform, launch, &buf, finish)
+			} else {
+				err = a.runCTest(x.Context, p, "/control/ctest", args, &buf, diag)
+			}
+		} else {
+			err = a.runCTest(x.Context, p, "/control/ctest", args, out, diag)
+		}
+		life := p.Lifecycle
+		r.Failure = failureText(err)
+		r.Trace, r.Code, r.Timeout, r.Complete = life.Trace, p.Exit, life.TimedOut, p.settled()
+		r.Routing, r.Budget = life.Routing, life.BudgetNS
+		if p.PID != 0 {
+			r.Cutoff = r.Started + life.CutoffNS
+			r.Retiring = r.Started + life.RetiringNS
+			if r.Started+life.BoundaryNS != r.Boundary {
+				t.Fatal("clock mismatch")
+			}
+		}
+		r.EOF = p.PID != 0 && s.Key != "writer" && s.Key != "overflow" && s.Key != "denied" && s.Key != "exhausted"
+		r.SameFile = true
+		for i, f := range []*os.File{out, diag} {
+			a, e := f.Stat()
+			mustV0(t, e)
+			b, e := os.Lstat(f.Name())
+			mustV0(t, e)
+			r.SameFile = r.SameFile && os.SameFile(a, b)
+			data, e := os.ReadFile(f.Name())
+			mustV0(t, e)
+			if i == 0 && reg {
+				data = buf.data.Bytes()
+			}
+			r.Data = append(r.Data, transportBytes(string(data)))
+		}
+		if report != "" {
+			path := filepath.Join(dir, "required-tests.xml")
+			bound, e := bindFile(path, ctestreport.MaxReportBytes)
+			mustV0(t, e)
+			data, e := os.ReadFile(path)
+			mustV0(t, e)
+			parsed, problem := ctestreport.ParseAdmission(data)
+			if problem != nil || parsed.Len() != 1 {
+				t.Fatal("report", problem)
+			}
+			mustV0(t, bound.verify())
+			report = string(data)
+		}
+		r.Data = append(r.Data, transportBytes(report))
+		decisionsV0(t, live, plan, *p, reg, err, r)
+	})
+}
+
+// This is the downstream sentinel of TestQ3b1Settlement. A separate marker
+// probe below checks exclusion without allowing a real claim to be lifted.
+func decisionsV0(t *testing.T, l Live, pl plan, p process, reg bool, err error, r *sample) {
+	obs := observation{Make: process{Exit: new(int)}, Registration: p, FullRegistration: p, Execution: p}
+	if reg {
+		obs.Execution = process{}
+	}
+	r.Ack, r.SilentAck = obs.acknowledgement(reg, err), obs.acknowledgement(reg, nil)
+	scope := Live{Fixture: !reg, RegistrationOnly: reg}
+	evidence := func() error { return nil }
+	r.Release = obs.mayRelease(scope, pl.Gate, err, nil, evidence)
+	r.SilentRelease = obs.mayRelease(scope, pl.Gate, nil, nil, evidence)
+	lock, e := os.Open(pl.dir)
+	mustV0(t, e)
+	defer func() {
+		if !r.LockClosed {
+			lock.Close()
+		}
+	}()
+	// Hold the successful Make prerequisite even if the run error was lost.
+	obs.Execution = p
+	var diag bytes.Buffer
+	o := Owner{Stderr: &diag, Now: time.Now}
+	a := operation{plan: pl, live: l, lock: lock, record: &obs}
+	result := o.liveOutcome(context.Background(), &a, &publication{now: time.Now}, time.Now(), nil)
+	r.GuardStatus = result.Status
+	r.Sentinel = strings.Contains(diag.String(), "missing live claim")
+	if result.Oracle != nil {
+		t.Fatal("unexpected admission")
+	}
+	marker := pl.dir + "/.ctest-unsettled"
+	if !r.Release {
+		mustV0(t, writeNew(marker, []byte(pl.token)))
+		mustV0(t, pl.verifyLock(lock))
+	}
+	mustV0(t, lock.Close())
+	r.LockClosed = true
+	_, e = l.plan(pl.Gate)
+	r.ReuseRefused = e != nil && strings.Contains(e.Error(), ".ctest-unsettled")
+	data, e := os.ReadFile(marker)
+	r.Claim = e == nil && string(data) == pl.token
+	if e != nil && !os.IsNotExist(e) {
+		t.Fatal(e)
+	}
+}
