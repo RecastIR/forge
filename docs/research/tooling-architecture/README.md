@@ -1,6 +1,6 @@
 # TOOL.0 · Repository tooling architecture
 
-**[TOOL.R7-Q3b-V.0a · Qualification harness corrections](tool-r7-q3b-v0a/README.md)** reconciles uncapped calls, paired CTest operations and listing deadlines. The offline harness is ready for independent review. [Darwin allocation remains blocked](tool-r7-q3b-v0a/allocation.md).
+**[TOOL.R7-Q3b-V.0a · Qualification harness corrections](tool-r7-q3b-v0a/README.md)** reconciles uncapped calls, synthetic paired CTest operations and listing deadlines. Paired operations credit only synthetic orchestration and production helper decisions. The offline harness is ready for independent review. [Darwin allocation remains blocked](tool-r7-q3b-v0a/allocation.md).
 
 **[TOOL.R7-Q3b-V.0 · Darwin qualification readiness](tool-r7-q3b-v0/README.md)** records 61 offline case executions. [Allocation is blocked](tool-r7-q3b-v0/allocation.md) by preparation time and missing independent containment evidence. No live authority has been granted.
 
