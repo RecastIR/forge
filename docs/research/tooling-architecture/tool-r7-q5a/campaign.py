@@ -100,7 +100,9 @@ def challenge(assessment, case, intact, expected, path, original, output):
         sample = omission(intact, original, mutant, wire, verdict)
         (output / "omission.json").write_bytes(encode(sample) + b"\n")
     if mutant.key in {"wrong-trap", "pipe-reader", "merged-route", "timeout-late", "watchdog-clean",
-                      "duplicate-replaces", "identical-bytes", "invalid-command-hash"}:
+                      "duplicate-replaces", "identical-bytes", "invalid-command-hash",
+                      "zero-execution", "duplicate-case", "managed-product", "reference-observation",
+                      "missing-trace", "missing-observed-ir"}:
         record_example(output, case, original, mutant, wire, verdict)
     if mutant.key == "wrong-interpreter":
         # A separate, intentionally invalid submission for the command-line

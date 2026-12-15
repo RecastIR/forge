@@ -1,7 +1,8 @@
 # Private offline receipt format v1
 
 Use a trusted command-line profile. Reconstruct [the definitions](contract.md),
-[supplement](supplement.md) and [lift details](lift-detail.md) first.
+[supplement](supplement.md), [lift details](lift-detail.md) and
+[process revision](process-detail.md) first.
 The submitted directory has no role
 in selecting the Python modules, source generation, expectations, control
 outcomes or policy. The input contract here applies only to these controlled
@@ -21,7 +22,8 @@ It cannot protect a live tree against a concurrent writer.
 
 * `witness`, `parent` and `jump` have one `receipts.zip` plus their
   required files. File obligations come from [the expansion](schedule.py),
-  [companion commands](companions.py), [lift requests](lift_requests.py), [retention views](retained.py)
+  [companion commands](companions.py), [lift requests](lift_requests.py),
+  [process publications](process_detail.py), [retention views](retained.py)
   and one JUnit document at each selected CTest occurrence. All
   descriptors use relative POSIX paths, exact lengths in bytes and
   lowercase 64-digit SHA-256. Paths and file sets are exact. Copies of
@@ -82,6 +84,25 @@ Coverage receives the submitted result and separate coverage fields,
 reopened products and streams, reference observations and retirement
 receipts. Recheck the five report roles using the pinned associations
 and original evaluation rules.
+
+The [process adapter](process_checks.py) reopens both owner publications.
+Require 36 ordinary records and their manifest marker in JUnit. Its
+original path is an assertion only. The digest comes from the retained
+manifest, and the managed marker uses the actual memory receipt. Compare
+all separate method summary files against the pinned inventories. Reuse
+the v3 directory reader and replay every event sequence, unique invocation,
+scenario-specific return, selected module, input, effect and REP boundary.
+Bind corresponding raw and traced products and separate streams.
+
+For managed evidence use the original producer schema, input preparation,
+command, group, variant and independent reference readers. Check compiler
+and runtime tree identities at both subjects before leaving local Git.
+Reuse the parent's unchanged process source bytes after checking the
+whole non-documentation delta. Require common tool products across the
+two groups. The host inventory and current-checkout applicability wrappers
+require a real producer. They are outside this experiment. Embedded
+reference eligibility and platform labels are inputs to the simulated
+owner tests only.
 
 The [lift adapter](lift_checks.py) binds each inventory token once and
 passes the checked field views to the original Python transfer observer.

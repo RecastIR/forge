@@ -108,7 +108,7 @@ def scope(work):
     details = {}
     for lane, counts in roles.items():
         if counts["process-method"]:
-            level = "method summaries, commands and consumers"
+            level = "method summaries, commands, numbered consumers and owner publications"
         elif counts["lift-method"]:
             level = "methods, subtests, operation multisets, projected requests and diagnostic decisions"
         elif counts["inner_commands"]:

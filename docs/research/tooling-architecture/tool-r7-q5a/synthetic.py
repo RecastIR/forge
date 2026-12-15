@@ -50,13 +50,36 @@ def application_output(rows, omit):
     yield "complete " + rows[0]["identity"]["lane"]
 
 
+def process_stream(work, rows, output, group):
+    from process_inventory import PREFIX, RETIREMENT, digest
+    lane = rows[0]["identity"]["lane"]
+    command = rows[0]["request"]["argv"]
+    lines = output.text.splitlines()
+    path = "memory-events.json"
+    if group == "process":
+        path = "retirement/manifest.json"
+        manifest = work.artifacts[lane+"/"+path]
+        data = json.loads(manifest)
+        original = command[4].rsplit("/", 1)[0]+"/exec-retirement/run-q5a/manifest.json"
+        inserted = ["EXEC_RETIREMENT " + work.artifacts[lane+"/retirement/"+name].decode().removesuffix("\n")
+                    for name in data["records"]]
+        marker = dict(complete=data["complete"], path=original, records=len(inserted), sha256=sha(manifest))
+        inserted.append("EXEC_RETIREMENT_MANIFEST " + json.dumps(marker, sort_keys=True))
+        pos, = [i for i, line in enumerate(lines) if json.loads(line.removeprefix(PREFIX))[:2] == ["passed", RETIREMENT]]
+        lines[pos:pos] = inserted
+    terminal = json.loads(lines[-1].removeprefix(PREFIX))
+    terminal[-1].update(command=digest(command), artifact=sha(work.artifacts[lane+"/"+path]))
+    lines[-1] = PREFIX + encode(terminal).decode()
+    output.text = "\n".join(lines) + "\n"
+
+
 def reports(work, folder, omit=None):
     lanes = defaultdict(list)
     for row in work.rows.values():
         lanes[row["identity"]["lane"]].append(row)
     with imports(folder / "parent"):
         import process_evidence_fixtures as source
-        from process_inventory import GROUPS, PREFIX, digest
+        from process_inventory import GROUPS
         for row in work.rows.values():
             if row["identity"]["kind"] != "ctest":
                 continue
@@ -81,13 +104,7 @@ def reports(work, folder, omit=None):
                     output = ET.SubElement(case, "system-out")
                     output.text = "\n".join(application_output(lanes[lane], omit)) + "\n"
                 elif name in GROUPS:
-                    # Use the real configured command and simulated method publication.
-                    lines = output.text.splitlines()
-                    terminal = json.loads(lines[-1].removeprefix(PREFIX))
-                    terminal[-1].update(command=digest(lanes[lane][0]["request"]["argv"]),
-                                        artifact=sha(work.artifacts[lane + "/methods.json"]))
-                    lines[-1] = PREFIX + encode(terminal).decode()
-                    output.text = "\n".join(lines) + "\n"
+                    process_stream(work, lanes[lane], output, GROUPS[name])
                 else:
                     output.text += "\n"
                 ET.SubElement(case, "system-err")

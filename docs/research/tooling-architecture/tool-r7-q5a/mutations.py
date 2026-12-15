@@ -13,7 +13,8 @@ from synthetic import Submission, stream
 
 DROP = {"joint-omission", "missing-byte-trap", "missing-fixture", "skip-reference-only",
         "missing-setup", "missing-teardown", "missing-harness", "lift-launch"}
-LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result", "lift-previous"}
+LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result", "lift-previous",
+        "missing-trace", "missing-observed-ir"}
 CONTEXT = {"wrong-revision", "wrong-tree", "wrong-run", "wrong-attempt", "wrong-producer",
            "bool-attempt", "unsupported-generation"}
 ENTRY = {"duplicate-owner", "wrong-size", "path-traversal", "repeated-path", "malformed-sha"}
@@ -175,7 +176,19 @@ class Mutation(Submission):
     def execution(self, row):
         key = self.key
         term = row["terminals"][0]
-        if key == "missing-terminal":
+        if key == "zero-execution":
+            case = term["effects"]["terminals"][0]
+            check(case["execution"] == 1, key)
+            case["execution"] = 0
+        elif key == "duplicate-case":
+            cases = term["effects"]["terminals"]
+            check(len(cases) == 6 and cases[1]["case"] != cases[0]["case"], key)
+            cases[1] = cases[0]
+        elif key == "reference-observation":
+            sample = term["effects"]["observation"]
+            check(sample["result"] == 68, key)
+            sample["result"] += 1
+        elif key == "missing-terminal":
             row["terminals"] = []
         elif key == "second-terminal":
             row["terminals"] *= 2
@@ -219,6 +232,11 @@ class Mutation(Submission):
             left, right = [self.work.rows[k]["artifacts"][0] for k in (inputs["executable"], self.other)]
             check((left["sha256"] == right["sha256"]) == (key == "identical-bytes"), key)
             inputs["executable"] = self.other
+        if key == "managed-product":
+            descriptor = self.work.rows[self.other]["artifacts"][0]
+            check(descriptor["path"].endswith("process.o2.exe")
+                  and request["inputs"]["product"] != descriptor["sha256"], key)
+            request["inputs"]["product"] = descriptor["sha256"]
         if key == "wrong-cwd":
             request["cwd"] += "/sibling"
         if key == "wrong-environment":

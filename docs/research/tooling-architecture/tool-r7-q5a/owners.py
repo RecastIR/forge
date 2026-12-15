@@ -7,6 +7,7 @@ import junit
 import lift_checks
 from origins import imports, sha
 import pairings
+import process_checks
 import references
 from strict import Rejected, equal, require
 
@@ -190,6 +191,7 @@ def validate(work, folder, snapshot, watchdogs):
         decisions["differential"] = differential(work, folder, snapshot)
         if work.name != "witness":
             decisions["companions"] = companions(work, folder, snapshot)
+            decisions["process"] = process_checks.validate(work, folder, snapshot)
             decisions["lift"] = lift_checks.validate(work, folder, snapshot)
             decisions["independent"] = independent(work, folder / "parent", snapshot)
             decisions["gate"] = gate(work, folder / "parent", snapshot)

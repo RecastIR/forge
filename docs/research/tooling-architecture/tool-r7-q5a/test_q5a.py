@@ -1,4 +1,4 @@
-"""Focused offline tests. The full 91-control campaign is separate."""
+"""Focused offline tests. The full 97-control campaign is separate."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
@@ -11,7 +11,7 @@ from limits import LimitExceeded
 from mutations import Mutation
 from origins import check, encode, imports, sha
 from records import positives, write
-from lift_requests import frozen
+from process_detail import frozen
 from strict import Rejected
 from synthetic import Submission
 
@@ -275,6 +275,28 @@ class Cases(unittest.TestCase):
                     consume(changed)
                 self.assertEqual(caught.exception.record["rule"], rule)
                 self.assertEqual(previous, (caller_tables.subprocess, lift_diagnostics.subprocess))
+
+    def test_retirement_inputs(self):
+        import retirement_samples
+        self.assertEqual((Path(__file__).parent/"retirement-inputs.json").read_bytes(),
+                         retirement_samples.generate(self.folder))
+
+    def test_distinct_invocations(self):
+        import process_checks
+        import retirement_cases
+        from origins import DIFF
+        with imports(self.folder/"parent", DIFF+"reference"):
+            _, modules = retirement_cases.module_cases(self.folder/"parent")
+            _, _, bodies, contract = modules["direct", "baseline"]
+            case = dict(result=[1, 0, 42, 0, 0, 0, 0], last_error=0, effects=[0]*8, window=None, pending=None)
+            first, second = [retirement_cases.events_for(case, i, True, bodies, contract) for i in (1, 2)]
+            sample = dict(inputs=[case, case], events=first+second, traced=True, contract=contract, bodies=bodies)
+            self.assertEqual(process_checks.traces(sample, "direct"), 2)
+            for event in second:
+                event["invocation"] = first[0]["invocation"]
+            with self.assertRaises(Rejected) as caught:
+                process_checks.traces(sample, "direct")
+            self.assertEqual(caught.exception.record["rule"], "retirement.invocation")
 
     def test_offline_policy(self):
         # Test the guard as a pure decision. No socket or subprocess is attempted.

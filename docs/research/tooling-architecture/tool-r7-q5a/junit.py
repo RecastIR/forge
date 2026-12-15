@@ -57,12 +57,14 @@ def application(rows, output, lane):
     equal(["complete " + lane, ""], lines, "junit.terminal", rows[-1]["id"])
 
 
-def inventory_stream(owner, case, rid, group, receipt=None):
+def inventory_stream(owner, case, rid, group, receipt=None, records=()):
     # Require the whole controlled stream including the final byte. The
     # existing owners decide the method, operation and retirement rules.
     inventory = owner.inventory()[group]
     lines = [owner.PREFIX + json.dumps(["selected", group, list(inventory)])]
     for key, row in inventory.items():
+        if records and key == owner.RETIREMENT:
+            lines.extend(records)
         parts = [row] if receipt else [row["subtests"], row["operations"]]
         lines.append(owner.PREFIX + json.dumps(["passed", key, *parts]))
     if receipt:
@@ -72,6 +74,32 @@ def inventory_stream(owner, case, rid, group, receipt=None):
         tail = json.dumps(["complete", group, fixture])
     lines.append(owner.PREFIX + tail)
     equal("\n".join(lines)+"\n", case.findtext("system-out"), "junit.inventory", rid)
+
+
+def process_case(owner, case, rid, lane, rows, snapshot, receipts):
+    preset, name = lane.split("/")
+    group = owner.GROUPS[name]
+    marker = receipts[group]
+    start = 1 if group == "process" else 2_000_000_001
+    equal([start, start+10**9], [marker["start_ns"], marker["end_ns"]], "process.clock", rid)
+    root = snapshot / lane
+    equal(owner.inventory()[group], json.loads((root/"methods.json").read_bytes()), "process.methods", rid)
+    records = []
+    if group == "process":
+        # Use the independently required record paths. The host path is only
+        # a claim about the producer and must never be used for readback.
+        for row in rows:
+            if row["identity"]["kind"] == "retirement-record":
+                raw = (snapshot / row["artifacts"][0]["path"]).read_bytes()
+                records.append("EXEC_RETIREMENT " + encode(json.loads(raw)).decode())
+        artifact = root/"retirement/manifest.json"
+        original = f"/build/{preset}/exec-retirement/run-q5a/manifest.json"
+        fields = dict(path=original, records=len(records), complete=True, sha256=sha(artifact.read_bytes()))
+        records.append("EXEC_RETIREMENT_MANIFEST " + json.dumps(fields, sort_keys=True))
+    else:
+        artifact = root/"memory-events.json"
+    equal(sha(artifact.read_bytes()), marker["artifact"], "process.artifact", rid)
+    inventory_stream(owner, case, rid, group, marker, records)
 
 
 def validate(work, folder, snapshot, watchdogs):
@@ -112,13 +140,7 @@ def validate(work, folder, snapshot, watchdogs):
                     name = case.attrib["name"]
                     lane = preset + "/" + name
                     if name in native.process.GROUPS:
-                        group = native.process.GROUPS[name]
-                        start = 1 if group == "process" else 2_000_000_001
-                        marker = receipts[group]
-                        equal([start, start+10**9], [marker["start_ns"], marker["end_ns"]], "process.clock", rid)
-                        equal(sha((snapshot / lane / "methods.json").read_bytes()), marker["artifact"],
-                              "process.artifact", rid)
-                        inventory_stream(native.process, case, rid, group, marker)
+                        process_case(native.process, case, rid, lane, lanes[lane], snapshot, receipts)
                     elif name in lift.GROUPS:
                         lift.validate_output(name, case.findtext("system-out"))
                         inventory_stream(lift, case, rid, name)
