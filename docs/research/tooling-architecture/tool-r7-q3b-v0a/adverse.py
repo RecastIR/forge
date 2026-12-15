@@ -239,7 +239,7 @@ def corrupt_calls(row, mutation):
         waits[0]["Result"], waits[1]["Result"] = waits[1]["Result"], waits[0]["Result"]
         return
     i = len(calls) - 3
-    if mutation in ("middle-swap", "omit-pair", "extra-pair"):
+    if mutation in ("middle-swap", "omit-pair", "extra-pair", "extra-members"):
         i -= 2 * (i // 4)
     require(calls[i]["Op"] == "exit" and calls[i+1]["Op"] == "members" and
             calls[i]["Begin"] == calls[i+1]["End"], "equal-time pair")

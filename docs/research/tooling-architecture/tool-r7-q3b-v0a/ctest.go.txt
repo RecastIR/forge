@@ -129,6 +129,7 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 	}
 	l.RegistrationOnly = slices.Contains(legs[len(legs)-1].Argv, "--show-only=json-v1")
 	l.Fixture = !l.RegistrationOnly
+
 	lock, e := os.Open(pl.dir)
 	mustV0(t, e)
 	closed := false
@@ -142,12 +143,14 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 	mustV0(t, writeNew(marker, []byte(pl.token)))
 	claim, e := bindFile(marker, 128)
 	mustV0(t, e)
+
 	obs := observation{RegistrationOnly: l.RegistrationOnly, Fixture: l.Fixture}
 	a := operation{plan: pl, live: l, record: &obs, lock: lock, claim: claim}
 	var result trial
 	op := &result.Operation
 	op.ID = id
 	now := time.Unix(1, 0)
+
 	// Labels are occurrence-local. Verify the actual descriptor, physical
 	// directory and original marker at every transition before recording.
 	note := func(kind, leg string) {
@@ -159,6 +162,7 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 		op.Events = append(op.Events, checkpoint{kind, id + "/make", id + "/lock", id + "/claim", leg, stamp(now)})
 	}
 	note("acquire", "")
+
 	var runErr error
 	for i, s := range legs {
 		if s.Cwd != legs[0].Cwd {
@@ -205,11 +209,13 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 	op.Report = a.report.path != ""
 	op.Ack = obs.acknowledgement(l.RegistrationOnly, runErr)
 	note("ack", "")
+
 	// Separate synthetic Make completion. The successful Make prerequisite
 	// leaves the CTest status and settlement guards independently testable.
 	obs.Make = process{Exit: new(int)}
 	op.MakeStatus = obs.Make.status()
 	note("make-complete", "")
+
 	verifyReport := func() error {
 		if !op.Report {
 			return errors.New("no fixture report")
@@ -234,13 +240,17 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 			t.Fatal("selected Release prerequisite")
 		}
 	}
+
+	remaining := id + "/claim"
 	if op.Release {
+		mustV0(t, claim.verify())
 		mustV0(t, os.Remove(marker))
+		remaining = ""
 	}
 	e = lock.Close()
 	closed = true
 	mustV0(t, e)
-	op.Events = append(op.Events, checkpoint{"close", id + "/make", id + "/lock", "", "", stamp(now)})
+	op.Events = append(op.Events, checkpoint{"close", id + "/make", id + "/lock", remaining, "", stamp(now)})
 	_, e = l.plan(pl.Gate)
 	op.ReuseRefused = e != nil && strings.Contains(e.Error(), ".ctest-unsettled")
 	if !op.Release {
@@ -257,8 +267,8 @@ func runOperation(t *testing.T, id string, legs []stimulus, fault string) trial 
 
 func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault string) (childRecord, error) {
 	r := childRecord{ID: s.ID, MakeArgv: slices.Clone(a.Argv)}
-	sample := sample{ID: s.ID, Calls: []event{}}
-	recordV0(t, s, x, &sample)
+	log := sample{ID: s.ID, Calls: []event{}}
+	recordV0(t, s, x, &log)
 	a.platform = x.Platform
 	source := a.live.Source
 	replace := func(argv []string) {
@@ -267,6 +277,7 @@ func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault str
 		}
 	}
 	replace(r.MakeArgv)
+
 	p := &a.record.Execution
 	r.Field = "Execution"
 	args := slices.Clone(a.execution)
@@ -283,6 +294,7 @@ func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault str
 	if !slices.Equal(args, s.Argv) || p.Lifecycle != nil {
 		t.Fatal("plan or field", s.ID)
 	}
+
 	dir := t.TempDir()
 	out, diag := createFile(t, dir+"/stdout"), createFile(t, dir+"/stderr")
 	raw := "{\"kind\":\"ctestInfo\",\"version\":{\"major\":1,\"minor\":0},\"tests\":[{\"name\":\"cli\"}]}\n"
@@ -290,8 +302,11 @@ func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault str
 		raw = strings.Replace(raw, "]}", ",{\"name\":\"extra\"}]}", 1)
 	}
 	report := ""
+
 	start := a.platform.Start
 	a.platform.Start = func(path string, argv []string, attr *os.ProcAttr) (int, func() error, error) {
+		mustV0(t, a.verifyLock(a.lock))
+		mustV0(t, a.claim.verify())
 		if path != "/control/ctest" || attr.Files[2] != diag {
 			t.Fatal("transport")
 		}
@@ -311,6 +326,7 @@ func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault str
 		mustV0(t, err)
 		return start(path, argv, attr)
 	}
+
 	var buf inventoryBuffer
 	var err error
 	if listing {
@@ -324,11 +340,11 @@ func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault str
 	}
 
 	life := p.Lifecycle
-	r.Argv, r.Cwd, r.Calls = sample.Argv, sample.Cwd, sample.Calls
+	r.Argv, r.Cwd, r.Calls = log.Argv, log.Cwd, log.Calls
 	r.Failure, r.Trace, r.Code = failureText(err), life.Trace, p.Exit
 	r.Timeout, r.Complete, r.Routing = life.TimedOut, p.settled(), life.Routing
-	r.Started, r.Completed, r.Elapsed = sample.Started, stamp(p.Completed), life.ElapsedNS
-	r.Boundary, r.Budget = sample.Boundary, life.BudgetNS
+	r.Started, r.Completed, r.Elapsed = log.Started, stamp(p.Completed), life.ElapsedNS
+	r.Boundary, r.Budget = log.Boundary, life.BudgetNS
 	if p.PID != 0 {
 		r.Cutoff, r.Retiring = r.Started+life.CutoffNS, r.Started+life.RetiringNS
 		if r.Started+life.BoundaryNS != r.Boundary {
@@ -350,6 +366,7 @@ func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault str
 		}
 		r.Data = append(r.Data, transportBytes(string(data)))
 	}
+
 	if report != "" {
 		path := a.dir + "/required-tests.xml"
 		var e error
@@ -383,6 +400,7 @@ func runListing(t *testing.T, p *process, x *testkit.Script, platform rw.Platfor
 		d.WriterDrops++
 		return w.Close()
 	}
+
 	observe := func(until time.Time) (inventoryBuffer, error) {
 		d.Calls++
 		d.Entry, d.Supplied = stamp(x.Now), stamp(until)
@@ -405,6 +423,7 @@ func runListing(t *testing.T, p *process, x *testkit.Script, platform rw.Platfor
 		d.Completed, d.Error = stamp(x.Now), failureText(e)
 		return b, e
 	}
+
 	supplied := observe
 	if fault == "restart" {
 		supplied = func(time.Time) (inventoryBuffer, error) { return observe(x.Now.Add(ctestRetirement)) }

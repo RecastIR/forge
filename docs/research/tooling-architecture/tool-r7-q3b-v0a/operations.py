@@ -144,7 +144,8 @@ def operation(op, legs, names, fault=""):
     for e in events:
         require(e["Owner"] == op["ID"]+"/make", "owner continuity")
         require(e["Lock"] == op["ID"]+"/lock", "lock continuity")
-        require(e["Claim"] == ("" if e["Kind"] == "close" else op["ID"]+"/claim"), "claim continuity")
+        if e["Kind"] != "close":
+            require(e["Claim"] == op["ID"]+"/claim", "claim continuity")
 
     times = [0]
     for i, r in enumerate(legs):
@@ -182,4 +183,5 @@ def operation(op, legs, names, fault=""):
             op["Ack"] == op["SilentAck"] == ack, "Make acknowledgement")
     require(op["Release"] is allowed and op["SilentRelease"] is allowed, "false release")
     require(op["Claim"] is (not allowed) and op["ReuseRefused"] is (not allowed), "logical claim")
+    require(events[-1]["Claim"] == ("" if allowed else op["ID"]+"/claim"), "claim continuity")
     return allowed
