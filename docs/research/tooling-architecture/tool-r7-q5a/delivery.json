@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "process": "63cfe2f17927601176bbf9902e69d3f801c0d762",
+  "checks": {
+    "managed": 50,
+    "ordinary": 126,
+    "pilot": 28,
+    "locks": {
+      "dev": {
+        "guest_process": ["guest_process", "guest_process_managed"],
+        "lift_cli": ["lift_general", "lift_cyclic_state", "lift_writable_code"]
+      },
+      "sanitize": {
+        "guest_process": ["guest_process", "guest_process_managed"],
+        "lift_cli": ["lift_general", "lift_cyclic_state", "lift_writable_code"]
+      },
+      "release": {
+        "guest_process": ["guest_process"]
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "C10.lock-overlap",
+      "profile": "parent",
+      "occurrence": "dev/lift_cyclic_state#0",
+      "other": "dev/lift_general#1",
+      "rule": "order.lock"
+    },
+    {
+      "id": "C10.lock-clock",
+      "profile": "parent",
+      "occurrence": "dev/ctest#0",
+      "rule": "process.clock"
+    },
+    {
+      "id": "C11.artifact-binding",
+      "profile": "parent",
+      "occurrence": "dev/ctest#0",
+      "rule": "process.artifact"
+    }
+  ]
+}
