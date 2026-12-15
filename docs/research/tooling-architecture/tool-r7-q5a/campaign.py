@@ -21,6 +21,8 @@ def check_control(case, good, verdict):
     if case["id"] == "C10.joint-omission":
         check(verdict["missing"] == 1 and failure["expected"]["label"] ==
               "saved-import qualified repeated 0x143210000 baseline.o2.ll exit 42", "lost or wrong omission")
+    if case["id"] in ("C10.fixture-close", "C10.outside-producer", "C10.before-packages"):
+        check(failure["expected"] == case["other"], "wrong unsatisfied prerequisite")
     if case["id"] == "C10.duplicate-replaces":
         check(verdict["missing"] == 1 and any(r["rule"] == "plan.missing" and r["occurrence"] == case["other"]
                                              for r in verdict["discrepancies"]), "wrong replacement")
@@ -78,6 +80,9 @@ def record_example(output, case, original, mutant, wire, verdict):
         targets.append(mutant.ctest)
     record = dict(id=case["id"], intact=collect(original, targets), changed=collect(wire, targets),
                   first=verdict["discrepancies"][0])
+    if mutant.key == "pilot-credit":
+        path = mutant.row["artifacts"][0]["path"]
+        record["altered_report"] = json.loads(mutant.files[path])
     if mutant.key in ("artifact-binding", "lock-clock"):
         document = ET.fromstring(mutant.files[mutant.reports[mutant.target]])
         record["markers"] = {case.get("name"): case.findtext("system-out").splitlines()[-1]
@@ -107,7 +112,9 @@ def challenge(assessment, case, intact, expected, path, original, output):
     if mutant.key in {"wrong-trap", "pipe-reader", "merged-route", "timeout-late", "watchdog-clean",
                       "duplicate-replaces", "identical-bytes", "invalid-command-hash",
                       "zero-execution", "duplicate-case", "managed-product", "reference-observation",
-                      "missing-trace", "missing-observed-ir", "lock-overlap", "lock-clock", "artifact-binding"}:
+                      "missing-trace", "missing-observed-ir", "lock-overlap", "lock-clock", "artifact-binding",
+                      "fixture-close", "outside-producer", "before-packages", "pilot-primary", "pilot-launch",
+                      "pilot-provenance", "pilot-credit"}:
         record_example(output, case, original, mutant, wire, verdict)
     if mutant.key == "wrong-interpreter":
         # A separate, intentionally invalid submission for the command-line

@@ -1,4 +1,4 @@
-"""Focused offline tests. The full 100-control campaign is separate."""
+"""Focused offline tests. The full 107-control campaign is separate."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
@@ -11,7 +11,7 @@ from limits import LimitExceeded
 from mutations import Mutation
 from origins import check, encode, imports, sha
 from records import positives, write
-from process_detail import frozen
+from pilot_detail import frozen
 from strict import Rejected
 from synthetic import Submission
 
@@ -318,6 +318,73 @@ class Cases(unittest.TestCase):
             with self.assertRaises(Rejected) as caught:
                 process_checks.traces(sample, "direct")
             self.assertEqual(caught.exception.record["rule"], "retirement.invocation")
+
+    def test_fixture_completion(self):
+        def early(probe):
+            ids = probe.ids.copy()
+            target = "dev/native_console#0"
+            ids.remove(target)
+            ids.insert(ids.index("dev/fixtures#2"), target)
+            self.assertLess(ids.index("dev/fixtures#1"), ids.index(target))
+            probe.orders["execution"] = ids
+
+        self.reject("order.dependency", "dev/native_console#0", early)
+
+    def test_pilot_inputs(self):
+        import json
+        from origins import HERE, PILOT
+        with imports(self.folder/"parent", PILOT):
+            from test_independent_reference import specimen
+            views = {kind: bytes(specimen(kind)).hex() for kind in ("exe", "dll")}
+        self.assertEqual(views, json.loads((HERE/"pilot-inputs.json").read_bytes()))
+
+    def test_pilot_owner_rechecks_windows_stream(self):
+        from contextlib import chdir
+        import json
+        import sys
+
+        from obligations import Work, fixture_bytes
+        from origins import PILOT, PINS
+        import pilot_cases
+        import pilot_checks
+        import pilot_targets
+
+        graph = Work("parent", dict(roles=self.work.sources), self.work.argv_digest)
+        binary = graph.file("dev/products/forge", fixture_bytes("forge", "parent", "dev"))
+        graph.add(graph.lane("dev", "ctest"), "ctest", "dev", pilot_cases.OWNER, files=[binary])
+        graph.add(graph.lane("workflow", "windows-integer-reference"), "job", "reference", pilot_cases.OWNER)
+        with imports(self.folder/"parent", PILOT):
+            import applicability
+            import pilot
+            prepared = pilot_cases.prepare(graph, self.folder, pilot, applicability)
+            pilot_targets.target(graph, pilot, prepared, applicability, "ordinary")
+            pilot_cases.windows(graph, pilot, prepared)
+        snapshot = self.path()
+        for name, data in graph.artifacts.items():
+            path = snapshot/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+
+        # Exercise the original owner separately from the outer reader's exact byte check.
+        prior = sys.argv, sys.stdout, Path.cwd()
+        with pilot_checks.owners(self.folder, "parent") as (q, owner), chdir(snapshot):
+            static_history = owner.History
+            status, intact = pilot_checks.invoke(q, PINS["parent"], "ordinary")
+            self.assertEqual((status, intact["evidence"]["incomplete"]), (0, False))
+            receipt = Path("pilot/windows/receipt.json")
+            document = json.loads(receipt.read_bytes())
+            row = document["runs"][pilot_cases.WINDOWS]["cpuq_alias8"]
+            command, = [r for r in document["commands"] if r["label"].endswith("/cpuq_alias8/execute")]
+            self.assertEqual(command["stdout"], row["stdout"])
+            self.assertTrue(row["stdout"].endswith("\n"))
+            command["stdout"] = row["stdout"] = row["stdout"][:-1]
+            receipt.write_bytes(encode(document)+b"\n")
+            status, invalid = pilot_checks.invoke(q, PINS["parent"], "ordinary")
+            self.assertEqual(status, 1)
+            failure, = invalid["validation_failures"]
+            self.assertTrue(failure.startswith("semantic/stream mismatch:"), failure)
+        self.assertEqual(prior, (sys.argv, sys.stdout, Path.cwd()))
+        self.assertIsNot(owner.History, static_history)
 
     def test_offline_policy(self):
         # Test the guard as a pure decision. No socket or subprocess is attempted.

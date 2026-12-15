@@ -61,7 +61,9 @@ def handoff(work, journal, sizes):
 
 
 def export(work, output):
-    def store(journal, sizes):
+    def store(journal, sizes, reports):
+        for name, raw in reports.items():
+            (output/name).write_bytes(raw)
         (output / "observed.zip").write_bytes(journal.raw)
         write(output / "file-sizes.json", sizes)
         series(output / "handoff.jsonl.gz", handoff(work, journal, sizes))

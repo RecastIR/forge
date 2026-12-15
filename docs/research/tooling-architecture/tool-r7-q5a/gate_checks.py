@@ -103,5 +103,5 @@ def bindings(snapshot, cases, verified):
         elif scheme == "managed":
             managed(name, cells, publications)
 
-    return dict(ordinary=counts["ordinary"], managed=counts["managed"], evaluator_only=counts["pilot"],
+    return dict(ordinary=counts["ordinary"], managed=counts["managed"], pilot=counts["pilot"],
                 authority="none")

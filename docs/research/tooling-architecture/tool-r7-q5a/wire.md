@@ -1,11 +1,11 @@
 # Private offline receipt format v1
 
 Use a trusted command-line profile. Reconstruct [the definitions](contract.md),
-[supplement](supplement.md), [lift details](lift-detail.md) and
-[process revision](process-detail.md) first.
-The submitted directory has no role
-in selecting the Python modules, source generation, expectations, control
-outcomes or policy. The input contract here applies only to these controlled
+[supplement](supplement.md), [lift details](lift-detail.md),
+[process revision](process-detail.md), [dependencies](precedence.md)
+and [pilot revision](pilot-detail.md) first.
+The submitted directory has no role in selecting Python modules,
+source generation, expectations, control outcomes or policy. The input contract here applies only to these controlled
 bundles. Production has no reader or writer for this format.
 
 ## Input
@@ -55,9 +55,9 @@ It cannot protect a live tree against a concurrent writer.
 The [reader](reader.py) treats the plan and execution orders as two
 independent topological sorts. Each contains every ID exactly once. The
 manifest is a keyed inventory. The definition order is canonical only for
-hashing and export. The consumer must follow the shared producer, supply
-its own consumption evidence and finish its own assertions. Physical
-requests bind argv, the owner's argument digest, the interpreter, cwd,
+hashing and export. Each fixture consumer must follow both the product
+and completion of its producer, supply its own consumption evidence
+and finish its own assertions. Physical requests bind argv, the owner's argument digest, the interpreter, cwd,
 environment, input dependencies, deadline, reference, lane position and
 parent slice. Logical operations have no physical request. This is how
 a reference refusal can forbid launch and still require a terminal.
@@ -91,9 +91,22 @@ Coverage receives the submitted result and separate coverage fields,
 reopened products and streams, reference observations and retirement
 receipts. Recheck the five report roles using the pinned associations
 and original evaluation rules. [The gate checks](gate_checks.py)
-join ordinary and managed inputs to their respective replays, identify
-pilot cells as evaluator inputs only and rehash every retained package
-against its owner list.
+join the ordinary and managed inputs to their replays and rehash every
+retained package against its owner list.
+
+[The pilot reader](pilot_checks.py) uses the two separate v3 target
+receipts, shared inputs, control and independent Windows receipt.
+The original qualification entry point reads previously checked private
+copies with relative paths. Its historical lookup adapter answers only
+the queries verified against local Git objects during hydration. It
+cannot read any producer paths. The selected target is the immutable
+application subject. The reader checkout is a distinct commit. Restore
+module bindings, argv, stdout and working directory on every exit.
+Require exits 0 and 2, no contract or validation errors, exact ownership,
+unchanged recorded source objects, the complete control truth table and
+agreement with the submitted seven-case projections. Retain the full
+canonical owner JSON for both decisions. The prior evaluator units are
+separate required artifacts and confer no pilot credit.
 
 The [process adapter](process_checks.py) reopens both owner publications.
 Require 36 ordinary records and their manifest marker in JUnit. Its
@@ -160,8 +173,9 @@ and claim clearance. Capacity is always unassessed.
 synthetic readback. The first decompressed expectation line is the
 context. Each subsequent line is the complete obligation. SHA-256 of
 the decompressed stream must equal its frozen commitment. The observed
-ZIP preserves the submitted journal exactly. Full product bytes remain
-under the relocated bundle. The run-level `index.json` seals the output
-files, including `records/verdict.json` and any exercised controls.
+ZIP preserves the submitted journal exactly. For each full subject the
+same output directory has the two owner reports `cpu3c-independent.json` and `cpu3c-failure-control.json`.
+Full product bytes remain under the relocated bundle. The run-level
+`index.json` seals the output files, including `records/verdict.json` and any exercised controls.
 Machine versions, paths and measured resource samples are outside the
 canonical verdict. Keep partial roots for diagnosis on a stop.

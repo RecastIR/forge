@@ -41,7 +41,7 @@ class Mutation(Submission):
         elif key == "duplicate-replaces":
             self.ids[self.ids.index(self.other)] = rid
             self.changed = True
-        elif key in ("orphan", "reorder", "lock-overlap"):
+        elif key in ("orphan", "reorder", "lock-overlap", "fixture-close", "outside-producer", "before-packages"):
             # Leave the plan intact. Submit a bad order of actual terminals.
             ids = self.orders["execution"] = self.ids.copy()
             ids.remove(rid)
@@ -76,6 +76,15 @@ class Mutation(Submission):
             index = -1 if key == "missing-closed-loop" else 0
             path = self.row["artifacts"][index]["path"]
             self.deletions.add(path)
+            self.changed = True
+        elif key == "pilot-credit":
+            path = self.row["artifacts"][0]["path"]
+            report = json.loads(self.files[path])
+            item, = [r for r in report["forms"] if r["case"] == "cpu3a/cpuq_alias8"]
+            cell = item["outcomes"]["forge-o2"]
+            check(cell["execution_status"] == "passed" and cell["status"] == "missing", key)
+            cell["status"] = "passed"
+            self.files[path] = encode(report)+b"\n"
             self.changed = True
         elif key == "reference-order":
             path = self.row["artifacts"][0]["path"]
@@ -201,7 +210,14 @@ class Mutation(Submission):
     def execution(self, row):
         key = self.key
         term = row["terminals"][0]
-        if key == "zero-execution":
+        if key == "pilot-primary":
+            check(term["primary"]["status"] == 97, key)
+            term["primary"]["status"] = 0
+            term["retirement"]["exit"] = 0
+        elif key == "pilot-launch":
+            check(not row["actual"], key)
+            row["actual"] = [self.work.rows[self.other]["request"]]
+        elif key == "zero-execution":
             case = term["effects"]["terminals"][0]
             check(case["execution"] == 1, key)
             case["execution"] = 0
@@ -257,6 +273,10 @@ class Mutation(Submission):
             left, right = [self.work.rows[k]["artifacts"][0] for k in (inputs["executable"], self.other)]
             check((left["sha256"] == right["sha256"]) == (key == "identical-bytes"), key)
             inputs["executable"] = self.other
+        if key == "pilot-provenance":
+            prior = self.work.rows[self.other]["artifacts"]
+            check(request["inputs"]["prepared"] == prior[0]["sha256"], key)
+            request["inputs"]["prepared"] = prior[1]["sha256"]
         if key == "managed-product":
             descriptor = self.work.rows[self.other]["artifacts"][0]
             check(descriptor["path"].endswith("process.o2.exe")

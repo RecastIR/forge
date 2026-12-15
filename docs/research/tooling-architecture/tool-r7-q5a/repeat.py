@@ -4,6 +4,7 @@ from collections import Counter
 import json
 import os
 
+from claims import REPORTS
 from origins import MIB, check, encode, sha
 from records import write
 from schedule import PROFILES
@@ -13,6 +14,7 @@ from strict import bundle, parse
 SHARED = {"history.json", "verdict.json", *(profile+".json" for profile in PROFILES)}
 SHARED.update(profile+"/"+name for profile in PROFILES for name in (
     "expected.jsonl.gz", "observed.zip", "handoff.jsonl.gz", "file-sizes.json", "index.json", "scope.json"))
+SHARED.update(profile+"/"+name for profile in ("parent", "jump") for name in REPORTS[:2])
 EXERCISE = {"controls.jsonl", "omission.json", "samples.jsonl"}
 
 

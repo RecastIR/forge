@@ -13,7 +13,8 @@ import shutil
 import zlib
 
 from assessment import Assessment
-import process_detail
+import pilot_detail
+import pilot_sources
 import historical
 from limits import monitored
 from origins import HERE, PINS, TOOL, check, encode, git, sha, sources
@@ -30,6 +31,10 @@ PROCESS_FILES = ("managed_cases.py", "managed_fields.py", "process_detail.py", "
                  "retirement_samples.py", "process-detail.json", "process-sources.json", "retirement-inputs.json",
                  "process-detail.md")
 DELIVERY = "9a35f66614aed5c5a22c6d1dc175e06b157edbca"
+PRECEDENCE = "d8b449a34377ff920a16d27739b26f10f7dd979c"
+PILOT = "38c8be2a3bf32c788c0d5f4ee9aa1ebd027d3d19"
+PILOT_FILES = ("pilot_sources.py", "pilot_cases.py", "pilot_targets.py", "pilot_detail.py", "pilot-detail.json",
+               "pilot-detail.md", "pilot-inputs.json", "pilot-sources.json")
 DIRECTORY = TOOL + "tool-r7-q5a"
 ALL = (*schedule.PROFILES, "history")
 
@@ -42,13 +47,16 @@ def pin():
     check(git("merge-base", SUPPLEMENT, LIFT).decode().strip() == SUPPLEMENT, "lift ancestry")
     check(git("merge-base", LIFT, PROCESS).decode().strip() == LIFT, "process ancestry")
     check(git("merge-base", PROCESS, DELIVERY).decode().strip() == PROCESS, "delivery ancestry")
-    check(git("merge-base", DELIVERY, revision).decode().strip() == DELIVERY, "reader ancestry")
+    check(git("merge-base", DELIVERY, PRECEDENCE).decode().strip() == DELIVERY, "precedence ancestry")
+    check(git("rev-parse", PILOT+"^").decode().strip() == PRECEDENCE, "pilot ancestry")
+    check(git("merge-base", PILOT, revision).decode().strip() == PILOT, "reader ancestry")
     for pin, count in ((FREEZE, 30), (SUPPLEMENT, 35)):
         files = git("ls-tree", "-r", "--name-only", pin, "--", DIRECTORY).decode().splitlines()
         check(len(files) == count and not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *files),
               "expectation freeze changed")
     for pin, required in ((LIFT, LIFT_FILES), (PROCESS, PROCESS_FILES),
-                          (DELIVERY, ("delivery.json", "delivery.md"))):
+                          (DELIVERY, ("delivery.json", "delivery.md")),
+                          (PRECEDENCE, ("precedence.md", "precedence.json", "precedence.py")), (PILOT, PILOT_FILES)):
         extra = git("diff", "--no-ext-diff", "--name-only", pin+"^", pin).decode().splitlines()
         check(sorted(extra) == sorted(DIRECTORY+"/"+name for name in required) and
               not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *extra), "changed freeze "+pin)
@@ -61,6 +69,8 @@ def pin():
         check(not path.is_symlink() and path.read_bytes() == git("show", revision+":"+DIRECTORY+"/"+name), name)
     tree = git("rev-parse", revision+"^{tree}").decode().strip()
     return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT, lift_detail=LIFT,
+                precedence=PRECEDENCE, precedence_digest=sha((HERE/"precedence.json").read_bytes()),
+                pilot=PILOT, pilot_digest=sha((HERE/"pilot-detail.json").read_bytes()),
                 delivery=DELIVERY, delivery_digest=sha((HERE/"delivery.json").read_bytes()),
                 process_detail=PROCESS, process_digest=sha((HERE/"process-detail.json").read_bytes()),
                 lift_digest=sha((HERE/"lift-detail.json").read_bytes()),
@@ -77,6 +87,8 @@ def prepare(guard):
         check(sha((HERE / (name+".json")).read_bytes()) == frozen[key], "commitment "+key)
     folder = guard.root / "definitions"
     catalogue = sources(folder)
+    pilot_sources.bind(folder)
+    (folder/"reader-head").write_bytes(git("rev-parse", "HEAD"))
     trees = json.loads((HERE/"process-sources.json").read_bytes())
     check(set(trees) == {"parent", "jump"}, "process sources")
     for role, expected in trees.items():
@@ -89,7 +101,7 @@ def prepare(guard):
 
 
 def expected_work(folder, catalogue, profile):
-    work = process_detail.frozen(folder, catalogue, profile)
+    work = pilot_detail.frozen(folder, catalogue, profile)
     if profile == "witness":
         return work
     locks = {}
@@ -122,7 +134,15 @@ def controls():
     delivery = json.loads((HERE/"delivery.json").read_bytes())
     check(delivery["process"] == PROCESS and delivery["version"] == 1, "delivery binding")
     rows.extend(delivery["controls"])
-    check(len({row["id"] for row in rows}) == len(rows) == 100, "case names")
+    precedence = json.loads((HERE/"precedence.json").read_bytes())
+    check(precedence["delivery"] == DELIVERY and precedence["version"] == 1, "precedence binding")
+    rows.extend(precedence["controls"])
+    pilot = json.loads((HERE/"pilot-detail.json").read_bytes())
+    check(pilot["precedence"] == PRECEDENCE and pilot["version"] == 3, "pilot binding")
+    for name in ("sources", "inputs"):
+        check(pilot[name] == sha((HERE/("pilot-"+name+".json")).read_bytes()), "pilot "+name)
+    rows.extend(pilot["controls"])
+    check(len({row["id"] for row in rows}) == len(rows) == 107, "case names")
     return rows
 
 
@@ -182,7 +202,7 @@ def recheck(guard, folder, catalogue, supplied):
         reader = Assessment(work, folder, guard)
         path = guard.root / ("copy-"+profile)
 
-        def journal_copy(journal, sizes):
+        def journal_copy(journal, sizes, reports):
             check(len(sizes) > 0, "empty relocated copy")
             (reader.temporary/"receipts.zip").write_bytes(journal.raw)
 
@@ -261,7 +281,7 @@ def reconcile(mode, guard, binding, folder, catalogue, supplied=None, profile=No
         check(not os.path.lexists(generated), "original root still exists")
     if not full:
         check(not {"campaign", "mutations", "synthetic", "historical_fixtures",
-                   "retirement_samples", "test_execution_observation"}.intersection(sys.modules),
+                   "retirement_samples", "test_execution_observation", "test_independent_reference"}.intersection(sys.modules),
               "fixture package loaded during independent verification")
     if mode != "check":
         check(set(verdicts) == set(ALL), "profile coverage")

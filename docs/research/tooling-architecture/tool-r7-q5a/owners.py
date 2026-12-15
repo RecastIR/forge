@@ -8,6 +8,7 @@ import junit
 import lift_checks
 from origins import imports, sha
 import pairings
+import pilot_checks
 import process_checks
 import references
 from strict import Rejected, equal, require
@@ -119,7 +120,8 @@ def gate(work, root, snapshot, verified):
                 dict(synthetic=True, paired=pairings.NATIVE, suites=paired, exit=0),
                 claims.receipt(rows, spec["ordinary"]), claims.receipt(rows, spec["managed"])]
     for name, report in zip(claims.REPORTS, expected, strict=True):
-        equal(report, read(gate / name), "gate.report", name)
+        directory = gate / "evaluator" if name in claims.REPORTS[:2] else gate
+        equal(report, read(directory / name), "gate.report", name)
     return dict(selections=names, reports=list(claims.REPORTS), exits=[r["exit"] for r in expected],
                 control=claims.CONTROL, independent="passed", source="simulated", cells=cells)
 
@@ -186,7 +188,7 @@ def companions(work, folder, snapshot):
                 imports=dict(imports_checked), reference="controlled arithmetic, no Unicorn execution")
 
 
-def validate(work, folder, snapshot, watchdogs, lock_order):
+def validate(work, folder, snapshot, watchdogs, lock_order, reports):
     decisions = dict(locks=lock_order)
     try:
         decisions["junit"] = junit.validate(work, folder, snapshot, watchdogs, lock_order)
@@ -197,6 +199,7 @@ def validate(work, folder, snapshot, watchdogs, lock_order):
             decisions["lift"] = lift_checks.validate(work, folder, snapshot)
             decisions["independent"] = independent(work, folder / "parent", snapshot)
             decisions["packages"] = gate_checks.packages(work, snapshot)
+            decisions["pilot"] = pilot_checks.validate(work, folder, snapshot, reports)
             decisions["gate"] = gate(work, folder / "parent", snapshot, decisions)
     except (ValueError, KeyError, IndexError, TypeError) as error:
         raise Rejected("owner.refused", work.name) from error
