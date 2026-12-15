@@ -1,5 +1,7 @@
 # TOOL.0 · Repository tooling architecture
 
+**[TOOL.R7-Q3b-V.0 · Darwin qualification readiness](tool-r7-q3b-v0/README.md)** records 61 offline case executions. [Allocation is blocked](tool-r7-q3b-v0/allocation.md) by preparation time and missing independent containment evidence. No live authority has been granted.
+
 **[TOOL.R7-Q4a · Synthetic host reservation and independent replay](tool-r7-q4a/README.md)** implements the private offline experiment for review. The accepted architecture and production responsibilities remain unchanged.
 
 **December 14, 2026 · [TOOL.R7-Q3.0a · Operational clearance accepted](tool-r7-q3-0a-acceptance/README.md).** The maintainer accepted the independent [Phase B](tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six temporary retirement records. Each heavy-work allocation requires separate authorization.
