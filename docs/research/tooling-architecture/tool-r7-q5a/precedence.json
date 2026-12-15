@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "delivery": "9a35f66614aed5c5a22c6d1dc175e06b157edbca",
+  "profiles": {
+    "witness": {
+      "commitment": "9013012f8d31bb7d71b6ff0f9c2d8b794ead94337dcd6d0b5ccb6d1910479d1c",
+      "previous": "47ee2fb6d25c84a50d6bad5626439e3829240b67fc2b07baa0a7ad3f585f9a94",
+      "edges": {
+        "dev/native_executable#0": "dev/fixtures#2",
+        "dev/native_console#0": "dev/fixtures#2",
+        "dev/guest_stack#0": "dev/fixtures#2"
+      },
+      "producers": {
+        "dev/fixtures": 3
+      },
+      "stages": {}
+    },
+    "parent": {
+      "commitment": "cd86903b88bb6c712c9b8c3d7a1c1b8b8cd7f169d24cce6d3da5a4fccd607104",
+      "previous": "d7982b21a498ab7eee5485d0012dff168fd4af560492a3d32e12da3b592bf4ba",
+      "edges": {
+        "dev/native_abi_contract#0": "dev/fixtures#2",
+        "dev/build_config#0": "dev/fixtures#2",
+        "dev/reference_process_exit#0": "dev/fixtures#2",
+        "dev/provider_pair_shape#0": "dev/fixtures#2",
+        "dev/input_lifetime#0": "dev/fixtures#2",
+        "dev/memory_operand_contract#0": "dev/fixtures#2",
+        "dev/imul_contract#0": "dev/fixtures#2",
+        "dev/recovery_contract#0": "dev/fixtures#2",
+        "dev/lift_contract#0": "dev/fixtures#2",
+        "dev/lift_command#0": "dev/fixtures#2",
+        "dev/target_contract#0": "dev/fixtures#2",
+        "dev/backend_lifetime#0": "dev/fixtures#2",
+        "dev/executable_contract#0": "dev/fixtures#2",
+        "dev/executable_object#0": "dev/fixtures#2",
+        "dev/executable_readiness#0": "dev/fixtures#2",
+        "dev/metadata#0": "dev/fixtures#2",
+        "dev/dependencies#0": "dev/fixtures#2",
+        "dev/malformed#0": "dev/fixtures#2",
+        "dev/cli#0": "dev/fixtures#2",
+        "dev/discovery#0": "dev/fixtures#2",
+        "dev/guest_imports#0": "dev/fixtures#2",
+        "dev/lift_general#0": "dev/fixtures#2",
+        "dev/lift_cyclic_state#0": "dev/fixtures#2",
+        "dev/lift_writable_code#0": "dev/fixtures#2",
+        "dev/provider_pair_boundary#0": "dev/fixtures#2",
+        "dev/codegen#0": "dev/fixtures#2",
+        "dev/native#0": "dev/fixtures#2",
+        "dev/differential#0": "dev/fixtures#2",
+        "dev/native_executable#0": "dev/fixtures#2",
+        "dev/native_console#0": "dev/fixtures#2",
+        "dev/guest_stack#0": "dev/fixtures#2",
+        "dev/guest_image#0": "dev/fixtures#2",
+        "dev/guest_jump#0": "dev/fixtures#2",
+        "dev/guest_indirect#0": "dev/fixtures#2",
+        "dev/guest_checked_memory#0": "dev/fixtures#2",
+        "dev/guest_service_abi#0": "dev/fixtures#2",
+        "dev/guest_lstrlen#0": "dev/fixtures#2",
+        "dev/guest_process#0": "dev/fixtures#2",
+        "dev/guest_process_managed#0": "dev/fixtures#2",
+        "sanitize/native_abi_contract#0": "sanitize/fixtures#2",
+        "sanitize/build_config#0": "sanitize/fixtures#2",
+        "sanitize/reference_process_exit#0": "sanitize/fixtures#2",
+        "sanitize/provider_pair_shape#0": "sanitize/fixtures#2",
+        "sanitize/input_lifetime#0": "sanitize/fixtures#2",
+        "sanitize/memory_operand_contract#0": "sanitize/fixtures#2",
+        "sanitize/imul_contract#0": "sanitize/fixtures#2",
+        "sanitize/recovery_contract#0": "sanitize/fixtures#2",
+        "sanitize/lift_contract#0": "sanitize/fixtures#2",
+        "sanitize/lift_command#0": "sanitize/fixtures#2",
+        "sanitize/target_contract#0": "sanitize/fixtures#2",
+        "sanitize/backend_lifetime#0": "sanitize/fixtures#2",
+        "sanitize/executable_contract#0": "sanitize/fixtures#2",
+        "sanitize/executable_object#0": "sanitize/fixtures#2",
+        "sanitize/executable_readiness#0": "sanitize/fixtures#2",
+        "sanitize/metadata#0": "sanitize/fixtures#2",
+        "sanitize/dependencies#0": "sanitize/fixtures#2",
+        "sanitize/malformed#0": "sanitize/fixtures#2",
+        "sanitize/cli#0": "sanitize/fixtures#2",
+        "sanitize/discovery#0": "sanitize/fixtures#2",
+        "sanitize/guest_imports#0": "sanitize/fixtures#2",
+        "sanitize/lift_general#0": "sanitize/fixtures#2",
+        "sanitize/lift_cyclic_state#0": "sanitize/fixtures#2",
+        "sanitize/lift_writable_code#0": "sanitize/fixtures#2",
+        "sanitize/provider_pair_boundary#0": "sanitize/fixtures#2",
+        "sanitize/codegen#0": "sanitize/fixtures#2",
+        "sanitize/native#0": "sanitize/fixtures#2",
+        "sanitize/differential#0": "sanitize/fixtures#2",
+        "sanitize/native_executable#0": "sanitize/fixtures#2",
+        "sanitize/native_console#0": "sanitize/fixtures#2",
+        "sanitize/guest_stack#0": "sanitize/fixtures#2",
+        "sanitize/guest_image#0": "sanitize/fixtures#2",
+        "sanitize/guest_jump#0": "sanitize/fixtures#2",
+        "sanitize/guest_indirect#0": "sanitize/fixtures#2",
+        "sanitize/guest_checked_memory#0": "sanitize/fixtures#2",
+        "sanitize/guest_service_abi#0": "sanitize/fixtures#2",
+        "sanitize/guest_lstrlen#0": "sanitize/fixtures#2",
+        "sanitize/guest_process#0": "sanitize/fixtures#2",
+        "sanitize/guest_process_managed#0": "sanitize/fixtures#2",
+        "release/cli#0": "release/fixtures#2",
+        "release/native_executable#0": "release/fixtures#2",
+        "release/guest_process#0": "release/fixtures#2",
+        "xcode-debug/cli#0": "xcode-debug/fixtures#2",
+        "xcode-release/cli#0": "xcode-release/fixtures#2",
+        "debug/windows#0": "workflow/windows-fixtures#0",
+        "release/windows#0": "workflow/windows-fixtures#0",
+        "release/inputs#0": "workflow/macos-dev#6"
+      },
+      "producers": {
+        "dev/fixtures": 39,
+        "sanitize/fixtures": 39,
+        "release/fixtures": 3,
+        "xcode-debug/fixtures": 1,
+        "xcode-release/fixtures": 1,
+        "workflow/windows-fixtures": 2,
+        "workflow/macos-dev": 1
+      },
+      "stages": {
+        "runners": [
+          "select"
+        ],
+        "dynamic-tls-windows": [
+          "identity",
+          "capture",
+          "upload"
+        ],
+        "dynamic-tls-wine": [
+          "capture"
+        ],
+        "critical-section-windows": [
+          "identity",
+          "capture",
+          "upload"
+        ],
+        "critical-section-wine": [
+          "capture"
+        ],
+        "matherr-windows": [
+          "identity",
+          "observe",
+          "upload"
+        ],
+        "macos-dev": [
+          "capture",
+          "native",
+          "cpu3c_prepare",
+          "cpu3c_inputs_upload",
+          "cpu3c_target",
+          "cpu3c_control",
+          "cpu3c_target_upload",
+          "executables",
+          "executable_upload",
+          "termination",
+          "termination_upload",
+          "abort",
+          "abort_upload",
+          "query",
+          "query_upload",
+          "lifecycle",
+          "differential_inputs",
+          "release",
+          "negative"
+        ],
+        "legacy-windows-capture": [
+          "checkout",
+          "termination_inputs",
+          "termination",
+          "abort_inputs",
+          "abort",
+          "query_inputs",
+          "sdk",
+          "query"
+        ],
+        "wine-query-capture": [
+          "query"
+        ],
+        "macos-sanitize": [
+          "native",
+          "differential_inputs",
+          "debug"
+        ],
+        "macos-presets": [
+          "verify"
+        ],
+        "quality-linux": [
+          "formatting",
+          "ownership",
+          "python",
+          "provision",
+          "lint",
+          "analysis"
+        ],
+        "windows-fixtures": [
+          "verify",
+          "amsg_observer",
+          "fixture_upload"
+        ],
+        "windows-integer-reference": [
+          "cpu3c_inputs",
+          "cpu3c_reference",
+          "cpu3c_reference_upload",
+          "execution_inputs",
+          "execution_retirement",
+          "imul_reference",
+          "imul_reference_upload",
+          "memory_operands_reference",
+          "memory_operands_reference_upload",
+          "workspace_reference",
+          "workspace_reference_upload",
+          "evidence",
+          "verify"
+        ],
+        "windows-executable-reference": [
+          "inputs",
+          "provision",
+          "matherr",
+          "verify"
+        ],
+        "regression-gate": []
+      }
+    },
+    "jump": {
+      "commitment": "18a8ec5244eb85445a3871e35440cb0b72694757a7adbf63494f63b0b318696b",
+      "previous": "0a03b899b94d1ef3e42eabd8978279d9ce0909605e41db9b77c44ed02ea78778",
+      "edges": {
+        "dev/native_abi_contract#0": "dev/fixtures#3",
+        "dev/build_config#0": "dev/fixtures#3",
+        "dev/reference_process_exit#0": "dev/fixtures#3",
+        "dev/provider_pair_shape#0": "dev/fixtures#3",
+        "dev/input_lifetime#0": "dev/fixtures#3",
+        "dev/memory_operand_contract#0": "dev/fixtures#3",
+        "dev/imul_contract#0": "dev/fixtures#3",
+        "dev/recovery_contract#0": "dev/fixtures#3",
+        "dev/lift_contract#0": "dev/fixtures#3",
+        "dev/lift_command#0": "dev/fixtures#3",
+        "dev/target_contract#0": "dev/fixtures#3",
+        "dev/backend_lifetime#0": "dev/fixtures#3",
+        "dev/executable_contract#0": "dev/fixtures#3",
+        "dev/executable_object#0": "dev/fixtures#3",
+        "dev/executable_readiness#0": "dev/fixtures#3",
+        "dev/metadata#0": "dev/fixtures#3",
+        "dev/dependencies#0": "dev/fixtures#3",
+        "dev/malformed#0": "dev/fixtures#3",
+        "dev/cli#0": "dev/fixtures#3",
+        "dev/discovery#0": "dev/fixtures#3",
+        "dev/guest_imports#0": "dev/fixtures#3",
+        "dev/lift_general#0": "dev/fixtures#3",
+        "dev/lift_cyclic_state#0": "dev/fixtures#3",
+        "dev/lift_writable_code#0": "dev/fixtures#3",
+        "dev/provider_pair_boundary#0": "dev/fixtures#3",
+        "dev/codegen#0": "dev/fixtures#3",
+        "dev/native#0": "dev/fixtures#3",
+        "dev/differential#0": "dev/fixtures#3",
+        "dev/native_executable#0": "dev/fixtures#3",
+        "dev/native_console#0": "dev/fixtures#3",
+        "dev/guest_stack#0": "dev/fixtures#3",
+        "dev/guest_image#0": "dev/fixtures#3",
+        "dev/guest_jump#0": "dev/fixtures#3",
+        "dev/guest_indirect#0": "dev/fixtures#3",
+        "dev/guest_checked_memory#0": "dev/fixtures#3",
+        "dev/guest_service_abi#0": "dev/fixtures#3",
+        "dev/guest_lstrlen#0": "dev/fixtures#3",
+        "dev/guest_process#0": "dev/fixtures#3",
+        "dev/guest_process_managed#0": "dev/fixtures#3",
+        "sanitize/native_abi_contract#0": "sanitize/fixtures#3",
+        "sanitize/build_config#0": "sanitize/fixtures#3",
+        "sanitize/reference_process_exit#0": "sanitize/fixtures#3",
+        "sanitize/provider_pair_shape#0": "sanitize/fixtures#3",
+        "sanitize/input_lifetime#0": "sanitize/fixtures#3",
+        "sanitize/memory_operand_contract#0": "sanitize/fixtures#3",
+        "sanitize/imul_contract#0": "sanitize/fixtures#3",
+        "sanitize/recovery_contract#0": "sanitize/fixtures#3",
+        "sanitize/lift_contract#0": "sanitize/fixtures#3",
+        "sanitize/lift_command#0": "sanitize/fixtures#3",
+        "sanitize/target_contract#0": "sanitize/fixtures#3",
+        "sanitize/backend_lifetime#0": "sanitize/fixtures#3",
+        "sanitize/executable_contract#0": "sanitize/fixtures#3",
+        "sanitize/executable_object#0": "sanitize/fixtures#3",
+        "sanitize/executable_readiness#0": "sanitize/fixtures#3",
+        "sanitize/metadata#0": "sanitize/fixtures#3",
+        "sanitize/dependencies#0": "sanitize/fixtures#3",
+        "sanitize/malformed#0": "sanitize/fixtures#3",
+        "sanitize/cli#0": "sanitize/fixtures#3",
+        "sanitize/discovery#0": "sanitize/fixtures#3",
+        "sanitize/guest_imports#0": "sanitize/fixtures#3",
+        "sanitize/lift_general#0": "sanitize/fixtures#3",
+        "sanitize/lift_cyclic_state#0": "sanitize/fixtures#3",
+        "sanitize/lift_writable_code#0": "sanitize/fixtures#3",
+        "sanitize/provider_pair_boundary#0": "sanitize/fixtures#3",
+        "sanitize/codegen#0": "sanitize/fixtures#3",
+        "sanitize/native#0": "sanitize/fixtures#3",
+        "sanitize/differential#0": "sanitize/fixtures#3",
+        "sanitize/native_executable#0": "sanitize/fixtures#3",
+        "sanitize/native_console#0": "sanitize/fixtures#3",
+        "sanitize/guest_stack#0": "sanitize/fixtures#3",
+        "sanitize/guest_image#0": "sanitize/fixtures#3",
+        "sanitize/guest_jump#0": "sanitize/fixtures#3",
+        "sanitize/guest_indirect#0": "sanitize/fixtures#3",
+        "sanitize/guest_checked_memory#0": "sanitize/fixtures#3",
+        "sanitize/guest_service_abi#0": "sanitize/fixtures#3",
+        "sanitize/guest_lstrlen#0": "sanitize/fixtures#3",
+        "sanitize/guest_process#0": "sanitize/fixtures#3",
+        "sanitize/guest_process_managed#0": "sanitize/fixtures#3",
+        "release/cli#0": "release/fixtures#3",
+        "release/native_executable#0": "release/fixtures#3",
+        "release/guest_process#0": "release/fixtures#3",
+        "xcode-debug/cli#0": "xcode-debug/fixtures#3",
+        "xcode-release/cli#0": "xcode-release/fixtures#3",
+        "debug/windows#0": "workflow/windows-fixtures#0",
+        "release/windows#0": "workflow/windows-fixtures#0",
+        "release/inputs#0": "workflow/macos-dev#3"
+      },
+      "producers": {
+        "dev/fixtures": 39,
+        "sanitize/fixtures": 39,
+        "release/fixtures": 3,
+        "xcode-debug/fixtures": 1,
+        "xcode-release/fixtures": 1,
+        "workflow/windows-fixtures": 2,
+        "workflow/macos-dev": 1
+      },
+      "stages": {
+        "runners": [
+          "select"
+        ],
+        "dynamic-tls-windows": [
+          "identity",
+          "capture",
+          "upload"
+        ],
+        "dynamic-tls-wine": [
+          "capture"
+        ],
+        "critical-section-windows": [
+          "identity",
+          "capture",
+          "upload"
+        ],
+        "critical-section-wine": [
+          "capture"
+        ],
+        "matherr-windows": [
+          "identity",
+          "observe",
+          "upload"
+        ],
+        "macos-dev": [
+          "capture",
+          "native",
+          "cpu3c_prepare",
+          "cpu3c_inputs_upload",
+          "cpu3c_target",
+          "cpu3c_control",
+          "cpu3c_target_upload",
+          "executables",
+          "executable_upload",
+          "termination",
+          "termination_upload",
+          "abort",
+          "abort_upload",
+          "query",
+          "query_upload",
+          "lifecycle",
+          "differential_inputs",
+          "release",
+          "negative"
+        ],
+        "legacy-windows-capture": [
+          "checkout",
+          "termination_inputs",
+          "termination",
+          "abort_inputs",
+          "abort",
+          "query_inputs",
+          "sdk",
+          "query"
+        ],
+        "wine-query-capture": [
+          "query"
+        ],
+        "macos-sanitize": [
+          "native",
+          "differential_inputs",
+          "debug"
+        ],
+        "macos-presets": [
+          "verify"
+        ],
+        "quality-linux": [
+          "formatting",
+          "ownership",
+          "python",
+          "provision",
+          "lint",
+          "analysis"
+        ],
+        "windows-fixtures": [
+          "verify",
+          "amsg_observer",
+          "fixture_upload"
+        ],
+        "windows-integer-reference": [
+          "cpu3c_inputs",
+          "cpu3c_reference",
+          "cpu3c_reference_upload",
+          "execution_inputs",
+          "execution_retirement",
+          "imul_reference",
+          "imul_reference_upload",
+          "memory_operands_reference",
+          "memory_operands_reference_upload",
+          "workspace_reference",
+          "workspace_reference_upload",
+          "evidence",
+          "verify"
+        ],
+        "windows-executable-reference": [
+          "inputs",
+          "provision",
+          "matherr",
+          "verify"
+        ],
+        "regression-gate": []
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "C10.fixture-close",
+      "profile": "witness",
+      "occurrence": "dev/native_console#0",
+      "other": "dev/fixtures#2",
+      "rule": "order.dependency"
+    },
+    {
+      "id": "C10.outside-producer",
+      "profile": "parent",
+      "occurrence": "debug/windows#0",
+      "other": "workflow/windows-fixtures#0",
+      "rule": "order.dependency"
+    },
+    {
+      "id": "C10.before-packages",
+      "profile": "parent",
+      "occurrence": "release/inputs#0",
+      "other": "workflow/macos-dev#6",
+      "rule": "order.dependency"
+    }
+  ]
+}
