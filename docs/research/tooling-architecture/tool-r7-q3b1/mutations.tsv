@@ -1,0 +1,11 @@
+control	consumer	selection	action	calls	where	expected
+exit-after-launch	R7	R7-acquire-expiry	insert	exit	after:close	reject
+drop-cutoff-wait	R7	R7-cutoff	delete	wait	last:wait	reject
+wait-after-absence	R7	R7-race	insert	wait	after:absence	reject
+wait-before-absence	R7	R7-race	insert	wait	before:absence	reject
+late-call	both	boundary-failure	insert	exit,members,stop,wait,absence	before:release	reject
+pre-start-call	both	pre-start	insert	exit,members,stop,wait,absence	after:close	reject
+drop-consuming-wait	both	consumed	delete	wait	last:wait	reject
+probe-then-wait	both	absence	insert	wait	after:absence	reject
+extra-wait	both	waited	insert	wait	after:last:wait	reject
+delete-call	both	launched	delete	any	each	reject-unless-adjacent-poll
