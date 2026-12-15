@@ -1,0 +1,131 @@
+{
+  "version": 3,
+  "precedence": "d8b449a34377ff920a16d27739b26f10f7dd979c",
+  "profiles": {
+    "witness": {
+      "commitment": "9013012f8d31bb7d71b6ff0f9c2d8b794ead94337dcd6d0b5ccb6d1910479d1c",
+      "occurrences": 729,
+      "files": 279,
+      "bytes": 273588,
+      "lanes": 16
+    },
+    "parent": {
+      "commitment": "50a637b5b3ff1b02bca91db7eeed6db25d6ec62fbc08c64aa12328fdcb01d601",
+      "occurrences": 38727,
+      "files": 14714,
+      "bytes": 18852822,
+      "lanes": 251,
+      "primary": "cd86903b88bb6c712c9b8c3d7a1c1b8b8cd7f169d24cce6d3da5a4fccd607104",
+      "captures": {
+        "ordinary": {
+          "commands": 68,
+          "files": 50,
+          "receipt": "ad41dce52b86bae20f04ad2a568f33375cd9ae9a266fac30aeb88e10e370a877",
+          "observations": {
+            "unicorn": 464,
+            "forge-baseline": 464,
+            "forge-o2": 464
+          }
+        },
+        "control": {
+          "commands": 66,
+          "files": 48,
+          "receipt": "5fd8ead04d50b8eb61a722e928400530472e3ca5b85926f32aace9938cd288dc",
+          "observations": {
+            "unicorn": 464,
+            "forge-baseline": 400,
+            "forge-o2": 464
+          }
+        },
+        "windows": {
+          "commands": 7,
+          "files": 0,
+          "receipt": "04557dd72d2958c03a62270b6b3b4a2d7152eb67cfc0fd824c30a7020fa4e051",
+          "observations": {
+            "native-windows-x64": 464
+          }
+        }
+      },
+      "edges": {
+        "workflow/macos-dev#1": "pilot/control#101",
+        "workflow/windows-integer-reference#1": "pilot/windows#15"
+      },
+      "inputs": "679e8251aa98f4261cbdd5531af59ff4702b3e9d7edd4df4388f689418664c21",
+      "preparation": 5
+    },
+    "jump": {
+      "commitment": "5667ad6634dbf918d315214242ced8177f56efc2a39157c0837857c7539e3a21",
+      "occurrences": 38687,
+      "files": 14809,
+      "bytes": 18896536,
+      "lanes": 249,
+      "primary": "18a8ec5244eb85445a3871e35440cb0b72694757a7adbf63494f63b0b318696b",
+      "captures": {
+        "ordinary": {
+          "commands": 68,
+          "files": 50,
+          "receipt": "f33c6048c74f18356a52cebe20d73a9807ba552f48ae199ff78b14f6eb7cadbd",
+          "observations": {
+            "unicorn": 464,
+            "forge-baseline": 464,
+            "forge-o2": 464
+          }
+        },
+        "control": {
+          "commands": 66,
+          "files": 48,
+          "receipt": "fd1cdea64f0f96bc5f95c75aada96e110582301ec7e91bf77926b7be07cee573",
+          "observations": {
+            "unicorn": 464,
+            "forge-baseline": 400,
+            "forge-o2": 464
+          }
+        },
+        "windows": {
+          "commands": 7,
+          "files": 0,
+          "receipt": "d6ca10720e2c43bb2f017034a60aa42cae0bcbb67febfa0b1876c4748878a19a",
+          "observations": {
+            "native-windows-x64": 464
+          }
+        }
+      },
+      "edges": {
+        "workflow/macos-dev#1": "pilot/control#101",
+        "workflow/windows-integer-reference#1": "pilot/windows#15"
+      },
+      "inputs": "313a4b6d5d05488d4e1eae8b3838a4814ced382dcf96c8c44075413d71b277ff",
+      "preparation": 5
+    }
+  },
+  "controls": [
+    {
+      "id": "C08.pilot-primary",
+      "occurrence": "pilot/control#37",
+      "rule": "terminal.status",
+      "profile": "parent"
+    },
+    {
+      "id": "C10.pilot-launch",
+      "occurrence": "pilot/control#39",
+      "other": "pilot/ordinary#39",
+      "rule": "execution.unplanned",
+      "profile": "parent"
+    },
+    {
+      "id": "C11.pilot-provenance",
+      "occurrence": "pilot/windows#3",
+      "other": "pilot/inputs#7",
+      "rule": "request.inputs",
+      "profile": "parent"
+    },
+    {
+      "id": "C12.pilot-credit",
+      "occurrence": "workflow/regression-gate#238",
+      "rule": "file.content",
+      "profile": "parent"
+    }
+  ],
+  "sources": "8cd4fb5844efd054f039ec3689bd7a5cbea904d1bb83f9551b3002d863d2be7c",
+  "inputs": "2be0d63b6ee0ab7420a87f3693cb71738e18497ab419cc327be6026b23f52255"
+}
