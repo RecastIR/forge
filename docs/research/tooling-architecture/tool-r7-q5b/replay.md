@@ -1,12 +1,14 @@
 # Reproduce the offline result
 
-Use the [frozen objects](sources.json), [cost contract](contract.md) and
-[case catalogue](cases.json) with the [Q5b.1 amendment](amendment.md). The measured code is
-`822a1aed6df9eec5ce9de18fd34771eb8f856186`, tree
-`08e58bd03a159051e338cff463f60f96f5932fe3`. A checkout of the evidence
+Use the [frozen objects](sources.json), [cost contract](contract.md),
+[case catalogue](cases.json), [Q5b.1 amendment](amendment.md) and
+[Q5b.2 ownership supplement](ownership.md). The measured code is
+`80438d6af73bd9500a24e55a97dd9ab49f727655`, tree
+`17b3d9fc4431a60f260b4590da7e22a8b669a1fa`. A checkout of the evidence
 commit also works. Its reader resolves the last change to the Python or Go
 files here. It checks the five originals against `0304643`, the two amendment
-files against `8dd8858` and the reviewed evidence against `67992e1`. Keep the two
+files against `8dd8858`, the two ownership files against `ada7545` and
+the reviewed publications against `67992e1` and `9fb1bb2`. Keep the two
 checkouts clean. Use Git objects already present. Stop the affected
 comparison on missing data, changed hashes or unexplained drift.
 
@@ -35,6 +37,12 @@ roots. No interpreter, cache, measured duration or test result here
 authorizes a workload.
 
 ## Required Q5a inputs
+
+For Q5b.2 the verified immutable V, T, N, W, J and D roots from Q5b.1
+were available. Their [upstream receipts](evidence/upstream.json) are
+unchanged. Recheck the retained inputs through the existing bindings
+on each invocation that consumes them. To reproduce the upstream roots
+from the original deliveries follow the procedure below.
 
 Start in the Q5b repository root. Set `Q5A` to the absolute path of a
 separate, clean, read-only checkout at
@@ -124,9 +132,12 @@ q5b_check published
   history, both witnesses, parent bindings and the planning controls.
   Each L2 run adds both complete planning graphs at both service levels
   with and without serialization. [Reviewed comparisons](baseline.py) check
-  the original manifest and dispatch directly at the immutable revision,
-  the first 113 input lines, all 37 decisions, both graphs, the planning
-  ledger, both witness summaries, planning controls and historical outputs.
+  both reviewed manifests and dispatch streams directly at their immutable
+  revisions. Require the original 37 decisions, all 144 Q5b.1 input lines,
+  both graphs, the planning ledger, both witness summaries, planning
+  controls and history. Check 46 named cases and 34 actual enqueues
+  with zero unclassified. After accepting the intact waiter the reader
+  must reject the privately repriced copy at `queue-ownership dev/guest_image#1473`.
 * The producer writes `generated`. Its entire inventory is hashed, then
   renamed to `relocated/bundle`. A fresh [reader](audit.py) requires the
   original path absent before and after readback. `R` reopens `B` from

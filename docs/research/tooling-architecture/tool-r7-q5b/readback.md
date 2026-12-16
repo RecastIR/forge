@@ -95,6 +95,37 @@ trace and commitments.
   cutoff and still incurs target review. Stale seals and additional
   semantic mutations are [separate controls](controls.py).
 
+### Q5b.2 queue ownership
+
+Each dispatch data object adds `participants`, one entry per actual
+`enqueue` in queue order. Each entry contains the timestamp, request,
+role and owning driver. A `driver` entry identifies its launcher.
+A `queue-only-probe` entry has a null owner. An empty list means no
+enqueue. A duplicate attempt, shared stop and held continuation are
+distinct transitions. The started driver set also includes those that
+never enqueue, such as the stack companion.
+
+The [supplement](ownership.json) binds the two exceptions to canonical
+stimuli and exact occurrences. The [producer](lifecycle_test.go) checks
+probe placement, transitions, cost and absence of service before sealing.
+The [reader](admission.py) reconstructs the roles independently, checks
+the submitted queue and validates all cleanup obligations even when
+settlement is held. The original false successes in `grant-bypass` and
+`ignore-child` deliberately suppress the injection. Their honest twins
+retain it. Both false copies still fail the original semantic checks.
+
+See `dispatch.ownership.cases` and `dispatch.ownership.census` in the [verdict](evidence/verdict.json)
+for the 46 named scenarios. The new `challenge` gives both seals, the
+source, recomputed costs and summary, changed fields and precise rejection
+for the private copy of `q5b1/waiting`. It adds no dispatch stimulus.
+
+All 144 data hashes and record seals change. [Baseline replay](baseline.py)
+removes only the new field and recomputes both hashes to recover every
+reviewed line byte for byte. The 37 dispatch ledger entries carry new
+hashes. The stimulus stream, planning entries, graph files and history
+remain identical. The comparison, verdict, source identity and run records
+bind the new implementation and measurements.
+
 ### Q5b.1 receipt changes
 
 [Baseline replay](baseline.py) uses the pinned Git objects and checks the

@@ -1,13 +1,46 @@
 # Independent review handoff
 
-Review the [freeze](contract.md), [source map](sources.json) and
-[separate amendment](amendment.md) first. Review the two calculations against that freeze, then the
+Review the [freeze](contract.md), [source map](sources.json),
+[Q5b.1 amendment](amendment.md) and [Q5b.2 supplement](ownership.md) first.
+Review the two calculations against those inputs, then the
 [observations](evidence/verdict.json) against the [controls](cases.json).
 The requested decision is whether this exact offline combination
 demonstrates cumulative accounting and appropriate refusal. No platform,
 resource policy, launch or merge decision is requested.
 
-## Q5b.1 results for re-review
+## Q5b.2 queue participants for independent re-review
+
+[Direct comparison](baseline.py) against the reviewed Q5b.1 dispatch
+recovers all 144 prior records exactly after reversing the new field
+and its hashes. The [ownership census](evidence/verdict.json) counts 46
+distinct named cases once, excluding twins and challenges. Fifteen have
+no enqueue. Of 34 enqueues, 31 belong to the console driver, one to the
+image driver and two are queue-only probes. **Zero are unexplained.**
+
+| Case and image request | Reviewed enqueue → cancel in ns | Before | After and preserved result |
+| --- | --- | --- | --- |
+| cheaper-bypass #260 | 236999000000 → 236999000000 | No explicit role or image retirement | FIFO probe refused with zero launches. Console and stack cleanup confirmed at 237099000000 ns |
+| child-open #260 | 238099000000 → 238639000000 | No explicit role or image retirement | Probe cancelled after 540 ms. #1581 settlement and console cleanup stay open. Aggregate held |
+| q5b1/waiting #1473 | 266000000000 → 266999000000 | Started image driver and observed cleanup | Driver-owned waiter. Image cleanup ends at 267099000000 ns and console at 267199000000 ns |
+
+All three remain failed, incomplete and without clearance. In the full
+parent plan #260 is an acquired rejected-lift. The [two injection sites](dispatch_test.go)
+borrow that occurrence and its 10 s window for comparison. Neither
+acquires an image permit, launches an image driver or charges an image
+worker. The [frozen stimulus and occurrence](ownership.json) establish
+the exception. A cancelled request alone cannot establish it.
+
+The [independent reader](admission.py) accepted the intact waiting receipt
+and checked a private copy with #1473 labeled as a probe and its cleanup
+and charge removed. The repriced copy still claimed confirmed settlement
+at 267199000000 ns and 300 ms elapsed retirement. Worker demand for
+retirement fell from 400 to 300 ms. Both repaired hashes verified before
+the reader rejected the copy with `queue-ownership dev/guest_image#1473`.
+See `dispatch.ownership.challenge` for both seals and the altered totals.
+The 13 original adverse controls, 11 Q5b.1 controls and 14 planning
+controls retain their expected results.
+
+## Q5b.1 preserved results
 
 The [reconstruction](admission.py) derives deadlines from launcher and
 command inputs and independently prices concurrent intervals by an
@@ -236,11 +269,18 @@ The Q4a verdict-line SHA-256 is
 
 | Verification | Wall s | Combined RSS bytes | Incremental scratch bytes |
 | --- | ---: | ---: | ---: |
-| Q5a.2 replay | 68.3248 | 436,125,696 | 202,110,048 |
-| Q5b.1 L1 | 37.3954 | 319,078,400 | 128,350,656 |
-| Q5b.1 L2 A | 46.5942 | 367,411,200 | 128,391,968 |
-| Q5b.1 L2 B | 46.5005 | 367,362,048 | 128,387,776 |
-| Fresh read R | 30.5694 | 360,808,448 | 3,630,400 |
+| Retained Q5a.2 replay | 68.3248 | 436,125,696 | 202,110,048 |
+| Q5b.2 L1 | 43.1931 | 316,882,944 | 128,106,208 |
+| Q5b.2 L2 A | 49.4156 | 363,560,960 | 128,329,920 |
+| Q5b.2 L2 B | 51.1204 | 363,249,664 | 128,267,776 |
+| Fresh read R | 31.5004 | 365,084,672 | 3,642,688 |
+| Comparison C | 0.7379 | 95,256,576 | 8,512 |
+| Packaging P | 5.3243 | 202,883,072 | 2,728,864 |
+
+Q5b.2 reused the verified Q5a.2 deliveries, replay, comparison and two
+negative checks. All fresh checks above passed on their first attempt.
+The monitor receipts in this package cover L1 through C. Packaging
+metrics are from the separate private invocation.
 
 Each invocation used one development slot and no heavy allocation. These
 are sampled or high-water verifier measurements with the limitations in
@@ -257,8 +297,9 @@ sampled RSS bytes and 128,144,064 scratch bytes were retained with the
 private logs. No Go tests or Q5b.1 readback ran after that failure. The renamed
 constant passed a fresh L1 at 94621d7. Further self-review added direct
 re-entry probes, required every started owner before adverse injection,
-and checked the original stimulus prefix at 822a1ae. The table above
-covers the final cohort.
+and checked the original stimulus prefix at 822a1ae. Those earlier
+measurements remain in the
+[Q5b.1 receipts](https://github.com/RecastIR/forge/blob/9fb1bb23c959d00b1151b5df825681305fefed77/docs/research/tooling-architecture/tool-r7-q5b/evidence/resources.json).
 
 Earlier Q5b development failures were retained privately. Nested sandbox setup first
 failed before the network-denied profile could start. Early checks
@@ -291,4 +332,4 @@ D-F withheld. Retain all nine coverage and four evidence failures, A1.2,
 all nine BUILD obligations, failed Release and open application F2.
 Keep #129 and #133 frozen. #137, #139 and #140 stay independent.
 Darwin reservation, containment, launch authority and polling cost remain
-open. R1 remains open. Stop at independent Q5b.1 re-review.
+open. R1 remains open. Stop at independent Q5b.2 re-review.
