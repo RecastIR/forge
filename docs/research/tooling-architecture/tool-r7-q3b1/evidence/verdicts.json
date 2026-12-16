@@ -1,0 +1,3385 @@
+{
+  "BUILD": "5d78a62994fc068b5f045b6142d853c2ef0b7f5e699663031fbe67217b903557",
+  "R7": "9137e7927685377e0793dd2c68a3eaf38572b5e00f8f5c789ff95ab7e5ce729b",
+  "controls": {
+    "BUILD": {
+      "BUILD-F1": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": false
+      },
+      "BUILD-timeout": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": true
+      },
+      "C05-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-final-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-member": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "C05-persistent": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-stop-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-changed": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-gone": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-poll": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-authority": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-lost": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "C07-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-release": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-reuse": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-timeout": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "after": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "before": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": true
+      },
+      "ignored": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "interrupted": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "launch": {
+        "eligible": false,
+        "primary": "launch_failure",
+        "retired": false
+      },
+      "nonzero": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "normal": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "observe": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "pending-wait": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "pre-cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": false
+      },
+      "race": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "signal": {
+        "eligible": false,
+        "primary": "signaled",
+        "retired": true
+      }
+    },
+    "R7": {
+      "C05-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-final-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-member": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "C05-persistent": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C05-stop-denied": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-changed": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-gone": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-poll": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C06-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-authority": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-lost": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "C07-reap": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-release": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-reuse": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "C07-timeout": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": false
+      },
+      "R7-acquire": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": true
+      },
+      "R7-acquire-expiry": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": false
+      },
+      "R7-cutoff": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": true
+      },
+      "R7-delayed": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": true
+      },
+      "R7-early-cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": true
+      },
+      "R7-exhausted": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": false
+      },
+      "R7-no-room": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "R7-race": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "R7-stalled": {
+        "eligible": false,
+        "primary": "timeout",
+        "retired": false
+      },
+      "after": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "before": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": true
+      },
+      "ignored": {
+        "eligible": false,
+        "primary": "owner_failure",
+        "retired": false
+      },
+      "interrupted": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "launch": {
+        "eligible": false,
+        "primary": "launch_failure",
+        "retired": false
+      },
+      "nonzero": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "normal": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "observe": {
+        "eligible": false,
+        "primary": "observation_failure",
+        "retired": false
+      },
+      "pending-wait": {
+        "eligible": true,
+        "primary": "exited",
+        "retired": true
+      },
+      "pre-cancel": {
+        "eligible": false,
+        "primary": "cancelled",
+        "retired": false
+      },
+      "race": {
+        "eligible": false,
+        "primary": "exited",
+        "retired": true
+      },
+      "signal": {
+        "eligible": false,
+        "primary": "signaled",
+        "retired": true
+      }
+    }
+  },
+  "family": {
+    "committed absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": false,
+      "witnessed": true
+    },
+    "committed changed": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "committed error": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "committed present": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "denied": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    },
+    "discarded absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": true
+    },
+    "discarded changed": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "discarded error": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "discarded present": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "final": {
+      "grant": false,
+      "outstanding": [],
+      "retain_scratch": false
+    },
+    "identity_failure absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "identity_failure changed": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "identity_failure error": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "identity_failure present": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "memory_failure absent": {
+      "grant": false,
+      "reported": true,
+      "retain_scratch": true,
+      "witnessed": true
+    },
+    "memory_failure changed": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "memory_failure error": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "memory_failure present": {
+      "grant": false,
+      "reported": false,
+      "retain_scratch": true,
+      "witnessed": false
+    },
+    "missing": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    },
+    "present": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    },
+    "replaced": {
+      "grant": false,
+      "outstanding": [
+        43
+      ],
+      "retain_scratch": true
+    }
+  },
+  "lifecycle": {
+    "applied": {
+      "delete-call": 625,
+      "drop-consuming-wait": 47,
+      "drop-cutoff-wait": 1,
+      "exit-after-launch": 1,
+      "extra-wait": 51,
+      "late-call": 15,
+      "pre-start-call": 5,
+      "probe-then-wait": 47,
+      "wait-after-absence": 1,
+      "wait-before-absence": 1
+    },
+    "indistinguishable": [
+      "BUILD/interrupted/delete-call/3:exit",
+      "BUILD/interrupted/delete-call/4:exit",
+      "R7/interrupted/delete-call/3:exit",
+      "R7/interrupted/delete-call/4:exit",
+      "R7/R7-cutoff/delete-call/3:exit",
+      "R7/R7-cutoff/delete-call/4:exit",
+      "R7/R7-cutoff/delete-call/5:exit",
+      "R7/R7-early-cancel/delete-call/3:exit",
+      "R7/R7-early-cancel/delete-call/4:exit",
+      "R7/R7-delayed/delete-call/3:exit",
+      "R7/R7-delayed/delete-call/4:exit",
+      "R7/R7-race/delete-call/3:exit",
+      "R7/R7-race/delete-call/4:exit",
+      "R7/R7-race/delete-call/5:exit",
+      "R7/R7-exhausted/delete-call/10:members",
+      "R7/R7-exhausted/delete-call/11:members",
+      "R7/R7-exhausted/delete-call/12:members",
+      "R7/R7-exhausted/delete-call/13:members",
+      "R7/R7-stalled/delete-call/3:exit",
+      "R7/R7-stalled/delete-call/4:exit",
+      "R7/R7-stalled/delete-call/5:exit"
+    ],
+    "rejected": {
+      "BUILD/BUILD-F1/delete-call/0:open": "acquisition",
+      "BUILD/BUILD-F1/delete-call/10:release": "handle",
+      "BUILD/BUILD-F1/delete-call/1:start": "acquisition",
+      "BUILD/BUILD-F1/delete-call/2:close": "acquisition",
+      "BUILD/BUILD-F1/delete-call/3:exit": "call accounting",
+      "BUILD/BUILD-F1/delete-call/4:members": "call accounting",
+      "BUILD/BUILD-F1/delete-call/5:exit": "call accounting",
+      "BUILD/BUILD-F1/delete-call/6:members": "call accounting",
+      "BUILD/BUILD-F1/delete-call/7:exit": "call accounting",
+      "BUILD/BUILD-F1/delete-call/8:wait": "waits",
+      "BUILD/BUILD-F1/delete-call/9:absence": "platform",
+      "BUILD/BUILD-F1/drop-consuming-wait": "waits",
+      "BUILD/BUILD-F1/extra-wait/wait": "waits",
+      "BUILD/BUILD-F1/probe-then-wait/wait": "call order",
+      "BUILD/BUILD-timeout/delete-call/0:open": "acquisition",
+      "BUILD/BUILD-timeout/delete-call/10:absence": "platform",
+      "BUILD/BUILD-timeout/delete-call/11:release": "handle",
+      "BUILD/BUILD-timeout/delete-call/1:start": "acquisition",
+      "BUILD/BUILD-timeout/delete-call/2:close": "acquisition",
+      "BUILD/BUILD-timeout/delete-call/3:exit": "call accounting",
+      "BUILD/BUILD-timeout/delete-call/4:members": "call accounting",
+      "BUILD/BUILD-timeout/delete-call/5:exit": "call accounting",
+      "BUILD/BUILD-timeout/delete-call/6:stop": "platform",
+      "BUILD/BUILD-timeout/delete-call/7:exit": "call accounting",
+      "BUILD/BUILD-timeout/delete-call/8:members": "call accounting",
+      "BUILD/BUILD-timeout/delete-call/9:wait": "waits",
+      "BUILD/BUILD-timeout/drop-consuming-wait": "waits",
+      "BUILD/BUILD-timeout/extra-wait/wait": "waits",
+      "BUILD/BUILD-timeout/probe-then-wait/wait": "call order",
+      "BUILD/C05-denied/delete-call/0:open": "acquisition",
+      "BUILD/C05-denied/delete-call/1:start": "acquisition",
+      "BUILD/C05-denied/delete-call/2:close": "acquisition",
+      "BUILD/C05-denied/delete-call/3:exit": "call accounting",
+      "BUILD/C05-denied/delete-call/4:members": "call accounting",
+      "BUILD/C05-denied/delete-call/5:exit": "call accounting",
+      "BUILD/C05-denied/delete-call/6:members": "call accounting",
+      "BUILD/C05-denied/delete-call/7:wait": "waits",
+      "BUILD/C05-denied/delete-call/8:absence": "platform",
+      "BUILD/C05-denied/delete-call/9:release": "handle",
+      "BUILD/C05-denied/drop-consuming-wait": "waits",
+      "BUILD/C05-denied/extra-wait/wait": "waits",
+      "BUILD/C05-denied/probe-then-wait/wait": "call order",
+      "BUILD/C05-final-denied/delete-call/0:open": "acquisition",
+      "BUILD/C05-final-denied/delete-call/1:start": "acquisition",
+      "BUILD/C05-final-denied/delete-call/2:close": "acquisition",
+      "BUILD/C05-final-denied/delete-call/3:exit": "call accounting",
+      "BUILD/C05-final-denied/delete-call/4:members": "call accounting",
+      "BUILD/C05-final-denied/delete-call/5:exit": "call accounting",
+      "BUILD/C05-final-denied/delete-call/6:members": "call accounting",
+      "BUILD/C05-final-denied/delete-call/7:wait": "waits",
+      "BUILD/C05-final-denied/delete-call/8:absence": "platform",
+      "BUILD/C05-final-denied/delete-call/9:release": "handle",
+      "BUILD/C05-final-denied/drop-consuming-wait": "waits",
+      "BUILD/C05-final-denied/extra-wait/wait": "waits",
+      "BUILD/C05-final-denied/probe-then-wait/wait": "call order",
+      "BUILD/C05-member/delete-call/0:open": "acquisition",
+      "BUILD/C05-member/delete-call/10:wait": "waits",
+      "BUILD/C05-member/delete-call/11:absence": "platform",
+      "BUILD/C05-member/delete-call/12:release": "handle",
+      "BUILD/C05-member/delete-call/1:start": "acquisition",
+      "BUILD/C05-member/delete-call/2:close": "acquisition",
+      "BUILD/C05-member/delete-call/3:exit": "call accounting",
+      "BUILD/C05-member/delete-call/4:members": "call accounting",
+      "BUILD/C05-member/delete-call/5:exit": "call accounting",
+      "BUILD/C05-member/delete-call/6:members": "call accounting",
+      "BUILD/C05-member/delete-call/7:stop": "platform",
+      "BUILD/C05-member/delete-call/8:exit": "call accounting",
+      "BUILD/C05-member/delete-call/9:members": "call accounting",
+      "BUILD/C05-member/drop-consuming-wait": "waits",
+      "BUILD/C05-member/extra-wait/wait": "waits",
+      "BUILD/C05-member/probe-then-wait/wait": "call order",
+      "BUILD/C05-persistent/delete-call/0:open": "acquisition",
+      "BUILD/C05-persistent/delete-call/10:exit": "call accounting",
+      "BUILD/C05-persistent/delete-call/11:members": "call accounting",
+      "BUILD/C05-persistent/delete-call/12:exit": "call accounting",
+      "BUILD/C05-persistent/delete-call/13:members": "call accounting",
+      "BUILD/C05-persistent/delete-call/14:wait": "waits",
+      "BUILD/C05-persistent/delete-call/15:absence": "platform",
+      "BUILD/C05-persistent/delete-call/16:release": "handle",
+      "BUILD/C05-persistent/delete-call/1:start": "acquisition",
+      "BUILD/C05-persistent/delete-call/2:close": "acquisition",
+      "BUILD/C05-persistent/delete-call/3:exit": "call accounting",
+      "BUILD/C05-persistent/delete-call/4:members": "call accounting",
+      "BUILD/C05-persistent/delete-call/5:exit": "call accounting",
+      "BUILD/C05-persistent/delete-call/6:members": "call accounting",
+      "BUILD/C05-persistent/delete-call/7:stop": "platform",
+      "BUILD/C05-persistent/delete-call/8:exit": "call accounting",
+      "BUILD/C05-persistent/delete-call/9:members": "call accounting",
+      "BUILD/C05-persistent/drop-consuming-wait": "waits",
+      "BUILD/C05-persistent/extra-wait/wait": "waits",
+      "BUILD/C05-persistent/probe-then-wait/wait": "call order",
+      "BUILD/C05-stop-denied/delete-call/0:open": "acquisition",
+      "BUILD/C05-stop-denied/delete-call/10:wait": "waits",
+      "BUILD/C05-stop-denied/delete-call/11:absence": "platform",
+      "BUILD/C05-stop-denied/delete-call/12:release": "handle",
+      "BUILD/C05-stop-denied/delete-call/1:start": "acquisition",
+      "BUILD/C05-stop-denied/delete-call/2:close": "acquisition",
+      "BUILD/C05-stop-denied/delete-call/3:exit": "call accounting",
+      "BUILD/C05-stop-denied/delete-call/4:members": "call accounting",
+      "BUILD/C05-stop-denied/delete-call/5:exit": "call accounting",
+      "BUILD/C05-stop-denied/delete-call/6:members": "call accounting",
+      "BUILD/C05-stop-denied/delete-call/7:stop": "platform",
+      "BUILD/C05-stop-denied/delete-call/8:exit": "call accounting",
+      "BUILD/C05-stop-denied/delete-call/9:members": "call accounting",
+      "BUILD/C05-stop-denied/drop-consuming-wait": "waits",
+      "BUILD/C05-stop-denied/extra-wait/wait": "waits",
+      "BUILD/C05-stop-denied/probe-then-wait/wait": "call order",
+      "BUILD/C06-changed/delete-call/0:open": "acquisition",
+      "BUILD/C06-changed/delete-call/1:start": "acquisition",
+      "BUILD/C06-changed/delete-call/2:close": "acquisition",
+      "BUILD/C06-changed/delete-call/3:exit": "call accounting",
+      "BUILD/C06-changed/delete-call/4:members": "call accounting",
+      "BUILD/C06-changed/delete-call/5:exit": "call accounting",
+      "BUILD/C06-changed/delete-call/6:wait": "waits",
+      "BUILD/C06-changed/delete-call/7:absence": "platform",
+      "BUILD/C06-changed/delete-call/8:release": "handle",
+      "BUILD/C06-changed/drop-consuming-wait": "waits",
+      "BUILD/C06-changed/extra-wait/wait": "waits",
+      "BUILD/C06-changed/probe-then-wait/wait": "call order",
+      "BUILD/C06-gone/delete-call/0:open": "acquisition",
+      "BUILD/C06-gone/delete-call/1:start": "acquisition",
+      "BUILD/C06-gone/delete-call/2:close": "acquisition",
+      "BUILD/C06-gone/delete-call/3:exit": "call accounting",
+      "BUILD/C06-gone/delete-call/4:members": "call accounting",
+      "BUILD/C06-gone/delete-call/5:exit": "call accounting",
+      "BUILD/C06-gone/delete-call/6:wait": "waits",
+      "BUILD/C06-gone/delete-call/7:absence": "platform",
+      "BUILD/C06-gone/delete-call/8:release": "handle",
+      "BUILD/C06-gone/drop-consuming-wait": "waits",
+      "BUILD/C06-gone/extra-wait/wait": "waits",
+      "BUILD/C06-gone/probe-then-wait/wait": "call order",
+      "BUILD/C06-poll/delete-call/0:open": "acquisition",
+      "BUILD/C06-poll/delete-call/10:exit": "call accounting",
+      "BUILD/C06-poll/delete-call/11:wait": "waits",
+      "BUILD/C06-poll/delete-call/12:absence": "platform",
+      "BUILD/C06-poll/delete-call/13:release": "handle",
+      "BUILD/C06-poll/delete-call/1:start": "acquisition",
+      "BUILD/C06-poll/delete-call/2:close": "acquisition",
+      "BUILD/C06-poll/delete-call/3:exit": "call accounting",
+      "BUILD/C06-poll/delete-call/4:members": "call accounting",
+      "BUILD/C06-poll/delete-call/5:exit": "call accounting",
+      "BUILD/C06-poll/delete-call/6:members": "call accounting",
+      "BUILD/C06-poll/delete-call/7:stop": "platform",
+      "BUILD/C06-poll/delete-call/8:exit": "call accounting",
+      "BUILD/C06-poll/delete-call/9:members": "call accounting",
+      "BUILD/C06-poll/drop-consuming-wait": "waits",
+      "BUILD/C06-poll/extra-wait/wait": "waits",
+      "BUILD/C06-poll/probe-then-wait/wait": "call order",
+      "BUILD/C06-reap/delete-call/0:open": "acquisition",
+      "BUILD/C06-reap/delete-call/1:start": "acquisition",
+      "BUILD/C06-reap/delete-call/2:close": "acquisition",
+      "BUILD/C06-reap/delete-call/3:exit": "call accounting",
+      "BUILD/C06-reap/delete-call/4:members": "call accounting",
+      "BUILD/C06-reap/delete-call/5:exit": "call accounting",
+      "BUILD/C06-reap/delete-call/6:members": "call accounting",
+      "BUILD/C06-reap/delete-call/7:wait": "waits",
+      "BUILD/C06-reap/delete-call/8:absence": "platform",
+      "BUILD/C06-reap/delete-call/9:release": "handle",
+      "BUILD/C06-reap/drop-consuming-wait": "waits",
+      "BUILD/C06-reap/extra-wait/wait": "waits",
+      "BUILD/C06-reap/probe-then-wait/wait": "call order",
+      "BUILD/C07-authority/delete-call/0:open": "acquisition",
+      "BUILD/C07-authority/delete-call/1:start": "acquisition",
+      "BUILD/C07-authority/delete-call/2:close": "acquisition",
+      "BUILD/C07-authority/delete-call/3:exit": "call accounting",
+      "BUILD/C07-authority/delete-call/4:members": "call accounting",
+      "BUILD/C07-authority/delete-call/5:exit": "call accounting",
+      "BUILD/C07-authority/delete-call/6:release": "handle",
+      "BUILD/C07-lost/delete-call/0:open": "acquisition",
+      "BUILD/C07-lost/delete-call/1:start": "acquisition",
+      "BUILD/C07-lost/delete-call/2:close": "acquisition",
+      "BUILD/C07-lost/delete-call/3:exit": "call accounting",
+      "BUILD/C07-lost/delete-call/4:release": "handle",
+      "BUILD/C07-reap/delete-call/0:open": "acquisition",
+      "BUILD/C07-reap/delete-call/1:start": "acquisition",
+      "BUILD/C07-reap/delete-call/2:close": "acquisition",
+      "BUILD/C07-reap/delete-call/3:exit": "call accounting",
+      "BUILD/C07-reap/delete-call/4:members": "call accounting",
+      "BUILD/C07-reap/delete-call/5:exit": "call accounting",
+      "BUILD/C07-reap/delete-call/6:members": "call accounting",
+      "BUILD/C07-reap/delete-call/7:wait": "waits",
+      "BUILD/C07-reap/delete-call/8:release": "handle",
+      "BUILD/C07-reap/extra-wait/wait": "waits",
+      "BUILD/C07-release/delete-call/0:open": "acquisition",
+      "BUILD/C07-release/delete-call/1:start": "acquisition",
+      "BUILD/C07-release/delete-call/2:close": "acquisition",
+      "BUILD/C07-release/delete-call/3:exit": "call accounting",
+      "BUILD/C07-release/delete-call/4:members": "call accounting",
+      "BUILD/C07-release/delete-call/5:exit": "call accounting",
+      "BUILD/C07-release/delete-call/6:members": "call accounting",
+      "BUILD/C07-release/delete-call/7:wait": "waits",
+      "BUILD/C07-release/delete-call/8:absence": "platform",
+      "BUILD/C07-release/delete-call/9:release": "handle",
+      "BUILD/C07-release/drop-consuming-wait": "waits",
+      "BUILD/C07-release/extra-wait/wait": "waits",
+      "BUILD/C07-release/probe-then-wait/wait": "call order",
+      "BUILD/C07-reuse/delete-call/0:open": "acquisition",
+      "BUILD/C07-reuse/delete-call/1:start": "acquisition",
+      "BUILD/C07-reuse/delete-call/2:close": "acquisition",
+      "BUILD/C07-reuse/delete-call/3:exit": "call accounting",
+      "BUILD/C07-reuse/delete-call/4:members": "call accounting",
+      "BUILD/C07-reuse/delete-call/5:exit": "call accounting",
+      "BUILD/C07-reuse/delete-call/6:members": "call accounting",
+      "BUILD/C07-reuse/delete-call/7:wait": "waits",
+      "BUILD/C07-reuse/delete-call/8:absence": "platform",
+      "BUILD/C07-reuse/delete-call/9:release": "handle",
+      "BUILD/C07-reuse/drop-consuming-wait": "waits",
+      "BUILD/C07-reuse/extra-wait/wait": "waits",
+      "BUILD/C07-reuse/probe-then-wait/wait": "call order",
+      "BUILD/C07-timeout/delete-call/0:open": "acquisition",
+      "BUILD/C07-timeout/delete-call/10:wait": "waits",
+      "BUILD/C07-timeout/delete-call/11:release": "handle",
+      "BUILD/C07-timeout/delete-call/1:start": "acquisition",
+      "BUILD/C07-timeout/delete-call/2:close": "acquisition",
+      "BUILD/C07-timeout/delete-call/3:exit": "call accounting",
+      "BUILD/C07-timeout/delete-call/4:members": "call accounting",
+      "BUILD/C07-timeout/delete-call/5:exit": "call accounting",
+      "BUILD/C07-timeout/delete-call/6:members": "call accounting",
+      "BUILD/C07-timeout/delete-call/7:wait": "waits",
+      "BUILD/C07-timeout/delete-call/8:wait": "waits",
+      "BUILD/C07-timeout/delete-call/9:wait": "waits",
+      "BUILD/C07-timeout/extra-wait/wait": "waits",
+      "BUILD/after/delete-call/0:open": "acquisition",
+      "BUILD/after/delete-call/10:release": "handle",
+      "BUILD/after/delete-call/1:start": "acquisition",
+      "BUILD/after/delete-call/2:close": "acquisition",
+      "BUILD/after/delete-call/3:members": "call accounting",
+      "BUILD/after/delete-call/4:exit": "call accounting",
+      "BUILD/after/delete-call/5:stop": "platform",
+      "BUILD/after/delete-call/6:exit": "call accounting",
+      "BUILD/after/delete-call/7:members": "call accounting",
+      "BUILD/after/delete-call/8:wait": "waits",
+      "BUILD/after/delete-call/9:absence": "platform",
+      "BUILD/after/drop-consuming-wait": "waits",
+      "BUILD/after/extra-wait/wait": "waits",
+      "BUILD/after/probe-then-wait/wait": "call order",
+      "BUILD/cancel/delete-call/0:open": "acquisition",
+      "BUILD/cancel/delete-call/10:absence": "platform",
+      "BUILD/cancel/delete-call/11:release": "handle",
+      "BUILD/cancel/delete-call/1:start": "acquisition",
+      "BUILD/cancel/delete-call/2:close": "acquisition",
+      "BUILD/cancel/delete-call/3:exit": "call accounting",
+      "BUILD/cancel/delete-call/4:members": "call accounting",
+      "BUILD/cancel/delete-call/5:exit": "call accounting",
+      "BUILD/cancel/delete-call/6:stop": "platform",
+      "BUILD/cancel/delete-call/7:exit": "call accounting",
+      "BUILD/cancel/delete-call/8:members": "call accounting",
+      "BUILD/cancel/delete-call/9:wait": "waits",
+      "BUILD/cancel/drop-consuming-wait": "waits",
+      "BUILD/cancel/extra-wait/wait": "waits",
+      "BUILD/cancel/probe-then-wait/wait": "call order",
+      "BUILD/interrupted/delete-call/0:open": "acquisition",
+      "BUILD/interrupted/delete-call/10:release": "handle",
+      "BUILD/interrupted/delete-call/1:start": "acquisition",
+      "BUILD/interrupted/delete-call/2:close": "acquisition",
+      "BUILD/interrupted/delete-call/5:members": "call accounting",
+      "BUILD/interrupted/delete-call/6:exit": "call accounting",
+      "BUILD/interrupted/delete-call/7:members": "call accounting",
+      "BUILD/interrupted/delete-call/8:wait": "waits",
+      "BUILD/interrupted/delete-call/9:absence": "platform",
+      "BUILD/interrupted/drop-consuming-wait": "waits",
+      "BUILD/interrupted/extra-wait/wait": "waits",
+      "BUILD/interrupted/probe-then-wait/wait": "call order",
+      "BUILD/nonzero/delete-call/0:open": "acquisition",
+      "BUILD/nonzero/delete-call/1:start": "acquisition",
+      "BUILD/nonzero/delete-call/2:close": "acquisition",
+      "BUILD/nonzero/delete-call/3:exit": "call accounting",
+      "BUILD/nonzero/delete-call/4:members": "call accounting",
+      "BUILD/nonzero/delete-call/5:exit": "call accounting",
+      "BUILD/nonzero/delete-call/6:members": "call accounting",
+      "BUILD/nonzero/delete-call/7:wait": "waits",
+      "BUILD/nonzero/delete-call/8:absence": "platform",
+      "BUILD/nonzero/delete-call/9:release": "handle",
+      "BUILD/nonzero/drop-consuming-wait": "waits",
+      "BUILD/nonzero/extra-wait/wait": "waits",
+      "BUILD/nonzero/probe-then-wait/wait": "call order",
+      "BUILD/normal/delete-call/0:open": "acquisition",
+      "BUILD/normal/delete-call/1:start": "acquisition",
+      "BUILD/normal/delete-call/2:close": "acquisition",
+      "BUILD/normal/delete-call/3:exit": "call accounting",
+      "BUILD/normal/delete-call/4:members": "call accounting",
+      "BUILD/normal/delete-call/5:exit": "call accounting",
+      "BUILD/normal/delete-call/6:members": "call accounting",
+      "BUILD/normal/delete-call/7:wait": "waits",
+      "BUILD/normal/delete-call/8:absence": "platform",
+      "BUILD/normal/delete-call/9:release": "handle",
+      "BUILD/normal/drop-consuming-wait": "waits",
+      "BUILD/normal/extra-wait/wait": "waits",
+      "BUILD/normal/probe-then-wait/wait": "call order",
+      "BUILD/observe/delete-call/0:open": "acquisition",
+      "BUILD/observe/delete-call/1:start": "acquisition",
+      "BUILD/observe/delete-call/2:close": "acquisition",
+      "BUILD/observe/delete-call/3:exit": "call accounting",
+      "BUILD/observe/delete-call/4:members": "call accounting",
+      "BUILD/observe/delete-call/5:exit": "call accounting",
+      "BUILD/observe/delete-call/6:members": "call accounting",
+      "BUILD/observe/delete-call/7:wait": "waits",
+      "BUILD/observe/delete-call/8:absence": "platform",
+      "BUILD/observe/delete-call/9:release": "handle",
+      "BUILD/observe/drop-consuming-wait": "waits",
+      "BUILD/observe/extra-wait/wait": "waits",
+      "BUILD/observe/probe-then-wait/wait": "call order",
+      "BUILD/pending-wait/delete-call/0:open": "acquisition",
+      "BUILD/pending-wait/delete-call/10:absence": "platform",
+      "BUILD/pending-wait/delete-call/11:release": "handle",
+      "BUILD/pending-wait/delete-call/1:start": "acquisition",
+      "BUILD/pending-wait/delete-call/2:close": "acquisition",
+      "BUILD/pending-wait/delete-call/3:exit": "call accounting",
+      "BUILD/pending-wait/delete-call/4:members": "call accounting",
+      "BUILD/pending-wait/delete-call/5:exit": "call accounting",
+      "BUILD/pending-wait/delete-call/6:members": "call accounting",
+      "BUILD/pending-wait/delete-call/7:wait": "waits",
+      "BUILD/pending-wait/delete-call/8:wait": "waits",
+      "BUILD/pending-wait/delete-call/9:wait": "waits",
+      "BUILD/pending-wait/drop-consuming-wait": "waits",
+      "BUILD/pending-wait/extra-wait/wait": "waits",
+      "BUILD/pending-wait/probe-then-wait/wait": "call order",
+      "BUILD/race/delete-call/0:open": "acquisition",
+      "BUILD/race/delete-call/1:start": "acquisition",
+      "BUILD/race/delete-call/2:close": "acquisition",
+      "BUILD/race/delete-call/3:exit": "call accounting",
+      "BUILD/race/delete-call/4:members": "call accounting",
+      "BUILD/race/delete-call/5:exit": "call accounting",
+      "BUILD/race/delete-call/6:members": "call accounting",
+      "BUILD/race/delete-call/7:wait": "waits",
+      "BUILD/race/delete-call/8:absence": "platform",
+      "BUILD/race/delete-call/9:release": "handle",
+      "BUILD/race/drop-consuming-wait": "waits",
+      "BUILD/race/extra-wait/wait": "waits",
+      "BUILD/race/probe-then-wait/wait": "call order",
+      "BUILD/signal/delete-call/0:open": "acquisition",
+      "BUILD/signal/delete-call/1:start": "acquisition",
+      "BUILD/signal/delete-call/2:close": "acquisition",
+      "BUILD/signal/delete-call/3:exit": "call accounting",
+      "BUILD/signal/delete-call/4:members": "call accounting",
+      "BUILD/signal/delete-call/5:exit": "call accounting",
+      "BUILD/signal/delete-call/6:members": "call accounting",
+      "BUILD/signal/delete-call/7:wait": "waits",
+      "BUILD/signal/delete-call/8:absence": "platform",
+      "BUILD/signal/delete-call/9:release": "handle",
+      "BUILD/signal/drop-consuming-wait": "waits",
+      "BUILD/signal/extra-wait/wait": "waits",
+      "BUILD/signal/probe-then-wait/wait": "call order",
+      "R7/C05-denied/delete-call/0:open": "acquisition",
+      "R7/C05-denied/delete-call/1:start": "acquisition",
+      "R7/C05-denied/delete-call/2:close": "acquisition",
+      "R7/C05-denied/delete-call/3:exit": "call accounting",
+      "R7/C05-denied/delete-call/4:members": "call accounting",
+      "R7/C05-denied/delete-call/5:exit": "call accounting",
+      "R7/C05-denied/delete-call/6:members": "call accounting",
+      "R7/C05-denied/delete-call/7:wait": "waits",
+      "R7/C05-denied/delete-call/8:absence": "platform",
+      "R7/C05-denied/delete-call/9:release": "handle",
+      "R7/C05-denied/drop-consuming-wait": "waits",
+      "R7/C05-denied/extra-wait/wait": "waits",
+      "R7/C05-denied/probe-then-wait/wait": "call order",
+      "R7/C05-final-denied/delete-call/0:open": "acquisition",
+      "R7/C05-final-denied/delete-call/1:start": "acquisition",
+      "R7/C05-final-denied/delete-call/2:close": "acquisition",
+      "R7/C05-final-denied/delete-call/3:exit": "call accounting",
+      "R7/C05-final-denied/delete-call/4:members": "call accounting",
+      "R7/C05-final-denied/delete-call/5:exit": "call accounting",
+      "R7/C05-final-denied/delete-call/6:members": "call accounting",
+      "R7/C05-final-denied/delete-call/7:wait": "waits",
+      "R7/C05-final-denied/delete-call/8:absence": "platform",
+      "R7/C05-final-denied/delete-call/9:release": "handle",
+      "R7/C05-final-denied/drop-consuming-wait": "waits",
+      "R7/C05-final-denied/extra-wait/wait": "waits",
+      "R7/C05-final-denied/probe-then-wait/wait": "call order",
+      "R7/C05-member/delete-call/0:open": "acquisition",
+      "R7/C05-member/delete-call/10:wait": "waits",
+      "R7/C05-member/delete-call/11:absence": "platform",
+      "R7/C05-member/delete-call/12:release": "handle",
+      "R7/C05-member/delete-call/1:start": "acquisition",
+      "R7/C05-member/delete-call/2:close": "acquisition",
+      "R7/C05-member/delete-call/3:exit": "call accounting",
+      "R7/C05-member/delete-call/4:members": "call accounting",
+      "R7/C05-member/delete-call/5:exit": "call accounting",
+      "R7/C05-member/delete-call/6:members": "call accounting",
+      "R7/C05-member/delete-call/7:stop": "platform",
+      "R7/C05-member/delete-call/8:exit": "call accounting",
+      "R7/C05-member/delete-call/9:members": "call accounting",
+      "R7/C05-member/drop-consuming-wait": "waits",
+      "R7/C05-member/extra-wait/wait": "waits",
+      "R7/C05-member/probe-then-wait/wait": "call order",
+      "R7/C05-persistent/delete-call/0:open": "acquisition",
+      "R7/C05-persistent/delete-call/10:exit": "call accounting",
+      "R7/C05-persistent/delete-call/11:members": "call accounting",
+      "R7/C05-persistent/delete-call/12:exit": "call accounting",
+      "R7/C05-persistent/delete-call/13:members": "call accounting",
+      "R7/C05-persistent/delete-call/14:wait": "waits",
+      "R7/C05-persistent/delete-call/15:absence": "platform",
+      "R7/C05-persistent/delete-call/16:release": "handle",
+      "R7/C05-persistent/delete-call/1:start": "acquisition",
+      "R7/C05-persistent/delete-call/2:close": "acquisition",
+      "R7/C05-persistent/delete-call/3:exit": "call accounting",
+      "R7/C05-persistent/delete-call/4:members": "call accounting",
+      "R7/C05-persistent/delete-call/5:exit": "call accounting",
+      "R7/C05-persistent/delete-call/6:members": "call accounting",
+      "R7/C05-persistent/delete-call/7:stop": "platform",
+      "R7/C05-persistent/delete-call/8:exit": "call accounting",
+      "R7/C05-persistent/delete-call/9:members": "call accounting",
+      "R7/C05-persistent/drop-consuming-wait": "waits",
+      "R7/C05-persistent/extra-wait/wait": "waits",
+      "R7/C05-persistent/probe-then-wait/wait": "call order",
+      "R7/C05-stop-denied/delete-call/0:open": "acquisition",
+      "R7/C05-stop-denied/delete-call/10:wait": "waits",
+      "R7/C05-stop-denied/delete-call/11:absence": "platform",
+      "R7/C05-stop-denied/delete-call/12:release": "handle",
+      "R7/C05-stop-denied/delete-call/1:start": "acquisition",
+      "R7/C05-stop-denied/delete-call/2:close": "acquisition",
+      "R7/C05-stop-denied/delete-call/3:exit": "call accounting",
+      "R7/C05-stop-denied/delete-call/4:members": "call accounting",
+      "R7/C05-stop-denied/delete-call/5:exit": "call accounting",
+      "R7/C05-stop-denied/delete-call/6:members": "call accounting",
+      "R7/C05-stop-denied/delete-call/7:stop": "platform",
+      "R7/C05-stop-denied/delete-call/8:exit": "call accounting",
+      "R7/C05-stop-denied/delete-call/9:members": "call accounting",
+      "R7/C05-stop-denied/drop-consuming-wait": "waits",
+      "R7/C05-stop-denied/extra-wait/wait": "waits",
+      "R7/C05-stop-denied/probe-then-wait/wait": "call order",
+      "R7/C06-changed/delete-call/0:open": "acquisition",
+      "R7/C06-changed/delete-call/1:start": "acquisition",
+      "R7/C06-changed/delete-call/2:close": "acquisition",
+      "R7/C06-changed/delete-call/3:exit": "call accounting",
+      "R7/C06-changed/delete-call/4:members": "call accounting",
+      "R7/C06-changed/delete-call/5:exit": "call accounting",
+      "R7/C06-changed/delete-call/6:wait": "waits",
+      "R7/C06-changed/delete-call/7:absence": "platform",
+      "R7/C06-changed/delete-call/8:release": "handle",
+      "R7/C06-changed/drop-consuming-wait": "waits",
+      "R7/C06-changed/extra-wait/wait": "waits",
+      "R7/C06-changed/probe-then-wait/wait": "call order",
+      "R7/C06-gone/delete-call/0:open": "acquisition",
+      "R7/C06-gone/delete-call/1:start": "acquisition",
+      "R7/C06-gone/delete-call/2:close": "acquisition",
+      "R7/C06-gone/delete-call/3:exit": "call accounting",
+      "R7/C06-gone/delete-call/4:members": "call accounting",
+      "R7/C06-gone/delete-call/5:exit": "call accounting",
+      "R7/C06-gone/delete-call/6:wait": "waits",
+      "R7/C06-gone/delete-call/7:absence": "platform",
+      "R7/C06-gone/delete-call/8:release": "handle",
+      "R7/C06-gone/drop-consuming-wait": "waits",
+      "R7/C06-gone/extra-wait/wait": "waits",
+      "R7/C06-gone/probe-then-wait/wait": "call order",
+      "R7/C06-poll/delete-call/0:open": "acquisition",
+      "R7/C06-poll/delete-call/10:exit": "call accounting",
+      "R7/C06-poll/delete-call/11:wait": "waits",
+      "R7/C06-poll/delete-call/12:absence": "platform",
+      "R7/C06-poll/delete-call/13:release": "handle",
+      "R7/C06-poll/delete-call/1:start": "acquisition",
+      "R7/C06-poll/delete-call/2:close": "acquisition",
+      "R7/C06-poll/delete-call/3:exit": "call accounting",
+      "R7/C06-poll/delete-call/4:members": "call accounting",
+      "R7/C06-poll/delete-call/5:exit": "call accounting",
+      "R7/C06-poll/delete-call/6:members": "call accounting",
+      "R7/C06-poll/delete-call/7:stop": "platform",
+      "R7/C06-poll/delete-call/8:exit": "call accounting",
+      "R7/C06-poll/delete-call/9:members": "call accounting",
+      "R7/C06-poll/drop-consuming-wait": "waits",
+      "R7/C06-poll/extra-wait/wait": "waits",
+      "R7/C06-poll/probe-then-wait/wait": "call order",
+      "R7/C06-reap/delete-call/0:open": "acquisition",
+      "R7/C06-reap/delete-call/1:start": "acquisition",
+      "R7/C06-reap/delete-call/2:close": "acquisition",
+      "R7/C06-reap/delete-call/3:exit": "call accounting",
+      "R7/C06-reap/delete-call/4:members": "call accounting",
+      "R7/C06-reap/delete-call/5:exit": "call accounting",
+      "R7/C06-reap/delete-call/6:members": "call accounting",
+      "R7/C06-reap/delete-call/7:wait": "waits",
+      "R7/C06-reap/delete-call/8:absence": "platform",
+      "R7/C06-reap/delete-call/9:release": "handle",
+      "R7/C06-reap/drop-consuming-wait": "waits",
+      "R7/C06-reap/extra-wait/wait": "waits",
+      "R7/C06-reap/probe-then-wait/wait": "call order",
+      "R7/C07-authority/delete-call/0:open": "acquisition",
+      "R7/C07-authority/delete-call/1:start": "acquisition",
+      "R7/C07-authority/delete-call/2:close": "acquisition",
+      "R7/C07-authority/delete-call/3:exit": "call accounting",
+      "R7/C07-authority/delete-call/4:members": "call accounting",
+      "R7/C07-authority/delete-call/5:exit": "call accounting",
+      "R7/C07-authority/delete-call/6:release": "handle",
+      "R7/C07-lost/delete-call/0:open": "acquisition",
+      "R7/C07-lost/delete-call/1:start": "acquisition",
+      "R7/C07-lost/delete-call/2:close": "acquisition",
+      "R7/C07-lost/delete-call/3:exit": "call accounting",
+      "R7/C07-lost/delete-call/4:release": "handle",
+      "R7/C07-reap/delete-call/0:open": "acquisition",
+      "R7/C07-reap/delete-call/1:start": "acquisition",
+      "R7/C07-reap/delete-call/2:close": "acquisition",
+      "R7/C07-reap/delete-call/3:exit": "call accounting",
+      "R7/C07-reap/delete-call/4:members": "call accounting",
+      "R7/C07-reap/delete-call/5:exit": "call accounting",
+      "R7/C07-reap/delete-call/6:members": "call accounting",
+      "R7/C07-reap/delete-call/7:wait": "waits",
+      "R7/C07-reap/delete-call/8:release": "handle",
+      "R7/C07-reap/extra-wait/wait": "waits",
+      "R7/C07-release/delete-call/0:open": "acquisition",
+      "R7/C07-release/delete-call/1:start": "acquisition",
+      "R7/C07-release/delete-call/2:close": "acquisition",
+      "R7/C07-release/delete-call/3:exit": "call accounting",
+      "R7/C07-release/delete-call/4:members": "call accounting",
+      "R7/C07-release/delete-call/5:exit": "call accounting",
+      "R7/C07-release/delete-call/6:members": "call accounting",
+      "R7/C07-release/delete-call/7:wait": "waits",
+      "R7/C07-release/delete-call/8:absence": "platform",
+      "R7/C07-release/delete-call/9:release": "handle",
+      "R7/C07-release/drop-consuming-wait": "waits",
+      "R7/C07-release/extra-wait/wait": "waits",
+      "R7/C07-release/probe-then-wait/wait": "call order",
+      "R7/C07-reuse/delete-call/0:open": "acquisition",
+      "R7/C07-reuse/delete-call/1:start": "acquisition",
+      "R7/C07-reuse/delete-call/2:close": "acquisition",
+      "R7/C07-reuse/delete-call/3:exit": "call accounting",
+      "R7/C07-reuse/delete-call/4:members": "call accounting",
+      "R7/C07-reuse/delete-call/5:exit": "call accounting",
+      "R7/C07-reuse/delete-call/6:members": "call accounting",
+      "R7/C07-reuse/delete-call/7:wait": "waits",
+      "R7/C07-reuse/delete-call/8:absence": "platform",
+      "R7/C07-reuse/delete-call/9:release": "handle",
+      "R7/C07-reuse/drop-consuming-wait": "waits",
+      "R7/C07-reuse/extra-wait/wait": "waits",
+      "R7/C07-reuse/probe-then-wait/wait": "call order",
+      "R7/C07-timeout/delete-call/0:open": "acquisition",
+      "R7/C07-timeout/delete-call/10:wait": "waits",
+      "R7/C07-timeout/delete-call/11:release": "handle",
+      "R7/C07-timeout/delete-call/1:start": "acquisition",
+      "R7/C07-timeout/delete-call/2:close": "acquisition",
+      "R7/C07-timeout/delete-call/3:exit": "call accounting",
+      "R7/C07-timeout/delete-call/4:members": "call accounting",
+      "R7/C07-timeout/delete-call/5:exit": "call accounting",
+      "R7/C07-timeout/delete-call/6:members": "call accounting",
+      "R7/C07-timeout/delete-call/7:wait": "waits",
+      "R7/C07-timeout/delete-call/8:wait": "waits",
+      "R7/C07-timeout/delete-call/9:wait": "waits",
+      "R7/C07-timeout/extra-wait/wait": "waits",
+      "R7/R7-acquire-expiry/delete-call/0:open": "acquisition",
+      "R7/R7-acquire-expiry/delete-call/1:start": "acquisition",
+      "R7/R7-acquire-expiry/delete-call/2:close": "acquisition",
+      "R7/R7-acquire-expiry/delete-call/3:release": "handle",
+      "R7/R7-acquire-expiry/exit-after-launch/exit": "lifecycle after boundary",
+      "R7/R7-acquire-expiry/late-call/absence": "platform",
+      "R7/R7-acquire-expiry/late-call/exit": "lifecycle after boundary",
+      "R7/R7-acquire-expiry/late-call/members": "lifecycle after boundary",
+      "R7/R7-acquire-expiry/late-call/stop": "platform",
+      "R7/R7-acquire-expiry/late-call/wait": "lifecycle after boundary",
+      "R7/R7-acquire-expiry/pre-start-call/absence": "platform",
+      "R7/R7-acquire-expiry/pre-start-call/exit": "lifecycle after boundary",
+      "R7/R7-acquire-expiry/pre-start-call/members": "lifecycle after boundary",
+      "R7/R7-acquire-expiry/pre-start-call/stop": "platform",
+      "R7/R7-acquire-expiry/pre-start-call/wait": "lifecycle after boundary",
+      "R7/R7-acquire/delete-call/0:open": "acquisition",
+      "R7/R7-acquire/delete-call/10:absence": "platform",
+      "R7/R7-acquire/delete-call/11:release": "handle",
+      "R7/R7-acquire/delete-call/1:start": "acquisition",
+      "R7/R7-acquire/delete-call/2:close": "acquisition",
+      "R7/R7-acquire/delete-call/3:exit": "call accounting",
+      "R7/R7-acquire/delete-call/4:members": "call accounting",
+      "R7/R7-acquire/delete-call/5:exit": "call accounting",
+      "R7/R7-acquire/delete-call/6:stop": "platform",
+      "R7/R7-acquire/delete-call/7:exit": "call accounting",
+      "R7/R7-acquire/delete-call/8:members": "call accounting",
+      "R7/R7-acquire/delete-call/9:wait": "waits",
+      "R7/R7-acquire/drop-consuming-wait": "waits",
+      "R7/R7-acquire/extra-wait/wait": "waits",
+      "R7/R7-acquire/probe-then-wait/wait": "call order",
+      "R7/R7-cutoff/delete-call/0:open": "acquisition",
+      "R7/R7-cutoff/delete-call/10:members": "call accounting",
+      "R7/R7-cutoff/delete-call/11:wait": "waits",
+      "R7/R7-cutoff/delete-call/12:absence": "platform",
+      "R7/R7-cutoff/delete-call/13:release": "handle",
+      "R7/R7-cutoff/delete-call/1:start": "acquisition",
+      "R7/R7-cutoff/delete-call/2:close": "acquisition",
+      "R7/R7-cutoff/delete-call/6:members": "call accounting",
+      "R7/R7-cutoff/delete-call/7:exit": "call accounting",
+      "R7/R7-cutoff/delete-call/8:stop": "platform",
+      "R7/R7-cutoff/delete-call/9:exit": "call accounting",
+      "R7/R7-cutoff/drop-consuming-wait": "waits",
+      "R7/R7-cutoff/drop-cutoff-wait": "waits",
+      "R7/R7-cutoff/extra-wait/wait": "waits",
+      "R7/R7-cutoff/probe-then-wait/wait": "call order",
+      "R7/R7-delayed/delete-call/0:open": "acquisition",
+      "R7/R7-delayed/delete-call/10:wait": "waits",
+      "R7/R7-delayed/delete-call/11:absence": "platform",
+      "R7/R7-delayed/delete-call/12:release": "handle",
+      "R7/R7-delayed/delete-call/1:start": "acquisition",
+      "R7/R7-delayed/delete-call/2:close": "acquisition",
+      "R7/R7-delayed/delete-call/5:members": "call accounting",
+      "R7/R7-delayed/delete-call/6:exit": "call accounting",
+      "R7/R7-delayed/delete-call/7:stop": "platform",
+      "R7/R7-delayed/delete-call/8:exit": "call accounting",
+      "R7/R7-delayed/delete-call/9:members": "call accounting",
+      "R7/R7-delayed/drop-consuming-wait": "waits",
+      "R7/R7-delayed/extra-wait/wait": "waits",
+      "R7/R7-delayed/probe-then-wait/wait": "call order",
+      "R7/R7-early-cancel/delete-call/0:open": "acquisition",
+      "R7/R7-early-cancel/delete-call/10:wait": "waits",
+      "R7/R7-early-cancel/delete-call/11:absence": "platform",
+      "R7/R7-early-cancel/delete-call/12:release": "handle",
+      "R7/R7-early-cancel/delete-call/1:start": "acquisition",
+      "R7/R7-early-cancel/delete-call/2:close": "acquisition",
+      "R7/R7-early-cancel/delete-call/5:members": "call accounting",
+      "R7/R7-early-cancel/delete-call/6:exit": "call accounting",
+      "R7/R7-early-cancel/delete-call/7:stop": "platform",
+      "R7/R7-early-cancel/delete-call/8:exit": "call accounting",
+      "R7/R7-early-cancel/delete-call/9:members": "call accounting",
+      "R7/R7-early-cancel/drop-consuming-wait": "waits",
+      "R7/R7-early-cancel/extra-wait/wait": "waits",
+      "R7/R7-early-cancel/probe-then-wait/wait": "call order",
+      "R7/R7-exhausted/delete-call/0:open": "acquisition",
+      "R7/R7-exhausted/delete-call/14:release": "handle",
+      "R7/R7-exhausted/delete-call/1:start": "acquisition",
+      "R7/R7-exhausted/delete-call/2:close": "acquisition",
+      "R7/R7-exhausted/delete-call/3:exit": "call accounting",
+      "R7/R7-exhausted/delete-call/4:exit": "call accounting",
+      "R7/R7-exhausted/delete-call/5:exit": "call accounting",
+      "R7/R7-exhausted/delete-call/6:members": "call accounting",
+      "R7/R7-exhausted/delete-call/7:exit": "call accounting",
+      "R7/R7-exhausted/delete-call/8:stop": "platform",
+      "R7/R7-exhausted/delete-call/9:exit": "call accounting",
+      "R7/R7-exhausted/late-call/absence": "platform",
+      "R7/R7-exhausted/late-call/exit": "call accounting",
+      "R7/R7-exhausted/late-call/members": "call accounting",
+      "R7/R7-exhausted/late-call/stop": "platform",
+      "R7/R7-exhausted/late-call/wait": "waits",
+      "R7/R7-race/delete-call/0:open": "acquisition",
+      "R7/R7-race/delete-call/10:absence": "platform",
+      "R7/R7-race/delete-call/11:release": "handle",
+      "R7/R7-race/delete-call/1:start": "acquisition",
+      "R7/R7-race/delete-call/2:close": "acquisition",
+      "R7/R7-race/delete-call/6:members": "call accounting",
+      "R7/R7-race/delete-call/7:exit": "call accounting",
+      "R7/R7-race/delete-call/8:members": "call accounting",
+      "R7/R7-race/delete-call/9:wait": "waits",
+      "R7/R7-race/drop-consuming-wait": "waits",
+      "R7/R7-race/extra-wait/wait": "waits",
+      "R7/R7-race/probe-then-wait/wait": "call order",
+      "R7/R7-race/wait-after-absence/wait": "call order",
+      "R7/R7-race/wait-before-absence/wait": "waits",
+      "R7/R7-stalled/delete-call/0:open": "acquisition",
+      "R7/R7-stalled/delete-call/10:release": "handle",
+      "R7/R7-stalled/delete-call/1:start": "acquisition",
+      "R7/R7-stalled/delete-call/2:close": "acquisition",
+      "R7/R7-stalled/delete-call/6:members": "call accounting",
+      "R7/R7-stalled/delete-call/7:exit": "call accounting",
+      "R7/R7-stalled/delete-call/8:stop": "platform",
+      "R7/R7-stalled/delete-call/9:exit": "call accounting",
+      "R7/R7-stalled/late-call/absence": "platform",
+      "R7/R7-stalled/late-call/exit": "call accounting",
+      "R7/R7-stalled/late-call/members": "call accounting",
+      "R7/R7-stalled/late-call/stop": "platform",
+      "R7/R7-stalled/late-call/wait": "waits",
+      "R7/after/delete-call/0:open": "acquisition",
+      "R7/after/delete-call/10:release": "handle",
+      "R7/after/delete-call/1:start": "acquisition",
+      "R7/after/delete-call/2:close": "acquisition",
+      "R7/after/delete-call/3:members": "call accounting",
+      "R7/after/delete-call/4:exit": "call accounting",
+      "R7/after/delete-call/5:stop": "platform",
+      "R7/after/delete-call/6:exit": "call accounting",
+      "R7/after/delete-call/7:members": "call accounting",
+      "R7/after/delete-call/8:wait": "waits",
+      "R7/after/delete-call/9:absence": "platform",
+      "R7/after/drop-consuming-wait": "waits",
+      "R7/after/extra-wait/wait": "waits",
+      "R7/after/probe-then-wait/wait": "call order",
+      "R7/cancel/delete-call/0:open": "acquisition",
+      "R7/cancel/delete-call/10:absence": "platform",
+      "R7/cancel/delete-call/11:release": "handle",
+      "R7/cancel/delete-call/1:start": "acquisition",
+      "R7/cancel/delete-call/2:close": "acquisition",
+      "R7/cancel/delete-call/3:exit": "call accounting",
+      "R7/cancel/delete-call/4:members": "call accounting",
+      "R7/cancel/delete-call/5:exit": "call accounting",
+      "R7/cancel/delete-call/6:stop": "platform",
+      "R7/cancel/delete-call/7:exit": "call accounting",
+      "R7/cancel/delete-call/8:members": "call accounting",
+      "R7/cancel/delete-call/9:wait": "waits",
+      "R7/cancel/drop-consuming-wait": "waits",
+      "R7/cancel/extra-wait/wait": "waits",
+      "R7/cancel/probe-then-wait/wait": "call order",
+      "R7/interrupted/delete-call/0:open": "acquisition",
+      "R7/interrupted/delete-call/10:release": "handle",
+      "R7/interrupted/delete-call/1:start": "acquisition",
+      "R7/interrupted/delete-call/2:close": "acquisition",
+      "R7/interrupted/delete-call/5:members": "call accounting",
+      "R7/interrupted/delete-call/6:exit": "call accounting",
+      "R7/interrupted/delete-call/7:members": "call accounting",
+      "R7/interrupted/delete-call/8:wait": "waits",
+      "R7/interrupted/delete-call/9:absence": "platform",
+      "R7/interrupted/drop-consuming-wait": "waits",
+      "R7/interrupted/extra-wait/wait": "waits",
+      "R7/interrupted/probe-then-wait/wait": "call order",
+      "R7/nonzero/delete-call/0:open": "acquisition",
+      "R7/nonzero/delete-call/1:start": "acquisition",
+      "R7/nonzero/delete-call/2:close": "acquisition",
+      "R7/nonzero/delete-call/3:exit": "call accounting",
+      "R7/nonzero/delete-call/4:members": "call accounting",
+      "R7/nonzero/delete-call/5:exit": "call accounting",
+      "R7/nonzero/delete-call/6:members": "call accounting",
+      "R7/nonzero/delete-call/7:wait": "waits",
+      "R7/nonzero/delete-call/8:absence": "platform",
+      "R7/nonzero/delete-call/9:release": "handle",
+      "R7/nonzero/drop-consuming-wait": "waits",
+      "R7/nonzero/extra-wait/wait": "waits",
+      "R7/nonzero/probe-then-wait/wait": "call order",
+      "R7/normal/delete-call/0:open": "acquisition",
+      "R7/normal/delete-call/1:start": "acquisition",
+      "R7/normal/delete-call/2:close": "acquisition",
+      "R7/normal/delete-call/3:exit": "call accounting",
+      "R7/normal/delete-call/4:members": "call accounting",
+      "R7/normal/delete-call/5:exit": "call accounting",
+      "R7/normal/delete-call/6:members": "call accounting",
+      "R7/normal/delete-call/7:wait": "waits",
+      "R7/normal/delete-call/8:absence": "platform",
+      "R7/normal/delete-call/9:release": "handle",
+      "R7/normal/drop-consuming-wait": "waits",
+      "R7/normal/extra-wait/wait": "waits",
+      "R7/normal/probe-then-wait/wait": "call order",
+      "R7/observe/delete-call/0:open": "acquisition",
+      "R7/observe/delete-call/1:start": "acquisition",
+      "R7/observe/delete-call/2:close": "acquisition",
+      "R7/observe/delete-call/3:exit": "call accounting",
+      "R7/observe/delete-call/4:members": "call accounting",
+      "R7/observe/delete-call/5:exit": "call accounting",
+      "R7/observe/delete-call/6:members": "call accounting",
+      "R7/observe/delete-call/7:wait": "waits",
+      "R7/observe/delete-call/8:absence": "platform",
+      "R7/observe/delete-call/9:release": "handle",
+      "R7/observe/drop-consuming-wait": "waits",
+      "R7/observe/extra-wait/wait": "waits",
+      "R7/observe/probe-then-wait/wait": "call order",
+      "R7/pending-wait/delete-call/0:open": "acquisition",
+      "R7/pending-wait/delete-call/10:absence": "platform",
+      "R7/pending-wait/delete-call/11:release": "handle",
+      "R7/pending-wait/delete-call/1:start": "acquisition",
+      "R7/pending-wait/delete-call/2:close": "acquisition",
+      "R7/pending-wait/delete-call/3:exit": "call accounting",
+      "R7/pending-wait/delete-call/4:members": "call accounting",
+      "R7/pending-wait/delete-call/5:exit": "call accounting",
+      "R7/pending-wait/delete-call/6:members": "call accounting",
+      "R7/pending-wait/delete-call/7:wait": "waits",
+      "R7/pending-wait/delete-call/8:wait": "waits",
+      "R7/pending-wait/delete-call/9:wait": "waits",
+      "R7/pending-wait/drop-consuming-wait": "waits",
+      "R7/pending-wait/extra-wait/wait": "waits",
+      "R7/pending-wait/probe-then-wait/wait": "call order",
+      "R7/race/delete-call/0:open": "acquisition",
+      "R7/race/delete-call/1:start": "acquisition",
+      "R7/race/delete-call/2:close": "acquisition",
+      "R7/race/delete-call/3:exit": "call accounting",
+      "R7/race/delete-call/4:members": "call accounting",
+      "R7/race/delete-call/5:exit": "call accounting",
+      "R7/race/delete-call/6:members": "call accounting",
+      "R7/race/delete-call/7:wait": "waits",
+      "R7/race/delete-call/8:absence": "platform",
+      "R7/race/delete-call/9:release": "handle",
+      "R7/race/drop-consuming-wait": "waits",
+      "R7/race/extra-wait/wait": "waits",
+      "R7/race/probe-then-wait/wait": "call order",
+      "R7/signal/delete-call/0:open": "acquisition",
+      "R7/signal/delete-call/1:start": "acquisition",
+      "R7/signal/delete-call/2:close": "acquisition",
+      "R7/signal/delete-call/3:exit": "call accounting",
+      "R7/signal/delete-call/4:members": "call accounting",
+      "R7/signal/delete-call/5:exit": "call accounting",
+      "R7/signal/delete-call/6:members": "call accounting",
+      "R7/signal/delete-call/7:wait": "waits",
+      "R7/signal/delete-call/8:absence": "platform",
+      "R7/signal/delete-call/9:release": "handle",
+      "R7/signal/drop-consuming-wait": "waits",
+      "R7/signal/extra-wait/wait": "waits",
+      "R7/signal/probe-then-wait/wait": "call order"
+    }
+  },
+  "mutations": {
+    "BUILD/BUILD-F1/claim retirement": "retirement",
+    "BUILD/BUILD-F1/hide conflict": "conflict",
+    "BUILD/BUILD-F1/replace primary": "return",
+    "BUILD/C06-changed/claim retirement": "retirement",
+    "BUILD/C06-changed/hide conflict": "conflict",
+    "BUILD/C06-changed/replace primary": "return",
+    "BUILD/C06-gone/claim retirement": "retirement",
+    "BUILD/C06-gone/hide conflict": "conflict",
+    "BUILD/C06-gone/replace primary": "return",
+    "BUILD/C06-poll/claim retirement": "retirement",
+    "BUILD/C06-poll/hide conflict": "conflict",
+    "BUILD/C06-poll/replace primary": "return",
+    "BUILD/C06-reap/claim retirement": "retirement",
+    "BUILD/C06-reap/hide conflict": "conflict",
+    "BUILD/C06-reap/replace primary": "return",
+    "R7/C06-changed/claim retirement": "retirement",
+    "R7/C06-changed/hide conflict": "conflict",
+    "R7/C06-changed/replace primary": "return",
+    "R7/C06-gone/claim retirement": "retirement",
+    "R7/C06-gone/hide conflict": "conflict",
+    "R7/C06-gone/replace primary": "return",
+    "R7/C06-poll/claim retirement": "retirement",
+    "R7/C06-poll/hide conflict": "conflict",
+    "R7/C06-poll/replace primary": "return",
+    "R7/C06-reap/claim retirement": "retirement",
+    "R7/C06-reap/hide conflict": "conflict",
+    "R7/C06-reap/replace primary": "return",
+    "R7/R7-acquire-expiry/claim retirement": "retirement",
+    "R7/R7-acquire-expiry/earlier boundary": "monotonic boundary",
+    "R7/R7-acquire-expiry/extend window": "monotonic boundary",
+    "R7/R7-acquire-expiry/hide refusal": "waits",
+    "R7/R7-acquire-expiry/late cutoff": "reserved allowance",
+    "R7/R7-acquire/claim retirement": "retirement",
+    "R7/R7-acquire/earlier boundary": "reserved allowance",
+    "R7/R7-acquire/extend window": "boundary extension",
+    "R7/R7-acquire/late cutoff": "reserved allowance",
+    "R7/R7-cutoff/claim retirement": "retirement",
+    "R7/R7-cutoff/earlier boundary": "reserved allowance",
+    "R7/R7-cutoff/extend window": "boundary extension",
+    "R7/R7-cutoff/late cutoff": "reserved allowance",
+    "R7/R7-delayed/claim retirement": "retirement",
+    "R7/R7-delayed/earlier boundary": "reserved allowance",
+    "R7/R7-delayed/extend window": "boundary extension",
+    "R7/R7-delayed/late cutoff": "reserved allowance",
+    "R7/R7-early-cancel/claim retirement": "retirement",
+    "R7/R7-early-cancel/earlier boundary": "reserved allowance",
+    "R7/R7-early-cancel/extend window": "full window",
+    "R7/R7-early-cancel/late cutoff": "reserved allowance",
+    "R7/R7-exhausted/claim retirement": "retirement",
+    "R7/R7-exhausted/earlier boundary": "waits",
+    "R7/R7-exhausted/extend window": "waits",
+    "R7/R7-exhausted/hide refusal": "waits",
+    "R7/R7-exhausted/late cutoff": "reserved allowance",
+    "R7/R7-race/claim retirement": "retirement",
+    "R7/R7-race/earlier boundary": "reserved allowance",
+    "R7/R7-race/extend window": "boundary extension",
+    "R7/R7-race/late cutoff": "reserved allowance",
+    "R7/R7-stalled/claim retirement": "retirement",
+    "R7/R7-stalled/earlier boundary": "waits",
+    "R7/R7-stalled/extend window": "waits",
+    "R7/R7-stalled/hide refusal": "waits",
+    "R7/R7-stalled/late cutoff": "reserved allowance"
+  },
+  "omissions": {
+    "BUILD": [
+      [
+        "normal",
+        "acquire"
+      ],
+      [
+        "normal",
+        "observe"
+      ],
+      [
+        "normal",
+        "members"
+      ],
+      [
+        "normal",
+        "settle"
+      ],
+      [
+        "normal",
+        "seal"
+      ],
+      [
+        "normal",
+        "reap"
+      ],
+      [
+        "normal",
+        "absent"
+      ],
+      [
+        "normal",
+        "release"
+      ],
+      [
+        "nonzero",
+        "acquire"
+      ],
+      [
+        "nonzero",
+        "observe"
+      ],
+      [
+        "nonzero",
+        "members"
+      ],
+      [
+        "nonzero",
+        "settle"
+      ],
+      [
+        "nonzero",
+        "seal"
+      ],
+      [
+        "nonzero",
+        "reap"
+      ],
+      [
+        "nonzero",
+        "absent"
+      ],
+      [
+        "nonzero",
+        "release"
+      ],
+      [
+        "signal",
+        "acquire"
+      ],
+      [
+        "signal",
+        "observe"
+      ],
+      [
+        "signal",
+        "members"
+      ],
+      [
+        "signal",
+        "settle"
+      ],
+      [
+        "signal",
+        "seal"
+      ],
+      [
+        "signal",
+        "reap"
+      ],
+      [
+        "signal",
+        "absent"
+      ],
+      [
+        "signal",
+        "release"
+      ],
+      [
+        "interrupted",
+        "acquire"
+      ],
+      [
+        "interrupted",
+        "observe"
+      ],
+      [
+        "interrupted",
+        "members"
+      ],
+      [
+        "interrupted",
+        "settle"
+      ],
+      [
+        "interrupted",
+        "seal"
+      ],
+      [
+        "interrupted",
+        "reap"
+      ],
+      [
+        "interrupted",
+        "absent"
+      ],
+      [
+        "interrupted",
+        "release"
+      ],
+      [
+        "pending-wait",
+        "acquire"
+      ],
+      [
+        "pending-wait",
+        "observe"
+      ],
+      [
+        "pending-wait",
+        "members"
+      ],
+      [
+        "pending-wait",
+        "settle"
+      ],
+      [
+        "pending-wait",
+        "seal"
+      ],
+      [
+        "pending-wait",
+        "reap"
+      ],
+      [
+        "pending-wait",
+        "absent"
+      ],
+      [
+        "pending-wait",
+        "release"
+      ],
+      [
+        "launch",
+        "launch"
+      ],
+      [
+        "after",
+        "acquire"
+      ],
+      [
+        "after",
+        "members"
+      ],
+      [
+        "after",
+        "authority"
+      ],
+      [
+        "after",
+        "kill"
+      ],
+      [
+        "after",
+        "settle"
+      ],
+      [
+        "after",
+        "seal"
+      ],
+      [
+        "after",
+        "reap"
+      ],
+      [
+        "after",
+        "absent"
+      ],
+      [
+        "after",
+        "release"
+      ],
+      [
+        "cancel",
+        "acquire"
+      ],
+      [
+        "cancel",
+        "observe"
+      ],
+      [
+        "cancel",
+        "members"
+      ],
+      [
+        "cancel",
+        "authority"
+      ],
+      [
+        "cancel",
+        "kill"
+      ],
+      [
+        "cancel",
+        "settle"
+      ],
+      [
+        "cancel",
+        "seal"
+      ],
+      [
+        "cancel",
+        "reap"
+      ],
+      [
+        "cancel",
+        "absent"
+      ],
+      [
+        "cancel",
+        "release"
+      ],
+      [
+        "race",
+        "acquire"
+      ],
+      [
+        "race",
+        "observe"
+      ],
+      [
+        "race",
+        "members"
+      ],
+      [
+        "race",
+        "settle"
+      ],
+      [
+        "race",
+        "seal"
+      ],
+      [
+        "race",
+        "reap"
+      ],
+      [
+        "race",
+        "absent"
+      ],
+      [
+        "race",
+        "release"
+      ],
+      [
+        "observe",
+        "acquire"
+      ],
+      [
+        "observe",
+        "observe"
+      ],
+      [
+        "observe",
+        "members"
+      ],
+      [
+        "observe",
+        "settle"
+      ],
+      [
+        "observe",
+        "seal"
+      ],
+      [
+        "observe",
+        "reap"
+      ],
+      [
+        "observe",
+        "absent"
+      ],
+      [
+        "observe",
+        "release"
+      ],
+      [
+        "C05-member",
+        "acquire"
+      ],
+      [
+        "C05-member",
+        "observe"
+      ],
+      [
+        "C05-member",
+        "members"
+      ],
+      [
+        "C05-member",
+        "authority"
+      ],
+      [
+        "C05-member",
+        "recheck"
+      ],
+      [
+        "C05-member",
+        "kill"
+      ],
+      [
+        "C05-member",
+        "settle"
+      ],
+      [
+        "C05-member",
+        "seal"
+      ],
+      [
+        "C05-member",
+        "reap"
+      ],
+      [
+        "C05-member",
+        "absent"
+      ],
+      [
+        "C05-member",
+        "release"
+      ],
+      [
+        "C05-persistent",
+        "acquire"
+      ],
+      [
+        "C05-persistent",
+        "observe"
+      ],
+      [
+        "C05-persistent",
+        "members"
+      ],
+      [
+        "C05-persistent",
+        "authority"
+      ],
+      [
+        "C05-persistent",
+        "recheck"
+      ],
+      [
+        "C05-persistent",
+        "kill"
+      ],
+      [
+        "C05-persistent",
+        "settlement_poll"
+      ],
+      [
+        "C05-persistent",
+        "additional"
+      ],
+      [
+        "C05-persistent",
+        "settle"
+      ],
+      [
+        "C05-persistent",
+        "seal"
+      ],
+      [
+        "C05-persistent",
+        "reap"
+      ],
+      [
+        "C05-persistent",
+        "absent"
+      ],
+      [
+        "C05-persistent",
+        "release"
+      ],
+      [
+        "C05-denied",
+        "acquire"
+      ],
+      [
+        "C05-denied",
+        "observe"
+      ],
+      [
+        "C05-denied",
+        "members"
+      ],
+      [
+        "C05-denied",
+        "settle"
+      ],
+      [
+        "C05-denied",
+        "seal"
+      ],
+      [
+        "C05-denied",
+        "reap"
+      ],
+      [
+        "C05-denied",
+        "absent"
+      ],
+      [
+        "C05-denied",
+        "release"
+      ],
+      [
+        "C05-stop-denied",
+        "acquire"
+      ],
+      [
+        "C05-stop-denied",
+        "observe"
+      ],
+      [
+        "C05-stop-denied",
+        "members"
+      ],
+      [
+        "C05-stop-denied",
+        "authority"
+      ],
+      [
+        "C05-stop-denied",
+        "recheck"
+      ],
+      [
+        "C05-stop-denied",
+        "kill"
+      ],
+      [
+        "C05-stop-denied",
+        "settle"
+      ],
+      [
+        "C05-stop-denied",
+        "seal"
+      ],
+      [
+        "C05-stop-denied",
+        "reap"
+      ],
+      [
+        "C05-stop-denied",
+        "absent"
+      ],
+      [
+        "C05-stop-denied",
+        "release"
+      ],
+      [
+        "C05-final-denied",
+        "acquire"
+      ],
+      [
+        "C05-final-denied",
+        "observe"
+      ],
+      [
+        "C05-final-denied",
+        "members"
+      ],
+      [
+        "C05-final-denied",
+        "settle"
+      ],
+      [
+        "C05-final-denied",
+        "seal"
+      ],
+      [
+        "C05-final-denied",
+        "reap"
+      ],
+      [
+        "C05-final-denied",
+        "absent"
+      ],
+      [
+        "C05-final-denied",
+        "release"
+      ],
+      [
+        "C06-changed",
+        "acquire"
+      ],
+      [
+        "C06-changed",
+        "observe"
+      ],
+      [
+        "C06-changed",
+        "members"
+      ],
+      [
+        "C06-changed",
+        "settle"
+      ],
+      [
+        "C06-changed",
+        "seal"
+      ],
+      [
+        "C06-changed",
+        "reap"
+      ],
+      [
+        "C06-changed",
+        "absent"
+      ],
+      [
+        "C06-changed",
+        "release"
+      ],
+      [
+        "C06-gone",
+        "acquire"
+      ],
+      [
+        "C06-gone",
+        "observe"
+      ],
+      [
+        "C06-gone",
+        "members"
+      ],
+      [
+        "C06-gone",
+        "settle"
+      ],
+      [
+        "C06-gone",
+        "seal"
+      ],
+      [
+        "C06-gone",
+        "reap"
+      ],
+      [
+        "C06-gone",
+        "absent"
+      ],
+      [
+        "C06-gone",
+        "release"
+      ],
+      [
+        "C06-reap",
+        "acquire"
+      ],
+      [
+        "C06-reap",
+        "observe"
+      ],
+      [
+        "C06-reap",
+        "members"
+      ],
+      [
+        "C06-reap",
+        "settle"
+      ],
+      [
+        "C06-reap",
+        "seal"
+      ],
+      [
+        "C06-reap",
+        "reap"
+      ],
+      [
+        "C06-reap",
+        "absent"
+      ],
+      [
+        "C06-reap",
+        "release"
+      ],
+      [
+        "C06-poll",
+        "acquire"
+      ],
+      [
+        "C06-poll",
+        "observe"
+      ],
+      [
+        "C06-poll",
+        "members"
+      ],
+      [
+        "C06-poll",
+        "authority"
+      ],
+      [
+        "C06-poll",
+        "recheck"
+      ],
+      [
+        "C06-poll",
+        "kill"
+      ],
+      [
+        "C06-poll",
+        "settlement_poll"
+      ],
+      [
+        "C06-poll",
+        "additional"
+      ],
+      [
+        "C06-poll",
+        "settle"
+      ],
+      [
+        "C06-poll",
+        "seal"
+      ],
+      [
+        "C06-poll",
+        "reap"
+      ],
+      [
+        "C06-poll",
+        "absent"
+      ],
+      [
+        "C06-poll",
+        "release"
+      ],
+      [
+        "C07-lost",
+        "acquire"
+      ],
+      [
+        "C07-lost",
+        "observe"
+      ],
+      [
+        "C07-lost",
+        "seal"
+      ],
+      [
+        "C07-lost",
+        "release"
+      ],
+      [
+        "C07-authority",
+        "acquire"
+      ],
+      [
+        "C07-authority",
+        "observe"
+      ],
+      [
+        "C07-authority",
+        "members"
+      ],
+      [
+        "C07-authority",
+        "authority"
+      ],
+      [
+        "C07-authority",
+        "seal"
+      ],
+      [
+        "C07-authority",
+        "release"
+      ],
+      [
+        "C07-reap",
+        "acquire"
+      ],
+      [
+        "C07-reap",
+        "observe"
+      ],
+      [
+        "C07-reap",
+        "members"
+      ],
+      [
+        "C07-reap",
+        "settle"
+      ],
+      [
+        "C07-reap",
+        "seal"
+      ],
+      [
+        "C07-reap",
+        "reap"
+      ],
+      [
+        "C07-reap",
+        "release"
+      ],
+      [
+        "C07-reuse",
+        "acquire"
+      ],
+      [
+        "C07-reuse",
+        "observe"
+      ],
+      [
+        "C07-reuse",
+        "members"
+      ],
+      [
+        "C07-reuse",
+        "settle"
+      ],
+      [
+        "C07-reuse",
+        "seal"
+      ],
+      [
+        "C07-reuse",
+        "reap"
+      ],
+      [
+        "C07-reuse",
+        "absent"
+      ],
+      [
+        "C07-reuse",
+        "release"
+      ],
+      [
+        "C07-release",
+        "acquire"
+      ],
+      [
+        "C07-release",
+        "observe"
+      ],
+      [
+        "C07-release",
+        "members"
+      ],
+      [
+        "C07-release",
+        "settle"
+      ],
+      [
+        "C07-release",
+        "seal"
+      ],
+      [
+        "C07-release",
+        "reap"
+      ],
+      [
+        "C07-release",
+        "absent"
+      ],
+      [
+        "C07-release",
+        "release"
+      ],
+      [
+        "C07-timeout",
+        "acquire"
+      ],
+      [
+        "C07-timeout",
+        "observe"
+      ],
+      [
+        "C07-timeout",
+        "members"
+      ],
+      [
+        "C07-timeout",
+        "settle"
+      ],
+      [
+        "C07-timeout",
+        "seal"
+      ],
+      [
+        "C07-timeout",
+        "reap"
+      ],
+      [
+        "C07-timeout",
+        "release"
+      ],
+      [
+        "BUILD-timeout",
+        "acquire"
+      ],
+      [
+        "BUILD-timeout",
+        "observe"
+      ],
+      [
+        "BUILD-timeout",
+        "members"
+      ],
+      [
+        "BUILD-timeout",
+        "authority"
+      ],
+      [
+        "BUILD-timeout",
+        "kill"
+      ],
+      [
+        "BUILD-timeout",
+        "settle"
+      ],
+      [
+        "BUILD-timeout",
+        "seal"
+      ],
+      [
+        "BUILD-timeout",
+        "reap"
+      ],
+      [
+        "BUILD-timeout",
+        "absent"
+      ],
+      [
+        "BUILD-timeout",
+        "release"
+      ],
+      [
+        "BUILD-F1",
+        "acquire"
+      ],
+      [
+        "BUILD-F1",
+        "observe"
+      ],
+      [
+        "BUILD-F1",
+        "members"
+      ],
+      [
+        "BUILD-F1",
+        "authority"
+      ],
+      [
+        "BUILD-F1",
+        "recheck"
+      ],
+      [
+        "BUILD-F1",
+        "settle"
+      ],
+      [
+        "BUILD-F1",
+        "seal"
+      ],
+      [
+        "BUILD-F1",
+        "reap"
+      ],
+      [
+        "BUILD-F1",
+        "absent"
+      ],
+      [
+        "BUILD-F1",
+        "release"
+      ]
+    ],
+    "R7": [
+      [
+        "normal",
+        "acquire"
+      ],
+      [
+        "normal",
+        "observe"
+      ],
+      [
+        "normal",
+        "members"
+      ],
+      [
+        "normal",
+        "settle"
+      ],
+      [
+        "normal",
+        "seal"
+      ],
+      [
+        "normal",
+        "reap"
+      ],
+      [
+        "normal",
+        "absent"
+      ],
+      [
+        "normal",
+        "release"
+      ],
+      [
+        "nonzero",
+        "acquire"
+      ],
+      [
+        "nonzero",
+        "observe"
+      ],
+      [
+        "nonzero",
+        "members"
+      ],
+      [
+        "nonzero",
+        "settle"
+      ],
+      [
+        "nonzero",
+        "seal"
+      ],
+      [
+        "nonzero",
+        "reap"
+      ],
+      [
+        "nonzero",
+        "absent"
+      ],
+      [
+        "nonzero",
+        "release"
+      ],
+      [
+        "signal",
+        "acquire"
+      ],
+      [
+        "signal",
+        "observe"
+      ],
+      [
+        "signal",
+        "members"
+      ],
+      [
+        "signal",
+        "settle"
+      ],
+      [
+        "signal",
+        "seal"
+      ],
+      [
+        "signal",
+        "reap"
+      ],
+      [
+        "signal",
+        "absent"
+      ],
+      [
+        "signal",
+        "release"
+      ],
+      [
+        "interrupted",
+        "acquire"
+      ],
+      [
+        "interrupted",
+        "observe"
+      ],
+      [
+        "interrupted",
+        "members"
+      ],
+      [
+        "interrupted",
+        "settle"
+      ],
+      [
+        "interrupted",
+        "seal"
+      ],
+      [
+        "interrupted",
+        "reap"
+      ],
+      [
+        "interrupted",
+        "absent"
+      ],
+      [
+        "interrupted",
+        "release"
+      ],
+      [
+        "pending-wait",
+        "acquire"
+      ],
+      [
+        "pending-wait",
+        "observe"
+      ],
+      [
+        "pending-wait",
+        "members"
+      ],
+      [
+        "pending-wait",
+        "settle"
+      ],
+      [
+        "pending-wait",
+        "seal"
+      ],
+      [
+        "pending-wait",
+        "reap"
+      ],
+      [
+        "pending-wait",
+        "absent"
+      ],
+      [
+        "pending-wait",
+        "release"
+      ],
+      [
+        "launch",
+        "launch"
+      ],
+      [
+        "after",
+        "acquire"
+      ],
+      [
+        "after",
+        "members"
+      ],
+      [
+        "after",
+        "authority"
+      ],
+      [
+        "after",
+        "kill"
+      ],
+      [
+        "after",
+        "settle"
+      ],
+      [
+        "after",
+        "seal"
+      ],
+      [
+        "after",
+        "reap"
+      ],
+      [
+        "after",
+        "absent"
+      ],
+      [
+        "after",
+        "release"
+      ],
+      [
+        "cancel",
+        "acquire"
+      ],
+      [
+        "cancel",
+        "observe"
+      ],
+      [
+        "cancel",
+        "members"
+      ],
+      [
+        "cancel",
+        "authority"
+      ],
+      [
+        "cancel",
+        "kill"
+      ],
+      [
+        "cancel",
+        "settle"
+      ],
+      [
+        "cancel",
+        "seal"
+      ],
+      [
+        "cancel",
+        "reap"
+      ],
+      [
+        "cancel",
+        "absent"
+      ],
+      [
+        "cancel",
+        "release"
+      ],
+      [
+        "race",
+        "acquire"
+      ],
+      [
+        "race",
+        "observe"
+      ],
+      [
+        "race",
+        "members"
+      ],
+      [
+        "race",
+        "settle"
+      ],
+      [
+        "race",
+        "seal"
+      ],
+      [
+        "race",
+        "reap"
+      ],
+      [
+        "race",
+        "absent"
+      ],
+      [
+        "race",
+        "release"
+      ],
+      [
+        "observe",
+        "acquire"
+      ],
+      [
+        "observe",
+        "observe"
+      ],
+      [
+        "observe",
+        "members"
+      ],
+      [
+        "observe",
+        "settle"
+      ],
+      [
+        "observe",
+        "seal"
+      ],
+      [
+        "observe",
+        "reap"
+      ],
+      [
+        "observe",
+        "absent"
+      ],
+      [
+        "observe",
+        "release"
+      ],
+      [
+        "C05-member",
+        "acquire"
+      ],
+      [
+        "C05-member",
+        "observe"
+      ],
+      [
+        "C05-member",
+        "members"
+      ],
+      [
+        "C05-member",
+        "authority"
+      ],
+      [
+        "C05-member",
+        "recheck"
+      ],
+      [
+        "C05-member",
+        "kill"
+      ],
+      [
+        "C05-member",
+        "settle"
+      ],
+      [
+        "C05-member",
+        "seal"
+      ],
+      [
+        "C05-member",
+        "reap"
+      ],
+      [
+        "C05-member",
+        "absent"
+      ],
+      [
+        "C05-member",
+        "release"
+      ],
+      [
+        "C05-persistent",
+        "acquire"
+      ],
+      [
+        "C05-persistent",
+        "observe"
+      ],
+      [
+        "C05-persistent",
+        "members"
+      ],
+      [
+        "C05-persistent",
+        "authority"
+      ],
+      [
+        "C05-persistent",
+        "recheck"
+      ],
+      [
+        "C05-persistent",
+        "kill"
+      ],
+      [
+        "C05-persistent",
+        "settlement_poll"
+      ],
+      [
+        "C05-persistent",
+        "additional"
+      ],
+      [
+        "C05-persistent",
+        "settle"
+      ],
+      [
+        "C05-persistent",
+        "seal"
+      ],
+      [
+        "C05-persistent",
+        "reap"
+      ],
+      [
+        "C05-persistent",
+        "absent"
+      ],
+      [
+        "C05-persistent",
+        "release"
+      ],
+      [
+        "C05-denied",
+        "acquire"
+      ],
+      [
+        "C05-denied",
+        "observe"
+      ],
+      [
+        "C05-denied",
+        "members"
+      ],
+      [
+        "C05-denied",
+        "settle"
+      ],
+      [
+        "C05-denied",
+        "seal"
+      ],
+      [
+        "C05-denied",
+        "reap"
+      ],
+      [
+        "C05-denied",
+        "absent"
+      ],
+      [
+        "C05-denied",
+        "release"
+      ],
+      [
+        "C05-stop-denied",
+        "acquire"
+      ],
+      [
+        "C05-stop-denied",
+        "observe"
+      ],
+      [
+        "C05-stop-denied",
+        "members"
+      ],
+      [
+        "C05-stop-denied",
+        "authority"
+      ],
+      [
+        "C05-stop-denied",
+        "recheck"
+      ],
+      [
+        "C05-stop-denied",
+        "kill"
+      ],
+      [
+        "C05-stop-denied",
+        "settle"
+      ],
+      [
+        "C05-stop-denied",
+        "seal"
+      ],
+      [
+        "C05-stop-denied",
+        "reap"
+      ],
+      [
+        "C05-stop-denied",
+        "absent"
+      ],
+      [
+        "C05-stop-denied",
+        "release"
+      ],
+      [
+        "C05-final-denied",
+        "acquire"
+      ],
+      [
+        "C05-final-denied",
+        "observe"
+      ],
+      [
+        "C05-final-denied",
+        "members"
+      ],
+      [
+        "C05-final-denied",
+        "settle"
+      ],
+      [
+        "C05-final-denied",
+        "seal"
+      ],
+      [
+        "C05-final-denied",
+        "reap"
+      ],
+      [
+        "C05-final-denied",
+        "absent"
+      ],
+      [
+        "C05-final-denied",
+        "release"
+      ],
+      [
+        "C06-changed",
+        "acquire"
+      ],
+      [
+        "C06-changed",
+        "observe"
+      ],
+      [
+        "C06-changed",
+        "members"
+      ],
+      [
+        "C06-changed",
+        "settle"
+      ],
+      [
+        "C06-changed",
+        "seal"
+      ],
+      [
+        "C06-changed",
+        "reap"
+      ],
+      [
+        "C06-changed",
+        "absent"
+      ],
+      [
+        "C06-changed",
+        "release"
+      ],
+      [
+        "C06-gone",
+        "acquire"
+      ],
+      [
+        "C06-gone",
+        "observe"
+      ],
+      [
+        "C06-gone",
+        "members"
+      ],
+      [
+        "C06-gone",
+        "settle"
+      ],
+      [
+        "C06-gone",
+        "seal"
+      ],
+      [
+        "C06-gone",
+        "reap"
+      ],
+      [
+        "C06-gone",
+        "absent"
+      ],
+      [
+        "C06-gone",
+        "release"
+      ],
+      [
+        "C06-reap",
+        "acquire"
+      ],
+      [
+        "C06-reap",
+        "observe"
+      ],
+      [
+        "C06-reap",
+        "members"
+      ],
+      [
+        "C06-reap",
+        "settle"
+      ],
+      [
+        "C06-reap",
+        "seal"
+      ],
+      [
+        "C06-reap",
+        "reap"
+      ],
+      [
+        "C06-reap",
+        "absent"
+      ],
+      [
+        "C06-reap",
+        "release"
+      ],
+      [
+        "C06-poll",
+        "acquire"
+      ],
+      [
+        "C06-poll",
+        "observe"
+      ],
+      [
+        "C06-poll",
+        "members"
+      ],
+      [
+        "C06-poll",
+        "authority"
+      ],
+      [
+        "C06-poll",
+        "recheck"
+      ],
+      [
+        "C06-poll",
+        "kill"
+      ],
+      [
+        "C06-poll",
+        "settlement_poll"
+      ],
+      [
+        "C06-poll",
+        "additional"
+      ],
+      [
+        "C06-poll",
+        "settle"
+      ],
+      [
+        "C06-poll",
+        "seal"
+      ],
+      [
+        "C06-poll",
+        "reap"
+      ],
+      [
+        "C06-poll",
+        "absent"
+      ],
+      [
+        "C06-poll",
+        "release"
+      ],
+      [
+        "C07-lost",
+        "acquire"
+      ],
+      [
+        "C07-lost",
+        "observe"
+      ],
+      [
+        "C07-lost",
+        "seal"
+      ],
+      [
+        "C07-lost",
+        "release"
+      ],
+      [
+        "C07-authority",
+        "acquire"
+      ],
+      [
+        "C07-authority",
+        "observe"
+      ],
+      [
+        "C07-authority",
+        "members"
+      ],
+      [
+        "C07-authority",
+        "authority"
+      ],
+      [
+        "C07-authority",
+        "seal"
+      ],
+      [
+        "C07-authority",
+        "release"
+      ],
+      [
+        "C07-reap",
+        "acquire"
+      ],
+      [
+        "C07-reap",
+        "observe"
+      ],
+      [
+        "C07-reap",
+        "members"
+      ],
+      [
+        "C07-reap",
+        "settle"
+      ],
+      [
+        "C07-reap",
+        "seal"
+      ],
+      [
+        "C07-reap",
+        "reap"
+      ],
+      [
+        "C07-reap",
+        "release"
+      ],
+      [
+        "C07-reuse",
+        "acquire"
+      ],
+      [
+        "C07-reuse",
+        "observe"
+      ],
+      [
+        "C07-reuse",
+        "members"
+      ],
+      [
+        "C07-reuse",
+        "settle"
+      ],
+      [
+        "C07-reuse",
+        "seal"
+      ],
+      [
+        "C07-reuse",
+        "reap"
+      ],
+      [
+        "C07-reuse",
+        "absent"
+      ],
+      [
+        "C07-reuse",
+        "release"
+      ],
+      [
+        "C07-release",
+        "acquire"
+      ],
+      [
+        "C07-release",
+        "observe"
+      ],
+      [
+        "C07-release",
+        "members"
+      ],
+      [
+        "C07-release",
+        "settle"
+      ],
+      [
+        "C07-release",
+        "seal"
+      ],
+      [
+        "C07-release",
+        "reap"
+      ],
+      [
+        "C07-release",
+        "absent"
+      ],
+      [
+        "C07-release",
+        "release"
+      ],
+      [
+        "C07-timeout",
+        "acquire"
+      ],
+      [
+        "C07-timeout",
+        "observe"
+      ],
+      [
+        "C07-timeout",
+        "members"
+      ],
+      [
+        "C07-timeout",
+        "settle"
+      ],
+      [
+        "C07-timeout",
+        "seal"
+      ],
+      [
+        "C07-timeout",
+        "reap"
+      ],
+      [
+        "C07-timeout",
+        "release"
+      ],
+      [
+        "R7-cutoff",
+        "acquire"
+      ],
+      [
+        "R7-cutoff",
+        "observe"
+      ],
+      [
+        "R7-cutoff",
+        "members"
+      ],
+      [
+        "R7-cutoff",
+        "authority"
+      ],
+      [
+        "R7-cutoff",
+        "kill"
+      ],
+      [
+        "R7-cutoff",
+        "settle"
+      ],
+      [
+        "R7-cutoff",
+        "seal"
+      ],
+      [
+        "R7-cutoff",
+        "reap"
+      ],
+      [
+        "R7-cutoff",
+        "absent"
+      ],
+      [
+        "R7-cutoff",
+        "release"
+      ],
+      [
+        "R7-early-cancel",
+        "acquire"
+      ],
+      [
+        "R7-early-cancel",
+        "observe"
+      ],
+      [
+        "R7-early-cancel",
+        "members"
+      ],
+      [
+        "R7-early-cancel",
+        "authority"
+      ],
+      [
+        "R7-early-cancel",
+        "kill"
+      ],
+      [
+        "R7-early-cancel",
+        "settle"
+      ],
+      [
+        "R7-early-cancel",
+        "seal"
+      ],
+      [
+        "R7-early-cancel",
+        "reap"
+      ],
+      [
+        "R7-early-cancel",
+        "absent"
+      ],
+      [
+        "R7-early-cancel",
+        "release"
+      ],
+      [
+        "R7-delayed",
+        "acquire"
+      ],
+      [
+        "R7-delayed",
+        "observe"
+      ],
+      [
+        "R7-delayed",
+        "members"
+      ],
+      [
+        "R7-delayed",
+        "authority"
+      ],
+      [
+        "R7-delayed",
+        "kill"
+      ],
+      [
+        "R7-delayed",
+        "settle"
+      ],
+      [
+        "R7-delayed",
+        "seal"
+      ],
+      [
+        "R7-delayed",
+        "reap"
+      ],
+      [
+        "R7-delayed",
+        "absent"
+      ],
+      [
+        "R7-delayed",
+        "release"
+      ],
+      [
+        "R7-race",
+        "acquire"
+      ],
+      [
+        "R7-race",
+        "observe"
+      ],
+      [
+        "R7-race",
+        "members"
+      ],
+      [
+        "R7-race",
+        "settle"
+      ],
+      [
+        "R7-race",
+        "seal"
+      ],
+      [
+        "R7-race",
+        "reap"
+      ],
+      [
+        "R7-race",
+        "absent"
+      ],
+      [
+        "R7-race",
+        "release"
+      ],
+      [
+        "R7-acquire",
+        "acquire"
+      ],
+      [
+        "R7-acquire",
+        "observe"
+      ],
+      [
+        "R7-acquire",
+        "members"
+      ],
+      [
+        "R7-acquire",
+        "authority"
+      ],
+      [
+        "R7-acquire",
+        "kill"
+      ],
+      [
+        "R7-acquire",
+        "settle"
+      ],
+      [
+        "R7-acquire",
+        "seal"
+      ],
+      [
+        "R7-acquire",
+        "reap"
+      ],
+      [
+        "R7-acquire",
+        "absent"
+      ],
+      [
+        "R7-acquire",
+        "release"
+      ],
+      [
+        "R7-acquire-expiry",
+        "acquire"
+      ],
+      [
+        "R7-acquire-expiry",
+        "observe"
+      ],
+      [
+        "R7-acquire-expiry",
+        "members"
+      ],
+      [
+        "R7-acquire-expiry",
+        "settle"
+      ],
+      [
+        "R7-acquire-expiry",
+        "seal"
+      ],
+      [
+        "R7-acquire-expiry",
+        "reap"
+      ],
+      [
+        "R7-acquire-expiry",
+        "release"
+      ],
+      [
+        "R7-exhausted",
+        "acquire"
+      ],
+      [
+        "R7-exhausted",
+        "observe"
+      ],
+      [
+        "R7-exhausted",
+        "members"
+      ],
+      [
+        "R7-exhausted",
+        "authority"
+      ],
+      [
+        "R7-exhausted",
+        "kill"
+      ],
+      [
+        "R7-exhausted",
+        "settlement_poll"
+      ],
+      [
+        "R7-exhausted",
+        "additional"
+      ],
+      [
+        "R7-exhausted",
+        "settle"
+      ],
+      [
+        "R7-exhausted",
+        "seal"
+      ],
+      [
+        "R7-exhausted",
+        "reap"
+      ],
+      [
+        "R7-exhausted",
+        "release"
+      ],
+      [
+        "R7-stalled",
+        "acquire"
+      ],
+      [
+        "R7-stalled",
+        "observe"
+      ],
+      [
+        "R7-stalled",
+        "members"
+      ],
+      [
+        "R7-stalled",
+        "authority"
+      ],
+      [
+        "R7-stalled",
+        "kill"
+      ],
+      [
+        "R7-stalled",
+        "settle"
+      ],
+      [
+        "R7-stalled",
+        "seal"
+      ],
+      [
+        "R7-stalled",
+        "reap"
+      ],
+      [
+        "R7-stalled",
+        "release"
+      ]
+    ]
+  },
+  "parity": {
+    "BUILD": "identical",
+    "R7_difference": "Retiring offset only",
+    "R7_shared": 28,
+    "replaced": [
+      "R7-expiry"
+    ]
+  },
+  "streams": {
+    "complete": true,
+    "deadline": false,
+    "delayed-writer": false,
+    "denied": false,
+    "overflow": false
+  }
+}

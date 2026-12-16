@@ -1,0 +1,1275 @@
+{
+  "application_sha256": "2aedeb0d441e1ff7a87cc3ac2f0c1b19af1b964cd0f9db68de3903930fe489f9",
+  "base": "482f269d84f4a676a0ca1b2a531c671f6e13fdec",
+  "build_sha256": "f0e3b08109125dc361218bbd06ce70da8bf20df61920e3d4e8eb419b10884031",
+  "common": {
+    "after": 353,
+    "after_sha256": "18299836763c01a55474b603e54e4a3077abd353ac800db7b40e5db93aa33fcc",
+    "before": 346,
+    "before_sha256": "db28221dceeab2ed10f0ef6161194efac54f7532d2b523a159ea20a0333e6397"
+  },
+  "contracts": {
+    "managed.crossing-rejection.ci6c1.v1": {
+      "direct": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+      "forms": [
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.exact-width.ci6c1.v1": {
+      "direct": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+      "forms": [
+        "x86-64.observation.managed-exact-width"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.memory-and32mi.ci6c1.v1": {
+      "direct": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.memory-cmp32mi.ci6c1.v1": {
+      "direct": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.memory-cmp32mr.ci6c1.v1": {
+      "direct": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.memory-cmp64mi32.ci6c1.v1": {
+      "direct": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.memory-or32rm.ci6c1.v1": {
+      "direct": "57b84cbbc968f451d965b443297a11f10dd35651c4e3543f4c5f5e0a9dee57a1",
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.prior-store.ci6c1.v1": {
+      "direct": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+      "forms": [
+        "x86-64.sequence.managed-prior-store"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.rep-progress.ci6c1.v1": {
+      "direct": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+      "forms": [
+        "x86-64.observation.managed-rep-progress"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "managed.scalar-faults.ci6c1.v1": {
+      "direct": "c95cfce96a15cabaffe4139ac98a834599f2bf36d9047ca3c43b9fe4b2cd8673",
+      "forms": [
+        "x86-64.observation.managed-scalar-faults"
+      ],
+      "prospective": {
+        "after": 413,
+        "after_sha256": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+        "before": 406,
+        "before_sha256": "666a1aeef3bd4e200b6924428b8115d2a5fa6f172b76a5a6cfd0aa432800da38"
+      }
+    },
+    "ordinary.arithmetic.flag_add.ci6c1.v1": {
+      "direct": "df3b2868370bcabc061af195b371eca5924460d28bac36681bcfa768be9b1d11",
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-flag-add"
+      ],
+      "prospective": {
+        "after": 424,
+        "after_sha256": "8580444d867f1c52bef53f50924b43cb6793ede2452a9ad7f321a7711703085b",
+        "before": 417,
+        "before_sha256": "301d4932adbcfd704984528ca226b0c7ff1621eaaa39e82311b9edaed97f6f5f"
+      }
+    },
+    "ordinary.arithmetic.imul_immediate.ci6c1.v1": {
+      "direct": "2039c469f5c75bb0d704b3bc00b181f0350899bdde94c8dd1a0bdef588e2044a",
+      "forms": [
+        "x86-64.imul.r32-r32-imm32"
+      ],
+      "prospective": {
+        "after": 431,
+        "after_sha256": "b3ee22328071624648a26d1987d0c0816ecbb847e4530f5cba552c65a13c04f2",
+        "before": 424,
+        "before_sha256": "0f194e1296c9e48c2d48e1864a021ceecc303df4c5bb69adeaa2c0d7b63e614a"
+      }
+    },
+    "ordinary.arithmetic.memory_and32mi.ci6c1.v1": {
+      "direct": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "prospective": {
+        "after": 431,
+        "after_sha256": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+        "before": 424,
+        "before_sha256": "219fbea1cd2032e4d5176aadf424a6e37fe3f15ed67635acf7095a464d31aa50"
+      }
+    },
+    "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": {
+      "direct": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "prospective": {
+        "after": 431,
+        "after_sha256": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+        "before": 424,
+        "before_sha256": "219fbea1cd2032e4d5176aadf424a6e37fe3f15ed67635acf7095a464d31aa50"
+      }
+    },
+    "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": {
+      "direct": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "prospective": {
+        "after": 431,
+        "after_sha256": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+        "before": 424,
+        "before_sha256": "219fbea1cd2032e4d5176aadf424a6e37fe3f15ed67635acf7095a464d31aa50"
+      }
+    },
+    "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": {
+      "direct": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "prospective": {
+        "after": 431,
+        "after_sha256": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+        "before": 424,
+        "before_sha256": "219fbea1cd2032e4d5176aadf424a6e37fe3f15ed67635acf7095a464d31aa50"
+      }
+    },
+    "ordinary.arithmetic.memory_or32rm.ci6c1.v1": {
+      "direct": "ce2bd5aeacd64fff6ad7a5be730523a8abae2789dcc538d7051cdcaed25a9180",
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "prospective": {
+        "after": 431,
+        "after_sha256": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+        "before": 424,
+        "before_sha256": "219fbea1cd2032e4d5176aadf424a6e37fe3f15ed67635acf7095a464d31aa50"
+      }
+    },
+    "ordinary.arithmetic.observe_add_byte.ci6c1.v1": {
+      "direct": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-observe-add-byte"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+        "before": 418,
+        "before_sha256": "a463568cd3203d6e1dd4e47c30ec40f9b343b38b073c59979bacf43df39ed147"
+      }
+    },
+    "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": {
+      "direct": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+      "forms": [
+        "x86-64.mov.ah-dl.leaf",
+        "x86-64.observation.differential-observe-mov-ah"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+        "before": 418,
+        "before_sha256": "a463568cd3203d6e1dd4e47c30ec40f9b343b38b073c59979bacf43df39ed147"
+      }
+    },
+    "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": {
+      "direct": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+      "forms": [
+        "x86-64.mov.ax-dx.leaf",
+        "x86-64.observation.differential-observe-mov-ax"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+        "before": 418,
+        "before_sha256": "a463568cd3203d6e1dd4e47c30ec40f9b343b38b073c59979bacf43df39ed147"
+      }
+    },
+    "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": {
+      "direct": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+      "forms": [
+        "x86-64.mov.eax-edx.leaf",
+        "x86-64.observation.differential-observe-mov-eax"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+        "before": 418,
+        "before_sha256": "a463568cd3203d6e1dd4e47c30ec40f9b343b38b073c59979bacf43df39ed147"
+      }
+    },
+    "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": {
+      "direct": "939a2d6c965b59cae04b3fa34ac8132c0c6523b9638f3d923b4647f86ca0ce8a",
+      "forms": [
+        "x86-64.shr.r32-cl.leaf",
+        "x86-64.observation.differential-observe-shr-dword"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+        "before": 418,
+        "before_sha256": "a463568cd3203d6e1dd4e47c30ec40f9b343b38b073c59979bacf43df39ed147"
+      }
+    },
+    "ordinary.arithmetic.sequence_alias.ci6c1.v1": {
+      "direct": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+      "forms": [
+        "x86-64.sequence.differential-sequence-alias"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+        "before": 418,
+        "before_sha256": "4b6b319ce0352ffc9a1dee6481841c3fc56eeb456c0674c991810cb517a9b767"
+      }
+    },
+    "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": {
+      "direct": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+      "forms": [
+        "x86-64.sequence.differential-sequence-carry-borrow"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+        "before": 418,
+        "before_sha256": "4b6b319ce0352ffc9a1dee6481841c3fc56eeb456c0674c991810cb517a9b767"
+      }
+    },
+    "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": {
+      "direct": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+      "forms": [
+        "x86-64.sequence.differential-sequence-flag-preserve"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+        "before": 418,
+        "before_sha256": "4b6b319ce0352ffc9a1dee6481841c3fc56eeb456c0674c991810cb517a9b767"
+      }
+    },
+    "ordinary.arithmetic.sequence_join.ci6c1.v1": {
+      "direct": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+      "forms": [
+        "x86-64.sequence.differential-sequence-join"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+        "before": 418,
+        "before_sha256": "4b6b319ce0352ffc9a1dee6481841c3fc56eeb456c0674c991810cb517a9b767"
+      }
+    },
+    "ordinary.arithmetic.sequence_shift.ci6c1.v1": {
+      "direct": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+      "forms": [
+        "x86-64.sequence.differential-sequence-shift"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+        "before": 418,
+        "before_sha256": "4b6b319ce0352ffc9a1dee6481841c3fc56eeb456c0674c991810cb517a9b767"
+      }
+    },
+    "ordinary.arithmetic.sequence_stack.ci6c1.v1": {
+      "direct": "3878449989cb1342d9db5dba534dc954f2e37e00639c5bf7cfc12117d7037df8",
+      "forms": [
+        "x86-64.sequence.differential-sequence-stack"
+      ],
+      "prospective": {
+        "after": 425,
+        "after_sha256": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+        "before": 418,
+        "before_sha256": "4b6b319ce0352ffc9a1dee6481841c3fc56eeb456c0674c991810cb517a9b767"
+      }
+    },
+    "ordinary.arithmetic.shift_dword.ci6c1.v1": {
+      "direct": "df3b2868370bcabc061af195b371eca5924460d28bac36681bcfa768be9b1d11",
+      "forms": [
+        "x86-64.shr.r32-cl.leaf",
+        "x86-64.observation.differential-shift-dword"
+      ],
+      "prospective": {
+        "after": 424,
+        "after_sha256": "8580444d867f1c52bef53f50924b43cb6793ede2452a9ad7f321a7711703085b",
+        "before": 417,
+        "before_sha256": "301d4932adbcfd704984528ca226b0c7ff1621eaaa39e82311b9edaed97f6f5f"
+      }
+    }
+  },
+  "direct_count": 459,
+  "direct_sha256": "5dc99388cac1acc6f74c6d7983f2b6edadda84be8da9cdd0a3770b827e15c122",
+  "github_delta": {
+    ".github/workflows/compilation-units-native.yml": [
+      "1f12ae6bfd992b29c8626a4ea28a2e2a3e3ff63f0f75c310529153af2f6c5594",
+      "7d28a4aad146d99aed25a2dd6a973298f68d55744eec8cdfb603419e96a14b68"
+    ]
+  },
+  "github_tree": "ad956d65625cc4ece06e0277dc24081571e15ad3",
+  "preflight": {
+    "actual": "3fc41ec422e3ad782306494aeb1bdf25197d13b2517c6483b911d0b73b18199c",
+    "case": "test_producer_and_preflight_require_both_references",
+    "diagnostic": "bound source differs: .github/actions/native-test/action.yml",
+    "expected": "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+    "expression": "with self.assertRaisesRegex(ValueError, \"incomplete capture: .*Release\"):",
+    "path": ".github/actions/native-test/action.yml",
+    "result": "AssertionError: \"incomplete capture: .*Release\" does not match \"bound source differs: .github/actions/native-test/action.yml\""
+  },
+  "previous_failures": {
+    "test_coverage": [
+      {
+        "case": "test_cpu3c_named_claims_require_every_new_ordinary_configuration (__main__.HostedQualificationAcceptanceTests.test_cpu3c_named_claims_require_every_new_ordinary_configuration)",
+        "expression": "self.assertEqual(result, 0)",
+        "result": "AssertionError: 1 != 0"
+      },
+      {
+        "case": "test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases)",
+        "expression": "self.assertTrue(all(row[\"status\"] == \"unavailable\" for row in report[\"acceptance\"][\"claims\"]))",
+        "result": "AssertionError: False is not true"
+      },
+      {
+        "case": "test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base)",
+        "expression": "self.assertEqual(result, 0)",
+        "result": "AssertionError: 1 != 0"
+      },
+      {
+        "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='unavailable')",
+        "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+        "result": "AssertionError: 'stale' != 'unavailable'"
+      },
+      {
+        "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='missing')",
+        "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+        "result": "AssertionError: 'stale' != 'partial'"
+      },
+      {
+        "case": "test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report)",
+        "expression": "self.assertEqual(result, 0)",
+        "result": "AssertionError: 1 != 0"
+      },
+      {
+        "case": "test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim)",
+        "expression": "self.assertEqual(observation[\"status\"], \"qualified\")",
+        "result": "AssertionError: 'stale' != 'qualified'"
+      },
+      {
+        "case": "test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate (__main__.HostedQualificationAcceptanceTests.test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate)",
+        "expression": "self.assertEqual(result, 0)",
+        "result": "AssertionError: 1 != 0"
+      },
+      {
+        "case": "test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted)",
+        "expression": "self.assertEqual(len(report[\"acceptance\"][\"failures\"]), 2)",
+        "result": "AssertionError: 3 != 2"
+      }
+    ],
+    "test_qualification_evidence": [
+      {
+        "case": "test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)",
+        "expression": "self.assertEqual(forms[name][\"status\"], \"qualified\")",
+        "result": "AssertionError: 'stale' != 'qualified'"
+      },
+      {
+        "case": "test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims (__main__.HostedOrdinaryAssociationTests.test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims)",
+        "expression": "self.assertTrue(all(row[\"kind\"] == \"sequence\" and row[\"status\"] == \"qualified\" for row in sequences))",
+        "result": "AssertionError: False is not true"
+      },
+      {
+        "case": "test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)",
+        "expression": "self.assertEqual(len(qualified), 13)",
+        "result": "AssertionError: 0 != 13"
+      },
+      {
+        "case": "test_memory_instruction_requires_both_live_owners (__main__.HostedOrdinaryAssociationTests.test_memory_instruction_requires_both_live_owners)",
+        "expression": "self.assertEqual(passed[\"acceptance\"][\"status\"], \"passed\")",
+        "result": "AssertionError: 'failed' != 'passed'"
+      }
+    ]
+  },
+  "revision": "ee9d89036ab510ec8feef4126ee03a48e2023c45",
+  "selections": {
+    "LEGACY_SOURCE_PATHS": {
+      "added": [],
+      "after": 19,
+      "after_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "before": 19,
+      "before_sha256": "8c059933b2b083571b1e6d6ebc0e0f2f2385b2d153902a0e221b145c57851f63",
+      "edited": [],
+      "removed": []
+    },
+    "PRE_EXEC_SOURCE_PATHS": {
+      "added": [],
+      "after": 30,
+      "after_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "before": 30,
+      "before_sha256": "e2ba75f6369050df3429c6d6513913b1b677be645ea10a461aa6789e93d88564",
+      "edited": [],
+      "removed": []
+    },
+    "PRE_HOST_SOURCE_PATHS": {
+      "added": [],
+      "after": 26,
+      "after_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "before": 26,
+      "before_sha256": "f2b6d6415cbb73a85e539c84b3d56b24c9f24451f078a629e2428d8515a82ca2",
+      "edited": [],
+      "removed": []
+    },
+    "PRE_SPLIT_SOURCE_PATHS": {
+      "added": [],
+      "after": 31,
+      "after_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "before": 31,
+      "before_sha256": "7d88d62860cccd9432ec4e460e4ac3402c378da8ca4ede581772110fc35543bb",
+      "edited": [],
+      "removed": []
+    },
+    "SOURCE_PATHS": {
+      "added": [],
+      "after": 34,
+      "after_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "before": 34,
+      "before_sha256": "c244e92a2867e48040f1d4ba3189c7a5421a6eb35df4fd780984c0d0d9ad2ce2",
+      "edited": [],
+      "removed": []
+    },
+    "application": {
+      "added": [
+        "tools/compilation-units/reserved_test.go",
+        "tools/internal/cteststage/boundary_test.go",
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/cteststage/retirement_test.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/observe_darwin_test.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/observe_linux_test.go",
+        "tools/internal/reservedwait/observe_wait_test.go",
+        "tools/internal/reservedwait/owner.go",
+        "tools/internal/reservedwait/owner_test.go",
+        "tools/internal/reservedwait/testkit/script.go"
+      ],
+      "after": 1835,
+      "after_sha256": "11b1d83586126b9d7d8b43828be607886e5e9a71876ea071ec9c0f606de2d564",
+      "before": 1828,
+      "before_sha256": "7454c70625836fe9bb9e72aba5090a3fbfd4a48cab872d7d2096e7a2af90ee0e",
+      "edited": [
+        ".github/workflows/compilation-units-native.yml",
+        "tools/compilation-units/README.md",
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/capture_test.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/owner_test.go",
+        "tools/compilation-units/provenance.go",
+        "tools/compilation-units/terminal_test.go",
+        "tools/compilation-units/validate_test.go",
+        "tools/internal/ctestsession/inputs.go",
+        "tools/internal/ctestsession/inputs_test.go",
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_darwin.go",
+        "tools/compilation-units/observe_darwin_test.go",
+        "tools/compilation-units/observe_linux.go",
+        "tools/compilation-units/observe_linux_test.go",
+        "tools/compilation-units/observe_wait_test.go"
+      ]
+    },
+    "block-recovery": {
+      "added": [],
+      "after": 21,
+      "after_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "before": 21,
+      "before_sha256": "55fc9056c915d338e20c6223c6db8bbd59e0b861595ed592cf1e50d564aba25b",
+      "edited": [],
+      "removed": []
+    },
+    "bootstrap": {
+      "added": [],
+      "after": 8,
+      "after_sha256": "1c5699a4f56c8f7b0d707b35555a2031f4b79ce4d1bfcd67b5369e7a8874bb10",
+      "before": 8,
+      "before_sha256": "b84d1fa658d08390d9111b76d32be0e2001f3cd6ff85a8b69afd03235eae75a7",
+      "edited": [
+        "tools/internal/ctestsession/inputs.go"
+      ],
+      "removed": []
+    },
+    "compilation-units": {
+      "added": [
+        "tools/compilation-units/reserved_test.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/observe_darwin_test.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/observe_linux_test.go",
+        "tools/internal/reservedwait/observe_wait_test.go",
+        "tools/internal/reservedwait/owner.go",
+        "tools/internal/reservedwait/owner_test.go",
+        "tools/internal/reservedwait/testkit/script.go"
+      ],
+      "after": 34,
+      "after_sha256": "96f865fc8d7772c21f87048b3f686e40beeb5a25ca48ba460bc4a355555f4ad8",
+      "before": 30,
+      "before_sha256": "1565f5750662a71eeb42fed2214175724eb8460ee2d28e0e896d4fe8bd6d9eaa",
+      "edited": [
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/capture_test.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/owner_test.go",
+        "tools/compilation-units/provenance.go",
+        "tools/compilation-units/terminal_test.go",
+        "tools/compilation-units/validate_test.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_darwin.go",
+        "tools/compilation-units/observe_darwin_test.go",
+        "tools/compilation-units/observe_linux.go",
+        "tools/compilation-units/observe_linux_test.go",
+        "tools/compilation-units/observe_wait_test.go"
+      ]
+    },
+    "docs/research/compilation-backend-lifetimes/capture_contract.py": {
+      "added": [],
+      "after": 149,
+      "after_sha256": "384a9e73cc45ae496d3702dccdf5e78a2d9ca24042d57c0b5affe21d58e5985c",
+      "before": 149,
+      "before_sha256": "384a9e73cc45ae496d3702dccdf5e78a2d9ca24042d57c0b5affe21d58e5985c",
+      "edited": [],
+      "removed": []
+    },
+    "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": {
+      "added": [],
+      "after": 224,
+      "after_sha256": "d018705ce563392ed5d16707a467925b248954faccc539f04e7090549a7c5ac2",
+      "before": 224,
+      "before_sha256": "d018705ce563392ed5d16707a467925b248954faccc539f04e7090549a7c5ac2",
+      "edited": [],
+      "removed": []
+    },
+    "guard": {
+      "added": [
+        "tools/compilation-units/reserved_test.go",
+        "tools/internal/cteststage/boundary_test.go",
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/cteststage/retirement_test.go",
+        "tools/internal/reservedwait/",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/observe_darwin_test.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/observe_linux_test.go",
+        "tools/internal/reservedwait/observe_wait_test.go",
+        "tools/internal/reservedwait/owner.go",
+        "tools/internal/reservedwait/owner_test.go",
+        "tools/internal/reservedwait/testkit/",
+        "tools/internal/reservedwait/testkit/script.go"
+      ],
+      "after": 2104,
+      "after_sha256": "c6cd90400b0b66e03e94583c005ab6e6962294df3f62a9ff17f9a37ed170c394",
+      "before": 2095,
+      "before_sha256": "0230706f40e29477fefd5131e7b121a3856ded5927c8a3e3871c3494f9d62cdc",
+      "edited": [
+        ".github/workflows/compilation-units-native.yml",
+        "tools/compilation-units/README.md",
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/capture_test.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/owner_test.go",
+        "tools/compilation-units/provenance.go",
+        "tools/compilation-units/terminal_test.go",
+        "tools/compilation-units/validate_test.go",
+        "tools/internal/ctestsession/inputs.go",
+        "tools/internal/ctestsession/inputs_test.go",
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_darwin.go",
+        "tools/compilation-units/observe_darwin_test.go",
+        "tools/compilation-units/observe_linux.go",
+        "tools/compilation-units/observe_linux_test.go",
+        "tools/compilation-units/observe_wait_test.go"
+      ]
+    },
+    "launcher": {
+      "added": [],
+      "after": 14,
+      "after_sha256": "0c5a66230d1e8633c26827e86b1e828fbc6e7c6b6c428d012ae0a37767ffc83e",
+      "before": 14,
+      "before_sha256": "7eb7a3f03445ddb4fe717af355182cc45ccc7135c8d11d00a814ae19aa37c0b7",
+      "edited": [
+        "tools/internal/ctestsession/inputs.go",
+        "tools/internal/ctestsession/inputs_test.go"
+      ],
+      "removed": []
+    },
+    "module": {
+      "added": [],
+      "after": 2,
+      "after_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "before": 2,
+      "before_sha256": "a673d23d9fc0d31e731a702ee910fb08e514d31f7a1aac8012f667662170505c",
+      "edited": [],
+      "removed": []
+    },
+    "native_differential": {
+      "added": [],
+      "after": 102,
+      "after_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "before": 102,
+      "before_sha256": "cfdee9bb2efa2fce3f99c20034f4b7285c8c50fe2fc9ea3fc4058bbafb58b0d7",
+      "edited": [],
+      "removed": []
+    },
+    "ordinary_applicability": {
+      "added": [
+        "tools/compilation-units/reserved_test.go",
+        "tools/internal/cteststage/boundary_test.go",
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/cteststage/retirement_test.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/observe_darwin_test.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/observe_linux_test.go",
+        "tools/internal/reservedwait/observe_wait_test.go",
+        "tools/internal/reservedwait/owner.go",
+        "tools/internal/reservedwait/owner_test.go",
+        "tools/internal/reservedwait/testkit/script.go"
+      ],
+      "after": 1053,
+      "after_sha256": "ec8844f8eeed38e6518005d96052c3abdd1c2f299ec4f0ab1d7e839487845bf7",
+      "before": 1046,
+      "before_sha256": "d2265009ecd0f42e6a37f376950baf8371daf5f9e0d707129f7c90284da9690b",
+      "edited": [
+        ".github/workflows/compilation-units-native.yml",
+        "tools/compilation-units/README.md",
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/capture_test.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/owner_test.go",
+        "tools/compilation-units/provenance.go",
+        "tools/compilation-units/terminal_test.go",
+        "tools/compilation-units/validate_test.go",
+        "tools/internal/ctestsession/inputs.go",
+        "tools/internal/ctestsession/inputs_test.go",
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_darwin.go",
+        "tools/compilation-units/observe_darwin_test.go",
+        "tools/compilation-units/observe_linux.go",
+        "tools/compilation-units/observe_linux_test.go",
+        "tools/compilation-units/observe_wait_test.go"
+      ]
+    },
+    "pilot": {
+      "added": [],
+      "after": 854,
+      "after_sha256": "b9e71e5480bf42e41b43af398c8ad791e4eb68820f0de9dd789957879735c58d",
+      "before": 854,
+      "before_sha256": "b9e71e5480bf42e41b43af398c8ad791e4eb68820f0de9dd789957879735c58d",
+      "edited": [],
+      "removed": []
+    },
+    "reviewed": {
+      "added": [
+        "tools/compilation-units/reserved_test.go",
+        "tools/internal/cteststage/boundary_test.go",
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/cteststage/retirement_test.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/observe_darwin_test.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/observe_linux_test.go",
+        "tools/internal/reservedwait/observe_wait_test.go",
+        "tools/internal/reservedwait/owner.go",
+        "tools/internal/reservedwait/owner_test.go",
+        "tools/internal/reservedwait/testkit/script.go"
+      ],
+      "after": 1956,
+      "after_sha256": "d38c0f5c13e0e0f7a4c48d646f0766e14a94dd1a049d73c3cc3385202c93bae8",
+      "before": 1949,
+      "before_sha256": "ae7934e08a02092fcba2f93592bd5aab04749ee852d77e215e341246a9ec625a",
+      "edited": [
+        ".github/workflows/compilation-units-native.yml",
+        "tools/compilation-units/README.md",
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/capture_test.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/owner_test.go",
+        "tools/compilation-units/provenance.go",
+        "tools/compilation-units/terminal_test.go",
+        "tools/compilation-units/validate_test.go",
+        "tools/internal/ctestsession/inputs.go",
+        "tools/internal/ctestsession/inputs_test.go",
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_darwin.go",
+        "tools/compilation-units/observe_darwin_test.go",
+        "tools/compilation-units/observe_linux.go",
+        "tools/compilation-units/observe_linux_test.go",
+        "tools/compilation-units/observe_wait_test.go"
+      ]
+    },
+    "runner/darwin": {
+      "added": [
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 15,
+      "after_sha256": "f13b2f402b4472bbaf04cd03674324dc05f781db16e9dd6da74413ddeb5e7065",
+      "before": 14,
+      "before_sha256": "3c44744f87b8735b6e373d74af700ee8d36ed0b24719b3dd4eecf607e03056a4",
+      "edited": [
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/provenance.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_darwin.go"
+      ]
+    },
+    "runner/linux": {
+      "added": [
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 15,
+      "after_sha256": "b24e4e47fae712435c9df33d75e33ddd01bde83b612f5d78ee52b4e2e5867d57",
+      "before": 14,
+      "before_sha256": "2a29a4ed8fa56270fa9ed74a12f5596f09ea4d126cc47ac83fe8661f5e9bc770",
+      "edited": [
+        "tools/compilation-units/capture.go",
+        "tools/compilation-units/owner.go",
+        "tools/compilation-units/provenance.go"
+      ],
+      "removed": [
+        "tools/compilation-units/observe.go",
+        "tools/compilation-units/observe_linux.go"
+      ]
+    },
+    "shared_scalar": {
+      "added": [],
+      "after": 21,
+      "after_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "before": 21,
+      "before_sha256": "93b181c318862ec119183a068c45f294a9636c5a8bbf0b997ee85630499ee48a",
+      "edited": [],
+      "removed": []
+    },
+    "tests/benchmarks/compilation/verify.py": {
+      "added": [],
+      "after": 197,
+      "after_sha256": "b7f343aa94067e1ac9c307051f9133926a14069db627e1646d061aa717a6d002",
+      "before": 197,
+      "before_sha256": "b7f343aa94067e1ac9c307051f9133926a14069db627e1646d061aa717a6d002",
+      "edited": [],
+      "removed": []
+    },
+    "vendor": {
+      "added": [],
+      "after": 26,
+      "after_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "before": 26,
+      "before_sha256": "2e71f7c3858af55af930558267a7422e8a4d0997e8d233de748e15c53b88ff6b",
+      "edited": [],
+      "removed": []
+    },
+    "worker": {
+      "added": [
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 58,
+      "after_sha256": "818562cb8f46c1b0f690ea12d2d2a336a09f2740ec4cdeecf5d466f6ebf8cc00",
+      "before": 54,
+      "before_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "edited": [
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": []
+    },
+    "worker/darwin/amd64": {
+      "added": [
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 58,
+      "after_sha256": "818562cb8f46c1b0f690ea12d2d2a336a09f2740ec4cdeecf5d466f6ebf8cc00",
+      "before": 54,
+      "before_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "edited": [
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": []
+    },
+    "worker/darwin/arm64": {
+      "added": [
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_darwin.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 58,
+      "after_sha256": "818562cb8f46c1b0f690ea12d2d2a336a09f2740ec4cdeecf5d466f6ebf8cc00",
+      "before": 54,
+      "before_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "edited": [
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": []
+    },
+    "worker/linux/amd64": {
+      "added": [
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 58,
+      "after_sha256": "2b6c0d0ade5c87cfbfde118578096be9d9680811de2d71461d20fb2395e7b57e",
+      "before": 54,
+      "before_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "edited": [
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": []
+    },
+    "worker/linux/arm64": {
+      "added": [
+        "tools/internal/cteststage/retirement.go",
+        "tools/internal/reservedwait/observe.go",
+        "tools/internal/reservedwait/observe_linux.go",
+        "tools/internal/reservedwait/owner.go"
+      ],
+      "after": 58,
+      "after_sha256": "2b6c0d0ade5c87cfbfde118578096be9d9680811de2d71461d20fb2395e7b57e",
+      "before": 54,
+      "before_sha256": "68b56c8a56050b3fac9e07c2d084e4807757bc7da11962521f539f9bf55ff5c2",
+      "edited": [
+        "tools/internal/cteststage/live.go",
+        "tools/internal/cteststage/live_process.go"
+      ],
+      "removed": []
+    }
+  },
+  "source_mutations_accepted": {
+    "BUILD": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_darwin.go": false,
+      "omit tools/internal/reservedwait/observe_darwin_test.go": false,
+      "omit tools/internal/reservedwait/observe_linux.go": false,
+      "omit tools/internal/reservedwait/observe_linux_test.go": false,
+      "omit tools/internal/reservedwait/observe_wait_test.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "omit tools/internal/reservedwait/owner_test.go": false,
+      "omit tools/internal/reservedwait/testkit/script.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_darwin.go": false,
+      "replace tools/internal/reservedwait/observe_darwin_test.go": false,
+      "replace tools/internal/reservedwait/observe_linux.go": false,
+      "replace tools/internal/reservedwait/observe_linux_test.go": false,
+      "replace tools/internal/reservedwait/observe_wait_test.go": false,
+      "replace tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/owner_test.go": false,
+      "replace tools/internal/reservedwait/testkit/script.go": false
+    },
+    "runner/darwin": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_darwin.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_darwin.go": false,
+      "replace tools/internal/reservedwait/owner.go": false
+    },
+    "runner/linux": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_linux.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_linux.go": false,
+      "replace tools/internal/reservedwait/owner.go": false
+    },
+    "worker/darwin/amd64": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_darwin.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_darwin.go": false,
+      "replace tools/internal/reservedwait/owner.go": false
+    },
+    "worker/darwin/arm64": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_darwin.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_darwin.go": false,
+      "replace tools/internal/reservedwait/owner.go": false
+    },
+    "worker/linux/amd64": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_linux.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_linux.go": false,
+      "replace tools/internal/reservedwait/owner.go": false
+    },
+    "worker/linux/arm64": {
+      "add": false,
+      "omit tools/internal/reservedwait/observe.go": false,
+      "omit tools/internal/reservedwait/observe_linux.go": false,
+      "omit tools/internal/reservedwait/owner.go": false,
+      "replace tools/internal/reservedwait/observe.go": false,
+      "replace tools/internal/reservedwait/observe_linux.go": false,
+      "replace tools/internal/reservedwait/owner.go": false
+    }
+  },
+  "successors": [],
+  "superseded_prospective": {
+    "managed.crossing-rejection.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.exact-width.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.memory-and32mi.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.memory-cmp32mi.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.memory-cmp32mr.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.memory-cmp64mi32.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.memory-or32rm.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.prior-store.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.rep-progress.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "managed.scalar-faults.ci6c1.v1": {
+      "corrected": "43046e111df667b126bf0d3fbe556d1d5d703c03bbb44774ab581920cfb62dc9",
+      "superseded": "390965d6b12a2db501184d92c0de071b61289f23396ecf5fec4634a326401ff8"
+    },
+    "ordinary.arithmetic.flag_add.ci6c1.v1": {
+      "corrected": "8580444d867f1c52bef53f50924b43cb6793ede2452a9ad7f321a7711703085b",
+      "superseded": "9e04b9f3ba4696eb80c5ff7ac0827b1ffc3e899e72d28c5bc199dee284703e50"
+    },
+    "ordinary.arithmetic.imul_immediate.ci6c1.v1": {
+      "corrected": "b3ee22328071624648a26d1987d0c0816ecbb847e4530f5cba552c65a13c04f2",
+      "superseded": "50539993b0d13dbe826e8e3b38cc85e269ea36d34c495c97ac0523bb29abaee9"
+    },
+    "ordinary.arithmetic.memory_and32mi.ci6c1.v1": {
+      "corrected": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+      "superseded": "5eb23b78c05b1042521c7f7afde886d1893311c60306a78d2e81ab90e6594b46"
+    },
+    "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1": {
+      "corrected": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+      "superseded": "5eb23b78c05b1042521c7f7afde886d1893311c60306a78d2e81ab90e6594b46"
+    },
+    "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1": {
+      "corrected": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+      "superseded": "5eb23b78c05b1042521c7f7afde886d1893311c60306a78d2e81ab90e6594b46"
+    },
+    "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1": {
+      "corrected": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+      "superseded": "5eb23b78c05b1042521c7f7afde886d1893311c60306a78d2e81ab90e6594b46"
+    },
+    "ordinary.arithmetic.memory_or32rm.ci6c1.v1": {
+      "corrected": "b5d92fb07169acb0891efb4d1f37c2049c5f3d2342797005485425dfecaf2393",
+      "superseded": "5eb23b78c05b1042521c7f7afde886d1893311c60306a78d2e81ab90e6594b46"
+    },
+    "ordinary.arithmetic.observe_add_byte.ci6c1.v1": {
+      "corrected": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+      "superseded": "686017cc2e15eadf041881a15a57a691c86a91dd25df7cbbe8afea0def1c951e"
+    },
+    "ordinary.arithmetic.observe_mov_ah.ci6c1.v1": {
+      "corrected": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+      "superseded": "686017cc2e15eadf041881a15a57a691c86a91dd25df7cbbe8afea0def1c951e"
+    },
+    "ordinary.arithmetic.observe_mov_ax.ci6c1.v1": {
+      "corrected": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+      "superseded": "686017cc2e15eadf041881a15a57a691c86a91dd25df7cbbe8afea0def1c951e"
+    },
+    "ordinary.arithmetic.observe_mov_eax.ci6c1.v1": {
+      "corrected": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+      "superseded": "686017cc2e15eadf041881a15a57a691c86a91dd25df7cbbe8afea0def1c951e"
+    },
+    "ordinary.arithmetic.observe_shr_dword.ci6c1.v1": {
+      "corrected": "066335a9a11a974b5043ea6a1dd6bd0b8f1fcd8cb6cd62681a07a07f63ede690",
+      "superseded": "686017cc2e15eadf041881a15a57a691c86a91dd25df7cbbe8afea0def1c951e"
+    },
+    "ordinary.arithmetic.sequence_alias.ci6c1.v1": {
+      "corrected": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+      "superseded": "58bd9e459342b00ce47cbd70ee56c6924de6b413ba776b8c3a6db559cd15d508"
+    },
+    "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1": {
+      "corrected": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+      "superseded": "58bd9e459342b00ce47cbd70ee56c6924de6b413ba776b8c3a6db559cd15d508"
+    },
+    "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1": {
+      "corrected": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+      "superseded": "58bd9e459342b00ce47cbd70ee56c6924de6b413ba776b8c3a6db559cd15d508"
+    },
+    "ordinary.arithmetic.sequence_join.ci6c1.v1": {
+      "corrected": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+      "superseded": "58bd9e459342b00ce47cbd70ee56c6924de6b413ba776b8c3a6db559cd15d508"
+    },
+    "ordinary.arithmetic.sequence_shift.ci6c1.v1": {
+      "corrected": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+      "superseded": "58bd9e459342b00ce47cbd70ee56c6924de6b413ba776b8c3a6db559cd15d508"
+    },
+    "ordinary.arithmetic.sequence_stack.ci6c1.v1": {
+      "corrected": "4695f3be1ba4cd5d647782cd9f71fa637157d64d539753710c877380acf892f9",
+      "superseded": "58bd9e459342b00ce47cbd70ee56c6924de6b413ba776b8c3a6db559cd15d508"
+    },
+    "ordinary.arithmetic.shift_dword.ci6c1.v1": {
+      "corrected": "8580444d867f1c52bef53f50924b43cb6793ede2452a9ad7f321a7711703085b",
+      "superseded": "9e04b9f3ba4696eb80c5ff7ac0827b1ffc3e899e72d28c5bc199dee284703e50"
+    }
+  },
+  "tool_delta": {
+    "tools/compilation-units/README.md": [
+      "9b388488c4e0585d38338e8f70721a44b81656ccde40cb43a5d583c4c013e49e",
+      "eddc3bcd8313d8cbcb5c2f79acaf79344952f6d15a345a7cc1bd49ea7324a44b"
+    ],
+    "tools/compilation-units/capture.go": [
+      "04cbc65e83839e4ee725cb86f14d05d96c47f5cd1d3c97d6f2d5d2058e70974b",
+      "d55f812e7c48366faad363b8f28d037eea05687529c764ea3909bbe74a004851"
+    ],
+    "tools/compilation-units/capture_test.go": [
+      "6aa19cf0344297087c57481531d67c65c5c5ee1bbffd2b67be394aa8f4bfd2f2",
+      "fb60aa563421e2df238bbdbb2e9f084b1847bbd2aad028459799107adaf92d2a"
+    ],
+    "tools/compilation-units/observe.go": [
+      "521090e9c1ed75732a3c166c2f8198e82cbcc02c73c9436ddc343fdf8de86367",
+      null
+    ],
+    "tools/compilation-units/observe_darwin.go": [
+      "e520064a615866fe981a399ac7afee72cea14a22592e088cb38dadfd0accabca",
+      null
+    ],
+    "tools/compilation-units/observe_darwin_test.go": [
+      "1516fe8a78006cc9a38a4c87e496a8465e6cb6080065a299bc91e5446e4239ba",
+      null
+    ],
+    "tools/compilation-units/observe_linux.go": [
+      "95206952aa5c80a0aee0434e642b28d52281c1423b093405c828fa073f115ba6",
+      null
+    ],
+    "tools/compilation-units/observe_linux_test.go": [
+      "ebdf260381e488aecbb5f8e5c508b449f5bd7f75e8c1d552164a2ea7760e1118",
+      null
+    ],
+    "tools/compilation-units/observe_wait_test.go": [
+      "ae57e53cf247e9ac00778a170da30900deaca7210cc15c4d11ab148c80f22d55",
+      null
+    ],
+    "tools/compilation-units/owner.go": [
+      "e1230464c54b522bd60e7240ca66aa18aa031473d89a528b5b29635d42a94096",
+      "e0264bd44a76fd7933d42b26917f4710d2b6b401eb68aa45b3ab3c35d59ec3f4"
+    ],
+    "tools/compilation-units/owner_test.go": [
+      "af99a91cb62373794893c725bb981991cc121abc08c1695ca3d0bd89d66de26b",
+      "69bdb8b8e4d86d6b6c91fa36f1eac39a3a088a7e95ef5bf08c30bef839f8c1c3"
+    ],
+    "tools/compilation-units/provenance.go": [
+      "8066404265432ac140af940ff7f7a4280a5001ad277cc3cf1409000267a1b3e6",
+      "6fbb9f9a27cd3d4bb7e4f59ed40668773776140fe2c08821c3c638333357ba08"
+    ],
+    "tools/compilation-units/reserved_test.go": [
+      null,
+      "ce2ea760973ef0bf992635ece6ce35471c25a3c0b0d4c76e509a6185c51ee7e1"
+    ],
+    "tools/compilation-units/terminal_test.go": [
+      "4ff6c2a679188293e0600319898b065dd9e0d6fd093ec1e1aebdd1856b5f2a1c",
+      "94db4097d81396e0f437eb6f51e3133b8dc64434a637cd6c4621526fa929bb9d"
+    ],
+    "tools/compilation-units/validate_test.go": [
+      "52a7d42f075dd209eb97b3694d982a876751b710912b57260f55f72b8f9fe3a0",
+      "b249decdf8c2cface1c4e6e3f5939c832ab38a9a521e33b5d6d5fa534fcc6df1"
+    ],
+    "tools/internal/ctestsession/inputs.go": [
+      "67aeb8a16cb2a233d6b56072861026b21bb05ff2ae81f8ea4c3e247266f979a8",
+      "8968fa5fd9fab2d89909824e9200ef059050880552c5777d047c90a0f1172842"
+    ],
+    "tools/internal/ctestsession/inputs_test.go": [
+      "05f4038d58bf458249cfa61b5175afc2e0d5472f5478288a91e3021455be7443",
+      "b0dc9655e7a82f7b1a97af7b78c941733fc1408f9a600d9d665c9855c03edcd1"
+    ],
+    "tools/internal/cteststage/boundary_test.go": [
+      null,
+      "8103993cd36761f2f90fc7ef09b555d29ebb525f6658da74de2fb94933f9ca10"
+    ],
+    "tools/internal/cteststage/live.go": [
+      "9a0f1e997a468c616c9e1039891a1b8a7fb08b72311f70c2b34ca446e3a6f977",
+      "d10af1bc772a897c20a56259c0b9126672cf8f931a47f2f64c7ded9d7ef9c02e"
+    ],
+    "tools/internal/cteststage/live_process.go": [
+      "12f1a211c2f4e65ac5679c1acfb4401865ff2a8eda31001e8482197d0f20c961",
+      "ed92c875e422c4dacde1786b305652fe9975e12c80ba04c79e13b9597a3029ad"
+    ],
+    "tools/internal/cteststage/retirement.go": [
+      null,
+      "20a76e0675ae2a51b15ed86afbf374ad53b93eb23b8038116094ee4c6bba2ab1"
+    ],
+    "tools/internal/cteststage/retirement_test.go": [
+      null,
+      "c7ab18843863a172d24babaa98d0100f4683ed6fef0e22d630e4675006155d25"
+    ],
+    "tools/internal/reservedwait/observe.go": [
+      null,
+      "4df6c5d67564193a985285295b63b466e41050e6cabd9350e68dde779a09057c"
+    ],
+    "tools/internal/reservedwait/observe_darwin.go": [
+      null,
+      "40aa3522897129113043f6cc07a0addc72bd0092449c4548ce90f1f8654e2bc1"
+    ],
+    "tools/internal/reservedwait/observe_darwin_test.go": [
+      null,
+      "930030edb8154ffc3dd59173419979672765ed83d7b0677edbec43fa7a11602c"
+    ],
+    "tools/internal/reservedwait/observe_linux.go": [
+      null,
+      "7a08f43e196b817bae9915b13c674a97f008feff0cfd8669d2c2d61c147eba0f"
+    ],
+    "tools/internal/reservedwait/observe_linux_test.go": [
+      null,
+      "1f33d545a26d077e31565c1c4c9edc83560950daccb6d0e52a268b7a242cad41"
+    ],
+    "tools/internal/reservedwait/observe_wait_test.go": [
+      null,
+      "b09667161754a0992d04ec0bba3cb37e25d0ac2f185ee1ad80594a99dac12e6e"
+    ],
+    "tools/internal/reservedwait/owner.go": [
+      null,
+      "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec"
+    ],
+    "tools/internal/reservedwait/owner_test.go": [
+      null,
+      "b5cdd7316600208850b36e5cee8601c4b00874cc16e2eebb6d5c27cc4d82e2f9"
+    ],
+    "tools/internal/reservedwait/testkit/script.go": [
+      null,
+      "05fb07cad2512c1a13b96c33a7d075aef667588785ae16e3506a629fda8ffe41"
+    ]
+  },
+  "tools_tree": "420390d74adf0fa96dd39063a5c7e6bd32883368",
+  "tree": "41050eff2967d2501e2a7b92a266f37505d287bb",
+  "workflow_hits": [
+    [],
+    []
+  ]
+}

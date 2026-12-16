@@ -1,0 +1,572 @@
+// Private test overlay for the measured cteststage package. No Make process,
+// application admission, real CTest or platform fallback.
+package cteststage
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"syscall"
+	"testing"
+	"time"
+
+	"github.com/RecastIR/forge/tools/internal/ctestadmission"
+	"github.com/RecastIR/forge/tools/internal/ctestreport"
+	rw "github.com/RecastIR/forge/tools/internal/reservedwait"
+	"github.com/RecastIR/forge/tools/internal/reservedwait/testkit"
+)
+
+type drainRecord struct {
+	Entry, Supplied, Completed int64
+	Error                      string
+	WriterDrops, Calls         int
+}
+
+// Child records deliberately have no acknowledgement or release decision.
+type childRecord struct {
+	ID, Field, Failure, Cwd, Routing                                string
+	Argv, MakeArgv                                                  []string
+	Calls                                                           []event
+	Trace                                                           rw.Trace
+	Code                                                            *int
+	Timeout, Complete, EOF, SameFile                                bool
+	Started, Cutoff, Retiring, Budget, Boundary, Completed, Elapsed int64
+	Drain                                                           *drainRecord
+	Data                                                            []transport
+	GuardStatus                                                     int
+	Sentinel                                                        bool
+}
+
+// Labels are occurrence-local. The ordinals number the distinct lock,
+// directory and marker identities of one operation in order of first
+// appearance. Zero means the marker is absent. Raw values go to the sidecar.
+type checkpoint struct {
+	Kind, Owner, Lock, Claim, Leg                   string
+	At                                              int64
+	LockIdentity, DirectoryIdentity, MarkerIdentity int
+}
+
+// The acknowledgement is computed and never delivered to Make. The release
+// is a synthetic helper outcome under the substitutions in continuity.md.
+type operationRecord struct {
+	ID                                 string
+	Boundary                           int64
+	Events                             []checkpoint
+	ComputedAck, MakeStatus            int
+	HelperRelease, Claim, ReuseRefused bool
+	SilentComputedAck                  int
+	SilentHelperRelease                bool
+	Full, Registered, Executed         bool
+	Report                             bool
+	EvidenceProbe                      evidenceProbe
+}
+
+// A repeated decision with the operation's real checkEvidence callback.
+type evidenceProbe struct {
+	Reached, HelperRelease bool
+	Error                  string
+}
+
+type fileIdentity struct {
+	Device int64
+	Inode  uint64
+}
+
+type markerIdentity struct {
+	fileIdentity
+	SHA256 string
+}
+
+type rawIdentity struct {
+	Lock, Directory fileIdentity
+	Marker          *markerIdentity
+}
+
+// One fixture per operation, created on the top-level test goroutine so
+// every operation directory of a pass coexists until the test ends.
+type operationFixture struct {
+	l  Live
+	pl plan
+}
+
+func newOperationFixture(t *testing.T) operationFixture {
+	l, pl := liveFixture(t)
+	return operationFixture{l, pl}
+}
+
+func identify(info os.FileInfo) fileIdentity {
+	st := info.Sys().(*syscall.Stat_t)
+	return fileIdentity{int64(st.Dev), st.Ino}
+}
+
+// Read the held descriptor, the physical directory and the marker without
+// relying on any label or binding recorded by the operation.
+func identities(t *testing.T, lock *os.File, dir, marker string) rawIdentity {
+	held, err := lock.Stat()
+	mustV0(t, err)
+	physical, err := os.Lstat(dir)
+	mustV0(t, err)
+	r := rawIdentity{Lock: identify(held), Directory: identify(physical)}
+	info, err := os.Lstat(marker)
+	if errors.Is(err, os.ErrNotExist) {
+		return r
+	}
+	mustV0(t, err)
+	data, err := os.ReadFile(marker)
+	mustV0(t, err)
+	sum := sha256.Sum256(data)
+	r.Marker = &markerIdentity{identify(info), hex.EncodeToString(sum[:])}
+	return r
+}
+
+func ordinal[T comparable](seen *[]T, value T) int {
+	if i := slices.Index(*seen, value); i >= 0 {
+		return i + 1
+	}
+	*seen = append(*seen, value)
+	return len(*seen)
+}
+
+type trial struct {
+	Operation operationRecord
+	Children  []childRecord
+}
+
+func TestV0aCTest(t *testing.T) {
+	base := os.Getenv("V0_OUT")
+	sidecar := os.Getenv("V0_IDENTITIES")
+	if base == "" || sidecar == "" {
+		t.Fatal("missing destination")
+	}
+	if rel, e := filepath.Rel(base, sidecar); e != nil || !strings.HasPrefix(rel, "..") {
+		t.Fatal("sidecar inside the bundle")
+	}
+	raw, err := os.ReadFile(filepath.Join(base, "R7.in"))
+	mustV0(t, err)
+	var rows []stimulus
+	mustV0(t, json.Unmarshal(raw, &rows))
+	var operations []operationRecord
+	var children []childRecord
+	faults := make(map[string]trial)
+	recorded := make(map[string][]rawIdentity)
+	for len(rows) > 0 {
+		first := rows[0]
+		name, _, _ := strings.Cut(first.ID, "/")
+		count := 1
+		switch name[:3] {
+		case "T02", "T03", "T04":
+			count = 2
+		case "T09":
+			if first.Key != "no-room" {
+				name = first.ID
+			}
+		}
+		legs := rows[:count]
+		rows = rows[count:]
+		var controls []string
+		switch {
+		case count == 2:
+			controls = []string{"failed-first", "second-no-room"}
+		case first.Key == "writer":
+			controls = []string{"restart"}
+		case name == "T01.1":
+			controls = []string{"capped", "refusal", "late"}
+		}
+		fixtures := map[string]operationFixture{"": newOperationFixture(t)}
+		for _, fault := range controls {
+			fixtures[fault] = newOperationFixture(t)
+		}
+		t.Run(name, func(t *testing.T) {
+			result, seen := runOperation(t, name, legs, "", fixtures[""])
+			operations = append(operations, result.Operation)
+			children = append(children, result.Children...)
+			recorded[name] = seen
+			for _, fault := range controls {
+				t.Run(fault, func(t *testing.T) {
+					id := name + "/" + fault
+					faults[id], recorded[id] = runOperation(t, id, legs, fault, fixtures[fault])
+				})
+			}
+		})
+	}
+	for file, record := range map[string]any{"R7": children, "operations": operations, "faults": faults} {
+		data, e := json.Marshal(record)
+		mustV0(t, e)
+		mustV0(t, os.WriteFile(filepath.Join(base, file+".json"), data, 0600))
+	}
+	data, e := json.Marshal(recorded)
+	mustV0(t, e)
+	mustV0(t, writeNew(sidecar, data))
+}
+
+func runOperation(t *testing.T, id string, legs []stimulus, fault string, fx operationFixture) (trial, []rawIdentity) {
+	l, pl := fx.l, fx.pl
+	if legs[0].Key == "full" {
+		l.ReleaseFilter = "^(cli)$"
+		var e error
+		pl, e = l.plan("release")
+		mustV0(t, e)
+	}
+	l.RegistrationOnly = slices.Contains(legs[len(legs)-1].Argv, "--show-only=json-v1")
+	l.Fixture = !l.RegistrationOnly
+
+	lock, e := os.Open(pl.dir)
+	mustV0(t, e)
+	closed := false
+	defer func() {
+		if !closed {
+			lock.Close()
+		}
+	}()
+	mustV0(t, syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB))
+	marker := pl.dir + "/.ctest-unsettled"
+	mustV0(t, writeNew(marker, []byte(pl.token)))
+	claim, e := bindFile(marker, 128)
+	mustV0(t, e)
+
+	obs := observation{RegistrationOnly: l.RegistrationOnly, Fixture: l.Fixture}
+	a := operation{plan: pl, live: l, record: &obs, lock: lock, claim: claim}
+	var result trial
+	op := &result.Operation
+	op.ID = id
+	now := time.Unix(1, 0)
+
+	var raw []rawIdentity
+	var locks, directories []fileIdentity
+	var markers []markerIdentity
+	record := func(kind, leg, remaining string) {
+		seen := identities(t, lock, pl.dir, marker)
+		raw = append(raw, seen)
+		c := checkpoint{Kind: kind, Owner: id + "/make", Lock: id + "/lock", Claim: remaining, Leg: leg,
+			At: stamp(now), LockIdentity: ordinal(&locks, seen.Lock),
+			DirectoryIdentity: ordinal(&directories, seen.Directory)}
+		if seen.Marker != nil {
+			c.MarkerIdentity = ordinal(&markers, *seen.Marker)
+		}
+		op.Events = append(op.Events, c)
+	}
+
+	// Verify the actual descriptor, physical directory and original marker
+	// at every transition before recording their raw identities.
+	note := func(kind, leg string) {
+		if a.lock != lock || a.record != &obs || closed {
+			t.Fatal("lost operation")
+		}
+		mustV0(t, a.verifyLock(lock))
+		mustV0(t, claim.verify())
+		record(kind, leg, id+"/claim")
+	}
+	note("acquire", "")
+
+	var runErr error
+	for i, s := range legs {
+		if s.Cwd != legs[0].Cwd {
+			t.Fatal("replaced workspace")
+		}
+		switch fault {
+		case "failed-first":
+			if i == 0 {
+				s.Script = "nonzero"
+			}
+		case "second-no-room":
+			if i == 1 {
+				now = time.Unix(1, 0).Add(10 * time.Second)
+			}
+		case "refusal":
+			s.Script = "R7-no-room"
+		case "capped":
+			s.Script = "R7-acquire"
+		}
+		x := testkit.New(t, s.Script, false)
+		x.Now = now
+		if _, ok := x.Context.Deadline(); !ok {
+			x.Context = syntheticEnd{x.Context}
+		}
+		boundary, _ := x.Context.Deadline()
+		if i == 0 {
+			op.Boundary = stamp(boundary)
+		}
+		if stamp(boundary) != op.Boundary {
+			t.Fatal("renewed deadline")
+		}
+		note("begin", s.ID)
+		child, err := runLeg(t, &a, s, x, fault)
+		result.Children = append(result.Children, child)
+		now = x.Now
+		note("end", s.ID)
+		if err != nil {
+			runErr = err
+			break
+		}
+	}
+
+	op.Full, op.Registered, op.Executed = obs.FullRegistration.settled(), obs.Registration.settled(), obs.Execution.settled()
+	op.Report = a.report.path != ""
+	op.ComputedAck = obs.acknowledgement(l.RegistrationOnly, runErr)
+	note("ack", "")
+
+	// Separate synthetic Make completion. The successful Make prerequisite
+	// leaves the CTest status and settlement guards independently testable.
+	obs.Make = process{Exit: new(int)}
+	op.MakeStatus = obs.Make.status()
+	note("make-complete", "")
+
+	verifyReport := func() error {
+		if !op.Report {
+			return errors.New("no fixture report")
+		}
+		return a.report.verify()
+	}
+	op.HelperRelease = obs.mayRelease(l, pl.Gate, runErr, nil, verifyReport)
+	note("decision", "")
+
+	// Repeat the decision with the operation's real evidence callback. The
+	// probe releases nothing and stays outside the event stream.
+	probe := &op.EvidenceProbe
+	evidence := func() error {
+		probe.Reached = true
+		err := a.checkEvidence()
+		probe.Error = failureText(err)
+		return err
+	}
+	probe.HelperRelease = obs.mayRelease(l, pl.Gate, runErr, nil, evidence)
+	if probe.HelperRelease && !l.RegistrationOnly {
+		t.Fatal("synthetic evidence accepted")
+	}
+
+	// Counterfactuals are pure helper probes, never a second handoff.
+	copyObs := obs
+	op.SilentComputedAck = copyObs.acknowledgement(l.RegistrationOnly, nil)
+	op.SilentHelperRelease = copyObs.mayRelease(l, pl.Gate, nil, nil, func() error { return nil })
+	if pl.Gate == "release" && op.HelperRelease {
+		copyObs.FullRegistration = process{}
+		if copyObs.mayRelease(l, pl.Gate, nil, nil, verifyReport) {
+			t.Fatal("full Release prerequisite")
+		}
+		copyObs = obs
+		copyObs.Registration = process{}
+		if copyObs.mayRelease(l, pl.Gate, nil, nil, verifyReport) {
+			t.Fatal("selected Release prerequisite")
+		}
+	}
+
+	remaining := id + "/claim"
+	if op.HelperRelease {
+		mustV0(t, claim.verify())
+		mustV0(t, os.Remove(marker))
+		remaining = ""
+	}
+	// Capture the closing identities while the descriptor is still open.
+	record("close", "", remaining)
+	e = lock.Close()
+	closed = true
+	mustV0(t, e)
+	_, e = l.plan(pl.Gate)
+	op.ReuseRefused = e != nil && strings.Contains(e.Error(), ".ctest-unsettled")
+	if !op.HelperRelease {
+		mustV0(t, claim.verify())
+		op.Claim = true
+	} else if e != nil {
+		t.Fatal(e)
+	}
+	if fault != "" && (op.HelperRelease || op.ComputedAck == 0 || !op.ReuseRefused) {
+		t.Fatal("fault released", fault)
+	}
+	return result, raw
+}
+
+func runLeg(t *testing.T, a *operation, s stimulus, x *testkit.Script, fault string) (childRecord, error) {
+	r := childRecord{ID: s.ID, MakeArgv: slices.Clone(a.Argv)}
+	log := sample{ID: s.ID, Calls: []event{}}
+	recordV0(t, s, x, &log)
+	a.platform = x.Platform
+	source := a.live.Source
+	replace := func(argv []string) {
+		for i, v := range argv {
+			argv[i] = strings.Replace(v, source, s.Cwd, 1)
+		}
+	}
+	replace(r.MakeArgv)
+
+	p := &a.record.Execution
+	r.Field = "Execution"
+	args := slices.Clone(a.execution)
+	listing := slices.Contains(s.Argv, "--show-only=json-v1")
+	if listing {
+		args = slices.Clone(a.registration)
+		p, r.Field = &a.record.Registration, "Registration"
+		if s.Key == "full" {
+			args = append(args[:len(args)-3], "--show-only=json-v1")
+			p, r.Field = &a.record.FullRegistration, "FullRegistration"
+		}
+	}
+	replace(args)
+	if !slices.Equal(args, s.Argv) || p.Lifecycle != nil {
+		t.Fatal("plan or field", s.ID)
+	}
+
+	dir := t.TempDir()
+	out, diag := createFile(t, dir+"/stdout"), createFile(t, dir+"/stderr")
+	raw := "{\"kind\":\"ctestInfo\",\"version\":{\"major\":1,\"minor\":0},\"tests\":[{\"name\":\"cli\"}]}\n"
+	if s.Key == "full" {
+		raw = strings.Replace(raw, "]}", ",{\"name\":\"extra\"}]}", 1)
+	}
+	report := ""
+
+	start := a.platform.Start
+	a.platform.Start = func(path string, argv []string, attr *os.ProcAttr) (int, func() error, error) {
+		mustV0(t, a.verifyLock(a.lock))
+		mustV0(t, a.claim.verify())
+		if path != "/control/ctest" || attr.Files[2] != diag {
+			t.Fatal("transport")
+		}
+		var err error
+		switch s.Key {
+		case "xml":
+			report = "<testsuite name=\"fixture\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"0\"><testcase name=\"cli\" classname=\"cli\" time=\"0\"/></testsuite>\n"
+			mustV0(t, writeNew(a.dir+"/required-tests.xml", []byte(report)))
+			_, err = attr.Files[1].WriteString("fixture passed\n")
+		case "diagnostic":
+			_, err = attr.Files[2].WriteString("fixture failed\n")
+		case "list", "full", "selected", "writer":
+			_, err = attr.Files[1].WriteString(raw)
+		case "overflow":
+			_, err = attr.Files[1].WriteString("prefix\n")
+		}
+		mustV0(t, err)
+		return start(path, argv, attr)
+	}
+
+	var buf inventoryBuffer
+	var err error
+	if listing {
+		r.Drain = &drainRecord{}
+		launch := rw.Launch{Path: "/control/ctest", Args: args, Dir: s.Cwd, Stderr: diag}
+		err = runListing(t, p, x, a.platform, launch, &buf, r.Drain, s.Key, fault)
+	} else {
+		a.live.Source = s.Cwd
+		err = a.runCTest(x.Context, p, "/control/ctest", args, out, diag)
+		a.live.Source = source
+	}
+
+	life := p.Lifecycle
+	r.Argv, r.Cwd, r.Calls = log.Argv, log.Cwd, log.Calls
+	r.Failure, r.Trace, r.Code = failureText(err), life.Trace, p.Exit
+	r.Timeout, r.Complete, r.Routing = life.TimedOut, p.settled(), life.Routing
+	r.Started, r.Completed, r.Elapsed = log.Started, stamp(p.Completed), life.ElapsedNS
+	r.Boundary, r.Budget = log.Boundary, life.BudgetNS
+	if p.PID != 0 {
+		r.Cutoff, r.Retiring = r.Started+life.CutoffNS, r.Started+life.RetiringNS
+		if r.Started+life.BoundaryNS != r.Boundary {
+			t.Fatal("clock mismatch")
+		}
+	}
+	r.EOF = p.PID != 0 && life.Trace.Retired && (!listing || r.Drain.Error == "")
+	r.SameFile = true
+	for i, f := range []*os.File{out, diag} {
+		st, e := f.Stat()
+		mustV0(t, e)
+		actual, e := os.Lstat(f.Name())
+		mustV0(t, e)
+		r.SameFile = r.SameFile && os.SameFile(st, actual)
+		data, e := os.ReadFile(f.Name())
+		mustV0(t, e)
+		if i == 0 && listing {
+			data = buf.data.Bytes()
+		}
+		r.Data = append(r.Data, transportBytes(string(data)))
+	}
+
+	if report != "" {
+		path := a.dir + "/required-tests.xml"
+		var e error
+		a.report, e = bindFile(path, ctestreport.MaxReportBytes)
+		mustV0(t, e)
+		data, e := os.ReadFile(path)
+		mustV0(t, e)
+		parsed, problem := ctestreport.ParseAdmission(data)
+		if problem != nil || parsed.Len() != 1 {
+			t.Fatal("fixture report", problem)
+		}
+		mustV0(t, a.report.verify())
+		report = string(data)
+	}
+	r.Data = append(r.Data, transportBytes(report))
+	r.Sentinel, r.GuardStatus = guardProbe(t, *p)
+	return r, err
+}
+
+// Pass a decorated inventoryPipe drain directly to the unchanged runReserved
+// adapter. Only the adverse fixture changes what the inner drain receives.
+// Routing and partial publication through runCTest remain separately tested.
+func runListing(t *testing.T, p *process, x *testkit.Script, platform rw.Platform, launch rw.Launch,
+	buf *inventoryBuffer, d *drainRecord, key, fault string) error {
+	ctx, cancel := context.WithCancel(x.Context)
+	defer cancel()
+	w, finish, err := inventoryPipe(cancel, platform.Now)
+	mustV0(t, err)
+	launch.Stdout = w
+	launch.AfterStart = func() error {
+		d.WriterDrops++
+		return w.Close()
+	}
+
+	observe := func(until time.Time) (inventoryBuffer, error) {
+		d.Calls++
+		d.Entry, d.Supplied = stamp(x.Now), stamp(until)
+		b, e := finish(until)
+		mustV0(t, e)
+		if !until.IsZero() {
+			switch key {
+			case "writer":
+				x.Now = until
+				e = context.DeadlineExceeded
+			case "overflow":
+				_, e = b.Write(make([]byte, ctestadmission.MaxConfiguredBytes))
+			case "denied":
+				e = io.ErrUnexpectedEOF
+			}
+			if fault == "late" {
+				x.Now = until.Add(time.Nanosecond)
+			}
+		}
+		d.Completed, d.Error = stamp(x.Now), failureText(e)
+		return b, e
+	}
+
+	supplied := observe
+	if fault == "restart" {
+		supplied = func(time.Time) (inventoryBuffer, error) { return observe(x.Now.Add(ctestRetirement)) }
+	}
+	err = p.runReserved(ctx, platform, launch, buf, supplied)
+	if d.WriterDrops != 1 || d.Calls != 1 {
+		t.Fatal("drain ownership")
+	}
+	return err
+}
+
+// Preserve the V.0 missing-claim sentinel on an independent directory.
+// Never replace a field, descriptor or claim in the operation under test.
+func guardProbe(t *testing.T, p process) (bool, int) {
+	l, pl := liveFixture(t)
+	lock, e := os.Open(pl.dir)
+	mustV0(t, e)
+	defer lock.Close()
+	var diag bytes.Buffer
+	obs := observation{Make: process{Exit: new(int)}, Execution: p}
+	a := operation{plan: pl, live: l, lock: lock, record: &obs}
+	owner := Owner{Stderr: &diag, Now: time.Now}
+	result := owner.liveOutcome(context.Background(), &a, &publication{now: time.Now}, time.Now(), nil)
+	if result.Oracle != nil {
+		t.Fatal("unexpected admission")
+	}
+	return strings.Contains(diag.String(), "missing live claim"), result.Status
+}

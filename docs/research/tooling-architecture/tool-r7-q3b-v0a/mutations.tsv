@@ -1,0 +1,39 @@
+finding	selection	mutation	required check
+F1	T10 both	last-swap	settlement order
+F1	T10 both	middle-swap	settlement order
+F1	T10 both	omit-exit	settlement order
+F1	T10 both	omit-members	settlement order
+F1	T10 both	extra-exit	settlement order
+F1	T10 both	extra-members	settlement order
+F1	T10 both	omit-pair	poll clock
+F1	T10 both	extra-pair	poll clock
+F1	T10 both	late-conflict	terminal consistency
+F1	T10 both	false-lone	settlement membership
+F1	interrupted-wait	reverse-retries	wait retry
+F1	T10 both	post-seal-wait	boundary refusal
+F2	all pairs	early-ack	operation order
+F2	all pairs	early-release	operation order
+F2	all pairs	early-close	operation order
+F2	all pairs	owner-replacement	owner continuity
+F2	all pairs	lock-replacement	lock continuity
+F2	all pairs	claim-replacement	claim continuity
+F2	all pairs	reverse-legs	leg order
+F2	all pairs	reset-expiry	shared boundary
+F2	all pairs	reset-clock	shared clock
+F2	all pairs	duplicate-ack	operation order
+F2	all pairs	wrong-field	observation field
+F2	all pairs	failed-first-continued	first-leg veto
+F2	all pairs	second-without-room	admission refusal
+F2	T02 both	missing-full	Release prerequisites
+F2	T03 both	missing-report	fixture report
+F2	T04 both	lost-diagnostic	diagnostic
+F3	T06 both	restarted	original deadline
+F3	T06 both	restarted-substitution	original deadline
+F3	all scheduled listings	changed-entry	drain entry
+F3	all scheduled listings	omit-clock	drain evidence
+F3	all scheduled listings	changed-completion	drain completion
+F3	all scheduled listings	changed-elapsed	elapsed
+F3	all scheduled listings	missing-independent	outside drain
+F3	capped	uncapped	original deadline
+F3	refusal	invented-window	refused drain
+F3	late EOF	false-success	late completion

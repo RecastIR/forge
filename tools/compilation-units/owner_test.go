@@ -47,9 +47,9 @@ func TestOwnerConstruction(t *testing.T) {
 			args := helper(t, "positive")
 			switch phase {
 			case "before":
-				c.ops.openInput = func() (*os.File, error) { return nil, syscall.EMFILE }
+				c.ops.OpenInput = func() (*os.File, error) { return nil, syscall.EMFILE }
 			case "after":
-				c.ops.closeInput = func(f *os.File) error { return errors.Join(f.Close(), syscall.EIO) }
+				c.ops.CloseInput = func(f *os.File) error { return errors.Join(f.Close(), syscall.EIO) }
 			case "launch":
 				path := filepath.Join(c.output, "invalid-format")
 				if err := os.WriteFile(path, []byte("invalid executable"), 0700); err != nil {
@@ -88,7 +88,7 @@ func TestOwnerRendezvous(t *testing.T) {
 			}
 			first := true
 			stopCount := 0
-			c.ops.exit = func(pid int) (*termination, error) {
+			c.ops.Exit = func(pid int) (*termination, error) {
 				if first {
 					first = false
 					switch when {
@@ -110,44 +110,44 @@ func TestOwnerRendezvous(t *testing.T) {
 						cancel()
 					}
 				}
-				x, err := observeExit(pid)
+				x, err := nativeOps().Exit(pid)
 				if x != nil && when == "natural" {
 					cancel()
 				}
 				return x, err
 			}
 			native := nativeOps()
-			c.ops.stop = func(pid int) error {
+			c.ops.Stop = func(pid int) error {
 				stopCount++
 				if when == "retiring" {
 					cancel()
 					cancel()
 				}
-				return native.stop(pid)
+				return native.Stop(pid)
 			}
-			c.ops.absence = func(pid int) error {
+			c.ops.Absence = func(pid int) error {
 				if when == "absence" {
 					cancel()
 					cancel()
 				}
-				return native.absence(pid)
+				return native.Absence(pid)
 			}
 			if when == "interrupted-syscalls" {
 				firstWait := true
-				c.ops.reap = func(pid int) (*termination, error) {
+				c.ops.Reap = func(pid int) (*termination, error) {
 					if firstWait {
 						firstWait = false
 						return nil, syscall.EINTR
 					}
-					return native.reap(pid)
+					return native.Reap(pid)
 				}
 				interrupted := true
-				c.ops.members = func(pid int, until time.Time) ([]int, error) {
+				c.ops.Members = func(pid int, until time.Time) ([]int, error) {
 					if interrupted {
 						interrupted = false
 						return nil, syscall.EINTR
 					}
-					return native.members(pid, until)
+					return native.Members(pid, until)
 				}
 			}
 			_, err := c.run("interrupt", args, "")
@@ -194,8 +194,8 @@ func TestOwnerUnconfirmed(t *testing.T) {
 				expectation = `undefined symbol.*build1_direct_b`
 			}
 			calls, requests := 0, 0
-			c.ops.stop = func(int) error { requests++; return syscall.EPERM }
-			c.ops.members = func(pid int, until time.Time) ([]int, error) {
+			c.ops.Stop = func(int) error { requests++; return syscall.EPERM }
+			c.ops.Members = func(pid int, until time.Time) ([]int, error) {
 				calls++
 				switch failure {
 				case "members":
@@ -209,28 +209,28 @@ func TestOwnerUnconfirmed(t *testing.T) {
 						return []int{pid, pid + 1}, nil
 					}
 				}
-				return observeMembers(pid, until)
+				return nativeOps().Members(pid, until)
 			}
 			if failure == "observer" || failure == "lost" {
 				first := true
-				c.ops.exit = func(pid int) (*termination, error) {
-					x, err := observeExit(pid)
+				c.ops.Exit = func(pid int) (*termination, error) {
+					x, err := nativeOps().Exit(pid)
 					if first && x != nil {
 						first = false
 						if failure == "lost" {
 							// Consume this owned child once at the test boundary.
 							// The production owner must detect ECHILD and stop.
-							if x, err := reapOnce(pid); err != nil || x == nil {
+							if x, err := nativeOps().Reap(pid); err != nil || x == nil {
 								t.Error(err)
 							}
-							return observeExit(pid)
+							return nativeOps().Exit(pid)
 						}
 						return nil, syscall.EIO
 					}
 					return x, err
 				}
 			}
-			c.ops.absence = func(pid int) error {
+			c.ops.Absence = func(pid int) error {
 				switch failure {
 				case "absence", "negative":
 					return syscall.EPERM
@@ -245,7 +245,7 @@ func TestOwnerUnconfirmed(t *testing.T) {
 						t.Error(err)
 					}
 				}
-				return nativeOps().absence(pid)
+				return nativeOps().Absence(pid)
 			}
 			started := time.Now()
 			_, err := c.run("failure", args, expectation)
@@ -324,11 +324,11 @@ func TestInstrumentedRetirement(t *testing.T) {
 			c.ctx = ctx
 			var events []string
 			reaped := false
-			c.ops.exit = func(pid int) (*termination, error) {
+			c.ops.Exit = func(pid int) (*termination, error) {
 				if reaped {
 					return nil, syscall.ECHILD
 				}
-				x, err := observeExit(pid)
+				x, err := nativeOps().Exit(pid)
 				if x != nil {
 					events = append(events, "exit")
 					if mode == "cancel" {
@@ -337,32 +337,32 @@ func TestInstrumentedRetirement(t *testing.T) {
 				}
 				return x, err
 			}
-			c.ops.members = func(pid int, until time.Time) ([]int, error) {
+			c.ops.Members = func(pid int, until time.Time) ([]int, error) {
 				events = append(events, "members")
 				if reaped {
 					return nil, syscall.ECHILD
 				}
-				return observeMembers(pid, until)
+				return nativeOps().Members(pid, until)
 			}
-			c.ops.stop = func(int) error {
+			c.ops.Stop = func(int) error {
 				events = append(events, "destructive-intent")
 				return syscall.EPERM
 			}
-			c.ops.reap = func(pid int) (*termination, error) {
+			c.ops.Reap = func(pid int) (*termination, error) {
 				events = append(events, "wait")
 				if reaped {
 					return nil, syscall.ECHILD
 				}
-				x, err := reapOnce(pid)
+				x, err := nativeOps().Reap(pid)
 				reaped = x != nil
 				return x, err
 			}
-			c.ops.absence = func(pid int) error {
+			c.ops.Absence = func(pid int) error {
 				events = append(events, "probe")
 				if mode == "cleanup-failure" || mode == "negative" {
 					return syscall.EPERM
 				}
-				return nativeOps().absence(pid)
+				return nativeOps().Absence(pid)
 			}
 			scenario, expectation := "positive", ""
 			if mode == "negative" {
@@ -405,11 +405,11 @@ func TestOwnerRepeatedRetirementAndFiles(t *testing.T) {
 	row := command{Argv: args, Executable: toolIdentity{Path: args[0]}, Directory: dir}
 	owner := processOwner{ops: nativeOps(), row: &row}
 	waits := 0
-	owner.ops.reap = func(pid int) (*termination, error) {
+	owner.ops.Reap = func(pid int) (*termination, error) {
 		waits++
-		return reapOnce(pid)
+		return nativeOps().Reap(pid)
 	}
-	owner.ops.stop = func(int) error { t.Error("unnecessary destructive request"); return syscall.EPERM }
+	owner.ops.Stop = func(int) error { t.Error("unnecessary destructive request"); return syscall.EPERM }
 	out, err := os.CreateTemp(dir, "stdout")
 	if err != nil {
 		t.Fatal(err)
@@ -425,7 +425,7 @@ func TestOwnerRepeatedRetirementAndFiles(t *testing.T) {
 	}
 	n := len(row.Owner.Steps)
 	for range 3 {
-		if err := owner.retire(); err != nil {
+		if err := owner.owner.Close(); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -448,21 +448,21 @@ func TestOwnerBoundaryChanges(t *testing.T) {
 			defer cancel()
 			c.ctx = ctx
 			calls := 0
-			c.ops.members = func(pid int, until time.Time) ([]int, error) {
+			c.ops.Members = func(pid int, until time.Time) ([]int, error) {
 				calls++
 				if mode == "late-member" && calls == 2 || mode == "never-settles" && calls >= 2 {
 					return []int{pid, pid + 1}, nil
 				}
-				return observeMembers(pid, until)
+				return nativeOps().Members(pid, until)
 			}
 			if mode == "deadline-observation" {
 				c.timeout = 100 * time.Millisecond
-				c.ops.exit = func(pid int) (*termination, error) {
+				c.ops.Exit = func(pid int) (*termination, error) {
 					if calls == 0 {
 						awaitObservation(t, pid, termination{})
 						time.Sleep(c.timeout)
 					}
-					return observeExit(pid)
+					return nativeOps().Exit(pid)
 				}
 			}
 			start := time.Now()
@@ -496,13 +496,13 @@ func TestInterruptedPublication(t *testing.T) {
 	if err := c.beginExperiment("preconditions"); err != nil {
 		t.Fatal(err)
 	}
-	c.ops.absence = func(pid int) error {
+	c.ops.Absence = func(pid int) error {
 		// Simulate a publication fault after launch. The last atomic
 		// snapshot must still declare an incomplete command.
 		if err := os.Mkdir(filepath.Join(c.output, "receipt.json.tmp"), 0700); err != nil {
 			t.Fatal(err)
 		}
-		return nativeOps().absence(pid)
+		return nativeOps().Absence(pid)
 	}
 	if _, err := c.run("repository-revision", []string{"git", "rev-parse", "HEAD"}, ""); err == nil {
 		t.Fatal("ignored publication failure")
@@ -539,7 +539,7 @@ func TestOwnerSignalCancellation(t *testing.T) {
 		}
 	}
 	first := true
-	c.ops.exit = func(pid int) (*termination, error) {
+	c.ops.Exit = func(pid int) (*termination, error) {
 		if first {
 			first = false
 			send(syscall.SIGINT)
@@ -549,16 +549,37 @@ func TestOwnerSignalCancellation(t *testing.T) {
 				t.Error("context failed to stop")
 			}
 		}
-		return observeExit(pid)
+		return nativeOps().Exit(pid)
 	}
 	native := nativeOps()
-	c.ops.stop = func(pid int) error {
+	c.ops.Stop = func(pid int) error {
 		send(syscall.SIGTERM)
-		return native.stop(pid)
+		return native.Stop(pid)
 	}
 	_, err := c.run("signals", helper(t, "linger"), "")
 	row := checkFailure(t, c, err)
 	if row.Owner.Primary != "cancelled" || !row.Owner.Retired || !containsStep(row, "kill") || row.State != "interrupted" {
 		t.Fatal("stop bypassed command owner")
 	}
+}
+
+// Live-only rendezvous used by the delayed primary sample control.
+func awaitObservation(t *testing.T, pid int, want termination) {
+	t.Helper()
+	for until := time.Now().Add(3 * time.Second); time.Now().Before(until); {
+		got, err := nativeOps().Exit(pid)
+		if errors.Is(err, syscall.EINTR) || (err == nil && got == nil) {
+			time.Sleep(time.Millisecond)
+			continue
+		}
+		if err != nil || got == nil || *got != want {
+			t.Fatalf("observeExit(%d): got %+v, %v, want %+v", pid, got, err, want)
+		}
+		again, err := nativeOps().Exit(pid)
+		if err != nil || again == nil || *again != want {
+			t.Fatalf("status was not reserved: %+v, %v", again, err)
+		}
+		return
+	}
+	t.Fatal("missing exit observation")
 }

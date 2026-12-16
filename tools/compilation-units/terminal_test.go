@@ -64,7 +64,7 @@ func TestTerminalOwner(t *testing.T) {
 			calls, members, stops, waits, probes := 0, 0, 0, 0, 0
 			// Deliberately reuse the observer's storage across samples.
 			var scratch termination
-			c.ops.exit = func(int) (*termination, error) {
+			c.ops.Exit = func(int) (*termination, error) {
 				calls++
 				if calls > len(tc.samples) {
 					return nil, syscall.EIO
@@ -84,19 +84,19 @@ func TestTerminalOwner(t *testing.T) {
 				scratch = *x
 				return &scratch, nil
 			}
-			c.ops.members = func(pid int, _ time.Time) ([]int, error) {
+			c.ops.Members = func(pid int, _ time.Time) ([]int, error) {
 				members++
 				if slices.Contains(tc.extra, members) {
 					return []int{pid, pid + 1}, nil
 				}
 				return []int{pid}, nil
 			}
-			c.ops.stop = func(int) error { stops++; return nil }
-			c.ops.reap = func(pid int) (*termination, error) {
+			c.ops.Stop = func(int) error { stops++; return nil }
+			c.ops.Reap = func(pid int) (*termination, error) {
 				if waits != 0 {
 					return nil, syscall.ECHILD
 				}
-				actual, err := reapOnce(pid)
+				actual, err := nativeOps().Reap(pid)
 				if actual == nil || err != nil {
 					return actual, err
 				}
@@ -107,7 +107,7 @@ func TestTerminalOwner(t *testing.T) {
 				scratch = *tc.wait
 				return &scratch, nil
 			}
-			c.ops.absence = func(pid int) error { probes++; return nativeOps().absence(pid) }
+			c.ops.Absence = func(pid int) error { probes++; return nativeOps().Absence(pid) }
 			label, args, rejection := "sample", helper(t, "positive"), ""
 			if tc.name == "C15-negative" {
 				args, rejection = helper(t, "expected-rejection"), "undefined symbol.*build1_direct_b"
@@ -189,8 +189,8 @@ func TestTerminalRepeatC13(t *testing.T) {
 	row := command{Argv: args, Directory: t.TempDir(), Executable: toolIdentity{Path: args[0]}}
 	o := processOwner{ops: nativeOps(), row: &row}
 	calls := 0
-	o.ops.exit = func(int) (*termination, error) { calls++; return &termination{Code: calls - 1}, nil }
-	o.ops.stop = func(int) error { t.Error("unexpected signal"); return syscall.EPERM }
+	o.ops.Exit = func(int) (*termination, error) { calls++; return &termination{Code: calls - 1}, nil }
+	o.ops.Stop = func(int) error { t.Error("unexpected signal"); return syscall.EPERM }
 	f, err := os.CreateTemp(row.Directory, "stream")
 	if err != nil {
 		t.Fatal(err)
@@ -205,7 +205,7 @@ func TestTerminalRepeatC13(t *testing.T) {
 	n := len(row.Owner.Steps)
 	o.ops = processOps{} // any additional platform operation would panic
 	for range 3 {
-		if o.retire() != initial || len(row.Owner.Steps) != n {
+		if o.owner.Close() != initial || len(row.Owner.Steps) != n {
 			t.Fatal("retirement was not idempotent")
 		}
 	}
@@ -319,14 +319,14 @@ func TestTerminalCapture(t *testing.T) {
 	t.Setenv("PATH", bin)
 
 	calls := 0
-	c.ops.exit = func(int) (*termination, error) {
+	c.ops.Exit = func(int) (*termination, error) {
 		calls++
 		if calls == 1 {
 			return &termination{}, nil
 		}
 		return &termination{Code: 7}, nil
 	}
-	c.ops.stop = func(int) error { t.Error("unexpected stop"); return syscall.EPERM }
+	c.ops.Stop = func(int) error { t.Error("unexpected stop"); return syscall.EPERM }
 	err := c.experiment("preconditions", func() error {
 		_, err := c.run("repository-revision", []string{"git", "rev-parse", "HEAD"}, "")
 		return err
@@ -386,12 +386,12 @@ func TestTerminalFirstAtWait(t *testing.T) {
 			args := helper(t, "positive")
 			row := command{Argv: args, Directory: t.TempDir(), Executable: toolIdentity{Path: args[0]}}
 			o := processOwner{ops: nativeOps(), row: &row}
-			o.ops.stop = func(int) error { t.Error("unexpected signal"); return syscall.EPERM }
+			o.ops.Stop = func(int) error { t.Error("unexpected signal"); return syscall.EPERM }
 			if fail {
-				o.ops.exit = func(int) (*termination, error) { return nil, syscall.EIO }
+				o.ops.Exit = func(int) (*termination, error) { return nil, syscall.EIO }
 			}
 			calls := 0
-			o.ops.reap = func(pid int) (*termination, error) {
+			o.ops.Reap = func(pid int) (*termination, error) {
 				calls++
 				if calls == 1 {
 					return nil, syscall.EINTR
@@ -399,7 +399,7 @@ func TestTerminalFirstAtWait(t *testing.T) {
 				if calls == 2 {
 					return nil, nil
 				}
-				return reapOnce(pid)
+				return nativeOps().Reap(pid)
 			}
 			f, err := os.CreateTemp(row.Directory, "streams")
 			if err != nil {
@@ -409,7 +409,7 @@ func TestTerminalFirstAtWait(t *testing.T) {
 			if closeErr := f.Close(); closeErr != nil {
 				t.Fatal(closeErr)
 			}
-			if (err != nil) != fail || o.firstTerminal == nil || *o.firstTerminal != (termination{}) || (row.ReturnCode == nil) != fail || !containsStep(row, "absent") {
+			if (err != nil) != fail || o.owner.First() == nil || *o.owner.First() != (termination{}) || (row.ReturnCode == nil) != fail || !containsStep(row, "absent") {
 				t.Fatalf("lost wait evidence: %+v", row)
 			}
 			if ok, err := replayOwnership(row); err != nil || ok == fail {
@@ -424,7 +424,7 @@ func TestTerminalFirstAtWait(t *testing.T) {
 func TestTerminalMembershipError(t *testing.T) {
 	c := testCapture(t)
 	calls := 0
-	c.ops.exit = func(int) (*termination, error) {
+	c.ops.Exit = func(int) (*termination, error) {
 		calls++
 		if calls == 1 {
 			return nil, syscall.EIO
@@ -432,14 +432,14 @@ func TestTerminalMembershipError(t *testing.T) {
 		return &termination{Code: 7}, nil
 	}
 	n := 0
-	c.ops.members = func(pid int, _ time.Time) ([]int, error) {
+	c.ops.Members = func(pid int, _ time.Time) ([]int, error) {
 		n++
 		if n == 1 {
 			return []int{pid}, nil
 		}
 		return nil, syscall.EPERM
 	}
-	c.ops.stop = func(int) error { t.Error("unexpected stop"); return syscall.EPERM }
+	c.ops.Stop = func(int) error { t.Error("unexpected stop"); return syscall.EPERM }
 	_, err := c.run("membership", helper(t, "positive"), "")
 	row := checkFailure(t, c, err)
 	if row.Owner.Primary != "observation_failure" || row.ReturnCode != nil || row.Owner.Retired || row.Streams != "partial" {

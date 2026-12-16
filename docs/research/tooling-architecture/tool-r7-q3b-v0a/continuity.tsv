@@ -1,0 +1,19 @@
+finding	selection	mutation	required check	replaces
+F1	T10 both	omit-members	settlement poll order	settlement order
+F1	T10 both	extra-exit	settlement poll order	settlement order
+F2	all operations	lock-descriptor	lock descriptor	-
+F2	all operations	directory-replacement	lock identity	-
+F2	all operations	marker-gap	held marker	-
+F2	all operations	marker-replacement	marker identity	-
+F2	all operations	marker-rewrite	marker digest	-
+F2	released operations	retained-after-release	marker release	-
+F2	retained operations	lost-claim-marker	marker release	-
+F2	all operations	missing-identity	identity record	-
+F2	all operations	ordinal-drift	identity ordinal	-
+F2	all operations	shared-identity	shared identity	-
+F2	all operations	legacy-decision	legacy decision field	-
+F2	T03 both	unreached-evidence	evidence callback	-
+F2	T03 both	released-evidence	evidence refusal	-
+F2	T03 both	silent-evidence	evidence error	-
+F2	T02 both	reached-registration	evidence callback	-
+F2	T04 both	reached-diagnostic	evidence callback	-

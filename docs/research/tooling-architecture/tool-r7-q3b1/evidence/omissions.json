@@ -1,0 +1,800 @@
+{
+  "absence": {
+    "mutant": "bd63c9c317b117f65d08d0cbc17c20eb57a429113de46f4dadaaf3b647190203",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^normal$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/normal\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/normal (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.211s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^normal$",
+          "-overlay=$OUT/absence/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/normal\n    script.go:321: inconsistent release or consumption {normal {41 exited false [{terminal status  acquire false <nil> [] } {terminal status  observe false 0x76967ca2f310 [] } {terminal status  members false <nil> [41] } {terminal status  settle false 0x76967ca2f310 [41] } {terminal status  seal false <nil> [] } {terminal status  reap false 0x76967ca2f310 [] } {terminal status  release false <nil> [] }] true 50000} 0x76967ca2f360 false true 5000000000 50000 0 1 0 1 [open start close exit members exit members wait release] 0 20000 0}\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/normal (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.228s\nFAIL\n"
+      }
+    ]
+  },
+  "ack": {
+    "mutant": "d69f693347063230be44fa0d883b1dbe826ab2dc955273753bc38ac8b30614c7",
+    "path": "internal/cteststage/live.go",
+    "sha256": "d10af1bc772a897c20a56259c0b9126672cf8f931a47f2f64c7ded9d7ef9c02e",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^C05-persistent$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/C05-persistent\n--- PASS: TestQ3b1Settlement (0.00s)\n    --- PASS: TestQ3b1Settlement/C05-persistent (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.223s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^C05-persistent$",
+          "-overlay=$OUT/ack/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/C05-persistent\n    retirement_test.go:108: unsettled acknowledgement false settle: context deadline exceeded\n        context deadline exceeded\n        context deadline exceeded\n--- FAIL: TestQ3b1Settlement (0.00s)\n    --- FAIL: TestQ3b1Settlement/C05-persistent (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.222s\nFAIL\n"
+      }
+    ]
+  },
+  "admission": {
+    "mutant": "00819fbe4b193fafb729fa349f3794000a288364426b2423294b944833de9d03",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-no-room$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-no-room\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/R7-no-room (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.214s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-no-room$",
+          "-overlay=$OUT/admission/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-no-room\n    retirement_test.go:35: admitted without a reserved window\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/R7-no-room (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.213s\nFAIL\n"
+      }
+    ]
+  },
+  "bounded": {
+    "mutant": "0914c69ebace32f04b38f81509ef3e8c44385ea2ffed9a377545969dcaa40ab3",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-acquire-expiry$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-acquire-expiry\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/R7-acquire-expiry (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.217s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-acquire-expiry$",
+          "-overlay=$OUT/bounded/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-acquire-expiry\n    script.go:78: enclosing boundary ignored\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/R7-acquire-expiry (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.226s\nFAIL\n"
+      }
+    ]
+  },
+  "drain": {
+    "mutant": "9107d5a11c77fcf02ba1be72bb6eda567f946938e8cb9e0cd8effc1ded9d2723",
+    "path": "internal/cteststage/retirement.go",
+    "sha256": "20a76e0675ae2a51b15ed86afbf374ad53b93eb23b8038116094ee4c6bba2ab1",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bStreams$/^delayed-writer$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bStreams\n=== RUN   TestQ3bStreams/delayed-writer\n--- PASS: TestQ3bStreams (0.00s)\n    --- PASS: TestQ3bStreams/delayed-writer (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.212s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bStreams$/^delayed-writer$",
+          "-overlay=$OUT/drain/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bStreams\n=== RUN   TestQ3bStreams/delayed-writer\n    retirement_test.go:176: unsafe stream disposition {0xd792e07c090 [] 41 1969-12-31 19:00:01.00002 -0500 EST 1969-12-31 19:00:01.0001 -0500 EST 0xd792dfcd768 context deadline exceeded} context deadline exceeded\n--- FAIL: TestQ3bStreams (0.00s)\n    --- FAIL: TestQ3bStreams/delayed-writer (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.218s\nFAIL\n"
+      }
+    ]
+  },
+  "enclosing": {
+    "mutant": "201ae746a939d01b6a20d7c5256b117499de403426255c1fdb835cf595f94a58",
+    "path": "internal/cteststage/retirement.go",
+    "sha256": "20a76e0675ae2a51b15ed86afbf374ad53b93eb23b8038116094ee4c6bba2ab1",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-cutoff$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-cutoff\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/R7-cutoff (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.213s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-cutoff$",
+          "-overlay=$OUT/enclosing/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-cutoff\n    script.go:78: enclosing boundary ignored\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/R7-cutoff (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.227s\nFAIL\n"
+      }
+    ]
+  },
+  "guard": {
+    "mutant": "529d1d54ccae7e7ad0fc5b877dd802d25ef405fa70e806c661b556736577e46b",
+    "path": "internal/cteststage/live.go",
+    "sha256": "d10af1bc772a897c20a56259c0b9126672cf8f931a47f2f64c7ded9d7ef9c02e",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^C05-persistent$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/C05-persistent\n--- PASS: TestQ3b1Settlement (0.00s)\n    --- PASS: TestQ3b1Settlement/C05-persistent (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.212s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^C05-persistent$",
+          "-overlay=$OUT/guard/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/C05-persistent\n    retirement_test.go:136: unsettled admission {dev 5 5 <nil> <nil> <nil>} settle: context deadline exceeded\n        context deadline exceeded\n        context deadline exceeded\n--- FAIL: TestQ3b1Settlement (0.00s)\n    --- FAIL: TestQ3b1Settlement/C05-persistent (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.229s\nFAIL\n"
+      }
+    ]
+  },
+  "loss": {
+    "mutant": "8aa889943f7bc0be9443b8c31a4152b3893be897554ee2ca0aacfe5c30abf364",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^C07-lost$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/C07-lost\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/C07-lost (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.217s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^C07-lost$",
+          "-overlay=$OUT/loss/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/C07-lost\n    script.go:318: consumed after authority loss\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/C07-lost (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.218s\nFAIL\n"
+      }
+    ]
+  },
+  "partial": {
+    "mutant": "0d60a72e7bd84db386779073f1bf0d41e5196e212ea056eaa4767e50e5de9566",
+    "path": "compilation-units/capture.go",
+    "sha256": "d55f812e7c48366faad363b8f28d037eea05687529c764ea3909bbe74a004851",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCapture$/^C06-changed$",
+          "./compilation-units"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCapture\n=== RUN   TestQ3bCapture/C06-changed\n--- PASS: TestQ3bCapture (0.02s)\n    --- PASS: TestQ3bCapture/C06-changed (0.02s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/compilation-units\t0.222s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCapture$/^C06-changed$",
+          "-overlay=$OUT/partial/overlay.json",
+          "./compilation-units"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCapture\n=== RUN   TestQ3bCapture/C06-changed\n    reserved_test.go:94: unstable BUILD streams {synthetic  failed [$OUT/tmp/go-build3409526532/b001/compilation-units.test] /Users/timofeivoronov/Work/src/github.com/RecastIR/forge/.claude/worktrees/pr-135-review-2b4514 exit zero 0x566fcb1172c0  settle: terminal status changed false false {41 exited false [{terminal status  acquire false <nil> [] } {terminal status  observe false 0x566fcb117280 [] } {terminal status  members false <nil> [41] } {terminal status changed settle false 0x566fcb1172a0 [] terminal status changed} {terminal status  seal false <nil> [] } {terminal status  reap false 0x566fcb117280 [] } {terminal status  absent false <nil> [] } {terminal status  release false <nil> [] }] false 50000} retained  {synthetic.stdout 5a958fd0cb0435992ec0b7afb3255dbe976078447b0fe2830119c083b9eae082 7} {synthetic.stderr fc7502419cef9401b46d30d26c04972cba57aab43e1473a111e5912f9bbbe6e1 20} { $OUT/tmp/go-build3409526532/b001/compilation-units.test 89c14061d764b1d5a5b013de4506f3e4fc60575589b5ce62772f9a146bccbaf6 5295250 } [] []}\n--- FAIL: TestQ3bCapture (0.02s)\n    --- FAIL: TestQ3bCapture/C06-changed (0.02s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/compilation-units\t0.243s\nFAIL\n"
+      }
+    ]
+  },
+  "quarantine": {
+    "mutant": "b211809f16f3961b1bc11e6ca0b58a7b9175ebc7b26322fa9d354fcda9dd631c",
+    "path": "internal/cteststage/live.go",
+    "sha256": "d10af1bc772a897c20a56259c0b9126672cf8f931a47f2f64c7ded9d7ef9c02e",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^R7-exhausted$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/R7-exhausted\n--- PASS: TestQ3b1Settlement (0.00s)\n    --- PASS: TestQ3b1Settlement/R7-exhausted (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.207s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^R7-exhausted$",
+          "-overlay=$OUT/quarantine/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/R7-exhausted\n    retirement_test.go:102: unsettled release {{   0 false       } {    map[]}   true false}\n--- FAIL: TestQ3b1Settlement (0.00s)\n    --- FAIL: TestQ3b1Settlement/R7-exhausted (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.224s\nFAIL\n"
+      }
+    ]
+  },
+  "registration": {
+    "mutant": "097ff7d703805181ccfd58629ae0b5afefbe819793f45b1ad6e64188d2a56260",
+    "path": "internal/cteststage/live.go",
+    "sha256": "d10af1bc772a897c20a56259c0b9126672cf8f931a47f2f64c7ded9d7ef9c02e",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^R7-exhausted$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/R7-exhausted\n--- PASS: TestQ3b1Settlement (0.00s)\n    --- PASS: TestQ3b1Settlement/R7-exhausted (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.203s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Settlement$/^R7-exhausted$",
+          "-overlay=$OUT/registration/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3b1Settlement\n=== RUN   TestQ3b1Settlement/R7-exhausted\n    retirement_test.go:108: unsettled acknowledgement true <nil>\n--- FAIL: TestQ3b1Settlement (0.00s)\n    --- FAIL: TestQ3b1Settlement/R7-exhausted (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.226s\nFAIL\n"
+      }
+    ]
+  },
+  "reserve": {
+    "mutant": "0830d3f61a74cc61fe03ece743948017e8d2314bf3c069f96771f47a523e4f55",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-cutoff$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-cutoff\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/R7-cutoff (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.220s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-cutoff$",
+          "-overlay=$OUT/reserve/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-cutoff\n    retirement_test.go:43: retirement allowance not reserved\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/R7-cutoff (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.211s\nFAIL\n"
+      }
+    ]
+  },
+  "routing": {
+    "mutant": "ad85fe4091f7c267caa1e0bb3e182d22c1501964a73c4256671fd944178b2cc6",
+    "path": "internal/cteststage/retirement.go",
+    "sha256": "20a76e0675ae2a51b15ed86afbf374ad53b93eb23b8038116094ee4c6bba2ab1",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Routing$/^full-failure$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3b1Routing\n=== RUN   TestQ3b1Routing/full-failure\n--- PASS: TestQ3b1Routing (0.00s)\n    --- PASS: TestQ3b1Routing/full-failure (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.213s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3b1Routing$/^full-failure$",
+          "-overlay=$OUT/routing/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3b1Routing\n=== RUN   TestQ3b1Routing/full-failure\n    retirement_test.go:337: partial listing misplaced [- inventory.partial]\n--- FAIL: TestQ3b1Routing (0.00s)\n    --- FAIL: TestQ3b1Routing/full-failure (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.222s\nFAIL\n"
+      }
+    ]
+  },
+  "seal": {
+    "mutant": "ef03e71a5dc2726f309dcead0ccac0a6ef2873d4e03b2da5ba344f2ea504e85f",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bSealed$",
+          "./internal/reservedwait"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bSealed\n--- PASS: TestQ3bSealed (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.188s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bSealed$",
+          "-overlay=$OUT/seal/overlay.json",
+          "./internal/reservedwait"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bSealed\n    owner_test.go:15: post-seal observation\n--- FAIL: TestQ3bSealed (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.201s\nFAIL\n"
+      }
+    ]
+  },
+  "snapshot": {
+    "mutant": "5f2eb176122650f676c1f856d5d2279f9961c9bf7b0a9cb254f91f999a6cdbda",
+    "path": "compilation-units/provenance.go",
+    "sha256": "6fbb9f9a27cd3d4bb7e4f59ed40668773776140fe2c08821c3c638333357ba08",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCommittedInventory$",
+          "./compilation-units"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCommittedInventory\n--- PASS: TestQ3bCommittedInventory (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/compilation-units\t0.205s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCommittedInventory$",
+          "-overlay=$OUT/snapshot/overlay.json",
+          "./compilation-units"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCommittedInventory\n    reserved_test.go:131: committed membership mismatch\n--- FAIL: TestQ3bCommittedInventory (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/compilation-units\t0.221s\nFAIL\n"
+      }
+    ]
+  },
+  "terminal": {
+    "mutant": "1abf611e2b560e9fe38e14f51d6a92432fb4459685e6d11c5df56f46364341a5",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bBuild$/^C06-changed$",
+          "./compilation-units"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bBuild\n=== RUN   TestQ3bBuild/C06-changed\n--- PASS: TestQ3bBuild (0.00s)\n    --- PASS: TestQ3bBuild/C06-changed (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/compilation-units\t0.198s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bBuild$/^C06-changed$",
+          "-overlay=$OUT/terminal/overlay.json",
+          "./compilation-units"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bBuild\n=== RUN   TestQ3bBuild/C06-changed\n    script.go:324: incorrect command eligibility {C06-changed {41 exited false [{terminal status  acquire false <nil> [] } {terminal status  observe false 0x4ff9b5aacda0 [] } {terminal status  members false <nil> [41] } {terminal status  settle false 0x4ff9b5aacda0 [41] } {terminal status  seal false <nil> [] } {terminal status  reap false 0x4ff9b5aacda0 [] } {terminal status  absent false <nil> [] } {terminal status  release false <nil> [] }] true 60000} 0x4ff9b5aacdf0 false true 1000000000 60000 0 1 1 1 [open start close exit members exit members wait absence release] 0 0 0}\n--- FAIL: TestQ3bBuild (0.00s)\n    --- FAIL: TestQ3bBuild/C06-changed (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/compilation-units\t0.227s\nFAIL\n"
+      }
+    ]
+  },
+  "transition": {
+    "mutant": "f4bf7276a4faf342cff82ee137a73cfecf06753d5143234ff87e7f1fa9bdfd58",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-cutoff$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-cutoff\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/R7-cutoff (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.211s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^R7-cutoff$",
+          "-overlay=$OUT/transition/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/R7-cutoff\n    retirement_test.go:43: reserved retirement window\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/R7-cutoff (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.225s\nFAIL\n"
+      }
+    ]
+  },
+  "window": {
+    "mutant": "3c99d0ec2cb04ac4b4a8fe70d8e78ef0c594c20759c27fa2e45ddbccbb936825",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "d99511e661ff8c45f4717ca6377b21ec729d035616ac757ba26fbb7af1a636ec",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCancellationWindow$",
+          "./internal/reservedwait"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCancellationWindow\n--- PASS: TestQ3bCancellationWindow (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.199s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCancellationWindow$",
+          "-overlay=$OUT/window/overlay.json",
+          "./internal/reservedwait"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCancellationWindow\n    owner_test.go:39: cancellation reset the budget\n--- FAIL: TestQ3bCancellationWindow (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.200s\nFAIL\n"
+      }
+    ]
+  },
+  "worker": {
+    "mutant": "e0a9762edbdf38ac5083bd36eef68cc4b2df1e00220fadf35593896006517232",
+    "path": "internal/ctestsession/inputs.go",
+    "sha256": "8968fa5fd9fab2d89909824e9200ef059050880552c5777d047c90a0f1172842",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bWorkerInputs$",
+          "./internal/ctestsession"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bWorkerInputs\n--- PASS: TestQ3bWorkerInputs (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/ctestsession\t0.207s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bWorkerInputs$",
+          "-overlay=$OUT/worker/overlay.json",
+          "./internal/ctestsession"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bWorkerInputs\n    inputs_test.go:161: worker accepted invalid selection\n--- FAIL: TestQ3bWorkerInputs (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/ctestsession\t0.215s\nFAIL\n"
+      }
+    ]
+  }
+}

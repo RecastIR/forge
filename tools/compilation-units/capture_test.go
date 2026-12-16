@@ -467,7 +467,7 @@ func TestRunReleasesWaitAuthority(t *testing.T) {
 	if err := child.Run(); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := observeExit(child.ProcessState.Pid()); !errors.Is(err, syscall.ECHILD) {
+	if _, err := nativeOps().Exit(child.ProcessState.Pid()); !errors.Is(err, syscall.ECHILD) {
 		t.Fatalf("expected consumed status: %v", err)
 	}
 }

@@ -8,6 +8,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 )
@@ -140,7 +141,10 @@ func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error
 		return out, fmt.Errorf("target dependency closure")
 	}
 	if pkg == reader {
-		local := []string{reader, module + "/internal/ctestreport", module + "/internal/ctestinput", module + "/internal/ctestadmission", module + "/internal/ctestpublish", module + "/internal/cteststage"}
+		if !reservedInputs(out.Packages[module+"/internal/reservedwait"]) {
+			return out, fmt.Errorf("unexpected reserved wait selection")
+		}
+		local := []string{reader, module + "/internal/ctestreport", module + "/internal/ctestinput", module + "/internal/ctestadmission", module + "/internal/ctestpublish", module + "/internal/cteststage", module + "/internal/reservedwait"}
 		if len(out.Packages) != len(local)+len(external) {
 			return out, fmt.Errorf("unexpected worker package closure")
 		}
@@ -171,4 +175,11 @@ func selections() error {
 		return fmt.Errorf("unreviewed canonical process inventory")
 	}
 	return nil
+}
+
+// The launcher authenticates bytes against the checkout. Also constrain
+// the worker's active subset, independently of the compiler's file list.
+func reservedInputs(files []string) bool {
+	const dir = "tools/internal/reservedwait/"
+	return slices.Equal(files, []string{dir + "observe.go", dir + "observe_" + runtime.GOOS + ".go", dir + "owner.go"})
 }

@@ -11,6 +11,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/RecastIR/forge/tools/internal/reservedwait"
 )
 
 // RunLive never decodes replay observations. Only one report is live at once.
@@ -65,7 +67,7 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 	stat := p.directory.Sys().(*syscall.Stat_t)
 	r := observation{Revision: l.Revision, SourceSHA: l.SourceSHA, Directory: p.dir, Preset: p.Gate, Config: p.config, RunID: l.RunID,
 		RegistrationOnly: l.RegistrationOnly, Fixture: l.Fixture, Device: uint64(stat.Dev), Inode: stat.Ino, Workers: p.Workers}
-	a := operation{plan: p, live: l, record: &r}
+	a := operation{plan: p, live: l, record: &r, platform: reservedwait.Native()}
 	err := a.run(ctx, o)
 	if a.lock != nil {
 		defer a.lock.Close()
@@ -109,12 +111,7 @@ func (o Owner) liveStage(ctx context.Context, l Live, p plan) int {
 		r.Quarantined = true
 	}
 	if a.lock != nil {
-		r.Quarantined = true
-		if err == nil && ctx.Err() == nil && r.Status == 0 && r.Make.status() == 0 {
-			// Real guest settlement requires independent evidence. Registration
-			// and bounded synthetic fixtures are the only releasable operations.
-			r.Quarantined = !(l.RegistrationOnly || l.Fixture && r.Execution.status() == 0 && a.checkEvidence() == nil)
-		}
+		r.Quarantined = !r.mayRelease(l, p.Gate, err, ctx.Err(), a.checkEvidence)
 		if r.Quarantined && r.Status == 0 {
 			r.Failure = "settlement unverified, preserve this build and use a fresh root"
 			fmt.Fprintln(o.Stderr, r.Failure)
@@ -154,7 +151,7 @@ func (a *operation) run(ctx context.Context, o Owner) error {
 	if err != nil {
 		return err
 	}
-	// A lost enclosing owner cancels only still-owned direct children.
+	// A lost enclosing owner requests cancellation. Only the CTest owner can intervene.
 	child, cancel := context.WithCancel(ctx)
 	defer cancel()
 	go func() {
@@ -181,19 +178,40 @@ func (a *operation) run(ctx context.Context, o Owner) error {
 			}
 		}
 	}
-	status := 1
-	if a.live.RegistrationOnly && err == nil {
-		status = 0
-	} else if r.Execution.Exit != nil {
-		status = *r.Execution.Exit
-	} else if r.Registration.Exit != nil && *r.Registration.Exit != 0 {
-		status = *r.Registration.Exit
-	}
-	_, ack := fmt.Fprintln(m.link, status)
+	_, ack := fmt.Fprintln(m.link, r.acknowledgement(a.live.RegistrationOnly, err))
 	m.link.Close()
 	<-m.done
 	r.Make = m.outcome
 	return errors.Join(err, ack)
+}
+
+// mayRelease is the only path that lifts a build-root claim. Real guest
+// settlement requires independent evidence. Registration and bounded
+// synthetic fixtures are the only releasable operations. An unresolved
+// retirement keeps the claim even when every other check passes. Handle
+// release and descriptor closure are local cleanup, never settlement.
+func (r *observation) mayRelease(l Live, gate string, err, cancelled error, evidence func() error) bool {
+	if err != nil || cancelled != nil || r.Status != 0 || r.Make.status() != 0 {
+		return false
+	}
+	return r.releasable(l, gate) && (l.RegistrationOnly || evidence() == nil)
+}
+
+// acknowledgement is the status reported to Make. A zero exit without
+// confirmed retirement cannot acknowledge success. A successful
+// registration-only operation has always settled its listing. Check that
+// directly rather than relying on the error alone.
+func (r *observation) acknowledgement(registrationOnly bool, err error) int {
+	if registrationOnly && err == nil && r.Registration.settled() {
+		return 0
+	}
+	if r.Execution.Exit != nil && (*r.Execution.Exit != 0 || r.Execution.settled()) {
+		return *r.Execution.Exit
+	}
+	if r.Registration.Exit != nil && *r.Registration.Exit != 0 {
+		return *r.Registration.Exit
+	}
+	return 1
 }
 
 func (o Owner) liveOutcome(ctx context.Context, a *operation, pub *publication, start time.Time, err error) Result {
@@ -207,11 +225,11 @@ func (o Owner) liveOutcome(ctx context.Context, a *operation, pub *publication, 
 		status = r.Execution.status()
 	}
 	if ctx.Err() != nil && (r.Make.Exit == nil || *r.Make.Exit == 0 || *r.Make.Exit == -int(syscall.SIGKILL)) &&
-		(r.Execution.Exit == nil || r.Execution.status() == 0 || *r.Execution.Exit < 0) {
+		(r.Execution.Exit == nil || *r.Execution.Exit <= 0) {
 		status = 130
 	}
 	result := Result{Preset: a.Gate, External: status, Status: status}
-	if r.Execution.Exit == nil || ctx.Err() != nil || a.lock == nil {
+	if r.Execution.Exit == nil || !r.Execution.settled() || ctx.Err() != nil || a.lock == nil {
 		if result.Status == 0 {
 			result.Status = 1
 		}

@@ -495,7 +495,7 @@ func FuzzRetirementReplay(f *testing.F) {
 
 func TestFailedRetirementReplay(t *testing.T) {
 	c := testCapture(t)
-	c.ops.absence = func(int) error { return syscall.EPERM }
+	c.ops.Absence = func(int) error { return syscall.EPERM }
 	if err := c.experiment("preconditions", func() error {
 		_, err := c.run("repository-revision", []string{"git", "rev-parse", "HEAD"}, "")
 		return err

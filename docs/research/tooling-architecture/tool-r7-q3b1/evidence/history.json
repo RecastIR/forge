@@ -1,0 +1,109 @@
+{
+  "R7": {
+    "captures": {
+      "captures/explicit-dev-inventory.json.gz": {
+        "count": 89,
+        "sha256": "bb54532b69cd51eb36222828eafc7ac7f2276c5dde00ca51b7970821db24246a"
+      },
+      "captures/explicit-release-inventory.json.gz": {
+        "count": 7,
+        "sha256": "c8bcbeee9c5abefa023fb0eda333860df35273b115a80a88751bc2b19689710e"
+      },
+      "captures/explicit-release-registered.json.gz": {
+        "count": 88,
+        "sha256": "5e62308a43c495eaf6d265269fd5838dd4cef10f9cbfa827b21cbe6801fb8d22"
+      },
+      "captures/explicit-sanitize-inventory.json.gz": {
+        "count": 89,
+        "sha256": "7d1ef9ce09f127da606d28f54b914c15b30b8f78806c6af33fd69a68e67c1305"
+      },
+      "captures/standard-dev-inventory.json.gz": {
+        "count": 89,
+        "sha256": "c301a881a14e2d74f53c580de6ff940aca0c982f9a298cdec933ff8084f5c639"
+      },
+      "captures/standard-release-inventory.json.gz": {
+        "count": 7,
+        "sha256": "9e890c75372c9cf2097fd838f14bda4d6d608b8e53c865079e2af8af81e8f42a"
+      },
+      "captures/standard-release-registered.json.gz": {
+        "count": 88,
+        "sha256": "340394a01f0c20a18e3513ef674b33f7cbe9f4106d52b7c072bd374d1de16428"
+      },
+      "captures/standard-sanitize-inventory.json.gz": {
+        "count": 89,
+        "sha256": "3183130ff061f4ac10778842e0ca38e2a5918eff8b6d592d55aa9d17e728a479"
+      }
+    },
+    "inputs": "3b0cab760c4b2beecb43c59007d66903221969595b9e53a1cb7a0f8b612922c0",
+    "rejected": [
+      "relabel",
+      "mixed worker"
+    ],
+    "revision": "935fdc641b03f3afeccabfa1ceb7d7275a1bf589",
+    "worker": "9343dd030b35b89672c36c01c235e1afd2b1f4aae03461d13cc032f692ed0f0e"
+  },
+  "pinned": {
+    "integration": {
+      "commands": 6,
+      "inputs": 30,
+      "preparation": "not_run",
+      "revision": "935fdc641b03f3afeccabfa1ceb7d7275a1bf589",
+      "runner": "bf167bbc547f53daf5d431a9bf5db88100dc3205b4c58e2595420cf0a611f248",
+      "schemas": [
+        "forge-build1-native-mechanism-v5",
+        "forge-build1-runner-build-v3"
+      ],
+      "source_digest": "98cb2a8b64747b68969cc94348445b393648cd223dcab7876f8f146705519032",
+      "status": "blocked",
+      "tree": "fad0c0a4822fe7c660d191db4a084c28ab86b655"
+    },
+    "retirement": {
+      "commands": 6,
+      "inputs": 29,
+      "preparation": "not_run",
+      "revision": "afe5209af0896f266e1ddb78521cb753bddf045d",
+      "runner": "a14701429c7f66b74b4a48c36d43792f1810e5532189fb36e5686091ec11f293",
+      "schemas": [
+        "forge-build1-native-mechanism-v4",
+        "forge-build1-runner-build-v2"
+      ],
+      "source_digest": "0e1d4d78ac4af74fe37c8a4cc1471c46133744aff75bb3c2a74390cf9f27c5e4",
+      "status": "blocked",
+      "tree": "183b31d392eaff1dc8f8af86a6460265c15cd73f"
+    },
+    "retirement-f1": {
+      "commands": 6,
+      "inputs": 30,
+      "preparation": "not_run",
+      "revision": "9d714ca5143b59d6401995bb652bb3b427136dd6",
+      "runner": "a352577796e0b430eab90ec078fdec5a9776f005babef78e582e5b5b54b25e42",
+      "schemas": [
+        "forge-build1-native-mechanism-v5",
+        "forge-build1-runner-build-v3"
+      ],
+      "source_digest": "f71345b0222ae10de9894439da12da4f3791699c8c0b22e428d881ce7a632089",
+      "status": "blocked",
+      "tree": "16d46b811bab341f5abbaa1bbb790d5d23d16c4d"
+    }
+  },
+  "rejected": {
+    "integration/contradiction": "trace",
+    "integration/foreign": "foreign pin",
+    "integration/missing": "snapshot",
+    "integration/mixed": "source inventory",
+    "integration/relabel": "generation",
+    "integration/verdict": "historical verdict",
+    "retirement-f1/contradiction": "trace",
+    "retirement-f1/foreign": "foreign pin",
+    "retirement-f1/missing": "snapshot",
+    "retirement-f1/mixed": "source inventory",
+    "retirement-f1/relabel": "generation",
+    "retirement-f1/verdict": "historical verdict",
+    "retirement/contradiction": "trace",
+    "retirement/foreign": "generation",
+    "retirement/missing": "snapshot",
+    "retirement/mixed": "generation",
+    "retirement/relabel": "generation",
+    "retirement/verdict": "historical verdict"
+  }
+}

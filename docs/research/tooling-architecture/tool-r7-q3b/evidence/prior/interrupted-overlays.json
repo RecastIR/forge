@@ -1,0 +1,170 @@
+{
+  "absence": {
+    "mutant": "1adaa905adddde631f534b00879619f0d9c5f95e99af564d002491a18da0beb6",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "30346aa4ebd64d81f037e867c541df895d3c52b8c8ffa0870085359302acf219",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^normal$",
+          "./internal/cteststage"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/normal\n--- PASS: TestQ3bCTest (0.00s)\n    --- PASS: TestQ3bCTest/normal (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.196s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCTest$/^normal$",
+          "-overlay=$OUT/absence/overlay.json",
+          "./internal/cteststage"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCTest\n=== RUN   TestQ3bCTest/normal\n    script.go:259: inconsistent release or consumption {normal {41 exited false [{terminal status  acquire false <nil> [] } {terminal status  observe false 0x1d5bd0a41310 [] } {terminal status  members false <nil> [41] } {terminal status  settle false 0x1d5bd0a41310 [41] } {terminal status  seal false <nil> [] } {terminal status  reap false 0x1d5bd0a41310 [] } {terminal status  release false <nil> [] }] true 50000} 0x1d5bd0a41348 false true 5000000000 50000 0 1 0 1 [open start close exit members exit members wait release]}\n--- FAIL: TestQ3bCTest (0.00s)\n    --- FAIL: TestQ3bCTest/normal (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/cteststage\t0.210s\nFAIL\n"
+      }
+    ]
+  },
+  "seal": {
+    "mutant": "8767705c245673b6c45a327979f0137dd7868997e8587ab7b718a7936bf2c85c",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "30346aa4ebd64d81f037e867c541df895d3c52b8c8ffa0870085359302acf219",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bSealed$",
+          "./internal/reservedwait"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bSealed\n--- PASS: TestQ3bSealed (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.174s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bSealed$",
+          "-overlay=$OUT/seal/overlay.json",
+          "./internal/reservedwait"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bSealed\n    owner_test.go:14: post-seal observation\n--- FAIL: TestQ3bSealed (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.177s\nFAIL\n"
+      }
+    ]
+  },
+  "terminal": {
+    "mutant": "aa2fdd97b439ae3b8a16215b7d568b63d19c9f2091ee56a47f88026ddd5acd42",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "30346aa4ebd64d81f037e867c541df895d3c52b8c8ffa0870085359302acf219",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bBuild$/^C06-changed$",
+          "./compilation-units"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bBuild\n=== RUN   TestQ3bBuild/C06-changed\n--- PASS: TestQ3bBuild (0.00s)\n    --- PASS: TestQ3bBuild/C06-changed (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/compilation-units\t0.205s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bBuild$/^C06-changed$",
+          "-overlay=$OUT/terminal/overlay.json",
+          "./compilation-units"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bBuild\n=== RUN   TestQ3bBuild/C06-changed\n    script.go:262: incorrect command eligibility {C06-changed {41 exited false [{terminal status  acquire false <nil> [] } {terminal status  observe false 0x57c83028cda0 [] } {terminal status  members false <nil> [41] } {terminal status  settle false 0x57c83028cda0 [41] } {terminal status  seal false <nil> [] } {terminal status  reap false 0x57c83028cda0 [] } {terminal status  absent false <nil> [] } {terminal status  release false <nil> [] }] true 60000} 0x57c83028cdd8 false true 1000000000 60000 0 1 1 1 [open start close exit members exit members wait absence release]}\n--- FAIL: TestQ3bBuild (0.00s)\n    --- FAIL: TestQ3bBuild/C06-changed (0.00s)\nFAIL\nFAIL\tgithub.com/RecastIR/forge/tools/compilation-units\t0.203s\nFAIL\n"
+      }
+    ]
+  },
+  "window": {
+    "mutant": "2d6c685e15db2b0cb8136be7785b0e1c47670a617f76ef2aeeb215f18d150265",
+    "path": "internal/reservedwait/owner.go",
+    "sha256": "30346aa4ebd64d81f037e867c541df895d3c52b8c8ffa0870085359302acf219",
+    "steps": [
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCancellationWindow$",
+          "./internal/reservedwait"
+        ],
+        "exit": 0,
+        "log": "=== RUN   TestQ3bCancellationWindow\n--- PASS: TestQ3bCancellationWindow (0.00s)\nPASS\nok  \tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.170s\n"
+      },
+      {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-parallel=1",
+          "-count=1",
+          "-mod=vendor",
+          "-buildvcs=false",
+          "-v",
+          "-run",
+          "^TestQ3bCancellationWindow$",
+          "-overlay=$OUT/window/overlay.json",
+          "./internal/reservedwait"
+        ],
+        "exit": 1,
+        "log": "=== RUN   TestQ3bCancellationWindow\n--- FAIL: TestQ3bCancellationWindow (0.00s)\npanic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n[signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1009e2c4c]\n\ngoroutine 7 [running]:\ntesting.tRunner.func1.2({0x100b438a0, 0x100b7cf70})\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2125 +0x1a0\ntesting.tRunner.func1()\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2128 +0x2c8\npanic({0x100b438a0?, 0x100b7cf70?})\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120\ngithub.com/RecastIR/forge/tools/internal/reservedwait.(*Owner).membersBefore.func1(0x29)\n\t/Users/timofeivoronov/.codex/worktrees/tool-r7-q3b/forge/tools/internal/reservedwait/owner.go:327 +0x5c\ngithub.com/RecastIR/forge/tools/internal/reservedwait.retryInterrupted[...](0x1a3b7258c3c0?, {0x1a3b725cccf8, 0x1009df9cc?, 0x100b879a0?}, 0x1a3b72607be0?, 0x29)\n\t/Users/timofeivoronov/.codex/worktrees/tool-r7-q3b/forge/tools/internal/reservedwait/owner.go:313 +0x50\ngithub.com/RecastIR/forge/tools/internal/reservedwait.(*Owner).membersBefore(0x1a3b725ccca8?, {0x1009e08b4?, 0x1e8480?, 0x100b879a0?})\n\t/Users/timofeivoronov/.codex/worktrees/tool-r7-q3b/forge/tools/internal/reservedwait/owner.go:323 +0x58\ngithub.com/RecastIR/forge/tools/internal/reservedwait.(*Owner).stopIfNeeded(0x1a3b72607dd0, {0x1009df8d8?, 0xf4240?, 0x100b879a0?})\n\t/Users/timofeivoronov/.codex/worktrees/tool-r7-q3b/forge/tools/internal/reservedwait/owner.go:337 +0x58\ngithub.com/RecastIR/forge/tools/internal/reservedwait.(*Owner).Close(0x1a3b72607dd0)\n\t/Users/timofeivoronov/.codex/worktrees/tool-r7-q3b/forge/tools/internal/reservedwait/owner.go:474 +0x74\ngithub.com/RecastIR/forge/tools/internal/reservedwait.TestQ3bCancellationWindow(0x1a3b7260e248)\n\t/Users/timofeivoronov/.codex/worktrees/tool-r7-q3b/forge/tools/internal/reservedwait/owner_test.go:36 +0x1b0\ntesting.tRunner(0x1a3b7260e248, 0x100b615f8)\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4\ncreated by testing.(*T).Run in goroutine 1\n\t/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8\nFAIL\tgithub.com/RecastIR/forge/tools/internal/reservedwait\t0.193s\nFAIL\n"
+      }
+    ]
+  }
+}

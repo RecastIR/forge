@@ -7,6 +7,7 @@ on:
       - .github/workflows/compilation-units-native.yml
       - tools/compilation-units/**
       - tools/internal/research/**
+      - tools/internal/reservedwait/**
       - tools/go.mod
       - docs/research/compilation-units/*.ll
   workflow_dispatch:
@@ -87,6 +88,30 @@ jobs:
           printf '%s\n' "$result" > "$CAPTURE_ROOT/vet.exit"
           cat "$CAPTURE_ROOT/vet.stdout"
           cat "$CAPTURE_ROOT/vet.stderr" >&2
+          exit "$result"
+      - name: Test the shared reserved wait and its observers
+        id: reservedwait-tests
+        shell: bash
+        run: |
+          set +e
+          go -C tools test ./internal/reservedwait/... \
+            > "$CAPTURE_ROOT/reservedwait-test.stdout" 2> "$CAPTURE_ROOT/reservedwait-test.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/reservedwait-test.exit"
+          cat "$CAPTURE_ROOT/reservedwait-test.stdout"
+          cat "$CAPTURE_ROOT/reservedwait-test.stderr" >&2
+          exit "$result"
+      - name: Vet the shared reserved wait
+        id: reservedwait-vet
+        shell: bash
+        run: |
+          set +e
+          go -C tools vet ./internal/reservedwait/... \
+            > "$CAPTURE_ROOT/reservedwait-vet.stdout" 2> "$CAPTURE_ROOT/reservedwait-vet.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/reservedwait-vet.exit"
+          cat "$CAPTURE_ROOT/reservedwait-vet.stdout"
+          cat "$CAPTURE_ROOT/reservedwait-vet.stderr" >&2
           exit "$result"
       - name: Build an executable from the retained producer snapshot
         id: build

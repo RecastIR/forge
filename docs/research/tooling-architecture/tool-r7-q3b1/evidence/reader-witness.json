@@ -1,0 +1,80 @@
+{
+  "controls": {
+    "drop-cutoff-wait": {
+      "calls": [
+        "open",
+        "start",
+        "close",
+        "exit",
+        "exit",
+        "exit",
+        "members",
+        "exit",
+        "stop",
+        "exit",
+        "members",
+        "absence",
+        "release"
+      ],
+      "case": "R7-cutoff",
+      "current": "waits",
+      "prior": "accepted"
+    },
+    "exit-after-launch/exit": {
+      "calls": [
+        "open",
+        "start",
+        "close",
+        "exit",
+        "release"
+      ],
+      "case": "R7-acquire-expiry",
+      "current": "lifecycle after boundary",
+      "prior": "accepted"
+    },
+    "wait-after-absence/wait": {
+      "calls": [
+        "open",
+        "start",
+        "close",
+        "exit",
+        "exit",
+        "exit",
+        "members",
+        "exit",
+        "members",
+        "wait",
+        "absence",
+        "wait",
+        "release"
+      ],
+      "case": "R7-race",
+      "current": "call order",
+      "prior": "accepted"
+    },
+    "wait-before-absence/wait": {
+      "calls": [
+        "open",
+        "start",
+        "close",
+        "exit",
+        "exit",
+        "exit",
+        "members",
+        "exit",
+        "members",
+        "wait",
+        "wait",
+        "absence",
+        "release"
+      ],
+      "case": "R7-race",
+      "current": "waits",
+      "prior": "accepted"
+    }
+  },
+  "current_sha256": "b53a8eb4fbaacd5b4c85df6a5d274ec50fde3232e38047adc252c178ff218779",
+  "observations_sha256": "9137e7927685377e0793dd2c68a3eaf38572b5e00f8f5c789ff95ab7e5ce729b",
+  "prior": "d57e97664733b7e38f62697f30a04ea5d1c4fb1f",
+  "prior_sha256": "4cc90d357cdbb8ece1a70dc91e28e9ba6e33371169b4d1bf6b67cf4dfeaebfd1"
+}

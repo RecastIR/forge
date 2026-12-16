@@ -17,9 +17,11 @@ import (
 
 	"github.com/RecastIR/forge/tools/internal/ctestadmission"
 	"github.com/RecastIR/forge/tools/internal/ctestreport"
+	"github.com/RecastIR/forge/tools/internal/reservedwait"
 )
 
 type process struct {
+	Lifecycle          *retirement `json:",omitempty"`
 	Argv               []string
 	PID                int
 	Started, Completed time.Time
@@ -174,6 +176,8 @@ type operation struct {
 	state                          handoff
 	record                         *observation
 	inventory, report, full, claim evidenceFile
+	// The reserved-wait mechanism for every CTest child of this operation.
+	platform reservedwait.Platform
 }
 
 // Bind the CMake-generated registration files separately. A postflight
@@ -250,16 +254,7 @@ func (a *operation) invoke(ctx context.Context, o Owner, proc *process, args []s
 		return errors.New("replaced CTest")
 	}
 	a.record.Executable, a.record.ExecutableSHA = exe, hash
-	cmd := exec.CommandContext(ctx, exe)
-	cmd.Args = args
-	cmd.Dir = a.live.Source
-	cmd.Env = environment(a.state.Environment)
-	cmd.Stdout = stdout
-	cmd.Stderr = o.Stderr
-	if err = proc.start(cmd); err != nil {
-		return err
-	}
-	return proc.wait(cmd)
+	return a.runCTest(ctx, proc, exe, args, stdout, o.Stderr)
 }
 
 func (a *operation) preflight(ctx context.Context, o Owner) error {
@@ -364,7 +359,7 @@ func (a *operation) execute(ctx context.Context, o Owner) error {
 	}
 	r := a.record
 	err := a.invoke(ctx, o, &r.Execution, a.execution, o.Stdout)
-	if r.Execution.Exit == nil {
+	if r.Execution.Exit == nil || !r.Execution.settled() {
 		return err
 	}
 	start := time.Now()

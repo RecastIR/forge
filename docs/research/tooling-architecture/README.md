@@ -1,5 +1,11 @@
 # TOOL.0 · Repository tooling architecture
 
+**[TOOL.R7-Q3b-V.0c · Marker SHA-256 in offline replay](tool-r7-q3b-v0c/README.md)** requires a valid lowercase digest at every present marker. The correction is ready for independent review. Darwin allocation remains blocked.
+
+**[TOOL.R7-Q3b-V.0a · Qualification harness corrections](tool-r7-q3b-v0a/README.md)** reconciles uncapped calls, synthetic paired CTest operations and listing deadlines. Paired operations credit only synthetic orchestration and production helper decisions. The offline harness is ready for independent review. [Darwin allocation remains blocked](tool-r7-q3b-v0a/allocation.md).
+
+**[TOOL.R7-Q3b-V.0 · Darwin qualification readiness](tool-r7-q3b-v0/README.md)** records 61 offline case executions. [Allocation is blocked](tool-r7-q3b-v0/allocation.md) by preparation time and missing independent containment evidence. No live authority has been granted.
+
 **[TOOL.R7-Q4a · Synthetic host reservation and independent replay](tool-r7-q4a/README.md)** implements the private offline experiment for review. The accepted architecture and production responsibilities remain unchanged.
 
 **December 14, 2026 · [TOOL.R7-Q3.0a · Operational clearance accepted](tool-r7-q3-0a-acceptance/README.md).** The maintainer accepted the independent [Phase B](tool-r7-q3-0a-recovery/README.md) review with CUST-01 limited to six temporary retirement records. Each heavy-work allocation requires separate authorization.

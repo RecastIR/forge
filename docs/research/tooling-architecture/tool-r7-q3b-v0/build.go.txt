@@ -1,0 +1,185 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	rw "github.com/RecastIR/forge/tools/internal/reservedwait"
+	"github.com/RecastIR/forge/tools/internal/reservedwait/testkit"
+)
+
+func TestV0Shared(t *testing.T) {
+	runTable(t, "shared", func(t *testing.T, s stimulus, x *testkit.Script, r *sample) {
+		limit := 10 * time.Second
+		o, e := x.Platform.Run(x.Context, rw.Launch{Path: s.Argv[0], Args: s.Argv, Dir: s.Cwd, Session: true}, rw.Limits{Execution: &limit, Retirement: time.Second})
+		r.Trace, r.Timeout, r.Failure = o.Trace, o.TimedOut, failureText(e)
+		r.Cutoff, r.Retiring = stamp(o.Cutoff), stamp(o.Retiring)
+		r.Budget = o.Until.Sub(o.Retiring).Nanoseconds()
+		if v := o.Terminal; v != nil {
+			code := v.Code
+			if v.Signal != 0 {
+				code = -v.Signal
+			}
+			r.Code = &code
+		}
+		r.Data = []transport{transportBytes(""), transportBytes(""), transportBytes("")}
+		r.EOF = r.Trace.Retired
+	})
+}
+
+func TestV0Build(t *testing.T) {
+	runTable(t, "BUILD", func(t *testing.T, s stimulus, x *testkit.Script, r *sample) {
+		c := testCapture(t)
+		c.ops, c.ctx = x.Platform, x.Context
+		c.timeout = time.Second * time.Duration(s.Seconds-1)
+		// A real regular executable supplies LookPath and identity only.
+		exe, e := os.Executable()
+		mustV0(t, e)
+		args := slices.Clone(s.Argv)
+		args[0] = exe
+		if s.Key == "capture" || s.Key == "F1" {
+			// A private inert entry supplies the Git command name and identity.
+			bin := t.TempDir()
+			bin, e = filepath.EvalSymlinks(bin)
+			mustV0(t, e)
+			exe = filepath.Join(bin, "git")
+			mustV0(t, os.WriteFile(exe, []byte("inert identity only"), 0700))
+			t.Setenv("PATH", bin)
+			args[0] = "git"
+		}
+		var before [2]os.FileInfo
+		start := c.ops.Start
+		c.ops.Start = func(path string, argv []string, attr *os.ProcAttr) (int, func() error, error) {
+			if path != exe || argv[0] != exe || attr.Dir != c.root {
+				t.Fatal("capture launch")
+			}
+			for i, f := range attr.Files[1:] {
+				before[i], e = f.Stat()
+				mustV0(t, e)
+			}
+			out, diag := "observed\n", ""
+			switch s.Key {
+			case "C15-negative":
+				out, diag = "", "undefined symbol build1_direct_b"
+			case "capture":
+				out = "terminal fixture\n"
+			case "F1":
+				out = "ee9d89036ab510ec8feef4126ee03a48e2023c45\n"
+			}
+			_, e = attr.Files[1].WriteString(out)
+			mustV0(t, e)
+			_, e = attr.Files[2].WriteString(diag)
+			mustV0(t, e)
+			return start(path, argv, attr)
+		}
+		label, rejection := "probe", ""
+		if s.Key == "C17-build" {
+			label = "build-runner"
+		}
+		if s.Key == "C15-negative" {
+			rejection = "undefined symbol.*build1_direct_b"
+		}
+		var row command
+		if s.Key == "C13-repeat" {
+			row = command{Directory: c.root, Argv: args, Label: label, Executable: toolIdentity{Path: exe}, Streams: "partial"}
+			row.Stdout.Path, row.Stderr.Path = label+".stdout", label+".stderr"
+			out, err := os.Create(filepath.Join(c.output, row.Stdout.Path))
+			mustV0(t, err)
+			defer out.Close()
+			diag, err := os.Create(filepath.Join(c.output, row.Stderr.Path))
+			mustV0(t, err)
+			defer diag.Close()
+			owner := processOwner{ops: c.ops, row: &row}
+			e = owner.run(c.ctx, c.timeout, out, diag)
+			calls := len(r.Calls)
+			for range 3 {
+				if owner.owner.Close() != e || len(r.Calls) != calls {
+					t.Fatal("renewed retirement")
+				}
+				r.Repeated++
+			}
+		} else {
+			if s.Key == "capture" || s.Key == "F1" {
+				e = c.experiment("preconditions", func() error {
+					_, err := c.run("repository-revision", args, "")
+					return err
+				})
+				if e == nil || c.finish() == nil {
+					t.Fatal("unmarked failure")
+				}
+				result, err := verifyCapture(c.root, c.output)
+				mustV0(t, err)
+				if result.Status != "failed" || result.NativeQualified {
+					t.Fatal("failed receipt disposition")
+				}
+			} else {
+				_, e = c.run(label, args, rejection)
+			}
+			row = c.report.Commands[0]
+			if row.Streams == "partial" {
+				_, again := c.run("forbidden", args, "")
+				r.ReuseRefused = again != nil && len(c.report.Commands) == 1
+			}
+		}
+		if r.Argv[0] != exe || r.Cwd != c.root {
+			t.Fatal("wrong recorded command")
+		}
+		r.Argv[0], r.Cwd = s.Argv[0], "$SRC"
+		r.Failure = failureText(e)
+		r.Trace, r.Code, r.Timeout, r.Streams = row.Owner, row.ReturnCode, row.TimedOut, row.Streams
+		if row.Owner.Primary == "signaled" {
+			n := -row.Owner.Steps[1].Exit.Signal
+			r.Code = &n
+		}
+		r.Cutoff = r.Calls[0].End + c.timeout.Nanoseconds()
+		r.Budget = int64(time.Second)
+		r.Retiring = r.Calls[len(r.Calls)-1].End - row.Owner.RetirementNS
+		r.Eligible, e = replayOwnership(row)
+		mustV0(t, e)
+		r.Complete = row.Passed
+		retained := map[string]string{}
+		for path, item := range c.artifacts {
+			retained[path] = item.SHA256
+		}
+		_, e = validateStreams(c.output, row, retained)
+		mustV0(t, e)
+		r.SameFile = true
+		for i, item := range []artifact{row.Stdout, row.Stderr} {
+			p := filepath.Join(c.output, item.Path)
+			info, err := os.Lstat(p)
+			mustV0(t, err)
+			r.SameFile = r.SameFile && os.SameFile(before[i], info)
+			data, err := os.ReadFile(p)
+			mustV0(t, err)
+			stream := transportBytes(string(data))
+			if row.Streams == "retained" && (item.SHA256 != stream.SHA256 || item.Size != int64(stream.Size)) {
+				t.Fatal("file digest")
+			}
+			r.Data = append(r.Data, stream)
+		}
+		r.Data = append(r.Data, transportBytes(""))
+		r.EOF = row.Streams == "retained"
+		if s.Key == "C14-stream" {
+			row.Streams = "retained"
+			if _, err := validateStreams(c.output, row, retained); err == nil || !strings.Contains(err.Error(), "unconfirmed writers") {
+				t.Fatal("published partial", err)
+			}
+		}
+		if s.Key == "C15-negative" {
+			row.Passed = true
+			if _, err := validateStreams(c.output, row, retained); err == nil || !strings.Contains(err.Error(), "invalid partial") {
+				t.Fatal("false success", err)
+			}
+			row.Owner.Steps = slices.Clone(row.Owner.Steps)
+			row.Owner.Steps[3].Conflict = ""
+			row.Owner.Steps[3].Error = ""
+			if _, err := replayOwnership(row); err == nil || !strings.Contains(err.Error(), "terminal conflict") {
+				t.Fatal("hidden contradiction", err)
+			}
+		}
+	})
+}
