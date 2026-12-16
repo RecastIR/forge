@@ -1,0 +1,10 @@
+L1 lineage, scope, whitespace, frozen contract, V.0/V.0a/V.0c checksums
+python3.12 -I -B -S readback.py external.json intact.json
+exit 0 {"A_ns": 151000000000, "authorized": false, "bound": "contradicted", "charge_s": 151, "charged_ns": 151000000000, "delay_ns": 0, "dispatched": 0, "eligible": false, "left_s": 619, "lower_ns": 151000000000, "outcome": "insufficient time reserve", "rows": ["bootstrap"], "upper_ns": 151000000000, "window_s": 620}
+python3.12 -I -B -S readback.py external.json shifted.json
+exit 1 changed clock origin
+python3.12 -I -B -S readback.py --observe external.json producer.json
+exit 0 {"A_ns": 151000000000, "authorized": false, "dispatched": 0, "eligible": false, "lower_ns": 151000000000, "upper_ns": 151000000000}
+L1 historical refusals, 10 boundaries, 42 intact-first challenges, digest and external guards
+L2 five subject maps and seven regenerated recording files matched
+L2 V.0a full and controls readback matched, 1564 expected rejections
