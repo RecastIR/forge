@@ -5,7 +5,7 @@ control catalogue, executes a command from a submission or imports a fixture.
 """
 from collections import Counter
 
-import applicability
+import stage_conditions
 from journal import Journal
 from obligations import logical
 from retained import views
@@ -273,7 +273,7 @@ class Verifier:
         # owe. Order, inventory, summary and JUnit must still agree before
         # any failure can receive a complete verdict.
         if row["identity"]["kind"] == "command-complete" and current["terminals"][0]["primary"]["status"]:
-            self.blocked.update(applicability.blocked_by(self.work, rid))
+            self.blocked.update(stage_conditions.blocked_by(self.work, rid))
 
     def manifest(self, row, current):
         rid = row["id"]
@@ -337,7 +337,7 @@ class Verifier:
         self.plan_hashes = inventory(self.work, journal, "plan", self.plan)
         self.evidence_hashes = inventory(self.work, journal, "execution", self.execution)
         self.lock_order = exclusion(self.work, self.evidence_hashes)
-        applicability.supported(self.work, self.watchdogs)
+        stage_conditions.supported(self.work, self.watchdogs)
         self.declared = {}
         inventory(self.work, journal, "manifest", self.manifest)
         counts = Counter(row["identity"]["kind"] for row in self.work.rows.values())

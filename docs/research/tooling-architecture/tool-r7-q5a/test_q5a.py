@@ -253,7 +253,7 @@ class Cases(unittest.TestCase):
                 self.assertEqual((first["rule"], first["occurrence"]), (rule, rid))
 
     def test_release_failure_cannot_excuse_negatives(self):
-        from applicability import blocked_by
+        from stage_conditions import blocked_by
 
         comparison = "release/differential-suite#0"
         negative = "negative/inputs#0"
@@ -282,12 +282,12 @@ class Cases(unittest.TestCase):
                          [(comparison, "effect.bytes"), (negative, "acquisition.state")])
 
     def test_full_native_boundaries(self):
-        import applicability
+        import stage_conditions
 
         for profile in ("parent", "jump"):
             graph = frozen(self.folder, self.catalogue, profile)
-            dev = applicability.blocked_by(graph, "dev/ctest#1")
-            sanitize = applicability.blocked_by(graph, "sanitize/ctest#1")
+            dev = stage_conditions.blocked_by(graph, "dev/ctest#1")
+            sanitize = stage_conditions.blocked_by(graph, "sanitize/ctest#1")
             self.assertEqual((len(dev), len(sanitize)), (1338, 788))
             self.assertTrue(dev.keys().isdisjoint(sanitize))
             self.assertEqual({rid for rid in dev if "/inputs#" in rid}, {"release/inputs#0", "negative/inputs#0"})
@@ -296,7 +296,7 @@ class Cases(unittest.TestCase):
                 self.assertEqual(sum("argv" in graph.rows[rid]["request"] for rid in group), count)
                 self.assertFalse(any("/windows#" in rid or rid.startswith(("workflow/", "pilot/", "release/ctest"))
                                      for rid in group))
-            self.assertFalse(applicability.blocked_by(graph, "release/ctest#1"))
+            self.assertFalse(stage_conditions.blocked_by(graph, "release/ctest#1"))
             del graph
 
     def test_successor_table(self):

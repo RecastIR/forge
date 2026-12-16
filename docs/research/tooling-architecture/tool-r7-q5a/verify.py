@@ -13,7 +13,7 @@ import shutil
 import zlib
 
 from assessment import Assessment
-import applicability
+import stage_conditions
 import corrections
 import pilot_sources
 import historical
@@ -122,7 +122,7 @@ def prepare(guard):
 
 def expected_work(folder, catalogue, profile):
     work = corrections.frozen(folder, catalogue, profile)
-    applicability.bind(work, folder, json.loads((HERE/"applicability.json").read_bytes()))
+    stage_conditions.bind(work, folder, json.loads((HERE/"applicability.json").read_bytes()))
     if profile == "witness":
         return work
     locks = {}
