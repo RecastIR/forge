@@ -80,4 +80,13 @@ def measure(worker):
 
 
 if __name__ == "__main__":
-    measure("challenge.py")
+    limits.demand(len(sys.argv) == 1, "no arguments expected")
+    first = measure("amendment.py")
+    repeat = measure("amendment.py")
+    for name in ("before.json", "verdict.json", "commands.log"):
+        raw = (first/name).read_bytes()
+        limits.demand(raw == (repeat/name).read_bytes(), "repeat drift "+name)
+        published = HERE/"evidence"/name
+        if (HERE/"SHA256SUMS").exists():
+            limits.demand(raw == published.read_bytes(), "publication drift "+name)
+        print(name, limits.digest(first/name))
