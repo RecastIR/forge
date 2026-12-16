@@ -42,15 +42,17 @@ class Assessment:
             with bundle(path) as root:
                 journal, sizes = verifier.read(root, snapshot)
             reports = {}
-            decisions = owners.validate(self.work, self.folder, snapshot, verifier.watchdogs, verifier.lock_order, reports)
+            decisions = owners.validate(self.work, self.folder, snapshot, verifier.watchdogs,
+                                        verifier.lock_order, reports, verifier.blocked)
         except Rejected as error:
             return verdict(profile, discrepancies=[error.record])
         except Discrepancies as error:
             return verdict(profile, discrepancies=error.findings, missing=error.missing)
         if export:
-            export(journal, sizes, reports)
+            export(journal, sizes, reports, verifier.blocked)
         passed = not verifier.failures
-        outcomes = Counter(r["expect"]["outcome"] for r in self.work.rows.values())
+        outcomes = Counter("not-started" if rid in verifier.blocked else r["expect"]["outcome"]
+                           for rid, r in self.work.rows.items())
         for failure in verifier.failures:
             outcomes[failure["expected"]] -= 1
             outcomes[failure["observed"]] += 1

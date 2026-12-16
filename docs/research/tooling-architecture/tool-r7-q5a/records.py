@@ -2,6 +2,8 @@
 from collections import Counter
 from gzip import GzipFile
 from hashlib import file_digest
+import json
+from zipfile import ZipFile
 
 from origins import check, encode
 from retained import views
@@ -38,7 +40,7 @@ def expansion(work):
     yield from work.rows.values()
 
 
-def handoff(work, journal, sizes):
+def handoff(work, journal, sizes, blocked):
     mirrors = views(work)
     yield dict(schema="q5a-handoff-v2", profile=work.name, context=work.context(),
                ordered_by="definition with explicit required edges", sizes="synthetic bytes",
@@ -52,22 +54,60 @@ def handoff(work, journal, sizes):
             paths.append(request["inputs"]["archive"])
         streams = {k: len(v)//2 if v is not None else None for k, v in row["expect"].items()
                    if k in ("stdout", "stderr")}
+        acquisition = row["disposition"]["acquisition"]
+        expected = row["expect"]["outcome"]
+        if row["id"] in blocked:
+            acquisition = expected = "not-started"
+            paths, streams = [], {}
         yield dict(id=row["id"], identity=key, owner=row["owner"], policy=row["policy"],
                    after=request["after"], condition=request["branch"], inputs=request["inputs"],
                    reference=request["reference"], transient=request["transient"],
-                   acquisition=row["disposition"]["acquisition"], expected=row["expect"]["outcome"],
+                   acquisition=acquisition, expected=expected,
                    command=request.get("argv_sha256"), cwd=request.get("cwd"), deadline_s=request.get("deadline_s"),
                    files={path: sizes[path] for path in paths}, streams=streams)
 
 
 def export(work, output):
-    def store(journal, sizes, reports):
+    def store(journal, sizes, reports, blocked):
         for name, raw in reports.items():
             (output/name).write_bytes(raw)
         (output / "observed.zip").write_bytes(journal.raw)
         write(output / "file-sizes.json", sizes)
-        series(output / "handoff.jsonl.gz", handoff(work, journal, sizes))
+        series(output / "handoff.jsonl.gz", handoff(work, journal, sizes, blocked))
     return store
+
+
+def check_watchdog(work, output):
+    """Independently walk the witness edges and compare the delivered handoff to the journal."""
+    with ZipFile(output/"observed.zip") as archive:
+        actual = {r["id"]: r for r in map(json.loads, archive.read("execution.jsonl").splitlines())}
+    with GzipFile(output/"handoff.jsonl.gz", "rb") as stream:
+        check(json.loads(next(stream))["schema"] == "q5a-handoff-v2", "handoff generation")
+        blocked = set()
+        commands = Counter()
+        products = {}
+        for row, line in zip(work.rows.values(), stream, strict=True):
+            rid, request = row["id"], row["request"]
+            entry = json.loads(line)
+            check(entry["id"] == rid and entry["identity"] == row["identity"] and
+                  entry["command"] == request.get("argv_sha256") and entry["cwd"] == request.get("cwd") and
+                  entry["after"] == request["after"], rid)
+            record = actual[rid]
+            terminal, = record["terminals"]
+            check(entry["acquisition"] == terminal["acquisition"][-1] and
+                  (entry["acquisition"] == "acquired") == bool(record["actual"]), rid)
+            if "dev/ctest#1" in entry["after"] or blocked.intersection(entry["after"]):
+                blocked.add(rid)
+                if entry["command"]:
+                    commands[entry["identity"]["kind"]] += 1
+                check(entry["expected"] == entry["acquisition"] == "not-started" and
+                      not entry["files"] and not entry["streams"] and
+                      terminal["effects"] == {"blocked_by": "dev/ctest#1"}, rid)
+            products.update(entry["files"])
+    check(len(actual) == len(work.rows) == 730 and len(blocked) == 72 and
+          commands == {"differential-call": 39, "negative-call": 8}, "blocked population")
+    check(len(products) == 231 and products == json.loads((output/"file-sizes.json").read_bytes()),
+          "watchdog file inventory")
 
 
 def inventory(output):

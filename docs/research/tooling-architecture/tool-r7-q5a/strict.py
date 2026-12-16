@@ -145,6 +145,21 @@ class Root:
             self.seen[path] = signature(info)
             return raw
 
+    def require_absent(self, path, rid):
+        """Attribute even an unlisted file to its blocked owner before the final directory audit."""
+        parts = relative(path, rid).split("/")
+        try:
+            with descend(self.fd, parts[:-1], rid) as folder:
+                try:
+                    os.stat(parts[-1], dir_fd=folder, follow_symlinks=False)
+                except FileNotFoundError:
+                    return
+        except Rejected as error:
+            if error.record["rule"] == "file.missing":
+                return
+            raise
+        raise Rejected("file.blocked", rid, None, path)
+
     def finish(self):
         """Also reject case aliases, extra directories and changes during readback."""
         prefixes = {str(parent) for path in self.seen for parent in Path(path).parents}

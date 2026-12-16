@@ -5,7 +5,9 @@ control catalogue, executes a command from a submission or imports a fixture.
 """
 from collections import Counter
 
+import applicability
 from journal import Journal
+from obligations import logical
 from retained import views
 from origins import encode, sha
 from strict import Rejected, digest, equal, fields, parse, relative, require
@@ -233,6 +235,7 @@ class Verifier:
     def __init__(self, work):
         self.failures = []
         self.watchdogs = {}
+        self.blocked = {}
         self.views = views(work)
         self.work = work
         self.producers = {lane: sha(encode(facts)) for lane, facts in work.lanes.items()}
@@ -251,6 +254,14 @@ class Verifier:
         equal(self.producers[row["identity"]["lane"]], current["producer"], "execution.producer", rid)
         actual = current["actual"]
         require(type(actual) is list, "execution.requests", rid)
+        if rid in self.blocked:
+            equal([], actual, "execution.unplanned", rid)
+            want = logical(dict(blocked_by=self.blocked[rid]), outcome="not-started")
+            policy = dict(acquisition="not-started", retirement="inapplicable")
+            effective = dict(row, expect=want, disposition=policy, artifacts=[])
+            terminal(effective, current["terminals"], {}, self.failures, self.watchdogs)
+            return
+
         if "argv" in row["request"]:
             require(actual, "execution.missing", rid)
             require(len(actual) == 1, "terminal.extra", rid)
@@ -258,6 +269,11 @@ class Verifier:
         else:
             equal([], actual, "execution.unplanned", rid)
         terminal(row, current["terminals"], self.views.get(rid, {}), self.failures, self.watchdogs)
+        # Only the validated enclosing status can change what its consumers
+        # owe. Order, inventory, summary and JUnit must still agree before
+        # any failure can receive a complete verdict.
+        if row["identity"]["kind"] == "command-complete" and current["terminals"][0]["primary"]["status"]:
+            self.blocked.update(applicability.blocked_by(self.work, rid))
 
     def manifest(self, row, current):
         rid = row["id"]
@@ -266,6 +282,9 @@ class Verifier:
         equal(self.evidence_hashes[rid], digest(current["execution"], rid), "manifest.execution", rid)
         files = current["files"]
         require(type(files) is list, "manifest.files", rid)
+        if rid in self.blocked:
+            equal([], files, "manifest.files", rid)
+            return
         expected = [a["path"] for a in row["artifacts"]] + list(self.views.get(rid, {}))
         if rid in self.archives:
             expected.append(self.archives[rid])
@@ -291,6 +310,9 @@ class Verifier:
             if rid in self.archives:
                 paths.append(self.archives[rid])
             for path in paths:
+                if rid in self.blocked:
+                    root.require_absent(path, rid)
+                    continue
                 raw = root.read(path, rid)
                 require(path in self.declared, "manifest.files", rid, path)
                 owner, item = self.declared[path]
@@ -315,6 +337,7 @@ class Verifier:
         self.plan_hashes = inventory(self.work, journal, "plan", self.plan)
         self.evidence_hashes = inventory(self.work, journal, "execution", self.execution)
         self.lock_order = exclusion(self.work, self.evidence_hashes)
+        applicability.supported(self.work, self.watchdogs)
         self.declared = {}
         inventory(self.work, journal, "manifest", self.manifest)
         counts = Counter(row["identity"]["kind"] for row in self.work.rows.values())

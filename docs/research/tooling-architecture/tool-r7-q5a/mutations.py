@@ -12,7 +12,10 @@ from origins import check, encode, sha
 from synthetic import Submission, stream
 
 
-WATCHDOG = {"watchdog-clean", "green-make", "stale-make-retirement"}
+WATCHDOG = {"watchdog-clean", "green-make", "stale-make-retirement", "green-xml", "post-watchdog",
+            "blocked-release", "blocked-negative", "blocked-acquisition", "blocked-result", "blocked-cleanup",
+            "blocked-stream", "blocked-effects", "blocked-publication", "blocked-product", "blocked-stray",
+            "missing-block", "sanitize-launch", "sanitize-partial"}
 DROP = {"joint-omission", "missing-byte-trap", "missing-fixture", "skip-reference-only",
         "missing-setup", "missing-teardown", "missing-harness", "lift-launch"}
 LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result", "lift-previous",
@@ -31,6 +34,7 @@ class Mutation(Submission):
         self.row = work.rows.get(rid)
         self.changed = False
         self.deletions = set()
+        self.blocked = set()
         self.context = deepcopy(self.context)
         if key in DROP:
             self.changed = True
@@ -65,20 +69,7 @@ class Mutation(Submission):
         elif key in ("lock-clock", "artifact-binding"):
             self.process_publication()
         elif key in WATCHDOG:
-            self.outcome = "failed"
-            self.driver = rid if key == "watchdog-clean" else self.other
-            driver = work.rows[self.driver]
-            preset, name = driver["identity"]["lane"].split("/")
-            self.close = work.last[preset+"/ctest"]
-            self.ctest = work.rows[self.close]["request"]["inputs"]["ctest"]
-            check(key == "watchdog-clean" or self.close == rid, rid)
-            junit = self.reports[self.ctest]
-            root = ET.fromstring(self.files[junit])
-            timed_out, = [case for case in root if case.get("name") == name]
-            timed_out.set("time", str(driver["request"]["deadline_s"]))
-            ET.SubElement(timed_out, "failure", message="Timeout")
-            root.set("failures", "1")
-            self.files[junit] = ET.tostring(root, encoding="utf-8") + b"\n"
+            self.watchdog("sanitize" if key.startswith("sanitize-") else "dev")
         elif key == "jump-slot":
             # Independently locate the duplicate of the original first
             # destination in the corrupted fixture. Lose only slot 41.
@@ -119,6 +110,59 @@ class Mutation(Submission):
         elif key == "unexpected-file":
             self.files[rid] = b"unexpected"
             self.changed = True
+
+    def watchdog(self, preset):
+        self.outcome = "failed"
+        self.driver = preset + "/native_console#0"
+        driver = self.work.rows[self.driver]
+        self.close = self.work.last[preset+"/ctest"]
+        self.ctest = self.work.rows[self.close]["request"]["inputs"]["ctest"]
+        if self.key != "green-xml":
+            junit = self.reports[self.ctest]
+            root = ET.fromstring(self.files[junit])
+            timed_out, = [case for case in root if case.get("name") == driver["identity"]["label"]]
+            timed_out.set("time", str(driver["request"]["deadline_s"]))
+            ET.SubElement(timed_out, "failure", message="Timeout")
+            root.set("failures", "1")
+            self.files[junit] = ET.tostring(root, encoding="utf-8") + b"\n"
+        if self.key in ("post-watchdog", "sanitize-launch"):
+            return
+
+        # Identify producer lanes directly, independently of the reader's
+        # traversal. Never remove Windows references or native Release.
+        config = "release" if preset == "dev" else "debug"
+        lanes = {config + "/inputs", config + "/differential-suite"}
+        lanes.update(config + "/worker-" + str(i) for i in range(1, 5))
+        if preset == "dev":
+            lanes.update(("negative/inputs", "negative/controls"))
+        for rid, row in self.work.rows.items():
+            if row["identity"]["lane"] not in lanes:
+                continue
+            self.blocked.add(rid)
+            if rid == self.target and self.key in ("blocked-product", "blocked-stray"):
+                continue
+            for path in [a["path"] for a in row["artifacts"]] + list(self.views.get(rid, {})):
+                del self.files[path]
+
+    def nonlaunch(self, row):
+        original, = row["terminals"]
+        term = dict(acquisition=["planned", "not-started"], primary=dict(outcome="not-started", status=None),
+                    effects=dict(blocked_by=self.close), streams=None, retirement=None, publication=[])
+        result = dict(row, actual=[], terminals=[term])
+        if row["id"] == self.target:
+            if self.key in ("blocked-release", "blocked-negative"):
+                result["actual"] = row["actual"]
+            elif self.key == "missing-block":
+                result["terminals"] = []
+            elif self.key == "blocked-result":
+                term["primary"] = original["primary"]
+                term["effects"] = original["effects"]
+            elif self.key in ("blocked-acquisition", "blocked-cleanup", "blocked-stream",
+                              "blocked-effects", "blocked-publication"):
+                field = {"blocked-cleanup": "retirement", "blocked-stream": "streams"}.get(
+                    self.key, self.key.removeprefix("blocked-"))
+                term[field] = original[field]
+        return result
 
     def process_publication(self):
         path = self.reports[self.target]
@@ -179,6 +223,9 @@ class Mutation(Submission):
         return edits
 
     def record(self, section, rid):
+        if section == "manifest" and rid in self.blocked and not (
+                rid == self.target and self.key == "blocked-product"):
+            return dict(id=rid, plan=self.hashes["plan"][rid], execution=self.hashes["execution"][rid], files=[])
         original = super().record(section, rid)
         if self.key in DROP and rid in self.relink and section != "manifest":
             if section == "plan":
@@ -186,6 +233,8 @@ class Mutation(Submission):
             elif original["actual"]:
                 original["actual"] = [dict(original["actual"][0], **self.relink[rid])]
         if self.key in WATCHDOG and section == "execution":
+            if rid in self.blocked:
+                return self.nonlaunch(original)
             term = original["terminals"][0]
             if rid == self.driver:
                 limit = self.work.rows[rid]["request"]["deadline_s"] * 10**9
@@ -249,7 +298,12 @@ class Mutation(Submission):
     def execution(self, row):
         key = self.key
         term = row["terminals"][0]
-        if key == "false-make-failure":
+        if key == "fabricated-block":
+            term.update(acquisition=["planned", "not-started"], primary=dict(outcome="not-started", status=None),
+                        effects=dict(blocked_by="dev/ctest#1"))
+        elif key == "omitted-call":
+            row["actual"] = []
+        elif key == "false-make-failure":
             term["primary"]["status"] = term["retirement"]["exit"] = 2
         elif key == "pilot-primary":
             check(term["primary"]["status"] == 97, key)

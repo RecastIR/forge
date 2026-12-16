@@ -13,6 +13,7 @@ import shutil
 import zlib
 
 from assessment import Assessment
+import applicability
 import corrections
 import pilot_sources
 import historical
@@ -36,6 +37,8 @@ PILOT = "38c8be2a3bf32c788c0d5f4ee9aa1ebd027d3d19"
 REVIEWED = "bf649a99745becc64e1d773bcfe7d8e3ccbe6ad5"
 CORRECTIONS = "3cfe3c249a11693cb336160240619c7f21fab08e"
 CORRECTION_FILES = ("corrections.py", "corrections.json", "corrections.md")
+REVIEWED_Q5A1 = "908fc75f3eed8469b4fa70bcfb092639c72fefa7"
+AMENDMENT = "c04c38a58c2d9f9795e96d8994918506f420bb7d"
 PILOT_FILES = ("pilot_sources.py", "pilot_cases.py", "pilot_targets.py", "pilot_detail.py", "pilot-detail.json",
                "pilot-detail.md", "pilot-inputs.json", "pilot-sources.json")
 DIRECTORY = TOOL + "tool-r7-q5a"
@@ -56,6 +59,13 @@ def pin():
     check(git("rev-parse", CORRECTIONS+"^").decode().strip() == REVIEWED, "correction ancestry")
     check(git("merge-base", CORRECTIONS, revision).decode().strip() == CORRECTIONS and
           revision != CORRECTIONS, "reader must follow corrections")
+    check(git("rev-parse", AMENDMENT+"^").decode().strip() == REVIEWED_Q5A1 and
+          git("merge-base", AMENDMENT, revision).decode().strip() == AMENDMENT and
+          revision != AMENDMENT, "reader must follow applicability freeze")
+    previous = git("log", "-1", "--format=%H", REVIEWED_Q5A1, "--", DIRECTORY+"/*.py").decode().strip()
+    amendment = json.loads((HERE/"applicability.json").read_bytes())
+    check(amendment["version"] == 1 and amendment["reviewed"] == REVIEWED_Q5A1 and
+          amendment["corrections"] == CORRECTIONS and amendment["reader"] == previous, "prior reader")
     for pin, count in ((FREEZE, 30), (SUPPLEMENT, 35)):
         files = git("ls-tree", "-r", "--name-only", pin, "--", DIRECTORY).decode().splitlines()
         check(len(files) == count and not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *files),
@@ -63,7 +73,8 @@ def pin():
     for pin, required in ((LIFT, LIFT_FILES), (PROCESS, PROCESS_FILES),
                           (DELIVERY, ("delivery.json", "delivery.md")),
                           (PRECEDENCE, ("precedence.md", "precedence.json", "precedence.py")), (PILOT, PILOT_FILES),
-                          (CORRECTIONS, CORRECTION_FILES)):
+                          (CORRECTIONS, CORRECTION_FILES),
+                          (AMENDMENT, ("applicability.json", "applicability.md"))):
         extra = git("diff", "--no-ext-diff", "--name-only", pin+"^", pin).decode().splitlines()
         check(sorted(extra) == sorted(DIRECTORY+"/"+name for name in required) and
               not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *extra), "changed freeze "+pin)
@@ -76,6 +87,7 @@ def pin():
         check(not path.is_symlink() and path.read_bytes() == git("show", revision+":"+DIRECTORY+"/"+name), name)
     tree = git("rev-parse", revision+"^{tree}").decode().strip()
     return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT, lift_detail=LIFT,
+                applicability=AMENDMENT, applicability_digest=sha((HERE/"applicability.json").read_bytes()),
                 precedence=PRECEDENCE, precedence_digest=sha((HERE/"precedence.json").read_bytes()),
                 corrections=CORRECTIONS, correction_digest=sha((HERE/"corrections.json").read_bytes()),
                 pilot=PILOT, pilot_digest=sha((HERE/"pilot-detail.json").read_bytes()),
@@ -110,6 +122,7 @@ def prepare(guard):
 
 def expected_work(folder, catalogue, profile):
     work = corrections.frozen(folder, catalogue, profile)
+    applicability.bind(work, folder, json.loads((HERE/"applicability.json").read_bytes()))
     if profile == "witness":
         return work
     locks = {}
@@ -156,6 +169,8 @@ def controls():
           "correction binding")
     rows.extend(revision["controls"])
     check(len({row["id"] for row in rows}) == len(rows) == 115, "case names")
+    rows.extend(json.loads((HERE/"applicability.json").read_bytes())["controls"])
+    check(len({row["id"] for row in rows}) == len(rows) == 132, "amended case names")
     return rows
 
 
@@ -196,6 +211,22 @@ def exercise_history(assessment, path, output, cases):
     return expected
 
 
+def verify_watchdog(assessment, path, output):
+    target = output/"watchdog"
+    target.mkdir()
+    value = assessment.verify(path, export=records.export(assessment.work, target))
+    expected = json.loads((HERE/"applicability.json").read_bytes())["complete_failure"]
+    check(value["profile"] == expected["profile"] and not value["accepted"] and
+          value["completeness"] == "complete" and value["semantic"] == "failed" and
+          value["settlement"] == "simulated-confirmed" and not value["claim_clearance"] and
+          value["qualification"] == "denied" and value["watchdogs"] == expected["watchdogs"] and
+          value["distinct_files"] == expected["files"] and not value["owners"]["differential"] and
+          [d["rule"] for d in value["discrepancies"]] == ["terminal.watchdog"], "watchdog replay")
+    records.check_watchdog(assessment.work, target)
+    records.write(output/"watchdog.json", value)
+    assessment.release()
+
+
 def relocated(supplied):
     check(supplied.is_absolute() and supplied.parts[-2:] == ("relocated", "bundles")
           and not os.path.lexists(supplied.parents[1]/"generated"), "original root still available")
@@ -215,7 +246,8 @@ def recheck(guard, folder, catalogue, supplied):
         reader = Assessment(work, folder, guard)
         path = guard.root / ("copy-"+profile)
 
-        def journal_copy(journal, sizes, reports):
+        def journal_copy(journal, sizes, reports, blocked):
+            check(not blocked, "expected successful C12 source")
             check(len(sizes) > 0, "empty relocated copy")
             (reader.temporary/"receipts.zip").write_bytes(journal.raw)
 
@@ -276,6 +308,8 @@ def reconcile(mode, guard, binding, folder, catalogue, supplied=None, profile=No
                     value = assessment.verify(path, export=records.export(work, output/member))
                     if value["accepted"]:
                         assessment.release()
+                if member == "witness" and mode != "check":
+                    verify_watchdog(assessment, path.parent/"watchdog", output)
             verdicts[member] = value
             records.write(output / (member+".json"), value)
             print(member, value["semantic"], value["completeness"], value["settlement"], file=sys.stderr, flush=True)

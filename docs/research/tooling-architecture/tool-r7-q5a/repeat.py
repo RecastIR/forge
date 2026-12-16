@@ -12,6 +12,7 @@ from strict import bundle, parse
 
 
 SHARED = {"history.json", "verdict.json", *(profile+".json" for profile in PROFILES)}
+SHARED.update({"watchdog.json", "watchdog/observed.zip", "watchdog/file-sizes.json", "watchdog/handoff.jsonl.gz"})
 SHARED.update(profile+"/"+name for profile in PROFILES for name in (
     "expected.jsonl.gz", "observed.zip", "handoff.jsonl.gz", "file-sizes.json", "index.json", "scope.json"))
 SHARED.update(profile+"/"+name for profile in ("parent", "jump") for name in REPORTS[:2])

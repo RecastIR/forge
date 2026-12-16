@@ -31,6 +31,17 @@ def coverage_record(case):
     return record
 
 
+def windows_reference(snapshot, config, item):
+    name = item.case["id"]
+    inputs = snapshot / "windows" / config / name
+    data = (inputs / "reference.json").read_bytes()
+    raw = json.loads(data)
+    binary = sha((inputs / item.case["binary"]).read_bytes())
+    equal(dict(fixture=name, config=config, manifest=item.sha256, binary=binary, observed=item.case["expected"]),
+          raw, "coverage.reference", name)
+    return dict(fixture_id=name, config=config, reference=sha(data), binary_sha256=binary), raw["observed"]
+
+
 def compare(work, snapshot, config, catalog, definitions):
     import coverage_report as coverage
     import retirement
@@ -51,16 +62,9 @@ def compare(work, snapshot, config, catalog, definitions):
     for item in selected:
         name = item.case["id"]
         case = stage / name
-        inputs = snapshot / "windows" / config / name
-        reference = inputs / "reference.json"
-        raw = read(reference)
-        binary = sha((inputs / item.case["binary"]).read_bytes())
-        expected = item.case["expected"]
-        equal(dict(fixture=name, config=config, manifest=item.sha256, binary=binary, observed=expected),
-              raw, "coverage.reference", name)
-        row = dict(fixture_id=name, config=config, reference=sha(reference.read_bytes()), binary_sha256=binary)
+        row, observed = windows_reference(snapshot, config, item)
         coverage.inspect_result(row, definitions.get((name, config)), coverage_record(case), index[name], case,
-                                Observation.from_manifest(raw["observed"]), run, forge, plan, item, reconstruction)
+                                Observation.from_manifest(observed), run, forge, plan, item, reconstruction)
         require(row["status"] in ("passed", "reference_only", "blocked"), "coverage.outcome", name)
         results[row["status"]] += 1
     require(suite["passed"] == suite["executed"] == results["passed"] and
@@ -69,7 +73,7 @@ def compare(work, snapshot, config, catalog, definitions):
     return dict(results, configurations=len(reconstruction["graphs"]))
 
 
-def differential(work, folder, snapshot):
+def differential(work, folder, snapshot, blocked):
     catalog, definitions, mandatory = pairings.definitions(folder)
     with imports(folder / "candidate"):
         import coverage_report as coverage
@@ -77,8 +81,16 @@ def differential(work, folder, snapshot):
         coverage.check_baseline(coverage.diff.SUITE / "coverage-baseline.json", definitions)
         results = {}
         for config in ("debug", "release"):
-            if config + "/differential-suite" in work.lanes:
+            if config + "/inputs#0" in blocked:
+                names = work.rows[config + "/differential-suite#0"]["request"]["inputs"]["selection"]
+                for item in catalog:
+                    if item.case["id"] in names:
+                        windows_reference(snapshot, config, item)
+            elif config + "/differential-suite" in work.lanes:
                 results[config] = compare(work, snapshot, config, catalog, definitions)
+        if "negative/inputs#0" in blocked:
+            return results
+
         stage = snapshot / "differential/negative"
         if work.name == "witness":
             names = work.tallies["negative/controls"]["tests"]
@@ -188,11 +200,11 @@ def companions(work, folder, snapshot):
                 imports=dict(imports_checked), reference="controlled arithmetic, no Unicorn execution")
 
 
-def validate(work, folder, snapshot, watchdogs, lock_order, reports):
+def validate(work, folder, snapshot, watchdogs, lock_order, reports, blocked):
     decisions = dict(locks=lock_order)
     try:
         decisions["junit"] = junit.validate(work, folder, snapshot, watchdogs, lock_order)
-        decisions["differential"] = differential(work, folder, snapshot)
+        decisions["differential"] = differential(work, folder, snapshot, blocked)
         if work.name != "witness":
             decisions["companions"] = companions(work, folder, snapshot)
             decisions["process"] = process_checks.validate(work, folder, snapshot)

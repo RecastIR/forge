@@ -1,4 +1,4 @@
-"""Focused offline tests. The full 115-control campaign is separate."""
+"""Focused offline tests. The full control campaign is separate."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
@@ -183,6 +183,121 @@ class Cases(unittest.TestCase):
                 self.assertEqual(result["completeness"], "complete" if coherent else "incomplete")
                 self.assertEqual(result["semantic"], "failed" if coherent else "unassessed")
                 self.assertEqual(result["settlement"], "simulated-confirmed" if coherent else "unknown")
+
+    def test_watchdog_handoff(self):
+        import records
+
+        _, good = self.intact()
+        case = dict(id="C08.watchdog-clean", occurrence="dev/native_console#0")
+        changed = Mutation(self.work, self.folder, case)
+        path = self.path()
+        changed.write(path)
+        output = path.parent/"export"
+        output.mkdir()
+        result = self.reader.verify(path, export=records.export(self.work, output))
+        self.reader.release()
+        self.assertEqual(result["observations"]["plan.jsonl"], good["observations"]["plan.jsonl"])
+        self.assertEqual(result["owners"]["differential"], {})
+        self.assertEqual(result["outcomes"]["not-started"], 72)
+        self.assertEqual(result["outcomes"]["watchdog"], 1)
+        self.assertEqual(sum(result["outcomes"].values()), 730)
+        self.assertEqual(result["distinct_files"], 231)
+        records.check_watchdog(self.work, output)
+
+    def test_watchdog_keeps_windows_reference(self):
+        self.intact()
+        case = dict(id="C08.watchdog-clean", occurrence="dev/native_console#0")
+        changed = Mutation(self.work, self.folder, case)
+        rid = "release/windows#0"
+        product = self.work.rows[rid]["artifacts"][0]["path"]
+        changed.files[product] += b" "
+        path = self.path()
+        changed.write(path)
+        value = self.reader.verify(path)
+        self.reader.release()
+        first = value["discrepancies"][0]
+        self.assertEqual((first["rule"], first["occurrence"]), ("file.content", rid))
+
+    def test_failure_requires_verified_inputs(self):
+        for key, rid, rule in (("summary", "archive", "summary.counts"),
+                               ("ctest", "dev/ctest#0", "effect.bytes"),
+                               ("reason", "negative/controls#1", "effect.bytes"),
+                               ("status", "release/worker-1#1", "terminal.status")):
+            with self.subTest(key=key):
+                self.intact()
+                changed = Mutation(self.work, self.folder, dict(id="C08.watchdog-clean",
+                                                               occurrence="dev/native_console#0"))
+                if key == "summary":
+                    changed.outcome = "passed"
+                original = changed.record
+
+                def edit(section, occurrence):
+                    row = original(section, occurrence)
+                    if section == "execution" and occurrence == rid:
+                        terminal, = row["terminals"]
+                        if key == "ctest":
+                            terminal["effects"]["exit"] = 0
+                        elif key == "reason":
+                            terminal["effects"]["blocked_by"] = "release/differential-suite#0"
+                        else:
+                            terminal["primary"]["status"] = 0
+                    return row
+
+                changed.record = edit
+                path = self.path()
+                changed.write(path)
+                result = self.reader.verify(path)
+                self.reader.release()
+                self.assertEqual(result["completeness"], "incomplete")
+                first = result["discrepancies"][0]
+                self.assertEqual((first["rule"], first["occurrence"]), (rule, rid))
+
+    def test_release_failure_cannot_excuse_negatives(self):
+        from applicability import blocked_by
+
+        comparison = "release/differential-suite#0"
+        negative = "negative/inputs#0"
+        self.assertIn(comparison, self.work.rows[negative]["request"]["after"])
+        self.assertFalse(blocked_by(self.work, comparison))
+        self.intact()
+        probe = Probe(self.work, self.folder)
+
+        def claim(section, row):
+            if section != "execution":
+                return
+            term, = row["terminals"]
+            if row["id"] == comparison:
+                term["effects"] = dict(status="failed")
+            if row["id"] == negative:
+                term.update(acquisition=["planned", "not-started"], primary=dict(outcome="not-started", status=None),
+                            effects=dict(blocked_by=comparison))
+
+        probe.filter_row = claim
+        path = self.path()
+        probe.write(path)
+        result = self.reader.verify(path)
+        self.reader.release()
+        self.assertEqual(result["completeness"], "incomplete")
+        self.assertEqual([(d["occurrence"], d["rule"]) for d in result["discrepancies"]],
+                         [(comparison, "effect.bytes"), (negative, "acquisition.state")])
+
+    def test_full_native_boundaries(self):
+        import applicability
+
+        for profile in ("parent", "jump"):
+            graph = frozen(self.folder, self.catalogue, profile)
+            dev = applicability.blocked_by(graph, "dev/ctest#1")
+            sanitize = applicability.blocked_by(graph, "sanitize/ctest#1")
+            self.assertEqual((len(dev), len(sanitize)), (1338, 788))
+            self.assertTrue(dev.keys().isdisjoint(sanitize))
+            self.assertEqual({rid for rid in dev if "/inputs#" in rid}, {"release/inputs#0", "negative/inputs#0"})
+            self.assertEqual({rid for rid in sanitize if "/inputs#" in rid}, {"debug/inputs#0"})
+            for group, count in ((dev, 1035), (sanitize, 586)):
+                self.assertEqual(sum("argv" in graph.rows[rid]["request"] for rid in group), count)
+                self.assertFalse(any("/windows#" in rid or rid.startswith(("workflow/", "pilot/", "release/ctest"))
+                                     for rid in group))
+            self.assertFalse(applicability.blocked_by(graph, "release/ctest#1"))
+            del graph
 
     def test_successor_table(self):
         import re

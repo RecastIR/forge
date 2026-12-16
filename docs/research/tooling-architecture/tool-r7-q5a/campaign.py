@@ -2,11 +2,12 @@
 from collections import Counter
 from io import BytesIO
 import json
+import shutil
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from mutations import Mutation, WATCHDOG, audit_seals
-from origins import check, encode, sha
+from origins import HERE, check, encode, sha
 
 
 def check_control(case, good, verdict):
@@ -18,6 +19,11 @@ def check_control(case, good, verdict):
               verdict["settlement"] == "simulated-confirmed", "failure lost after successful cleanup")
         result = verdict["owners"]["junit"]["dev"]
         check(result["watchdogs"] == {"native_console": 180} and result["exit"] == 8, "watchdog report")
+        check(not verdict["owners"]["differential"] and verdict["occurrences"] == good["occurrences"] == 730
+              and verdict["distinct_files"] == 231 and len(verdict["discrepancies"]) == 1, "blocked credit")
+    elif case["id"].split(".")[1] in WATCHDOG | {"fabricated-block", "omitted-call"}:
+        check((verdict["completeness"], verdict["semantic"], verdict["settlement"]) ==
+              ("incomplete", "unassessed", "unknown"), "unverified failure branch")
     if case["id"] in ("C08.green-make", "C08.stale-make-retirement", "C08.false-make-failure"):
         check((verdict["completeness"], verdict["semantic"], verdict["settlement"]) ==
               ("incomplete", "unassessed", "unknown"), "contradictory command credited")
@@ -81,7 +87,10 @@ def record_example(output, case, original, mutant, wire, verdict):
     if mutant.other:
         targets.append(mutant.other)
     if mutant.key in WATCHDOG:
-        targets.extend([mutant.ctest, mutant.close, "dev/registration#0"])
+        targets.extend([mutant.driver, mutant.ctest, mutant.close, "dev/registration#0"])
+        if mutant.key in ("watchdog-clean", "post-watchdog"):
+            targets.extend(["release/inputs#0", "release/worker-1#1", "release/worker-1#9",
+                            "negative/inputs#0", "negative/controls#1", "negative/controls#17"])
     record = dict(id=case["id"], intact=collect(original, targets), changed=collect(wire, targets),
                   first=verdict["discrepancies"][0])
     if mutant.key == "pilot-credit":
@@ -93,6 +102,7 @@ def record_example(output, case, original, mutant, wire, verdict):
                              for case in document if case.get("name").startswith("guest_process")}
     if mutant.key in WATCHDOG:
         record["xml"] = mutant.files[mutant.reports[mutant.ctest]].decode()
+        record["summary"] = mutant.summary
         record["disposition"] = verdict
     with (output / "samples.jsonl").open("ab") as stream:
         stream.write(encode(record) + b"\n")
@@ -104,7 +114,17 @@ def challenge(assessment, case, intact, expected, path, original, output):
     check(good["accepted"] and encode(good) == encode(expected), case["id"]+" intact twin")
     assessment.release()
     mutant = Mutation(assessment.work, assessment.folder, case)
-    wire = mutant.install(path, intact)
+    if mutant.blocked:
+        # Use a fresh tree so no positive directories or mirrors survive.
+        path = (path.parent/"watchdog" if mutant.key == "watchdog-clean"
+                else assessment.guard.root/("challenge-" + mutant.key))
+        mutant.write(path)
+        wire = (path/"receipts.zip").read_bytes()
+    else:
+        wire = mutant.install(path, intact)
+    if mutant.key == "post-watchdog":
+        amendment = json.loads((HERE/"applicability.json").read_bytes())
+        check(sha(wire) == amendment["original_watchdog_sha256"], "original watchdog changed")
     if mutant.key not in ("archive-truncation", "archive-tail"):
         audit_seals(wire, omission=mutant if mutant.key == "joint-omission" else None)
     verdict = assessment.verify(path)
@@ -114,6 +134,7 @@ def challenge(assessment, case, intact, expected, path, original, output):
         sample = omission(intact, original, mutant, wire, verdict)
         (output / "omission.json").write_bytes(encode(sample) + b"\n")
     if mutant.key in {"wrong-trap", "pipe-reader", "merged-route", "timeout-late", "watchdog-clean",
+                      "post-watchdog", "blocked-release", "blocked-negative", "blocked-result", "blocked-product",
                       "green-make", "stale-make-retirement", "false-make-failure", "workspace-dispatch",
                       "inherited-assembly", "premature-close", "premature-consumer", "jump-slot",
                       "duplicate-replaces", "identical-bytes", "invalid-command-hash",
@@ -127,5 +148,8 @@ def challenge(assessment, case, intact, expected, path, original, output):
         # status check. Never alter or reuse the relocated submissions.
         mutant.write(assessment.guard.root / "invalid")
     assessment.release()
-    mutant.restore(path, original)
+    if not mutant.blocked:
+        mutant.restore(path, original)
+    elif mutant.key != "watchdog-clean":
+        shutil.rmtree(path)
     return record
