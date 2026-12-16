@@ -94,6 +94,30 @@ of this change.
   [Measurement limits](replay.md#resource-and-custody-boundary) cover
   sampled peaks and gaps. No instrumented or native component ran.
 
+## Publication and target branch
+
+The [evidence](evidence/README.md) was committed at
+`fd32ca37399c05e34af6b136f56e3b0d53d2c824`,
+tree `e7e014f2cdfc577a0aa30c92dd380b9ae0e4623f`.
+A clean `replay` and `compare` at that commit reproduced the pinned
+reader's verdict, all 27 replay files and the C12 comparison. Use the
+[original commands](replay.md#commands) with the same two exercise and
+recheck roots and a fresh replay root. The replay took 61.0681 seconds
+with a combined RSS bound of 462,749,696 bytes and 201,880,448 bytes
+sampled scratch. The comparison took 2.1783 seconds with 119,259,136
+and 66,075,200 bytes respectively. Both exited 0.
+
+Before publication, the remote `codex/tool-r2-r3-base` advanced through
+#138 to `9fb031674779890494dae945bd7795f350d3ace8`,
+tree `6f5947d5e54182798347c6d4db8250cacdf8ce27`.
+GitHub metadata and local Git objects agree. Its first parent and
+the Q5a merge base are both the requested candidate
+`482f269d84f4a676a0ca1b2a531c671f6e13fdec`. The only additions on
+the target side were `docs/research/ci-local/README.md` and
+`docs/research/ci-local/coverage.md`. No measured source, owner
+definition, workflow or Q5a path changed. Keep the original pins
+and lineage. Neither #138 nor #137 supplies Q5a evidence.
+
 ## Smallest remaining decisions
 
 Application owners need to review the proposed occurrences, assumptions
