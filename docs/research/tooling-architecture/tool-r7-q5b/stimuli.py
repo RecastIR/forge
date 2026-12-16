@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 
-from wire import CASES, encode, need
+from wire import AMEND, CASES, encode, need
 
 
 def events():
@@ -19,6 +19,17 @@ def events():
         yield dict(id=name+"/intact", event=base)
         yield dict(id=name+"/honest", event=sources[source])
         yield dict(id=name, event=sources[source], change=change)
+
+
+    for name, original, patch, *_ in AMEND["cases"]:
+        event = sources[original] | patch
+        if event.get("waiter"):
+            event["wait"] = AMEND["waiter"]
+        sources[name] = event
+        yield dict(id="q5b1/"+name,event=event)
+    for name, original, *_ in AMEND["challenges"]:
+        yield dict(id="q5b1/"+name+"/intact",event=sources[original])
+        yield dict(id="q5b1/"+name,event=sources[original],change=name)
 
 
 def render(path):

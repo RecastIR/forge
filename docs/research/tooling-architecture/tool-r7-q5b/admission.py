@@ -2,7 +2,8 @@
 import gzip
 
 from rights import AUTH, DISPATCH as D, disposition, focal, journals, prefix
-from wire import CASES, LIMITS, SECOND, encode, lines, need, parse, sha
+from itertools import chain
+from wire import AMEND, CASES, LIMITS, SECOND, encode, lines, need, parse, sha
 
 MAX = (1 << 63)-1
 BUILD, USE, OTHER, CHEAP = (D[k] for k in ("focal","use","companion","cheap"))
@@ -55,6 +56,90 @@ def accounts(rows, event, stage, at, epochs, build_window, denial):
     return details, failures
 
 
+DRIVER = SUITE+"#0"
+
+
+def charges(timeline):
+    """Sweep endpoints, counting concurrent service separately from elapsed time."""
+    from collections import Counter
+    active, retiring = Counter(), Counter()
+    work = retirement = 0
+    job_end = extent = 0
+    for label, start, end in timeline:
+        if end is None:
+            continue
+        length = checked(end-start)
+        extent = max(extent,end)
+        if label in ("job_offset","custody"):
+            continue
+        job_end = max(job_end,end)
+        weight = {"build":LIMITS["build_workers"], D["shared"]:2, "gap":0,
+                  "external_queue":0, "prework":0}.get(label,1)
+        work += length*weight
+        active[start] += 1
+        active[end] -= 1
+        if label.endswith(("_cleanup",".drain",".settlement")):
+            retirement += length
+            retiring[start] += 1
+            retiring[end] -= 1
+
+    def union(changes):
+        count = total = previous = 0
+        for time, delta in sorted(changes.items()):
+            if count:
+                total += time-previous
+            count += delta
+            previous = time
+        need(count==0,"open charge")
+        return checked(total)
+
+    return dict(job_busy_ns=union(active),job_end_ns=job_end,allocation_end_ns=extent,
+                worker_ns=checked(work),retirement_wall_ns=union(retiring),
+                retirement_worker_ns=checked(retirement))
+
+
+def eligible(rows, w, epochs):
+    from planning import check_slots
+    owner, link, use, tail = [rows[w[k]] for k in ("driver","request","use","tail")]
+    check_slots([owner,rows[DRIVER],rows[OTHER]],LIMITS["workers"]["dev"])
+    need(D["shared"] in owner.after and all(r.launched and r.lane==owner.lane for r in
+         (link,use,tail)) and link.after==["dev/guest_image#1472"] and use.source==link.rid and
+         use.after==[link.rid] and tail.after==[use.rid] and
+         (link.kind,use.kind,tail.kind)==("link","guest-return","image-stats"),"waiter prerequisites")
+    protected = sum(r.seconds*SECOND+r.cleanup for r in (link,use))
+    rest = tail.seconds*SECOND+tail.cleanup+sum(B[k] for k in ("assertions","teardown","publication"))
+    launch, arrival = w["start_ns"],w["enqueue_ns"]
+    until = checked(launch+owner.seconds*SECOND)
+    suite = checked(arrival+protected+rest)
+    job = checked(suite+owner.cleanup+sum(B[k] for k in
+                  ("required_job_suffix","transfer","readback","finalization")))
+    need(launch<=arrival and suite<=until and job<=epochs["job"][1] and
+         job+B["custody"]<=epochs["allocation"][1],"waiter slack")
+    return [link.rid,use.rid,launch,arrival,until,protected,rest,until-suite,
+            epochs["job"][1]-job,epochs["allocation"][1]-job-B["custody"]]
+
+
+def retirement(rows, owner, anchor, start, duration, reason=""):
+    deadline = checked(anchor+rows[owner].cleanup)
+    if start is None:
+        need(reason, "open reason")
+        return [owner,deadline,None,None,"open",reason]
+    end = checked(start+duration)
+    if end >= deadline:
+        return [owner,deadline,start,end,"late","cutoff"]
+    return [owner,deadline,start,end,reason or "confirmed",reason]
+
+
+def settle(data, receipt):
+    owners = data["retirements"]
+    held = data["q4a"]!="confirmed" or any(r[4]!="confirmed" for r in owners) or "foreign_start" in data
+    receipt["settlement"] = "held" if held else "confirmed"
+    receipt["settled_ns"] = None if held or not owners else max(r[3] for r in owners)
+    data["costs"] = charges(data["events"])
+    receipt["ledger"] = sha(encode(data))
+    return data,receipt
+
+
 class Halt(Exception):
     pass
 
@@ -72,8 +157,13 @@ def reconstruct(rows, book, event, *, altered=None):
     released = False
     at = launcher = 0
 
-    def stop(stage, reason, name, rid=BUILD, deficit=0):
-        raise Halt(stage,reason,name,rid,deficit)
+    alarms, owners = [], []
+    published = stack_expiry = waiter = None
+    active_open = False
+    cut = None
+
+    def stop(stage, reason, name, rid=BUILD, deficit=0, *, when=None):
+        raise Halt(stage,reason,name,rid,deficit,at if when is None else when)
 
     def span(label, duration):
         nonlocal at
@@ -81,46 +171,66 @@ def reconstruct(rows, book, event, *, altered=None):
         timeline.append([label,at,finish])
         at = finish
 
-    def log(rid, state):
-        queue.append([at,rid,state])
+    def expiry(rid, deadline, seen):
+        if seen>=deadline:
+            alarms.append([rid,deadline,seen,seen-deadline])
+            return deadline
+        return None
 
-    def request(rid):
+    def stack_due(through, competing=None):
+        # A concurrent stack is priced from its own launcher, even if
+        # its result is observed only after a console branch has exited.
+        if stack_expiry is not None and stack_expiry<=through and (
+                competing is None or stack_expiry<competing):
+            stop("companion","watchdog",rows[OTHER].lane,OTHER,other-stack_deadline,when=stack_expiry)
+
+    def log(rid,state,when=None):
+        queue.append([at if when is None else when,rid,state])
+
+    def request(rid,when=None):
         lane = rows[rid].lane
         if lane in pending:
             log(rid,"duplicate")
             stop("enqueue","one-pending","permit",rid)
-        pending[lane] = (at,len(queue),rid)
-        log(rid,"enqueue")
+        pending[lane] = (at if when is None else when,len(queue),rid)
+        log(rid,"enqueue",when)
 
     def validate(stage, elapsed):
         if elapsed < 0:
             stop(stage,"reversed","suite")
         if stage != "enqueue":
             span({"grant":"wait","start":"construction","use":"use_delay"}[stage],elapsed)
+        stack_due(at)
         rid = USE if stage == "use" else BUILD
         balances, failures = accounts(rows,event,stage,at,epochs,build_window,denied)
         checks.append([stage,rid,at,balances,failures])
         if failures:
-            # A missing child settlement affects the permit as well, but is
-            # reported at its original owning suite.
             owner = "suite" if event["missing"] == "settlement" else failures[0][0]
             _, reason, deficit = next(f for f in failures if f[0] == owner)
             stop(stage,reason,owner,rid,deficit)
 
     def child(rid, duration, window, confirmed):
+        nonlocal active_open
         cutoff = checked(at+window)
         cleanup_by = checked(at+min(duration,window)+rows[rid].cleanup)
         launches.append([rid,at,cutoff,cleanup_by])
         span(rid,duration)
         observed = at
+        alarm = expiry(rid,cutoff,observed)
         span(rid+".drain",OBS["drain"])
         if not confirmed:
             timeline.append([rid+".settlement",at,None])
+            active_open = True
+        else:
+            span(rid+".settlement",OBS["settlement"])
+            need(at < cleanup_by, "late retirement")
+        if altered=="delay-stop" and alarm is not None:
+            alarm = at
+        stack_due(at,alarm)
+        if alarm is not None:
+            stop("primary","watchdog","command",rid,observed-cutoff,when=alarm)
+        if active_open:
             stop("settlement","unconfirmed","permit",rid)
-        span(rid+".settlement",OBS["settlement"])
-        need(at < cleanup_by, "late retirement")
-        if observed >= cutoff:
-            stop("primary","watchdog","command",rid,observed-cutoff)
 
     try:
         before = D["prelude_ns"]
@@ -128,15 +238,23 @@ def reconstruct(rows, book, event, *, altered=None):
             span(D["shared"] if label == "fixtures" else label,before[label])
         span("prework",event["prework_ns"])
         launcher = at
+        stack = checked(launcher-event.get("companion_ahead_ns",0))
+        need(stack>=next(end for label,_,end in timeline if label==D["shared"]),"stack start")
+        other = checked(stack+event["companion_ns"])
+        stack_deadline = checked(stack+rows[OTHER].seconds*SECOND)
+        stack_expiry = expiry(OTHER,stack_deadline,other)
+        suite_end = checked(launcher+reset+original_suite)
+        if altered=="replace-stop":
+            stack_expiry = suite_end
         for label in ("message","handoff","enqueue"):
             span(label,checked(launcher+D["after_start_ns"][label])-at)
+            stack_due(at)
         if event["clock"] != AUTH["domain"]:
             stop("enqueue","clock","suite")
         job = before["job_offset"]
         cap = LIMITS["job_seconds"][rows[BUILD].job]
         epochs = dict(allocation=(0,LIMITS["synthetic"]["allocation_s"]*SECOND),
-                      job=(job,checked(job+cap*SECOND)),
-                      suite=(launcher+reset,checked(launcher+reset+original_suite)),
+                      job=(job,checked(job+cap*SECOND)),suite=(launcher+reset,suite_end),
                       permit=(at,None if denied else checked(at+remaining)))
         validate("enqueue",0)
         request(BUILD)
@@ -154,12 +272,17 @@ def reconstruct(rows, book, event, *, altered=None):
             stop("grant","fifo","permit",candidate)
         if action == "cancel":
             stop("grant","cancelled","permit")
-        log(candidate,"grant")
+        if not (action=="stop" and event["post_ns"]==0):
+            log(candidate,"grant")
         validate("start",event["post_ns"])
         if action == "stop":
             stop("start","cancelled","permit")
         pending.pop(SUITE)
         log(BUILD,"start")
+        if event.get("waiter"):
+            waiter = eligible(rows,event["wait"],epochs)
+            need(at<waiter[3]<at+min(build_window,event["primary_ns"]),"waiter arrival")
+            request(waiter[0],waiter[3])
         child(BUILD,event["primary_ns"],build_window,True)
         validate("use",event["use_delay_ns"])
         observation = rows[USE]
@@ -172,57 +295,81 @@ def reconstruct(rows, book, event, *, altered=None):
         child(USE,OBS["first_use"],rows[USE].seconds*SECOND,confirmed)
         log(BUILD,"released")
         released = True
-        span("assertions",OBS["assertions"])
-        span("teardown",OBS["teardown"])
+        for label in ("assertions","teardown"):
+            span(label,OBS[label])
+            stack_due(at)
         span("publication",event["publication_ns"])
-        published = at-epochs["suite"][0]
-        span("driver_cleanup",OBS["driver_cleanup"])
-        need(at < epochs["suite"][1]+rows[SUITE+"#0"].cleanup, "driver cleanup")
-        if published >= original_suite:
-            stop("publication","watchdog","suite",PUBLICATION,published-original_suite)
-        focal_close, at = at, launcher
-        span(OTHER,event["companion_ns"])
-        span("companion_cleanup",OBS["driver_cleanup"])
-        need(at < launcher+rows[OTHER].seconds*SECOND+rows[OTHER].cleanup,"companion cleanup")
-        at = max(at,focal_close)
-        margin = rows[OTHER].seconds*SECOND-event["companion_ns"]
-        if margin <= 0:
-            stop("companion","watchdog",rows[OTHER].lane,OTHER,-margin)
-        for item in ("required_job_suffix","transfer","readback","finalization","custody"):
-            span(item,OBS[item])
-            need(at < epochs["allocation" if item == "custody" else "job"][1], "close")
+        published = at
+        due = expiry(PUBLICATION,suite_end,published)
+        stack_due(at,due)
+        if due is not None:
+            stop("publication","watchdog","suite",PUBLICATION,published-suite_end,when=due)
+        finish = checked(at+event.get("driver_ns",OBS["driver_cleanup"]))
+        stack_due(finish)
+        if event.get("driver_unconfirmed"):
+            stop("retirement","unconfirmed","job",DRIVER,when=finish)
+        stack_due(other)
         target = LIMITS["watchdog_target_seconds"]["dev_console"][1]*SECOND
-        if published > target:
-            stop("complete","review","suite",PUBLICATION,published-target)
+        excess = published-epochs["suite"][0]-target
+        if excess>0:
+            stop("complete","review","suite",PUBLICATION,excess)
         stop("complete","fit","","")
     except Halt as decision:
-        stage, reason, account, occurrence, deficit = decision.args
+        stage, reason, account, occurrence, deficit, cut = decision.args
     except OverflowError:
-        stage, reason, account, occurrence, deficit = "enqueue","overflow","job",BUILD,0
+        stage, reason, account, occurrence, deficit, cut = "enqueue","overflow","job",BUILD,0,at
 
-    if launcher and all(k != OTHER for k,_,_ in timeline):
-        end = min(at, checked(launcher+event["companion_ns"]))
-        timeline.extend([[OTHER,launcher,end],["companion_cleanup",end,checked(end+OBS["driver_cleanup"])]])
+    done = stage=="complete"
     disposition_state, continuation = disposition(book,event["authority"],bool(launches))
-    if queue and stage!="complete":
-        log("*","stop")
-    for _, _, rid in sorted(pending.values()):
-        log(rid,"cancel")
-    if launches and not released:
-        log(BUILD,"held" if disposition_state == "held" else "released")
-    blocked = [[rid,reason] for rid in (BUILD,USE)[len(launches):]]
-    done = stage == "complete"
     if not done:
-        if stage not in ("publication","companion"):
+        log("*","stop",cut)
+    for _, _, rid in sorted(pending.values()):
+        log(rid,"cancel",cut)
+    if launches and not released:
+        log(BUILD,"held" if disposition_state=="held" else "released")
+
+    if launcher:
+        anchor = min(suite_end,published if published is not None else cut)
+        if not done:
+            anchor = min(anchor,cut)
+        if altered=="reset-cleanup":
+            anchor = published
+        issue = ("child-outstanding" if active_open else "missing-observation" if event.get("driver_open")
+                 else "unconfirmed" if event.get("driver_unconfirmed") else "")
+        observed = None if active_open or event.get("driver_open") else at
+        console = retirement(rows,DRIVER,anchor,observed,event.get("driver_ns",OBS["driver_cleanup"]),issue)
+        owners.append(console)
+        if observed is not None:
+            timeline.append(["driver_cleanup",*console[2:4]])
+        end = other if done or stack_deadline<=cut else min(cut,other)
+        companion = retirement(rows,OTHER,min(end,stack_deadline),end,OBS["driver_cleanup"])
+        owners.append(companion)
+        timeline.extend([[OTHER,stack,end],["companion_cleanup",*companion[2:4]]])
+        if waiter:
+            image = retirement(rows,event["wait"]["driver"],cut,cut,OBS["driver_cleanup"])
+            timeline.extend([["image_prefix",waiter[2],waiter[3]],["image_wait",waiter[3],cut],
+                             ["image_cleanup",*image[2:4]]])
+            owners.append(image)
+        if done:
+            need(all(x[4]=="confirmed" for x in owners),"unsettled completion")
+            at = max(x[3] for x in owners)
+            for item in ("required_job_suffix","transfer","readback","finalization","custody"):
+                span(item,OBS[item])
+                need(at < epochs["allocation" if item=="custody" else "job"][1], "close")
+
+    blocked = [[rid,reason] for rid in (BUILD,USE)[len(launches):]]
+    if not done:
+        if published is None:
             blocked.extend([[SUITE+"#"+str(i),reason] for i in range(1582,1585)])
         blocked.append(["remaining-job",reason])
     ledger = dict(authority=rights, continuation=continuation, nonstarts=blocked, events=timeline, checks=checks,
-                  assertion_passed=observed_assertion, queue=queue, launches=launches)
+                  assertion_passed=observed_assertion, queue=queue, launches=launches, q4a=disposition_state,
+                  watchdogs=alarms, waiter=waiter, retirements=owners,
+                  stop=None if done else [cut,stage,reason,account,occurrence])
     receipt = dict(occurrence=occurrence, decision=[stage,reason,account,deficit,len(launches)],
                    semantic="passed" if done else "failed", completeness="complete" if done else "incomplete",
-                   capacity=reason if done else "blocked", settlement=disposition_state, clearance=False, closed=True,
-                   ledger=sha(encode(ledger)))
-    return ledger, receipt
+                   capacity=reason if done else "blocked", clearance=False, closed=True)
+    return settle(ledger,receipt)
 
 
 def expected_inputs():
@@ -274,22 +421,132 @@ def mismatch(record, desired):
     return different
 
 
+def amended_inputs():
+    """Build the second inventory without importing the writer or its selection."""
+    sources = {name:CASES["defaults"]|patch for name,patch,*_ in CASES["cases"]}
+    for name,base,patch,*expect in AMEND["cases"]:
+        need(name not in sources,"duplicate amendment id")
+        event = sources[base]|patch
+        if event.get("waiter"):
+            event["wait"] = AMEND["waiter"]
+        sources[name] = event
+        yield "q5b1/"+name,event,expect,None
+    for name,source,rule,rid in AMEND["challenges"]:
+        yield "q5b1/"+name+"/intact",sources[source],None,None
+        yield "q5b1/"+name,sources[source],None,(name,rule,rid)
+
+
+def counterfactual(rows,book,event,change):
+    """Reprice the altered evidence independently, including invalid admission claims."""
+    data,summary = reconstruct(rows,book,event,altered=change)
+    owners = data["retirements"]
+    events = data["events"]
+    if change in ("expiry-start","gap-start"):
+        rid = data["waiter"][0]
+        at = data["stop"][0]+(0 if change=="expiry-start" else 50_000_000)
+        events.append([rid,at,None])
+        data["foreign_start"] = [rid,at,"outstanding"]
+        data["queue"].append([at,rid,"start"])
+        data["queue"].sort(key=lambda entry:entry[0])
+    if change=="omit-driver":
+        data["events"] = [v for v in events if v[0]!="driver_cleanup"]
+        data["retirements"] = [r for r in owners if r[0]!=DRIVER]
+    if change=="duplicate-driver-cost":
+        events.append(next(v for v in events if v[0]=="driver_cleanup"))
+        owners.append(next(v for v in owners if v[0]==DRIVER))
+    if change=="substitute-driver":
+        next(v for v in events if v[0]=="driver_cleanup")[0]="companion_cleanup"
+        next(v for v in owners if v[0]==DRIVER)[0]=OTHER
+    settle(data,summary)
+    if change in ("premature","credit-unconfirmed"):
+        summary.update(settlement="confirmed",settled_ns=max(v[3] or 0 for v in owners))
+    if change=="early-confirm":
+        summary["settled_ns"] = owners[0][2]
+    return data,summary
+
+
+def diagnose(record, expected):
+    """Classify by violated invariant, without consulting a mutation name."""
+    raw,truth = expected
+    seen,claim = record["data"],record["summary"]
+    cut = raw["stop"]
+    if seen["stop"][1:]!=cut[1:]:
+        return "first-cause",cut[-1]
+    if seen["stop"][0]!=cut[0]:
+        return "stop-time",cut[-1]
+    for at,rid,op in seen["queue"]:
+        if op=="start" and at>=cut[0]:
+            return ("start-at-stop" if at==cut[0] else "start-after-stop"),rid
+    charges = [r for r in seen["retirements"] if r[0]==DRIVER]
+    if not charges:
+        return ("foreign-cleanup" if len(seen["retirements"])==len(raw["retirements"])
+                else "missing-cleanup"),DRIVER
+    if len(charges)>1:
+        return "duplicate-cleanup",DRIVER
+    if charges[0][1]!=raw["retirements"][0][1]:
+        return "cleanup-cutoff",DRIVER
+    if claim["settlement"]=="confirmed" and truth["settlement"]=="held":
+        return raw["retirements"][0][4]+"-settlement",DRIVER
+    if claim["settled_ns"]!=truth["settled_ns"]:
+        return "settlement-time",DRIVER
+    raise ValueError("missing targeted semantic rejection")
+
+
+def check_new(rows,book,record,derived,challenge,spec,twins,controls):
+    name,event,answer,_ = spec
+    data,summary = derived
+    if not challenge:
+        need(not mismatch(record,derived),"amendment disagreement "+name)
+        if answer is None:
+            twins[name.removesuffix("/intact")] = record
+            return
+        at,rid,status = answer
+        need(data["stop"][0]==at and summary["occurrence"]==rid and
+             data["retirements"][0][4]==status,"amendment expectation "+name)
+        need(summary["settlement"]==("confirmed" if status=="confirmed" else "held") and
+             summary["semantic"]=="failed" and not summary["clearance"],"aggregate "+name)
+        if name=="q5b1/waiting":
+            image = AMEND["waiter"]["request"]
+            need(data["queue"][-4:]==[[266000000000,image,"enqueue"],[at,"*","stop"],
+                 [at,image,"cancel"],[267099000000,BUILD,"released"]] and
+                 data["retirements"][0][2:4]==[267099000000,267199000000] and
+                 data["waiter"][5:7]==[62000000000,32000000000] and len(data["launches"])==1,
+                 "waiting through retirement")
+        if name in ("q5b1/tie-grant","q5b1/tie-start"):
+            actions = [q[2] for q in data["queue"]]
+            wanted = ["enqueue"]+(["grant"] if name.endswith("start") else [])+["stop","cancel"]
+            need(actions==wanted and not data["launches"],"tie priority "+name)
+        controls[name] = dict(stop=data["stop"],owners=data["retirements"],queue=data["queue"],
+                              costs=data["costs"],summary=summary)
+        return
+    change,rule,rid = challenge
+    twin = twins.pop(name)
+    need(twin["source"]==record["source"] and twin["seal"]!=record["seal"],"amendment seals")
+    need(not mismatch(record,counterfactual(rows,book,event,change)),"incoherent premise "+name)
+    need(diagnose(record,derived)==(rule,rid),"semantic diagnostic "+name)
+    controls[name] = dict(rule=rule,occurrence=rid,differences=mismatch(record,derived),
+                          intact=twin["seal"],invalid=record["seal"])
+
+
 def check_dispatch(rows, output):
     bindings = focal(rows)
     book = journals()
     outcomes, rejected, intact = {}, {}, 0
-    honest = {}
+    honest,twins,controls,named = {},{},{},{}
     with gzip.open(output/"dispatch.gz") as src, (output/"events.jsonl").open("rb") as stream:
-        for spec, raw_input, raw in zip(expected_inputs(), lines(stream), lines(src), strict=True):
+        for spec, raw_input, raw in zip(chain(expected_inputs(),amended_inputs()), lines(stream), lines(src), strict=True):
             name,event,answer,challenge = spec
             input_spec = dict(id=name,event=event)
             if challenge:
-                input_spec.update(change=challenge[2])
+                input_spec.update(change=challenge[0] if name.startswith("q5b1/") else challenge[2])
             need(encode(input_spec)+b"\n" == raw_input, "input "+name)
             record = parse(raw,True)
             validate_seal(record,name,event)
             derived = reconstruct(rows,book,event)
             data, summary = derived
+            if name.startswith("q5b1/"):
+                check_new(rows,book,record,derived,challenge,spec,twins,controls)
+                continue
             need(summary["decision"] == answer, "freeze "+name+" "+str(summary["decision"]))
             issues = mismatch(record,derived)
             if challenge is None:
@@ -300,6 +557,7 @@ def check_dispatch(rows, output):
                     honest[name.split("/")[0]] = record
                 else:
                     outcomes[name] = summary
+                    named[name] = record
                 continue
             twin = honest[name]
             need(twin["source"] == record["source"] and twin["seal"] != record["seal"] and
@@ -326,4 +584,7 @@ def check_dispatch(rows, output):
                                  grant=grant[2], checks=data["checks"])
             rejected[name] = rejection
     need(len(outcomes) == 37 and len(rejected) == len(honest) == 13 and intact == 50, "coverage")
-    return dict(bindings=bindings, intact=intact, refused_twins=len(honest), outcomes=outcomes, rejected=rejected)
+    need(not twins and len(controls)==len(AMEND["cases"])+len(AMEND["challenges"]),"amendment inventory")
+    from baseline import reconcile_dispatch
+    return dict(bindings=bindings, intact=intact, refused_twins=len(honest), outcomes=outcomes, rejected=rejected,
+                amendment=controls,reconciliation=reconcile_dispatch(named,rows))

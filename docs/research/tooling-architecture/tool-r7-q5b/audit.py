@@ -8,12 +8,13 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from admission import check_dispatch
+from baseline import preserved
 from bindings import Inputs, clean, files_under, impact, revision
 from controls import planning_controls, receipt_controls
 from history import verify_history
 from inventory import contradictory, reconcile
 from planning import check_profiles
-from wire import (CASES, FREEZE, HERE, MIB, SELF, SOURCES, encode, file, git,
+from wire import (AMEND, AMENDMENT, CASES, FREEZE, HERE, MIB, SELF, SOURCES, encode, file, git,
                   lines, load, need, sha, trusted_root, write)
 
 CORE = {"events.jsonl","dispatch.gz","history.json","history.gz"}
@@ -24,7 +25,10 @@ READBACK = {"ledger.jsonl.gz","verdict.json"}
 def identity():
     commit,tree = git("log","-1","--format=%H %T","--",str(SELF)+"/*.py",str(SELF)+"/*.go").decode().split()
     need(git("merge-base",FREEZE,commit).decode().strip()==FREEZE,"implementation parent")
+    need(commit!=AMENDMENT and git("merge-base",AMENDMENT,commit).decode().strip()==AMENDMENT,"amendment ancestry")
     return dict(measured=commit,tree=tree,freeze=FREEZE,candidate=revision("candidate"),
+                amendment=AMENDMENT,amendment_sha256=sha(file(HERE/"amendment.json")),
+                reviewed=AMEND["reviewed"],reviewed_manifest=AMEND["manifest"],
                 q5a=revision("q5a"),reader=revision("reader"),source_map=sha(file(HERE/"sources.json")))
 
 
@@ -103,6 +107,7 @@ def check(source, directory, scope, args):
                 result["planning"][profile] = check_profiles(rows,profile,summary,source,save)
             del rows
             gc.collect()
+    result["preserved"] = preserved(source,directory,result)
     result["ledger"] = describe(directory/"ledger.jsonl.gz")
     need(index(source,names)==producer,"input changed")
     relocated(source)

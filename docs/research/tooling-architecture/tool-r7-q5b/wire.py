@@ -110,3 +110,6 @@ SOURCES = load(HERE/"sources.json")
 LIMITS = load(HERE/"limits.json")
 CASES = load(HERE/"cases.json")
 WAVES = load(HERE/"waves.json")
+
+AMENDMENT = "8dd8858c40e13d6fe9aedba5f70aad861b0d7ee3"
+AMEND = load(HERE/"amendment.json")

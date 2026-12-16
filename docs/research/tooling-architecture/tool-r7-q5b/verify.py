@@ -10,7 +10,7 @@ from guard import HERE, PY, Q4, Run, require, support
 from q4 import check as retained
 from wire import file, load, write
 
-L1 = ["TestChecked","TestDispatch","TestHistorical","TestReleaseWindow"]
+L1 = ["TestClosure","TestChecked","TestDispatch","TestHistorical","TestReleaseWindow"]
 L2 = L1+["TestProfiles"]
 
 
@@ -28,7 +28,7 @@ def environment(root):
 def produce(run, mode, records):
     tests = L1 if mode=="focused" else L2
     files = sorted(p.name for p in HERE.glob("*_test.go"))
-    require(len(files)==5,"test sources")
+    require(len(files)==6,"test sources")
     executable = support.GO/"bin/go"
     formatted = run.run("format",[support.GO/"bin/gofmt","-l",*files],cwd=HERE)
     require(not file(formatted),"gofmt")

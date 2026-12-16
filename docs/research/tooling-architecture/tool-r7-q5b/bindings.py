@@ -18,6 +18,8 @@ def clean(path):
 
 
 def sources(checkout, *, measured):
+    from baseline import binding
+    binding()
     clean(checkout)
     need(git("rev-parse", "HEAD", cwd=checkout).decode().strip() == revision("q5a"), "Q5a checkout")
     last = git("log", "-1", "--format=%H", "HEAD", "--", str(Q5)+"/*.py", cwd=checkout)

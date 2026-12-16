@@ -14,6 +14,12 @@ type stimulus struct {
 	Event      event
 }
 type event struct {
+	Ahead                             int64  `json:"companion_ahead_ns"`
+	DriverNS                          *int64 `json:"driver_ns"`
+	DriverOpen                        bool   `json:"driver_open"`
+	Unconfirmed                       bool   `json:"driver_unconfirmed"`
+	Waiter                            bool
+	Wait                              waitingLane
 	Authority, Clock, Missing, Action string
 	Generation                        int64
 	Queue                             int64 `json:"queue_ns"`
@@ -37,6 +43,10 @@ type decision struct {
 	deficit                    int64
 }
 type record struct {
+	at, cut                         int64
+	stack                           alarm
+	pending                         []string
+	late, owners, wait              seq
 	checks, events, queue, launches seq
 	proof                           seq
 	stop                            decision
@@ -46,10 +56,6 @@ func (r *record) interval(label string, at, span int64) int64 {
 	end := add(at, span)
 	r.events = append(r.events, seq{label, at, end})
 	return end
-}
-func (r *record) refuse(stage, reason, account, id string, deficit int64) bool {
-	r.stop = decision{stage, reason, account, id, deficit}
-	return false
 }
 
 type budget struct {
@@ -159,15 +165,17 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		primary -= 2_000_000
 	case "early":
 		e.Primary--
-	case "":
+	case "", "delay-stop", "gap-start", "expiry-start", "replace-stop", "omit-driver", "duplicate-driver-cost", "substitute-driver", "premature", "credit-unconfirmed", "reset-cleanup", "early-confirm":
 	default:
 		panic("unknown change")
 	}
 	j := t.rights[e.Authority]
-	r := record{checks: seq{}, events: seq{}, queue: seq{}, launches: seq{}, proof: j.evidence()}
-	var now, job, start, enq, other int64
-	var settled, continuation string
-	var assertion bool
+	r := record{checks: seq{}, events: seq{}, queue: seq{}, launches: seq{}, proof: j.evidence(), late: seq{}, owners: seq{}}
+	var start, stackStart, other, deadline, published int64
+	var assertion, released, openChild bool
+	var w waitingLane
+	cleanup := t.cfg.Cleanup
+
 	defer func() {
 		if x := recover(); x != nil {
 			if _, ok := x.(overflow); !ok {
@@ -175,42 +183,69 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 			}
 			r.refuse("enqueue", "overflow", "job", d.Focal, 0)
 		}
-		if settled == "" {
-			settled, continuation = j.closeProof(t.rights[d.Authority.Nonstart], len(r.launches), d.Authority.Source)
+		state, continuation := j.closeProof(t.rights[d.Authority.Nonstart], len(r.launches), d.Authority.Source)
+		if len(r.launches) > 0 && !released {
+			action := "released"
+			if state == "held" {
+				action = "held"
+			}
+			r.transition(r.at, d.Focal, action)
 		}
 		stop := r.stop
-		if start > 0 && other == 0 {
-			observed := min(add(start, e.Companion), now)
-			r.interval(d.Companion, start, observed-start)
-			r.interval("companion_cleanup", observed, a["driver_cleanup"])
+		done := stop.stage == "complete"
+		var first any
+		if !done {
+			first = seq{r.cut, stop.stage, stop.reason, stop.account, stop.id}
+		}
+		if start > 0 && !done {
+			if published == 0 {
+				reason := ""
+				if openChild {
+					reason = "child-outstanding"
+				} else if e.DriverOpen {
+					reason = "missing-observation"
+				}
+				r.retire("driver_cleanup", driver, min(r.cut, deadline), r.at, a["driver_cleanup"], cleanup, reason)
+			}
+			observed := min(other, r.cut)
+			if r.stack.at != 0 && r.stack.at <= r.cut {
+				observed = other
+			}
+			r.interval(d.Companion, stackStart, observed-stackStart)
+			r.retire("companion_cleanup", d.Companion, min(observed, add(stackStart, t.plan[d.Companion].window())), observed, a["driver_cleanup"], cleanup, "")
+		}
+		if e.Waiter {
+			r.interval("image_prefix", w.Start, w.Arrival-w.Start)
+			r.interval("image_wait", w.Arrival, r.cut-w.Arrival)
+			r.retire("image_cleanup", w.Driver, r.cut, r.cut, a["driver_cleanup"], cleanup, "")
 		}
 		semantic, completeness, capacity := "failed", "incomplete", "blocked"
-		if stop.stage == "complete" {
-			semantic, completeness, capacity = "passed", "complete", "fit"
-			if stop.reason == "review" {
-				capacity = "review"
-			}
+		if done {
+			semantic, completeness, capacity = "passed", "complete", stop.reason
 		}
 		blocked := seq{}
 		for _, id := range []string{d.Focal, d.Use}[len(r.launches):] {
 			blocked = append(blocked, seq{id, stop.reason})
 		}
-		if stop.stage != "complete" {
-			if stop.stage != "publication" && stop.stage != "companion" {
-				for _, id := range []string{"dev/native_console#1582", "dev/native_console#1583", "dev/native_console#1584"} {
+		if !done {
+			if published == 0 {
+				for _, id := range []string{"dev/native_console#1582", "dev/native_console#1583", publication} {
 					blocked = append(blocked, seq{id, stop.reason})
 				}
 			}
 			blocked = append(blocked, seq{"remaining-job", stop.reason})
 		}
 		data = obj{"checks": r.checks, "events": r.events, "queue": r.queue, "launches": r.launches,
-			"authority": r.proof, "continuation": continuation, "assertion_passed": assertion, "nonstarts": blocked}
+			"authority": r.proof, "continuation": continuation, "assertion_passed": assertion, "nonstarts": blocked,
+			"stop": first, "watchdogs": r.late, "retirements": r.owners, "waiter": r.wait, "q4a": state}
 		summary = obj{"decision": seq{stop.stage, stop.reason, stop.account, stop.deficit, len(r.launches)},
 			"occurrence": stop.id, "semantic": semantic, "completeness": completeness, "capacity": capacity,
-			"settlement": settled, "clearance": false, "closed": true, "ledger": digest(canonical(data))}
+			"clearance": false, "closed": true}
+		r.sealCosts(data, summary, d.Shared, s.Change)
 	}()
-	job = r.interval("job_offset", 0, d.Before["job_offset"])
-	now = job
+
+	job := r.interval("job_offset", 0, d.Before["job_offset"])
+	r.at = job
 	for _, label := range []string{"preparation", "build", "fixtures", "external_queue", "gap", "prework"} {
 		span := d.Before[label]
 		if label == "prework" {
@@ -219,167 +254,163 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		if label == "fixtures" {
 			label = d.Shared
 		}
-		now = r.interval(label, now, span)
+		r.at = r.interval(label, r.at, span)
 	}
-	start = now
+	start = r.at
+	anchor := add(start, reset)
+	deadline = add(anchor, suite)
+	stackStart = start - e.Ahead
+	insist(stackStart >= r.events[3].(seq)[2].(int64), "fixture order")
+	other = add(stackStart, e.Companion)
+	r.stack = r.watchdog(d.Companion, "companion", "dev/guest_stack", add(stackStart, t.plan[d.Companion].window()), other)
+	if s.Change == "replace-stop" {
+		r.stack.at = deadline
+	}
 	for _, k := range []string{"message", "handoff", "enqueue"} {
 		next := add(start, d.After[k])
-		insist(next >= now, "launcher order")
-		now = r.interval(k, now, next-now)
+		if !r.through(r.interval(k, r.at, next-r.at)) {
+			return
+		}
 	}
-	enq = now
+	enq := r.at
 	if e.Clock != d.Authority.Domain {
 		r.refuse("enqueue", "clock", "suite", d.Focal, 0)
 		return
 	}
 	remaining, why := j.remaining(e.Generation, d)
-	cleanup := t.cfg.Cleanup
-	anchor := add(start, reset)
-	deadline := add(anchor, suite)
 	jobEnd := add(job, units(t.cfg.Caps["macos-dev"], sec))
 	wall := units(t.cfg.Synthetic.Allocation, sec)
 	costs := budget{d, e, primary, use, cleanup, enq, remaining, anchor, deadline, job, jobEnd, wall, why}
-	check := func(stage string) bool { return costs.check(&r, stage, now) }
-	if !check("enqueue") {
+	if !costs.check(&r, "enqueue", r.at) {
 		return
 	}
-	q := func(id, action string) { r.queue = append(r.queue, seq{now, id, action}) }
-	q(d.Focal, "enqueue")
-	pending := []string{d.Focal}
-	released := false
-	defer func() {
-		if r.stop.stage != "complete" {
-			q("*", "stop")
-		}
-		for _, id := range pending {
-			q(id, "cancel")
-		}
-		if len(r.launches) > 0 && !released {
-			if settled == "" {
-				settled, continuation = j.closeProof(t.rights[d.Authority.Nonstart], len(r.launches), d.Authority.Source)
-			}
-			if settled == "confirmed" {
-				q(d.Focal, "released")
-			} else {
-				q(d.Focal, "held")
-			}
-		}
-	}()
+	r.request(d.Focal)
 	if e.Action == "duplicate" {
-		q(d.Use, "duplicate")
+		r.transition(r.at, d.Use, "duplicate")
 		r.refuse("enqueue", "one-pending", "permit", d.Use, 0)
 		return
 	}
 	if e.Action == "bypass" {
 		insist(t.plan[d.Cheap].window() < primary, "cheap request")
-		pending = append(pending, d.Cheap)
-		q(d.Cheap, "enqueue")
+		r.request(d.Cheap)
 	}
-	if e.Queue < 0 {
-		r.refuse("grant", "reversed", "suite", d.Focal, 0)
+	gate := func(label, stage string, span int64) bool {
+		if span < 0 {
+			return r.refuse(stage, "reversed", "suite", d.Focal, 0)
+		}
+		return r.through(r.interval(label, r.at, span)) && costs.check(&r, stage, r.at)
+	}
+	if !gate("wait", "grant", e.Queue) {
 		return
 	}
-	now = r.interval("wait", now, e.Queue)
-	if !check("grant") {
-		return
-	}
-	next := d.Focal
 	if e.Action == "bypass" {
-		next = d.Cheap
-	}
-	if next != pending[0] {
-		q(next, "bypass")
-		r.refuse("grant", "fifo", "permit", next, 0)
+		r.transition(r.at, d.Cheap, "bypass")
+		r.refuse("grant", "fifo", "permit", d.Cheap, 0)
 		return
 	}
 	if e.Action == "cancel" {
 		r.refuse("grant", "cancelled", "permit", d.Focal, 0)
 		return
 	}
-	q(next, "grant")
-	if e.Post < 0 {
-		r.refuse("start", "reversed", "suite", d.Focal, 0)
-		return
+	// An already scheduled cancellation at this instant also defeats grant.
+	if e.Action != "stop" || e.Post != 0 {
+		r.transition(r.at, d.Focal, "grant")
 	}
-	now = r.interval("construction", now, e.Post)
-	if !check("start") {
+	if !gate("construction", "start", e.Post) {
 		return
 	}
 	if e.Action == "stop" {
 		r.refuse("start", "cancelled", "permit", d.Focal, 0)
 		return
 	}
-	pending = nil
-	q(d.Focal, "start")
+	r.pending = nil
+	r.transition(r.at, d.Focal, "start")
 	child := func(id string, duration, limit int64, held bool) bool {
-		cutoff := add(now, limit)
-		begin := now
-		now = r.interval(id, now, duration)
-		late := now >= cutoff
-		if late {
-			r.refuse("primary", "watchdog", "command", id, now-cutoff)
+		begin := r.at
+		expiry := add(begin, limit)
+		observed := r.interval(id, begin, duration)
+		end := add(min(observed, expiry), cleanup)
+		r.launches = append(r.launches, seq{id, begin, expiry, end})
+		if e.Waiter && id == d.Focal {
+			w = e.Wait
+			t.waiter(&r, costs, w)
 		}
-		end := add(min(now, cutoff), cleanup)
-		r.launches = append(r.launches, seq{id, begin, cutoff, end})
+		timer := r.watchdog(id, "primary", "command", expiry, observed)
+		if s.Change == "delay-stop" {
+			timer.at = add(observed, a["drain"], a["settlement"])
+		}
+		r.through(observed, timer)
 		if id == d.Use {
-			// The first-use predicate can pass before settlement. It does
-			// not complete the enclosing unittest or release the intent.
-			assertion = t.resultMatches && !late
+			assertion = t.resultMatches && observed < expiry
 		}
-		now = r.interval(id+".drain", now, a["drain"])
+		r.through(r.interval(id+".drain", r.at, a["drain"]), timer)
 		if held {
-			r.events = append(r.events, seq{id + ".settlement", now, nil})
+			openChild = true
+			r.events = append(r.events, seq{id + ".settlement", r.at, nil})
 			return r.refuse("settlement", "unconfirmed", "permit", id, 0)
 		}
-		now = r.interval(id+".settlement", now, a["settlement"])
-		insist(now < end, "retirement")
-		return !late
+		r.through(r.interval(id+".settlement", r.at, a["settlement"]), timer)
+		insist(r.at < end, "child retirement")
+		return r.stop.stage == ""
 	}
-	if !child(d.Focal, e.Primary, primary, false) {
+	if !child(d.Focal, e.Primary, primary, false) || !gate("use_delay", "use", e.Delay) {
 		return
 	}
-	now = r.interval("use_delay", now, e.Delay)
-	if !check("use") {
+	state, _ := j.closeProof(t.rights[d.Authority.Nonstart], 2, d.Authority.Source)
+	if state == "held" {
+		r.request(d.Cheap)
+	}
+	if !child(d.Use, a["first_use"], use, state == "held") {
 		return
 	}
-	settled, continuation = j.closeProof(t.rights[d.Authority.Nonstart], 2, d.Authority.Source)
-	if settled == "held" {
-		q(d.Cheap, "enqueue")
-		pending = []string{d.Cheap}
-	}
-	if !child(d.Use, a["first_use"], use, settled == "held") {
-		return
-	}
-	q(d.Focal, "released")
+	r.transition(r.at, d.Focal, "released")
 	released = true
 	for _, name := range []string{"assertions", "teardown"} {
-		now = r.interval(name, now, a[name])
+		if !r.through(r.interval(name, r.at, a[name])) {
+			return
+		}
 	}
-	now = r.interval("publication", now, e.Publication)
-	published := now
-	now = r.interval("driver_cleanup", now, a["driver_cleanup"])
-	insist(now < add(min(published, deadline), cleanup), "driver cleanup")
-	if published >= deadline {
-		r.refuse("publication", "watchdog", "suite", "dev/native_console#1584", published-deadline)
+	published = r.interval("publication", r.at, e.Publication)
+	r.through(published, r.watchdog(publication, "publication", "suite", deadline, published))
+	origin := min(published, deadline)
+	if r.stop.stage != "" {
+		origin = min(origin, r.cut)
+	}
+	if s.Change == "reset-cleanup" {
+		origin = published
+	}
+	span := a["driver_cleanup"]
+	if e.DriverNS != nil {
+		span = *e.DriverNS
+	}
+	reason := ""
+	if e.Unconfirmed {
+		reason = "unconfirmed"
+	}
+	r.retire("driver_cleanup", driver, origin, published, span, cleanup, reason)
+	end := add(published, span)
+	if !r.through(end) {
 		return
 	}
-	other = r.interval(d.Companion, start, e.Companion)
-	now = max(now, r.interval("companion_cleanup", other, a["driver_cleanup"]))
-	cap := t.plan[d.Companion].window()
-	insist(add(other, a["driver_cleanup"]) < add(start, min(cap, e.Companion), cleanup), "companion cleanup")
-	if e.Companion >= cap {
-		r.refuse("companion", "watchdog", "dev/guest_stack", d.Companion, e.Companion-cap)
+	if reason != "" {
+		r.refuse("retirement", reason, "job", driver, 0)
 		return
 	}
+	if !r.through(max(end, other)) {
+		return
+	}
+	r.interval(d.Companion, stackStart, other-stackStart)
+	r.retire("companion_cleanup", d.Companion, other, other, a["driver_cleanup"], cleanup, "")
+	r.at = max(r.at, add(other, a["driver_cleanup"]))
 	for _, name := range []string{"required_job_suffix", "transfer", "readback", "finalization"} {
-		now = r.interval(name, now, a[name])
+		r.at = r.interval(name, r.at, a[name])
 	}
-	insist(now < jobEnd, "job close")
-	now = r.interval("custody", now, a["custody"])
-	insist(now < wall, "wall close")
+	insist(r.at < jobEnd, "job close")
+	r.at = r.interval("custody", r.at, a["custody"])
+	insist(r.at < wall, "wall close")
 	target := units(t.cfg.Targets["dev_console"][1], sec)
 	if published-anchor > target {
-		r.refuse("complete", "review", "suite", "dev/native_console#1584", published-anchor-target)
+		r.stop = decision{"complete", "review", "suite", publication, published - anchor - target}
 	} else {
 		r.stop = decision{"complete", "fit", "", "", 0}
 	}
