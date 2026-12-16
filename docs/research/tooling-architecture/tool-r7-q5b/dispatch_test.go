@@ -171,7 +171,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	}
 	j := t.rights[e.Authority]
 	r := record{checks: seq{}, events: seq{}, queue: seq{}, launches: seq{}, proof: j.evidence(), late: seq{}, owners: seq{}}
-	var start, stackStart, other, deadline, published int64
+	var start, stackStart, other, deadline, published, fixtureEnd int64
 	var assertion, released, openChild bool
 	var w waitingLane
 	cleanup := t.cfg.Cleanup
@@ -229,7 +229,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		}
 		if !done {
 			if published == 0 {
-				for _, id := range []string{"dev/native_console#1582", "dev/native_console#1583", publication} {
+				for _, id := range []string{"dev/native_console#1582", "dev/native_console#1583", publicationID} {
 					blocked = append(blocked, seq{id, stop.reason})
 				}
 			}
@@ -255,12 +255,16 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 			label = d.Shared
 		}
 		r.at = r.interval(label, r.at, span)
+		if label == d.Shared {
+			fixtureEnd = r.at
+		}
 	}
 	start = r.at
 	anchor := add(start, reset)
 	deadline = add(anchor, suite)
+	insist(e.Ahead >= 0 && e.Ahead <= start, "companion offset")
 	stackStart = start - e.Ahead
-	insist(stackStart >= r.events[3].(seq)[2].(int64), "fixture order")
+	insist(stackStart >= fixtureEnd, "fixture order")
 	other = add(stackStart, e.Companion)
 	r.stack = r.watchdog(d.Companion, "companion", "dev/guest_stack", add(stackStart, t.plan[d.Companion].window()), other)
 	if s.Change == "replace-stop" {
@@ -333,6 +337,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		r.launches = append(r.launches, seq{id, begin, expiry, end})
 		if e.Waiter && id == d.Focal {
 			w = e.Wait
+			insist(w.Start >= fixtureEnd && w.Arrival > begin && w.Arrival < min(expiry, observed), "waiter placement")
 			t.waiter(&r, costs, w)
 		}
 		timer := r.watchdog(id, "primary", "command", expiry, observed)
@@ -371,7 +376,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		}
 	}
 	published = r.interval("publication", r.at, e.Publication)
-	r.through(published, r.watchdog(publication, "publication", "suite", deadline, published))
+	r.through(published, r.watchdog(publicationID, "publication", "suite", deadline, published))
 	origin := min(published, deadline)
 	if r.stop.stage != "" {
 		origin = min(origin, r.cut)
@@ -392,6 +397,10 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	if !r.through(end) {
 		return
 	}
+	if end >= add(origin, cleanup) {
+		r.refuse("retirement", "late", "job", driver, end-add(origin, cleanup))
+		return
+	}
 	if reason != "" {
 		r.refuse("retirement", reason, "job", driver, 0)
 		return
@@ -410,7 +419,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	insist(r.at < wall, "wall close")
 	target := units(t.cfg.Targets["dev_console"][1], sec)
 	if published-anchor > target {
-		r.stop = decision{"complete", "review", "suite", publication, published - anchor - target}
+		r.stop = decision{"complete", "review", "suite", publicationID, published - anchor - target}
 	} else {
 		r.stop = decision{"complete", "fit", "", "", 0}
 	}

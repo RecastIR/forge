@@ -8,7 +8,7 @@ import (
 )
 
 const driver = "dev/native_console#0"
-const publication = "dev/native_console#1584"
+const publicationID = "dev/native_console#1584"
 
 type waitingLane struct {
 	Driver, Request, Use, Tail string
@@ -18,9 +18,11 @@ type waitingLane struct {
 
 // The FIFO owns only the admission decision. A closure cannot dispose of
 // a running child, consume an earlier intent or issue a second grant.
+func (r *record) admitting() bool { return r.stop.stage == "" }
+
 func (r *record) transition(at int64, id, what string) {
 	if what == "grant" || what == "start" || what == "enqueue" {
-		insist(r.stop.stage == "", "dispatch closed")
+		insist(r.admitting(), "dispatch closed")
 	}
 	if n := len(r.queue); n > 0 {
 		insist(r.queue[n-1].(seq)[0].(int64) <= at, "queue order")
@@ -187,12 +189,13 @@ func (r *record) costs(shared string) obj {
 
 func TestClosure(t *testing.T) {
 	r := record{}
-	r.request("queued")
 	r.request("granted")
+	r.request("queued")
+	r.through(1)
 	r.transition(1, "granted", "grant")
 	a := alarm{5, decision{"primary", "watchdog", "command", "child", 0}}
 	r.stack = alarm{4, decision{"companion", "watchdog", "suite", "stack", 1}}
-	if r.through(5, a) || r.through(6, a) || r.cut != 4 || len(r.pending) != 0 || len(r.queue) != 6 || r.stop.id != "stack" {
+	if !r.through(3, a) || !r.admitting() || r.through(4, a) || r.admitting() || r.through(5, a) || r.through(6, a) || r.cut != 4 || len(r.pending) != 0 || len(r.queue) != 6 || r.stop.id != "stack" {
 		t.Fatal("earliest stop must close once before another start")
 	}
 	for _, item := range r.queue[4:] {
