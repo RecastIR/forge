@@ -277,11 +277,34 @@ func (r *record) costs(shared string) obj {
 		"retirement_wall_ns": retireWall, "retirement_worker_ns": retired}
 }
 
+func refused(f func()) (why any) {
+	defer func() { why = recover() }()
+	f()
+	return nil
+}
+
 func TestClosure(t *testing.T) {
 	probe := record{probe: &probeRule{Request: "comparison", Purpose: "fifo"}}
 	probe.inject("comparison", "fifo")
 	if probe.admit("comparison", "grant") || probe.admit("comparison", "start") {
 		t.Fatal("queue probe admitted")
+	}
+
+	var owners table
+	owners.cfg.Synthetic.Dispatch.Focal, owners.cfg.Synthetic.Dispatch.Cheap = "focal", "cheap"
+	owners.roles.Focal.Request, owners.roles.Focal.Driver = "focal", driver
+	owners.roles.Waiter.Request = "image"
+	for _, c := range []struct {
+		why   string
+		queue seq
+	}{
+		{"unclassified enqueue other", seq{seq{int64(1), "focal", "enqueue"}, seq{int64(1), "other", "enqueue"}}},
+		{"queue participant focal", seq{seq{int64(1), "focal", "enqueue"}, seq{int64(2), "focal", "enqueue"}}},
+		{"unbound probe cheap", seq{seq{int64(1), "focal", "enqueue"}, seq{int64(1), "cheap", "enqueue"}}},
+	} {
+		if why := refused(func() { owners.reconcile(&record{queue: c.queue}, "", true) }); why != c.why {
+			t.Fatal("accepted participant", c.why, why)
+		}
 	}
 
 	r := record{}

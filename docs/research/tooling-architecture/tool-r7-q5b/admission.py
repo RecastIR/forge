@@ -4,7 +4,7 @@ import gzip
 
 from rights import AUTH, DISPATCH as D, disposition, focal, journals, prefix
 from itertools import chain
-from wire import AMEND, CASES, LIMITS, OWNERSHIP, SECOND, encode, lines, need, parse, sha
+from wire import AMEND, CASES, CLAIMS, LIMITS, OWNERSHIP, SECOND, encode, lines, need, parse, sha
 
 MAX = (1 << 63)-1
 BUILD, USE, OTHER, CHEAP = (D[k] for k in ("focal","use","companion","cheap"))
@@ -628,6 +628,44 @@ def hidden_cleanup(twin, derived, event):
     raise ValueError("accepted hidden image cleanup")
 
 
+def claim_control(record, derived, event, change):
+    """Change only the claim of an accepted record. The frozen rejection must follow."""
+    copy = deepcopy(record)
+    data, summary = copy["data"], copy["summary"]
+    claims = data["participants"]
+    if change in ("duplicate","omitted","unsupported","transferred"):
+        need(claims and claims[-1][2]=="queue-only-probe", "probe claim "+change)
+    if change == "absent":
+        del data["participants"]
+    elif change == "duplicate":
+        claims.append(list(claims[-1]))
+    elif change == "omitted":
+        claims.pop()
+    elif change == "unsupported":
+        claims[-1][2:] = ["observer",None]
+    elif change == "transferred":
+        claims[-1][2:] = ["driver",OWNERSHIP["waiter"]["driver"]]
+    elif change == "invented":
+        need(not claims, "invented claim")
+        claims.append([data["stop"][0],BUILD,"driver",DRIVER])
+    else:
+        raise ValueError("unknown claim change "+change)
+
+    summary["ledger"] = sha(encode(data))
+    del copy["seal"]
+    copy["seal"] = sha(encode(copy))
+    validate_seal(copy,record["id"],event)
+    differences = mismatch(copy,derived)
+    need(copy["seal"]!=record["seal"] and differences==["participants","summary"] and
+         [k for k in summary if summary[k]!=record["summary"][k]]==["ledger"], "isolated claim "+change)
+    try:
+        check_ownership(copy,derived)
+    except ValueError as error:
+        return dict(diagnostic=str(error), intact=record["seal"], invalid=copy["seal"],
+                    differences=differences)
+    raise ValueError("accepted claim "+change+" "+record["id"])
+
+
 def census(named):
     names = {v[0] for v in CASES["cases"]} | {"q5b1/"+v[0] for v in AMEND["cases"]}
     need(named.keys()==names, "named participant coverage")
@@ -647,7 +685,7 @@ def check_dispatch(rows, output):
     bindings = focal(rows)
     book = journals()
     outcomes, rejected, intact = {}, {}, 0
-    honest,twins,controls,named = {},{},{},{}
+    honest,twins,controls,named,claims = {},{},{},{},{}
     challenge_result = None
     with gzip.open(output/"dispatch.gz") as src, (output/"events.jsonl").open("rb") as stream:
         for spec, raw_input, raw in zip(chain(expected_inputs(),amended_inputs()), lines(stream), lines(src), strict=True):
@@ -682,6 +720,11 @@ def check_dispatch(rows, output):
                     need(name not in named, "duplicate "+name)
                     outcomes[name] = summary
                     named[name] = record
+                    for case,change,expected in CLAIMS["controls"]:
+                        if case == name:
+                            result = claim_control(record,derived,event,change)
+                            need(result["diagnostic"]==expected, "wrong claim rejection "+case+"/"+change)
+                            claims[case+"/"+change] = dict(case=case, change=change, **result)
                 continue
             twin = honest[name]
             need(twin["source"] == record["source"] and twin["seal"] != record["seal"] and
@@ -710,8 +753,10 @@ def check_dispatch(rows, output):
     need(len(outcomes) == 37 and len(rejected) == len(honest) == 13 and intact == 50, "coverage")
     need(not twins and len(controls)==len(AMEND["cases"])+len(AMEND["challenges"]),"amendment inventory")
     need(challenge_result is not None, "missing waiter control")
+    need(len(claims)==len(CLAIMS["controls"]), "claim control inventory")
     ownership = census(named)
     ownership["challenge"] = challenge_result
+    ownership["claims"] = claims
     from baseline import reconcile_dispatch
     return dict(bindings=bindings, intact=intact, refused_twins=len(honest), outcomes=outcomes, rejected=rejected,
                 amendment=controls,ownership=ownership,

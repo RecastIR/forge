@@ -173,8 +173,9 @@ func (t *table) simulate(s stimulus, source string) (data, summary obj) {
 	}
 	j := t.rights[e.Authority]
 	r := record{checks: seq{}, events: seq{}, queue: seq{}, launches: seq{}, proof: j.evidence(), late: seq{}, owners: seq{}}
-	// Two original false-success controls deliberately remove the injection.
-	if !(s.ID == "grant-bypass" && s.Change == "continue" || s.ID == "ignore-child" && s.Change == "settled") {
+	// An adverse change to any event field makes a different effective
+	// stimulus, as in the reader's corrected event. Bind only the frozen one.
+	if e == s.Event {
 		for i := range t.roles.Probes {
 			if p := &t.roles.Probes[i]; p.Source == source {
 				insist(r.probe == nil, "conflicting probes")

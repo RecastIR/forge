@@ -116,3 +116,6 @@ AMEND = load(HERE/"amendment.json")
 
 OWNERSHIP_FREEZE = "ada75459b9bb0b07406d4dec1719f4125872cc4c"
 OWNERSHIP = load(HERE/"ownership.json")
+
+CLAIMS_FREEZE = "196b9016b39436b07191eb08e452e1999edae547"
+CLAIMS = load(HERE/"claims.json")

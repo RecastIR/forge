@@ -1,10 +1,11 @@
 """Reopen the immutable reviewed publication, separate from the current receipts."""
 from collections import Counter
+from copy import deepcopy
 import gzip
 from io import BytesIO
 
-from wire import (AMEND, AMENDMENT, CASES, FREEZE, HERE, MIB, OWNERSHIP, OWNERSHIP_FREEZE,
-                  SELF, SOURCES, encode, file, git, lines, need, parse, sha)
+from wire import (AMEND, AMENDMENT, CASES, CLAIMS, CLAIMS_FREEZE, FREEZE, HERE, MIB, OWNERSHIP,
+                  OWNERSHIP_FREEZE, SELF, SOURCES, encode, file, git, lines, need, parse, sha)
 
 OLD = AMEND["reviewed"]
 MANIFEST = "SHA256SUMS"
@@ -20,6 +21,7 @@ def binding():
     base = SOURCES["roles"]["candidate"]["commit"]
     bind_review(base, FREEZE, AMEND, AMENDMENT, "amendment")
     bind_review(base, AMENDMENT, OWNERSHIP, OWNERSHIP_FREEZE, "ownership")
+    bind_review(base, OWNERSHIP_FREEZE, CLAIMS, CLAIMS_FREEZE, "claims")
     policy = str(SELF.parent/"tool-r7-q3/settlement.md")
     need(sha(git("show",base+":"+policy))==AMEND["settlement_policy"]==sha(file(SELF.parent/"tool-r7-q3/settlement.md")),
          "deadline policy")
@@ -135,6 +137,30 @@ def compare_participants(source):
             need(encode(row)+b"\n"==old,"changed Q5b.1 dispatch "+row["id"])
 
 
+def compare_published(source, directory, result, names):
+    """Require the reviewed Q5b.2 bytes and decisions apart from the new claim controls."""
+    reviewed = CLAIMS["reviewed"]
+    prior = original("dispatch.gz",reviewed)
+    need(sha(prior)==CLAIMS["dispatch"],"Q5b.2 dispatch")
+    with gzip.GzipFile(fileobj=BytesIO(prior)) as stream:
+        before = b"".join(lines(stream,limit=8*MIB))
+    with gzip.open(source/"dispatch.gz") as stream:
+        after = b"".join(lines(stream,limit=8*MIB))
+    need(sha(before)==CLAIMS["expanded"] and after==before,"changed Q5b.2 dispatch")
+    for name in ["events.jsonl",*names]:
+        need(file(source/name,8*MIB)==original(name,reviewed),"changed Q5b.2 bytes "+name)
+
+    raw = original("verdict.json",reviewed)
+    need(sha(raw)==CLAIMS["verdict"],"Q5b.2 verdict")
+    current = deepcopy(result["dispatch"])
+    need(set(current["ownership"].pop("claims"))=={case+"/"+change for case,change,_ in CLAIMS["controls"]},
+         "claim control inventory")
+    need(encode(current)==encode(parse(raw,True)["dispatch"]),"changed Q5b.2 dispatch decisions")
+    if result["scope"]=="full":
+        with gzip.open(directory/"ledger.jsonl.gz") as src:
+            need(sha(b"".join(lines(src)))==CLAIMS["ledger"],"changed Q5b.2 ledger")
+
+
 def preserved(source,directory,result):
     names = ["history.json","history.gz"]
     need(file(source/"events.jsonl").startswith(original("events.jsonl")),"changed original stimuli")
@@ -144,6 +170,7 @@ def preserved(source,directory,result):
     for name in names:
         need(file(source/name,8*MIB)==original(name)==original(name,OWNERSHIP["reviewed"]),"changed bytes "+name)
     need(file(source/"events.jsonl")==original("events.jsonl",OWNERSHIP["reviewed"]),"changed Q5b.1 stimuli")
+    compare_published(source,directory,result,names)
     prior = parse(original("verdict.json"),True)
     for key in ("historical","controls","contradictory","additional"):
         need(encode(result[key])==encode(prior[key]),"changed "+key)
