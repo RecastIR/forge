@@ -2,8 +2,8 @@
 
 Start at the root of a clean Forge checkout with the **local** objects in
 [the source map](sources.json). The measured reader is
-`8c20446d27edadbd42f747de6a2b7ee90a117ee8`,
-tree `9c9dc012ab35ca9373c33ac45d9b0b30f9e779cc`.
+`e23cc99476d0cf66fff741715a9bd9cdf7abd6b0`,
+tree `741139809063e3d12d032f626f2c8a10b6d42ed0`.
 The evidence-only publication keeps the same reader ID. The first
 missing object or mismatched source stops replay. Do not fetch or replace
 inputs. The historical test merge is metadata only, as explained in the
@@ -44,11 +44,14 @@ q5a_offline recheck "$B/relocated/bundles"  # K
 q5a_offline compare "$A" "$B" "$R" "$K"
 q5a_offline check witness "$B/relocated/bundles/witness"
 q5a_offline check witness "$B/invalid"
+q5a_offline check witness "$B/relocated/bundles/watchdog"
 ```
 
-The last command deliberately exits **1**. Require `request.interpreter`
+The last two commands deliberately exit **1**. For `invalid`, require `request.interpreter`
 at `dev/native_executable#0` with `/bin/python3.11` in place of the
-expected `/bin/python3.12`. No such interpreter is launched. All the
+expected `/bin/python3.12`. No such interpreter is launched. For
+`watchdog`, require the [complete semantic failure](evidence/watchdog.json)
+with only `terminal.watchdog` at `dev/native_console#0`. All the
 earlier commands must exit 0. A missing source, skipped test, budget stop,
 mismatched result or wrong rejection reason invalidates the exercise.
 For a single supplied bundle use `check PROFILE ABSOLUTE_DIRECTORY`
@@ -73,7 +76,10 @@ defines the separate failure, integrity and authority results.
 3. `replay` runs in another interpreter. It requires the old location
    to be absent both before and after readback, verifies every delivered
    bundle from the second root and exports the same canonical results
-   without constructing fixtures. `recheck` reopens the relocated C12
+   without constructing fixtures. The failed witness is checked separately
+   from the accepted profiles. Compare `watchdog.json`, its observed ZIP,
+   file sizes and [v2 handoff](handoff.md#failed-witness-readback).
+   `recheck` reopens the relocated C12
    inputs for witness, parent and jump, verifies the byte copies and
    repeats the C12 twins and mutations in private scratch. It never
    edits either exercise.

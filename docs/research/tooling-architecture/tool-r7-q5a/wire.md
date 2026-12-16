@@ -3,7 +3,8 @@
 Use a trusted command-line profile. Reconstruct [the definitions](contract.md),
 [supplement](supplement.md), [lift details](lift-detail.md),
 [process revision](process-detail.md), [dependencies](precedence.md),
-[pilot revision](pilot-detail.md) and [Q5a.1 corrections](corrections.md)
+[pilot revision](pilot-detail.md), [Q5a.1 corrections](corrections.md)
+and [Q5a.2 applicability](applicability.md)
 first. The journal framing stays at v1. Older projections remain
 reproducible at their original commits and cannot supply the new rows.
 The submitted directory has no role in selecting Python modules,
@@ -91,6 +92,31 @@ failure rule. The standalone Xcode Release build keeps its own status.
 Consumers must wait for the enclosing command to close. A fully
 recorded driver timeout remains a semantic failure. Confirmation here only means
 the simulated event sequence is present.
+
+### Native prerequisite failure
+
+Q5a.2 keeps receipt framing and verdict v1. The terminal now allows a
+conditional disposition for a planned physical request. Its representation
+uses the existing fields. For example, after the verified Dev watchdog,
+`release/worker-1#1` keeps its original command in the plan, has an
+empty `actual` list and the following single terminal.
+
+```json
+{"acquisition":["planned","not-started"],"effects":{"blocked_by":"dev/ctest#1"},"primary":{"outcome":"not-started","status":null},"publication":[],"retirement":null,"streams":null}
+```
+
+The [frozen rule](applicability.json) applies to logical rows too.
+The reader derives the affected IDs after validating the enclosing
+primary and retirement. It requires the original plan, one execution
+row per ID and an empty, correctly linked file list per blocked ID.
+It checks for forbidden bytes even without descriptors. Reference
+products stay mandatory. Owner results omit blocked stages and the
+outcome histogram counts their terminals as `not-started`.
+Summary and XML must independently reconcile before completeness.
+An out-of-projection watchdog yields `projection.unsupported` with
+its reason after execution checks, without granting downstream credit.
+
+### Owner readback
 
 The [owner adapters](owners.py) operate on private copies made from
 verified bytes. The [XML checks](junit.py) require a closed, bounded

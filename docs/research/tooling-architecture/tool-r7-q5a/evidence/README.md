@@ -1,8 +1,7 @@
 # Q5a offline evidence
 
-**Q5a.1 implementation self-review.** The [independent findings and
-corrections](../corrections.md) apply to the [earlier
-publication](https://github.com/RecastIR/forge/tree/bf649a99745becc64e1d773bcfe7d8e3ccbe6ad5/docs/research/tooling-architecture/tool-r7-q5a/evidence).
+**Q5a.2 implementation self-review.** The [native prerequisite rules](../applicability.md)
+extend the [Q5a.1 publication](https://github.com/RecastIR/forge/tree/908fc75f3eed8469b4fa70bcfb092639c72fefa7/docs/research/tooling-architecture/tool-r7-q5a/evidence).
 The current results await independent re-review. The two complete exercises and the
 relocated replay agree byte for byte on the applicable outputs.
 The parent and successor are simulations. The preserved historical
@@ -14,8 +13,8 @@ qualification and claim clearance. Capacity is unassessed.
 ## What establishes the result
 
 * [Environment](environment.json) identifies the clean reader
-  `8c20446d27edadbd42f747de6a2b7ee90a117ee8` and tree
-  `9c9dc012ab35ca9373c33ac45d9b0b30f9e779cc`. It pins Python
+  `e23cc99476d0cf66fff741715a9bd9cdf7abd6b0` and tree
+  `741139809063e3d12d032f626f2c8a10b6d42ed0`. It pins Python
   3.12.16, Git 2.56.1 and zlib 1.2.12. The [primary
   commitments](../freeze.json) were frozen before implementation at
   `cac9b10406bc71181fb9e83f272198efaaf5ef3d`,
@@ -27,17 +26,17 @@ qualification and claim clearance. Capacity is unassessed.
 * [Verdict](verdict.json) is the canonical record, including lane
   witnesses, commitments, observed member hashes and owner responses.
   Its SHA-256 over the full file including LF is
-  `cd43094c29b7d623dbfaa2722704d660d7c4af5f337d0600dcceec05eda7964c`
-  (`43448` bytes). Each synthetic profile's `expectation` hashes
+  `dcbac62a3bb2e8dd3914c97b713aed0ec65aac57392fe3eba66ebf35d04c5011`
+  (`43597` bytes). Each synthetic profile's `expectation` hashes
   the **decompressed** context and ordered expansion.
-* [Comparison](comparison.json) covers all 30 files in each
-  [exercise](index.json) and all 27 files in the independent
+* [Comparison](comparison.json) covers all 34 files in each
+  [exercise](index.json) and all 31 files in the independent
   [replay](replay-index.json). Its fourth index is the
   [relocated C12 recheck](recheck-index.json), including
-  [the 33 repeated control records](recheck-controls.jsonl).
+  [the 36 repeated control records](recheck-controls.jsonl).
   The original path was absent during readback. The recheck made
   and verified private copies before mutation.
-* [32 focused tests](focused.json) cover framing, limits, offline
+* [37 focused tests](focused.json) cover framing, limits, offline
   policy, worker orders, repeated readback, physical bytes, owner
   decisions and conflicting receipts. For the [intact submission](valid.json)
   the reader exits 0. For the [changed submission](invalid.json)
@@ -48,6 +47,13 @@ qualification and claim clearance. Capacity is unassessed.
   analysis](../history.md) for the three 180.104-second Dev timeouts,
   CTest exit 8 and missing evidence. Later successes belong to
   separate attempts.
+
+The separate audit matched all 32 earlier test names and all 115 earlier
+control IDs, intact verdicts, first rules and occurrences. The four original
+profile verdicts and 27 of the 30 prior deterministic files remained
+byte-identical. Only the controls, samples and run-level verdict changed.
+The audit also compared planned requests, actual acquisitions, file sizes
+and producer hashes across the 78,154 original rows and 730 failed rows.
 
 ## Measured population
 
@@ -100,20 +106,20 @@ readback in the same context. It then requires the exact rule and
 occurrence in the corresponding [83 initial controls](../negative-controls.json)
 or the additional [helper](../supplement.json), [lift](../lift-detail.json),
 [process](../process-detail.json), [delivery](../delivery.json),
-[order](../precedence.json), [pilot](../pilot-detail.json) and
-[Q5a.1](../corrections.json) controls. All 115 matched per exercise,
-including 79 on the witness, 28 on the parent, two on the successor and six on
+[order](../precedence.json), [pilot](../pilot-detail.json), [Q5a.1](../corrections.json)
+and [Q5a.2](../applicability.json) controls. All 132 matched per exercise,
+including 94 on the witness, 29 on the parent, three on the successor and six on
 history. The repeat and recheck earn no additional case credit.
 
 | Group | Matched | What the reader distinguished |
 | --- | ---: | --- |
-| C08 | 21 | Trap and status, control fault, broken pipe, merged or separate routing, EOF, timeout retirement, cleanup, enclosing command status and retirement, sentinels and forbidden effects |
-| C10 | 31 | Joint omission, duplicate at constant count, ordinal, order, skip, setup and teardown, branch, terminal, selection, fixture and command completion, lock and consumer dependencies, partial XML |
+| C08 | 28 | Blocked results, watchdog contradictions, trap and status, control fault, broken pipe, merged or separate routing, EOF, timeout retirement, cleanup, enclosing command status and retirement, sentinels and forbidden effects |
+| C10 | 38 | Prerequisite eligibility, joint omission, duplicate at constant count, ordinal, order, skip, setup and teardown, branch, terminal, selection, fixture and command completion, lock and consumer dependencies, partial XML |
 | C11 | 24 | Revision, tree, run, attempt, producer, interpreter, command, cwd, environment, fixture, reference, variant, executable, parent and equal bytes from a different occurrence |
-| C12 | 33 | Product swap, damaged slot 41, missing IR, nested results, traces, shared configuration, digest syntax, keys, aliases, archive end, generation, gate and control credit |
+| C12 | 36 | Blocked files and publication, product swap, damaged slot 41, missing IR, nested results, traces, shared configuration, digest syntax, keys, aliases, archive end, generation, gate and control credit |
 | C14 | 6 | Relabelling, mixed trial and BUILD generations, later success, erased timeout and successor publication substituted for subject |
 
-[32 raw excerpts](samples.jsonl) preserve selected intact and changed
+[37 raw excerpts](samples.jsonl) preserve selected intact and changed
 records. The positive inputs include distinct legal interleavings,
 repeated labels with distinct ordinals, a shared fixture with multiple
 consumers, a justified refusal without a command, correct traps,
@@ -125,8 +131,36 @@ JUnit, CTest exit 8 and Make primary and retirement exits of 2 agree. The reader
 test rejects the corresponding green XML. A green Make receipt after
 the watchdog and a stale successful retirement produce incomplete
 evidence. A failed Make receipt after a successful test also fails
-reconciliation. The new C12 case reopens the corrupted module and
+reconciliation. The Q5a.1 C12 case reopens the corrupted module and
 detects the change to slot 41 at its owner after relocation.
+
+### The watchdog and the original contradiction
+
+The successful and [failed](watchdog.json) witness have the same plan
+member SHA-256, `8b045de0687a2145da6fa47dfbbee17c14e71799d168f380102609833463f641`.
+The failed branch has 730 rows, 231 retained files (185,907 bytes)
+and a 203,935-byte journal. All 12 Windows fixture references remain.
+There are 409 acquisitions instead of 456. The 53 Release and 19
+negative rows all point to `dev/ctest#1` as their blocker. Their
+47 planned calls have no actual request. Their 79 products, including
+coverage views and retained streams, are absent. The differential owner
+map is empty. Only `terminal.watchdog` remains at `dev/native_console#0`.
+
+The [old archive](https://github.com/RecastIR/forge/blob/908fc75f3eed8469b4fa70bcfb092639c72fefa7/docs/research/tooling-architecture/tool-r7-q5a/evidence/samples.jsonl#L5)
+reappears as `C08.post-watchdog` with SHA-256
+`931314f42c3bb10b7684051babf62f6e5119011f998fb783048fe6d289137489`.
+It now produces 72 contradictions beginning at `release/inputs#0`
+with `acquisition.state`. The individual controls isolate launches,
+invented acquisition, results, cleanup, streams, effects, publication,
+manifest entries and stray bytes. Green Make and stale retirement
+are rejected first at the enclosing command. Without a verified
+failed close the following non-launches are also unjustified.
+
+The full parent control with a Sanitize watchdog still trying to
+start Debug fails at `debug/inputs#0`. Recording non-launch for all
+788 Debug obligations on the successor reaches `projection.unsupported`
+at `sanitize/ctest#1`. Both verdicts remain incomplete. See
+[the boundary](../applicability.md#evidence-boundary) for details.
 
 ### The green omission
 
@@ -156,19 +190,44 @@ slot serially and zero heavy allocations. The sandbox denied network access.
 
 | Command | Exit | Wall seconds | Combined RSS bound in bytes | Sampled scratch in bytes |
 | --- | ---: | ---: | ---: | ---: |
-| `focused` | 0 | 55.3916 | 269942784 | 155804224 |
-| `A` | 0 | 1286.1829 | 556646400 | 391115424 |
-| `B` | 0 | 1271.8615 | 546619392 | 391168384 |
-| `R` | 0 | 63.8321 | 467042304 | 201831296 |
-| `K` | 0 | 362.5404 | 541179904 | 236445792 |
-| `comparison` | 0 | 2.5949 | 118767616 | 66075200 |
-| `valid` | 0 | 4.0429 | 127107072 | 67880480 |
-| `invalid` | 1 | 3.5301 | 125714432 | 66190272 |
+| `focused` | 0 | 89.856 | 277118976 | 175230720 |
+| `A` | 0 | 1300.7978 | 588693504 | 401978560 |
+| `B` | 0 | 1318.4631 | 598917120 | 401380544 |
+| `R` | 0 | 64.2348 | 463814656 | 202110048 |
+| `K` | 0 | 360.5368 | 532660224 | 236474464 |
+| `comparison` | 0 | 2.3387 | 120832000 | 66075200 |
+| `valid` | 0 | 3.7696 | 124649472 | 67880480 |
+| `invalid` | 1 | 3.3818 | 129990656 | 66190272 |
+| `watchdog` | 1 | 3.6906 | 125599744 | 67527520 |
 
-The last refusal is intentional. No measured run stopped on a limit.
+The last two exits are intentional. No measured run stopped on a limit.
 The [monitoring caveats](../replay.md#resource-and-custody-boundary)
 apply. No cost, headroom, host admission or service-time inference
 follows from these samples.
+
+### Q5a.2 development runs
+
+The reviewed-head witness probe used the monitored verifier and its
+fixture writer with an intact pass before each change. The first attempt
+to reproduce the non-launch refusal removed products before the writer
+constructed their manifest entries and stopped with a missing key. The
+corrected probe supplied empty file lists for the blocked rows and
+reproduced `acquisition.state` at `release/inputs#0`. The full-profile
+definition check independently counted the same-stage consumers.
+The enclosing sandbox initially rejected the nested sandbox profile.
+All successful verifier launches used the macOS network denial profile.
+
+The first `focused` invocation at `83c88773b67a8c6b8348531b43cc382a5d555496`
+(tree `98f12a68e7d36584fabdfe3dcbf1c7324332955f`) stopped before tests.
+A new private module named `applicability` shadowed the historical pilot
+owner. The measured reader renamed it to `stage_conditions` and restarted
+from fresh roots. The intervening failure earns no test credit.
+
+Native builds, Make, CTest, formatting and lint targets, sanitizers,
+observers, hosted qualification and integration were outside the
+offline authorization. No CI definition changed.
+
+[Development measurements](development.json) include the failed probes and the separate readback audit.
 
 ## Earlier checks and corrections
 

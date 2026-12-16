@@ -5,7 +5,14 @@ reconstructs the work before opening a submission. It checks who owed
 each observation, what was actually retained, and where the evidence
 stops. Production owners, workflows, limits and gates are unchanged.
 
-[Q5a.1](corrections.md) addresses the independent review of
+[Q5a.2](applicability.md) separates completion order from permission to
+launch. After the Dev console watchdog the [failed witness](evidence/watchdog.json)
+still accounts for 730 obligations. All 72 dependent rows report
+non-launch, including 39 Release and eight negative commands. Its
+evidence is complete and its semantic result remains failed. The original
+contradictory archive is now a separate [regression](evidence/controls.jsonl).
+
+[Q5a.1](corrections.md) addressed the independent review of
 [the original draft](https://github.com/RecastIR/forge/commit/bf649a99745becc64e1d773bcfe7d8e3ccbe6ad5).
 It corrects inherited command directories, requires agreement through
 the enclosing command's retirement and restores every simulated jump-table
@@ -39,6 +46,7 @@ to clear a claim.
 | Which work was due? | [Baseline, roles and rules](contract.md) · [Source map](sources.json) · [Coverage by owner](coverage.md) |
 | What changed during self-review? | [Companion calls](supplement.md) · [Lift sites](lift-detail.md) · [Process detail](process-detail.md) · [Delivery checks](delivery.md) · [Dependencies](precedence.md) · [Pilot control](pilot-detail.md) |
 | How did the independent findings change the reader? | [Directory and status rules](corrections.md) · [Correction ledger](corrections.json) · [Reconstruction](corrections.py) |
+| What must happen when native verification fails? | [Stage conditions](applicability.md) · [Frozen dispositions](applicability.json) · [Reader decisions](stage_conditions.py) |
 | How are receipts admitted? | [Wire contract](wire.md) · [Entry point](verify.py) · [Reconciliation](reader.py) · [Owner checks](owners.py) |
 | Where do I check the challenges? | [Focused tests](test_q5a.py) · [Twin campaign](campaign.py) · [All rejection records](evidence/controls.jsonl) |
 | What survives from the earlier generations? | [Provenance](historical.json) · [Historical verification](historical.py) · [Results and gaps](history.md) |

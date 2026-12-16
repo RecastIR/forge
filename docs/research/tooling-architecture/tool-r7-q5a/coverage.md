@@ -3,7 +3,8 @@
 The population comes from [the primary projection](freeze.json),
 [companions](supplement.json), [lift sites](lift-detail.json),
 [process publications](process-detail.json), [dependencies](precedence.json),
-[independent pilot](pilot-detail.json) and [Q5a.1 corrections](corrections.json),
+[independent pilot](pilot-detail.json), [Q5a.1 corrections](corrections.json)
+and [Q5a.2 stage conditions](applicability.json),
 always before the plan. The fixture writer uses those same rules to
 produce a controlled submission. Agreement
 with that writer tests delivery and reconciliation. Independent checks
@@ -48,6 +49,14 @@ check requires each of 83 fixture consumers across the five presets
 to wait for its setup stream to close. Both Wine reference sets must
 be inside their producer. Dev must complete packaging before starting
 the Release differential input stage.
+
+The [input rules](applicability.md) apply separately from these order
+checks. Both full subjects have 788 Release, 550 negative and 788 Debug
+obligations. A failed Dev close blocks 1,035 potential calls. A failed
+Sanitize close blocks 586. Neither excludes the independent Windows
+fixtures. Only the witness models enough of a failed branch to certify
+completeness. Full subjects still have success-only upload and gate
+projections, so an otherwise consistent native failure remains incomplete.
 
 ## Application obligations
 

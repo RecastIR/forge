@@ -15,7 +15,8 @@ The witness is a small control set and has no workload credit.
    attempt, revision, tree and preset. Join the remaining lines on
    `id` within that context. Verify the full decompressed commitment.
 3. Read `handoff.jsonl.gz` the same way. Use `q5a-handoff-v2` for
-   [Q5a.1](corrections.md). It adds `cwd` to each row, null for logical
+   [Q5a.1](corrections.md) and [Q5a.2](applicability.md). Version 2
+   adds `cwd` to each row, null for logical
    work. Earlier v1 exports lack this field and use the earlier graph.
    Verify the directory against the matching expected request. Rows
    follow definition order.
@@ -41,6 +42,25 @@ The witness is a small control set and has no workload credit.
    separate storage even with identical digests. The archive contains
    its own copies of journal data. Review `scope.json` and the
    [coverage limits](coverage.md) before interpreting a lane.
+
+## Failed witness readback
+
+Q5a.2 keeps v2. Join `records/watchdog/handoff.jsonl.gz` to the
+same `records/witness/expected.jsonl.gz` as the successful witness.
+The two exports have identical obligation IDs, planned command digests,
+working directories and order requirements. Use `acquisition == "acquired"`
+for launches and check the actual request in the matching observed ZIP.
+`command` identifies a planned request even when it never ran.
+
+For each of the 72 blocked rows the effective `expected` and
+`acquisition` are `not-started`. Files and streams are empty.
+`condition` retains the original plan branch. The terminal's
+`effects.blocked_by` names the native close. This includes the local
+reference-refusal test whose own branch was never reached. The
+[readback](records.py) checks every row against the journal, all
+47 withheld commands and the 231 remaining files in both exercises
+and the separate replay. The [watchdog verdict](evidence/watchdog.json)
+records the actual failure. Neither witness supplies workload credit.
 
 ## Missing inputs
 

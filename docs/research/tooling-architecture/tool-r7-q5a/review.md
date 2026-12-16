@@ -34,6 +34,46 @@
    to independently retained data. Real receipts require a separately
    reviewed format, custody chain and producer integration.
 
+## Q5a.2 prerequisite correction
+
+The [reviewed Q5a.1 publication](https://github.com/RecastIR/forge/tree/908fc75f3eed8469b4fa70bcfb092639c72fefa7/docs/research/tooling-architecture/tool-r7-q5a/evidence)
+at `908fc75f3eed8469b4fa70bcfb092639c72fefa7` has tree
+`f461e450aa0833376d31ca51bc9ceb9535b8de00`. The earlier measured
+reader at `8c20446d27edadbd42f747de6a2b7ee90a117ee8` has tree
+`9c9dc012ab35ca9373c33ac45d9b0b30f9e779cc`. Replaying that generation
+first reproduced the passing witness and the original watchdog archive.
+The failed summary, failed XML, CTest 8, Make 2 and driver retirement −9
+agreed. Yet the reader still counted five Release passes and two negative
+tests. A second intact twin followed by replacing all 72 dependent
+observations with non-launches and removing 79 files gave
+`acquisition.state` at `release/inputs#0`.
+
+The [amendment](applicability.md) was frozen at
+`c04c38a58c2d9f9795e96d8994918506f420bb7d`, tree
+`7758f518ffccbacd8d12b7199333c4b5098304df`, directly after that
+reviewed head. Its [ledger](applicability.json) retains the old archive
+digest. Reconstruct every previous layer before binding the step
+conditions and stage populations in [the new reader](stage_conditions.py).
+
+**Self-review.** Following all transitive order edges would incorrectly
+block other workflow and pilot work. Matching a preset name alone
+would also confuse native Release and Windows references with Release
+comparison. The reader starts at each differential input and follows
+only same-stage consumers. The controlled producer selects explicit
+lanes separately. Only a checked native close can change the required
+terminals. The producer still owes every original plan and manifest ID.
+An inventory error, green summary or inconsistent XML prevents
+completeness even if all the non-launch rows agree with each other.
+The failed witness gets its own independent [readback](handoff.md#failed-witness-readback).
+
+The two full graphs still model successful job uploads and gate inputs.
+Contradictory Sanitize consumers are rejected at the first affected ID.
+With all Debug consumers withheld the reader reports the unsupported
+workflow branch at the Sanitize close. A claimed Release comparison
+failure cannot excuse missing negatives. General comparison failure
+and canceled or unavailable fixture branches remain outside this
+projection. Independent review and owner acceptance remain open.
+
 ## Independent review and Q5a.1
 
 The independent review of `bf649a9` reproduced the decisive omission.
@@ -43,7 +83,7 @@ command expectations and a third issue in the simulated table.
 and the [additional freeze](corrections.json) at
 `3cfe3c249a11693cb336160240619c7f21fab08e` (tree
 `fed3c84548e3714677bcf70fb630c278272b3256`) precedes the
-[measured reader](replay.md).
+[Q5a.1 measured reader](https://github.com/RecastIR/forge/commit/8c20446d27edadbd42f747de6a2b7ee90a117ee8).
 
 The focused tests use the registered command properties, a separate
 slot-by-slot oracle and explicit outer status pairs. The first attempt
@@ -100,6 +140,9 @@ definition or invalidate historical evidence. Those checks were implementation s
   on return or exception. Reject non-regular files, links, duplicate
   names, extra files and changes noticed at readback. Require private
   quiescent input. No guarantee against an actively changing directory.
+  For blocked paths the absence check uses the same held directories
+  and a final no-follow stat. A leftover product fails at its occurrence
+  before the ordinary extra-file and extra-directory audit.
 * The [journal](journal.py) checks member count, offset, sizes,
   metadata and CRC. It bounds inflation and retains only per-row
   fingerprints between passes. Paths from the archive are never
@@ -149,5 +192,8 @@ Tooling owners need to review the private delivery, generation dispatch,
 failure semantics and retained-file rules. A later maintainer decision
 would be needed to use the partial export for any next stage. H2 and R1
 stay with [#137](https://github.com/RecastIR/forge/pull/137).
+The [#139 budget work](https://github.com/RecastIR/forge/pull/139)
+remains independent. The [original holds](contract.md#falsification-rule)
+remain in force.
 This work grants no Q3b closure, Q3c, operational Q4a, Q4b, Q5b,
 native qualification or merge.
