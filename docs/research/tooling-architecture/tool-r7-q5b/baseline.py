@@ -114,6 +114,7 @@ def reconcile_dispatch(current,rows):
 
 def preserved(source,directory,result):
     names = ["history.json","history.gz"]
+    need(file(source/"events.jsonl").startswith(original("events.jsonl")),"changed original stimuli")
     if result["scope"]=="full":
         names.extend(profile+"-"+kind+".gz" for profile in ("parent","jump") for kind in ("fifo","rows"))
     for name in names:

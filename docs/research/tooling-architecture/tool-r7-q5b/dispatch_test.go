@@ -241,7 +241,14 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		summary = obj{"decision": seq{stop.stage, stop.reason, stop.account, stop.deficit, len(r.launches)},
 			"occurrence": stop.id, "semantic": semantic, "completeness": completeness, "capacity": capacity,
 			"clearance": false, "closed": true}
-		r.sealCosts(data, summary, d.Shared, s.Change)
+		var expected []string
+		if start > 0 {
+			expected = []string{driver, d.Companion}
+		}
+		if e.Waiter {
+			expected = append(expected, w.Driver)
+		}
+		r.sealCosts(data, summary, d.Shared, s.Change, expected)
 	}()
 
 	job := r.interval("job_offset", 0, d.Before["job_offset"])
@@ -318,7 +325,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	}
 	// An already scheduled cancellation at this instant also defeats grant.
 	if e.Action != "stop" || e.Post != 0 {
-		r.transition(r.at, d.Focal, "grant")
+		insist(r.admit(d.Focal, "grant"), "grant closed")
 	}
 	if !gate("construction", "start", e.Post) {
 		return
@@ -328,7 +335,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		return
 	}
 	r.pending = nil
-	r.transition(r.at, d.Focal, "start")
+	insist(r.admit(d.Focal, "start"), "start closed")
 	child := func(id string, duration, limit int64, held bool) bool {
 		begin := r.at
 		expiry := add(begin, limit)

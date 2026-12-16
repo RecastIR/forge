@@ -18,12 +18,15 @@ type waitingLane struct {
 
 // The FIFO owns only the admission decision. A closure cannot dispose of
 // a running child, consume an earlier intent or issue a second grant.
-func (r *record) admitting() bool { return r.stop.stage == "" }
+func (r *record) admit(id, action string) bool {
+	if r.stop.stage != "" {
+		return false
+	}
+	r.transition(r.at, id, action)
+	return true
+}
 
 func (r *record) transition(at int64, id, what string) {
-	if what == "grant" || what == "start" || what == "enqueue" {
-		insist(r.admitting(), "dispatch closed")
-	}
 	if n := len(r.queue); n > 0 {
 		insist(r.queue[n-1].(seq)[0].(int64) <= at, "queue order")
 	}
@@ -31,7 +34,7 @@ func (r *record) transition(at int64, id, what string) {
 }
 
 func (r *record) request(id string) {
-	r.transition(r.at, id, "enqueue")
+	insist(r.admit(id, "enqueue"), "enqueue closed")
 	r.pending = append(r.pending, id)
 }
 
@@ -183,7 +186,7 @@ func (r *record) costs(shared string) obj {
 			cleanupHigh = max(cleanupHigh, hi)
 		}
 	}
-	return obj{"job_busy_ns": busy, "job_end_ns": high, "allocation_end_ns": end, "worker_ns": workers,
+	return obj{"job_observed_ns": busy, "job_end_ns": high, "allocation_end_ns": end, "worker_ns": workers,
 		"retirement_wall_ns": retireWall, "retirement_worker_ns": retired}
 }
 
@@ -192,11 +195,21 @@ func TestClosure(t *testing.T) {
 	r.request("granted")
 	r.request("queued")
 	r.through(1)
-	r.transition(1, "granted", "grant")
+	if !r.admit("granted", "grant") {
+		t.Fatal("premature refusal")
+	}
 	a := alarm{5, decision{"primary", "watchdog", "command", "child", 0}}
 	r.stack = alarm{4, decision{"companion", "watchdog", "suite", "stack", 1}}
-	if !r.through(3, a) || !r.admitting() || r.through(4, a) || r.admitting() || r.through(5, a) || r.through(6, a) || r.cut != 4 || len(r.pending) != 0 || len(r.queue) != 6 || r.stop.id != "stack" {
-		t.Fatal("earliest stop must close once before another start")
+	if !r.through(3, a) {
+		t.Fatal("premature stop")
+	}
+	for _, at := range []int64{4, 5, 6} {
+		if r.through(at, a) || r.admit("queued", "grant") || r.admit("granted", "start") || r.admit("fresh", "enqueue") {
+			t.Fatal("admission during retirement", at)
+		}
+	}
+	if r.cut != 4 || len(r.pending) != 0 || len(r.queue) != 6 || r.stop.id != "stack" {
+		t.Fatal("earliest stop must close once")
 	}
 	for _, item := range r.queue[4:] {
 		if item.(seq)[0] != int64(4) || item.(seq)[2] != "cancel" {
@@ -207,7 +220,28 @@ func TestClosure(t *testing.T) {
 
 // The additional challenges change one claimed observation or rule. Derive
 // the ledger, costs, aggregate disposition and seal from the changed copy.
-func (r *record) sealCosts(data, summary obj, shared, change string) {
+func (r *record) sealCosts(data, summary obj, shared, change string, expected []string) {
+	// Verify the honest owner set before injecting any omission or substitution.
+	insist(len(expected) == len(r.owners), "missing retirement")
+	for i, id := range expected {
+		v := r.owners[i].(seq)
+		insist(v[0] == id, "retirement owner")
+		if v[4] == "open" {
+			insist(v[2] == nil && v[3] == nil && v[5] != "", "open reason")
+			continue
+		}
+		matched := 0
+		label := []string{"driver_cleanup", "companion_cleanup", "image_cleanup"}[i]
+		for _, raw := range r.events {
+			event := raw.(seq)
+			if event[0] == label {
+				insist(event[1] == v[2] && event[2] == v[3], "interval differs")
+				matched++
+			}
+		}
+		insist(matched == 1, "cleanup charge")
+	}
+
 	switch change {
 	case "omit-driver", "duplicate-driver-cost", "substitute-driver":
 		for i, x := range r.events {

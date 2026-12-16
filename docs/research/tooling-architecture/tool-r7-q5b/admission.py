@@ -93,7 +93,7 @@ def charges(timeline):
         need(count==0,"open charge")
         return checked(total)
 
-    return dict(job_busy_ns=union(active),job_end_ns=job_end,allocation_end_ns=extent,
+    return dict(job_observed_ns=union(active),job_end_ns=job_end,allocation_end_ns=extent,
                 worker_ns=checked(work),retirement_wall_ns=union(retiring),
                 retirement_worker_ns=checked(retirement))
 
@@ -281,6 +281,7 @@ def reconstruct(rows, book, event, *, altered=None):
         log(BUILD,"start")
         if event.get("waiter"):
             waiter = eligible(rows,event["wait"],epochs)
+            need(waiter[2]>=next(end for label,_,end in timeline if label==D["shared"]),"image fixture")
             need(at<waiter[3]<at+min(build_window,event["primary_ns"]),"waiter arrival")
             request(waiter[0],waiter[3])
         child(BUILD,event["primary_ns"],build_window,True)
@@ -305,7 +306,10 @@ def reconstruct(rows, book, event, *, altered=None):
         if due is not None:
             stop("publication","watchdog","suite",PUBLICATION,published-suite_end,when=due)
         finish = checked(at+event.get("driver_ns",OBS["driver_cleanup"]))
-        stack_due(finish)
+        retirement_end = checked(at+rows[DRIVER].cleanup)
+        stack_due(finish,retirement_end)
+        if finish>=retirement_end:
+            stop("retirement","late","job",DRIVER,finish-retirement_end,when=retirement_end)
         if event.get("driver_unconfirmed"):
             stop("retirement","unconfirmed","job",DRIVER,when=finish)
         stack_due(other)
@@ -369,6 +373,10 @@ def reconstruct(rows, book, event, *, altered=None):
     receipt = dict(occurrence=occurrence, decision=[stage,reason,account,deficit,len(launches)],
                    semantic="passed" if done else "failed", completeness="complete" if done else "incomplete",
                    capacity=reason if done else "blocked", clearance=False, closed=True)
+    required = {DRIVER, OTHER} if launcher else set()
+    if waiter:
+        required.add(event["wait"]["driver"])
+    need(len(owners)==len(required) and {r[0] for r in owners}==required,"owner coverage")
     return settle(ledger,receipt)
 
 
@@ -497,6 +505,8 @@ def check_new(rows,book,record,derived,challenge,spec,twins,controls):
     data,summary = derived
     if not challenge:
         need(not mismatch(record,derived),"amendment disagreement "+name)
+        need(all(op not in ("grant","start") or when<data["stop"][0]
+                 for when,_,op in data["queue"]),"admission after cutoff "+name)
         if answer is None:
             twins[name.removesuffix("/intact")] = record
             return
