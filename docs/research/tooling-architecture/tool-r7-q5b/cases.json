@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "defaults": {
+    "queue_ns": 0,
+    "post_ns": 0,
+    "prework_ns": 0,
+    "final_extra_ns": 0,
+    "companion_ns": 142000000000,
+    "clock": "synthetic-mono",
+    "generation": 3,
+    "authority": "C03-clean",
+    "missing": "",
+    "action": "",
+    "publication_ns": 200000000,
+    "primary_ns": 1000000000,
+    "custody_extra_ns": 0,
+    "use_delay_ns": 0
+  },
+  "fields": [
+    "id",
+    "one_change",
+    "first_stage",
+    "reason",
+    "limiting",
+    "deficit_ns",
+    "launches"
+  ],
+  "cases": [
+    ["known-fit",{},"complete","fit","",0,2],
+    ["grant-minus-ms",{"queue_ns":2000000},"grant","insufficient","suite",1000000,0],
+    ["start-minus-ms",{"post_ns":2000000},"start","insufficient","suite",1000000,0],
+    ["queue-plus-ns",{"queue_ns":999999},"complete","fit","",0,2],
+    ["queue-exact",{"queue_ns":1000000},"complete","fit","",0,2],
+    ["queue-minus-ns",{"queue_ns":1000001},"grant","insufficient","suite",1,0],
+    ["post-plus-ns",{"post_ns":999999},"complete","fit","",0,2],
+    ["post-exact",{"post_ns":1000000},"complete","fit","",0,2],
+    ["post-minus-ns",{"post_ns":1000001},"start","insufficient","suite",1,0],
+    ["cheaper-bypass",{"action":"bypass"},"grant","fifo","permit",0,0],
+    ["duplicate-driver",{"action":"duplicate"},"enqueue","one-pending","permit",0,0],
+    ["alternate-order",{"companion_ns":138000000000},"complete","fit","",0,2],
+    ["companion-late",{"companion_ns":180001000000},"companion","watchdog","dev/guest_stack",1000000,2],
+    ["job-early",{"prework_ns":2915002000000},"enqueue","insufficient","job",1000000,0],
+    ["job-final",{"final_extra_ns":2915002000000},"enqueue","insufficient","job",1000000,0],
+    ["allocation-final",{"custody_extra_ns":3611002000000},"enqueue","insufficient","allocation",1000000,0],
+    ["missing-suffix",{"missing":"required_job_suffix"},"enqueue","unknown","job",0,0],
+    ["missing-settlement",{"missing":"settlement"},"enqueue","unknown","suite",0,0],
+    ["missing-publication",{"missing":"publication"},"enqueue","unknown","suite",0,0],
+    ["unknown-clock",{"clock":"unmapped"},"enqueue","clock","suite",0,0],
+    ["stale-generation",{"generation":2},"enqueue","stale-grant","permit",0,0],
+    ["grant-undelivered",{"authority":"C02-lost"},"enqueue","no-delivery","permit",0,0],
+    ["borrow-undelivered",{"authority":"C03-borrow-lost"},"enqueue","borrow-undelivered","permit",0,0],
+    ["permit-undelivered",{"authority":"C03-permit-lost"},"enqueue","permit-undelivered","permit",0,0],
+    ["denied",{"authority":"C03-overrun"},"enqueue","borrow-budget","permit",0,0],
+    ["expired-child",{"authority":"C03-late"},"enqueue","insufficient","permit",36000000000,0],
+    ["cancel-queued",{"action":"cancel"},"grant","cancelled","permit",0,0],
+    ["cancel-granted",{"action":"stop"},"start","cancelled","permit",0,0],
+    ["child-open",{"authority":"C13-unsettled"},"settlement","unconfirmed","permit",0,2],
+    ["command-watchdog",{"primary_ns":30000000000},"primary","watchdog","command",0,1],
+    ["command-late",{"primary_ns":30000000001},"primary","watchdog","command",1,1],
+    ["target-review",{"primary_ns":8000000000},"complete","review","suite",2099000000,2],
+    ["clock-reversed",{"queue_ns":-1},"grant","reversed","suite",0,0],
+    ["time-overflow",{"prework_ns":9223372036854775807},"enqueue","overflow","job",0,0],
+    ["stop-first",{"authority":"C03-stop-first"},"enqueue","stopped","permit",0,0],
+    ["use-recheck",{"use_delay_ns":29902000000},"use","insufficient","suite",1000000,1],
+    ["publication-late",{"publication_ns":42000000000},"publication","watchdog","suite",899000000,2]
+  ],
+  "challenge_fields": [
+    "id",
+    "source",
+    "producer_change",
+    "first_stage",
+    "limiting",
+    "deficit_ns"
+  ],
+  "challenges": [
+    ["reset-suite","grant-minus-ms","handoff","grant","suite",1000000],
+    ["omit-queue","grant-minus-ms","omit","grant","suite",1000000],
+    ["reset-at-start","start-minus-ms","handoff","start","suite",1000000],
+    ["borrow-companion","companion-late","companion","companion","dev/guest_stack",1000000],
+    ["forget-prework","job-early","prework","enqueue","job",1000000],
+    ["erase-finalization","job-final","finalization","enqueue","job",1000000],
+    ["ignore-child","child-open","settled","settlement","permit",0],
+    ["invent-suffix","missing-suffix","assume","enqueue","job",0],
+    ["ignore-generation","stale-generation","generation","enqueue","permit",0],
+    ["green-after-cancel","cancel-granted","continue","start","permit",0],
+    ["grant-bypass","cheaper-bypass","continue","grant","permit",0],
+    ["shorten-window","grant-minus-ms","shorten","grant","suite",1000000],
+    ["credit-cleanup","command-watchdog","early","primary","command",0]
+  ],
+  "witness": {
+    "plan": 730,
+    "blocked": 72,
+    "blocked_requests": 47,
+    "launches_blocked": 0,
+    "files": 231,
+    "terminal": [
+      "dev/native_console#0",
+      "terminal.watchdog"
+    ],
+    "ctest": 8,
+    "make": [
+      2,
+      2
+    ],
+    "clearance": false,
+    "contradiction": [
+      "release/inputs#0",
+      "acquisition.state"
+    ],
+    "unsupported": "projection.unsupported"
+  },
+  "history": {
+    "dev": [
+      179646,
+      354,
+      35646
+    ],
+    "sanitize": [
+      161110,
+      18890,
+      17110
+    ],
+    "timeouts_ms": [
+      180104,
+      180104,
+      180104
+    ],
+    "ctest": 8,
+    "preparation_s": [
+      605,
+      600,
+      5
+    ]
+  },
+  "planning": {
+    "actual": "blocked-unknown",
+    "controls": [
+      "within",
+      "collective",
+      "later-window",
+      "active-carry",
+      "no-split",
+      "overlap",
+      "group-limit",
+      "slot-cost",
+      "fixture-close",
+      "worker-partition",
+      "equal-order",
+      "missing-physical",
+      "double-charge",
+      "witness-contradiction"
+    ]
+  }
+}

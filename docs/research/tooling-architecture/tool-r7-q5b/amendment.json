@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "reviewed": "67992e1bc7dfe146bea7d250a66bdbc04f9c04f3",
+  "tree": "33cac901d1e77a034c846de741384252e6387c3f",
+  "measured": "6871501520dfcee4221c87e48367cde3d2e226ad",
+  "manifest": "649d84b86398ae4a3119549cf27a1dc1154628ddfa4f660523cd3130853835cc",
+  "dispatch": "835ff22aa05be394c31a608c7f1e821eca11c96d1f0409c4f67592726063d99f",
+  "expanded": "20129140616edffd868097e19ef5bc307f19913d87f7db5a59825eac1668d737",
+  "settlement_policy": "9932f8aa3f3582e65a5a619ebac6f14463b980a1c01fc9062a6c7e2be127b12c",
+  "baseline": {
+    "stops": {
+      "command-watchdog": [266999000000,267099000000,100000000],
+      "command-late": [266999000000,267099000001,100000001],
+      "companion-late": [280000000000,280101000000,101000000],
+      "publication-late": [280000000000,280999000000,999000000]
+    },
+    "omissions": {
+      "confirmed": [
+        "grant-minus-ms","start-minus-ms","queue-minus-ns","post-minus-ns","cheaper-bypass",
+        "duplicate-driver","job-early","job-final","allocation-final","missing-suffix",
+        "missing-settlement","missing-publication","unknown-clock","stale-generation",
+        "cancel-queued","cancel-granted","command-watchdog","command-late","clock-reversed",
+        "stop-first","use-recheck"
+      ],
+      "held": [
+        "grant-undelivered","borrow-undelivered","permit-undelivered","denied","expired-child","child-open"
+      ]
+    }
+  },
+  "waiter": {
+    "driver": "dev/guest_image#0", "request": "dev/guest_image#1473", "use": "dev/guest_image#1474",
+    "tail": "dev/guest_image#1475", "start_ns": 200000000000, "enqueue_ns": 266000000000
+  },
+  "cases": [
+    ["waiting","command-watchdog",{"waiter":true},266999000000,"dev/native_console#1580","confirmed"],
+    ["stack-first","publication-late",{"companion_ahead_ns":1000000,"companion_ns":180001000000},279999000000,"dev/guest_stack#0","late"],
+    ["tie-grant","queue-exact",{"prework_ns":43000000000,"companion_ahead_ns":43000000000,"companion_ns":180001000000},280000000000,"dev/guest_stack#0","confirmed"],
+    ["tie-start","post-exact",{"prework_ns":43000000000,"companion_ahead_ns":43000000000,"companion_ns":180001000000},280000000000,"dev/guest_stack#0","confirmed"],
+    ["inside","publication-late",{"driver_ns":100999999},280000000000,"dev/native_console#1584","confirmed"],
+    ["boundary","publication-late",{"driver_ns":101000000},280000000000,"dev/native_console#1584","late"],
+    ["beyond","publication-late",{"driver_ns":101000001},280000000000,"dev/native_console#1584","late"],
+    ["unobserved","grant-minus-ms",{"driver_open":true},237001000000,"dev/native_console#1580","open"],
+    ["unconfirmed","known-fit",{"driver_unconfirmed":true},239199000000,"dev/native_console#0","unconfirmed"]
+  ],
+  "challenges": [
+    ["delay-stop","waiting","stop-time","dev/native_console#1580"],
+    ["gap-start","waiting","start-after-stop","dev/guest_image#1473"],
+    ["expiry-start","waiting","start-at-stop","dev/guest_image#1473"],
+    ["replace-stop","stack-first","first-cause","dev/guest_stack#0"],
+    ["omit-driver","grant-minus-ms","missing-cleanup","dev/native_console#0"],
+    ["duplicate-driver-cost","grant-minus-ms","duplicate-cleanup","dev/native_console#0"],
+    ["substitute-driver","grant-minus-ms","foreign-cleanup","dev/native_console#0"],
+    ["premature","unobserved","open-settlement","dev/native_console#0"],
+    ["credit-unconfirmed","unconfirmed","unconfirmed-settlement","dev/native_console#0"],
+    ["reset-cleanup","boundary","cleanup-cutoff","dev/native_console#0"],
+    ["early-confirm","waiting","settlement-time","dev/native_console#0"]
+  ]
+}

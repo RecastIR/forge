@@ -1,0 +1,195 @@
+{
+  "q4a_verdicts": "b12110f459e855956d0010687e329f637bbc5e28dc67bb36a129ca7fd7342c08",
+  "roles": {
+    "accepted": {
+      "commit": "828095c8554852159a90d307a2edf708375686f3",
+      "files": {
+        "docs/research/application-workloads/a2-rec2c/cost.md": "5e0c9abde6cf6b0251559e51c573b399a57005c6381ba17ce3bf442ed4a70863"
+      },
+      "parents": [
+        "8da7ecec4be7d65317f6ddd6ac00d7afc1a59e20"
+      ],
+      "tree": "097899a40662114a755ef1e11c981cd70abf687f"
+    },
+    "base": {
+      "commit": "482f269d84f4a676a0ca1b2a531c671f6e13fdec",
+      "parents": [
+        "ffecb4dd758630e1e1a0243cd1e334fdfaa97868",
+        "368cba234ce727ac29e04800ac2d730fddd2d490"
+      ],
+      "tree": "0164e528dd20a82d5212a804039b65fee9badde2"
+    },
+    "candidate": {
+      "commit": "9fb031674779890494dae945bd7795f350d3ace8",
+      "files": {
+        "AGENTS.md": "34c36cad6e9108b866296ec56e486755f29fd91b12dd77fac2face87bf654067",
+        "docs/design-guide.md": "11973e899747a9a2cb60200ebeb98f79ee4083cae1acf57228e22efe0d47a96b",
+        "docs/research/ci-local/README.md": "9a0ab500d1d4ad96e55567c1e24dc8a95afe7def933f5ab6c42afc13a58b8201",
+        "docs/research/tooling-architecture/roadmap.md": "d857824758201242dae46da8a0a602ec318f87cba9ec83a05f0e607ea3c06bfa",
+        "docs/research/tooling-architecture/tool-r7-q3/budgets.md": "c4eef6b45eb07ee22e5f28f9e985c12359a50ab304cbb08badddb54805a1b966",
+        "docs/research/tooling-architecture/tool-r7-q3/decisions.md": "f68d2b4d39b42c3512e541ee7d8ec19c65e216cd933c2bcd712acc60e358ec4c",
+        "docs/research/tooling-architecture/tool-r7-q3/evidence.md": "ae6a37df2d3c16e7b277de93e0386938fc39c0aada03180ebfdc0558c73e5a8d",
+        "docs/research/tooling-architecture/tool-r7-q3/integration.md": "1de4d704bfb3643b8958e87c1bcfb7c97cdcaa90f59c9c8b245fef91ea222231",
+        "docs/research/tooling-architecture/tool-r7-q3/q4a.md": "c00b03f866792a469a20111d39db471f6bb521e644e5d966dc8a8fba68661125",
+        "docs/research/tooling-architecture/tool-r7-q3/scheduling.md": "7fd793b9e68d22fed03f41114468dbf4edec479e207ec15e1460d0de9681a5b6",
+        "docs/research/tooling-architecture/tool-r7-q4a/SHA256SUMS": "a8ba978d124f08487a107fa64c65e87aaa78ecaf6c675b3a280c0d06d73406e5",
+        "docs/research/tooling-architecture/tool-r7-q4a/adverse.py": "ecefb520088c37ed74472d716cae2db367843a96951fb24fcb59541430c800a0",
+        "docs/research/tooling-architecture/tool-r7-q4a/evidence/adverse.json": "0c2d7f98b2b9e40e8c13a0b0dff5cd205d9dc3e33537dca8ad7d2e868e6333a9",
+        "docs/research/tooling-architecture/tool-r7-q4a/evidence/manifest.json": "b7f65ed0b91f3128b56886636653bbf4ade0ecf273007d2912bb36803eb717de",
+        "docs/research/tooling-architecture/tool-r7-q4a/evidence/traces.gz": "41ee3ab0e2cea985f97e5ad49bfa68698cafca92858f51f1bf6d5855f6d745f9",
+        "docs/research/tooling-architecture/tool-r7-q4a/evidence/verdicts.jsonl.gz": "350ab4517c7cea6e0ccf648c0db9e51c823bdd4f61af96ff68ee5a75cd359c27",
+        "docs/research/tooling-architecture/tool-r7-q4a/evidence/writer.gz": "34c4a8e534a861ef8382f4ebd2006fac378acdc3633a74f231ba920fce83ac79",
+        "docs/research/tooling-architecture/tool-r7-q4a/expected.gz": "53b95b854498e42de9869df1f1b1d80048293dbac6f3759ea34d5c34a0ff3e27",
+        "docs/research/tooling-architecture/tool-r7-q4a/inputs.gz": "6e465110721ee737b0df5eea254ba174704ecb06ee23b361a083a2e11a577dea",
+        "docs/research/tooling-architecture/tool-r7-q4a/model.py": "ef400cda181a12a57a13d4be1983e5ec11218df2a48d25fa1940ec4641707479",
+        "docs/research/tooling-architecture/tool-r7-q4a/plan.py": "6e61a5288c06ccbb5fb0b48c9404e7b0fd98f613987634198e7b8ab1454b8ccc",
+        "docs/research/tooling-architecture/tool-r7-q4a/reader.py": "75bddc70cc129c9fb298ea8028455045b0fe541d1e436a53f49d7891aa54a57f",
+        "docs/research/tooling-architecture/tool-r7-q4a/validate.py": "b60638cfca474dd43e5081d321f6393ac3f8cb6228a57407216536daec25f1dd",
+        "docs/research/tooling-architecture/tool-r7/transition.md": "bbd2521fd31ab5096d12da74fabfe6f461d5a2f4607a4fffed061cc39eabf042"
+      },
+      "parents": [
+        "482f269d84f4a676a0ca1b2a531c671f6e13fdec",
+        "ff32140b8fa33c35d3f839b8f928518f4eca45c6"
+      ],
+      "tree": "6f5947d5e54182798347c6d4db8250cacdf8ce27"
+    },
+    "darwin": {
+      "commit": "39388b1875256cec0b189fb386a855e2a3ea24eb",
+      "files": {
+        "docs/research/tooling-architecture/tool-r7-q3b-v0b/README.md": "dda4cfe4189ee7149dddf7057e42cd419e0e13f459429a83b55518f3bc31d76a"
+      },
+      "parents": [
+        "93ef82e7daf17ba33b7b670b8e3f628211686540"
+      ],
+      "tree": "a84b678697b3a6e697a24b8e18159497eec1ca4a"
+    },
+    "history": {
+      "commit": "398bf64ac5d9f8dd2902647c8c1329d9bebeaa15",
+      "files": {
+        "docs/research/application-workloads/a2-rec2b1c/SHA256SUMS": "b124d0baef3918884120c1c5aec4ba0d33282bcd3600b9aa5aad8fd7a548bc16",
+        "docs/research/application-workloads/a2-rec2b1c/attribution.md": "d88b90dbdc78bf96129bc0f6ab05cb50431abec7253139dc8c58dadc5a005360",
+        "docs/research/application-workloads/a2-rec2b1c/evidence/dev.ctest.log.gz": "b78e365979171749627363b64fb2cf810f37ef4fb1d243ec0baa32553b089b4a",
+        "docs/research/application-workloads/a2-rec2b1c/evidence/dev.xml.gz": "f87f8bd08f7a4973940d533a9d72b82c4a8603ff351116aa3144694e960b1651",
+        "docs/research/application-workloads/a2-rec2b1c/evidence/end.json": "9ebd26dbba5ba54010039aa897bbbd962287887974f5a5025fb70be62c69eeb7",
+        "docs/research/application-workloads/a2-rec2b1c/evidence/start.json": "4c7c79135dfc189c2cefbcaae941da4b611d22d1d0872fe98f6bdf800a141ce3",
+        "docs/research/application-workloads/a2-rec2b1c/inventory.json.gz": "cd88d100cc42e1ff2405df56879ab854b81c6b76c00e7a3c3e60f2321350aa5d",
+        "docs/research/application-workloads/a2-rec2b1c/plan.json": "af74a2019cbf1fe8b13d8da37d23394942974c60a0449bcf4782f1f92fe96a50"
+      },
+      "parents": [
+        "692949060ef95684ef43ea135b6b54df1bd62ab6"
+      ],
+      "tree": "be16b62e648c4bc9f4f44d5f39d9097a9c76abda"
+    },
+    "jump": {
+      "commit": "8da7ecec4be7d65317f6ddd6ac00d7afc1a59e20",
+      "files": {
+        ".github/workflows/ci.yml": "2016ef76ba7e7ecef4904debd8695eb4f9212a295d2f5e97a963812dfa2ec43a",
+        "tests/CMakeLists.txt": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+        "tests/fixtures/jump.s": "28836b29666148ee2aec59043c6c8743c3a4ffaa1289d9f2e2f3311d887374e4",
+        "tests/integration/test_jump.py": "c61c79b5857efea42ee086cf2664c5705d755cf68f9991ba12b46baa33eedee5",
+        "tests/unit/recovery.cpp": "26c7723fefca48869517c534e0343443a1bf0d6ed018c0de7e01eb2df6267f8c"
+      },
+      "parents": [
+        "a817bc39d2e330c7cfe92597a4bc3ecafc861b8d"
+      ],
+      "tree": "20211eb605406242093a4d1a24f4611df2decd7a"
+    },
+    "parent": {
+      "commit": "7f29434e5780cad7e36ef69deb12dcde00f3ceba",
+      "files": {
+        ".github/actions/differential-test/action.yml": "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84",
+        ".github/actions/native-test/action.yml": "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+        ".github/actions/presets-quality/action.yml": "ecf99a5a6b42245de048c0e2f2933ebf6cdee2dfb7ebc391eeb30aa2ebedbee1",
+        ".github/workflows/ci.yml": "2016ef76ba7e7ecef4904debd8695eb4f9212a295d2f5e97a963812dfa2ec43a",
+        "docs/research/application-workloads/a2-rec2b1/follow-up/console.jsonl.gz": "11207ff529f91c49e6e908fd27503719dcae1aa9486b2c0cbb3d1248b63f5580",
+        "docs/research/application-workloads/a2-rec2b1/follow-up/corrected.jsonl.gz": "1a6b4fbfe91cf0332e7d1894d0d6da92874d057213db11282aff2dc5969a70f2",
+        "tests/CMakeLists.txt": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+        "tests/integration/test_executable.py": "7f39a0ffbf6d290d495e8354e31ca3f55ed1cf2e26ce301b67d1cf0486d9e6f3",
+        "tools/test-forge.sh": "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba"
+      },
+      "parents": [
+        "729656860676ddc6c75814702d81cbc95a3cef77"
+      ],
+      "tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37"
+    },
+    "policy": {
+      "commit": "d631527753f1c3b1f5802366b5d93568787e38d0",
+      "parents": [
+        "88767f4f1b98e3ef2923a67fb9671c24db515886"
+      ],
+      "tree": "76685ac71be9aa2c729137a53cb10454370c0803"
+    },
+    "preparation": {
+      "commit": "9dc48a0f94ab58269c339a4b346ae0425e78fedc",
+      "files": {
+        "docs/research/tooling-architecture/tool-r7-q3b-v0/allocation.json": "06fd5fb3111aa40d600c7b457633930bbcbf8492c3e6c62d47e6167024efb7b4",
+        "docs/research/tooling-architecture/tool-r7-q3b-v0/allocation.md": "c059e3dae0526277d0c3bd46c1b83185577d58ad52d1c6d1b064e788a40a2fa9",
+        "docs/research/tooling-architecture/tool-r7-q3b-v0/cases.tsv": "c09de2e153f94b7af7db69ee7a16693c20cb79b270de766046b013667335b5c9",
+        "docs/research/tooling-architecture/tool-r7-q3b-v0/driver.py": "8e72726c023c6399db9ae6edece97d8c63f32287c1359d1e51216dd6883dc38c",
+        "docs/research/tooling-architecture/tool-r7-q3b-v0/expect.tsv": "73605294818cd4c9254b62877ccb97c17472e76ac8622a38d4fd09374da3af90",
+        "docs/research/tooling-architecture/tool-r7-q3b-v0/preparation.json": "d2b7632843de043ab031a0ff5e823d45ce78ff43254a317a397171c1903290d6",
+        "tools/compilation-units/provenance.go": "6fbb9f9a27cd3d4bb7e4f59ed40668773776140fe2c08821c3c638333357ba08"
+      },
+      "parents": [
+        "92cd1076d4f29f696e762a831fca5e13fc7396f0"
+      ],
+      "tree": "56c76c6da2854e44af6f3903629a9837a60e8fd3"
+    },
+    "q4a": {
+      "commit": "368cba234ce727ac29e04800ac2d730fddd2d490",
+      "parents": [
+        "e6b27a1b8b3f64a70fbbafd064771a1e8ea62ac9"
+      ],
+      "tree": "0164e528dd20a82d5212a804039b65fee9badde2"
+    },
+    "q5a": {
+      "commit": "c3960bd1f9c29f973c7cf1eaadbd1dbe57ec7e4e",
+      "files": {
+        "docs/research/tooling-architecture/tool-r7-q5a/applicability.json": "32a7ee115abce900386ddaff53041b38812996b44d99cb118f3872afb57c7de6",
+        "docs/research/tooling-architecture/tool-r7-q5a/contract.md": "ea77d71935357ee4646754943b432117f9feab5f54924fec825ee808fa39e3a6",
+        "docs/research/tooling-architecture/tool-r7-q5a/corrections.json": "d5fea858421bde320b6690196a41f5dfac301732ad798eaded29368a29a3cdb6",
+        "docs/research/tooling-architecture/tool-r7-q5a/coverage.md": "1aeead91421bfda2765ae4fcd9d831ecc64880774885ba7e2bd65e982d6a346c",
+        "docs/research/tooling-architecture/tool-r7-q5a/delivery.json": "723e9158c52e8f05071f5140d8488ab6a11316d1458bfd8f48adeeb3b2099fc8",
+        "docs/research/tooling-architecture/tool-r7-q5a/evidence/SHA256SUMS": "489f1d7fbc2662d1d2b68f52468e838fabb64d6d312f13b6e12a4d6a59ee8923",
+        "docs/research/tooling-architecture/tool-r7-q5a/evidence/controls.jsonl": "e4fcebed756442fde8af53a1f6ec3fc3eb62a527a5bdffa22c51fee43cc81f7e",
+        "docs/research/tooling-architecture/tool-r7-q5a/evidence/index.json": "7abc1c666ce1efb43dbcf6e12a9e0e0bad3a16752b08c43ce09be50e97870db4",
+        "docs/research/tooling-architecture/tool-r7-q5a/evidence/replay-index.json": "c408ef3a7eddc77ffe6ddcb5f166f230e80a3a5424ee1313b473e9917222157d",
+        "docs/research/tooling-architecture/tool-r7-q5a/evidence/verdict.json": "dcbac62a3bb2e8dd3914c97b713aed0ec65aac57392fe3eba66ebf35d04c5011",
+        "docs/research/tooling-architecture/tool-r7-q5a/evidence/watchdog.json": "382932398542662be920bff7e41aba980136e2f6089d7007625a53f9dd221c5c",
+        "docs/research/tooling-architecture/tool-r7-q5a/handoff.md": "1834592f44c4caadfa74a3b7f9df6bb613df1aec13e27338b6604c6a1a9a822e",
+        "docs/research/tooling-architecture/tool-r7-q5a/replay.md": "33f5773f138ab62bb6913f57ae8d06218e79563b488b8b0839215499d056697f",
+        "docs/research/tooling-architecture/tool-r7-q5a/sources.json": "d5e97c266989786ea7e6bea77433cf4512596944894c1e6574c59c63618ec25e",
+        "docs/research/tooling-architecture/tool-r7-q5a/wire.md": "8385d91524e3262662ac8d6ac30fc89c0da91a4ae19eec3158184db93c2ae0b0"
+      },
+      "parents": [
+        "e23cc99476d0cf66fff741715a9bd9cdf7abd6b0"
+      ],
+      "tree": "460220a612a37e35982df7c52faab25d23d1d911"
+    },
+    "reader": {
+      "commit": "e23cc99476d0cf66fff741715a9bd9cdf7abd6b0",
+      "parents": [
+        "83c88773b67a8c6b8348531b43cc382a5d555496"
+      ],
+      "tree": "741139809063e3d12d032f626f2c8a10b6d42ed0"
+    }
+  },
+  "streams": {
+    "jump": {
+      "expected": "a34a64a37dbae114399cde1b7929e3063d87f6123af2a331f4a2020b146d6e50",
+      "handoff": "807601f7053386c53b6e4a8b52021b2d4cff139eb66f5e852b597b3b6f78a0c1"
+    },
+    "parent": {
+      "expected": "08b5f9be44be8f8da1344659d13fa6104e39a83df5f89c4191d77d3f9126ccef",
+      "handoff": "85a45f798060c55c19b99490d0a2bc085431da523c413fb50f2d95c03337e5c9"
+    },
+    "watchdog": {
+      "handoff": "e7f943801e8bd1ed346e07083b414629df7b3b6bf40b2cf8b3eece464e68d678"
+    },
+    "witness": {
+      "expected": "d3b2ecd371ffeef38e528256dff6b739861cdfe1a292c6530ce3c302479cb11e",
+      "handoff": "caf90a55b110188ea1a110004f0cb8d81e5f1f8a6d42e0fe25032c3e915e9173"
+    }
+  },
+  "version": 1
+}

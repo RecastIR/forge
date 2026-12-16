@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reviewed": "681bd809ee6048da326e1324682d939d230c3aeb",
+  "tree": "ba79d63c8e3e0421e5c7ef322984d657bad8f972",
+  "measured": "80438d6af73bd9500a24e55a97dd9ab49f727655",
+  "manifest": "7d4816668bc4406414eeae86d9600e95706e3835d586477523d9a8c73187aff5",
+  "dispatch": "606dc3a1b58ae3adcc0f020e659aad67ebbd72ad5f464fa2a96120b7664ded5c",
+  "expanded": "b2539ae5d4af0bb0e36e15019f00ec5dff381a0652c89ba197b7f33c5fdcda44",
+  "verdict": "942c23810b01aaaa0bb445b8f3171ac555f8ffca3d429a21cd12767467ae8db0",
+  "ledger": "273a073f42571a73969857e89d55184442b98bb21654b3dc1aab257b72357bd0",
+  "binding": "effective-event",
+  "controls": [
+    ["child-open", "absent", "queue-ownership dev/native_console#1580"],
+    ["child-open", "duplicate", "queue-ownership inventory child-open"],
+    ["child-open", "omitted", "queue-ownership dev/guest_image#260"],
+    ["child-open", "unsupported", "queue-ownership dev/guest_image#260"],
+    ["child-open", "transferred", "queue-ownership dev/guest_image#260"],
+    ["denied", "absent", "queue-ownership inventory denied"],
+    ["denied", "invented", "queue-ownership inventory denied"]
+  ]
+}

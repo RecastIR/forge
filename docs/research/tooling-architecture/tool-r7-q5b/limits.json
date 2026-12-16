@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "unit": "ns",
+  "workers": {
+    "dev": 3,
+    "sanitize": 2,
+    "release": 1,
+    "xcode-debug": 1,
+    "xcode-release": 1
+  },
+  "build_workers": 3,
+  "differential_workers": 4,
+  "job_seconds": {
+    "macos-dev": 3300,
+    "macos-sanitize": 3900,
+    "macos-presets": 2400,
+    "quality-linux": 2100,
+    "legacy-windows-capture": 600
+  },
+  "matched_fallback_s": 900,
+  "command_cleanup_ns": 1000000000,
+  "watchdog_target_seconds": {
+    "dev_console": [
+      180,
+      144
+    ],
+    "dev_executable": [
+      180,
+      144
+    ],
+    "sanitize_executable": [
+      180,
+      144
+    ],
+    "sanitize_console": [
+      300,
+      240
+    ],
+    "release_executable": [
+      180,
+      144
+    ],
+    "ordinary": [
+      95,
+      75
+    ],
+    "managed": [
+      65,
+      50
+    ],
+    "combined": [
+      160,
+      125
+    ],
+    "release_process": [
+      95,
+      45
+    ]
+  },
+  "partitions_s": {
+    "lift_general": 75,
+    "lift_cyclic_state": 55,
+    "lift_writable_code": 50,
+    "guest_stack": 180,
+    "guest_image": 180,
+    "guest_jump": 180,
+    "guest_indirect": 180
+  },
+  "lift_ceiling_s": 180,
+  "differential_s": {
+    "command": 180,
+    "native_build": 360,
+    "execution": 10,
+    "cleanup": 1
+  },
+  "darwin_phase_s": {
+    "preparation": 600,
+    "shared": 480,
+    "BUILD": 480,
+    "CTest": 600,
+    "replay": 240,
+    "custody": 300
+  },
+  "projection": {
+    "parent": [
+      38732,
+      17724,
+      15603,
+      21006139,
+      14493801
+    ],
+    "jump": [
+      38692,
+      17890,
+      15698,
+      21041959,
+      14569792
+    ],
+    "witness": [
+      730,
+      456,
+      310,
+      281361,
+      224466
+    ],
+    "watchdog": [
+      730,
+      409,
+      231,
+      185907,
+      203935
+    ]
+  },
+  "jump_calls": {
+    "byte-refusal": 51,
+    "byte-lift": 2,
+    "byte-query": 2,
+    "byte-opt": 4,
+    "byte-object": 8,
+    "byte-link": 8,
+    "byte-return": 8,
+    "byte-trap": 4
+  },
+  "protected_counts": {
+    "native_console": 305,
+    "native_executable": 234,
+    "guest_stack": 204,
+    "guest_image": 256
+  },
+  "synthetic": {
+    "allocation_s": 4000,
+    "planning": {
+      "service_ns": [
+        8000000,
+        130000000
+      ],
+      "drain_ns": 2000000,
+      "logical_ns": 1000000,
+      "build_ns": 30000000000,
+      "prepare_ns": 15000000000,
+      "transfer_ns": 2000000000,
+      "readback_ns": 3000000000,
+      "finish_ns": 1000000000,
+      "gap_ns": 100000000,
+      "per_worker_bytes": 16777216,
+      "cpu_divisor": 2
+    },
+    "dispatch": {
+      "profile": "parent",
+      "focal": "dev/native_console#1580",
+      "use": "dev/native_console#1581",
+      "companion": "dev/guest_stack#0",
+      "cheap": "dev/guest_image#260",
+      "shared": "dev/fixtures#1",
+      "prelude_ns": {
+        "job_offset": 1000000000,
+        "preparation": 30000000000,
+        "build": 50000000000,
+        "fixtures": 9000000000,
+        "external_queue": 5000000000,
+        "gap": 5000000000
+      },
+      "after_start_ns": {
+        "message": 1000000,
+        "handoff": 130000000000,
+        "enqueue": 136999000000
+      },
+      "bounds_ns": {
+        "drain": 250000000,
+        "assertions": 250000000,
+        "teardown": 250000000,
+        "publication": 500000000,
+        "required_job_suffix": 100000000000,
+        "transfer": 2000000000,
+        "readback": 2000000000,
+        "finalization": 1000000000,
+        "custody": 3000000000
+      },
+      "observations_ns": {
+        "build": 1000000000,
+        "first_use": 500000000,
+        "drain": 40000000,
+        "settlement": 60000000,
+        "assertions": 100000000,
+        "teardown": 100000000,
+        "publication": 200000000,
+        "driver_cleanup": 100000000,
+        "required_job_suffix": 20000000000,
+        "transfer": 1000000000,
+        "readback": 1000000000,
+        "finalization": 500000000,
+        "custody": 1000000000
+      },
+      "authority": {
+        "source": "C03-clean",
+        "nonstart": "C03-cancel-construction",
+        "clock": "ticks",
+        "domain": "synthetic-mono",
+        "generation": 3,
+        "transactions": [
+          "t3",
+          "t4",
+          "t5"
+        ],
+        "lower_ns_per_remaining_tick": 2000000000
+      }
+    }
+  }
+}
