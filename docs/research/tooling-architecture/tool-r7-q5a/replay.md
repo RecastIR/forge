@@ -2,8 +2,8 @@
 
 Start at the root of a clean Forge checkout with the **local** objects in
 [the source map](sources.json). The measured reader is
-`555e0ce41569bd86a65bf87e281c23e8d25252d6`,
-tree `d39aa263b6e9db77cd6ca4e62ba1c896b0bda270`.
+`8c20446d27edadbd42f747de6a2b7ee90a117ee8`,
+tree `9c9dc012ab35ca9373c33ac45d9b0b30f9e779cc`.
 The evidence-only publication keeps the same reader ID. The first
 missing object or mismatched source stops replay. Do not fetch or replace
 inputs. The historical test merge is metadata only, as explained in the
@@ -74,8 +74,9 @@ defines the separate failure, integrity and authority results.
    to be absent both before and after readback, verifies every delivered
    bundle from the second root and exports the same canonical results
    without constructing fixtures. `recheck` reopens the relocated C12
-   inputs, verifies the byte copies and repeats the C12 twins and
-   mutations in private scratch. It never edits either exercise.
+   inputs for witness, parent and jump, verifies the byte copies and
+   repeats the C12 twins and mutations in private scratch. It never
+   edits either exercise.
 4. [Comparison](repeat.py) requires four distinct roots. It reopens the
    deterministic files against their indexes and compares bytes. The
    two exercises must match in full. The replay must match every

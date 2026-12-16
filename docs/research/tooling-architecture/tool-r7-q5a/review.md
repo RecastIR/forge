@@ -34,7 +34,31 @@
    to independently retained data. Real receipts require a separately
    reviewed format, custody chain and producer integration.
 
-## What changed during self-review
+## Independent review and Q5a.1
+
+The independent review of `bf649a9` reproduced the decisive omission.
+It identified two blockers in the working-directory and enclosing
+command expectations and a third issue in the simulated table.
+[The correction record](corrections.md) identifies the source rules
+and the [additional freeze](corrections.json) at
+`3cfe3c249a11693cb336160240619c7f21fab08e` (tree
+`fed3c84548e3714677bcf70fb630c278272b3256`) precedes the
+[measured reader](replay.md).
+
+The focused tests use the registered command properties, a separate
+slot-by-slot oracle and explicit outer status pairs. The first attempt
+at the new table test used a partial graph that failed the directory
+coverage check. The test now checks the full frozen successor.
+The [updated evidence](evidence/README.md) records the fresh runs.
+A separate readback paired every [v2 handoff](handoff.md) row with its
+expected row by ID in definition order. Command digests, working
+directories, inputs and dependencies matched. The parent, successor
+and witness have 17,724, 17,890 and 456 physical commands respectively.
+Decoding the 16 simulated IR products in the relocated successor
+reproduced both frozen table hashes and all 256 displacements per file.
+Independent re-review of these changes and owner acceptance remain open.
+
+## Earlier implementation self-review
 
 The first projection left some helper requests at inventory depth.
 [Companions](supplement.md) and [lift detail](lift-detail.md) add
@@ -44,7 +68,8 @@ data, corrects execution numbering, and requires both owner publications
 and the original method summaries. The [delivery rules](delivery.md)
 check locks and cross-owner evidence. A watchdog control also exposed a
 contradiction between cleanup and an apparently successful outer report.
-A recorded watchdog now requires its failed XML, CTest exit and summary.
+That reader required failed XML, CTest exit and summary but still
+allowed a successful Make receipt. Q5a.1 closes that gap.
 The old green XML is a separate focused rejection.
 
 [Completion checks](precedence.md) now require the producer to close
@@ -61,9 +86,7 @@ counterpart still leaves all seven pilot forms partial.
 No control was removed or granted credit for a different failure.
 The source-bound design is a proposed private adapter. It does not
 establish parity with a production replacement, change a reviewed case
-definition or invalidate historical evidence. The checks here are
-implementation self-review. There has been no independent assessment
-of this change.
+definition or invalidate historical evidence. Those checks were implementation self-review.
 
 ## Memory and Resource Safety
 
@@ -94,14 +117,14 @@ of this change.
   [Measurement limits](replay.md#resource-and-custody-boundary) cover
   sampled peaks and gaps. No instrumented or native component ran.
 
-## Publication and target branch
+## Original publication and target branch
 
-The [evidence](evidence/README.md) was committed at
+The [original evidence](https://github.com/RecastIR/forge/tree/fd32ca37399c05e34af6b136f56e3b0d53d2c824/docs/research/tooling-architecture/tool-r7-q5a/evidence) was committed at
 `fd32ca37399c05e34af6b136f56e3b0d53d2c824`,
 tree `e7e014f2cdfc577a0aa30c92dd380b9ae0e4623f`.
 A clean `replay` and `compare` at that commit reproduced the pinned
 reader's verdict, all 27 replay files and the C12 comparison. Use the
-[original commands](replay.md#commands) with the same two exercise and
+[original commands](https://github.com/RecastIR/forge/blob/fd32ca37399c05e34af6b136f56e3b0d53d2c824/docs/research/tooling-architecture/tool-r7-q5a/replay.md#commands) with the same two exercise and
 recheck roots and a fresh replay root. The replay took 61.0681 seconds
 with a combined RSS bound of 462,749,696 bytes and 201,880,448 bytes
 sampled scratch. The comparison took 2.1783 seconds with 119,259,136

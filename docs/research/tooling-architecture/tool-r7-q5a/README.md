@@ -5,16 +5,24 @@ reconstructs the work before opening a submission. It checks who owed
 each observation, what was actually retained, and where the evidence
 stops. Production owners, workflows, limits and gates are unchanged.
 
+[Q5a.1](corrections.md) addresses the independent review of
+[the original draft](https://github.com/RecastIR/forge/commit/bf649a99745becc64e1d773bcfe7d8e3ccbe6ad5).
+It corrects inherited command directories, requires agreement through
+the enclosing command's retirement and restores every simulated jump-table
+entry. Use the revised [evidence](evidence/README.md) for re-review.
+
 ## Start with the omission
 
 Read [the raw before and after witness](evidence/omission.json).
 `dev/native_executable#1057` is one of the 60 required saved-import
 successes on the [parent](https://github.com/RecastIR/forge/blob/7f29434e5780cad7e36ef69deb12dcde00f3ceba/tests/integration/test_executable.py).
 It is the `qualified repeated` mode at `0x143210000`, optimized IR,
-exit 42. Remove just that observation from the plan, execution,
-manifest and XML. Repair the dependency links, command positions,
-parent slices, counts, lengths and hashes. The producer still says
-`passed` with 38,726 occurrences. The verifier expects 38,727 and
+exit 42. Its working directory is `/build/dev/tests` and the executable
+lives in the temporary workspace. Remove just that observation from
+the plan, execution, manifest and XML. Repair the dependency links,
+command positions, parent slices, counts, lengths and hashes. The
+producer still says `passed` with 38,731 occurrences. The verifier
+expects 38,732 and
 reports `plan.missing` for exactly that ID.
 
 Compare this controlled omission with [the historical stop](history.md).
@@ -30,6 +38,7 @@ to clear a claim.
 | How do I reproduce this? | [Commands and limits](replay.md) · [Evidence and checksums](evidence/README.md) |
 | Which work was due? | [Baseline, roles and rules](contract.md) · [Source map](sources.json) · [Coverage by owner](coverage.md) |
 | What changed during self-review? | [Companion calls](supplement.md) · [Lift sites](lift-detail.md) · [Process detail](process-detail.md) · [Delivery checks](delivery.md) · [Dependencies](precedence.md) · [Pilot control](pilot-detail.md) |
+| How did the independent findings change the reader? | [Directory and status rules](corrections.md) · [Correction ledger](corrections.json) · [Reconstruction](corrections.py) |
 | How are receipts admitted? | [Wire contract](wire.md) · [Entry point](verify.py) · [Reconciliation](reader.py) · [Owner checks](owners.py) |
 | Where do I check the challenges? | [Focused tests](test_q5a.py) · [Twin campaign](campaign.py) · [All rejection records](evidence/controls.jsonl) |
 | What survives from the earlier generations? | [Provenance](historical.json) · [Historical verification](historical.py) · [Results and gaps](history.md) |

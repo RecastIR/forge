@@ -14,12 +14,19 @@ The witness is a small control set and has no workload credit.
    Resolve each `identity.lane` in `lanes` for the producer, run,
    attempt, revision, tree and preset. Join the remaining lines on
    `id` within that context. Verify the full decompressed commitment.
-3. Read `handoff.jsonl.gz` the same way. Rows follow definition order.
+3. Read `handoff.jsonl.gz` the same way. Use `q5a-handoff-v2` for
+   [Q5a.1](corrections.md). It adds `cwd` to each row, null for logical
+   work. Earlier v1 exports lack this field and use the earlier graph.
+   Verify the directory against the matching expected request. Rows
+   follow definition order.
    `after` gives the necessary predecessor IDs. Preserve the attached
    helper lanes, fixture owners, `identity.parent` and each consumer's
-   own assertions. Respect the CTest properties, including exclusive
-   groups. Use `owners.locks` in the verdict for the observed lock
-   orders. There is no total order of independent workers.
+   own assertions. The build-ready record owns the product. Follow
+   `ctest#0` to the enclosing command's completion at `ctest#1` before
+   using its result. Count the command only once. Respect the CTest
+   properties, including exclusive groups. Use `owners.locks` in the
+   verdict for the observed lock orders. Independent workers can finish
+   in different orders.
 4. `condition`, `acquisition`, `expected`, `inputs`, `reference` and
    `transient` distinguish launched work from in-process checks,
    refusals, filters and missing transient bytes. A conditional

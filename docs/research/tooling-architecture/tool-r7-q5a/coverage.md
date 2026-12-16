@@ -2,9 +2,10 @@
 
 The population comes from [the primary projection](freeze.json),
 [companions](supplement.json), [lift sites](lift-detail.json),
-[process publications](process-detail.json), [dependencies](precedence.json)
-and [independent pilot](pilot-detail.json), always before the plan. The fixture
-writer uses those same rules to produce a controlled submission. Agreement
+[process publications](process-detail.json), [dependencies](precedence.json),
+[independent pilot](pilot-detail.json) and [Q5a.1 corrections](corrections.json),
+always before the plan. The fixture writer uses those same rules to
+produce a controlled submission. Agreement
 with that writer tests delivery and reconciliation. Independent checks
 on the rules themselves come from pinned inventories, actual Python
 readers, reference bytes and comparisons to retained historical material.
@@ -15,6 +16,11 @@ The following are per **applicable** preset, configuration or producer.
 Counts from different subjects or scopes must never be added for credit.
 See [the evidence index](evidence/README.md) for the exact measured
 digests, profiles and negative outcomes.
+
+The [directory audit](corrections.md) changes
+3,869 requests on the parent, 4,035 on the successor and 284 in the
+excerpt. A separate enclosing command completion adds one occurrence
+per selected preset. Each physical command is still counted once.
 
 ## Selection and drivers
 
@@ -49,7 +55,8 @@ the Release differential input stage.
   three CRT successor and 18 additional controls. The 13 omission rules
   are separate. Cross-check their retained records against the definitions.
   Each of three applicable executable streams requires 316 calls for
-  dispatch. Require both bases, `0x140000000` and `0x143210000`, both
+  dispatch. Exactly 284 inherit CTest’s working directory and 32 pass
+  the assembly workspace explicitly. Require both bases, `0x140000000` and `0x143210000`, both
   IR variants and all 15 modes. All 60 ordinary exits are 42. Four
   separate corruptions return 125 with the precise control-fault
   stderr and no other output. Reopen the modified IR even when a
@@ -118,7 +125,9 @@ the Release differential input stage.
   75 to 114. Per Dev and Sanitize, count 51 refusals, two lifts, two
   stats requests, four optimizations, eight objects, eight links,
   eight runs with 424 returned values and four traps, totaling 87
-  direct calls. Require the 29th recovery call and five edge attempts.
+  direct calls. Decode all 256 signed displacements for both bases. The
+  damaged module keeps slots 1–255 intact, including the duplicate at 41.
+  Require the 29th recovery call and five edge attempts.
   No added Release selection. The separate retained table index
   witnesses 403 slots in 11 groups. It provides no new run evidence.
 

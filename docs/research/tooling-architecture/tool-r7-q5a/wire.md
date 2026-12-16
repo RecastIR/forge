@@ -2,8 +2,10 @@
 
 Use a trusted command-line profile. Reconstruct [the definitions](contract.md),
 [supplement](supplement.md), [lift details](lift-detail.md),
-[process revision](process-detail.md), [dependencies](precedence.md)
-and [pilot revision](pilot-detail.md) first.
+[process revision](process-detail.md), [dependencies](precedence.md),
+[pilot revision](pilot-detail.md) and [Q5a.1 corrections](corrections.md)
+first. The journal framing stays at v1. Older projections remain
+reproducible at their original commits and cannot supply the new rows.
 The submitted directory has no role in selecting Python modules,
 source generation, expectations, control outcomes or policy. The input contract here applies only to these controlled
 bundles. Production has no reader or writer for this format.
@@ -59,8 +61,11 @@ hashing and export. Each fixture consumer must follow both the product
 and completion of its producer, supply its own consumption evidence
 and finish its own assertions. Physical requests bind argv, the owner's argument digest, the interpreter, cwd,
 environment, input dependencies, deadline, reference, lane position and
-parent slice. Logical operations have no physical request. This is how
-a reference refusal can forbid launch and still require a terminal.
+parent slice. Verify cwd in the plan and physical execution independently.
+The registered driver supplies the inherited directory. Explicit overrides
+and absolute workspace operands follow the [source audit](corrections.md).
+Logical operations have no physical request. A reference refusal can
+forbid launch and still require a terminal.
 
 [Delivery checks](delivery.md) use the committed CTest properties as
 the source of lock membership. In the execution section, the interval
@@ -76,8 +81,15 @@ The two local clock values are integer nanoseconds relative to a
 simulated acquisition. Expected timeout needs the exact deadline and
 a confirmed cleanup less than a second later. The driver watchdog
 control also requires a failed test in XML, CTest exit 8, a failed
-summary and the original cleanup exit. A fully recorded timeout of
-that driver remains a semantic failure. Confirmation here only means
+summary and the original cleanup exit. Each preset's build publication
+precedes selection. The enclosed test result at `ctest#0` follows suite
+completion. The physical command closes at `ctest#1` with the same
+argv digest as the earlier request. Its primary and retirement statuses
+must both be 2 for simulated Make failure or 8 for direct CTest failure,
+and zero on success. Only that preset's driver watchdogs select this
+failure rule. The standalone Xcode Release build keeps its own status.
+Consumers must wait for the enclosing command to close. A fully
+recorded driver timeout remains a semantic failure. Confirmation here only means
 the simulated event sequence is present.
 
 The [owner adapters](owners.py) operate on private copies made from
