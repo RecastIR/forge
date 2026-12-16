@@ -81,7 +81,7 @@ def streams(want, record, rid):
         equal(sha(raw), observed["sha256"], "stream.digest", rid)
 
 
-def retirement(row, record, *, watchdog=False):
+def retirement(row, record, *, watchdog=False, enclosing_exit=None):
     want, rid, policy = row["expect"], row["id"], row["disposition"]
     if policy["retirement"] == "inapplicable":
         equal(None, record, "retirement.unexpected", rid)
@@ -97,7 +97,10 @@ def retirement(row, record, *, watchdog=False):
         require(primary == cutoff if timeout else primary < cutoff, "retirement.primary", rid)
     require(cleanup-primary < policy["max_cleanup_ns"], "retirement.deadline", rid)
     require(record["status"] == "confirmed" and record["absence"] is True, "retirement.unconfirmed", rid)
-    equal(-9 if watchdog else policy["cleanup_exit"], record["exit"], "retirement.exit", rid)
+    expected_exit = -9 if watchdog else policy["cleanup_exit"]
+    if enclosing_exit is not None:
+        expected_exit = enclosing_exit
+    equal(expected_exit, record["exit"], "retirement.exit", rid)
     events = ["stop", "kill"] if timeout else []
     events.extend(["settled", "seal", "reap", "absence", "close", "release"])
     equal(events, record["events"], "retirement.sequence", rid)
@@ -129,7 +132,15 @@ def terminal(row, records, mirrors, failures, watchdogs):
         return
     require(outcome != "skipped", "terminal.skip", rid, want["outcome"], outcome)
     equal(want["outcome"], outcome, "terminal.outcome", rid)
-    equal(want.get("status"), primary["status"], "terminal.signal" if outcome == "signal" else "terminal.status", rid)
+    # A terminal at command completion includes the outcome of this
+    # preset's tests. Never let another preset or a local timeout select it.
+    enclosing_exit = None
+    if row["identity"]["kind"] == "command-complete":
+        prefix = row["identity"]["label"] + "/"
+        failed = any(lane.startswith(prefix) for lane in watchdogs)
+        enclosing_exit = row["request"]["inputs"]["watchdog_exit"] if failed else want["status"]
+    status = want.get("status") if enclosing_exit is None else enclosing_exit
+    equal(status, primary["status"], "terminal.signal" if outcome == "signal" else "terminal.status", rid)
     streams(want, record["streams"], rid)
     effects = want["effects"]
     if row["identity"]["kind"] == "ctest":
@@ -140,7 +151,7 @@ def terminal(row, records, mirrors, failures, watchdogs):
             # CTest result must fail too, even if the child has since retired.
             effects = dict(exit=8, skipped=[], watchdogs=failed)
     equal(effects, record["effects"], "effect.bytes", rid)
-    retirement(row, record["retirement"])
+    retirement(row, record["retirement"], enclosing_exit=enclosing_exit)
     equal([a["path"] for a in row["artifacts"]] + list(mirrors), record["publication"], "publication.files", rid)
 
 

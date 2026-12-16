@@ -40,7 +40,7 @@ def expansion(work):
 
 def handoff(work, journal, sizes):
     mirrors = views(work)
-    yield dict(schema="q5a-handoff-v1", profile=work.name, context=work.context(),
+    yield dict(schema="q5a-handoff-v2", profile=work.name, context=work.context(),
                ordered_by="definition with explicit required edges", sizes="synthetic bytes",
                observed_members=journal.lengths, journal_bytes=len(journal.raw),
                measurement="unavailable", capacity="unassessed", qualification="denied")
@@ -56,7 +56,7 @@ def handoff(work, journal, sizes):
                    after=request["after"], condition=request["branch"], inputs=request["inputs"],
                    reference=request["reference"], transient=request["transient"],
                    acquisition=row["disposition"]["acquisition"], expected=row["expect"]["outcome"],
-                   command=request.get("argv_sha256"), deadline_s=request.get("deadline_s"),
+                   command=request.get("argv_sha256"), cwd=request.get("cwd"), deadline_s=request.get("deadline_s"),
                    files={path: sizes[path] for path in paths}, streams=streams)
 
 

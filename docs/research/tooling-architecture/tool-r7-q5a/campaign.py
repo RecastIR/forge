@@ -5,7 +5,7 @@ import json
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from mutations import Mutation, audit_seals
+from mutations import Mutation, WATCHDOG, audit_seals
 from origins import check, encode, sha
 
 
@@ -18,10 +18,14 @@ def check_control(case, good, verdict):
               verdict["settlement"] == "simulated-confirmed", "failure lost after successful cleanup")
         result = verdict["owners"]["junit"]["dev"]
         check(result["watchdogs"] == {"native_console": 180} and result["exit"] == 8, "watchdog report")
+    if case["id"] in ("C08.green-make", "C08.stale-make-retirement", "C08.false-make-failure"):
+        check((verdict["completeness"], verdict["semantic"], verdict["settlement"]) ==
+              ("incomplete", "unassessed", "unknown"), "contradictory command credited")
     if case["id"] == "C10.joint-omission":
         check(verdict["missing"] == 1 and failure["expected"]["label"] ==
               "saved-import qualified repeated 0x143210000 baseline.o2.ll exit 42", "lost or wrong omission")
-    if case["id"] in ("C10.fixture-close", "C10.outside-producer", "C10.before-packages"):
+    if case["id"] in ("C10.fixture-close", "C10.outside-producer", "C10.before-packages",
+                      "C10.premature-close", "C10.premature-consumer"):
         check(failure["expected"] == case["other"], "wrong unsatisfied prerequisite")
     if case["id"] == "C10.duplicate-replaces":
         check(verdict["missing"] == 1 and any(r["rule"] == "plan.missing" and r["occurrence"] == case["other"]
@@ -76,8 +80,8 @@ def record_example(output, case, original, mutant, wire, verdict):
     targets = [mutant.target]
     if mutant.other:
         targets.append(mutant.other)
-    if mutant.key == "watchdog-clean":
-        targets.append(mutant.ctest)
+    if mutant.key in WATCHDOG:
+        targets.extend([mutant.ctest, mutant.close, "dev/registration#0"])
     record = dict(id=case["id"], intact=collect(original, targets), changed=collect(wire, targets),
                   first=verdict["discrepancies"][0])
     if mutant.key == "pilot-credit":
@@ -87,7 +91,7 @@ def record_example(output, case, original, mutant, wire, verdict):
         document = ET.fromstring(mutant.files[mutant.reports[mutant.target]])
         record["markers"] = {case.get("name"): case.findtext("system-out").splitlines()[-1]
                              for case in document if case.get("name").startswith("guest_process")}
-    if mutant.key == "watchdog-clean":
+    if mutant.key in WATCHDOG:
         record["xml"] = mutant.files[mutant.reports[mutant.ctest]].decode()
         record["disposition"] = verdict
     with (output / "samples.jsonl").open("ab") as stream:
@@ -110,6 +114,8 @@ def challenge(assessment, case, intact, expected, path, original, output):
         sample = omission(intact, original, mutant, wire, verdict)
         (output / "omission.json").write_bytes(encode(sample) + b"\n")
     if mutant.key in {"wrong-trap", "pipe-reader", "merged-route", "timeout-late", "watchdog-clean",
+                      "green-make", "stale-make-retirement", "false-make-failure", "workspace-dispatch",
+                      "inherited-assembly", "premature-close", "premature-consumer", "jump-slot",
                       "duplicate-replaces", "identical-bytes", "invalid-command-hash",
                       "zero-execution", "duplicate-case", "managed-product", "reference-observation",
                       "missing-trace", "missing-observed-ir", "lock-overlap", "lock-clock", "artifact-binding",

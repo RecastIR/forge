@@ -4,6 +4,7 @@ from copy import deepcopy
 from io import BytesIO
 import json
 import os
+import re
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
@@ -11,6 +12,7 @@ from origins import check, encode, sha
 from synthetic import Submission, stream
 
 
+WATCHDOG = {"watchdog-clean", "green-make", "stale-make-retirement"}
 DROP = {"joint-omission", "missing-byte-trap", "missing-fixture", "skip-reference-only",
         "missing-setup", "missing-teardown", "missing-harness", "lift-launch"}
 LOST = {"missing-modified-ir", "missing-closed-loop", "missing-nested-result", "lift-previous",
@@ -41,7 +43,8 @@ class Mutation(Submission):
         elif key == "duplicate-replaces":
             self.ids[self.ids.index(self.other)] = rid
             self.changed = True
-        elif key in ("orphan", "reorder", "lock-overlap", "fixture-close", "outside-producer", "before-packages"):
+        elif key in ("orphan", "reorder", "lock-overlap", "fixture-close", "outside-producer", "before-packages",
+                     "premature-close", "premature-consumer"):
             # Leave the plan intact. Submit a bad order of actual terminals.
             ids = self.orders["execution"] = self.ids.copy()
             ids.remove(rid)
@@ -61,17 +64,36 @@ class Mutation(Submission):
             self.changed = True
         elif key in ("lock-clock", "artifact-binding"):
             self.process_publication()
-        elif key == "watchdog-clean":
+        elif key in WATCHDOG:
             self.outcome = "failed"
-            preset, name = self.row["identity"]["lane"].split("/")
-            self.ctest = work.last[preset+"/ctest"]
+            self.driver = rid if key == "watchdog-clean" else self.other
+            driver = work.rows[self.driver]
+            preset, name = driver["identity"]["lane"].split("/")
+            self.close = work.last[preset+"/ctest"]
+            self.ctest = work.rows[self.close]["request"]["inputs"]["ctest"]
+            check(key == "watchdog-clean" or self.close == rid, rid)
             junit = self.reports[self.ctest]
             root = ET.fromstring(self.files[junit])
             timed_out, = [case for case in root if case.get("name") == name]
-            timed_out.set("time", str(self.row["request"]["deadline_s"]))
+            timed_out.set("time", str(driver["request"]["deadline_s"]))
             ET.SubElement(timed_out, "failure", message="Timeout")
             root.set("failures", "1")
             self.files[junit] = ET.tostring(root, encoding="utf-8") + b"\n"
+        elif key == "jump-slot":
+            # Independently locate the duplicate of the original first
+            # destination in the corrupted fixture. Lose only slot 41.
+            source, _ = self.row["artifacts"]
+            path = source["path"]
+            prefix, table = self.files[path].split(b'c"')
+            zero = rb"\00" * 4
+            tokens = re.findall(rb"\\[0-9A-F]{2}|[^\\]", table.removesuffix(b'"\n'))
+            check(len(tokens) == 1024 and table.startswith(zero), path)
+            start = 41 * 4
+            check(tokens[start:start+4] == tokens[128*4:129*4] and
+                  b"".join(tokens[start:start+4]) != zero, path)
+            tokens[start:start+4] = [zero]
+            self.files[path] = prefix + b'c"' + b"".join(tokens) + b'"\n'
+            self.changed = True
         elif key in LOST:
             index = -1 if key == "missing-closed-loop" else 0
             path = self.row["artifacts"][index]["path"]
@@ -163,8 +185,23 @@ class Mutation(Submission):
                 original["request"] = dict(original["request"], **self.relink[rid])
             elif original["actual"]:
                 original["actual"] = [dict(original["actual"][0], **self.relink[rid])]
-        if self.key == "watchdog-clean" and rid == self.ctest and section == "execution":
-            original["terminals"][0]["effects"] = dict(exit=8, skipped=[], watchdogs=[self.row["identity"]["label"]])
+        if self.key in WATCHDOG and section == "execution":
+            term = original["terminals"][0]
+            if rid == self.driver:
+                limit = self.work.rows[rid]["request"]["deadline_s"] * 10**9
+                term["primary"].update(outcome="watchdog", status=None)
+                retired = term["retirement"]
+                retired.update(exit=-9, primary_ns=limit, cleanup_ns=limit+12,
+                               events=["stop", "kill"]+retired["events"])
+                self.changed = True
+            elif rid == self.ctest:
+                name = self.work.rows[self.driver]["identity"]["label"]
+                term["effects"] = dict(exit=8, skipped=[], watchdogs=[name])
+            elif rid == self.close and self.key != "green-make":
+                term["primary"]["status"] = 2
+                if self.key != "stale-make-retirement":
+                    term["retirement"]["exit"] = 2
+            return original
         if rid != self.target:
             return original
         row = deepcopy(original)
@@ -175,7 +212,9 @@ class Mutation(Submission):
             elif key in LOST:
                 row["files"] = [entry for entry in row["files"] if entry["path"] not in self.deletions]
         elif section == "plan":
-            if key in ("duplicate-ordinal", "wrong-parent", "wrong-variant"):
+            if key == "workspace-dispatch":
+                self.command(row["request"])
+            elif key in ("duplicate-ordinal", "wrong-parent", "wrong-variant"):
                 identity = row["identity"]
                 if key == "duplicate-ordinal":
                     identity["ordinal"] = self.work.rows[self.other]["identity"]["ordinal"]
@@ -210,7 +249,9 @@ class Mutation(Submission):
     def execution(self, row):
         key = self.key
         term = row["terminals"][0]
-        if key == "pilot-primary":
+        if key == "false-make-failure":
+            term["primary"]["status"] = term["retirement"]["exit"] = 2
+        elif key == "pilot-primary":
             check(term["primary"]["status"] == 97, key)
             term["primary"]["status"] = 0
             term["retirement"]["exit"] = 0
@@ -240,7 +281,7 @@ class Mutation(Submission):
         elif key == "foreign-execution":
             row["producer"] = self.producers["dev/native_console"]
         elif key in {"wrong-trap", "pipe-reader", "pipe-prefix", "merged-route", "merged-stderr",
-                     "timeout-exit", "timeout-late", "watchdog-clean", "wrong-fault", "unexpected-output",
+                     "timeout-exit", "timeout-late", "wrong-fault", "unexpected-output",
                      "missing-eof", "unknown-absence", "conflicting-cleanup", "forbidden-publication",
                      "skipped", "truncated-tail", "gate-exit", "import-preservation", "lift-preservation"}:
             self.terminal(term)
@@ -282,6 +323,10 @@ class Mutation(Submission):
             check(descriptor["path"].endswith("process.o2.exe")
                   and request["inputs"]["product"] != descriptor["sha256"], key)
             request["inputs"]["product"] = descriptor["sha256"]
+        if key == "workspace-dispatch":
+            request["cwd"] = "/job/dev/native_executable/work"
+        if key == "inherited-assembly":
+            request["cwd"] = "/build/dev/tests"
         if key == "wrong-cwd":
             request["cwd"] += "/sibling"
         if key == "wrong-environment":
@@ -316,10 +361,6 @@ class Mutation(Submission):
             retired.update(exit=0, primary_ns=1, cleanup_ns=13, events=retired["events"][2:])
         elif key == "timeout-late":
             retired["cleanup_ns"] = retired["primary_ns"] + 10**9
-        elif key == "watchdog-clean":
-            primary.update(outcome="watchdog", status=None)
-            cutoff = self.row["request"]["deadline_s"] * 10**9
-            retired.update(exit=-9, primary_ns=cutoff, cleanup_ns=cutoff+12, events=["stop", "kill"]+retired["events"])
         elif key == "wrong-fault":
             data["stderr"] = stream(b"forge: guest memory fault\n".hex())
         elif key == "unexpected-output":

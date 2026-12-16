@@ -1,4 +1,4 @@
-"""Focused offline tests. The full 107-control campaign is separate."""
+"""Focused offline tests. The full 115-control campaign is separate."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
@@ -11,7 +11,7 @@ from limits import LimitExceeded
 from mutations import Mutation
 from origins import check, encode, imports, sha
 from records import positives, write
-from pilot_detail import frozen
+from corrections import frozen
 from strict import Rejected
 from synthetic import Submission
 
@@ -73,13 +73,161 @@ class Cases(unittest.TestCase):
 
     def test_frozen(self):
         summary = self.work.index()
-        self.assertEqual(summary["rows"], 729)
+        self.assertEqual(summary["rows"], 730)
         self.assertEqual(summary["lanes"], 16)
         self.assertEqual(summary["files"], 279)
         witness = positives(self.work)
         self.assertEqual(witness["refusal"], "negative/controls#12")
         self.assertEqual(len(witness["shared"]["dev/fixtures#1"]), 3)
         self.assertEqual(len(witness["repeated"]), 2)
+
+    def test_saved_working_directories(self):
+        lane = "dev/native_executable"
+        driver, *calls = self.work.commands[lane]
+        directory = self.work.rows[driver]["request"]["inputs"]["properties"]["WORKING_DIRECTORY"]
+        self.assertEqual(directory, "/build/dev/tests")
+        workspace = "/job/dev/native_executable/work"
+        assembly = 0
+        for rid in calls:
+            request = self.work.rows[rid]["request"]
+            helper = Path(request["argv"][0]).name in {"llvm-mc", "llvm-dlltool", "lld-link"}
+            assembly += helper
+            self.assertEqual(request["cwd"], workspace if helper else directory, rid)
+        self.assertEqual((len(calls)-assembly, assembly), (284, 32))
+
+        for rid, wrong in ((lane+"#16", workspace), (lane+"#6", directory)):
+            for section in ("plan", "execution"):
+                def change(probe):
+                    def update(name, row):
+                        if name == section and row["id"] == rid:
+                            request = row["request"] if name == "plan" else row["actual"][0]
+                            request["cwd"] = wrong
+                    probe.filter_row = update
+                with self.subTest(section=section, rid=rid):
+                    self.reject("request.cwd", rid, change)
+
+    def test_override_scope(self):
+        from corrections import driver_directory
+        driver = dict(cwd="/registered", inputs=dict(properties={"WORKING_DIRECTORY": "/registered"}))
+        for kind, args, line, expected in (
+                ("process-call", ["git", "-C", "/source", "rev-parse", "HEAD"], None, "/registered"),
+                ("process-call", ["git", "rev-parse", "HEAD"], None, "/source"),
+                ("program", ["/work/deployed/binary"], 5004, "/work/deployed"),
+                ("program", ["/work/deployed/binary"], 5005, "/registered"),
+                ("assemble", ["/bin/llvm-mc"], None, "/registered")):
+            row = dict(identity=dict(lane="dev/example", kind=kind), owner="other",
+                       request=dict(argv=args, inputs=dict(line=line)))
+            self.assertEqual(driver_directory(row, driver)[1], expected)
+
+    def test_command_boundaries(self):
+        import corrections
+        from obligations import Work
+        from reader import terminal
+        import registration
+        import synthetic
+
+        graph = Work("parent", dict(roles=self.work.sources), self.work.argv_digest)
+        for preset in registration.PRESETS:
+            selected = registration.start(graph, self.folder, preset)
+            registration.close(graph, preset, selected)
+        closes = corrections.close_commands(graph)
+        graph.finish()
+        self.assertEqual(len(closes), 5)
+        for ctest, rid in closes.items():
+            command = graph.rows[rid]
+            preset = command["identity"]["label"]
+            direct = preset == "xcode-release"
+            start = graph.rows[command["identity"]["parent"]]
+            build = graph.rows[preset+"/registration#0"]
+            self.assertEqual(build["artifacts"][0]["path"], preset+"/products/forge")
+            self.assertEqual("argv" in build["request"], direct)
+            self.assertNotIn("argv", start["request"])
+            self.assertEqual(command["request"]["after"], [ctest])
+            self.assertEqual(command["request"]["argv"][0], "ctest" if direct else "make")
+            self.assertEqual(command["request"]["argv_sha256"], start["request"]["inputs"]["enclosing_argv_sha256"])
+            for row in graph.rows.values():
+                if row["id"] != rid and ctest in row["request"]["after"]:
+                    self.assertIn(rid, row["request"]["after"])
+
+            record = synthetic.result(command, "producer", {})["terminals"]
+            terminal(command, record, {}, [], {"different/cli": 90})
+            failed = {preset+"/cli": 90}
+            with self.assertRaises(Rejected) as error:
+                terminal(command, record, {}, [], failed)
+            self.assertEqual(error.exception.record["rule"], "terminal.status")
+            record[0]["primary"]["status"] = 8 if direct else 2
+            with self.assertRaises(Rejected) as error:
+                terminal(command, record, {}, [], failed)
+            self.assertEqual(error.exception.record["rule"], "retirement.exit")
+            record[0]["retirement"]["exit"] = 8 if direct else 2
+            terminal(command, record, {}, [], failed)
+
+    def test_watchdog_outer_receipts(self):
+        driver = "dev/native_console#0"
+        for key, rule in (("watchdog-clean", "terminal.watchdog"), ("green-make", "terminal.status"),
+                          ("stale-make-retirement", "retirement.exit"), ("false-make-failure", "terminal.status")):
+            with self.subTest(key=key):
+                self.intact()
+                coherent = key == "watchdog-clean"
+                rid = driver if coherent else "dev/ctest#1"
+                case = dict(id="C08."+key, occurrence=rid, other=driver)
+                changed = Mutation(self.work, self.folder, case)
+                path = self.path()
+                changed.write(path)
+                result = self.reader.verify(path)
+                self.reader.release()
+                self.assertFalse(result["accepted"] or result["claim_clearance"])
+                self.assertEqual(result["qualification"], "denied")
+                first = result["discrepancies"][0]
+                self.assertEqual((first["rule"], first["occurrence"]), (rule, rid))
+                self.assertEqual(result["completeness"], "complete" if coherent else "incomplete")
+                self.assertEqual(result["semantic"], "failed" if coherent else "unassessed")
+                self.assertEqual(result["settlement"], "simulated-confirmed" if coherent else "unknown")
+
+    def test_successor_table(self):
+        import corrections
+        from obligations import Work, functions
+        import re
+        import registration
+        import struct
+        import successor
+
+        def decode(raw):
+            text = raw.split(b'c"')[1].removesuffix(b'"\n')
+            data = re.sub(rb"\\([0-9A-F]{2})", lambda match: bytes([int(match[1], 16)]), text)
+            return struct.unpack("<256i", data)
+
+        graph = Work("jump", dict(roles=self.work.sources), self.work.argv_digest)
+        methods = dict(functions(self.folder/"jump/tests/integration/test_jump.py", ["JumpTables"]))
+        for preset in ("dev", "sanitize"):
+            registration.start(graph, self.folder, preset, focused=("fixtures", "guest_jump"))
+            lane = preset+"/guest_jump"
+            method = graph.add(lane, "method", "test_byte_switch", successor.JUMP)
+            successor.positive(graph, lane, method, methods["JumpTables.test_byte_switch"])
+        corrections.directories(graph)
+        corrections.jump_products(graph, self.folder)
+
+        # Independent slot-by-slot oracle for the pinned .jtbyte fixture.
+        offsets = {0: 96, 1: 106, 2: 107, 41: 96, 128: 96, 255: 96}
+        for row in graph.rows.values():
+            kind = row["identity"]["kind"]
+            if not kind.startswith("byte-"):
+                continue
+            lane = row["identity"]["lane"]
+            request = row["request"]
+            self.assertEqual(request["cwd"], graph.rows[lane+"#0"]["request"]["cwd"])
+            for arg in request["argv"]:
+                if arg.endswith((".ll", ".exe", ".o")):
+                    self.assertTrue(arg.startswith("/"), arg)
+            if kind == "byte-opt":
+                source, optimized = [graph.artifacts[a["path"]] for a in row["artifacts"]]
+                self.assertEqual(optimized, b"O2 " + source)
+                clean = decode(bytes.fromhex(graph.rows[request["inputs"]["lift"]]["expect"]["stdout"]))
+                self.assertTrue(all(word < 0 for word in clean))
+                self.assertEqual([successor.TABLE + word - successor.ROOT for word in clean],
+                                 [offsets.get(i, 114) for i in range(256)])
+                expected = (0, *clean[1:]) if request["inputs"]["slot_zero_overwritten"] else clean
+                self.assertEqual(decode(source), expected)
 
     def test_worker_orders(self):
         fifo, a = self.intact()

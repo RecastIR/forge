@@ -13,7 +13,7 @@ import shutil
 import zlib
 
 from assessment import Assessment
-import pilot_detail
+import corrections
 import pilot_sources
 import historical
 from limits import monitored
@@ -33,6 +33,9 @@ PROCESS_FILES = ("managed_cases.py", "managed_fields.py", "process_detail.py", "
 DELIVERY = "9a35f66614aed5c5a22c6d1dc175e06b157edbca"
 PRECEDENCE = "d8b449a34377ff920a16d27739b26f10f7dd979c"
 PILOT = "38c8be2a3bf32c788c0d5f4ee9aa1ebd027d3d19"
+REVIEWED = "bf649a99745becc64e1d773bcfe7d8e3ccbe6ad5"
+CORRECTIONS = "3cfe3c249a11693cb336160240619c7f21fab08e"
+CORRECTION_FILES = ("corrections.py", "corrections.json", "corrections.md")
 PILOT_FILES = ("pilot_sources.py", "pilot_cases.py", "pilot_targets.py", "pilot_detail.py", "pilot-detail.json",
                "pilot-detail.md", "pilot-inputs.json", "pilot-sources.json")
 DIRECTORY = TOOL + "tool-r7-q5a"
@@ -49,14 +52,18 @@ def pin():
     check(git("merge-base", PROCESS, DELIVERY).decode().strip() == PROCESS, "delivery ancestry")
     check(git("merge-base", DELIVERY, PRECEDENCE).decode().strip() == DELIVERY, "precedence ancestry")
     check(git("rev-parse", PILOT+"^").decode().strip() == PRECEDENCE, "pilot ancestry")
-    check(git("merge-base", PILOT, revision).decode().strip() == PILOT, "reader ancestry")
+    check(git("merge-base", PILOT, REVIEWED).decode().strip() == PILOT, "review ancestry")
+    check(git("rev-parse", CORRECTIONS+"^").decode().strip() == REVIEWED, "correction ancestry")
+    check(git("merge-base", CORRECTIONS, revision).decode().strip() == CORRECTIONS and
+          revision != CORRECTIONS, "reader must follow corrections")
     for pin, count in ((FREEZE, 30), (SUPPLEMENT, 35)):
         files = git("ls-tree", "-r", "--name-only", pin, "--", DIRECTORY).decode().splitlines()
         check(len(files) == count and not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *files),
               "expectation freeze changed")
     for pin, required in ((LIFT, LIFT_FILES), (PROCESS, PROCESS_FILES),
                           (DELIVERY, ("delivery.json", "delivery.md")),
-                          (PRECEDENCE, ("precedence.md", "precedence.json", "precedence.py")), (PILOT, PILOT_FILES)):
+                          (PRECEDENCE, ("precedence.md", "precedence.json", "precedence.py")), (PILOT, PILOT_FILES),
+                          (CORRECTIONS, CORRECTION_FILES)):
         extra = git("diff", "--no-ext-diff", "--name-only", pin+"^", pin).decode().splitlines()
         check(sorted(extra) == sorted(DIRECTORY+"/"+name for name in required) and
               not git("diff", "--no-ext-diff", "--name-only", pin, "HEAD", "--", *extra), "changed freeze "+pin)
@@ -70,6 +77,7 @@ def pin():
     tree = git("rev-parse", revision+"^{tree}").decode().strip()
     return dict(reader=revision, tree=tree, freeze=FREEZE, supplement=SUPPLEMENT, lift_detail=LIFT,
                 precedence=PRECEDENCE, precedence_digest=sha((HERE/"precedence.json").read_bytes()),
+                corrections=CORRECTIONS, correction_digest=sha((HERE/"corrections.json").read_bytes()),
                 pilot=PILOT, pilot_digest=sha((HERE/"pilot-detail.json").read_bytes()),
                 delivery=DELIVERY, delivery_digest=sha((HERE/"delivery.json").read_bytes()),
                 process_detail=PROCESS, process_digest=sha((HERE/"process-detail.json").read_bytes()),
@@ -101,7 +109,7 @@ def prepare(guard):
 
 
 def expected_work(folder, catalogue, profile):
-    work = pilot_detail.frozen(folder, catalogue, profile)
+    work = corrections.frozen(folder, catalogue, profile)
     if profile == "witness":
         return work
     locks = {}
@@ -142,7 +150,12 @@ def controls():
     for name in ("sources", "inputs"):
         check(pilot[name] == sha((HERE/("pilot-"+name+".json")).read_bytes()), "pilot "+name)
     rows.extend(pilot["controls"])
-    check(len({row["id"] for row in rows}) == len(rows) == 107, "case names")
+    check(len(rows) == 107, "original catalogue")
+    revision = json.loads((HERE/"corrections.json").read_bytes())
+    check(revision["version"] == 1 and revision["pilot"] == PILOT and revision["reviewed"] == REVIEWED,
+          "correction binding")
+    rows.extend(revision["controls"])
+    check(len({row["id"] for row in rows}) == len(rows) == 115, "case names")
     return rows
 
 
@@ -196,8 +209,8 @@ def recheck(guard, folder, catalogue, supplied):
     output = guard.root / "records"
     output.mkdir()
     cases = [c for c in controls() if c["id"].startswith("C12.")]
-    check({c["profile"] for c in cases} == {"parent", "witness"}, "C12 profiles")
-    for profile in ("witness", "parent"):
+    check({c["profile"] for c in cases} == set(schedule.PROFILES), "C12 profiles")
+    for profile in schedule.PROFILES:
         work = expected_work(folder, catalogue, profile)
         reader = Assessment(work, folder, guard)
         path = guard.root / ("copy-"+profile)
