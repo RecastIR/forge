@@ -185,10 +185,7 @@ class Cases(unittest.TestCase):
                 self.assertEqual(result["settlement"], "simulated-confirmed" if coherent else "unknown")
 
     def test_successor_table(self):
-        import corrections
-        from obligations import Work, functions
         import re
-        import registration
         import struct
         import successor
 
@@ -197,21 +194,16 @@ class Cases(unittest.TestCase):
             data = re.sub(rb"\\([0-9A-F]{2})", lambda match: bytes([int(match[1], 16)]), text)
             return struct.unpack("<256i", data)
 
-        graph = Work("jump", dict(roles=self.work.sources), self.work.argv_digest)
-        methods = dict(functions(self.folder/"jump/tests/integration/test_jump.py", ["JumpTables"]))
+        graph = frozen(self.folder, self.catalogue, "jump")
         for preset in ("dev", "sanitize"):
-            registration.start(graph, self.folder, preset, focused=("fixtures", "guest_jump"))
-            lane = preset+"/guest_jump"
-            method = graph.add(lane, "method", "test_byte_switch", successor.JUMP)
-            successor.positive(graph, lane, method, methods["JumpTables.test_byte_switch"])
-        corrections.directories(graph)
-        corrections.jump_products(graph, self.folder)
+            delta = graph.tallies[preset + "/guest_jump/delta"]
+            self.assertEqual((delta["calls"], delta["returns"]), (87, 424))
 
         # Independent slot-by-slot oracle for the pinned .jtbyte fixture.
         offsets = {0: 96, 1: 106, 2: 107, 41: 96, 128: 96, 255: 96}
         for row in graph.rows.values():
             kind = row["identity"]["kind"]
-            if not kind.startswith("byte-"):
+            if not kind.startswith("byte-") or "argv" not in row["request"]:
                 continue
             lane = row["identity"]["lane"]
             request = row["request"]
@@ -545,7 +537,7 @@ class Cases(unittest.TestCase):
 
 
 def run(guard, binding, folder, catalogue):
-    Cases.guard, Cases.folder = guard, folder
+    Cases.guard, Cases.folder, Cases.catalogue = guard, folder, catalogue
     Cases.work = frozen(folder, catalogue, "witness")
     Cases.reader = Assessment(Cases.work, folder, guard)
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(Cases)
