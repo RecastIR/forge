@@ -2,13 +2,15 @@
 
 Use the [frozen objects](sources.json), [cost contract](contract.md),
 [case catalogue](cases.json), [Q5b.1 amendment](amendment.md) and
-[Q5b.2 ownership supplement](ownership.md). The measured code is
-`80438d6af73bd9500a24e55a97dd9ab49f727655`, tree
-`17b3d9fc4431a60f260b4590da7e22a8b669a1fa`. A checkout of the evidence
+[Q5b.2 ownership supplement](ownership.md) and
+[Q5b.3 claim controls](claims.md). The measured code is
+`e5a72aeada8bb83236acb70b65681739ba48e502`, tree
+`ccc1610112cc47fa8f2f883bd1787609f005b828`. A checkout of the evidence
 commit also works. Its reader resolves the last change to the Python or Go
 files here. It checks the five originals against `0304643`, the two amendment
-files against `8dd8858`, the two ownership files against `ada7545` and
-the reviewed publications against `67992e1` and `9fb1bb2`. Keep the two
+files against `8dd8858`, the two ownership files against `ada7545`, the
+two claim files against `196b901` and the reviewed publications against
+`67992e1`, `9fb1bb2` and `681bd80`. Keep the two
 checkouts clean. Use Git objects already present. Stop the affected
 comparison on missing data, changed hashes or unexplained drift.
 
@@ -38,7 +40,7 @@ authorizes a workload.
 
 ## Required Q5a inputs
 
-For Q5b.2 the verified immutable V, T, N, W, J and D roots from Q5b.1
+For Q5b.3 the verified immutable V, T, N, W, J and D roots from Q5b.1
 were available. Their [upstream receipts](evidence/upstream.json) are
 unchanged. Recheck the retained inputs through the existing bindings
 on each invocation that consumes them. To reproduce the upstream roots
@@ -138,6 +140,10 @@ q5b_check published
   controls and history. Check 46 named cases and 34 actual enqueues
   with zero unclassified. After accepting the intact waiter the reader
   must reject the privately repriced copy at `queue-ownership dev/guest_image#1473`.
+  It must also reject the seven [frozen claim changes](claims.json) with
+  their exact diagnostics. Dispatch, stimuli, history, graphs, the full
+  ledger and every verdict decision apart from those controls must match
+  the reviewed Q5b.2 publication.
 * The producer writes `generated`. Its entire inventory is hashed, then
   renamed to `relocated/bundle`. A fresh [reader](audit.py) requires the
   original path absent before and after readback. `R` reopens `B` from

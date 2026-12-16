@@ -95,6 +95,21 @@ trace and commitments.
   cutoff and still incurs target review. Stale seals and additional
   semantic mutations are [separate controls](controls.py).
 
+### Q5b.3 claim controls
+
+A probe binds only to its unaltered frozen event in both the producer and
+the reader. An adverse change to any event field makes a different
+stimulus. The false successes in `grant-bypass` and `ignore-child` alter
+the probe event, so neither copy carries the injection. No producer
+branch names a scenario. Dispatch bytes are unchanged.
+
+`dispatch.ownership.claims` has one entry per [frozen control](claims.json),
+keyed by case and change. Each entry gives the intact and invalid seals,
+the fields that differ from the reconstruction and the exact rejection.
+Only `participants` and the summary ledger hash change in each copy.
+The reader requires all seven entries and compares the remaining dispatch
+verdict with the reviewed Q5b.2 publication.
+
 ### Q5b.2 queue ownership
 
 Each dispatch data object adds `participants`, one entry per actual
@@ -110,8 +125,8 @@ stimuli and exact occurrences. The [producer](lifecycle_test.go) checks
 probe placement, transitions, cost and absence of service before sealing.
 The [reader](admission.py) reconstructs the roles independently, checks
 the submitted queue and validates all cleanup obligations even when
-settlement is held. The original false successes in `grant-bypass` and
-`ignore-child` deliberately suppress the injection. Their honest twins
+settlement is held. The false successes in `grant-bypass` and
+`ignore-child` carry no injection, as described above. Their honest twins
 retain it. Both false copies still fail the original semantic checks.
 
 See `dispatch.ownership.cases` and `dispatch.ownership.census` in the [verdict](evidence/verdict.json)

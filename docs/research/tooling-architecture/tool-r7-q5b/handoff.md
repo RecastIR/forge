@@ -1,14 +1,63 @@
 # Independent review handoff
 
 Review the [freeze](contract.md), [source map](sources.json),
-[Q5b.1 amendment](amendment.md) and [Q5b.2 supplement](ownership.md) first.
+[Q5b.1 amendment](amendment.md), [Q5b.2 supplement](ownership.md) and
+[Q5b.3 claim controls](claims.md) first.
 Review the two calculations against those inputs, then the
 [observations](evidence/verdict.json) against the [controls](cases.json).
 The requested decision is whether this exact offline combination
 demonstrates cumulative accounting and appropriate refusal. No platform,
 resource policy, launch or merge decision is requested.
 
-## Q5b.2 queue participants for independent re-review
+## Q5b.3 review fixes for independent re-review
+
+The Q5b.2 review recommended approval with three non-blocking findings.
+Q5b.3 resolves two and assigns the third to acceptance. The
+[claims freeze](claims.json) fixed every expected diagnostic before the
+implementation. The reviewed Q5b.2 publication `681bd809` is its
+[direct baseline](baseline.py).
+
+**Probe binding.** The producer bound a probe by the raw stimulus. Two
+false-success controls therefore named themselves by ID to avoid the
+injection. The [producer](dispatch_test.go) now binds a probe only when
+no adverse change altered the event, which is the reader's rule. Only
+those two controls alter a probe event, so all 144 dispatch records
+keep their Q5b.2 bytes.
+
+**Claim rejection.** The frozen rule rejects absent, duplicate,
+unsupported and conflicting claims on held paths too. Q5b.2 exercised
+only the confirmed #1473 relabel. The [reader](admission.py) now accepts
+each intact record first, then changes only `participants` in a private
+copy. It repairs the ledger and seal, so exactly `participants` and the
+summary differ. The verifier rejected all seven copies with their frozen
+diagnostics:
+
+| Held case | Private change | Diagnostic |
+| --- | --- | --- |
+| child-open | Field removed | `queue-ownership dev/native_console#1580` |
+| child-open | #260 probe claim repeated | `queue-ownership inventory child-open` |
+| child-open | #260 probe claim omitted | `queue-ownership dev/guest_image#260` |
+| child-open | #260 role changed to `observer` | `queue-ownership dev/guest_image#260` |
+| child-open | #260 transferred to the `dev/guest_image#0` driver | `queue-ownership dev/guest_image#260` |
+| denied | Field removed | `queue-ownership inventory denied` |
+| denied | #1580 driver claim invented without an enqueue | `queue-ownership inventory denied` |
+
+`dispatch.ownership.claims` records each intact and invalid seal. The
+producer's [closure test](lifecycle_test.go) now requires `reconcile` to
+reject an unclassified request, a second enqueue by the focal driver and
+a cheaper request without a bound probe.
+
+**Discoverability.** The experiment boundary in [bindings](bindings.py)
+confines this branch to this directory. The TOOL.R7-Q5b entry in the
+[tooling-architecture index](../README.md) and the Q5b row link in the
+[roadmap](../roadmap.md) belong to the acceptance commit.
+
+The census, the #1473 rejection and all original, Q5b.1, planning and
+historical results are unchanged. Events, history, both full graphs and
+the 1,765-line ledger match the Q5b.2 bytes. The verdict differs from
+Q5b.2 only in `source` and `dispatch.ownership.claims`.
+
+## Q5b.2 queue participants
 
 [Direct comparison](baseline.py) against the reviewed Q5b.1 dispatch
 recovers all 144 prior records exactly after reversing the new field
@@ -270,17 +319,21 @@ The Q4a verdict-line SHA-256 is
 | Verification | Wall s | Combined RSS bytes | Incremental scratch bytes |
 | --- | ---: | ---: | ---: |
 | Retained Q5a.2 replay | 68.3248 | 436,125,696 | 202,110,048 |
-| Q5b.2 L1 | 43.1931 | 316,882,944 | 128,106,208 |
-| Q5b.2 L2 A | 49.4156 | 363,560,960 | 128,329,920 |
-| Q5b.2 L2 B | 51.1204 | 363,249,664 | 128,267,776 |
-| Fresh read R | 31.5004 | 365,084,672 | 3,642,688 |
-| Comparison C | 0.7379 | 95,256,576 | 8,512 |
-| Packaging P | 5.3243 | 202,883,072 | 2,728,864 |
+| Q5b.3 L1 | 39.4207 | 310,820,864 | 128,073,504 |
+| Q5b.3 L2 A | 50.1010 | 364,380,160 | 128,193,792 |
+| Q5b.3 L2 B | 49.2223 | 367,198,208 | 128,255,296 |
+| Fresh read R | 32.2608 | 365,150,208 | 3,654,976 |
+| Comparison C | 0.8079 | 95,076,352 | 8,512 |
+| Packaging P | 6.2953 | 205,357,056 | 2,728,864 |
 
-Q5b.2 reused the verified Q5a.2 deliveries, replay, comparison and two
+Q5b.3 reused the verified Q5a.2 deliveries, replay, comparison and two
 negative checks. All fresh checks above passed on their first attempt.
 The monitor receipts in this package cover L1 through C. Packaging
-metrics are from the separate private invocation.
+metrics are from the separate private invocation. The Q5b.2 measurements
+remain in the
+[Q5b.2 receipts](https://github.com/RecastIR/forge/blob/681bd809ee6048da326e1324682d939d230c3aeb/docs/research/tooling-architecture/tool-r7-q5b/evidence/resources.json).
+Before the monitored runs, a private read-only probe against the Q5b.2
+records produced all seven frozen diagnostics.
 
 Each invocation used one development slot and no heavy allocation. These
 are sampled or high-water verifier measurements with the limitations in
@@ -332,4 +385,4 @@ D-F withheld. Retain all nine coverage and four evidence failures, A1.2,
 all nine BUILD obligations, failed Release and open application F2.
 Keep #129 and #133 frozen. #137, #139 and #140 stay independent.
 Darwin reservation, containment, launch authority and polling cost remain
-open. R1 remains open. Stop at independent Q5b.2 re-review.
+open. R1 remains open. Stop at independent Q5b.3 re-review.

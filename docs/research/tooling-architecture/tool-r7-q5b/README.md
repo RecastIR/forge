@@ -1,6 +1,12 @@
-# TOOL.R7-Q5b.2 · Can the next operation still finish?
+# TOOL.R7-Q5b.3 · Can the next operation still finish?
 
 **Ready for independent offline re-review. Host admission stays blocked.**
+The producer and reader now bind a probe by the same rule: only the
+unaltered frozen event. The producer no longer names any control. Seven
+private claim changes on two held cases each fail with their frozen
+diagnostic. Dispatch, stimuli, history, graphs and the ledger match the
+Q5b.2 bytes. [Claim rules](claims.md) · [Frozen controls](claims.json)
+
 All 34 enqueues across 46 named cases have verified roles. The two
 #260 requests are queue-only probes. The #1473 waiter belongs to a
 started image driver. The reader rejected a resealed copy that hid its
@@ -140,15 +146,18 @@ unpriced costs remain unknown. CTest remains the sole scheduler.
 | Q5b.1 reviewed publication | `9fb1bb23c959d00b1151b5df825681305fefed77` | `32260e32df77a39e5b32b3cb646f7121ade5dae1` |
 | Q5b.2 ownership freeze | `ada75459b9bb0b07406d4dec1719f4125872cc4c` | `42ce351685f728d830fd4f24d5213447075c3cfb` |
 | Q5b.2 measured correction | `80438d6af73bd9500a24e55a97dd9ab49f727655` | `17b3d9fc4431a60f260b4590da7e22a8b669a1fa` |
+| Q5b.2 reviewed publication | `681bd809ee6048da326e1324682d939d230c3aeb` | `ba79d63c8e3e0421e5c7ef322984d657bad8f972` |
+| Q5b.3 claims freeze | `196b9016b39436b07191eb08e452e1999edae547` | `db8b7a5849ed23a237978a9b7a0366964caef761` |
+| Q5b.3 measured correction | `e5a72aeada8bb83236acb70b65681739ba48e502` | `ccc1610112cc47fa8f2f883bd1787609f005b828` |
 
 The [comparison](evidence/comparison.json) matches all deterministic bytes
 across two independent productions and a fresh relocated read. The
 1,765-line expanded ledger has SHA-256
-`273a073f42571a73969857e89d55184442b98bb21654b3dc1aab257b72357bd0`.
-The verdict including LF has SHA-256
-`942c23810b01aaaa0bb445b8f3171ac555f8ffca3d429a21cd12767467ae8db0`.
+`273a073f42571a73969857e89d55184442b98bb21654b3dc1aab257b72357bd0`,
+unchanged from Q5b.2. The verdict including LF has SHA-256
+`da3dfba4b4592f5cd50ce935498c934c413f046d39b854b9d0adf2512b146ce2`.
 [File digests](evidence/SHA256SUMS) cover variable measurements separately.
 The manifest has SHA-256
-`7d4816668bc4406414eeae86d9600e95706e3835d586477523d9a8c73187aff5`.
+`c27778bb0e84e4c2ddac08c8b012e449c994315d0c8d46d3ab6db51e49f0057e`.
 This is author self-review and independent code-path verification.
 Independent acceptance remains outstanding.
