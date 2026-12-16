@@ -7,10 +7,11 @@ Even pooling all three phases leaves at most 417 seconds before overhead.
 Keep the [current refusal][refusal] and [phase limits][limits].
 
 **Next action.** The campaign preparation owner should bound the first
-unpriced interval, `A`. Start one external monotonic clock **before workspace
-setup** and read it at **verified bootstrap handoff**, just before
-`-prepare-build`. Record both timestamps, uncertainty, checkout, official
-toolchain, cache state, successful exit and artifact identity. A separately
+unpriced interval, `A`. Start one external monotonic clock **at wall start**,
+before admission and workspace setup, and read it at **verified bootstrap
+handoff**, just before `-prepare-build`. Record both timestamps, uncertainty,
+checkout, official toolchain, cache state, successful exit and artifact
+identity, and show that no charged work preceded the clock. A separately
 authorized observation can disprove a bound. One fast sample cannot prove it.
 
 In whole seconds rounded up, `P = A + R` covers all preparation outside
@@ -104,10 +105,14 @@ reduced ceilings in a newly signed manifest. No such evidence exists.
 Run with `python3 -I -B -S` on standard input. These are synthetic checks.
 Fast commands and shared deadlines earn no credit.
 Replay keeps 240 s. Custody keeps 300 s with no launches.
+The constants carry those policies. The assertions test only totals and
+per-phase limits.
 
 ```python
 # Shared, BUILD, private CTest. Every input is in whole seconds.
 limits = (480, 480, 600)
+# Per-invocation outer seconds from expect.tsv. Paired CTest children keep
+# both 15 s charges. The totals match the schedule's "seconds" field.
 reserved = (26*15 + 6, 14*21 + 3*6 + 10, 28*15)
 room = tuple(a-b for a, b in zip(limits, reserved))
 window = 120 + 1
@@ -125,6 +130,7 @@ def fits(p, overhead, transfer):
 assert 600 + sum(limits) + 240 == 2400 == 2700 - 300
 assert need == 605 and not fits(0, zero, zero)
 assert 600 - 4*window == 116 < window
+assert reserved == (396, 322, 420)
 assert room == (84, 158, 180) and sum(room) - 5 == 417
 assert fits(417, zero, room) and not fits(418, zero, room)
 assert fits(79, zero, (84, 0, 0)) and fits(153, zero, (0, 158, 0))
@@ -134,9 +140,9 @@ assert not fits(175, (0, 0, 1), (0, 0, 180))
 assert not fits(0, (0, 0, None), (0, 0, 5))
 assert not fits(None, zero, (0, 0, 5))
 assert fits(176, zero, (0, 1, 180))
-assert not fits(0, zero, (0, 0, 4))  # no early finish or custody credit
-assert not fits(0, zero, (0, 5, 5))  # no duplicate funding
-assert not fits(176, zero, (0, 0, 180))  # no discount for paired cases
+assert not fits(0, zero, (0, 0, 4))  # one second short
+assert not fits(0, zero, (0, 5, 5))  # overfunded: the total must be exact
+assert not fits(176, zero, (0, 0, 180))  # CTest alone cannot fund P = 176
 ```
 
 ## L1 focused review
@@ -151,9 +157,10 @@ from the candidate at `482f269`. Q5a keeps that original base.
 
 [L1 checks][recipe] covered 20 [frozen inputs][frozen], 43 V.0 and 48 V.0a
 checksums, [five source maps][maps], nesting, ordered joins, clock windows,
-a second calculation, pinned links, scope and whitespace. The memo changes
-the Git tree and falls outside [application][app], [campaign][campaign],
-[research trigger][trigger] and evidence inputs. The PR records the final
+a second calculation, pinned links, scope and whitespace. The memo and a
+one-line pointer in CI.LOCAL.0 change the Git tree and fall outside
+[application][app], [campaign][campaign], [research trigger][trigger] and
+evidence inputs. The PR records the final
 head, tree and check results. L1 tests the accounting only. No archived program,
 harness, build, inventory, observer, native or hosted run.
 
@@ -166,8 +173,9 @@ Preserve [all holds][holds] and [exclusions][stops], both quarantines,
 claims, markers, aliases, protected originals, copies and failures.
 Settlement is **UNCONFIRMED**. CUST-01 covers only six missing temporary
 originals. Keep [R1][r1], H2 and [polling-cost F3][f3]
-separate. Independent TOOL and BUILD reviews, maintainer signature and fresh
-execution authority remain required.
+separate. In H2 the [T06 before witness][h2] transcribes V.0's duration
+check instead of running it. Independent TOOL and BUILD reviews,
+maintainer signature and fresh execution authority remain required.
 
 [refusal]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0a/allocation.md#L30-L51
 [limits]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0/allocation.md#L10-L52
@@ -222,4 +230,5 @@ execution authority remain required.
 [holds]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0/allocation.md#L115-L124
 [stops]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0a/allocation.md#L46-L69
 [r1]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0a/continuity.md#L188-L202
+[h2]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0a/adverse.py#L249-L266
 [f3]: https://github.com/RecastIR/forge/blob/9dc48a0f94ab58269c339a4b346ae0425e78fedc/docs/research/tooling-architecture/tool-r7-q3b-v0/observers.md#L126-L138
