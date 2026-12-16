@@ -55,10 +55,11 @@ custody copies still need bounds.
 
 [Events](evidence/events.jsonl) contain only the input, case ID and, for
 a challenge, a producer-side change. The immutable [catalogue](cases.json)
-is the reader's source of those inputs. [Dispatch](evidence/dispatch.gz)
-has 113 entries in lockstep with the events. Each named case has a fresh
-intact twin. Each of 13 challenges also has the honestly recorded failed
-case with the same event digest. The producer hashes canonical event JSON
+and [amendment](amendment.json) bind the inputs. [Dispatch](evidence/dispatch.gz)
+has 144 entries in lockstep with the events. The first 113 input lines
+are byte-identical to the reviewed stimuli. Each of the original 37
+named cases has a fresh intact twin. Each of the original 13 challenges also
+has the honestly recorded failed case with the same event digest. The producer hashes canonical event JSON
 without LF, the full data object within the summary, and the complete
 record excluding its seal. Independent acceptance always uses the original
 trace and commitments.
@@ -88,11 +89,75 @@ trace and commitments.
   capacity, settlement and clearance are separate fields.
 * The [reader](admission.py) reconstructs the original receipt first. For
   adverse copies it also checks every dependent field under the changed
-  premise, after seal verification. The false copy must report success,
+  premise, after seal verification. Each of the original 13 false copies must report success,
   disagree materially with the original and yield the precise frozen
   rejection. `credit-cleanup` claims primary success one nanosecond before
   cutoff and still incurs target review. Stale seals and additional
   semantic mutations are [separate controls](controls.py).
+
+### Q5b.1 receipt changes
+
+[Baseline replay](baseline.py) uses the pinned Git objects and checks the
+five original files separately from the amendment. It joins only the 37
+original case IDs. See `dispatch.reconciliation` for the four before/after
+comparisons and all 27 previously missing drivers by ID, with raw Q4a
+disposition, launch count, corrected owner record, aggregate and costs.
+The original checks, authorities, continuations, launch windows, non-starts,
+assertions, decision vectors, outcomes and clearance are verified unchanged.
+
+A field comparison of all 113 original records, including repetitions,
+found 37 changes to existing event lists (26 named cleanups and 11
+honest twins) and 27 changes to existing queues (19 explicit stops on
+empty queues, six corrected watchdogs and two suppressed tied grants).
+These counts include repeats only for the wire comparison. None of the
+other original payload fields changed. All 113 summary ledger hashes and
+record seals changed because the data gained the fields below.
+
+* `stop` is null on normal completion. Otherwise it gives the first effective
+  timestamp, stage, cause, account and occurrence. `watchdogs` records
+  occurrence, original expiry, observation and lateness independently.
+  The earlier deadline wins even when its observation comes later.
+  `queue` records stop even before first enqueue, then immediate cancellations.
+  Zero-delay cancellation also suppresses a tied grant. The staggered start
+  control separately proves cancellation of a previously granted request.
+  An overflow before launch records refusal at the last valid synthetic
+  instant. No foreign clock or Q4a tick is converted to an absolute time.
+* `q4a` is the child or non-start disposition. The original proof and
+  exclusions stay local to that owner. `retirements` gives each driver ID,
+  exclusive cleanup cutoff, observed start, end, state and reason. Open rows
+  carry null endpoints. The original driver, stack and any waiting image
+  driver have distinct obligations. `events` retains completed observations
+  and adds the observed cleanup spans. A stopped in-flight publication keeps its actual observation. No observation follows from
+  the unused part of a reserve.
+* `settlement` now combines all applicable owners. `settled_ns` gives the last
+  required confirmed cleanup end, or null when held or no driver started.
+  The decision's launch count remains the count of focal children.
+  `closed` describes admission only. Workload failure and clearance remain
+  independent of the disposition.
+* `costs` records the union of observed job intervals (including waits), the
+  last observed job and allocation endpoints, weighted worker demand, and
+  the union and sum of retirement intervals. The wall begins at zero.
+  Job time excludes the leading offset and final custody. The simulation
+  assigns three workers to build, two to the shared fixture, zero to the
+  external queue, scheduling gap and prework offset, and one to each
+  other exclusive job interval. An in-driver queue occupies its slot.
+  Child service replaces the enclosing span during that service. Open
+  intervals contribute no guessed remainder. Endpoints are observations,
+  never a claim that an incomplete job finished.
+* `waiter` is null without the added FIFO request. Otherwise it records the
+  image link, first use, original launcher, arrival, suite expiry, protected
+  and remaining suite costs, and suite, job and allocation slack at entry.
+  The input adds `wait` from the frozen amendment for that case. A forged
+  start adds `foreign_start`, an open event and a held disposition.
+* The last 31 entries contain nine new honest scenarios and eleven pairs
+  of intact and adverse receipts. `dispatch.amendment` gives their outcomes
+  and exact semantic diagnostics. Each adverse copy is checked against
+  its own single changed premise and against the independent reconstruction.
+  Changes confined to aggregate claims preserve the data hash while changing
+  the record seal. Data changes also replace the ledger digest. The ledger
+  retains 37 dispatch summaries and the unchanged planning lines.
+  The verdict, comparison and impact records bind the amended source.
+  Resource, upstream and run records describe the fresh invocations.
 
 ## Planning
 

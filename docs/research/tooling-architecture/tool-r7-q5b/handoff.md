@@ -1,15 +1,73 @@
 # Independent review handoff
 
-Review the [freeze](contract.md) against the [source map](sources.json)
-first. Review the two calculations against that freeze, then the
+Review the [freeze](contract.md), [source map](sources.json) and
+[separate amendment](amendment.md) first. Review the two calculations against that freeze, then the
 [observations](evidence/verdict.json) against the [controls](cases.json).
 The requested decision is whether this exact offline combination
 demonstrates cumulative accounting and appropriate refusal. No platform,
 resource policy, launch or merge decision is requested.
 
-## C09 results
+## Q5b.1 results for re-review
 
-The [113 dispatch records](evidence/dispatch.gz) include 50 fresh intact
+The [reconstruction](admission.py) derives deadlines from launcher and
+command inputs and independently prices concurrent intervals by an
+endpoint sweep. The [Go simulation](dispatch_test.go) processes due timers
+before each admission boundary. The [FIFO and owner checks](lifecycle_test.go)
+latch closure once and merge elapsed intervals in start order. See the
+[receipt changes](readback.md) and [original IDs](amendment.json).
+
+| Original watchdog | Reviewed stop ns | Corrected stop ns | Observed lateness ns |
+| --- | ---: | ---: | ---: |
+| command-watchdog | 267099000000 | 266999000000 | 0 |
+| command-late | 267099000001 | 266999000000 | 1 |
+| companion-late | 280101000000 | 280000000000 | 1000000 |
+| publication-late | 280999000000 | 280000000000 | 899000000 |
+
+The added image link #1473 queues at 266 s with 20 s of suite slack
+after 62 s protected work and 32 s remaining work. Its earlier work
+through #1472 is a synthetic prefix. At 266.999 s the console command
+watchdog closes admission and cancels that waiter. The image driver
+cleans up while the child drains and settles. The active permit releases
+at 267.099 s. Console driver cleanup occupies 267.099–267.199 s within
+the original 267.999 s cutoff. The workload still fails. Including stack,
+retirement costs 300 ms elapsed and 400 ms of worker demand.
+
+| Original cases | Count | Driver result | Aggregate confirmed / held |
+| --- | ---: | --- | ---: |
+| Refused or cancelled before child launch | 23 | 23 timely | 18 / 5 |
+| Watchdog or refusal after one child | 3 | 3 timely | 3 / 0 |
+| Outstanding second child | 1 | Open, child outstanding | 0 / 1 |
+| Two children and publication | 9 | 9 timely | 9 / 0 |
+| Overflow before driver start | 1 | No charge | 1 / 0 |
+
+The overflow disposition comes only from the Q4a non-start proof.
+In grant-minus-ms both drivers independently retire during
+237.001–237.101 s. Job and allocation each advance 100 ms while two
+worker slots contribute 200 ms. Of the original 27 omissions, 26 now have
+one observed interval and one remains explicitly open. Five Q4a holds
+survive timely driver retirement. An unresolved child retains its intent
+and exclusions. The original 21 confirmed and six held dispositions for
+the affected set survive for independently checked reasons.
+
+All nine amendment scenarios matched. Stack starts 1 ms earlier in
+stack-first. Its 279.999 s expiry survives the later publication failure.
+The console cleanup ends exactly at its original 280.999 s retirement
+boundary and remains held. The two 280 s races suppress a tied grant or
+cancel a prior grant before a tied start. The late-publication boundary
+admits 280999999999 ns, holds 281000000000 and 281000000001 ns.
+Missing and unconfirmed driver evidence each hold despite Q4a confirmation.
+
+The reader accepted each of eleven intact twins before rejecting its
+resealed copy. It identified the late stop, a start 50 ms into retirement,
+a start exactly at expiry, replacement of the stack failure, omitted,
+duplicated and substituted charges, unsupported confirmation for missing
+or unconfirmed retirement, an extended cleanup cutoff and confirmation
+at child release. The verdict binds each diagnostic to the affected
+occurrence and both seals.
+
+## Original C09 results
+
+The first 113 of [144 dispatch records](evidence/dispatch.gz) include 50 fresh intact
 twins, 37 named cases, 13 additional honest refusals and 13 resealed
 success claims. Six of the 37 named cases fit, one completes with review
 and 30 fail with incomplete execution receipts. The reader agrees with
@@ -178,11 +236,11 @@ The Q4a verdict-line SHA-256 is
 
 | Verification | Wall s | Combined RSS bytes | Incremental scratch bytes |
 | --- | ---: | ---: | ---: |
-| Q5a.2 replay | 68.9458 | 434,126,848 | 202,110,048 |
-| Q5b L1 | 40.4687 | 317,374,464 | 128,185,344 |
-| Q5b L2 A | 52.1658 | 362,676,224 | 128,288,736 |
-| Q5b L2 B | 46.2894 | 365,592,576 | 128,309,440 |
-| Fresh read R | 28.1172 | 364,576,768 | 3,618,112 |
+| Q5a.2 replay | 68.3248 | 436,125,696 | 202,110,048 |
+| Q5b.1 L1 | 37.3954 | 319,078,400 | 128,350,656 |
+| Q5b.1 L2 A | 46.5942 | 367,411,200 | 128,391,968 |
+| Q5b.1 L2 B | 46.5005 | 367,362,048 | 128,387,776 |
+| Fresh read R | 30.5694 | 360,808,448 | 3,630,400 |
 
 Each invocation used one development slot and no heavy allocation. These
 are sampled or high-water verifier measurements with the limitations in
@@ -193,7 +251,16 @@ disk. Go observes data only. Q5b transfers no real resource or process
 ownership. Sampling cannot certify native containment, cleanup or any
 future peak.
 
-Development failures were retained privately. Nested sandbox setup first
+The first Q5b.1 focused invocation at f401d21 stopped at Go vet with
+`publication redeclared in this block`. Exit 1, 23.1018 s, 313,901,056
+sampled RSS bytes and 128,144,064 scratch bytes were retained with the
+private logs. No Go tests or Q5b.1 readback ran after that failure. The renamed
+constant passed a fresh L1 at 94621d7. Further self-review added direct
+re-entry probes, required every started owner before adverse injection,
+and checked the original stimulus prefix at 822a1ae. The table above
+covers the final cohort.
+
+Earlier Q5b development failures were retained privately. Nested sandbox setup first
 failed before the network-denied profile could start. Early checks
 misclassified one pre-existing non-start in the bad archive, assumed
 driver-only property shapes on other rows and invoked a Git fact extractor
@@ -224,4 +291,4 @@ D-F withheld. Retain all nine coverage and four evidence failures, A1.2,
 all nine BUILD obligations, failed Release and open application F2.
 Keep #129 and #133 frozen. #137, #139 and #140 stay independent.
 Darwin reservation, containment, launch authority and polling cost remain
-open. Stop at independent Q5b review.
+open. R1 remains open. Stop at independent Q5b.1 re-review.

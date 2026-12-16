@@ -1,6 +1,17 @@
-# TOOL.R7-Q5b · Can the next operation still finish?
+# TOOL.R7-Q5b.1 · Can the next operation still finish?
 
-**Ready for independent offline review. Host admission stays blocked.**
+**Ready for independent offline re-review. Host admission stays blocked.**
+At 266.999 s the command watchdog closes dispatch and cancels the image
+waiter. The active child retires at 267.099 s. The enclosing driver
+finishes its separate cleanup at 267.199 s. The command stays failed.
+[Before and after](handoff.md) · [Amendment](amendment.md) ·
+[Machine-readable controls and omissions](amendment.json)
+
+All 37 original decisions survive. The 27 missing driver records now
+resolve to 26 observed cleanups and one open obligation. The verifier
+rejected all 11 additional resealed controls. Both full graphs, the
+planning ledger entries and historical outputs match the reviewed bytes.
+
 A two-millisecond wait consumes the original one-millisecond margin and
 stops the mandatory Dev console build before launch. An intact synthetic
 sequence reaches publication and confirmed settlement. A separate upper
@@ -116,14 +127,19 @@ unpriced costs remain unknown. CTest remains the sole scheduler.
 | Candidate after #138 | `9fb031674779890494dae945bd7795f350d3ace8` | `6f5947d5e54182798347c6d4db8250cacdf8ce27` |
 | Read-only Q5a.2 | `c3960bd1f9c29f973c7cf1eaadbd1dbe57ec7e4e` | `460220a612a37e35982df7c52faab25d23d1d911` |
 | Q5b freeze | `03046439a0b041c718ba04105a21599c006f083f` | `2f9ce41716cf956a710ece95f019b064672177b6` |
-| Measured implementation | `6871501520dfcee4221c87e48367cde3d2e226ad` | `36a3736f439c20e2d64a15d3a17ca40d4a636879` |
+| Original implementation | `6871501520dfcee4221c87e48367cde3d2e226ad` | `36a3736f439c20e2d64a15d3a17ca40d4a636879` |
+| Reviewed publication | `67992e1bc7dfe146bea7d250a66bdbc04f9c04f3` | `33cac901d1e77a034c846de741384252e6387c3f` |
+| Q5b.1 amendment | `8dd8858c40e13d6fe9aedba5f70aad861b0d7ee3` | `fe81e9cc176630714757b8aa2fa0305a4552f8c5` |
+| Measured correction | `822a1aed6df9eec5ce9de18fd34771eb8f856186` | `08e58bd03a159051e338cff463f60f96f5932fe3` |
 
 The [comparison](evidence/comparison.json) matches all deterministic bytes
 across two independent productions and a fresh relocated read. The
 1,765-line expanded ledger has SHA-256
-`f7f3af5125d2a286458f8304d6de814b220fb2a315eaa3d90e74f40797031dd9`.
+`ea6aa1cb293a0520c68dc9cd115475fffda82361b94cff12ce1b5e10c345859a`.
 The verdict including LF has SHA-256
-`abd380468e1491bba78fe2ce8a3c6d992542f0dcbf02f1b1242f8732fb58728f`.
+`0b52623de1c514a8d8f10260708084fafd2132d17d15e146c388352a26d5474e`.
 [File digests](evidence/SHA256SUMS) cover variable measurements separately.
+The manifest has SHA-256
+`580f1f7cee197a9213472bf01976d81b6498d6e3fd58a3a7364dcb9d8dcd2da0`.
 This is author self-review and independent code-path verification.
 Independent acceptance remains outstanding.

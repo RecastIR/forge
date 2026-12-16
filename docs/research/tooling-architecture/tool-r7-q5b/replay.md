@@ -1,11 +1,12 @@
 # Reproduce the offline result
 
 Use the [frozen objects](sources.json), [cost contract](contract.md) and
-[case catalogue](cases.json). The measured code is
-`6871501520dfcee4221c87e48367cde3d2e226ad`, tree
-`36a3736f439c20e2d64a15d3a17ca40d4a636879`. A checkout of the evidence
+[case catalogue](cases.json) with the [Q5b.1 amendment](amendment.md). The measured code is
+`822a1aed6df9eec5ce9de18fd34771eb8f856186`, tree
+`08e58bd03a159051e338cff463f60f96f5932fe3`. A checkout of the evidence
 commit also works. Its reader resolves the last change to the Python or Go
-files here and checks all frozen files against `0304643`. Keep the two
+files here. It checks the five originals against `0304643`, the two amendment
+files against `8dd8858` and the reviewed evidence against `67992e1`. Keep the two
 checkouts clean. Use Git objects already present. Stop the affected
 comparison on missing data, changed hashes or unexplained drift.
 
@@ -118,11 +119,14 @@ q5b_check published
   reopen 24 challenges with the existing readers. The script runs
   `gofmt -l`, `go vet -p=1` and
   `go test -v -p=1 -parallel=1 -count=1 -run PATTERN` against the sorted
-  five `*_test.go` files. [Exact anchored selections](verify.py) must
-  report every pass with no skips. L1 covers dispatch, arithmetic,
+  six `*_test.go` files. [Exact anchored selections](verify.py) must
+  report every pass with no skips. L1 covers dispatch, closure, arithmetic,
   history, both witnesses, parent bindings and the planning controls.
   Each L2 run adds both complete planning graphs at both service levels
-  with and without serialization.
+  with and without serialization. [Reviewed comparisons](baseline.py) check
+  the original manifest and dispatch directly at the immutable revision,
+  the first 113 input lines, all 37 decisions, both graphs, the planning
+  ledger, both witness summaries, planning controls and historical outputs.
 * The producer writes `generated`. Its entire inventory is hashed, then
   renamed to `relocated/bundle`. A fresh [reader](audit.py) requires the
   original path absent before and after readback. `R` reopens `B` from
