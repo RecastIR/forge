@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "reviewed": "908fc75f3eed8469b4fa70bcfb092639c72fefa7",
+  "corrections": "3cfe3c249a11693cb336160240619c7f21fab08e",
+  "reader": "8c20446d27edadbd42f747de6a2b7ee90a117ee8",
+  "original_watchdog_sha256": "931314f42c3bb10b7684051babf62f6e5119011f998fb783048fe6d289137489",
+  "inputs": {"dev": ["release", "negative"], "sanitize": ["debug"]},
+  "counts": {
+    "witness": {"release": [53, 39, 63], "negative": [19, 8, 16]},
+    "full": {"release": [788, 586, 1043], "negative": [550, 449, 132], "debug": [788, 586, 1043]}
+  },
+  "complete_failure": {"profile": "witness", "watchdogs": {"dev/native_console": 180}, "files": 231},
+  "controls": [
+    {"id":"C08.post-watchdog","profile":"witness","occurrence":"release/inputs#0","rule":"acquisition.state"},
+    {"id":"C08.blocked-acquisition","profile":"witness","occurrence":"release/worker-1#1","rule":"acquisition.state"},
+    {"id":"C08.blocked-result","profile":"witness","occurrence":"release/worker-1#9","rule":"terminal.outcome"},
+    {"id":"C08.blocked-cleanup","profile":"witness","occurrence":"negative/controls#1","rule":"retirement.unexpected"},
+    {"id":"C08.blocked-stream","profile":"witness","occurrence":"release/worker-1#1","rule":"stream.unexpected"},
+    {"id":"C08.blocked-effects","profile":"witness","occurrence":"negative/controls#12","rule":"effect.bytes"},
+    {"id":"C08.green-xml","profile":"witness","occurrence":"dev/ctest#0","rule":"junit.summary"},
+    {"id":"C10.blocked-release","profile":"witness","occurrence":"release/worker-1#1","rule":"execution.unplanned"},
+    {"id":"C10.blocked-negative","profile":"witness","occurrence":"negative/controls#1","rule":"execution.unplanned"},
+    {"id":"C10.fabricated-block","profile":"witness","occurrence":"release/inputs#0","rule":"acquisition.state"},
+    {"id":"C10.omitted-call","profile":"witness","occurrence":"negative/controls#1","rule":"execution.missing"},
+    {"id":"C10.missing-block","profile":"witness","occurrence":"negative/controls#1","rule":"terminal.missing"},
+    {"id":"C10.sanitize-launch","profile":"parent","occurrence":"debug/inputs#0","rule":"acquisition.state"},
+    {"id":"C10.sanitize-partial","profile":"jump","occurrence":"sanitize/ctest#1","rule":"projection.unsupported"},
+    {"id":"C12.blocked-publication","profile":"witness","occurrence":"negative/controls#17","rule":"publication.files"},
+    {"id":"C12.blocked-product","profile":"witness","occurrence":"release/worker-1#9","rule":"manifest.files"},
+    {"id":"C12.blocked-stray","profile":"witness","occurrence":"release/worker-1#1","rule":"file.blocked"}
+  ]
+}
