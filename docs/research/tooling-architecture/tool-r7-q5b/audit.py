@@ -14,8 +14,8 @@ from controls import planning_controls, receipt_controls
 from history import verify_history
 from inventory import contradictory, reconcile
 from planning import check_profiles
-from wire import (AMEND, AMENDMENT, CASES, FREEZE, HERE, MIB, SELF, SOURCES, encode, file, git,
-                  lines, load, need, sha, trusted_root, write)
+from wire import (AMEND, AMENDMENT, CASES, FREEZE, HERE, MIB, OWNERSHIP, OWNERSHIP_FREEZE, SELF,
+                  SOURCES, encode, file, git, lines, load, need, sha, trusted_root, write)
 
 CORE = {"events.jsonl","dispatch.gz","history.json","history.gz"}
 DETAIL = {p+"-"+k+".gz" for p in ("parent","jump") for k in ("fifo","rows")}
@@ -26,7 +26,11 @@ def identity():
     commit,tree = git("log","-1","--format=%H %T","--",str(SELF)+"/*.py",str(SELF)+"/*.go").decode().split()
     need(git("merge-base",FREEZE,commit).decode().strip()==FREEZE,"implementation parent")
     need(commit!=AMENDMENT and git("merge-base",AMENDMENT,commit).decode().strip()==AMENDMENT,"amendment ancestry")
+    need(commit!=OWNERSHIP_FREEZE and git("merge-base",OWNERSHIP_FREEZE,commit).decode().strip()==OWNERSHIP_FREEZE,
+         "ownership ancestry")
     return dict(measured=commit,tree=tree,freeze=FREEZE,candidate=revision("candidate"),
+                ownership=OWNERSHIP_FREEZE,ownership_sha256=sha(file(HERE/"ownership.json")),
+                q5b1=OWNERSHIP["reviewed"],q5b1_manifest=OWNERSHIP["manifest"],
                 amendment=AMENDMENT,amendment_sha256=sha(file(HERE/"amendment.json")),
                 reviewed=AMEND["reviewed"],reviewed_manifest=AMEND["manifest"],
                 q5a=revision("q5a"),reader=revision("reader"),source_map=sha(file(HERE/"sources.json")))

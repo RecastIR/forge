@@ -3,39 +3,45 @@ from collections import Counter
 import gzip
 from io import BytesIO
 
-from wire import (AMEND, AMENDMENT, CASES, FREEZE, HERE, MIB, SELF, SOURCES, encode, file,
-                  git, lines, load, need, parse, sha)
+from wire import (AMEND, AMENDMENT, CASES, FREEZE, HERE, MIB, OWNERSHIP, OWNERSHIP_FREEZE,
+                  SELF, SOURCES, encode, file, git, lines, need, parse, sha)
 
 OLD = AMEND["reviewed"]
 MANIFEST = "SHA256SUMS"
 
 
-def original(name):
-    ref = f"{OLD}:{SELF}/evidence/{name}"
+def original(name, revision=OLD):
+    ref = f"{revision}:{SELF}/evidence/{name}"
     need(0<int(git("cat-file","-s",ref))<=8*MIB, "reviewed member bound")
     return git("show",ref)
 
 
 def binding():
     base = SOURCES["roles"]["candidate"]["commit"]
-    need(git("show","-s","--format=%T %P",OLD).decode().split()==[AMEND["tree"],AMEND["measured"]]
-         and git("merge-base","--all",base,OLD).decode().split()==[base]
-         and git("merge-base",FREEZE,AMEND["measured"]).decode().strip()==FREEZE,"reviewed lineage")
+    bind_review(base, FREEZE, AMEND, AMENDMENT, "amendment")
+    bind_review(base, AMENDMENT, OWNERSHIP, OWNERSHIP_FREEZE, "ownership")
     policy = str(SELF.parent/"tool-r7-q3/settlement.md")
     need(sha(git("show",base+":"+policy))==AMEND["settlement_policy"]==sha(file(SELF.parent/"tool-r7-q3/settlement.md")),
          "deadline policy")
-    need(git("rev-parse",AMENDMENT+"^").decode().strip()==OLD and
-         git("merge-base",AMENDMENT,"HEAD").decode().strip()==AMENDMENT,"amendment lineage")
-    files = git("diff","--name-only",OLD,AMENDMENT).decode().splitlines()
-    need(files==[str(SELF/name) for name in ("amendment.json","amendment.md")],"amendment membership")
+
+
+def bind_review(base, prior, spec, freeze, stem):
+    reviewed = spec["reviewed"]
+    need(git("show","-s","--format=%T %P",reviewed).decode().split()==[spec["tree"],spec["measured"]]
+         and git("merge-base","--all",base,reviewed).decode().split()==[base]
+         and git("merge-base",prior,spec["measured"]).decode().strip()==prior,"reviewed lineage "+stem)
+    need(git("rev-parse",freeze+"^").decode().strip()==reviewed and
+         git("merge-base",freeze,"HEAD").decode().strip()==freeze,"freeze lineage "+stem)
+    files = git("diff","--name-only",reviewed,freeze).decode().splitlines()
+    need(files==[str(SELF/(stem+ext)) for ext in (".json",".md")],"freeze membership "+stem)
     for path in files:
-        need(file(HERE/path.split("/")[-1])==git("show",AMENDMENT+":"+path),"changed amendment "+path)
-    manifest = original(MANIFEST)
-    need(sha(manifest)==AMEND["manifest"],"reviewed manifest")
-    members = git("ls-tree","--name-only",OLD+":"+str(SELF)+"/evidence").decode().splitlines()
+        need(file(HERE/path.split("/")[-1])==git("show",freeze+":"+path),"changed freeze "+path)
+    manifest = original(MANIFEST,reviewed)
+    need(sha(manifest)==spec["manifest"],"reviewed manifest "+stem)
+    members = git("ls-tree","--name-only",reviewed+":"+str(SELF)+"/evidence").decode().splitlines()
     need(len(members)==17 and MANIFEST in members and
-         manifest==b"".join((sha(original(n))+"  "+n+"\n").encode() for n in members if n!=MANIFEST),
-         "reviewed evidence")
+         manifest==b"".join((sha(original(n,reviewed))+"  "+n+"\n").encode() for n in members if n!=MANIFEST),
+         "reviewed evidence "+stem)
 
 
 def expanded(name):
@@ -112,13 +118,32 @@ def reconcile_dispatch(current,rows):
     return dict(stops=stops,omissions=reconciliation,totals=dict(totals))
 
 
+def compare_participants(source):
+    """Rebuild every Q5b.1 line by reversing only the ownership addition."""
+    reviewed = OWNERSHIP["reviewed"]
+    prior = original("dispatch.gz",reviewed)
+    need(sha(prior)==OWNERSHIP["dispatch"],"Q5b.1 dispatch")
+    with gzip.GzipFile(fileobj=BytesIO(prior)) as stream:
+        before = list(lines(stream,limit=8*MIB))
+    need(len(before)==144 and sha(b"".join(before))==OWNERSHIP["expanded"],"Q5b.1 records")
+    with gzip.open(source/"dispatch.gz") as stream:
+        for raw, old in zip(lines(stream,limit=8*MIB),before,strict=True):
+            row = parse(raw,True)
+            del row["data"]["participants"], row["seal"]
+            row["summary"]["ledger"] = sha(encode(row["data"]))
+            row["seal"] = sha(encode(row))
+            need(encode(row)+b"\n"==old,"changed Q5b.1 dispatch "+row["id"])
+
+
 def preserved(source,directory,result):
     names = ["history.json","history.gz"]
     need(file(source/"events.jsonl").startswith(original("events.jsonl")),"changed original stimuli")
     if result["scope"]=="full":
         names.extend(profile+"-"+kind+".gz" for profile in ("parent","jump") for kind in ("fifo","rows"))
+    compare_participants(source)
     for name in names:
-        need(file(source/name,8*MIB)==original(name),"changed bytes "+name)
+        need(file(source/name,8*MIB)==original(name)==original(name,OWNERSHIP["reviewed"]),"changed bytes "+name)
+    need(file(source/"events.jsonl")==original("events.jsonl",OWNERSHIP["reviewed"]),"changed Q5b.1 stimuli")
     prior = parse(original("verdict.json"),True)
     for key in ("historical","controls","contradictory","additional"):
         need(encode(result[key])==encode(prior[key]),"changed "+key)

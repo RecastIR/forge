@@ -35,6 +35,7 @@ type event struct {
 type table struct {
 	resultMatches bool
 	cfg           limits
+	roles         ownership
 	plan          map[string]*row
 	rights        map[string]*journal
 }
@@ -46,6 +47,7 @@ type record struct {
 	at, cut                         int64
 	stack                           alarm
 	pending                         []string
+	probe                           *probeRule
 	late, owners, wait              seq
 	checks, events, queue, launches seq
 	proof                           seq
@@ -134,7 +136,7 @@ func (costs budget) check(r *record, stage string, now int64) bool {
 	return true
 }
 
-func (t *table) simulate(s stimulus) (data, summary obj) {
+func (t *table) simulate(s stimulus, source string) (data, summary obj) {
 	d := t.cfg.Synthetic.Dispatch
 	a := d.Actual
 	e := s.Event
@@ -171,6 +173,16 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	}
 	j := t.rights[e.Authority]
 	r := record{checks: seq{}, events: seq{}, queue: seq{}, launches: seq{}, proof: j.evidence(), late: seq{}, owners: seq{}}
+	// Two original false-success controls deliberately remove the injection.
+	if !(s.ID == "grant-bypass" && s.Change == "continue" || s.ID == "ignore-child" && s.Change == "settled") {
+		for i := range t.roles.Probes {
+			if p := &t.roles.Probes[i]; p.Source == source {
+				insist(r.probe == nil, "conflicting probes")
+				r.probe = p
+			}
+		}
+	}
+
 	var start, stackStart, other, deadline, published, fixtureEnd int64
 	var assertion, released, openChild bool
 	var w waitingLane
@@ -241,13 +253,8 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		summary = obj{"decision": seq{stop.stage, stop.reason, stop.account, stop.deficit, len(r.launches)},
 			"occurrence": stop.id, "semantic": semantic, "completeness": completeness, "capacity": capacity,
 			"clearance": false, "closed": true}
-		var expected []string
-		if start > 0 {
-			expected = []string{driver, d.Companion}
-		}
-		if e.Waiter {
-			expected = append(expected, w.Driver)
-		}
+		participants, expected := t.reconcile(&r, source, start > 0)
+		data["participants"] = participants
 		r.sealCosts(data, summary, d.Shared, s.Change, expected)
 	}()
 
@@ -302,8 +309,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		return
 	}
 	if e.Action == "bypass" {
-		insist(t.plan[d.Cheap].window() < primary, "cheap request")
-		r.request(d.Cheap)
+		r.inject(d.Cheap, "fifo")
 	}
 	gate := func(label, stage string, span int64) bool {
 		if span < 0 {
@@ -370,7 +376,7 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	}
 	state, _ := j.closeProof(t.rights[d.Authority.Nonstart], 2, d.Authority.Source)
 	if state == "held" {
-		r.request(d.Cheap)
+		r.inject(d.Cheap, "cancellation")
 	}
 	if !child(d.Use, a["first_use"], use, state == "held") {
 		return
@@ -464,6 +470,7 @@ func predicate(id string) bool {
 func TestDispatch(t *testing.T) {
 	var src table
 	read("limits.json", &src.cfg)
+	read("ownership.json", &src.roles)
 	src.resultMatches = predicate(src.cfg.Synthetic.Dispatch.Use)
 	if !src.resultMatches {
 		t.Fatal("Q5a first-use observation")
@@ -486,10 +493,11 @@ func TestDispatch(t *testing.T) {
 	emit("dispatch.gz", func(send func(any)) {
 		scan(path, false, func(i int, b []byte) {
 			s := inputs[i]
-			data, summary := src.simulate(s)
 			var raw struct{ Event json.RawMessage }
 			must(json.Unmarshal(b, &raw))
-			result := obj{"id": s.ID, "source": digest(raw.Event), "data": data, "summary": summary}
+			source := digest(raw.Event)
+			data, summary := src.simulate(s, source)
+			result := obj{"id": s.ID, "source": source, "data": data, "summary": summary}
 			result["seal"] = digest(canonical(result))
 			send(result)
 		})

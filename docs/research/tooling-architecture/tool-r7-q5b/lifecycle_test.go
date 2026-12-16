@@ -16,10 +16,97 @@ type waitingLane struct {
 	Arrival                    int64 `json:"enqueue_ns"`
 }
 
+type probeRule struct {
+	Source, Request, Purpose string
+	Enqueue                  int64 `json:"enqueue_ns"`
+	Cancel                   int64 `json:"cancel_ns"`
+}
+
+type ownership struct {
+	Focal  struct{ Request, Driver string }
+	Waiter struct{ Source, Request, Driver string }
+	Probes []probeRule
+}
+
+func (r *record) inject(id, purpose string) {
+	p := r.probe
+	insist(p != nil && p.Request == id && p.Purpose == purpose && p.Enqueue == r.at, "unsupported queue probe "+id)
+	r.request(id)
+}
+
+// Reconcile the actual enqueues before any adverse alteration to cleanup.
+// Drivers that started but never reached the FIFO still owe retirement.
+func (t *table) reconcile(r *record, source string, started bool) (seq, []string) {
+	d := t.cfg.Synthetic.Dispatch
+	f, w := t.roles.Focal, t.roles.Waiter
+	insist(f.Request == d.Focal && f.Driver == driver, "console binding")
+	var owners []string
+	if started {
+		owners = []string{driver, d.Companion}
+	}
+	participants := seq{}
+	seen := map[string]bool{}
+	for _, entry := range r.queue {
+		q := entry.(seq)
+		at, id, op := q[0].(int64), q[1].(string), q[2].(string)
+		if op != "enqueue" {
+			continue
+		}
+		insist(started && !seen[id], "queue participant "+id)
+		seen[id] = true
+		switch id {
+		case f.Request:
+			participants = append(participants, seq{at, id, "driver", f.Driver})
+		case w.Request:
+			insist(source == w.Source && len(r.wait) > 3 && r.wait[0] == id && r.wait[3] == at, "waiter binding")
+			owners = append(owners, w.Driver)
+			participants = append(participants, seq{at, id, "driver", w.Driver})
+		case d.Cheap:
+			insist(r.probe != nil && id == r.probe.Request && at == r.probe.Enqueue, "unbound probe "+id)
+			participants = append(participants, seq{at, id, "queue-only-probe", nil})
+		default:
+			panic("unclassified enqueue " + id)
+		}
+	}
+	insist(seen[w.Request] == (source == w.Source) && seen[w.Request] == (r.wait != nil), "image ownership")
+	if r.probe != nil {
+		r.checkProbe(t.plan[d.Cheap], t.plan[d.Focal].window())
+	}
+	return participants, owners
+}
+
+func (r *record) checkProbe(borrowed *row, primary int64) {
+	p := r.probe
+	insist(borrowed != nil && borrowed.ID == p.Request && borrowed.Identity.Kind == "rejected-lift" &&
+		borrowed.window() == 10*sec && borrowed.window() < primary, "probe cost")
+	want := []string{"enqueue", "cancel"}
+	if p.Purpose == "fifo" {
+		want = []string{"enqueue", "bypass", "cancel"}
+	}
+	var ops []string
+	for _, raw := range r.queue {
+		q := raw.(seq)
+		if q[1] == p.Request {
+			ops = append(ops, q[2].(string))
+			if q[2] == "cancel" {
+				insist(q[0] == r.cut && r.cut == p.Cancel, "probe cancellation")
+			}
+		}
+	}
+	insist(slices.Equal(ops, want), "probe transitions")
+	for _, item := range r.launches {
+		insist(item.(seq)[0] != p.Request, "probe launch")
+	}
+	for _, item := range r.events {
+		label := item.(seq)[0].(string)
+		insist(!strings.HasPrefix(label, "image_") && !strings.HasPrefix(label, p.Request), "probe service")
+	}
+}
+
 // The FIFO owns only the admission decision. A closure cannot dispose of
 // a running child, consume an earlier intent or issue a second grant.
 func (r *record) admit(id, action string) bool {
-	if r.stop.stage != "" {
+	if r.stop.stage != "" || (r.probe != nil && id == r.probe.Request && action != "enqueue") {
 		return false
 	}
 	r.transition(r.at, id, action)
@@ -191,6 +278,12 @@ func (r *record) costs(shared string) obj {
 }
 
 func TestClosure(t *testing.T) {
+	probe := record{probe: &probeRule{Request: "comparison", Purpose: "fifo"}}
+	probe.inject("comparison", "fifo")
+	if probe.admit("comparison", "grant") || probe.admit("comparison", "start") {
+		t.Fatal("queue probe admitted")
+	}
+
 	r := record{}
 	r.request("granted")
 	r.request("queued")

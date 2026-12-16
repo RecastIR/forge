@@ -113,3 +113,6 @@ WAVES = load(HERE/"waves.json")
 
 AMENDMENT = "8dd8858c40e13d6fe9aedba5f70aad861b0d7ee3"
 AMEND = load(HERE/"amendment.json")
+
+OWNERSHIP_FREEZE = "ada75459b9bb0b07406d4dec1719f4125872cc4c"
+OWNERSHIP = load(HERE/"ownership.json")

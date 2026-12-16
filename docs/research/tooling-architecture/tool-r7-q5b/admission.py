@@ -1,9 +1,10 @@
 """Derive dispatch receipts from immutable events, source windows and Q4a facts."""
+from copy import deepcopy
 import gzip
 
 from rights import AUTH, DISPATCH as D, disposition, focal, journals, prefix
 from itertools import chain
-from wire import AMEND, CASES, LIMITS, SECOND, encode, lines, need, parse, sha
+from wire import AMEND, CASES, LIMITS, OWNERSHIP, SECOND, encode, lines, need, parse, sha
 
 MAX = (1 << 63)-1
 BUILD, USE, OTHER, CHEAP = (D[k] for k in ("focal","use","companion","cheap"))
@@ -142,6 +143,44 @@ def settle(data, receipt):
 
 class Halt(Exception):
     pass
+
+
+def participants(rows, event, queue, waiter):
+    """Derive roles from the frozen event, never from missing launch or cleanup evidence."""
+    source = sha(encode(event))
+    image = OWNERSHIP["waiter"]
+    need(OWNERSHIP["focal"]==dict(request=BUILD,driver=DRIVER), "focal ownership")
+    roles = {BUILD: ("driver", DRIVER)}
+    if source == image["source"]:
+        need(event["wait"]==AMEND["waiter"] and waiter and waiter[0]==image["request"]
+             and event["wait"]["driver"]==image["driver"], "image launcher")
+        roles[image["request"]] = ("driver", image["driver"])
+    else:
+        need(waiter is None, "unsupported image launcher")
+
+    for probe in OWNERSHIP["probes"]:
+        if source != probe["source"]:
+            continue
+        need(probe["request"]==CHEAP and CHEAP not in roles and rows[CHEAP].kind=="rejected-lift"
+             and rows[CHEAP].seconds==10 and rows[CHEAP].seconds<rows[BUILD].seconds, "probe occurrence")
+        arrival, cancel = probe["enqueue_ns"], probe["cancel_ns"]
+        expected = [[arrival,CHEAP,"enqueue"]]
+        if probe["purpose"]=="fifo":
+            need(event["action"]=="bypass", "FIFO stimulus")
+            expected.append([arrival,CHEAP,"bypass"])
+        else:
+            need(probe["purpose"]=="cancellation" and event["authority"]=="C13-unsettled", "child stimulus")
+        expected.append([cancel,CHEAP,"cancel"])
+        need([q for q in queue if q[1]==CHEAP]==expected and [cancel,"*","stop"] in queue, "probe trace")
+        roles[CHEAP] = ("queue-only-probe", None)
+
+    result = []
+    for at,rid,op in queue:
+        if op=="enqueue":
+            need(rid in roles, "unclassified enqueue "+rid)
+            result.append([at,rid,*roles.pop(rid)])
+    need(not (roles.keys()-{BUILD}), "missing image request")
+    return result
 
 
 def reconstruct(rows, book, event, *, altered=None):
@@ -373,9 +412,9 @@ def reconstruct(rows, book, event, *, altered=None):
     receipt = dict(occurrence=occurrence, decision=[stage,reason,account,deficit,len(launches)],
                    semantic="passed" if done else "failed", completeness="complete" if done else "incomplete",
                    capacity=reason if done else "blocked", clearance=False, closed=True)
+    ledger["participants"] = participants(rows,event,queue,waiter)
     required = {DRIVER, OTHER} if launcher else set()
-    if waiter:
-        required.add(event["wait"]["driver"])
+    required.update(owner for _,_,role,owner in ledger["participants"] if role=="driver")
     need(len(owners)==len(required) and {r[0] for r in owners}==required,"owner coverage")
     return settle(ledger,receipt)
 
@@ -538,11 +577,78 @@ def check_new(rows,book,record,derived,challenge,spec,twins,controls):
                           intact=twin["seal"],invalid=record["seal"])
 
 
+def check_ownership(record, derived):
+    """Check the claim against both the submitted queue and the independent reconstruction."""
+    seen = record["data"]
+    claims = seen.get("participants")
+    enqueued = [[at,rid] for at,rid,op in seen["queue"] if op=="enqueue"]
+    expected = derived[0]["participants"]
+    for i,entry in enumerate(expected):
+        need(isinstance(claims,list) and i<len(claims) and i<len(enqueued)
+             and encode(claims[i])==encode(entry) and encode(enqueued[i])==encode(entry[:2]),
+             "queue-ownership "+entry[1])
+    need(isinstance(claims,list) and len(claims)==len(enqueued)==len(expected),
+         "queue-ownership inventory "+record["id"])
+
+
+def hidden_cleanup(twin, derived, event):
+    """One private change of role, with the resulting cost and seal changes."""
+    image = OWNERSHIP["waiter"]
+    rid, driver = image["request"], image["driver"]
+    # Called only after the normal seal, ownership and amendment checks.
+    copy = deepcopy(twin)
+    data, summary = copy["data"], copy["summary"]
+    claim, = [p for p in data["participants"] if p[1]==rid]
+    owner, = [r for r in data["retirements"] if r[0]==driver]
+    span, = [v for v in data["events"] if v[0]=="image_cleanup"]
+    need(claim[2:]==["driver",driver] and owner[2:4]==span[1:]==[266999000000,267099000000]
+         and data["costs"]["retirement_wall_ns"]==300000000
+         and data["costs"]["retirement_worker_ns"]==400000000, "image cleanup twin")
+    claim[2:] = ["queue-only-probe",None]
+    data["retirements"].remove(owner)
+    data["events"].remove(span)
+    settle(data,summary)
+    del copy["seal"]
+    copy["seal"] = sha(encode(copy))
+    validate_seal(copy,image["case"],event)
+    need(copy["seal"]!=twin["seal"] and summary["ledger"]!=twin["summary"]["ledger"]
+         and data["costs"]["retirement_worker_ns"]==300000000
+         and data["costs"]["retirement_wall_ns"]==300000000
+         and data["costs"]["worker_ns"]==twin["data"]["costs"]["worker_ns"]-100000000
+         and summary["settlement"]==twin["summary"]["settlement"]=="confirmed"
+         and summary["settled_ns"]==twin["summary"]["settled_ns"]==267199000000, "repriced image cleanup")
+    target = OWNERSHIP["challenge"]
+    try:
+        check_ownership(copy,derived)
+    except ValueError as error:
+        need(str(error)==target["rule"]+" "+target["occurrence"], "wrong ownership rejection")
+        return dict(target, diagnostic=str(error), intact=twin["seal"], invalid=copy["seal"],
+                    source=copy["source"], differences=mismatch(copy,derived),
+                    costs=data["costs"], summary=summary)
+    raise ValueError("accepted hidden image cleanup")
+
+
+def census(named):
+    names = {v[0] for v in CASES["cases"]} | {"q5b1/"+v[0] for v in AMEND["cases"]}
+    need(named.keys()==names, "named participant coverage")
+    for rule in [*OWNERSHIP["probes"],OWNERSHIP["waiter"]]:
+        need(named[rule["case"]]["source"]==rule["source"], "role stimulus "+rule["case"])
+    cases = {name:r["data"]["participants"] for name,r in named.items()}
+    queued = sum(op=="enqueue" for r in named.values() for _,_,op in r["data"]["queue"])
+    roles = [p[2] for entries in cases.values() for p in entries]
+    drivers, probes = roles.count("driver"), roles.count("queue-only-probe")
+    counts = dict(cases=len(names),empty=sum(not v for v in cases.values()),enqueues=queued,
+                  drivers=drivers,probes=probes,unclassified=queued-drivers-probes)
+    need(counts==OWNERSHIP["census"], "queue census "+str(counts))
+    return dict(census=counts,cases=cases)
+
+
 def check_dispatch(rows, output):
     bindings = focal(rows)
     book = journals()
     outcomes, rejected, intact = {}, {}, 0
     honest,twins,controls,named = {},{},{},{}
+    challenge_result = None
     with gzip.open(output/"dispatch.gz") as src, (output/"events.jsonl").open("rb") as stream:
         for spec, raw_input, raw in zip(chain(expected_inputs(),amended_inputs()), lines(stream), lines(src), strict=True):
             name,event,answer,challenge = spec
@@ -554,8 +660,15 @@ def check_dispatch(rows, output):
             validate_seal(record,name,event)
             derived = reconstruct(rows,book,event)
             data, summary = derived
+            if challenge is None:
+                check_ownership(record,derived)
             if name.startswith("q5b1/"):
                 check_new(rows,book,record,derived,challenge,spec,twins,controls)
+                if answer is not None:
+                    need(name not in named, "duplicate "+name)
+                    named[name] = record
+                if name==OWNERSHIP["waiter"]["case"]:
+                    challenge_result = hidden_cleanup(record,derived,event)
                 continue
             need(summary["decision"] == answer, "freeze "+name+" "+str(summary["decision"]))
             issues = mismatch(record,derived)
@@ -566,6 +679,7 @@ def check_dispatch(rows, output):
                 elif name.endswith("/honest"):
                     honest[name.split("/")[0]] = record
                 else:
+                    need(name not in named, "duplicate "+name)
                     outcomes[name] = summary
                     named[name] = record
                 continue
@@ -595,6 +709,10 @@ def check_dispatch(rows, output):
             rejected[name] = rejection
     need(len(outcomes) == 37 and len(rejected) == len(honest) == 13 and intact == 50, "coverage")
     need(not twins and len(controls)==len(AMEND["cases"])+len(AMEND["challenges"]),"amendment inventory")
+    need(challenge_result is not None, "missing waiter control")
+    ownership = census(named)
+    ownership["challenge"] = challenge_result
     from baseline import reconcile_dispatch
     return dict(bindings=bindings, intact=intact, refused_twins=len(honest), outcomes=outcomes, rejected=rejected,
-                amendment=controls,reconciliation=reconcile_dispatch(named,rows))
+                amendment=controls,ownership=ownership,
+                reconciliation=reconcile_dispatch({name:named[name] for name in outcomes},rows))
