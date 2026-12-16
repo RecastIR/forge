@@ -1,0 +1,43 @@
+label	twin	check
+shifted-origin	one-second	changed clock origin
+missing-start	fit	missing external start
+missing-clock	fit	missing clock
+mixed-clock	fit	mixed clock
+mixed-attempt	fit	mixed attempt
+missing-handoff	fit	missing handoff
+missing-decision	fit	missing decision
+early-work	fit	work before origin
+reversed	fit	clock order
+negative-error	fit	timing uncertainty
+missing-error	fit	timing uncertainty
+boolean-time	fit	invalid timestamp
+fractional-time	fit	invalid timestamp
+wrong-subject	fit	subject
+wrong-tree	fit	subject
+wrong-tools	fit	subject
+wrong-driver	fit	official distribution
+wrong-archive	fit	official distribution
+wrong-installation	fit	official distribution
+dirty	fit	checkout
+overlay	fit	checkout
+unknown-cache	fit	cache state
+changed-cache	fit	cache state
+changed-cwd	fit	bootstrap command
+changed-argv	fit	bootstrap command
+failed-bootstrap	fit	bootstrap exit
+missing-artifact	fit	bootstrap artifact
+wrong-artifact	fit	bootstrap artifact
+malformed-digest	fit	bootstrap artifact
+unknown-R	fast	remaining cost
+unsupported-R	fast	remaining cost
+missing-ctest	fit	ctest overhead
+missing-shared	fit	shared overhead
+missing-build	fit	build overhead
+unsupported-ctest	fit	ctest overhead
+borrow-custody	fit	phase policy
+short-replay	fit	phase policy
+extra-transfer	fit	phase policy
+forged-fit	one-ns	decision mismatch
+double-delay	delay-fit	decision mismatch
+split-child	fit	decision mismatch
+invented-authority	fit	decision mismatch

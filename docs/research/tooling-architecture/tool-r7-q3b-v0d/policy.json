@@ -1,0 +1,15 @@
+{
+  "subject": "ee9d89036ab510ec8feef4126ee03a48e2023c45",
+  "tree": "41050eff2967d2501e2a7b92a266f37505d287bb",
+  "tools": "420390d74adf0fa96dd39063a5c7e6bd32883368",
+  "allocation_sha256": "06fd5fb3111aa40d600c7b457633930bbcbf8492c3e6c62d47e6167024efb7b4",
+  "descriptors_sha256": "d2b7632843de043ab031a0ff5e823d45ce78ff43254a317a397171c1903290d6",
+  "schedule_sha256": "f2785794b1b900cf566f4187e0cbbab016b163e5bef2b26daf9598c4f1ba4e82",
+  "synthetic_only": {
+    "transfer_from_ctest_s": 170,
+    "preparation_s": 770,
+    "phases_s": {"shared": 480, "build": 480, "ctest": 430},
+    "bounds_s": {"remaining": 15, "shared": 10, "build": 10, "ctest": 10},
+    "test_A_limit_s": 150
+  }
+}

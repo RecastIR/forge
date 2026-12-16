@@ -1,0 +1,11 @@
+case	A_ns	delay_ns	start_error_ns	handoff_error_ns	decision_error_ns	charge_s	left_s	bound	outcome
+fit	150000000000	0	0	0	0	150	620	unproven	recorded
+one-ns	150000000001	0	0	0	0	151	619	contradicted	insufficient time reserve
+one-second	151000000000	0	0	0	0	151	619	contradicted	insufficient time reserve
+delay-over	150000000000	1	0	0	0	151	619	unproven	insufficient time reserve
+delay-fit	149500000000	500000000	0	0	0	150	620	unproven	recorded
+uncertain	150000000000	0	0	1	0	151	619	inconclusive	insufficient time reserve
+uncertain-lower	150000000001	0	1	0	0	151	619	inconclusive	insufficient time reserve
+join-once	149999999996	2	1	2	1	150	620	unproven	recorded
+decision-error	149999999999	0	1	0	1	151	619	unproven	insufficient time reserve
+fast	1000000000	0	0	0	0	1	769	unproven	recorded
