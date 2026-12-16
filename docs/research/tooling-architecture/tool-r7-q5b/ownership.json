@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "reviewed": "9fb1bb23c959d00b1151b5df825681305fefed77",
+  "tree": "32260e32df77a39e5b32b3cb646f7121ade5dae1",
+  "measured": "822a1aed6df9eec5ce9de18fd34771eb8f856186",
+  "manifest": "580f1f7cee197a9213472bf01976d81b6498d6e3fd58a3a7364dcb9d8dcd2da0",
+  "dispatch": "2c42d4e5b978b3bea5e32bc8efec8e9241bd80ee5af41ca4638b3c6185124de9",
+  "expanded": "aa0e00568d2c4e56cc5aa565402a1bef4136567c471702ac5f9f24462a465876",
+  "focal": {"request":"dev/native_console#1580","driver":"dev/native_console#0"},
+  "probes": [
+    {
+      "case": "cheaper-bypass",
+      "source": "2888461d36962ec8e7ae6e107dacbbb3271f17c9da752401fe2b90d53e2e728c",
+      "request": "dev/guest_image#260",
+      "enqueue_ns": 236999000000,
+      "cancel_ns": 236999000000,
+      "purpose": "fifo"
+    },
+    {
+      "case": "child-open",
+      "source": "98145e4a27ff496d80c566f2fd4aa2c2a2ede71e84c974b568868af3ac1a177d",
+      "request": "dev/guest_image#260",
+      "enqueue_ns": 238099000000,
+      "cancel_ns": 238639000000,
+      "purpose": "cancellation"
+    }
+  ],
+  "waiter": {
+    "case": "q5b1/waiting",
+    "source": "b8563fb4d5256232661fa49dcfcca9b01a3d227fe8520196daeddbd09d992e7f",
+    "request": "dev/guest_image#1473",
+    "driver": "dev/guest_image#0"
+  },
+  "census": {"cases":46,"empty":15,"enqueues":34,"drivers":32,"probes":2,"unclassified":0},
+  "challenge": {"rule":"queue-ownership","occurrence":"dev/guest_image#1473"}
+}
