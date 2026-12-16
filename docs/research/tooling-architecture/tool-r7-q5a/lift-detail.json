@@ -1,0 +1,73 @@
+{
+  "controls": [
+    {
+      "id": "C08.lift-preservation",
+      "occurrence": "dev/lift_general-calls#0",
+      "profile": "parent",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C10.lift-launch",
+      "occurrence": "dev/lift_general-calls#135",
+      "profile": "parent",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C11.lift-decoder",
+      "occurrence": "dev/lift_writable_code-calls#145",
+      "profile": "parent",
+      "rule": "request.argv"
+    },
+    {
+      "id": "C12.lift-previous",
+      "occurrence": "dev/lift_general-calls#0",
+      "profile": "parent",
+      "rule": "file.missing"
+    }
+  ],
+  "profiles": {
+    "jump": {
+      "bytes": 14305730,
+      "commands": {
+        "dev/lift_cyclic_state-calls": 136,
+        "dev/lift_general-calls": 193,
+        "dev/lift_writable_code-calls": 199,
+        "sanitize/lift_cyclic_state-calls": 136,
+        "sanitize/lift_general-calls": 193,
+        "sanitize/lift_writable_code-calls": 199
+      },
+      "commitment": "d70e1d05c4123cef7d5327918b3ca49c74c2a156353b9212226ce728cfbf30df",
+      "files": 13687,
+      "inserted": 1114,
+      "lanes": 245,
+      "occurrences": 38459,
+      "primary": "81423a5932024d2eccc2a2838b91e4eae9c3b3ddf08c3e7e31772076d0e4ea40"
+    },
+    "parent": {
+      "bytes": 14261724,
+      "commands": {
+        "dev/lift_cyclic_state-calls": 136,
+        "dev/lift_general-calls": 193,
+        "dev/lift_writable_code-calls": 199,
+        "sanitize/lift_cyclic_state-calls": 136,
+        "sanitize/lift_general-calls": 193,
+        "sanitize/lift_writable_code-calls": 199
+      },
+      "commitment": "1bac5c77df96bd97c8f575a4a311e317c544c42fcb07746a73791e309b8827cd",
+      "files": 13592,
+      "inserted": 1114,
+      "lanes": 247,
+      "occurrences": 38499,
+      "primary": "ec4c2a159acfbe898ec50ce031fcdbef48b1c1a4250b7eef164a2aabf511c7d1"
+    },
+    "witness": {
+      "bytes": 273588,
+      "commitment": "47ee2fb6d25c84a50d6bad5626439e3829240b67fc2b07baa0a7ad3f585f9a94",
+      "files": 279,
+      "lanes": 16,
+      "occurrences": 729
+    }
+  },
+  "supplement": "d201026c677d1915cd865ca2be6c3b1ddc772d7d",
+  "version": 1
+}

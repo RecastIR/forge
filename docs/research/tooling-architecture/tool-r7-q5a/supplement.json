@@ -1,0 +1,77 @@
+{
+  "controls": [
+    {
+      "id": "C08.import-preservation",
+      "occurrence": "dev/guest_imports-calls#2",
+      "profile": "parent",
+      "rule": "effect.bytes"
+    },
+    {
+      "id": "C10.missing-harness",
+      "occurrence": "dev/native-calls#12",
+      "profile": "parent",
+      "rule": "plan.missing"
+    },
+    {
+      "id": "C11.reference-swap",
+      "occurrence": "dev/differential-calls#8",
+      "profile": "parent",
+      "rule": "request.reference"
+    },
+    {
+      "id": "C12.reference-order",
+      "occurrence": "dev/differential-calls#1",
+      "profile": "parent",
+      "rule": "file.content"
+    }
+  ],
+  "primary": "cac9b10406bc71181fb9e83f272198efaaf5ef3d",
+  "profiles": {
+    "jump": {
+      "bytes": 13898484,
+      "commands": {
+        "dev/codegen-calls": 319,
+        "dev/differential-calls": 389,
+        "dev/guest_imports-calls": 102,
+        "dev/native-calls": 395,
+        "sanitize/codegen-calls": 319,
+        "sanitize/differential-calls": 389,
+        "sanitize/guest_imports-calls": 102,
+        "sanitize/native-calls": 395
+      },
+      "commitment": "81423a5932024d2eccc2a2838b91e4eae9c3b3ddf08c3e7e31772076d0e4ea40",
+      "files": 12031,
+      "inserted": 2688,
+      "lanes": 239,
+      "occurrences": 37345,
+      "primary": "65b64fcbb88f1a035260e53378d7141ead2ac7023d45f55d4898da61f84ad046"
+    },
+    "parent": {
+      "bytes": 13854478,
+      "commands": {
+        "dev/codegen-calls": 319,
+        "dev/differential-calls": 389,
+        "dev/guest_imports-calls": 102,
+        "dev/native-calls": 395,
+        "sanitize/codegen-calls": 319,
+        "sanitize/differential-calls": 389,
+        "sanitize/guest_imports-calls": 102,
+        "sanitize/native-calls": 395
+      },
+      "commitment": "ec4c2a159acfbe898ec50ce031fcdbef48b1c1a4250b7eef164a2aabf511c7d1",
+      "files": 11936,
+      "inserted": 2688,
+      "lanes": 241,
+      "occurrences": 37385,
+      "primary": "26e2df904e99fd1ca3eaf9e3b7e88eed8ee01bcddc1034d4a6eba53f84e888bf"
+    },
+    "witness": {
+      "bytes": 273588,
+      "commitment": "47ee2fb6d25c84a50d6bad5626439e3829240b67fc2b07baa0a7ad3f585f9a94",
+      "files": 279,
+      "lanes": 16,
+      "occurrences": 729
+    }
+  },
+  "version": 1
+}

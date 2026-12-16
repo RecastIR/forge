@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "pilot": "38c8be2a3bf32c788c0d5f4ee9aa1ebd027d3d19",
+  "reviewed": "bf649a99745becc64e1d773bcfe7d8e3ccbe6ad5",
+  "profiles": {
+    "witness": {
+      "commitment": "d3b2ecd371ffeef38e528256dff6b739861cdfe1a292c6530ce3c302479cb11e",
+      "occurrences": 730,
+      "files": 279,
+      "bytes": 273588,
+      "previous": "9013012f8d31bb7d71b6ff0f9c2d8b794ead94337dcd6d0b5ccb6d1910479d1c",
+      "directories": {
+        "rules": {
+          "build-stage": 1,
+          "registered": 4,
+          "assembly": 32,
+          "inherited": 372,
+          "differential-call": 39,
+          "negative-call": 8
+        },
+        "changed": {
+          "dev/native_executable": 284
+        },
+        "saved": {
+          "dev/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          }
+        }
+      },
+      "closures": {
+        "dev/ctest#0": "dev/ctest#1"
+      }
+    },
+    "parent": {
+      "commitment": "08b5f9be44be8f8da1344659d13fa6104e39a83df5f89c4191d77d3f9126ccef",
+      "occurrences": 38732,
+      "files": 14714,
+      "bytes": 18852920,
+      "previous": "50a637b5b3ff1b02bca91db7eeed6db25d6ec62fbc08c64aa12328fdcb01d601",
+      "directories": {
+        "rules": {
+          "build-stage": 5,
+          "registered": 189,
+          "inherited": 15438,
+          "assembly": 236,
+          "deployment": 60,
+          "source": 6,
+          "xcode-test": 1,
+          "differential-call": 1172,
+          "pilot-command": 146,
+          "negative-call": 449,
+          "comparison": 8,
+          "windows": 14
+        },
+        "changed": {
+          "dev/guest_imports": 89,
+          "dev/native_executable": 284,
+          "dev/guest_service_abi": 196,
+          "dev/guest_process": 623,
+          "dev/guest_process_managed": 278,
+          "sanitize/guest_imports": 89,
+          "sanitize/native_executable": 284,
+          "sanitize/guest_service_abi": 196,
+          "sanitize/guest_process": 623,
+          "sanitize/guest_process_managed": 278,
+          "release/native_executable": 284,
+          "release/guest_process": 623,
+          "comparison/discovery": 8,
+          "workflow/windows-integer-reference": 14
+        },
+        "saved": {
+          "dev/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          },
+          "sanitize/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          },
+          "release/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          }
+        }
+      },
+      "closures": {
+        "dev/ctest#0": "dev/ctest#1",
+        "sanitize/ctest#0": "sanitize/ctest#1",
+        "release/ctest#0": "release/ctest#1",
+        "xcode-debug/ctest#0": "xcode-debug/ctest#1",
+        "xcode-release/ctest#0": "xcode-release/ctest#1"
+      }
+    },
+    "jump": {
+      "commitment": "a34a64a37dbae114399cde1b7929e3063d87f6123af2a331f4a2020b146d6e50",
+      "occurrences": 38692,
+      "files": 14809,
+      "bytes": 18888474,
+      "previous": "5667ad6634dbf918d315214242ced8177f56efc2a39157c0837857c7539e3a21",
+      "directories": {
+        "rules": {
+          "build-stage": 5,
+          "registered": 189,
+          "inherited": 15612,
+          "assembly": 236,
+          "deployment": 60,
+          "source": 6,
+          "xcode-test": 1,
+          "differential-call": 1172,
+          "pilot-command": 146,
+          "negative-call": 449,
+          "windows": 14
+        },
+        "changed": {
+          "dev/guest_imports": 89,
+          "dev/native_executable": 284,
+          "dev/guest_jump": 87,
+          "dev/guest_service_abi": 196,
+          "dev/guest_process": 623,
+          "dev/guest_process_managed": 278,
+          "sanitize/guest_imports": 89,
+          "sanitize/native_executable": 284,
+          "sanitize/guest_jump": 87,
+          "sanitize/guest_service_abi": 196,
+          "sanitize/guest_process": 623,
+          "sanitize/guest_process_managed": 278,
+          "release/native_executable": 284,
+          "release/guest_process": 623,
+          "workflow/windows-integer-reference": 14
+        },
+        "saved": {
+          "dev/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          },
+          "sanitize/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          },
+          "release/native_executable": {
+            "assembly": 32,
+            "inherited": 284
+          }
+        }
+      },
+      "table": {
+        "clean": "0dda3562969368b340d5ed18ea41b3d60dc5308000edb498590072792adacfe3",
+        "corrupt": "cafcb3b4765d7c03fb9f483d62ffecd12c8e175fb1a281b3de69426606d3921f"
+      },
+      "closures": {
+        "dev/ctest#0": "dev/ctest#1",
+        "sanitize/ctest#0": "sanitize/ctest#1",
+        "release/ctest#0": "release/ctest#1",
+        "xcode-debug/ctest#0": "xcode-debug/ctest#1",
+        "xcode-release/ctest#0": "xcode-release/ctest#1"
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "C11.workspace-dispatch",
+      "profile": "parent",
+      "occurrence": "dev/native_executable#1057",
+      "rule": "request.cwd"
+    },
+    {
+      "id": "C11.inherited-assembly",
+      "profile": "witness",
+      "occurrence": "dev/native_executable#6",
+      "rule": "request.cwd"
+    },
+    {
+      "id": "C08.green-make",
+      "profile": "witness",
+      "occurrence": "dev/ctest#1",
+      "rule": "terminal.status",
+      "other": "dev/native_console#0"
+    },
+    {
+      "id": "C08.stale-make-retirement",
+      "profile": "witness",
+      "occurrence": "dev/ctest#1",
+      "rule": "retirement.exit",
+      "other": "dev/native_console#0"
+    },
+    {
+      "id": "C08.false-make-failure",
+      "profile": "witness",
+      "occurrence": "dev/ctest#1",
+      "rule": "terminal.status"
+    },
+    {
+      "id": "C10.premature-close",
+      "profile": "witness",
+      "occurrence": "dev/ctest#1",
+      "rule": "order.lane",
+      "other": "dev/ctest#0"
+    },
+    {
+      "id": "C10.premature-consumer",
+      "profile": "witness",
+      "occurrence": "release/inputs#0",
+      "rule": "order.dependency",
+      "other": "dev/ctest#1"
+    },
+    {
+      "id": "C12.jump-slot",
+      "profile": "jump",
+      "occurrence": "dev/guest_jump#26",
+      "rule": "file.content"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "base": 5368709120,
+  "exports": {
+    "before_call": 8519,
+    "callback": 66135,
+    "callback_b": 4608,
+    "direct": 57686,
+    "direct_b": 5120,
+    "effects": 12288,
+    "exit_b": 5376,
+    "exit_c": 5632,
+    "exit_root": 55363,
+    "indirect": 69055,
+    "indirect_b": 6400,
+    "later_initializer": 6656,
+    "payload": 12368,
+    "repeat": 13794,
+    "repeat_b": 7168,
+    "repeat_c": 7424,
+    "repeat_down": 67178,
+    "repeat_down_b": 7936,
+    "repeat_down_c": 8192,
+    "runtime": 59692,
+    "runtime_b": 8704,
+    "runtime_c": 8960,
+    "runtime_then_fault": 65199,
+    "runtime_then_fault_b": 9472,
+    "runtime_then_fault_c": 9728,
+    "scalar_c": 9984
+  },
+  "modules": {
+    "before_call": {
+      "baseline": "define internal i1 @forge_guest_1400(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_2700(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2147(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_1400(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2700(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_2147(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_process_entry(ptr %context) {\nentry:\n  ret void\n}\n"
+    },
+    "callback": {
+      "baseline": "define internal i1 @forge_guest_10257(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1200(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_1200(ptr %context) {\nentry:\n  %provider = call i32 @forge_rt_msvcrt_initterm(ptr %context, i64 1, i64 2, i64 3, ptr null, ptr @forge_initterm_1208)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_1a00(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_guest_1a00_initializer(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_1a00(ptr %context)\n  ret void\n}\n\ndefine internal i1 @forge_guest_2700(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_guest_2700_initializer(ptr %context) {\nentry:\n  %call3 = call i1 @forge_guest_2700(ptr %context)\n  ret void\n}\n\ndefine internal void @forge_initterm_1208(ptr %context, i64 %target) {\nentry:\n  switch i64 %target, label %unsupported [\n    i64 5368719104, label %first\n    i64 5368715776, label %later\n  ]\nfirst:\n  call void @forge_guest_2700_initializer(ptr %context)\n  ret void\nlater:\n  call void @forge_guest_1a00_initializer(ptr %context)\n  ret void\nunsupported:\n  ret void\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call6 = call i1 @forge_guest_10257(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_initterm_1208(ptr %context, i64 %target) {\nentry:\n  switch i64 %target, label %unsupported [\n    i64 5368719104, label %first\n    i64 5368715776, label %later\n  ]\nfirst:\n  ret void\nlater:\n  ret void\nunsupported:\n  ret void\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %provider = call i32 @forge_rt_msvcrt_initterm(ptr %context, i64 1, i64 2, i64 3, ptr null, ptr @forge_initterm_1208)\n  ret void\n}\n"
+    },
+    "direct": {
+      "baseline": "define internal i1 @forge_guest_1400(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_2700(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2700(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_e156(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_1400(ptr %context)\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_e156(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_process_entry(ptr %context) {\nentry:\n  ret void\n}\n"
+    },
+    "exit_root": {
+      "baseline": "define internal i1 @forge_guest_1500(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1600(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_1600(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_d843(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_1500(ptr %context)\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_d843(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_process_entry(ptr %context) {\nentry:\n  ret void\n}\n"
+    },
+    "indirect": {
+      "baseline": "define internal i1 @forge_guest_10dbf(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1900(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_1900(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_2700(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2700(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_10dbf(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_process_entry(ptr %context) {\nentry:\n  ret void\n}\n"
+    },
+    "repeat": {
+      "baseline": "define internal i1 @forge_guest_1c00(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1d00(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_1d00(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_35e2(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_1c00(ptr %context)\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_35e2(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal i1 @forge_guest_1c00(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1c00(ptr %context)\n  ret void\n}\n"
+    },
+    "repeat_down": {
+      "baseline": "define internal i1 @forge_guest_1066a(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1f00(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_1f00(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_2000(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2000(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_1066a(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal i1 @forge_guest_1f00(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_1f00(ptr %context)\n  ret void\n}\n"
+    },
+    "runtime": {
+      "baseline": "define internal i1 @forge_guest_2200(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_2300(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2300(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_e92c(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_2200(ptr %context)\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_e92c(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_process_entry(ptr %context) {\nentry:\n  ret void\n}\n"
+    },
+    "runtime_then_fault": {
+      "baseline": "define internal i1 @forge_guest_2500(ptr %context) {\nentry:\n  %call0 = call i1 @forge_guest_2600(ptr %context)\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_2600(ptr %context) {\nentry:\n  ret i1 true\n}\n\ndefine internal i1 @forge_guest_feaf(ptr %context) {\nentry:\n  %call1 = call i1 @forge_guest_2500(ptr %context)\n  ret i1 true\n}\n\ndefine internal void @forge_process_entry(ptr %context) {\nentry:\n  %call2 = call i1 @forge_guest_feaf(ptr %context)\n  ret void\n}\n",
+      "o2": "define internal void @forge_process_entry(ptr %context) {\nentry:\n  ret void\n}\n"
+    }
+  },
+  "sha256": "f73f7f27ad173d5dcc32076031e249151f8634fc0a4a30ce937da69f295e19b5",
+  "source": "parent:tests/integration/test_execution_observation.py"
+}

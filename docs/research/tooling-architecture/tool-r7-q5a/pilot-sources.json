@@ -1,0 +1,58 @@
+{
+  "baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+  "examples": {
+    "docs/research/guest-instruction-qualification/evidence/darwin-exe.json": {
+      "bytes": 141130,
+      "sha256": "393b5b0eed8135426eed429d43b360cc03ecab85a444c44d1f9ea263188e79f3"
+    },
+    "docs/research/guest-instruction-qualification/test_independent_reference.py": {
+      "bytes": 79274,
+      "sha256": "efb371f147a2c6de5cb2a757bf58c1447e9aa36931f1b80e3f1604c25dc7a038"
+    }
+  },
+  "objects": {
+    "jump": {
+      ".github": "a24cf5e6bcdd730c34d715f14c8dbc766ce52e17",
+      "CMakeLists.txt": "54cfd8c579b51b45cce3c5f84bce47a509f4ef0b",
+      "CMakePresets.json": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+      "cli": "efedce83578dc4f7d8fd785eda7dded0ff2df832",
+      "cmake": "1066a14c6217c3de2de790aa5ba8308f49c72fbb",
+      "compiler": "28a057f98468243d1db62b72420125a3a0ed45fe",
+      "conan": "f754d77a40fc294997d962d005839ba5fc69655c",
+      "conan.lock": "7966770edf17d873aa49ba1d400e2b1877a499f8",
+      "conanfile.py": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+      "requirements-build.txt": "cc224971028ecb2b593b668491e3366996c15f4d",
+      "runtime": "12a203c6344351a81f0d2899409efbe7fcf6dff2",
+      "tests": "e7f6e94bdc05f571e9dbcc28dd853e60db655e62",
+      "tools": "9e80175cbda4d348a5662eb0892957a6f478827d"
+    },
+    "parent": {
+      ".github": "a24cf5e6bcdd730c34d715f14c8dbc766ce52e17",
+      "CMakeLists.txt": "54cfd8c579b51b45cce3c5f84bce47a509f4ef0b",
+      "CMakePresets.json": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+      "cli": "efedce83578dc4f7d8fd785eda7dded0ff2df832",
+      "cmake": "1066a14c6217c3de2de790aa5ba8308f49c72fbb",
+      "compiler": "e019ba067307b29f0a79cb355b77ee482ae0d266",
+      "conan": "f754d77a40fc294997d962d005839ba5fc69655c",
+      "conan.lock": "7966770edf17d873aa49ba1d400e2b1877a499f8",
+      "conanfile.py": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+      "requirements-build.txt": "cc224971028ecb2b593b668491e3366996c15f4d",
+      "runtime": "12a203c6344351a81f0d2899409efbe7fcf6dff2",
+      "tests": "42e60c15456255e7472bb676630eac428b4039af",
+      "tools": "9e80175cbda4d348a5662eb0892957a6f478827d"
+    }
+  },
+  "sources": {
+    "docs/research/evidence_revisions.py": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84",
+    "docs/research/guest-instruction-qualification/applicability.py": "275e2252c7064c1c80e035402f0b276dcc1d9e6dc0e285372578c488a55d3729",
+    "docs/research/guest-instruction-qualification/execution_evidence.py": "0e2a6b9238a170d76985a85481a27c6621e61507e76d040868b9d61b99fd9349",
+    "docs/research/guest-instruction-qualification/pilot.py": "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f",
+    "docs/research/guest-instruction-qualification/pilot.s": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+    "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+    "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tools/host_evidence.py": "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392"
+  }
+}
