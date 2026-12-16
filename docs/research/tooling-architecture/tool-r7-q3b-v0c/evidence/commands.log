@@ -1,0 +1,8 @@
+controls V.0a accepted nine empty digests
+unit V.0a accepted nine empty digests
+full-first V.0a accepted nine empty digests
+full-repeat V.0a accepted nine empty digests
+controls V.0c {'marker digest syntax': 9, 'identity record': 2, 'held marker': 1, 'marker release': 1, 'marker digest': 1, 'accepted': 1} 230 amendment controls matched
+unit V.0c {'marker digest syntax': 9, 'identity record': 2, 'held marker': 1, 'marker release': 1, 'marker digest': 1, 'accepted': 1} 230 amendment controls matched
+full-first V.0c {'marker digest syntax': 9, 'identity record': 2, 'held marker': 1, 'marker release': 1, 'marker digest': 1, 'accepted': 1} 230 amendment controls matched
+full-repeat V.0c {'marker digest syntax': 9, 'identity record': 2, 'held marker': 1, 'marker release': 1, 'marker digest': 1, 'accepted': 1} 230 amendment controls matched
