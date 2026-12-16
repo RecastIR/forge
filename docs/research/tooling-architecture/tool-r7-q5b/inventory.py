@@ -25,6 +25,7 @@ class Occurrence:
     files: dict
     props: dict
     source: str | None
+    content: dict
     requested: bool
     raw_request: str
     plan_hash: str
@@ -115,14 +116,19 @@ def definitions(records, profile):
         row = Occurrence(rid, lane, key["kind"], key["label"], lanes[lane]["producer"],
                          request["after"], acquisition, outcome, request.get("deadline_s"), cleanup,
                          streams, item["files"], properties, product if isinstance(product,str) else None,
+                         {k:sha(bytes.fromhex(want[k])) for k in streams if want[k] is not None},
                          "argv" in request, sha(encode(request)), sha(encode(delivery)))
         rows[rid] = row
         shape = delta[lanes[lane]["preset"]]
+        if lane.endswith("/guest_jump") and row.kind in ("method","subtest","assertions"):
+            shape[row.kind] += 1
         if row.kind.startswith("byte-"):
             need(profile == "jump" and row.launched and lane.endswith("/guest_jump"), "delta "+rid)
             shape[row.kind] += 1
             if row.kind == "byte-return":
-                shape["values"] += len(bytes.fromhex(want["stdout"]).splitlines())
+                size = len(bytes.fromhex(want["stdout"]).splitlines())
+                shape["values"] += size
+                shape["batch-"+str(size)] += 1
             if row.kind == "byte-refusal":
                 need(want["status"] == 1, "refusal "+rid)
             if row.kind == "byte-trap":
@@ -156,6 +162,10 @@ def inspect_terminal(row, record, blocked, watchdog):
         for name in ("stdout","stderr"):
             stream = terminal["streams"][name]
             sizes[name] = None if stream is None else stream["size"]
+            if stream is not None:
+                payload = bytes.fromhex(stream["hex"])
+                need(len(payload) == stream["size"] and stream["eof"] is True and
+                     sha(payload) == stream["sha256"] == row.content[name], "stream bytes "+rid)
     need(sizes == row.streams, "terminal.streams "+rid)
     if rid in blocked:
         need(terminal == {"acquisition":["planned","not-started"],
@@ -164,6 +174,9 @@ def inspect_terminal(row, record, blocked, watchdog):
     if watchdog and rid == "dev/native_console#0":
         need(terminal["primary"]["outcome"] == "watchdog" and terminal["retirement"]["exit"] == -9
              and terminal["retirement"]["primary_ns"] == 180_000_000_000, "watchdog primary")
+    if rid in ("dev/native_console#1580","dev/native_console#1581"):
+        expected = 0 if row.kind=="build" else 125
+        need(terminal["primary"]["status"] == terminal["retirement"]["exit"] == expected, "focal status")
     if row.kind == "ctest":
         need(terminal["effects"]["exit"] == (8 if watchdog else 0), "ctest result")
     if row.kind == "command-complete":
@@ -264,11 +277,14 @@ def selection(rows, scope, verdict, index):
 
 def subjects(rows, profile, delta):
     if profile == "parent":
-        need(delta == {"dev":{"recovery":28}, "sanitize":{"recovery":28},
+        old = dict(recovery=28, method=22, subtest=75, assertions=22)
+        need(delta == {"dev":old, "sanitize":old,
                        "comparison":{"control":52,"omission":13}}, "parent comparisons")
     else:
         demand = dict(LIMITS["jump_calls"], regenerated=1, recovered=2, recovery=29, values=424)
-        demand["edge-attempt"] = 5
+        demand.update(method=25, subtest=114, assertions=25)
+        demand.update({"edge-attempt":5,"batch-104":4,"batch-2":4})
+        need(sum(LIMITS["jump_calls"].values())==87,"direct calls")
         need(delta == {"dev":demand,"sanitize":demand, "release":{"regenerated":1},
                        "xcode-debug":{"regenerated":1},"xcode-release":{"regenerated":1}}, "jump delta")
     active = [r.job for r in rows.values() if r.kind == "job" and r.acquisition == "in-process"]
@@ -313,7 +329,11 @@ def reconcile(inputs, profile):
         result.update(selection(rows,scope,verdict,index))
         if profile == "parent":
             need(all(result["outer_only"][p] == 66 for p in ("dev","sanitize")), "coverage depth")
-        result.update(delta=delta, jobs=subjects(rows,profile,delta),
+        comparisons = Counter(r.kind for r in rows.values() if r.lane.startswith("comparison/"))
+        need(comparisons == ({"control":52, "rebase":104, "omission":13, "omission-image":10,
+              "omission-contract":9, "original-binding":8, "control-observer":2}
+              if profile=="parent" else {}), "comparison roles")
+        result.update(delta=delta, comparison=dict(comparisons),jobs=subjects(rows,profile,delta),
                       locks=verdict["owners"]["locks"], owner_reports={})
         for name in ("cpu3c-independent.json","cpu3c-failure-control.json"):
             report = file(records/profile/name)

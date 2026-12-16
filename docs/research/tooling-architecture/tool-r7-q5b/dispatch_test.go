@@ -1,8 +1,11 @@
 package q5b
 
 import (
+	"bytes"
+	"encoding/hex"
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -24,9 +27,10 @@ type event struct {
 	Delay                             int64 `json:"use_delay_ns"`
 }
 type table struct {
-	cfg    limits
-	plan   map[string]*row
-	rights map[string]*journal
+	resultMatches bool
+	cfg           limits
+	plan          map[string]*row
+	rights        map[string]*journal
 }
 type decision struct {
 	stage, reason, account, id string
@@ -317,6 +321,11 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		}
 		end := add(min(now, cutoff), cleanup)
 		r.launches = append(r.launches, seq{id, begin, cutoff, end})
+		if id == d.Use {
+			// The first-use predicate can pass before settlement. It does
+			// not complete the enclosing unittest or release the intent.
+			assertion = t.resultMatches && !late
+		}
 		now = r.interval(id+".drain", now, a["drain"])
 		if held {
 			r.events = append(r.events, seq{id + ".settlement", now, nil})
@@ -334,7 +343,6 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 		return
 	}
 	settled, continuation = j.closeProof(t.rights[d.Authority.Nonstart], 2, d.Authority.Source)
-	assertion = true
 	if settled == "held" {
 		q(d.Cheap, "enqueue")
 		pending = []string{d.Cheap}
@@ -378,9 +386,41 @@ func (t *table) simulate(s stimulus) (data, summary obj) {
 	return
 }
 
+func predicate(id string) bool {
+	path := filepath.Join(os.Getenv("Q5_RECORDS"), "parent", "expected.jsonl.gz")
+	matched := false
+	scan(path, true, func(_ int, b []byte) {
+		if !bytes.Contains(b, []byte(id)) {
+			return
+		}
+		var observation struct {
+			ID     string
+			Expect struct {
+				Status         int
+				Stdout, Stderr string
+			}
+		}
+		must(json.Unmarshal(b, &observation))
+		if observation.ID != id {
+			return
+		}
+		result := observation.Expect
+		data, err := hex.DecodeString(result.Stdout)
+		must(err)
+		diagnostic, err := hex.DecodeString(result.Stderr)
+		must(err)
+		matched = result.Status == 125 && len(data) == 4*112 && bytes.Contains(diagnostic, []byte("unsupported guest memory query"))
+	})
+	return matched
+}
+
 func TestDispatch(t *testing.T) {
 	var src table
 	read("limits.json", &src.cfg)
+	src.resultMatches = predicate(src.cfg.Synthetic.Dispatch.Use)
+	if !src.resultMatches {
+		t.Fatal("Q5a first-use observation")
+	}
 	src.plan = map[string]*row{}
 	rows, _ := records("parent")
 	for _, r := range rows {

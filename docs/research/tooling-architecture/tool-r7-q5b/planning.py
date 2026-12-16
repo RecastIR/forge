@@ -32,6 +32,7 @@ def duration(row, service):
             cost = service if row.outcome != "timeout" else row.seconds*SECOND
         need(row.cleanup > MODEL["drain_ns"] and (row.seconds is None or cost < row.seconds*SECOND
              or row.outcome == "timeout" and cost == row.seconds*SECOND), "watchdog "+row.rid)
+    if row.kind=="complete" or (row.launched and row.kind!="driver"):
         cost += MODEL["drain_ns"]
     return ns(cost)
 
@@ -193,6 +194,12 @@ def schedule(rows, graph, order, groups, lanes, costs, waits, holds):
         wait = waits.get(key,0)
         start = ns(release+wait)
         intervals[key] = [start,ns(start+costs[key]),wait]
+    partitions = {}
+    for key,r in rows.items():
+        if r.lane.startswith(("debug/worker-","release/worker-","negative/controls")):
+            need(intervals[key][0]>=partitions.get(r.lane,0), "worker overlap")
+            partitions[r.lane] = intervals[key][1]
+    need(len(partitions)==2*L["differential_workers"]+1, "worker lanes")
     for group in groups:
         need(len({intervals[lanes[lane][0]][0] for lane in group}) == 1, "not simultaneous")
     check_holds(rows,lanes,intervals,holds)
@@ -270,11 +277,19 @@ def summarize(rows, lanes, groups, times, service, fifo, send):
             eligible = max(times[d][1] for d in driver.after)
             result.update(prestart=ns(start-eligible),processors=weights[keys[0]],
                           cost_hint=driver.props.get("COST"))
+            result.update(publication=end-MODEL["drain_ns"],cleanup=MODEL["drain_ns"])
+            if lane.split("/")[1] in ("guest_process","guest_process_managed"):
+                methods = [k for k in keys if rows[k].kind=="process-method"]
+                published, = [k for k in keys if rows[k].kind=="process-publication"]
+                need(methods[0]==keys[1] and published==keys[-2] and
+                     len(methods)==(1 if lane.endswith("_managed") else 27), "process extent")
+                report("body",lane+"/body",times[methods[0]][0],times[published][1],driver.seconds,target)
             if driver.seconds is None and lane.split("/")[0] in ("dev","sanitize"):
                 result["if_matched_slack"] = L["matched_fallback_s"]*SECOND-(end-start)
     for preset in ("dev","sanitize"):
         for family, drivers, ceilings in (
                 ("process", ("guest_process","guest_process_managed"), TARGETS["combined"]),
+                ("bodies", ("guest_process/body","guest_process_managed/body"), TARGETS["combined"]),
                 ("lift", ("lift_general","lift_cyclic_state","lift_writable_code"), (L["lift_ceiling_s"],None))):
             spans = [results[preset+"/"+d] for d in drivers]
             need(all(a["end"]<=b["start"] for a,b in pairwise(spans)), "lock order")

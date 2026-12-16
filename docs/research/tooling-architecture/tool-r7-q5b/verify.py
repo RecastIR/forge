@@ -55,7 +55,16 @@ def main():
         return
     with Run(mode) as run:
         audit = [*PY,HERE/"audit.py"]
-        if mode=="compare" and len(args)==3:
+        if mode=="package" and len(args)==12:
+            log = run.run("package",[*PY,HERE/"publication.py","package",run.root,*args])
+        elif mode=="published" and len(args)==6:
+            run.run("bind",[*audit,"bind",run.root,*args])
+            retained(run)
+            log = run.run("publication",[*PY,HERE/"publication.py","published",run.root])
+            run.run("readback",[*audit,"read",run.root,run.root/"relocated/bundle","full",*args])
+            for name in ("ledger.jsonl.gz","verdict.json"):
+                require(file(run.root/"readback"/name)==file(HERE/"evidence"/name), "published "+name)
+        elif mode=="compare" and len(args)==3:
             log = run.run("compare",[*audit,"compare",run.root,*args])
         elif mode in ("focused","full","replay") and len(args)==6+(mode=="replay"):
             run.run("bind",[*audit,"bind",run.root,*args[:6]])

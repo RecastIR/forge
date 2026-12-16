@@ -39,6 +39,12 @@ func (v *vertex) role() string {
 func (v *vertex) charge(cfg limits, service int64) int64 {
 	p := cfg.Synthetic.Planning
 	switch v.Identity.Kind {
+	case "driver":
+		// Its children and in-driver publication come before the
+		// driver's own drain. Keep that drain on the original slot.
+		return service
+	case "complete":
+		return add(p.Logical, p.Drain)
 	case "job":
 		if v.Acquisition == "in-process" {
 			return p.Prepare
@@ -384,6 +390,17 @@ func totals(cfg limits, groups []group, vs []*vertex, jobs map[string]string, le
 			}
 			start, end := r.first().begin, r.last().end
 			measure("suite", name, start, end, r.cap, units(cfg.Targets[key][1], sec))
+			if strings.HasPrefix(driver, "guest_process") {
+				// Methods through process-publication. Exclude fixture,
+				// external queue and outer launcher/cleanup.
+				first, last := r.members[1], r.members[len(r.members)-2]
+				insist(first.Identity.Kind == "process-method" && last.Identity.Kind == "process-publication", "body")
+				measure("body", name+"/body", first.begin, last.end, r.cap, units(cfg.Targets[key][1], sec))
+				if preset != "release" {
+					k := preset + "/bodies"
+					sums[k] = add(sums[k], last.end-first.begin)
+				}
+			}
 			if body != "" {
 				k := preset + "/" + body
 				sums[k] = add(sums[k], end-start)
@@ -391,9 +408,11 @@ func totals(cfg limits, groups []group, vs []*vertex, jobs map[string]string, le
 		}
 	}
 	for _, preset := range []string{"dev", "sanitize"} {
-		k := preset + "/process"
-		measure("sum", k, 0, sums[k], units(cfg.Targets["combined"][0], sec), units(cfg.Targets["combined"][1], sec))
-		k = preset + "/lift"
+		for _, name := range []string{"process", "bodies"} {
+			k := preset + "/" + name
+			measure("sum", k, 0, sums[k], units(cfg.Targets["combined"][0], sec), units(cfg.Targets["combined"][1], sec))
+		}
+		k := preset + "/lift"
 		measure("sum", k, 0, sums[k], units(cfg.Lift, sec), 0)
 	}
 	starts := times{}

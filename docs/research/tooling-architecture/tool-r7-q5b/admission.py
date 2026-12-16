@@ -162,7 +162,10 @@ def reconstruct(rows, book, event, *, altered=None):
         log(BUILD,"start")
         child(BUILD,event["primary_ns"],build_window,True)
         validate("use",event["use_delay_ns"])
-        observed_assertion = True
+        observation = rows[USE]
+        observed_assertion = (observation.streams["stdout"] == 448 and
+                              observation.content["stderr"] == sha(b"unsupported guest memory query"))
+        need(observed_assertion, "first-use predicate")
         confirmed = disposition(book,event["authority"],True)[0] == "confirmed"
         if not confirmed:
             request(CHEAP)
