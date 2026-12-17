@@ -156,7 +156,8 @@ namespace forge::x86 {
             {"_acmdln", FORGE_RT_CRT_ACMDLN},
             {"__initenv", FORGE_RT_CRT_INITENV},
             {"_fmode", FORGE_RT_CRT_FMODE},
-            {"_commode", FORGE_RT_CRT_COMMODE}};
+            {"_commode", FORGE_RT_CRT_COMMODE},
+            {"__argv", FORGE_RT_CRT_ARGV}};
         for (const auto &[name, kind] : cells) {
             if (name == symbol.name) {
                 return kind;

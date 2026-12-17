@@ -2,7 +2,9 @@
 #include "../support/abi_services.h"
 #include "analysis/analysis.h"
 #include "diagnostic.h"
+#include "forge/process.h"
 #include "lift/address_fact.h"
+#include "lift/executable.h"
 #include "lift/group_analysis.h"
 #include "lift/recovery.h"
 #include "output/publication.h"
@@ -41,6 +43,29 @@ namespace {
         if (!condition) {
             throw std::runtime_error(message);
         }
+    }
+
+    void checkArgvImport() {
+        Import descriptor{};
+        descriptor.name = "MSVCRT.DLL";
+        descriptor.normalizedName = "msvcrt.dll";
+        const Symbol argv{"__argv", std::nullopt};
+        check(x86::crtDataExport(descriptor, argv) == FORGE_RT_CRT_ARGV,
+              "missing legacy __argv data binding");
+        check(!x86::findService(win64::services, descriptor, argv), "__argv is not callable");
+        check(!x86::crtDataExport(descriptor, {"__ARGV", std::nullopt}) &&
+                  !x86::crtDataExport(descriptor, {"__p___argv", std::nullopt}) &&
+                  !x86::crtDataExport(descriptor, {"__argv", 1}),
+              "unexpected alternate __argv identity");
+
+        descriptor.delayed = true;
+        check(!x86::crtDataExport(descriptor, argv), "accepted delayed __argv");
+        descriptor.delayed = false;
+        descriptor.bound = true;
+        check(!x86::crtDataExport(descriptor, argv), "accepted bound __argv");
+        descriptor.bound = false;
+        descriptor.normalizedName = "ucrtbase.dll";
+        check(!x86::crtDataExport(descriptor, argv), "accepted __argv from another DLL");
     }
 
     void checkAddressAlternatives() {
@@ -887,6 +912,7 @@ int main(int argc, char **argv) try {
     }
 
     check(argc == 5, "expected add.exe, cfg.exe, image.exe and stack.exe fixtures");
+    checkArgvImport();
     checkAddressAlternatives();
     checkFrameAndContinuationFacts();
     checkFrameSpillAliases();

@@ -12,7 +12,7 @@ namespace forge::runtime {
     // commits less than 2^33 + 4 KiB, because rows lie in headers or in sections whose RVA and
     // size are 32-bit. The CRT heap budget stays below 64 MiB, the CRT streams below 13 KiB and
     // the primary stack is 4 KiB. The command-line, environment and startup-string limits bound
-    // process parameters to 2,326,633 bytes. Such an occurrence commits less than 8.07 GiB.
+    // process parameters to 2,326,641 bytes. Such an occurrence commits less than 8.07 GiB.
     // Aliasing rows of a version 1 to 5 image and a sectionless version 6 image have no bound
     // below the ceiling.
     inline constexpr uint64_t processCommitLimit = uint64_t{1} << 34U;
