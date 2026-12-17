@@ -231,6 +231,175 @@ helper:
         self.assertFalse(any(row.startswith(("binding ", "import ", f"body {names['accessor']} "))
                              for row in rows))
 
+    def refused_frame(self, prior, reason, **options):
+        labels, rows = self.probe(self.frame_image(prior, **options), reason=reason)
+        self.assertIn(f"failure {labels['invoke']} 0", rows)
+        self.assertFalse(any(row.startswith((f"body {labels['accessor']} ", "binding ")) or
+                             "__iob_func" in row for row in rows))
+
+    def test_frame_width_and_bounds(self):
+        # RBP = S - 24, RSP = S - 120. The outer S is 4056 bytes above the bottom.
+        self.recovered(self.frame_image("""movb %al, 23(%rbp)
+    movw %ax, 22(%rbp)
+    movl %eax, 20(%rbp)
+    movq %rax, 16(%rbp)
+    movq $0, 32(%rbp)
+    movq %rax, 56(%rbp)
+    movl $0, -4032(%rbp)
+    movq %rdx, -3936(%rsp)
+    movb $0, 159(%rsp)"""))
+        for store in ("movw %ax, 23(%rbp)", "movq %rax, 20(%rbp)", "movb $0, 24(%rbp)",
+                      "movq %rax, 31(%rbp)", "movq $1, 57(%rbp)", "movw %ax, 159(%rsp)",
+                      "movl %eax, -4033(%rbp)", "movb $0, -3937(%rsp)",
+                      "movq %rax, 2147483647(%rbp)", "movq %rax, -2147483648(%rsp)"):
+            with self.subTest(store=store):
+                self.refused_frame(store, "outside proven stack interval")
+
+    def test_frame_checked_depth(self):
+        # A nested S has ordinary home space. Only the two checked PUSHes
+        # establish the lower bound before the first CALL, not the SUB.
+        self.recovered(self.frame_image("movl %ecx, 32(%rbp)\nmovq %rdx, 40(%rbp)", outer=""))
+        self.refused_frame("movq %rax, 32(%rsp)", "outside proven stack interval", outer="")
+        call = "leaq input(%rip), %rcx\ncallq atoi\n"
+        options = dict(extra='input: .asciz "0"', outer="")
+        self.recovered(self.frame_image(call + """movl %eax, -28(%rbp)
+    movq %rcx, 32(%rsp)
+    movq %rax, -8(%rsp)
+    subq $16, %rsp
+    movq %rax, 8(%rsp)
+    addq $16, %rsp""", **options))
+        for before in ("", call, "jne skip\n" + call + "skip:\n"):
+            with self.subTest(before=before):
+                offset = -9 if before == call else 0
+                self.refused_frame(before + f"movq %rax, {offset}(%rsp)",
+                                   "outside proven stack interval", **options)
+
+    def test_frame_register_changes(self):
+        store = "\nmovl %eax, -28(%rbp)"
+        for clobber in ("movb $0, %bpl", "movw %ax, %bp", "movl %ebp, %ebp",
+                        "movq %rax, %rbp", "leaq cell(%rip), %rbp", "popq %rbp",
+                        "cmoveq %rax, %rbp", "leaq (%rsp,%rax), %rbp"):
+            with self.subTest(clobber=clobber):
+                self.refused_frame(clobber + store, "unproved frame pointer")
+        for pivot in ("movb $0, %spl", "movw %ax, %sp", "movl %esp, %esp", "popq %rsp",
+                      "movq %rax, %rsp", "andq $-16, %rsp", "leave",
+                      "subq $4096, %rsp", "addq $128, %rsp", "subq $-2147483648, %rsp"):
+            with self.subTest(pivot=pivot):
+                self.refused_frame(pivot + store, "unproved stack frame")
+        for alias in ("movl %eax, -28(%rbp,%rcx)", "movq %rax, 32(%rsp,%rdx,8)",
+                      "addl $1, -28(%rbp)"):
+            self.refused_frame(alias, "unknown store destination")
+        self.refused_frame("movw $1, cell+7(%rip)" + store, "overlapping write")
+        self.recovered(self.frame_image("movb $0, %bpl\nleaq 96(%rsp), %rbp" + store))
+
+    def test_frame_joins_and_loops(self):
+        store = "write_frame: movl %eax, -28(%rbp)"
+        self.recovered(self.frame_image("jne write_frame\nsubq $8, %rsp\naddq $8, %rsp\n" + store))
+        self.refused_frame("jne write_frame\nsubq $8, %rsp\n" + store, "unproved stack frame")
+        self.refused_frame("jne write_frame\nleaq 88(%rsp), %rbp\n" + store, "unproved frame pointer")
+        self.refused_frame("jne write_frame\nleaq 96(%rsp), %rbp\n" + store, "unproved frame pointer")
+        self.refused_frame("jne entry\n" + store, "unproved stack frame")
+        self.refused_frame(store + "\nmovb $1, %bpl\njne write_frame", "unproved frame pointer")
+        self.refused_frame(store + "\nsubq $8, %rsp\njne write_frame", "unproved stack frame")
+        # The default path first stages a local call. A later arm kills its frame.
+        self.refused_frame("jne late\n" + store, "unproved frame pointer",
+                           later="jmp done\nlate: movb $1, %bpl\njmp write_frame\ndone:")
+        # A resumed provisional local CALL cannot witness its own preservation.
+        self.refused_frame(store, "unproved stack frame", later="jmp write_frame")
+
+    def test_frame_return_evidence(self):
+        prior = "callq wrapper\nmovl %eax, -28(%rbp)"
+        nested = """.text
+.seh_proc wrapper
+wrapper:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    callq inner
+    addq $40, %rsp
+    retq
+.seh_endproc
+.seh_proc inner
+inner:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    {path}
+    addq $40, %rsp
+    retq
+.seh_endproc"""
+        # A deferred binding error may expose a RET solely for diagnostic order.
+        for path in ("callq Unknown", "callq Unknown\ncallq wrapper",
+                     "jne 1f\ncallq Unknown\n1: callq wrapper", "ud2", "syscall"):
+            with self.subTest(path=path):
+                self.refused_frame(prior, "unproved stack frame", extra=nested.format(path=path))
+        # A closed recursive cycle never resumes, even for diagnostics.
+        cycle = nested.format(path="callq wrapper\ncallq Unknown")
+        labels, rows = self.probe(self.frame_image(prior, extra=cycle))
+        self.assertIn(f"body {labels['entry']} 0", rows)
+        self.assertEqual(sum(row.startswith("body ") and row.endswith(" 0") for row in rows), 3)
+        self.assertFalse(any(row.startswith(("register ", "binding ", "import ",
+                                             f"body {labels['accessor']} ")) for row in rows))
+
+        for path in ("xorl %eax, %eax", "je 1f\ncallq Unknown\n1:", "callq strlen"):
+            self.refused_frame(prior, "unproved returning call effects", extra=nested.format(path=path))
+        # A direct tail jump can pass a pivoted RSP into the next body.
+        extra = """.text
+.seh_proc tail
+tail:
+    .seh_endprologue
+    leaq cell(%rip), %rsp
+    jmp entry
+.seh_endproc"""
+        self.refused_frame("movl $1, (%rsp)", "unproved stack frame", extra=extra,
+                           outer="callq tail")
+
+    def test_frame_table_edges(self):
+        dispatch = """cmpl $1, %ecx
+    ja write_frame
+    movl %ecx, %eax
+    leaq jt(%rip), %r8
+    movslq (%r8,%rax,4), %rax
+    addq %r8, %rax
+    jmp *%rax
+dirty:
+    movl %ebp, %ebp
+write_frame:
+    movq %rax, -8(%rbp)"""
+        table = '.section .rdata,"dr"\njt: .long write_frame-jt, {}-jt'
+        nested = [("callq __iob_func", "movq __imp___iob_func(%rip), %rax\ncallq *%rax")]
+        _, rows = self.recovered(self.frame_image(dispatch, extra=table.format("write_frame"), edits=nested))
+        self.assertEqual(sum(row.startswith("binding ") for row in rows), 1)
+        self.refused_frame(dispatch, "unproved frame pointer", extra=table.format("dirty"), edits=nested)
+
+    def test_frame_budgets(self):
+        # A single solved slice covers earlier stores on the same walk.
+        self.recovered(self.image(prior=".rept 180\nmovq %rax, (%rsp)\n.endr"))
+        # At exactly 1024 frame positions the independent 256-position walk still refuses.
+        for size, reason in [(1022, "predecessor position budget"), (1023, "frame analysis position budget")]:
+            self.probe(self.image(prior=f".rept {size}\nnop\n.endr\nmovq %rax, (%rsp)"), reason=reason)
+        # Count duplicate table edges during collection and propagation.
+        dispatch = """cmpq $1023, %rcx
+    ja {default}
+    leaq {table}(%rip), %r8
+    movslq (%r8,%rcx,4), %rax
+    addq %r8, %rax
+    jmp *%rax
+"""
+        first = dispatch.format(default="second", table="jt1")
+        second = dispatch.format(default="done", table="jt2")
+        prior = first + "second:\n" + second + "write_frame: movq %rax, (%rsp)"
+        tables = """.section .rdata,"dr"
+jt1:
+    .rept 1024
+    .long second-jt1
+    .endr
+jt2:
+    .rept 1024
+    .long write_frame-jt2
+    .endr"""
+        self.refused_frame(prior, "frame analysis edge budget", extra=tables, later="done:")
+
     def check_refused_prefix(self, data, service, reason):
         labels, rows = self.probe(data, reason=reason)
         self.assertEqual(sum(row.startswith("import ") for row in rows), 1)
