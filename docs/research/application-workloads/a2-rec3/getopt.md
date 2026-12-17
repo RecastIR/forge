@@ -230,8 +230,8 @@ checks, revalidation and the existing budgets. The [other obligations](frame-sto
 include `__main`, two `color_set` calls, the larger loop, startup writes,
 TLS and Release recovery at `0x17901`.
 
-**Next action** — Test the vector invariant at all three permutation
-sites in a bounded fixture. Carry a live allocation identity and count
-through publication, reload, reset and loop re-entry. Include a replaced
-pointer, unordered indices, an out-of-range end and a one-byte alias.
-Keep each unknown or conflicting case refused.
+**[Completed follow-up on `argv`](argv.md)** — The three sites satisfy
+the signed bounds under explicit lifetime and parser conditions. The
+[host fixture and solver](argv-replay.md) exercise replacement, address
+reuse, resets, loop re-entry and partial overlaps. Recovery still lacks
+a proof of those conditions.

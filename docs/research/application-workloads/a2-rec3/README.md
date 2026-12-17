@@ -1,8 +1,12 @@
 # A2.REC.3 — Writable local calls at PE entry
 
+**[Follow-up on `argv`](argv.md)** — Under a live allocation and
+preserved parser state, all three permutation sites use signed indices
+`1 ≤ a < b < c ≤ argc`. Recovery still lacks the lifetime and returning
+effects needed to use this result. [Replay and controls](argv-replay.md)
+
 **[Follow-up on `getopt_long`](getopt.md)** — All 54 fixed image stores
-miss the cell. The vector stores and returning call effects still
-need proof. The size arm also needs an unsupported `strchr` call.
+miss the cell. The size arm also needs an unsupported `strchr` call.
 [Site ledger](getopt-writes.tsv) · [Checks and replay](getopt-replay.md)
 
 **[A2.REC.3b update](frame-stores.md)** — Debug proves the stack interval

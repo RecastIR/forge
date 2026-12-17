@@ -72,6 +72,9 @@ accounts for all 11 stores and measures why `0x3c88` still fails after proving `
 [Debug `getopt_long` write footprint](research/application-workloads/a2-rec3/getopt.md)
 traces the argv swaps, index pointer, option flags and nested calls against the writable cell.
 
+[Debug `argv` allocation and signed permutation bounds](research/application-workloads/a2-rec3/argv.md)
+checks all three `permute_args` callers and identifies the missing lifetime and return guarantees.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
