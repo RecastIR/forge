@@ -504,7 +504,7 @@ python -B tests/integration/environment_fixture.py --windows environment.exe
 python3 -B tests/integration/environment_fixture.py --forge build/dev/forge environment.exe
 ```
 
-Keep the two JSON results with the OS build and tool versions. Require matching PE SHA-256 values. The [runner](../tests/integration/environment_fixture.py) checks a clean exit, empty stderr, row order, DWORD returns, UTF-16LE bytes, guards and the missing-key error against literals. It retains all last-error and buffer observations, excluding the interiors of short and missing Windows buffers and non-missing Windows last error from equality requirements. The Windows path uses the existing lifecycle observer. The native `guest_service_abi` case uses the executable lift and the same oracle.
+Each observation saves a unique raw JSON file in the working directory or the existing directory selected by `--raw-dir`. It records the PE hash, backend, controlled environment, exit code and both streams in hex before validating status, stderr or rows. A failed comparison reports the file path. A successful comparison includes it as `raw_path`. Keep both raw files and decoded results with the OS build and tool versions. Require matching PE SHA-256 values. The [runner](../tests/integration/environment_fixture.py) checks a clean exit, empty stderr, row order, DWORD returns, UTF-16LE bytes, guards and the missing-key error against literals. It retains all last-error and buffer observations, excluding the interiors of short and missing Windows buffers and non-missing Windows last error from equality requirements. The Windows path uses the existing lifecycle observer. The native `guest_service_abi` case uses the executable lift and the same oracle.
 
 ### Managed MSVCRT integer conversions
 
@@ -554,6 +554,8 @@ is unmeasured.** The following details are provisional Forge policy.
   access and reason.
 
 [Managed observations and Windows probe](research/application-workloads/a2-crt3/README.md)
+
+The [managed S07 and S02 regression](research/application-workloads/a2-int1/README.md) passes the guest address from `argv[4]` through `atoi` in the same invocation that reads the `__argv` cell and checks the Win32 snapshot after a CRT mutation. This exercises the managed services independently of application admission.
 
 ### Win32 startup information
 

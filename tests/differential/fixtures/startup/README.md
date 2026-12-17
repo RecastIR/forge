@@ -88,7 +88,7 @@ python -B tests/integration/argv_fixture.py capture build/tmp/argv-data.exe buil
 python3 -B tests/integration/argv_fixture.py capture build/tmp/argv-data.exe build/tmp/argv-forge --forge "$FORGE"
 ```
 
-The input arguments are `"a b"` and `""`. The provisional Forge expectation is exit 42, empty stderr and the following 52 bytes on stdout. The driver writes `raw.json` with full status and both streams in hex before checking literals. A mismatch preserves the observation for review. No pointer value crosses processes.
+The input arguments are `"a b"` and `""`. Both observed children receive only `FORGE=a b` in the supplied environment. Host tools retain their normal environment. Check the recorded environment in `raw.json` along with the arguments and PE digest. The provisional Forge expectation is exit 42, empty stderr and the following 52 bytes on stdout. The driver writes `raw.json` with full status and both streams in hex before checking literals. A mismatch preserves the observation for review. No pointer value crosses processes.
 
 | Offset | Observation | Forge development expectation |
 | --- | --- | --- |
