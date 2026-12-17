@@ -526,13 +526,14 @@ They require a pending managed invocation and preserve LastError. Guest addresse
 | [`strtol`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l?view=msvc-170) | Signed, base 0 or 2–36 | Clamp to `INT32_MIN` or `INT32_MAX` |
 | [`strtoul`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l?view=msvc-170) | Unsigned, base 0 or 2–36 | Return `UINT32_MAX` |
 
-Only `atoi` declares [returning effects](#returning-service-effects).
+Of these three, only `atoi` declares [returning effects](#returning-service-effects).
 The adapter fixes base 10 and passes no end pointer. On a successful return
 it either leaves guest memory alone or sets mapped errno to 34 after the
 last checked read. Input may begin in that cell or span its boundary.
 Overlapping bytes can change on overflow. A null input faults.
 Both `strtol` and `strtoul` can publish a guest pointer and remain `Unknown`,
 even at sites that appear to pass a null end pointer.
+[Whole-call audit and alias tests](research/application-workloads/a2-rec3/atoi.md#whole-call-proof)
 
 These references describe Microsoft's documented CRT. **Legacy DLL behavior
 is unmeasured.** The following details are provisional Forge policy.

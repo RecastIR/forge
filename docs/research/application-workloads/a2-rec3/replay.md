@@ -1,5 +1,8 @@
 # Replaying the A2.REC.3 checks
 
+Use the [A2.REC.3a replay](atoi-replay.md) for the `atoi` comparison.
+The original instructions below apply to the tree at `a9bb72f8`.
+
 [Results and interpretation](README.md) · [PE identity manifest](../../../../tests/differential/workloads/qrencode/images.json)
 
 Run the Bash blocks in order from the Forge root in one shell. Use a clean

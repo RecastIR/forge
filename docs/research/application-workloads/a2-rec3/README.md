@@ -1,6 +1,12 @@
 # A2.REC.3 — Writable local calls at PE entry
 
-**Debug still stops at `0x3c88`.** The candidate establishes a local pointer
+**[A2.REC.3a update](atoi.md)** — Debug now crosses `atoi` and stops on
+the store at `0x42a8`. The call at `0x3c88` remains unresolved.
+[Current checks and replay](atoi-replay.md)
+
+## Original A2.REC.3 result
+
+The original candidate establishes a local pointer
 initializer but cannot prove that the bytes survive the earlier `atoi` call.
 The partial group contains **no edge from `0x3c88` to `0x1aa50`**. Release
 still stops at `0x17901`. A small PE with a provably clean prefix does
@@ -78,27 +84,26 @@ These are independently checked file facts. The [inventory](../a2-1/inventory.md
 contains 37 such Debug candidates. Each needs its own proof.
 
 Walking back through the disjoint store reaches the returning `atoi` call.
-Its [catalogue entry](../../../../runtime/include/forge/service_signature.h#L431-L440)
+Its [original catalogue entry](https://github.com/RecastIR/forge/blob/a9bb72f80d12cb50c8a89451b5daa2da6dbd51aa/runtime/include/forge/service_signature.h#L436-L442)
 has default `Unknown` effects. A resolved import and an input-only signature
 cannot certify preservation. The runtime equality check remains a separate
 fault boundary. Recovery leaves this site unresolved.
 
 **Minimal reproducer.** `LocalCall.test_unknown_import_before_disjoint_store` in
-[the focused suite](../../../../tests/integration/test_local_call.py) prepends
+[the original suite](https://github.com/RecastIR/forge/blob/a9bb72f80d12cb50c8a89451b5daa2da6dbd51aa/tests/integration/test_local_call.py#L165-L172) prepends
 a direct `atoi` thunk with an input string to the [small PE](../../../../tests/fixtures/executable-local-call.s),
 stores EAX to a disjoint global, and reaches the same adjacent pair. It requires
 the earlier binding, refusal for unproved effects and absence of the guest
 edge. Controls accept a clean prefix and a validated `_stricmp` return.
 
-**Next action for the CRT owner.** Audit a narrow returning-effect guarantee
-for `atoi` with its bounded, non-null process string. The
+**Original follow-up, [completed in A2.REC.3a](atoi.md).** The open
+question was whether `atoi` preserves private image bytes. The
 [adapter](../../../../runtime/src/compat/crt/msvcrt.cpp#L338-L347) supplies
 no end pointer. Its [shared helper](../../../../runtime/src/compat/crt/msvcrt.cpp#L188-L250)
-can publish mapped errno on overflow. Check every resuming path and alias,
-including reads that overlap errno, before adding a guarantee. The current
-[validator](../../../../runtime/include/forge/service_signature.h#L189-L224)
-requires nullable inputs for the errno exception. Simply assigning that
-declaration would fail validation. Remeasure from PE entry after review.
+can publish mapped errno on overflow. The
+[original validator](https://github.com/RecastIR/forge/blob/a9bb72f80d12cb50c8a89451b5daa2da6dbd51aa/runtime/include/forge/service_signature.h#L189-L224)
+required nullable inputs for the errno exception. Simply assigning that
+declaration would fail validation.
 Earlier calls, aliases, the proof budget and [pre-entry TLS callbacks](../a2-1/inventory.md#from-loader-to-process-completion)
 remain independent obstacles. This observation does not predict a later stop.
 

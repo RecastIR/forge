@@ -61,7 +61,10 @@ records local catalogue and managed results and explains how to compare the Wind
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
 [Writable local pointer calls at PE entry (A2.REC.3)](research/application-workloads/a2-rec3/README.md)
-demonstrates a recovered guest call and explains why Debug still refuses `0x3c88` after `atoi`.
+demonstrates the local proof, the live target guard and the original Debug refusal.
+
+[Managed `atoi` and the remaining Debug proof (A2.REC.3a)](research/application-workloads/a2-rec3/atoi.md)
+traces the errno exception and the store at `0x42a8` that still blocks `0x3c88`.
 
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
