@@ -137,3 +137,50 @@ empty values, duplicate order and non-missing LastError remain open. Preserve
 the [comparison rules](../../../runtime-architecture.md#win32-environment-lookup)
 for unspecified buffer bytes. No Windows, lifted-native or hosted execution
 was part of this check.
+
+## A2.ADM.1 — Static recovery at qrencode’s PE entry
+
+The [private images](../../../../tests/differential/workloads/qrencode/images.json)
+matched size and SHA-256. From PE entry RVA `0x14d0` at preferred base
+`0x140000000`, recovery stopped in all four cases with exit 1,
+stage `lifting` and code `LIFT_UNSUPPORTED_CONTROL_FLOW`. Neither revision
+includes #129 or #133.
+
+| Build and caller RVA | [Main `827e96d7`](https://github.com/RecastIR/forge/commit/827e96d753a96bbbc25a75735c802431c7b38947) | [#146 `cba2cf75`](https://github.com/RecastIR/forge/commit/cba2cf7569fbb46ca75c158eb6cf42e59b521002) |
+| --- | --- | --- |
+| Debug `0x3b7e` | `CALL64pcrel32` at `0x3c5d` refuses `msvcrt.dll!atoi` through thunk `0x1aff8`, IAT `0x293c8`. | That call resolves to `forge_rt_msvcrt_atoi`. The first refusal is `CALL64r` at `0x3c88` in block `0x3c76`. No validated IAT slot owns `0x1c1e0`. |
+| Release `0x17400` | `0x174dd` binds `msvcrt.dll!_stricmp` through `0x253b0` to `forge_rt_msvcrt_stricmp` with `ReadOnlyInputsExceptErrno`. `CALL64r` at `0x17901` fails in block `0x178eb`. | Same binding and refusal. The [stack reload](../a2-rec1/README.md#next-demonstrated-blockers) at `0x178fc` supplies neither a proven same-block LEA nor a guarded read-only pointer chain. |
+
+The [observer](../a2-crt1/binding.cpp#L14-L36) reports the Release binding
+during discovery. [Direct thunks](../../../../compiler/src/lift/recovery.cpp#L480-L488)
+bypass the [callback](../../../../compiler/src/lift/recovery.cpp#L948-L952).
+A disposable copy used `onFailure` to read the Debug thunk, slot and adapter
+from the partial group’s `ResolvedCallSite::external()`. Original events
+(48 Debug, 4 Release) and diagnostics matched byte for byte with and without
+extra reporting in both passes. No startup validation, code generation or
+guest execution followed.
+
+Both clean builds used Apple Clang 21 and LLVM/LLD 23.1.5 on one M2 Max
+development slot. The 16 serial invocations took 2.25 s total, at most
+0.462 s each (30 s limit), with 11.69 MiB peak RSS.
+
+The [Debug](../a2-rec2b/evidence/candidate/Debug.jsonl) and
+[Release](../a2-rec2b/evidence/candidate/Release.jsonl) ledgers matched all 74
+eager slots per PE in `llvm-readobj --coff-imports`. The
+[active catalogue](../../../../runtime/include/forge/service_signature.h)
+and [CRT data cells](../../../../compiler/src/lift/executable.cpp#L150-L166)
+matched **35 of 74** slots on main (31 services and 4 data exports) and
+**40 of 74** on #146 (35 and 5).
+`GetEnvironmentVariableW`, `atoi`, `strtol`, `strtoul` and `__argv` account for
+the increase. Descriptor order cannot establish the next refusal.
+
+**Next task for REC and MEM**
+
+Recover the local stream-accessor call on the
+[invalid-size path](../../../../tests/differential/workloads/qrencode/upstream/qrenc.c#L1269-L1274)
+(`-s`). The load at `0x3c81` reads [`__imp___acrt_iob_func`](../a2-1/inventory.md#reading-the-instruction-and-transfer-ledgers)
+at `0x1c1e0` in writable `.data`, outside the IAT. This `DIR64` cell initially
+points to `__acrt_iob_func` at `0x1aa50`, which calls the existing `__iob_func`
+import. Prove the target across incoming paths, preserve the live load and
+reject unproved writes, aliases or target changes. The initializer alone
+cannot authorize dispatch.
