@@ -11,7 +11,33 @@ import unittest
 from native_inputs import verified_variants
 
 
-FORGE, PE, OPT, LLC, LIFT, DRIVER, ADAPTERS, RUNTIME, *LINKER = sys.argv[1:]
+class EnvironmentRecords(unittest.TestCase):
+    def test_comparison_policy(self):
+        import environment_fixture as env
+        fill = b"\xa5" * 24
+        value = fill[:4] + b"A\0=\0B\0\0\0" + fill[12:]
+        empty = fill[:4] + b"\0\0" + fill[6:]
+        raw = b"".join(env.ROW.pack(0x53100000 + i, eax, 203 if i == 4 else 0x53100000 + i, data)
+                       for i, (eax, data) in enumerate(((4, fill), (4, fill), (3, value), (3, value),
+                                                       (0, fill), (1, fill), (0, empty))))
+
+        def changed(row, offset):
+            pos = env.ROW.size * row + offset
+            return raw[:pos] + bytes([raw[pos] ^ 1]) + raw[pos + 1:]
+
+        for windows in (True, False):
+            self.assertEqual(len(env.compare(raw, windows=windows)), 7)
+            for damaged in (raw[:-1], raw + b"X", changed(0, 0), changed(1, 15), changed(1, 22),
+                            changed(2, 7), changed(3, 17), changed(3, 24), changed(4, 8),
+                            changed(5, 4), changed(6, 16)):
+                with self.assertRaises(ValueError):
+                    env.compare(damaged, windows=windows)
+
+        # Windows short-buffer bytes and non-missing last error are observations only.
+        for observed in (changed(1, 21), changed(2, 8), changed(6, 8)):
+            env.compare(observed, windows=True)
+            with self.assertRaises(ValueError):
+                env.compare(observed, windows=False)
 
 
 def run(*command):
@@ -41,6 +67,12 @@ class ServiceAbi(unittest.TestCase):
                         child = subprocess.run([exe, str(a), str(b)], capture_output=True, timeout=10)
                         status = -signal.SIGTRAP if expected is None else 0
                         self.assertEqual((child.returncode, child.stdout), (status, expected or b""), child.stderr)
+
+    def test_managed_environment(self):
+        import environment_fixture as environment
+        with tempfile.TemporaryDirectory() as tmp:
+            pe = environment.assemble(Path(tmp), Path(OPT).parent)
+            environment.observe(pe, FORGE)
 
     def test_legacy_stricmp(self):
         import stricmp_comparison as legacy
@@ -110,4 +142,5 @@ class ServiceAbi(unittest.TestCase):
 if __name__ == "__main__":
     if platform.system() != "Darwin" or platform.machine() != "arm64":
         sys.exit(77)
+    FORGE, PE, OPT, LLC, LIFT, DRIVER, ADAPTERS, RUNTIME, *LINKER = sys.argv[1:]
     unittest.main(argv=[__file__], verbosity=2)

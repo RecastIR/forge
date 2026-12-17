@@ -11,7 +11,6 @@
 
 namespace forge::runtime {
     namespace {
-        constexpr size_t environmentLimit = size_t{1024} * 1024;
         constexpr size_t acmdln = 0, initenv = 8, fmode = 16, commode = 20;
 
         bool whitespace(char c) { return c == ' ' || c == '\t'; }
@@ -107,8 +106,8 @@ namespace forge::runtime {
         return std::ranges::find(data, kind, &forge_rt_data_import::kind) != data.end();
     }
 
-    forge_rt_status CrtParameters::initialize(CrtImports imports, std::string_view command,
-                                              const forge_rt_process_startup &startup) {
+    void CrtParameters::initialize(CrtImports imports, std::string_view command,
+                                   std::span<const std::string_view> environment) {
         bytes.resize(24);
         const int32_t textMode = 0x4000;
         std::memcpy(bytes.data() + fmode, &textMode, sizeof(textMode));
@@ -121,38 +120,9 @@ namespace forge::runtime {
             arguments = parseArguments(command);
         }
 
-        if (!imports.mainArgs && !imports.hasData(FORGE_RT_CRT_INITENV)) {
-            return FORGE_RT_OK;
+        if (imports.needsEnvironment()) {
+            bind(initenv, appendVector(environment));
         }
-
-        if ((startup.environmentCount && !startup.environment) ||
-            startup.environmentCount > environmentLimit / sizeof(uint64_t)) {
-            return FORGE_RT_INVALID_ARGUMENT;
-        }
-
-        std::vector<std::string_view> variables;
-        size_t remaining = environmentLimit;
-
-        for (const auto *item : std::span(startup.environment, startup.environmentCount)) {
-            if (!item) {
-                return FORGE_RT_INVALID_ARGUMENT;
-            }
-
-            const auto length = strnlen(item, remaining);
-            const std::string_view text(item, length);
-            const auto equal = text.find('=');
-
-            if (length == remaining || equal == 0 || equal == text.npos ||
-                std::ranges::any_of(text, [](unsigned char c) { return c > 127; })) {
-                return FORGE_RT_INVALID_ARGUMENT;
-            }
-
-            variables.push_back(text);
-            remaining -= length + 1;
-        }
-
-        bind(initenv, appendVector(variables));
-        return FORGE_RT_OK;
     }
 
     void CrtParameters::relocate(uint64_t address) {

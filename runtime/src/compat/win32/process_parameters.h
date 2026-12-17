@@ -47,6 +47,8 @@ namespace forge::runtime {
     // The managed occurrence keeps these bytes stable while its parameter mapping is live.
     struct ProcessParameters {
         StartupInfo startupInfo;
+        // Private NUL-separated NAME=value entries. Disengaged when no lookup was selected.
+        std::optional<std::u16string> environment;
         std::string narrow;
         std::u16string wide;
         std::array<uint64_t, 2> stackBounds{FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE,
