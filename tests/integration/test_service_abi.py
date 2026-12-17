@@ -42,6 +42,11 @@ class ServiceAbi(unittest.TestCase):
                         status = -signal.SIGTRAP if expected is None else 0
                         self.assertEqual((child.returncode, child.stdout), (status, expected or b""), child.stderr)
 
+    def test_legacy_integer_conversions(self):
+        import crt_integers
+        with tempfile.TemporaryDirectory() as tmp:
+            crt_integers.managed(Path(tmp), RUNTIME, LINKER)
+
     def test_legacy_stricmp(self):
         import stricmp_comparison as legacy
         with tempfile.TemporaryDirectory() as tmp:
