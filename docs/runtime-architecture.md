@@ -61,7 +61,7 @@ establish guest unwind or resumability.
 
 1. **Identify the import.** The PE reader relates an import address table (IAT) slot to its owning descriptor and symbol. Recovery validates the slot and call evidence, including a supported linker thunk or statically proved register target where applicable. It selects the normalized DLL and exact export name from the Windows x64 service catalogue. An unsupported or ambiguous call produces a lift diagnostic. [PE import evidence](../compiler/src/pe/image.h) · [Call recovery](../compiler/src/lift/recovery.cpp)
 2. **Lower the guest call.** The shared C++ catalogue is the single source of function service contracts for compiler and runtime. Each declaration names the DLL, export and native symbol, checks the C adapter prototype, and specifies the guest calling convention, argument and result types, pointer access and extent, last-error policy, process requirement, and returning or terminal control flow. Group analysis uses those facts for memory planning. Emission reads Windows registers or checked stack slots at their declared widths and calls the bound native symbol with the instance, thread and any result or fault slots. [Service catalogue](../runtime/include/forge/service_signature.h) · [Argument positions](../compiler/src/lift/service_location.h) · [Call emission](../compiler/src/lift/lift.cpp)
-3. **Bind process storage at registration.** An artifact can separately describe observed function IAT slots and CRT data imports. The runtime publishes stable opaque guest addresses for imported functions and guest cell addresses for supported data exports. A recovered register call checks the target against its IAT value before calling the linked adapter. Merely loading a function address does not request the process resources needed to *execute* that service. Artifact tables describe that artifact's uses. Introducing a second runtime signature registry would give those uses competing definitions. [Artifact contract](../runtime/include/forge/process.h) · [Imported function addresses](#imported-function-addresses)
+3. **Bind process storage at registration.** An artifact can separately describe observed function IAT slots and CRT data imports. The runtime publishes stable opaque guest addresses for imported functions and guest cell addresses for supported data exports. A recovered register-held import checks the target against its IAT value before calling the linked adapter. Merely loading a function address does not request the process resources needed to *execute* that service. Artifact tables describe that artifact's uses. Introducing a second runtime signature registry would give those uses competing definitions. [Artifact contract](../runtime/include/forge/process.h) · [Imported function addresses](#imported-function-addresses)
 4. **Execute and return.** Win32 or CRT implements observable results, error state and side effects, using checked guest access and any required native operation. The native status reports bridge success or failure separately from the Windows return value. Generated code checks that status before consuming outputs or continuing. Managed terminal calls propagate a tagged result to the host without taking the guest fallthrough. [Service buffer helpers](../runtime/include/forge/service_memory.h) · [Execution checks](../compiler/src/lift/execution_checks.cpp)
 
 ### Returning service effects
@@ -89,7 +89,12 @@ Certification requires individual review of the implementation and all
 reachable helpers. Argument direction alone supplies no guarantee.
 Faults, refused invocations, unresolved or unknown transfers and terminal
 outcomes supply no return proof. Only `_stricmp` opts in, pending independent
-review. Recovery does not consume the declaration.
+review. The [PE-entry local pointer proof](program-architecture.md#writable-local-pointer-cells)
+uses these declarations only for preservation of private image bytes.
+The process owns the mapped errno cell separately and places it outside
+the image and primary stack. A returning service with `Unknown` effects,
+including `atoi`, blocks this proof. No stack-reload or general input
+preservation follows from this use.
 [Implementation audit and alias boundary](research/application-workloads/a2-crt1/contract.md)
 
 ### Runtime source ownership

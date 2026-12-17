@@ -40,8 +40,8 @@ namespace forge::x86 {
     }
 
     namespace {
-        bool mergeImportLoad(const Step &load, const InstructionOperands &operands,
-                             std::optional<uint32_t> &slot) {
+        bool mergeRegisterLoad(const Step &load, const InstructionOperands &operands,
+                               std::optional<uint32_t> &slot) {
             const auto rva = operands.ripRva(load, 1);
             if (!rva || !std::in_range<uint32_t>(*rva) || (slot && *slot != *rva)) {
                 return false;
@@ -132,9 +132,10 @@ namespace forge::x86 {
     }
 
     std::optional<uint32_t>
-    reachingImportSlot(const std::map<uint32_t, Step> &decoded,
-                       const std::multimap<uint32_t, uint32_t> &branchPredecessors,
-                       const Step &call, const MCInstrInfo &info, const MCRegisterInfo &registers) {
+    reachingRegisterSlot(const std::map<uint32_t, Step> &decoded,
+                         const std::multimap<uint32_t, uint32_t> &branchPredecessors,
+                         const Step &call, const MCInstrInfo &info,
+                         const MCRegisterInfo &registers) {
         const InstructionOperands operands(registers, 0);
         const auto reg = call.inst.getOperand(0).getReg();
         const auto view = operands.reg(call, call.inst.getOperand(0), 64);
@@ -147,7 +148,7 @@ namespace forge::x86 {
         std::optional<uint32_t> slot;
         const auto visitPredecessor = [&](const Step &s) {
             if (s.opcode == "MOV64rm" && s.inst.getOperand(0).getReg() == reg) {
-                return mergeImportLoad(s, operands, slot);
+                return mergeRegisterLoad(s, operands, slot);
             }
 
             if (clobbersRegister(s, reg, view, info, registers)) {

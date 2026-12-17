@@ -1,0 +1,311 @@
+#include "analysis/analysis.h"
+#include "forge/process.h"
+#include "lift/lift.h"
+#include "lift/operands.h"
+#include "lift/recovery.h"
+#include "lift/service_location.h"
+
+#include "llvm/Analysis/ConstantFolding.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Support/Endian.h"
+#include "llvm/Support/raw_ostream.h"
+
+namespace {
+    using namespace forge;
+    using namespace llvm;
+
+    void check(bool ok, const char *message) {
+        if (!ok) {
+            throw std::runtime_error(message);
+        }
+    }
+
+    uint32_t symbol(const AnalyzedImage &analysis, StringRef name) {
+        for (const auto &item : analysis.module().exports) {
+            if (is_contained(item.names, name)) {
+                return item.rva;
+            }
+        }
+
+        throw std::runtime_error("fixture lacks " + name.str());
+    }
+
+    bool number(const Value *value, uint64_t expected) {
+        const auto *n = dyn_cast_or_null<ConstantInt>(value);
+        return n && n->equalsInt(expected);
+    }
+
+    bool field(const Value *value, StringRef base, unsigned index) {
+        const auto *address = dyn_cast<GetElementPtrInst>(value);
+        return address && address->getPointerOperand()->getName() == base &&
+               number(address->getOperand(address->getNumOperands() - 1), index);
+    }
+
+    void checkFault(const BasicBlock &failure) {
+        const auto *ret = dyn_cast<ReturnInst>(failure.getTerminator());
+        check(ret && number(ret->getReturnValue(), 0), "mismatch did not stop the body");
+        bool control = false;
+
+        for (const auto &step : failure) {
+            if (const auto *store = dyn_cast<StoreInst>(&step)) {
+                const auto *address = store->getPointerOperand();
+                check(field(address, "process.result", 0) || field(address, "process.result", 1) ||
+                          field(address, "process.result", 4),
+                      "mismatch mutated the guest frame");
+                control |= field(address, "process.result", 4) &&
+                           number(store->getValueOperand(), FORGE_RT_FAULT_CONTROL);
+            } else {
+                check(!step.mayWriteToMemory(), "unexpected side effect on control fault");
+            }
+        }
+
+        check(control, "missing control fault");
+    }
+
+    bool readsCell(const PHINode &source, uint64_t cell) {
+        bool image = false, managed = false;
+        for (const auto &incoming : source.incoming_values()) {
+            const auto *call = dyn_cast<CallBase>(incoming.get());
+            if (!call || call->arg_size() != 4 || !call->getCalledFunction()) {
+                continue;
+            }
+
+            const auto name = call->getCalledFunction()->getName();
+            image |= name == "forge_image_address" && number(call->getArgOperand(0), cell) &&
+                     number(call->getArgOperand(1), 8) && number(call->getArgOperand(2), 0);
+            managed |= name == "forge_rt_resolve_process_scalar" &&
+                       number(call->getArgOperand(1), cell) && number(call->getArgOperand(2), 8) &&
+                       number(call->getArgOperand(3), FORGE_RT_SCALAR_READ_SAVED);
+        }
+
+        return image && managed;
+    }
+
+    // In this fixture RAX is defined by exactly one checked qword read before the CALL.
+    const LoadInst *checkedLoad(const LoadInst &live, uint64_t cell) {
+        check(field(live.getPointerOperand(), "registers", 0), "CALL did not read RAX");
+        const LoadInst *load = nullptr;
+        for (const auto &step : *live.getParent()) {
+            if (&step == &live) {
+                break;
+            }
+
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (store && field(store->getPointerOperand(), "registers", 0)) {
+                load = dyn_cast<LoadInst>(store->getValueOperand());
+            }
+        }
+
+        check(load && load->getType()->isIntegerTy(64), "missing qword load into RAX");
+        const auto *location = dyn_cast<PHINode>(load->getPointerOperand());
+        check(location, "missing checked address selection");
+
+        for (const auto &address : location->incoming_values()) {
+            const auto *source = dyn_cast<PHINode>(address.get());
+            if (source && readsCell(*source, cell)) {
+                return load;
+            }
+        }
+
+        throw std::runtime_error("load lost checked guest memory resolution");
+    }
+
+    void checkArgument(const Instruction &load, const Function &callee, const DominatorTree &tree) {
+        const auto rcx = x86::ServiceLocation{0}.registerIndex();
+        const StoreInst *argument = nullptr;
+        for (const auto &step : instructions(load.getFunction())) {
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (store && field(store->getPointerOperand(), "registers", rcx)) {
+                check(!argument, "unexpected overwrite of the guest argument");
+                argument = store;
+            }
+        }
+
+        check(argument && number(argument->getValueOperand(), 2) && tree.dominates(argument, &load),
+              "caller lost the ECX argument before the pointer load");
+        bool consumed = false, nested = false;
+        for (const auto &step : instructions(callee)) {
+            if (const auto *read = dyn_cast<LoadInst>(&step)) {
+                consumed |= field(read->getPointerOperand(), "registers", rcx);
+            }
+
+            if (const auto *call = dyn_cast<CallBase>(&step)) {
+                const auto *target = call->getCalledFunction();
+                nested |= target && target->getName() == "forge_rt_msvcrt_iob_func";
+            }
+        }
+
+        check(consumed && nested, "missing callee argument read or nested service");
+    }
+
+    struct Transfer {
+        uint64_t cell, target, resume;
+    };
+
+    void checkGuard(Function &body, Transfer expected, const Function &callee) {
+        ICmpInst *comparison = nullptr;
+        for (auto &step : instructions(body)) {
+            auto *cmp = dyn_cast<ICmpInst>(&step);
+            if (cmp && cmp->getPredicate() == ICmpInst::ICMP_EQ &&
+                cmp->getOperand(0)->getType()->isIntegerTy(64) &&
+                number(cmp->getOperand(1), expected.target)) {
+                check(!comparison, "ambiguous target check");
+                comparison = cmp;
+            }
+        }
+
+        check(comparison, "missing full-width guest target check");
+        const auto *live = dyn_cast<LoadInst>(comparison->getOperand(0));
+        check(live, "guard did not use the live register");
+        const auto *load = checkedLoad(*live, expected.cell);
+        const auto *branch = dyn_cast<CondBrInst>(comparison->getParent()->getTerminator());
+        check(branch && branch->getCondition() == comparison, "comparison did not guard transfer");
+
+        const DominatorTree tree(body);
+        checkArgument(*load, callee, tree);
+        const auto *match = branch->getSuccessor(0);
+        const Instruction *invoke = nullptr, *slot = nullptr, *rsp = nullptr;
+        for (const auto &step : instructions(body)) {
+            if (const auto *call = dyn_cast<CallBase>(&step);
+                call && call->getCalledFunction() == &callee) {
+                check(!invoke && call->arg_size() == 1 && call->getArgOperand(0) == body.getArg(0),
+                      "expected one transfer with shared guest registers");
+                invoke = call;
+            }
+
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (!store || !tree.dominates(load, store)) {
+                continue;
+            }
+
+            const auto *address = store->getPointerOperand();
+            if (tree.dominates(store, comparison)) {
+                check(field(address, "registers", 0) || field(address, "register.marks", 0),
+                      "frame mutation before comparison");
+            }
+
+            if (number(store->getValueOperand(), expected.resume)) {
+                check(!slot, "duplicate return slot write");
+                slot = store;
+            }
+
+            if (!rsp && field(address, "registers", x86::rspIndex)) {
+                rsp = store;
+            }
+        }
+
+        check(invoke && slot && rsp && tree.dominates(match, slot->getParent()) &&
+                  tree.dominates(match, rsp->getParent()) && tree.dominates(slot, invoke) &&
+                  tree.dominates(rsp, invoke),
+              "target check must precede the return slot, RSP update and guest transfer");
+
+        // Inject a live value with identical low 32 bits. Fold the emitted predicate only.
+        auto *wrong = ConstantInt::get(live->getType(), expected.target ^ (uint64_t{1} << 32U));
+        comparison->setOperand(0, wrong);
+        check(number(ConstantFoldInstruction(comparison, body.getDataLayout()), 0),
+              "changed high bits did not select the failure edge");
+        checkFault(*branch->getSuccessor(1));
+    }
+
+    void checkImage(const x86::ValidatedEntry &entry, uint64_t base) {
+        const auto &analysis = entry.analysis;
+        const auto cell = symbol(analysis, "cell");
+        const auto target = symbol(analysis, "accessor");
+        const auto &image = analysis.image();
+        const auto bytes = image.imageBytes({cell, uint64_t(cell) + 8}, image.imageInitialization(),
+                                            x86::validateGuestBase(entry, base));
+        check(bytes.prefix.size() == 8 &&
+                  support::endian::read64le(bytes.prefix.data()) == base + target,
+              "relocated cell does not name the exported guest body");
+
+        LLVMContext context;
+        ExecutableReadiness readiness;
+        const auto module = generateExecutableIR(analysis, base, context, readiness);
+        verifyLiftedIR(*module, analysis.module().path, entry.rva);
+        const auto *ranges = module->getNamedGlobal("image.ranges");
+        check(ranges && ranges->hasInitializer(), "missing image ranges");
+        bool writable = false;
+        for (const auto &item : ranges->getInitializer()->operands()) {
+            const auto *row = dyn_cast<ConstantStruct>(item.get());
+            check(row && row->getNumOperands() == 5, "malformed image range");
+            const auto start = cast<ConstantInt>(row->getAggregateElement(0U))->getZExtValue();
+            const auto length = cast<ConstantInt>(row->getAggregateElement(1U))->getZExtValue();
+            writable |= base + cell >= start && base + cell + 8 <= start + length &&
+                        number(row->getAggregateElement(4U), FORGE_RT_READ | FORGE_RT_WRITE);
+        }
+
+        check(writable, "recovery lost the cell's write permission");
+        auto *body = module->getFunction("forge_guest_" + utohexstr(entry.rva, true));
+        const auto *callee = module->getFunction("forge_guest_" + utohexstr(target, true));
+        check(body && callee, "missing guest body");
+        checkGuard(*body, {base + cell, base + target, base + symbol(analysis, "resume")}, *callee);
+    }
+
+    void reportCall(const x86::ResolvedCallSite &site) {
+        if (const auto *ext = site.external()) {
+            outs() << "import " << site.instruction << ' ' << ext->binding.name << ' ' << ext->slot
+                   << ' ' << ext->thunkRva.value_or(0) << '\n';
+        } else if (!site.table() && site.guest().kind == x86::CallKind::RipRelativeRegister) {
+            outs() << "register " << site.caller << ' ' << site.instruction << ' '
+                   << site.guest().evidenceRva << ' ' << site.guest().rva << ' '
+                   << site.continuation.value_or(0) << '\n';
+        }
+    }
+
+    void report(const x86::RecoveredFunctionGroup &group) {
+        for (const auto &[rva, fn] : group.functions()) {
+            outs() << "body " << rva << ' ' << fn.mayReturn << '\n';
+            for (const auto &[pc, site] : fn.calls) {
+                check(site.caller == rva && site.instruction == pc, "misindexed call");
+                reportCall(site);
+            }
+        }
+    }
+} // namespace
+
+int main(int argc, char **argv) try {
+    check(argc == 3, "expected mode and PE");
+    const StringRef mode(argv[1]);
+    const AnalyzedImage analysis(
+        std::make_unique<ParsedImage>(InputFile(argv[2]), mode == "raw"
+                                                              ? ParsePolicy::FunctionAnalysis
+                                                              : ParsePolicy::Inspection),
+        DebugInfo::Omit);
+    const auto root = mode == "other" ? symbol(analysis, "entry") : analysis.module().entryPoint;
+    const auto entry = x86::validateEntry(analysis, root);
+    for (const auto &item : analysis.module().exports) {
+        for (const auto &name : item.names) {
+            outs() << "label " << name << ' ' << item.rva << '\n';
+        }
+    }
+
+    const auto partial = [](const x86::RecoveredFunctionGroup &group,
+                            const InspectionError &error) {
+        report(group);
+        outs() << "failure " << error.context.instructionRva.value_or(0) << ' '
+               << error.context.importSlot.value_or(0) << '\n';
+    };
+    const auto bound = [](uint32_t, const x86::Step &step, const x86::ExternalCallTarget &target) {
+        outs() << "binding " << step.rva << ' ' << target.binding.name << '\n';
+    };
+
+    const auto recovery =
+        mode == "function" ? x86::RecoveryMode::FunctionLift : x86::RecoveryMode::PeEntry;
+    const x86::RecoveredFunctionGroup group(entry, win64::services, partial, recovery, bound);
+    report(group);
+    if (mode == "verify") {
+        const uint64_t base = analysis.module().imageBase;
+        checkImage(entry, base);
+        checkImage(entry, base + (uint64_t{1} << 32U));
+        outs() << "verified\n";
+    }
+} catch (const InspectionError &error) {
+    errs() << failureKind(error.kind).code << " " << error.what() << '\n';
+    return 1;
+} catch (const std::exception &error) {
+    errs() << error.what() << '\n';
+    return 2;
+}

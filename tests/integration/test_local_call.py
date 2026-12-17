@@ -1,0 +1,346 @@
+"""PE-entry recovery and static IR checks. Never execute the generated guest."""
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from pe_layout import Layout
+
+
+SOURCE = (Path(__file__).parents[1] / "fixtures/executable-local-call.s").read_text()
+LABELS = ("entry", "accessor", "cell", "load_cell", "invoke", "resume", "nested")
+
+
+class LocalCall(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        work = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(work.cleanup)
+        cls.folder = Path(work.name)
+        (cls.folder / "crt.def").write_text(
+            "LIBRARY msvcrt.dll\nEXPORTS\n__iob_func\natoi\n_stricmp\n_onexit\nexit\nUnknown\n")
+        (cls.folder / "kernel.def").write_text("LIBRARY KERNEL32.dll\nEXPORTS\nGetLastError\n")
+        for lib in ("crt", "kernel"):
+            subprocess.run([DLLTOOL, "-m", "i386:x86-64", "-d", lib + ".def", "-l", lib + ".lib"],
+                           cwd=cls.folder, check=True, timeout=30)
+
+    def image(self, *, prior="", between="", later="", outer=None, extra="", edits=()):
+        code = SOURCE.replace("# prior", prior).replace("# between", between).replace("# later", later)
+        for marker in ("# prior", "# between", "# later"):
+            self.assertEqual(SOURCE.count(marker), 1)
+        for before, after in edits:
+            self.assertEqual(code.count(before), 1)
+            code = code.replace(before, after)
+        if outer is not None:
+            code += f"""
+.text
+.globl root
+.seh_proc root
+root:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    {outer}
+    callq entry
+    addq $40, %rsp
+    retq
+.seh_endproc
+"""
+        (self.folder / "case.s").write_text(code + extra + "\n")
+        subprocess.run([MC, "-triple=x86_64-pc-windows-msvc", "-filetype=obj", "case.s", "-o", "case.obj"],
+                       cwd=self.folder, check=True, timeout=30)
+        entry = "root" if outer is not None else "entry"
+        subprocess.run([LINK, "/threads:1", "/nodefaultlib", "/timestamp:0", f"/entry:{entry}",
+                        "/subsystem:console", "/out:case.exe", "case.obj", "crt.lib", "kernel.lib",
+                        *("/export:" + label for label in LABELS)], cwd=self.folder, check=True, timeout=30)
+        return bytearray((self.folder / "case.exe").read_bytes())
+
+    def probe(self, data, mode="inspect", reason=None, code="LIFT_UNSUPPORTED_CONTROL_FLOW"):
+        pe = self.folder / "input.exe"
+        pe.write_bytes(data)
+        result = subprocess.run([CONTRACT, mode, pe], cwd=self.folder, text=True,
+                                capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, int(reason is not None), result.stderr + result.stdout)
+        rows = result.stdout.splitlines()
+        labels = {name: int(value) for name, value in
+                  (row.split()[1:] for row in rows if row.startswith("label "))}
+        if reason is not None:
+            self.assertTrue(result.stderr.startswith(code + " "), result.stderr)
+            self.assertIn(reason, result.stderr)
+            self.assertNotIn("register ", result.stdout, "provisional local target leaked into partial group")
+            if labels:
+                self.assertIn(f"failure {labels['invoke']} ", result.stdout)
+        else:
+            self.assertEqual(result.stderr, "")
+        return labels, rows
+
+    def recovered(self, data, mode="inspect", returns=True):
+        labels, rows = self.probe(data, mode)
+        self.assertEqual([row for row in rows if row.startswith("register ")], [
+            "register " + " ".join(str(labels[name]) for name in
+                                   ("entry", "invoke", "load_cell", "accessor", "resume"))])
+        self.assertIn(f"body {labels['accessor']} {int(returns)}", rows)
+        self.assertIn(f"body {labels['entry']} {int(returns)}", rows)
+        self.assertFalse(any(row.startswith(f"binding {labels['invoke']} ") for row in rows))
+        return labels, rows
+
+    def test_recovery_and_checked_transfer(self):
+        data = self.image()
+        names, rows = self.recovered(data, "verify")
+        self.assertIn("verified", rows)
+        self.assertEqual(names["load_cell"] + 7, names["invoke"])
+        self.assertEqual(names["invoke"] + 2, names["resume"])
+        layout = Layout(data)
+        base, = struct.unpack_from("<Q", data, layout.opt + 24)
+        field, = struct.unpack_from("<Q", data, layout.file_offset(names["cell"]))
+        self.assertEqual(field, base + names["accessor"])
+        self.assertEqual(list(layout.dir64_fields()), [names["cell"]])
+        slot = layout.imported_slots()["msvcrt.dll", "__iob_func"]
+        nested, = (row for row in rows if row.startswith("import "))
+        thunk = int(nested.split()[-1])
+        self.assertEqual(nested, f"import {names['nested']} __iob_func {slot} {thunk}")
+        self.assertEqual(data[layout.file_offset(thunk):][:2], b"\xff\x25")
+        disp, = struct.unpack_from("<i", data, layout.file_offset(thunk) + 2)
+        self.assertEqual(thunk + 6 + disp, slot)
+        self.probe(data, "function", "unsupported register call")
+        # The production parse policy omits exports. Verify the same records without them.
+        _, raw = self.probe(data, "raw")
+        self.assertEqual(raw, [row for row in rows if not row.startswith("label ") and row != "verified"])
+
+    def test_other_register_and_stack_reload(self):
+        self.recovered(self.image(edits=[("movq cell(%rip), %rax", "movq cell(%rip), %r12"),
+                                         ("callq *%rax", "callq *%r12")]))
+        self.probe(self.image(between="movq %rax, 56(%rsp)\nmovq 56(%rsp), %rax"),
+                   reason="unsupported register call")
+
+    def test_nonreturning_body_does_not_resume(self):
+        data = self.image(edits=[("callq __iob_func", "callq exit")], later="hlt")
+        self.recovered(data, returns=False)
+
+    def test_producer(self):
+        for change, reason in [
+            (dict(prior="jne invoke"), "unsupported register call"),
+            (dict(between="movb $0, %ah"), "unsupported register call"),
+            (dict(between="movl %eax, %eax"), "unsupported register call"),
+            (dict(between="nop"), "no complete validated IAT slot"),
+            (dict(edits=[("movq cell(%rip), %rax", "movl cell(%rip), %eax")]), "unsupported register call"),
+            (dict(edits=[("callq *%rax", "callq *%rcx")]), "unsupported register call"),
+            (dict(edits=[("callq *%rax", "callq *cell(%rip)")]), "no complete validated IAT slot"),
+            (dict(edits=[("callq *%rax", "jmp *%rax")]), "jump"),
+        ]:
+            with self.subTest(change=change):
+                self.probe(self.image(**change), reason=reason)
+
+    def test_interference(self):
+        for before, reason in [
+            ("movb $1, cell+7(%rip)", "overlapping write"),
+            ("movw $1, cell-1(%rip)", "overlapping write"),
+            ("addl $1, cell+4(%rip)", "overlapping write"),
+            ("movq %rax, cell(%rip)", "overlapping write"),
+            ("movb $1, (%rdx)", "unknown store destination"),
+            ("leaq cell(%rip), %rdx\nmovb $1, (%rdx)", "unknown store destination"),
+            ("xchgq %rax, (%rdx)", "unknown write extent"),
+            ("rep stosq", "unknown write extent"),
+            ("syscall", "unknown write extent"),
+            ("lock cmpxchgq %rcx, cell(%rip)", "unknown write extent"),
+            ("movq %rax, (%rsp)", "unknown store destination"),
+            ("callq accessor", "unproved returning call effects"),
+            ("je 1f\nmovb $1, cell(%rip)\n1:", "overlapping write"),
+        ]:
+            with self.subTest(before=before):
+                self.probe(self.image(prior=before), reason=reason)
+
+        self.recovered(self.image(prior="movq %rcx, cell-8(%rip)\nmovb $1, cell+8(%rip)"))
+        self.recovered(self.image(prior="1: decl %edx\njne 1b"))
+        self.recovered(self.image(prior="callq _stricmp"))
+        self.recovered(self.image(prior="pushq %rax\npopq %rax"))
+        self.recovered(self.image(later="movq $0, cell(%rip)"))
+        outer = self.image(outer="movb $1, other(%rip)")
+        self.recovered(outer)
+        self.probe(outer, "other", "no complete validated IAT slot")
+        self.probe(self.image(outer="movb $1, cell(%rip)"), reason="overlapping write")
+
+    def test_unknown_import_before_disjoint_store(self):
+        data = self.image(prior="leaq number(%rip), %rcx\ncallq atoi", extra='number: .asciz "0"',
+                          edits=[("movl $7, other", "movl %eax, other")])
+        labels, rows = self.probe(data, reason="unproved returning call effects")
+        prior, = (row for row in rows if row.startswith("import "))
+        self.assertIn(" atoi ", prior)
+        self.assertLess(int(prior.split()[1]), labels["load_cell"])
+
+    def test_late_edges(self):
+        for later, reason in [
+            ("movq cell(%rip), %rax\njmp invoke", "edge bypasses adjacent load"),
+            ("movb $1, cell(%rip)\njmp load_cell", "overlapping write"),
+            ("jmp load_cell", "unproved returning call effects"),
+            ("xor %eax, %eax\njmp invoke", "edge bypasses adjacent load"),
+            ("leaq entry(%rip), %rcx\ncallq _onexit", "unproved callback origin"),
+        ]:
+            with self.subTest(later=later):
+                labels, rows = self.probe(self.image(later=later), reason=reason)
+                self.assertIn(f"failure {labels['invoke']} 0", rows)
+        # Returning to a second caller reveals a previously absent incoming path.
+        self.probe(self.image(outer="callq entry\nmovb $1, cell(%rip)"), reason="overlapping write")
+
+    def test_callback_and_replay(self):
+        # The newly admitted callback adds an ordinary caller of the already scanned root.
+        callback = """
+.text
+.seh_proc callback
+callback:
+    .seh_endprologue
+    jmp entry
+.seh_endproc
+"""
+        self.probe(self.image(later="leaq callback(%rip), %rcx\ncallq _onexit", extra=callback),
+                   reason="unproved callback origin")
+        # A register import inside a discarded body must not reach either observer.
+        nested = [("callq __iob_func", "movq __imp___iob_func(%rip), %rax\ncallq *%rax")]
+        _, good = self.recovered(self.image(edits=nested))
+        self.assertEqual(sum(row.startswith("binding ") for row in good), 1)
+        labels, rows = self.probe(self.image(edits=nested, later="jmp load_cell"),
+                                  reason="unproved returning call effects")
+        self.assertFalse(any(row.startswith(("binding ", "import ", f"body {labels['accessor']} "))
+                             for row in rows))
+
+    def test_table_edges(self):
+        # The default first discovers a good load. The table can add a second path later.
+        dispatch = """cmpl $1, %ecx
+    ja load_cell
+    movl %ecx, %eax
+    leaq jt(%rip), %r8
+    movslq (%r8,%rax,4), %rax
+    addq %r8, %rax
+    jmp *%rax
+dirty:
+    movb $1, cell(%rip)"""
+        def via(label):
+            return self.image(prior=dispatch, extra=f'.section .rdata,"dr"\njt: .long load_cell-jt, {label}-jt')
+        self.recovered(via("load_cell"))
+        self.probe(via("invoke"), reason="edge bypasses adjacent load")
+        self.probe(via("dirty"), reason="overlapping write")
+
+    def test_caller_proof_replay(self):
+        condition = "cmpl $2, %edx\nje load_cell\nmovb $1, cell(%rip)"
+        self.recovered(self.image(prior=condition, outer="movl $2, %edx"))
+        late = "movl $2, %edx\ncallq entry\nmovl $1, %edx"
+        self.probe(self.image(prior=condition, outer=late), reason="unproved returning call effects")
+
+    def test_budget(self):
+        self.recovered(self.image(prior=".rept 252\nnop\n.endr"))
+        self.probe(self.image(prior=".rept 253\nnop\n.endr"), reason="position budget")
+        self.probe(self.image(prior=".rept 127\njne 1f\n1:\n.endr"), reason="edge budget")
+
+    def test_malformed_fields(self):
+        original = self.image()
+        names, _ = self.recovered(original)
+        layout = Layout(original)
+        cell = names["cell"]
+        fixup = layout.dir64_fields()[cell]
+        section = layout.section_header(cell)
+        flags = layout.u32(section + 36)
+        word, = struct.unpack_from("<H", original, fixup)
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        for offset, fmt, value, reason, code in [
+            (fixup, "H", 0, "exact DIR64", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+            (fixup, "H", word - 0x7000, "excluded writable pointer cell", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+            (fixup, "H", word + 1, "exact DIR64", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+            (fixup + 2, "H", word, "overlapping base relocations", "INVALID_PE"),
+            (section + 8, "I", 15, "outside a single mapped section", "INVALID_PE"),
+            (section + 16, "I", 15, "invalid private", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+            (layout.file_offset(cell), "Q", 0, "outside the image", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+            (layout.file_offset(cell), "Q", base + cell, "outside executable image sections", "LIFT_INVALID_CALL_TARGET"),
+            (layout.file_offset(cell), "Q", base + names["accessor"] + 1, "stable recorded guest entry", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+        ]:
+            with self.subTest(offset=offset, value=value):
+                data = original.copy()
+                struct.pack_into("<" + fmt, data, offset, value)
+                self.probe(data, reason=reason, code=code)
+
+        misaligned = self.image(edits=[("cell:\n    .quad accessor", ".byte 0\ncell:\n    .quad accessor")])
+        self.probe(misaligned, reason="invalid private")
+
+        for mask in (0x40000000, 0x80000000, 0x20000000, 0x10000000, 0x04000000, 0x02000000):
+            with self.subTest(mask=mask):
+                data = original.copy()
+                struct.pack_into("<I", data, section + 36, flags ^ mask)
+                self.probe(data, reason="invalid private")
+
+    def test_loader_and_metadata(self):
+        data = self.image(extra=".quad 0, 0, 0, callbacks, 0\ncallbacks: .quad accessor, 0")
+        layout = Layout(data)
+        # The TLS directory follows the 24 bytes of ordinary data in the fixture.
+        cell = min(layout.dir64_fields())
+        tls = cell + 16
+        struct.pack_into("<II", data, layout.directories + 9 * 8, tls, 40)
+        self.probe(data, reason="pre-entry TLS callback effects")
+        base, = struct.unpack_from("<Q", data, layout.opt + 24)
+        struct.pack_into("<QQ", data, layout.file_offset(tls) + 16, base + cell + 4, 0)
+        self.probe(data, reason="loader write overlaps writable pointer cell")
+
+        data = self.image()
+        layout = Layout(data)
+        header = layout.section_header(layout.directory(3)[0])
+        struct.pack_into("<I", data, header + 36, layout.u32(header + 36) | 0x80000000)
+        self.probe(data, reason="stable recorded guest entry")
+
+    def test_iat_ownership(self):
+        def via(slot):
+            return self.image(edits=[("movq cell(%rip)", f"movq {slot}(%rip)")])
+
+        data = via("__imp___iob_func")
+        labels, rows = self.probe(data)
+        self.assertIn(f"binding {labels['invoke']} __iob_func", rows)
+        self.assertFalse(any(row.startswith("register ") for row in rows))
+        self.probe(via("__imp_Unknown"), reason="msvcrt.dll!Unknown")
+        for delta in (-4, 4, 8, 12):
+            with self.subTest(delta=delta):
+                data = via(f"__imp___iob_func{delta:+}")
+                layout = Layout(data)
+                iat = layout.imported_slots()["msvcrt.dll", "__iob_func"]
+                # Only descriptor ownership remains, including its null terminator.
+                struct.pack_into("<II", data, layout.directories + 8 * 12, 0, 0)
+                names, rows = self.probe(data, reason="no complete validated IAT slot")
+                self.assertIn(f"failure {names['invoke']} {iat + delta}", rows)
+
+        data = self.image()
+        layout = Layout(data)
+        cell, = layout.dir64_fields()
+        struct.pack_into("<II", data, layout.directories + 8 * 12, cell + 4, 8)
+        self.probe(data, reason="no complete validated IAT slot")
+        struct.pack_into("<II", data, layout.directories + 8 * 12, cell, 0)
+        self.probe(data, "raw", "incomplete import address table directory", "INVALID_PE")
+
+    def test_bound_import_owns_the_writable_cell(self):
+        # Even a valid function VA with a DIR64 relocation cannot rescue a failed import.
+        data = self.image()
+        layout = Layout(data)
+        cell, = layout.dir64_fields()
+        owner = layout.file_offset(layout.directory(1)[0])
+        struct.pack_into("<II", data, owner, 0, 1)  # bound, no independent lookup
+        struct.pack_into("<I", data, owner + 16, cell)
+        names, rows = self.probe(data, reason="bound IAT has no independent import lookup table")
+        self.assertIn(f"failure {names['invoke']} {cell}", rows)
+
+    def test_unrelated_invalid_ownership_precedes_local_proof(self):
+        original = self.image(extra=".text\ncallq GetLastError")
+        layout = Layout(original)
+        cell, = layout.dir64_fields()
+        start = layout.file_offset(layout.directory(1)[0])
+        for reason in ("overlapping IAT slot ownership", "lookup and address table disagree"):
+            with self.subTest(reason=reason):
+                data = original.copy()
+                if "overlapping" in reason:
+                    data[start + 20:start + 40] = data[start:start + 20]
+                else:
+                    struct.pack_into("<Q", data, layout.file_offset(layout.u32(start + 16)), 0)
+                _, rows = self.probe(data, "raw", reason, "INVALID_PE")
+                refusal, = (row for row in rows if row.startswith("failure "))
+                self.assertEqual(int(refusal.split()[2]), cell)
+
+
+if __name__ == "__main__":
+    CONTRACT, MC, LINK, DLLTOOL = sys.argv[1:5]
+    unittest.main(argv=[sys.argv[0], *sys.argv[5:]])
