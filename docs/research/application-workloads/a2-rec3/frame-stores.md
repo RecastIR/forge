@@ -143,8 +143,6 @@ vector at `0x2a038` still names `0xc540` and `0xc510`. The ordinary
 origin at `0x124a` cannot account for pre-entry execution. The root TLS
 veto remains. These observations establish no later refusal order.
 
-**One next action** is a bounded write-footprint study of `getopt_long`
-and its callees relative to `[0x1c1e0,0x1c1e8)`. Include argv permutations
-at `0xd563/0xd566`, long-index and option-flag writes at `0xd84b/0xd85e`,
-and the destination passed by `0x4295`. Keep the refusal until all
-reaching writes and calls have evidence.
+The [bounded write study](getopt.md) follows the pointer passed at
+`0x4295`, both vector writes at `0xd563/0xd566`, the parser stores at
+`0xd84b/0xd85e` and all nested calls. The refusal remains in force.

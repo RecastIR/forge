@@ -1,5 +1,10 @@
 # A2.REC.3 — Writable local calls at PE entry
 
+**[Follow-up on `getopt_long`](getopt.md)** — All 54 fixed image stores
+miss the cell. The vector stores and returning call effects still
+need proof. The size arm also needs an unsupported `strchr` call.
+[Site ledger](getopt-writes.tsv) · [Checks and replay](getopt-replay.md)
+
 **[A2.REC.3b update](frame-stores.md)** — Debug proves the stack interval
 at `0x42a8`. The call at `0x3c88` still fails on the image effects of
 `getopt_long` at `0x42a3`. Release still refuses `0x17901`.

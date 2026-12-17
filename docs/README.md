@@ -69,6 +69,9 @@ traces the errno exception and the original store refusal at `0x42a8`.
 [Frame stores and the remaining guest-call effects (A2.REC.3b)](research/application-workloads/a2-rec3/frame-stores.md)
 accounts for all 11 stores and measures why `0x3c88` still fails after proving `0x42a8`.
 
+[Debug `getopt_long` write footprint](research/application-workloads/a2-rec3/getopt.md)
+traces the argv swaps, index pointer, option flags and nested calls against the writable cell.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
