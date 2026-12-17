@@ -184,3 +184,7 @@ points to `__acrt_iob_func` at `0x1aa50`, which calls the existing `__iob_func`
 import. Prove the target across incoming paths, preserve the live load and
 reject unproved writes, aliases or target changes. The initializer alone
 cannot authorize dispatch.
+
+**Follow-up.** [A2.REC.3](../a2-rec3/README.md) recovers a synthetic local
+call. On this Debug path, `atoi` binds but its returning effects leave the
+cell unproved. The refusal remains at `0x3c88`.
