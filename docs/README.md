@@ -54,6 +54,9 @@ identifies the missing service effects at the first `_stricmp` call and records 
 [Legacy MSVCRT comparison (A2.CRT.1)](research/application-workloads/a2-crt1/README.md)
 records Windows results and the mapped errno write that limits `_stricmp` preservation proofs.
 
+[Legacy MSVCRT integer conversions (A2.CRT.3)](research/application-workloads/a2-crt3/README.md)
+records local catalogue and managed results and explains how to compare the Windows x64 probe.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
