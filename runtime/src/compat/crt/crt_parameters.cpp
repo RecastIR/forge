@@ -3,6 +3,7 @@
 #include "../../core/instance.h"
 #include "../../core/page_protection.h"
 #include "../process_state.h"
+#include "forge/guest_range.h"
 #include "forge/msvcrt_process.h"
 
 #include <algorithm>
@@ -12,7 +13,7 @@
 namespace forge::runtime {
     namespace {
         constexpr size_t environmentLimit = size_t{1024} * 1024;
-        constexpr size_t acmdln = 0, initenv = 8, fmode = 16, commode = 20;
+        constexpr size_t acmdln = 0, initenv = 8, fmode = 16, commode = 20, argvCell = 24;
 
         bool whitespace(char c) { return c == ' ' || c == '\t'; }
 
@@ -77,6 +78,38 @@ namespace forge::runtime {
 
             return args;
         }
+
+        forge_rt_status prepareArgumentWrites(forge_rt_instance &owner, const Thread &active,
+                                              std::span<GuestWrite> outputs, uint64_t cell,
+                                              forge_rt_memory_fault &fault) {
+            // The first three writes are the caller's argc, argv and envp, in fault order.
+            // Only argv may share the cell, and only at its exact start. An overflowing
+            // range will fault during access validation.
+            const auto target = GuestRange::fromOffset({cell}, 0, sizeof(uint64_t));
+            const auto overlaps = [&](const GuestWrite &write) {
+                const auto range = GuestRange::fromOffset({write.address}, 0, write.size);
+                return range && target && range->overlaps(*target);
+            };
+
+            const bool conflict = cell && (overlaps(outputs[0]) || overlaps(outputs[2]) ||
+                                           (outputs[1].address != cell && overlaps(outputs[1])));
+
+            if (!conflict) {
+                return prepareGuestWrites(owner, active, outputs, fault);
+            }
+
+            // Preserve the first guest fault without staging any output realization.
+            for (const auto &output : outputs) {
+                const auto checked = checkGuestAccess(owner, active, output.address, output.size,
+                                                      FORGE_RT_WRITE, fault);
+
+                if (checked != FORGE_RT_OK) {
+                    return checked;
+                }
+            }
+
+            return FORGE_RT_UNSUPPORTED_CRT_ARGV_ALIAS;
+        }
     } // namespace
 
     void CrtParameters::bind(size_t offset, size_t target) {
@@ -109,7 +142,9 @@ namespace forge::runtime {
 
     forge_rt_status CrtParameters::initialize(CrtImports imports, std::string_view command,
                                               const forge_rt_process_startup &startup) {
-        bytes.resize(24);
+        // __argv starts null. Only an importer needs the extra pointer-sized cell.
+        hasArgv = imports.hasData(FORGE_RT_CRT_ARGV);
+        bytes.resize(argvCell + (hasArgv ? sizeof(uint64_t) : 0));
         const int32_t textMode = 0x4000;
         std::memcpy(bytes.data() + fmode, &textMode, sizeof(textMode));
 
@@ -178,6 +213,8 @@ namespace forge::runtime {
             return base + fmode;
         case FORGE_RT_CRT_COMMODE:
             return base + commode;
+        case FORGE_RT_CRT_ARGV:
+            return hasArgv ? base + argvCell : 0;
         default:
             return 0;
         }
@@ -228,14 +265,19 @@ extern "C" forge_rt_status forge_rt_msvcrt_getmainargs(forge_rt_instance *instan
     const auto &crt = *windows->crt;
     const int32_t count = crt.count();
     uint64_t argumentVector = 0, environmentVector = 0;
-    std::array<forge::runtime::GuestWrite, 3> outputs{
+    const auto cell = crt.dataAddress(FORGE_RT_CRT_ARGV);
+    std::array<forge::runtime::GuestWrite, 4> writes{
         {{argc, sizeof(count), &count},
          {argv, sizeof(argumentVector), &argumentVector},
-         {environment, sizeof(environmentVector), &environmentVector}}};
+         {environment, sizeof(environmentVector), &environmentVector},
+         {cell, sizeof(argumentVector), &argumentVector}}};
+    const auto outputs = std::span(writes).first(cell && cell != argv ? 4 : 3);
 
     status = forge::runtime::withInstance(instance, [&](auto &owner) {
-        return prepareGuestWrites(owner, owner.threads.at(thread), outputs, *fault);
+        return forge::runtime::prepareArgumentWrites(owner, owner.threads.at(thread), outputs, cell,
+                                                     *fault);
     });
+
     if (status != FORGE_RT_OK) {
         return status;
     }

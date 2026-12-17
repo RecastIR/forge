@@ -1838,7 +1838,7 @@ A managed occurrence applies `processCommitLimit`, 2^34 bytes (16 GiB), to its f
 | The primary stack | 4 KiB |
 | CRT stream storage | 4,240 bytes at registration: three 48-byte stream records and the 4 KiB stdin buffer. At most two 4 KiB output buffers follow, for stdout and stderr, because writes to stdin are rejected. 12,432 bytes in all. |
 | The imported-function range | Nothing |
-| Process parameters | At most 2,326,633 bytes, derived below |
+| Process parameters | At most 2,326,641 bytes, derived below |
 
 **Process parameters.** Registration lends one row for each Windows-state object and charges those rows. The reserved 64 KiB TEB hole and the alignment between rows lend nothing. Registration enforces a limit on every input that sizes a row. [Command line](../runtime/src/compat/win32/process_parameters.cpp) · [CRT block](../runtime/src/compat/crt/crt_parameters.cpp) · [Startup strings](../runtime/src/compat/win32/startup_info.cpp)
 
@@ -1846,13 +1846,13 @@ A managed occurrence applies `processCommitLimit`, 2^34 bytes (16 GiB), to its f
 | --- | --- | --- | --- |
 | TIB stack bounds and self pointer, and the `errno` cell | Always | 16 + 8 + 4 = 28 | Fixed |
 | Narrow and wide command lines | `GetCommandLineA` or `GetCommandLineW` | 32,767 + 65,534 = 98,301 | 32,766 characters |
-| CRT block: four cells, `_acmdln`, then the aligned `__initenv` table and its strings | `__getmainargs`, `_acmdln` or `__initenv` | 24 + 32,767, aligned to 32,792, + 131,073 × 8 + 1,048,576 = 2,129,952 | A 1 MiB environment of at most 131,072 entries |
+| CRT block with four fixed cells, optional `__argv`, `_acmdln`, then the aligned `__initenv` table and its strings | `__getmainargs` or a CRT data import | 32 + 32,767, aligned to 32,800, + 131,073 × 8 + 1,048,576 = 2,129,960 | A 1 MiB environment of at most 131,072 entries |
 | Shell, desktop and title, each in both encodings | `GetStartupInfoA` or `GetStartupInfoW` | 3 + 48 + 3 × 32,767 = 98,352 | A 32,766-character executable path |
-| Total | | 2,326,633 | |
+| Total | | 2,326,641 | |
 
-A 32,766-character executable path is also the whole command line, so one registration reaches every row's largest charge. The startup reserved buffer has no ABI input. The [commitment tests](../tests/unit/runtime_commitment.cpp) register that maximal input and require exactly this charge.
+A 32,766-character executable path is also the whole command line, so one registration reaches every row's largest charge. The startup reserved buffer has no ABI input. The [commitment tests](../tests/unit/runtime_commitment.cpp) register that maximal input and require exactly this charge with `__argv` and 2,326,633 bytes without it. The [`__argv` cell](runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage) borrows a vector address from the existing heap allocation.
 
-**Derivation.** An occurrence of a v6 image with sections, or of any v7 or v8 image, commits less than 2^33 + 4 KiB + 2,326,633 + 12,432 + 64 MiB + 4 KiB = 8,659,390,713 bytes, about 8.07 GiB. Every bound in it is a limit that registration, the CRT or the descriptor format enforces. The 16 GiB ceiling admits it, so the ceiling is unchanged. The margin is not reserved for any consumer. A new consumer of committed bytes extends this derivation.
+**Derivation.** An occurrence of a v6 image with sections, or of any v7 or v8 image, commits less than 2^33 + 4 KiB + 2,326,641 + 12,432 + 64 MiB + 4 KiB = 8,659,390,721 bytes, about 8.07 GiB. Every bound in it is a limit that registration, the CRT or the descriptor format enforces. The 16 GiB ceiling admits it, so the ceiling is unchanged. The margin is not reserved for any consumer. A new consumer of committed bytes extends this derivation.
 
 **Limitation.** No finite ceiling preserves every input accepted before MEM.2a.4. A v6 descriptor may declare no sections, which leaves the image `Unknown`, so every lent row commits. A hand-made v1 to v5 descriptor has no section bound and may alias immutable bytes through any number of rows, each of which is charged. Such an input that commits more than the ceiling now fails registration with `FORGE_RT_RESOURCE_EXHAUSTED`. Every compiler-emitted artifact and every CRT workload stays admitted. This replaces the planned claim that no accepted input newly fails.
 
