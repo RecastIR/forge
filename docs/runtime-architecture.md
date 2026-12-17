@@ -518,6 +518,8 @@ release, even equal bits may refer to different storage. Consumers must
 check access again. The catalogue keeps `returnsProcessStorage` false and
 [returning effects](#returning-service-effects) at `Unknown`. An address
 result cannot use the current integer-only preservation declarations.
+[Caller checks, parser writes and entry measurements](research/application-workloads/a2-crt4/README.md)
+· [Opt-in Windows comparison](research/application-workloads/a2-crt4/replay.md#opt-in-windows-comparison)
 
 ### Win32 environment lookup
 

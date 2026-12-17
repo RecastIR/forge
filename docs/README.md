@@ -57,6 +57,10 @@ records Windows results and the mapped errno write that limits `_stricmp` preser
 [Legacy MSVCRT integer conversions (A2.CRT.3)](research/application-workloads/a2-crt3/README.md)
 records local catalogue and managed results and explains how to compare the Windows x64 probe.
 
+[Checked MSVCRT byte search and qrencode recovery (A2.CRT.4)](research/application-workloads/a2-crt4/README.md)
+follows the borrowed `strchr` result through both size-option paths, bounds the two parser writes
+and separates new import bindings from the unchanged entry refusals.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
