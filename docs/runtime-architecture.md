@@ -111,7 +111,7 @@ At the source root, `managed_process.cpp` assembles the executable process insid
 | [compat/win32/process_parameters.cpp](../runtime/src/compat/win32/process_parameters.cpp), [compat/win32/process_parameters.h](../runtime/src/compat/win32/process_parameters.h) | Windows command line, primary TIB and accessors | Win32 owns the strings, stack bounds and TIB self pointer. CRT can consume the command line during startup. | Preserve the narrow and wide strings across guest calls. |
 | [compat/crt/crt_parameters.cpp](../runtime/src/compat/crt/crt_parameters.cpp), [compat/crt/crt_parameters.h](../runtime/src/compat/crt/crt_parameters.h) | MSVCRT argument parsing, environment storage, relocated guest cells and `__getmainargs` | CRT. Keep parsing and guest layout together. Its writable argv copies use the process heap. | Publish guest addresses into process-owned storage and validate the output slots before allocation. |
 | [compat/crt/standard_streams.cpp](../runtime/src/compat/crt/standard_streams.cpp) | Legacy standard FILE records, text-mode output and terminal stream flushing | CRT owns the records and buffers, borrows the Win32 standard handles and uses their host output resources for physical writes. | Retire mappings before freeing their backing. Preflight input and the required tail allocation before publishing any output prefix. |
-| [compat/crt/msvcrt.cpp](../runtime/src/compat/crt/msvcrt.cpp) | Byte-string comparison, length and copy adapters | CRT. Extend the existing byte-service module for related behavior. | Use checked guest buffers and preserve the declared fault and return semantics. |
+| [compat/crt/msvcrt.cpp](../runtime/src/compat/crt/msvcrt.cpp) | Byte-string comparison, length, copy and integer conversion adapters | CRT. Extend the existing byte-service module for related behavior. | Use checked guest buffers and preserve the declared fault and return semantics. |
 | [compat/crt/math_error.cpp](../runtime/src/compat/crt/math_error.cpp) | Legacy `__setusermatherr` registration | CRT replaces the process’s opaque handler VA after validating the pending invocation. | Never dereference, translate or call the stored VA. Preserve last error and errno. |
 | [compat/crt/fatal.cpp](../runtime/src/compat/crt/fatal.cpp) | Legacy MSVCRT fatal diagnostic and exit | CRT selects the diagnostic for the signed error identifier and borrows the process's stderr. | Validate the pending invocation before output and publish the guest exit through core. |
 | [compat/string_scan.h](../runtime/src/compat/string_scan.h) | Shared checked NUL scan for Win32 `lstrlenA` and CRT `strlen` and `puts` | Shared compatibility. Each caller supplies its scan limit and limit-exhaustion status. | A speculative chunk crossing an inaccessible byte must still find a preceding NUL. |
@@ -474,6 +474,55 @@ policy**. Windows precedence is unobserved. Required inaccessible
 non-null bytes follow the checked guest fault contract. Locale changes,
 other locales and invalid-parameter handler dispatch are unsupported.
 [Windows evidence and native comparison](research/application-workloads/a2-crt1/README.md)
+
+### Managed MSVCRT integer conversions
+
+The [service catalogue](../runtime/include/forge/service_signature.h) binds three
+narrow `msvcrt.dll` imports to the [CRT byte services](../runtime/src/compat/crt/msvcrt.cpp).
+They require a pending managed invocation, preserve LastError and keep
+[returning effects](#returning-service-effects) at `Unknown`. Guest addresses are
+64 bits. Windows `int`, `long` and `unsigned long` are
+[32 bits](https://learn.microsoft.com/en-us/cpp/cpp/data-type-ranges?view=msvc-170).
+
+| Import and Microsoft CRT documentation | Forge result | Range error |
+| --- | --- | --- |
+| [`atoi`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi-atoi-l-wtoi-wtoi-l?view=msvc-170) | Signed decimal, no end pointer | Clamp to `INT32_MIN` or `INT32_MAX` |
+| [`strtol`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l?view=msvc-170) | Signed, base 0 or 2–36 | Clamp to `INT32_MIN` or `INT32_MAX` |
+| [`strtoul`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l?view=msvc-170) | Unsigned, base 0 or 2–36 | Return `UINT32_MAX` |
+
+These references describe Microsoft's documented CRT. **Legacy DLL behavior
+is unmeasured.** The following details are provisional Forge policy.
+
+* The fixed C locale recognizes space, TAB, LF, VT, FF and CR, one optional
+  sign and ASCII digits or letters of either case. Base 0 selects decimal,
+  octal after a leading zero, or hexadecimal for `0x`/`0X` followed by a hex
+  digit. Base 16 accepts the same prefix. Without that digit the zero counts
+  and the scan stops at `x`. There is no binary prefix.
+* The scanner accumulates a bounded unsigned magnitude, widening each step
+  to 64 bits. For `strtoul`, a minus sign negates an in-range magnitude
+  modulo 2³². Even with a minus sign, an overflowing magnitude saturates. All range
+  errors set mapped errno to [`ERANGE` (34)](https://learn.microsoft.com/en-us/cpp/c-runtime-library/errno-constants?view=msvc-170).
+  The scanner still consumes every valid digit.
+* A null `endptr` suppresses the store. Otherwise the service writes the
+  64-bit guest address of the first unconsumed byte. With no digits the
+  result is zero and the end address is the original input, before whitespace
+  and sign. In-range results and no digits preserve errno. Invalid bases use that
+  same zero and original address, set `EINVAL` (22) and bypass input reads.
+  Forge does not dispatch invalid-parameter handlers or change locale.
+* Each required byte passes through checked guest memory. With a valid base, a null
+  source raises a guest read fault. A delimiter or NUL ends the scan without reading past it.
+  The 1 MiB budget includes lookahead and the stopping byte. Requiring
+  another byte returns `FORGE_RT_RESOURCE_EXHAUSTED`. The scanner uses
+  constant storage and never calls a host conversion routine.
+* All input reads finish before any store, including when `endptr` overlaps
+  input. Under the instance lock, core validates and prepares the complete
+  eight-byte write, including page realization. Only then can the service
+  publish the pointer and update the current occurrence's four-byte `_errno`
+  cell. A failed read, rejected write or exhaustion leaves the result, guest
+  output and errno untouched. Guest faults retain the checked address,
+  access and reason.
+
+[Managed observations and Windows probe](research/application-workloads/a2-crt3/README.md)
 
 ### Win32 startup information
 
