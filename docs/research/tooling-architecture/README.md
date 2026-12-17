@@ -1,5 +1,9 @@
 # TOOL.0 · Repository tooling architecture
 
+**[TOOL.R7-Q8a · Evidence reuse after the Q5 merges](tool-r7-q8a/README.md)** separates the offline results that survive on the tooling candidate from the proof needed when reconciling with main.
+
+**[TOOL.R7-Q5b · Cumulative admission](tool-r7-q5b/README.md)** models queue time, watchdogs and settlement against the original suite and job budgets. Live admission remains blocked.
+
 **[TOOL.R7-Q5a · Independent receipt verification](tool-r7-q5a/README.md)** reconstructs application obligations and checks controlled submissions and retained failures offline. It grants no qualification or execution authority.
 
 **[TOOL.R7-Q4a · Synthetic host reservation and independent replay](tool-r7-q4a/README.md)** implements the private offline experiment for review. The accepted architecture and production responsibilities remain unchanged.
