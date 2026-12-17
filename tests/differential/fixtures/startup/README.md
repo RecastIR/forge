@@ -69,6 +69,36 @@ The copy PE also passes a pointer to an initialized zero DWORD. It copies the ru
 
 A third fixture loads a relocated pointer from writable PE storage. Only the service needs its target bytes. Both the dynamic and static entries return 11. On the local Debug ARM64 build the static entry retained 1,036 backing bytes and produced a 1,102,984-byte executable. The dynamic entry retained 38,592 backing bytes and produced a 1,136,008-byte executable. This fixture includes a separate 32 KiB initialized section to make conservative selection measurable. Dynamic output-only and zero-count controls still execute with an additional 32 MiB immutable section. The dynamic input reports an image-budget failure for that image. [Backing fixture](../../../fixtures/crt-service-buffers.s) · [Runtime contract](../../../../docs/runtime-architecture.md#managed-service-data-addresses)
 
+### Legacy argv data probe
+
+The [opt-in PE](../../../fixtures/crt-argv-data.s) has no linked CRT startup. The [driver](../../../integration/argv_fixture.py) builds it with LLVM 23.1.5, checks the ordinary `msvcrt.dll!__argv` slot and the entry and post-copy loads, and verifies both calls through `__getmainargs`. Each fifth argument points to an initialized zero DWORD. The [qrencode inventory](../../../../docs/research/application-workloads/a2-1/readiness.md) records demand at `0x29338` and `0x25338`. Those RVAs belong to the frozen images only.
+
+Run the build from the repository root with `LLVM_CONFIG` selecting the pinned tools. This step only produces and inspects the PE.
+
+```sh
+python3 -B tests/integration/argv_fixture.py build "$("$LLVM_CONFIG" --bindir)" build/tmp/argv-data.exe
+```
+
+**Deferred comparison.** Use the same PE on Windows x64 and with a separately built Forge on macOS ARM64. Each command needs a fresh output directory. Compare only records with matching PE SHA-256 and arguments. The Windows run uses the system DLL. The Forge run checks the data binding in the lift diagnostic before running the managed executable.
+
+```sh
+# Windows x64
+python -B tests/integration/argv_fixture.py capture build/tmp/argv-data.exe build/tmp/argv-windows
+# macOS ARM64
+python3 -B tests/integration/argv_fixture.py capture build/tmp/argv-data.exe build/tmp/argv-forge --forge "$FORGE"
+```
+
+The input arguments are `"a b"` and `""`. The provisional Forge expectation is exit 42, empty stderr and the following 52 bytes on stdout. The driver writes `raw.json` with full status and both streams in hex before checking literals. A mismatch preserves the observation for review. No pointer value crosses processes.
+
+| Offset | Observation | Forge development expectation |
+| --- | --- | --- |
+| 0 and 16 | One 16-byte row per call. Little-endian argc, four byte flags, then four bytes each from returned and global argv[1] | argc 3. Stable cell, equal vectors, equal string pointers and null global argv[3] all true. Both strings are `61 20 62 00`. |
+| 32–35 | Initial cell null, first byte of global argv[2], second returned vector distinct, second returned argv[1] distinct | `01 00 01 01` |
+| 36–43 | Application copy after mutation, then argv[1] reloaded through the slot | `21 20 62 00 61 20 62 00` |
+| 44–51 | Two little-endian return DWORDs | Both zero |
+
+This probe has no legacy Windows result yet. [Development policy and remaining questions](../../../../docs/runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage)
+
 ## Compatibility boundary
 
 For the primary PE, Forge recognizes 33 of 36 load-time symbols. These include the four KERNEL32 critical-section services, KERNEL32 `GetLastError`, `GetStartupInfoA`, `SetUnhandledExceptionFilter`, `Sleep`, `TlsGetValue`, `VirtualProtect` and `VirtualQuery`, the eighteen MSVCRT functions `__getmainargs`, `__iob_func`, `__set_app_type`, `__setusermatherr`, `_amsg_exit`, `_cexit`, `_initterm`, `_onexit`, `abort`, `calloc`, `exit`, `free`, `fwrite`, `malloc`, `memcpy`, `strlen`, `strncmp` and `vfprintf`, and the four MSVCRT data exports. KERNEL32 `__C_specific_handler` and MSVCRT `fprintf` and `signal` still lack service bindings. The argument fixture’s additional `strcmp` import has a binding.

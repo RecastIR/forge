@@ -863,6 +863,83 @@ namespace {
         }
     }
 
+    constexpr uint64_t argvSlot = base + 32, argumentOutputs = FORGE_RT_ENTRY_RSP - 64;
+
+    void checkArgumentCopyAndRefresh(forge_rt_execution *execution, const auto &pointer,
+                                     const auto &string) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        forge_rt_invocation_token token{};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        forge_rt_memory_fault fault{};
+        int32_t result = 17;
+        constexpr auto out = argumentOutputs;
+        const auto cell = pointer(argvSlot);
+        const auto argv = pointer(cell);
+
+        // The application owns a copy of argv[2], including its NUL. Read the CRT
+        // argument again through the IAT after mutating that separate allocation.
+        constexpr auto length = sizeof("two words");
+        uint64_t copy = 0, copied = 0;
+        REQUIRE(forge_rt_msvcrt_malloc(instance, thread, length, &copy) == FORGE_RT_OK && copy);
+        const auto original = pointer(argv + 16);
+        REQUIRE(copy != original && original == pointer(pointer(out + 8) + 16));
+        REQUIRE(forge_rt_msvcrt_memcpy(instance, thread, copy, original, length, &copied, &fault) ==
+                    FORGE_RT_OK &&
+                copied == copy);
+        string(copy, "two words");
+        const char changed = '!';
+        REQUIRE(forge_rt_write_guest(instance, thread, token, copy, 1, &changed, 1, &fault) ==
+                FORGE_RT_OK);
+        string(copy, "!wo words");
+        const auto crtView = pointer(pointer(argvSlot));
+        REQUIRE(crtView == argv && pointer(crtView + 16) == original);
+        string(pointer(crtView + 16), "two words");
+
+        // Overwrite the exported pointer with an application address. Failure leaves it
+        // alone. Success replaces it without following or freeing the supplied value.
+        REQUIRE(forge_rt_write_guest(instance, thread, token, cell, 8, &copy, 8, &fault) ==
+                FORGE_RT_OK);
+        REQUIRE(forge_rt_msvcrt_getmainargs(instance, thread, out, out + 8, argvSlot, 0, 0, &result,
+                                            &fault) == FORGE_RT_GUEST_FAULT);
+        REQUIRE(result == 17 && fault.address == argvSlot && pointer(cell) == copy &&
+                pointer(out + 8) == argv);
+
+        // The next call reads the changed environment pointer and reconstructs
+        // independent argument strings from the initial command.
+        const uint64_t changedEnv = pointer(out + 16) + 8;
+        REQUIRE(forge_rt_write_guest(instance, thread, token, pointer(base + 8), 8, &changedEnv, 8,
+                                     &fault) == FORGE_RT_OK);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, pointer(argv + 16), 1, &changed, 1,
+                                     &fault) == FORGE_RT_OK);
+        REQUIRE(forge_rt_msvcrt_getmainargs(instance, thread, out, out + 8, out + 16, 0, 0, &result,
+                                            &fault) == FORGE_RT_OK &&
+                result == 0);
+        REQUIRE(pointer(out + 16) == changedEnv);
+        const uint64_t otherArgs = pointer(pointer(argvSlot));
+        REQUIRE(pointer(argvSlot) == cell && otherArgs == pointer(out + 8) &&
+                !pointer(otherArgs + 40));
+        string(copy, "!wo words");
+        REQUIRE(forge_rt_msvcrt_free(instance, thread, copy) == FORGE_RT_OK);
+        REQUIRE(otherArgs != argv && pointer(otherArgs + 16) != pointer(argv + 16));
+        string(pointer(otherArgs + 16), "two words");
+        string(pointer(argv + 16), "!wo words");
+    }
+
+    constexpr uint64_t isolatedArguments = 1, combinedEnvironment = 2;
+
+    void checkEnvironmentMutation(forge_rt_execution *execution, uint64_t entry) {
+        EnvironmentProbe probe(execution);
+        probe.expect(entry, "FORGE=a b");
+        probe.put(entry + 6, '!');
+        probe.expect(entry, "FORGE=! b");
+
+        constexpr auto name = argumentOutputs + 32, buffer = argumentOutputs + 48;
+        probe.put(name, u"forge");
+        probe.query(name, buffer, 4, 3);
+        probe.expect(buffer, u"a b");
+    }
+
     void inspectCrtArguments(forge_rt_execution *execution) {
         const auto thread = execution->thread;
         auto *instance = execution->instance;
@@ -885,7 +962,14 @@ namespace {
                                         bytes.data(), bytes.size(), &fault) == FORGE_RT_OK &&
                     bytes == expected);
         };
-        constexpr uint64_t out = FORGE_RT_ENTRY_RSP - 64;
+
+        constexpr auto out = argumentOutputs;
+        const auto cell = pointer(argvSlot);
+        REQUIRE(cell && cell != argvSlot && cell % 8 == 0 && pointer(cell) == 0);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, argvSlot, 8, &cell, 8, &fault) ==
+                    FORGE_RT_GUEST_FAULT &&
+                fault.address == argvSlot && fault.reason == FORGE_RT_FAULT_PERMISSION);
+
         int32_t result = 17;
         const int32_t newMode = 1;
         REQUIRE(forge_rt_write_guest(instance, thread, token, out + 32, 4, &newMode, 4, &fault) ==
@@ -896,7 +980,7 @@ namespace {
                                             &fault) == FORGE_RT_UNSUPPORTED_CRT_WILDCARDS);
         REQUIRE(forge_rt_msvcrt_getmainargs(instance, thread, out, out + 8, 1, 0, 0, &result,
                                             &fault) == FORGE_RT_GUEST_FAULT);
-        REQUIRE(result == 17 && fault.address == 1);
+        REQUIRE(result == 17 && fault.address == 1 && pointer(cell) == 0);
         uint32_t count = 0;
         REQUIRE(forge_rt_read_guest(instance, thread, token, out, 4, &count, 4, &fault) ==
                 FORGE_RT_GUEST_FAULT);
@@ -904,8 +988,17 @@ namespace {
                                             &fault) == FORGE_RT_OK &&
                 result == 0);
         read(out, count);
+        const uint64_t argv = pointer(pointer(argvSlot));
+        REQUIRE(pointer(argvSlot) == cell && argv && argv != cell && argv == pointer(out + 8));
+
+        if (execution->rcx == isolatedArguments) {
+            REQUIRE(count == 2 && pointer(argv + 16) == 0);
+            string(pointer(argv + 8), "other");
+            execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 43, {}, 0};
+            return;
+        }
+
         REQUIRE(count == 5);
-        const uint64_t argv = pointer(out + 8);
         string(pointer(argv), R"(C:\Real Guest.exe)");
         string(pointer(argv + 8), "");
         string(pointer(argv + 16), "two words");
@@ -919,32 +1012,17 @@ namespace {
         string(cmd, parameterCases[0]);
         const auto initialEnv = pointer(pointer(base + 8));
         REQUIRE(initialEnv == env);
-        // The export is writable. The next __getmainargs reads the changed environment
-        // pointer and reconstructs independent argument strings from the initial command.
-        const uint64_t changedEnv = env + 8;
-        REQUIRE(forge_rt_write_guest(instance, thread, token, pointer(base + 8), 8, &changedEnv, 8,
-                                     &fault) == FORGE_RT_OK);
-        const char changed = '!';
-        REQUIRE(forge_rt_write_guest(instance, thread, token, pointer(argv + 16), 1, &changed, 1,
-                                     &fault) == FORGE_RT_OK);
-        REQUIRE(forge_rt_msvcrt_getmainargs(instance, thread, out, out + 8, out + 16, 0, 0, &result,
-                                            &fault) == FORGE_RT_OK &&
-                result == 0);
-        REQUIRE(pointer(out + 16) == changedEnv);
 
-        if (execution->rcx) {
-            EnvironmentProbe probe(execution);
-            probe.put(pointer(env) + 6, '!');
-            string(pointer(env), "FORGE=! b");
-            probe.put(out + 32, u"forge");
-            probe.query(out + 32, out + 48, 4, 3);
-            probe.expect(out + 48, u"a b");
+        checkArgumentCopyAndRefresh(execution, pointer, string);
+
+        uint64_t completed = 42;
+        if (execution->rcx == combinedEnvironment) {
+            checkEnvironmentMutation(execution, pointer(env));
+            completed = 44;
+        } else {
+            REQUIRE(execution->rcx == 0);
         }
 
-        const uint64_t otherArgs = pointer(out + 8);
-        REQUIRE(otherArgs != argv && pointer(otherArgs + 16) != pointer(argv + 16));
-        string(pointer(otherArgs + 16), "two words");
-        string(pointer(argv + 16), "!wo words");
         uint32_t mode = 0;
         read(pointer(base + 16), mode);
         REQUIRE(mode == 0x4000);
@@ -953,26 +1031,27 @@ namespace {
         REQUIRE(forge_rt_write_guest(instance, thread, token, base, 4, &mode, 4, &fault) ==
                     FORGE_RT_GUEST_FAULT &&
                 fault.reason == FORGE_RT_FAULT_PERMISSION);
-        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, completed, {}, 0};
     }
 
     void checkCrtArguments() {
-        const forge_rt_backing storage{36, nullptr, nullptr, 0};
+        const forge_rt_backing storage{44, nullptr, nullptr, 0};
         forge_rt_region_template rows[]{{base, 16, 0, 0, FORGE_RT_READ},
-                                        {base + 16, 16, 0, 16, FORGE_RT_READ},
-                                        {base + 40, 1, 0, 31, FORGE_RT_READ},
-                                        {base + 48, 4, 0, 32, FORGE_RT_READ | FORGE_RT_WRITE}};
+                                        {base + 16, 24, 0, 16, FORGE_RT_READ},
+                                        {base + 40, 1, 0, 39, FORGE_RT_READ},
+                                        {base + 48, 4, 0, 40, FORGE_RT_READ | FORGE_RT_WRITE}};
         const forge_rt_import getMainArgs{"msvcrt.dll", "__getmainargs"};
         const forge_rt_data_import imports[]{{0, FORGE_RT_CRT_ACMDLN},
                                              {8, FORGE_RT_CRT_INITENV},
                                              {16, FORGE_RT_CRT_FMODE},
-                                             {24, FORGE_RT_CRT_COMMODE}};
+                                             {24, FORGE_RT_CRT_COMMODE},
+                                             {32, FORGE_RT_CRT_ARGV}};
         forge_rt_crt_artifact descriptor{
-            {{FORGE_RT_CRT_ARTIFACT_VERSION, base, 64, 32, 32, &storage, 1, rows, std::size(rows),
+            {{FORGE_RT_CRT_ARTIFACT_VERSION, base, 64, 56, 56, &storage, 1, rows, std::size(rows),
               &getMainArgs, 1, inspectCrtArguments},
              "Real Guest.exe"},
             imports,
-            4};
+            std::size(imports)};
         const auto process = create();
         const char *args[]{"", "two words", "a\"b", "sp ace\\"};
         const char *env[]{"FORGE=a b"};
@@ -983,12 +1062,23 @@ namespace {
                                                            &startup) == FORGE_RT_INVALID_ARGUMENT);
             expectState(process.get(), FORGE_RT_PROCESS_CREATED);
         };
-        const forge_rt_data_import invalid[]{{0, FORGE_RT_CRT_ACMDLN}, {4, FORGE_RT_CRT_COMMODE}};
+        forge_rt_data_import invalid[]{{0, FORGE_RT_CRT_ACMDLN}, {4, FORGE_RT_CRT_COMMODE}};
         descriptor.dataImports = invalid;
         descriptor.dataImportCount = 2;
         reject();
+        invalid[1].kind = FORGE_RT_CRT_ARGV;
+        reject();
+
+        forge_rt_data_import malformed{36, FORGE_RT_CRT_ARGV};
+        descriptor.dataImports = &malformed;
+        descriptor.dataImportCount = 1;
+        reject(); // The slot straddles two rows.
+        malformed = {60, FORGE_RT_CRT_ARGV};
+        reject(); // The slot exceeds the image.
+        malformed = {32, UINT32_MAX};
+        reject();
         descriptor.dataImports = imports;
-        descriptor.dataImportCount = 4;
+        descriptor.dataImportCount = std::size(imports);
         rows[1].offset = 0;
         reject();
         rows[1].offset = 12;
@@ -1002,20 +1092,30 @@ namespace {
         rows[2].permissions = FORGE_RT_READ;
         REQUIRE(forge_rt_process_register_with_startup(process.get(), &descriptor.named.artifact,
                                                        &startup) == FORGE_RT_OK);
+
+        // Both occurrences are live before either entry runs. Guest VAs may coincide.
+        const auto second = create();
+        const char *other[]{"other"};
+        const forge_rt_process_startup separate{nullptr, 1, other, 0, nullptr};
+        REQUIRE(forge_rt_process_register_with_startup(second.get(), &descriptor.named.artifact,
+                                                       &separate) == FORGE_RT_OK);
         forge_rt_process_result result{};
         REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
-                result.kind == FORGE_RT_RETURNED);
+                result.kind == FORGE_RT_RETURNED && result.value == 42);
+        const forge_rt_entry_inputs inputs{isolatedArguments, 0};
+        REQUIRE(forge_rt_process_run(second.get(), &inputs, &result) == FORGE_RT_OK &&
+                result.kind == FORGE_RT_RETURNED && result.value == 43);
 
         const forge_rt_import services[]{getMainArgs, getEnvironment};
         auto combined = descriptor;
         combined.named.artifact.imports = services;
         combined.named.artifact.importCount = std::size(services);
-        const auto other = create();
-        const forge_rt_entry_inputs inputs{1, 0};
-        REQUIRE(forge_rt_process_register_with_startup(other.get(), &combined.named.artifact,
+        const auto third = create();
+        const forge_rt_entry_inputs combinedInputs{combinedEnvironment, 0};
+        REQUIRE(forge_rt_process_register_with_startup(third.get(), &combined.named.artifact,
                                                        &startup) == FORGE_RT_OK);
-        REQUIRE(forge_rt_process_run(other.get(), &inputs, &result) == FORGE_RT_OK &&
-                result.kind == FORGE_RT_RETURNED);
+        REQUIRE(forge_rt_process_run(third.get(), &combinedInputs, &result) == FORGE_RT_OK &&
+                result.kind == FORGE_RT_RETURNED && result.value == 44);
     }
 
     void inspectFunctionImports(forge_rt_execution *execution) {
@@ -1122,18 +1222,40 @@ namespace {
         process.reset();
     }
 
+    void dataOnlyEntry(forge_rt_execution *execution) {
+        int32_t result = 17;
+        forge_rt_memory_fault fault{};
+        REQUIRE(forge_rt_msvcrt_getmainargs(execution->instance, execution->thread, 0, 0, 0, 0, 0,
+                                            &result, &fault) == FORGE_RT_INVALID_STATE);
+        REQUIRE(result == 17);
+        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+    }
+
+    void inspectArgvOnly(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        forge_rt_invocation_token token{};
+        forge_rt_memory_fault fault{};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        uint64_t cell = 0, value = UINT64_MAX;
+        REQUIRE(forge_rt_read_guest(instance, thread, token, base, 8, &cell, 8, &fault) ==
+                    FORGE_RT_OK &&
+                cell);
+        REQUIRE(forge_rt_read_guest(instance, thread, token, cell, 8, &value, 8, &fault) ==
+                    FORGE_RT_OK &&
+                value == 0);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, cell, 8, &base, 8, &fault) ==
+                FORGE_RT_OK);
+        REQUIRE(forge_rt_read_guest(instance, thread, token, cell, 8, &value, 8, &fault) ==
+                    FORGE_RT_OK &&
+                value == base);
+        dataOnlyEntry(execution);
+    }
+
     void checkCrtInputConsumers() {
         const forge_rt_backing storage{8, nullptr, nullptr, 0};
         const forge_rt_region_template slot{base, 8, 0, 0, FORGE_RT_READ};
         forge_rt_data_import binding{0, FORGE_RT_CRT_FMODE};
-        const auto dataOnlyEntry = [](forge_rt_execution *execution) {
-            int32_t result = 17;
-            forge_rt_memory_fault fault{};
-            REQUIRE(forge_rt_msvcrt_getmainargs(execution->instance, execution->thread, 0, 0, 0, 0,
-                                                0, &result, &fault) == FORGE_RT_INVALID_STATE);
-            REQUIRE(result == 17);
-            execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
-        };
         forge_rt_crt_artifact descriptor{{{FORGE_RT_CRT_ARTIFACT_VERSION, base, 16, 8, 8, &storage,
                                            1, &slot, 1, nullptr, 0, dataOnlyEntry},
                                           "input.exe"},
@@ -1159,6 +1281,10 @@ namespace {
         check(FORGE_RT_OK);
         binding.kind = FORGE_RT_CRT_COMMODE;
         check(FORGE_RT_OK);
+        binding.kind = FORGE_RT_CRT_ARGV;
+        descriptor.named.artifact.entry = inspectArgvOnly;
+        check(FORGE_RT_OK);
+        descriptor.named.artifact.entry = dataOnlyEntry;
         binding.kind = FORGE_RT_CRT_ACMDLN;
         check(FORGE_RT_INVALID_ARGUMENT);
         startup.argumentCount = 0;

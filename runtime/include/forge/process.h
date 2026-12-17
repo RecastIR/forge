@@ -161,6 +161,7 @@ typedef struct forge_rt_named_artifact {
 #define FORGE_RT_CRT_INITENV UINT32_C(2)
 #define FORGE_RT_CRT_FMODE UINT32_C(3)
 #define FORGE_RT_CRT_COMMODE UINT32_C(4)
+#define FORGE_RT_CRT_ARGV UINT32_C(5)
 
 typedef struct forge_rt_data_import {
     uint32_t slotRva;

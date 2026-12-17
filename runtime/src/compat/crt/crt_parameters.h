@@ -32,6 +32,7 @@ namespace forge::runtime {
       private:
         std::vector<std::string> arguments;
         uint64_t base = 0;
+        bool hasArgv = false;
         std::vector<size_t> fixups;
         void bind(size_t offset, size_t target);
         size_t appendString(std::string_view text);

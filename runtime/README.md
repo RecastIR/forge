@@ -14,6 +14,8 @@ A managed guest can set, replace, or clear its process-wide top-level exception 
 
 Managed `KERNEL32.dll!GetEnvironmentVariableW` reads a private snapshot of the ASCII startup environment, including for guests without CRT imports. It matches keys case-insensitively and measures output in UTF-16LE units. [Lookup policy, bounds and comparison fixture](../docs/runtime-architecture.md#win32-environment-lookup)
 
+The managed `msvcrt.dll!__argv` data import exposes a writable per-process pointer cell through a protected IAT slot. In Forge's development model a successful `__getmainargs` stores the returned vector there. Legacy Windows qualification remains open. [Argument storage and alias policy](../docs/runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage)
+
 Managed `msvcrt.dll!_stricmp` compares narrow strings under the fixed C locale and returns the exact folded byte difference. A null argument returns `INT_MAX` and sets the four-byte cell exposed by `_errno` to 22. Forge handles null before reading either string, including mixed null and unreadable inputs. [Scope and returning effects](../docs/runtime-architecture.md#returning-service-effects)
 
 Legacy MSVCRT's `__set_app_type(int)` selects the effective application type in the managed process. With console routing, `_amsg_exit(int)` reports a fatal CRT error through the process's captured stderr and returns a tagged guest exit with code 255 to the host. The standalone executable exits with the same status. A required GUI diagnostic produces a tagged unsupported result. [Fatal CRT diagnostics](../docs/runtime-architecture.md#fatal-crt-diagnostics)

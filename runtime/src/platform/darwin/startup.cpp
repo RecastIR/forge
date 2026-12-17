@@ -81,6 +81,9 @@ namespace {
                 std::fputs("forge: unsupported MSVCRT __getmainargs wildcard expansion\n", stderr);
             } else if (result.status == FORGE_RT_UNSUPPORTED_CRT_NEW_MODE) {
                 std::fputs("forge: unsupported MSVCRT __getmainargs new-handler mode\n", stderr);
+            } else if (result.status == FORGE_RT_UNSUPPORTED_CRT_ARGV_ALIAS) {
+                std::fputs("forge: unsupported MSVCRT __getmainargs output overlap with __argv\n",
+                           stderr);
             } else if (result.status == FORGE_RT_UNSUPPORTED_CALLBACK_RETURN) {
                 std::fputs("forge: unsupported guest access to a native callback return slot\n",
                            stderr);
