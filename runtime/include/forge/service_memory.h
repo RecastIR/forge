@@ -36,7 +36,8 @@ namespace forge::win64 {
         }
 
         forge_rt_status validate() const
-            requires(arg.extent != Extent::CString && arg.extent != Extent::FormatArguments)
+            requires(arg.extent != Extent::CString && arg.extent != Extent::Utf16String &&
+                     arg.extent != Extent::FormatArguments)
         {
             constexpr uint32_t access = arg.permissions();
             uint64_t address;
@@ -140,6 +141,10 @@ namespace forge::win64 {
         uint64_t size = UINT64_MAX;
         if constexpr (arg.extent == Extent::CountArgument) {
             size = std::get<arg.size>(arguments);
+        } else if constexpr (arg.extent == Extent::Utf16Capacity) {
+            size = utf16Bytes(std::get<arg.size>(arguments));
+        } else if constexpr (arg.extent == Extent::Utf16String) {
+            size = utf16Bytes(arg.size);
         } else if constexpr (arg.extent == Extent::Fixed || arg.extent == Extent::FormatArguments ||
                              (arg.extent == Extent::CString && arg.size)) {
             size = arg.size;

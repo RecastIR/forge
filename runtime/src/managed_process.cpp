@@ -193,6 +193,8 @@ namespace {
                        (adapter == win64::crtAmsgExit.nativeSymbol &&
                         windows.appType.value != CrtApplicationType::gui)) {
                 standardHandles = true;
+            } else if (adapter == win64::getEnvironmentVariableW.nativeSymbol) {
+                windows.parameters.environment.emplace();
             } else if (adapter == win64::getCommandLineA.nativeSymbol ||
                        adapter == win64::getCommandLineW.nativeSymbol) {
                 commandLine = true;

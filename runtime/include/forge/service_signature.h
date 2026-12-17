@@ -32,7 +32,9 @@ namespace forge::win64 {
         CString,
         InitializerEnd,
         ElementProduct,
-        FormatArguments
+        FormatArguments,
+        Utf16String,
+        Utf16Capacity
     };
     enum class Callback : uint8_t { None, Initializer, Registration, Cleanup };
 
@@ -55,6 +57,8 @@ namespace forge::win64 {
         }
         return size * count;
     }
+
+    constexpr uint64_t utf16Bytes(uint32_t units) { return uint64_t{units} * 2; }
 
     constexpr std::string_view unsupportedType(Value type) {
         switch (type) {
@@ -97,8 +101,8 @@ namespace forge::win64 {
         Value type;
         Access access = Access::None;
         Extent extent = Extent::None;
-        // Fixed size, CString limit including NUL, FormatArguments ceiling in bytes, or size
-        // argument index.
+        // Fixed size, CString limit or FormatArguments ceiling in bytes, Utf16String limit
+        // in units (both strings include NUL), or size argument index.
         unsigned size = 0;
         bool optional = false;
 
@@ -150,6 +154,11 @@ namespace forge::win64 {
             switch (arg.extent) {
             case Extent::CString:
                 return arg.access == Access::Input;
+            case Extent::Utf16String:
+                return arg.access == Access::Input && !arg.optional && arg.size;
+            case Extent::Utf16Capacity:
+                return arg.access == Access::Output && arg.optional &&
+                       arg.size < arguments.size() && arguments[arg.size].type == Value::U32;
             case Extent::FormatArguments:
                 return arg.access == Access::Input && !arg.optional && arg.size && !(arg.size % 8);
             case Extent::Fixed:
@@ -510,6 +519,13 @@ namespace forge::win64 {
         "kernel32.dll", "GetCommandLineW", LastError::Preserve,
         FORGE_SERVICE_ADAPTER(forge_rt_get_command_line_w), Requirement::Process));
 
+    inline constexpr auto getEnvironmentVariableW =
+        bind<Value::U32, Argument{Value::Address, Access::Input, Extent::Utf16String, 32767},
+             Argument{Value::Address, Access::Output, Extent::Utf16Capacity, 2, true},
+             Argument{Value::U32}>("kernel32.dll", "GetEnvironmentVariableW", LastError::OnFailure,
+                                   FORGE_SERVICE_ADAPTER(forge_rt_get_environment_variable_w),
+                                   Requirement::Process);
+
     inline constexpr auto crtMalloc = processPointer(bind<Value::Address, Argument{Value::U64}>(
         "msvcrt.dll", "malloc", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_malloc),
         Requirement::Process));
@@ -636,5 +652,6 @@ namespace forge::win64 {
         tlsSetValue,
         tlsGetValue,
         crtStricmp,
+        getEnvironmentVariableW,
     };
 } // namespace forge::win64

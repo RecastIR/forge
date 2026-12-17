@@ -203,6 +203,10 @@ namespace {
                                                         &previous) == FORGE_RT_INVALID_INVOCATION &&
                 previous == UINT64_MAX);
         int32_t order = 17;
+        uint32_t length = 17;
+        REQUIRE(forge_rt_get_environment_variable_w(probe.instance, probe.thread, 0, 0, 0, &length,
+                                                    &fault) == FORGE_RT_INVALID_INVOCATION &&
+                length == 17);
         REQUIRE(forge_rt_msvcrt_stricmp(probe.instance, probe.thread, 0, 0, &order, &fault) ==
                     FORGE_RT_INVALID_INVOCATION &&
                 order == 17);
@@ -251,6 +255,11 @@ namespace {
         REQUIRE(forge_rt_create(FORGE_RT_ABI_VERSION, &instance) == FORGE_RT_OK);
         REQUIRE(forge_rt_thread_create(instance, &thread) == FORGE_RT_OK);
         REQUIRE(forge_rt_enter(instance, thread, &image, nullptr, &invocation) == FORGE_RT_OK);
+        uint32_t length = 17;
+        forge_rt_memory_fault fault{};
+        REQUIRE(forge_rt_get_environment_variable_w(instance, thread, 0, 0, 0, &length, &fault) ==
+                    FORGE_RT_INVALID_STATE &&
+                length == 17);
         REQUIRE(forge_rt_set_unhandled_exception_filter(instance, thread, 0, &previous) ==
                     FORGE_RT_INVALID_STATE &&
                 previous == UINT64_MAX);
@@ -670,6 +679,190 @@ namespace {
                 result.kind == FORGE_RT_RETURNED);
     }
 
+    constexpr forge_rt_import getEnvironment{"KeRnEl32.dll", "GetEnvironmentVariableW"};
+    constexpr uint64_t envBase = 0x20000, envEnd = envBase + 65536;
+
+    struct EnvironmentProbe {
+        forge_rt_instance *instance;
+        forge_rt_thread_token thread;
+        forge_rt_invocation_token token = 0;
+        forge_rt_memory_fault fault{};
+        static constexpr uint32_t seed = 0xbaad1234;
+
+        explicit EnvironmentProbe(forge_rt_execution *view)
+            : instance(view->instance), thread(view->thread) {
+            REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        }
+
+        void put(uint64_t address, const auto &data) {
+            REQUIRE(forge_rt_write_guest(instance, thread, token, address, sizeof(data), &data,
+                                         sizeof(data), &fault) == FORGE_RT_OK);
+        }
+
+        void expect(uint64_t address, const auto &data) {
+            std::array<uint8_t, sizeof(data)> bytes{};
+            REQUIRE(forge_rt_read_guest(instance, thread, token, address, bytes.size(),
+                                        bytes.data(), bytes.size(), &fault) == FORGE_RT_OK);
+            REQUIRE(std::memcmp(bytes.data(), &data, sizeof(data)) == 0);
+        }
+
+        void query(uint64_t name, uint64_t output, uint32_t capacity, uint32_t expected,
+                   uint32_t error = seed, forge_rt_status status = FORGE_RT_OK) {
+            uint32_t result = UINT32_MAX, observed = 0;
+            fault = {11, 12, 13};
+            REQUIRE(forge_rt_set_last_error(instance, thread, seed) == FORGE_RT_OK);
+            REQUIRE(forge_rt_get_environment_variable_w(instance, thread, name, output, capacity,
+                                                        &result, &fault) == status);
+            REQUIRE(forge_rt_get_last_error(instance, thread, &observed) == FORGE_RT_OK);
+            REQUIRE(result == expected && observed == error);
+            if (status != FORGE_RT_GUEST_FAULT) {
+                REQUIRE(fault.address == 11 && fault.access == 12 && fault.reason == 13);
+            }
+        }
+
+        void fails(uint64_t name, uint64_t output, uint64_t address, uint32_t access,
+                   uint32_t reason) {
+            query(name, output, 4, UINT32_MAX, seed, FORGE_RT_GUEST_FAULT);
+            REQUIRE(fault.address == address && fault.access == access && fault.reason == reason);
+        }
+    };
+
+    void checkEnvironmentBounds(EnvironmentProbe &probe) {
+        // A unit straddles the boundary between two writable image rows and pages.
+        constexpr auto edge = envBase + 4096;
+        probe.put(edge - 1, u"forge_a2");
+        probe.query(edge - 1, envEnd - 8, UINT32_MAX, 3);
+        probe.expect(envEnd - 8, u"A=B");
+        probe.put(envEnd - 18, u"forge_a2");
+        probe.query(envEnd - 18, edge - 1, 4, 3);
+        probe.expect(edge - 1, u"A=B");
+
+        probe.put(envBase, u"FORGE_A2");
+        probe.fails(envBase, 0, 0, FORGE_RT_WRITE, FORGE_RT_FAULT_UNMAPPED);
+        probe.fails(envBase, envEnd + 8, envEnd + 8, FORGE_RT_WRITE, FORGE_RT_FAULT_PERMISSION);
+        probe.fails(envBase, UINT64_MAX - 2, UINT64_MAX - 2, FORGE_RT_WRITE,
+                    FORGE_RT_FAULT_OVERFLOW);
+        probe.fails(0, envBase, 0, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED);
+        probe.fails(UINT64_MAX, envBase, UINT64_MAX, FORGE_RT_READ, FORGE_RT_FAULT_OVERFLOW);
+
+        constexpr uint64_t guard = 0x4343434343434343;
+        probe.put(envEnd - 8, guard);
+        probe.fails(envBase, envEnd - 7, envEnd, FORGE_RT_WRITE, FORGE_RT_FAULT_UNMAPPED);
+        probe.expect(envEnd - 8, guard);
+        probe.fails(envEnd - 1, envBase, envEnd, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED);
+        probe.put(envEnd - 2, u'X');
+        probe.fails(envEnd - 2, envBase, envEnd, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED);
+        probe.expect(envBase, u"FORGE_A2");
+
+        probe.query(envBase, envBase, 4, 3);
+        probe.expect(envBase, u"A=B");
+        for (const auto invalid : {u'\0', u'=', u'\u0100', u'\xd800'}) {
+            probe.put(envBase, invalid);
+            probe.query(envBase, envEnd, 4, UINT32_MAX, probe.seed,
+                        FORGE_RT_UNSUPPORTED_ENVIRONMENT_NAME);
+        }
+
+        std::u16string limit(32767, u'X');
+        const auto size = limit.size() * sizeof(char16_t);
+        REQUIRE(forge_rt_write_guest(probe.instance, probe.thread, probe.token, envBase, size,
+                                     limit.data(), size, &probe.fault) == FORGE_RT_OK);
+        probe.query(envBase, 0, 0, UINT32_MAX, probe.seed, FORGE_RT_UNSUPPORTED_ENVIRONMENT_NAME);
+        probe.put(envBase + size - 2, u'\0');
+        probe.query(envBase, 0, 0, 0, 203);
+    }
+
+    void inspectEnvironment(forge_rt_execution *execution) {
+        EnvironmentProbe probe(execution);
+        uint32_t length = 17;
+        REQUIRE(forge_rt_get_environment_variable_w(probe.instance, 0, 0, 0, 0, &length,
+                                                    &probe.fault) == FORGE_RT_INVALID_THREAD);
+        REQUIRE(forge_rt_get_environment_variable_w(probe.instance, probe.thread, 0, 0, 0, nullptr,
+                                                    &probe.fault) == FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(forge_rt_get_environment_variable_w(probe.instance, probe.thread, 0, 0, 0, &length,
+                                                    nullptr) == FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(length == 17);
+
+        constexpr auto output = envBase + 64;
+        probe.put(envBase, u"forge_a2");
+        if (execution->rcx == 1) {
+            probe.query(envBase, output, 8, 5);
+            probe.expect(output, u"OtHer");
+        } else if (execution->rcx == 2) {
+            probe.query(envBase, output, 8, 0, 203);
+        } else {
+            probe.query(envBase, 0, 0, 4);
+            probe.query(envBase, envEnd, 3, 4);
+            for (const auto capacity : {3u, 4u, 8u}) {
+                probe.put(output - 2, u"#########");
+                probe.query(envBase, output, capacity, capacity == 3 ? 4 : 3);
+                if (capacity == 3) {
+                    probe.expect(output - 2, u"#########");
+                } else {
+                    probe.expect(output - 2, u"#A=B\0####");
+                }
+            }
+
+            probe.put(envBase, u"EMPTY");
+            probe.query(envBase, 0, 0, 1);
+            probe.query(envBase, output, 1, 0);
+            probe.expect(output - 2, u"#\0=B\0####");
+            probe.put(envBase, u"FORGE_A");
+            probe.query(envBase, output, 8, 0, 203);
+            probe.expect(output - 2, u"#\0=B\0####");
+            checkEnvironmentBounds(probe);
+        }
+
+        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+        probe.query(0, 0, 0, UINT32_MAX, probe.seed, FORGE_RT_INVALID_STATE);
+    }
+
+    void checkEnvironment() {
+        const forge_rt_backing storage{65544, nullptr, nullptr, 0};
+        constexpr auto writable = FORGE_RT_READ | FORGE_RT_WRITE;
+        const forge_rt_region_template rows[]{{envBase, 4096, 0, 0, writable},
+                                              {envBase + 4096, 61440, 0, 4096, writable},
+                                              {envEnd + 8, 8, 0, 65536, FORGE_RT_READ}};
+        forge_rt_function_import slot{0, getEnvironment};
+        const forge_rt_function_import_artifact descriptor{
+            {{{FORGE_RT_FUNCTION_IMPORT_ARTIFACT_VERSION, envBase, 65552, 1, 1, &storage, 1, rows,
+               std::size(rows), &getEnvironment, 1, inspectEnvironment},
+              "env.exe"},
+             nullptr,
+             0},
+            &slot,
+            1};
+        const auto &artifact = descriptor.crt.named.artifact;
+        const auto first = create(), second = create(), empty = create();
+        {
+            char text[] = "FORGE_A2=old";
+            const char *entries[]{text, "EMPTY=", "forge_a2=ignored"};
+            const forge_rt_process_startup startup{nullptr, 1, nullptr, std::size(entries),
+                                                   entries};
+            // A writable IAT slot fails after staging the snapshot. Retry with new bytes.
+            REQUIRE(forge_rt_process_register_with_startup(first.get(), &artifact, &startup) ==
+                    FORGE_RT_INVALID_ARGUMENT);
+            expectState(first.get(), FORGE_RT_PROCESS_CREATED);
+            slot.slotRva = 65544;
+            std::memcpy(text + 9, "A=B", 3);
+            REQUIRE(forge_rt_process_register_with_startup(first.get(), &artifact, &startup) ==
+                    FORGE_RT_OK);
+            entries[0] = "forge_A2=OtHer";
+            REQUIRE(forge_rt_process_register_with_startup(second.get(), &artifact, &startup) ==
+                    FORGE_RT_OK);
+            std::memset(text, 0, sizeof(text));
+            entries[0] = nullptr;
+        }
+        REQUIRE(forge_rt_process_register(empty.get(), &artifact) == FORGE_RT_OK);
+
+        uint64_t index = 0;
+        for (auto *process : {first.get(), second.get(), empty.get()}) {
+            const forge_rt_entry_inputs inputs{index++, 0};
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(process, &inputs, &result) == FORGE_RT_OK);
+            REQUIRE(result.kind == FORGE_RT_RETURNED && result.value == 42);
+        }
+    }
+
     void inspectCrtArguments(forge_rt_execution *execution) {
         const auto thread = execution->thread;
         auto *instance = execution->instance;
@@ -738,6 +931,16 @@ namespace {
                                             &fault) == FORGE_RT_OK &&
                 result == 0);
         REQUIRE(pointer(out + 16) == changedEnv);
+
+        if (execution->rcx) {
+            EnvironmentProbe probe(execution);
+            probe.put(pointer(env) + 6, '!');
+            string(pointer(env), "FORGE=! b");
+            probe.put(out + 32, u"forge");
+            probe.query(out + 32, out + 48, 4, 3);
+            probe.expect(out + 48, u"a b");
+        }
+
         const uint64_t otherArgs = pointer(out + 8);
         REQUIRE(otherArgs != argv && pointer(otherArgs + 16) != pointer(argv + 16));
         string(pointer(otherArgs + 16), "two words");
@@ -802,6 +1005,17 @@ namespace {
         forge_rt_process_result result{};
         REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
                 result.kind == FORGE_RT_RETURNED);
+
+        const forge_rt_import services[]{getMainArgs, getEnvironment};
+        auto combined = descriptor;
+        combined.named.artifact.imports = services;
+        combined.named.artifact.importCount = std::size(services);
+        const auto other = create();
+        const forge_rt_entry_inputs inputs{1, 0};
+        REQUIRE(forge_rt_process_register_with_startup(other.get(), &combined.named.artifact,
+                                                       &startup) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_run(other.get(), &inputs, &result) == FORGE_RT_OK &&
+                result.kind == FORGE_RT_RETURNED);
     }
 
     void inspectFunctionImports(forge_rt_execution *execution) {
@@ -858,9 +1072,9 @@ namespace {
              1},
             functions,
             std::size(functions)};
-        // Merely reading the GetCommandLineA address does not consume process arguments.
+        // Observing a function address consumes neither arguments nor environment.
         const char *arguments[] = {"café"};
-        const forge_rt_process_startup startup{nullptr, 1, arguments, 0, nullptr};
+        const forge_rt_process_startup startup{nullptr, 1, arguments, 1, nullptr};
         auto process = create();
         const auto registerArtifact = [&] {
             return forge_rt_process_register_with_startup(process.get(),
@@ -883,7 +1097,11 @@ namespace {
         reject();
         rows[1].permissions = FORGE_RT_READ;
 
-        for (unsigned i = 0; i < 2; ++i) {
+        for (unsigned i = 0; i < 3; ++i) {
+            if (i == 2) {
+                functions[2].target = getEnvironment;
+            }
+
             REQUIRE(registerArtifact() == FORGE_RT_OK);
             forge_rt_process_result result{};
             REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
@@ -960,6 +1178,22 @@ namespace {
         check(FORGE_RT_INVALID_ARGUMENT);
         startup.argumentCount = 0;
         check(FORGE_RT_OK);
+
+        descriptor.named.artifact.imports = &getEnvironment;
+        check(FORGE_RT_INVALID_ARGUMENT);
+        const char *invalid[]{nullptr};
+        startup.environment = invalid;
+        check(FORGE_RT_INVALID_ARGUMENT);
+        invalid[0] = "=empty-key";
+        check(FORGE_RT_INVALID_ARGUMENT);
+        invalid[0] = "no-separator";
+        check(FORGE_RT_INVALID_ARGUMENT);
+        invalid[0] = "KEY=";
+        startup.environmentCount = 131073;
+        check(FORGE_RT_INVALID_ARGUMENT);
+        startup.environmentCount = 1;
+        check(FORGE_RT_OK);
+        startup.environment = unicodeEnv;
 
         const forge_rt_import getMainArgs{"MSVCRT.DLL", "__getmainargs"};
         descriptor.named.artifact.imports = &getMainArgs;
@@ -1270,6 +1504,7 @@ void testRuntimeProcess() {
     checkComparison();
     checkHeap();
     checkHeapBudgetRefund();
+    checkEnvironment();
     checkCrtArguments();
     checkFunctionImports();
     checkCrtInputConsumers();

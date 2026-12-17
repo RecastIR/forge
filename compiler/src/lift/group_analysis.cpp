@@ -661,11 +661,16 @@ namespace forge::x86 {
                     const auto count = facts.serviceValue(site, arg.size + 1, entryAddresses);
                     size =
                         elementExtent(width.project(entryAddresses), count.project(entryAddresses));
-                } else if (arg.extent == win64::Extent::CountArgument) {
+                } else if (arg.extent == win64::Extent::CountArgument ||
+                           arg.extent == win64::Extent::Utf16Capacity) {
                     const auto count =
                         facts.serviceValue(site, arg.size, entryAddresses).project(entryAddresses);
                     if (count.known()) {
                         size = std::ranges::max(count.values());
+                        if (arg.extent == win64::Extent::Utf16Capacity) {
+                            // serviceValue has already projected the low DWORD.
+                            size = win64::utf16Bytes(static_cast<uint32_t>(*size));
+                        }
                     }
                 }
 
@@ -681,8 +686,10 @@ namespace forge::x86 {
                 // A failed allocation plus the same nonzero offset could alias PE data
                 // at a low guest base. Include eligible image bytes in that case.
                 const auto offset = address.allocationOffset();
-                const bool heapString = arg.extent == win64::Extent::CString && arg.size &&
-                                        offset && !imageMemory.containsImageAddress(*offset);
+                const bool boundedString = arg.extent == win64::Extent::Utf16String ||
+                                           (arg.extent == win64::Extent::CString && arg.size);
+                const bool heapString =
+                    boundedString && offset && !imageMemory.containsImageAddress(*offset);
                 if (!collect || address.stackDerived() || address.pointsToProcessStorage() ||
                     heapString || (address.frameOffset() && !address.known())) {
                     continue;

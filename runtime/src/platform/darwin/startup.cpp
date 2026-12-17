@@ -70,6 +70,9 @@ namespace {
                 std::fputs("forge: unsupported guest memory query\n", stderr);
             } else if (result.status == FORGE_RT_UNSUPPORTED_PAGE_PROTECTION) {
                 std::fputs("forge: unsupported guest page protection change\n", stderr);
+            } else if (result.status == FORGE_RT_UNSUPPORTED_ENVIRONMENT_NAME) {
+                std::fputs("forge: unsupported GetEnvironmentVariableW name or scan limit\n",
+                           stderr);
             } else if (result.status == FORGE_RT_UNSUPPORTED_STARTUP_TITLE) {
                 std::fputs("forge: GetStartupInfoA/W requires an ASCII startup title\n", stderr);
             } else if (result.status == FORGE_RT_UNSUPPORTED_CRT_ERROR_ROUTING) {

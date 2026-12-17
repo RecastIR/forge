@@ -41,6 +41,7 @@ add_library(forge_runtime STATIC
   src/compat/crt/process_heap.cpp
   src/compat/crt/crt_parameters.cpp
   src/compat/win32/startup_info.cpp
+  src/compat/win32/environment.cpp
   src/compat/win32/services.cpp
   src/compat/win32/console.cpp
   src/compat/win32/standard_handles.cpp
