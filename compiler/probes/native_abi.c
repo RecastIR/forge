@@ -66,6 +66,8 @@ FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_puts);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_vfprintf);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_fwrite);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_atoi);
+FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_strtol);
+FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_strtoul);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_getmainargs);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_setusermatherr);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_set_app_type);

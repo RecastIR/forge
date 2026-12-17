@@ -257,6 +257,47 @@ namespace {
 
     constexpr uint64_t sentinel = 0xa5a5a5a5a5a5a5a5;
 
+    void integerOutput(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        constexpr uint64_t source = FORGE_RT_STACK_BASE + 128;
+        constexpr char digits[] = "4294967296!";
+        forge_rt_invocation_token token{};
+        forge_rt_memory_fault fault{31, 32, 33};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, source, sizeof(digits), digits,
+                                     sizeof(digits), &fault) == FORGE_RT_OK);
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        instance->windows->crtErrno = 91;
+
+        uint32_t value = 17;
+        const auto convert = [&] {
+            return forge_rt_msvcrt_strtoul(instance, thread, source, imageBase, 10, &value, &fault);
+        };
+        const auto end = [&] {
+            uint64_t address{};
+            REQUIRE(forge_rt_read_guest(instance, thread, token, imageBase, 8, &address, 8,
+                                        &fault) == FORGE_RT_OK);
+            return address;
+        };
+
+        // Realization of a pristine writable image page can fail even after validation.
+        rejectAllocations = true;
+        const auto failed = convert();
+        rejectAllocations = false;
+        REQUIRE(failed == FORGE_RT_RESOURCE_EXHAUSTED && value == 17 && end() == sentinel);
+        REQUIRE(instance->windows->crtErrno == 91 &&
+                instance->addressSpace.realizedRanges().empty());
+        REQUIRE(fault.address == 31 && fault.access == 32 && fault.reason == 33);
+        uint32_t last{};
+        REQUIRE(forge_rt_get_last_error(instance, thread, &last) == FORGE_RT_OK && last == 73);
+
+        REQUIRE(convert() == FORGE_RT_OK && value == UINT32_MAX && end() == source + 10);
+        REQUIRE(instance->windows->crtErrno == 34);
+        REQUIRE(forge_rt_get_last_error(instance, thread, &last) == FORGE_RT_OK && last == 73);
+        returnToHost(execution);
+    }
+
     void mainArgsOutputs(forge_rt_execution *execution) {
         auto *instance = execution->instance;
         const auto thread = execution->thread;
@@ -1653,6 +1694,7 @@ int main() {
     checkProtectionAllocation(failQueryAllocation);
     checkProtectionAllocation(queryOutsideWindowsAllocation, 0x1000);
     checkProtectionAllocation(queryOutsideWindowsAllocation, UINT64_C(0x7ffffffee000));
+    checkProtectionAllocation(integerOutput);
     checkProtectionAllocation(mainArgsOutputs);
     constexpr auto aboveStack = FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE;
     checkProtectionAllocation(startupOutputs<true>, aboveStack);
