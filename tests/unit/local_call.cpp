@@ -165,7 +165,9 @@ namespace {
               "missing conversion or frame writes");
         const auto *bytes = cast<GetElementPtrInst>(data->getPointerOperand());
         const auto *valid = cast<GetElementPtrInst>(marks->getPointerOperand());
-        check(bytes->getOperand(1) == valid->getOperand(1), "frame and mark offsets disagree");
+        check(bytes->getNumIndices() == 1 && valid->getNumIndices() == 1 &&
+                  bytes->getOperand(1) == valid->getOperand(1),
+              "frame and mark offsets disagree");
     }
 
     void checkArgument(const Instruction &load, const Function &callee, const DominatorTree &tree,
@@ -318,6 +320,23 @@ namespace {
                    *callee);
     }
 
+    // Source recovery is base-independent. No executable can use the
+    // disjointness fact with an image reservation covering the stack.
+    void checkStackConflict(const AnalyzedImage &analysis) {
+        LLVMContext context;
+        ExecutableReadiness readiness;
+        try {
+            generateExecutableIR(analysis, FORGE_RT_STACK_BASE, context, readiness);
+        } catch (const InspectionError &error) {
+            check(error.kind == FailureCode::ImageMemory &&
+                      StringRef(error.what()).contains("PE image overlaps the guest stack"),
+                  "unexpected refusal at the overlapping base");
+            return;
+        }
+
+        throw std::runtime_error("accepted an image overlapping the guest stack");
+    }
+
     void reportCall(const x86::ResolvedCallSite &site) {
         if (const auto *ext = site.external()) {
             outs() << "import " << site.instruction << ' ' << ext->binding.name << ' ' << ext->slot
@@ -374,6 +393,11 @@ int main(int argc, char **argv) try {
         const uint64_t base = analysis.module().imageBase;
         checkImage(entry, base, mode == "frame");
         checkImage(entry, base + (uint64_t{1} << 32U), mode == "frame");
+
+        if (mode == "frame") {
+            checkStackConflict(analysis);
+        }
+
         outs() << "verified\n";
     }
 } catch (const InspectionError &error) {
