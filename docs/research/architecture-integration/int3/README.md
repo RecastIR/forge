@@ -153,3 +153,35 @@ general async, a frozen pair precedes dynamic loading, actual demanded forms
 precede broad ISA work, single-threaded workloads precede general guest threads,
 and a concrete graphical pilot precedes a general abstraction.
 [Typed dependencies and ordering](../int2/dependency-analysis.md#typed-edge-register)
+
+## DECOMP — Developer-assisted decompilation
+
+**Future, unscheduled.** DECOMP sits outside the A1–A7 ladder and occupies
+neither execution slot. A6 and A7 could supply examples without creating
+dependencies in either direction.
+
+Why does a player move faster at higher frame rates? A maintainer of an old
+game could inspect and annotate one recovered function without the original
+source and discover that it adds a fixed distance each frame.
+
+A read-only, C-like view of selected functions could show branches, loops,
+calls and memory accesses where evidence permits. Developers could trace
+expressions to the exact input build and guest instructions. The view
+would keep unknowns visible and distinguish recovered facts, inferred
+types and names, and developer annotations.
+
+Forge’s [recovered control flow and call evidence](../../../program-architecture.md)
+could complement LLVM IR for expression analysis. Optimization can obscure
+original locations, and generated runtime checks can resemble game logic.
+The representation and integration point remain open.
+
+Exact recovery of the original C or C++ cannot be guaranteed. Compilable
+output, richer C++ recovery and developer-authored replacements are separate
+possibilities. Inferences never authorize execution. Any executable change
+requires separate authorization and validation under the
+[PATCH contracts](../../../binary-transformation.md).
+
+Revisit only when a reproducible workload raises a concrete maintenance
+question. A feasibility study could use a function with known source to
+test whether a developer can explain its behavior from the view and trace
+the relevant condition or update to the original instructions.
