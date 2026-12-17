@@ -4106,6 +4106,17 @@ class Console(Workspace):
 
 
 class Native(Workspace):
+    def test_legacy_integer_conversions(self):
+        import crt_integers
+        pe = crt_integers.build_caller(self.dir, Path(READOBJ).parent)
+        ctx = self.compile(pe)["context"]
+        self.assertTrue(ctx["recovery_complete"])
+        self.assertFalse(ctx["unresolved_calls"])
+        for name in ("atoi", "strtol", "strtoul"):
+            self.assertIn({"dll": "msvcrt.dll", "name": name}, ctx["execution_imports"])
+        child = self.program()
+        self.assertEqual((child.returncode, child.stdout, child.stderr), (42, b"", b""))
+
     def test_legacy_stricmp(self):
         import stricmp_fixture
         pe = stricmp_fixture.assemble(self.dir, READOBJ)

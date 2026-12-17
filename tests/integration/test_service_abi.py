@@ -74,6 +74,11 @@ class ServiceAbi(unittest.TestCase):
             pe = environment.assemble(Path(tmp), Path(OPT).parent)
             environment.observe(pe, FORGE)
 
+    def test_legacy_integer_conversions(self):
+        import crt_integers
+        with tempfile.TemporaryDirectory() as tmp:
+            crt_integers.managed(Path(tmp), RUNTIME, LINKER)
+
     def test_legacy_stricmp(self):
         import stricmp_comparison as legacy
         with tempfile.TemporaryDirectory() as tmp:
