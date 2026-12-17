@@ -21,6 +21,19 @@ forge_rt_status forge_rt_msvcrt_free(forge_rt_instance *instance, forge_rt_threa
                                      uint64_t address) FORGE_CRT_NOEXCEPT;
 forge_rt_status forge_rt_msvcrt_errno(forge_rt_instance *instance, forge_rt_thread_token thread,
                                       uint64_t *outAddress) FORGE_CRT_NOEXCEPT;
+
+/* Managed C-locale conversions use Windows 32-bit results and 64-bit guest addresses. */
+forge_rt_status forge_rt_msvcrt_atoi(forge_rt_instance *, forge_rt_thread_token, uint64_t string,
+                                     int32_t *outResult,
+                                     forge_rt_memory_fault *fault) FORGE_CRT_NOEXCEPT;
+/* endPtr is an optional guest address of an eight-byte guest pointer. */
+forge_rt_status forge_rt_msvcrt_strtol(forge_rt_instance *, forge_rt_thread_token, uint64_t string,
+                                       uint64_t endPtr, int32_t base, int32_t *outResult,
+                                       forge_rt_memory_fault *fault) FORGE_CRT_NOEXCEPT;
+forge_rt_status forge_rt_msvcrt_strtoul(forge_rt_instance *, forge_rt_thread_token, uint64_t string,
+                                        uint64_t endPtr, int32_t base, uint32_t *outResult,
+                                        forge_rt_memory_fault *fault) FORGE_CRT_NOEXCEPT;
+
 forge_rt_status forge_rt_msvcrt_getmainargs(forge_rt_instance *instance,
                                             forge_rt_thread_token thread, uint64_t argc,
                                             uint64_t argv, uint64_t environment,
