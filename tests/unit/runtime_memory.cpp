@@ -933,6 +933,14 @@ namespace {
         for (const auto address : {base, uint64_t{0}}) {
             REQUIRE(forge_rt_msvcrt_stricmp(rt, thread, address, base, &order, &fault) ==
                     FORGE_RT_INVALID_STATE);
+            uint32_t value = 42;
+            REQUIRE(forge_rt_msvcrt_atoi(rt, thread, address, &order, &fault) ==
+                    FORGE_RT_INVALID_STATE);
+            REQUIRE(forge_rt_msvcrt_strtol(rt, thread, address, base, 10, &order, &fault) ==
+                    FORGE_RT_INVALID_STATE);
+            REQUIRE(forge_rt_msvcrt_strtoul(rt, thread, address, base, 1, &value, &fault) ==
+                        FORGE_RT_INVALID_STATE &&
+                    value == 42);
             REQUIRE(order == 0);
             expectFault(fault, {1, 2, 3});
         }

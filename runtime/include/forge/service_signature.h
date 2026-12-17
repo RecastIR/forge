@@ -429,6 +429,15 @@ namespace forge::win64 {
     inline constexpr auto crtAtoi = bind<Value::I32, crtIntegerString>(
         "msvcrt.dll", "atoi", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_atoi),
         Requirement::Process);
+    inline constexpr Argument crtIntegerEnd{Value::Address, Access::Output, Extent::Fixed, 8, true};
+    inline constexpr auto crtStrtol =
+        bind<Value::I32, crtIntegerString, crtIntegerEnd, Argument{Value::I32}>(
+            "msvcrt.dll", "strtol", LastError::Preserve,
+            FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strtol), Requirement::Process);
+    inline constexpr auto crtStrtoul =
+        bind<Value::U32, crtIntegerString, crtIntegerEnd, Argument{Value::I32}>(
+            "msvcrt.dll", "strtoul", LastError::Preserve,
+            FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strtoul), Requirement::Process);
     inline constexpr auto crtStrncmp =
         bind<Value::I32, inputBytes, inputBytes, Argument{Value::U64}>(
             "msvcrt.dll", "strncmp", LastError::Preserve,
@@ -642,5 +651,7 @@ namespace forge::win64 {
         tlsGetValue,
         crtStricmp,
         crtAtoi,
+        crtStrtol,
+        crtStrtoul,
     };
 } // namespace forge::win64

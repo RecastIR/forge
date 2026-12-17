@@ -1,9 +1,11 @@
 #include "../../core/instance.h"
+#include "../../core/page_protection.h"
 #include "../process_state.h"
 #include "../string_scan.h"
 
 #include <bit>
 #include <stdexcept>
+#include <type_traits>
 #include <vector>
 
 using namespace forge::win64;
@@ -47,54 +49,205 @@ namespace {
         });
     }
 
-    constexpr int32_t windowsErange = 34;
+    constexpr int32_t windowsEinval = 22, windowsErange = 34;
 
-    bool integerSpace(uint8_t byte) { return byte == ' ' || (byte >= '\t' && byte <= '\r'); }
+    uint32_t integerDigit(uint8_t byte) {
+        if (byte >= '0' && byte <= '9') {
+            return byte - '0';
+        }
 
-    forge_rt_status decimalInteger(const GuestBuffer<crtIntegerString> &input, int32_t &result,
-                                   bool &overflow) {
-        bool leading = true, negative = false;
-        uint32_t magnitude = 0;
+        if (byte >= 'A' && byte <= 'Z') {
+            return byte - 'A' + 10;
+        }
 
-        for (uint64_t offset = 0; offset < crtIntegerString.size; ++offset) {
-            uint8_t byte;
-            const auto status = input.readScalar(offset, byte);
+        if (byte >= 'a' && byte <= 'z') {
+            return byte - 'a' + 10;
+        }
+
+        return 36;
+    }
+
+    struct IntegerCursor {
+        const GuestBuffer<crtIntegerString> &input;
+        uint32_t radix;
+        uint64_t fetched = 0, consumed = 0;
+        uint8_t byte = 0;
+        bool negative = false;
+
+        forge_rt_status next() {
+            if (fetched == crtIntegerString.size) {
+                return FORGE_RT_RESOURCE_EXHAUSTED;
+            }
+
+            return input.readScalar(fetched++, byte);
+        }
+
+        forge_rt_status prefix() {
+            do {
+                const auto status = next();
+
+                if (status != FORGE_RT_OK) {
+                    return status;
+                }
+            } while (byte == ' ' || (byte >= '\t' && byte <= '\r'));
+
+            if (byte == '+' || byte == '-') {
+                negative = byte == '-';
+                const auto status = next();
+
+                if (status != FORGE_RT_OK) {
+                    return status;
+                }
+            }
+
+            const bool allowHex = radix == 0 || radix == 16;
+
+            if (!radix) {
+                radix = byte == '0' ? 8 : 10;
+            }
+
+            if (byte != '0' || !allowHex) {
+                return FORGE_RT_OK;
+            }
+
+            // Keep the zero as a digit until a hex digit commits the tentative x/X.
+            consumed = fetched;
+            const auto status = next();
 
             if (status != FORGE_RT_OK) {
                 return status;
             }
 
-            if (leading) {
-                if (integerSpace(byte)) {
-                    continue;
-                }
-
-                leading = false;
-
-                if (byte == '+' || byte == '-') {
-                    negative = byte == '-';
-                    continue;
-                }
+            if (byte == 'x' || byte == 'X') {
+                radix = 16;
+                return next();
             }
 
-            if (byte < '0' || byte > '9') {
-                result = std::bit_cast<int32_t>(negative ? 0u - magnitude : magnitude);
-                return FORGE_RT_OK;
+            return FORGE_RT_OK;
+        }
+    };
+
+    struct IntegerConversion {
+        uint32_t bits = 0;
+        uint64_t consumed = 0;
+        int32_t error = 0;
+    };
+
+    forge_rt_status scanInteger(const GuestBuffer<crtIntegerString> &input, int32_t base,
+                                bool unsignedResult, IntegerConversion &conversion) {
+        if (base != 0 && (base < 2 || base > 36)) {
+            conversion.error = windowsEinval;
+            return FORGE_RT_OK;
+        }
+
+        IntegerCursor cursor{input, static_cast<uint32_t>(base)};
+        auto status = cursor.prefix();
+
+        if (status != FORGE_RT_OK) {
+            return status;
+        }
+
+        const uint32_t limit = unsignedResult ? UINT32_MAX : uint32_t{INT32_MAX} + cursor.negative;
+        uint32_t magnitude = 0;
+
+        for (;;) {
+            const auto digit = integerDigit(cursor.byte);
+
+            if (digit >= cursor.radix) {
+                break;
             }
 
-            // Saturate in unsigned arithmetic but still require the first non-digit.
-            const uint32_t limit = uint32_t{INT32_MAX} + negative;
-            const auto next = uint64_t{magnitude} * 10 + (byte - '0');
+            // Widen before multiplying. After saturation, keep scanning through the suffix
+            // boundary so a required read can still fault and endptr stays exact.
+            const auto next = uint64_t{magnitude} * cursor.radix + digit;
 
             if (next > limit) {
-                overflow = true;
                 magnitude = limit;
+                conversion.error = windowsErange;
             } else {
                 magnitude = static_cast<uint32_t>(next);
             }
+
+            cursor.consumed = cursor.fetched;
+            status = cursor.next();
+
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
         }
 
-        return FORGE_RT_RESOURCE_EXHAUSTED;
+        // Negate representable unsigned magnitudes modulo 2^32. An unsigned
+        // overflow stays at ULONG_MAX even when the input had a minus sign.
+        const bool negate = cursor.negative && (!unsignedResult || !conversion.error);
+        conversion.bits = negate ? 0u - magnitude : magnitude;
+        conversion.consumed = cursor.consumed;
+        return FORGE_RT_OK;
+    }
+
+    struct IntegerArguments {
+        uint64_t string;
+        uint64_t endPtr = 0;
+        int32_t base = 10;
+    };
+
+    // The caller holds the instance lock. All reads precede a possibly overlapping
+    // output. Prepare the entire pointer before changing it or mapped errno.
+    forge_rt_status publishInteger(forge_rt_instance &owner, ServiceInvocation &call,
+                                   IntegerArguments args, const IntegerConversion &conversion) {
+        using namespace forge::runtime;
+
+        if (args.endPtr) {
+            // A converted input includes a checked stop byte at or beyond this
+            // offset. Otherwise the offset is zero. The sum cannot wrap.
+            const auto end = args.string + conversion.consumed;
+            static_assert(crtIntegerEnd.size == sizeof(end));
+            GuestWrite write{args.endPtr, sizeof(end), &end};
+            const auto status = prepareGuestWrites(owner, owner.threads.at(call.thread),
+                                                   std::span(&write, 1), call.fault);
+
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
+
+            publishGuestWrite(owner, write);
+        }
+
+        if (conversion.error) {
+            owner.windows->crtErrno = conversion.error;
+        }
+
+        return FORGE_RT_OK;
+    }
+
+    template <class Result>
+    forge_rt_status convertInteger(ServiceInvocation &call,
+                                   const GuestBuffer<crtIntegerString> &input,
+                                   IntegerArguments args, Result &result) {
+        const auto admitted = forge::runtime::withInstance(call.instance, [&](const auto &owner) {
+            return forge::runtime::checkPendingExecution(owner, call.thread);
+        });
+
+        if (admitted != FORGE_RT_OK) {
+            return admitted;
+        }
+
+        IntegerConversion conversion;
+        const auto status = scanInteger(input, args.base, std::is_unsigned_v<Result>, conversion);
+
+        if (status != FORGE_RT_OK) {
+            return status;
+        }
+
+        // checkedCall keeps this private until publication succeeds.
+        result = std::bit_cast<Result>(conversion.bits);
+
+        if (!args.endPtr && !conversion.error) {
+            return FORGE_RT_OK;
+        }
+
+        return forge::runtime::withInstance(call.instance, [&](auto &owner) {
+            return publishInteger(owner, call, args, conversion);
+        });
     }
 
     int32_t normalizedOrder(uint8_t left, uint8_t right) { return (left > right) - (left < right); }
@@ -186,28 +339,34 @@ extern "C" forge_rt_status forge_rt_msvcrt_atoi(forge_rt_instance *instance,
                                                 forge_rt_thread_token thread, uint64_t string,
                                                 int32_t *result,
                                                 forge_rt_memory_fault *fault) noexcept {
+    return checkedCall(instance, thread, result, fault,
+                       [&](ServiceInvocation &call, int32_t &value) {
+                           const auto input = guestBuffer<crtAtoi, 0>(call, std::tie(string));
+                           return convertInteger(call, input, {.string = string}, value);
+                       });
+}
+
+extern "C" forge_rt_status forge_rt_msvcrt_strtol(forge_rt_instance *instance,
+                                                  forge_rt_thread_token thread, uint64_t string,
+                                                  uint64_t endPtr, int32_t base, int32_t *result,
+                                                  forge_rt_memory_fault *fault) noexcept {
     return checkedCall(
         instance, thread, result, fault, [&](ServiceInvocation &call, int32_t &value) {
-            const auto admitted = forge::runtime::withInstance(instance, [&](const auto &owner) {
-                return forge::runtime::checkPendingExecution(owner, thread);
-            });
+            const auto input = guestBuffer<crtStrtol, 0>(call, std::tie(string, endPtr, base));
+            return convertInteger(call, input, {.string = string, .endPtr = endPtr, .base = base},
+                                  value);
+        });
+}
 
-            if (admitted != FORGE_RT_OK) {
-                return admitted;
-            }
-
-            const auto input = guestBuffer<crtAtoi, 0>(call, std::tie(string));
-            bool overflow = false;
-            const auto status = decimalInteger(input, value, overflow);
-
-            if (status != FORGE_RT_OK || !overflow) {
-                return status;
-            }
-
-            return forge::runtime::withInstance(instance, [](auto &owner) {
-                owner.windows->crtErrno = windowsErange;
-                return FORGE_RT_OK;
-            });
+extern "C" forge_rt_status forge_rt_msvcrt_strtoul(forge_rt_instance *instance,
+                                                   forge_rt_thread_token thread, uint64_t string,
+                                                   uint64_t endPtr, int32_t base, uint32_t *result,
+                                                   forge_rt_memory_fault *fault) noexcept {
+    return checkedCall(
+        instance, thread, result, fault, [&](ServiceInvocation &call, uint32_t &value) {
+            const auto input = guestBuffer<crtStrtoul, 0>(call, std::tie(string, endPtr, base));
+            return convertInteger(call, input, {.string = string, .endPtr = endPtr, .base = base},
+                                  value);
         });
 }
 
