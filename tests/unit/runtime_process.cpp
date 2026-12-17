@@ -1258,7 +1258,7 @@ namespace {
                     FORGE_RT_INVALID_ARGUMENT);
             expectState(first.get(), FORGE_RT_PROCESS_CREATED);
             slot.slotRva = 65544;
-            std::memcpy(text + 9, "A=B", 3);
+            std::memcpy(text + 9, "A=B", sizeof("A=B"));
             REQUIRE(forge_rt_process_register_with_startup(first.get(), &artifact, &startup) ==
                     FORGE_RT_OK);
             entries[0] = "forge_A2=OtHer";
@@ -1351,8 +1351,102 @@ namespace {
 
         constexpr auto name = argumentOutputs + 32, buffer = argumentOutputs + 48;
         probe.put(name, u"forge");
+        probe.put(buffer, u"#####");
         probe.query(name, buffer, 4, 3);
-        probe.expect(buffer, u"a b");
+        probe.expect(buffer, u"a b\0#");
+    }
+
+    // Match the qrencode S07 and S02 command lines, including the program identity.
+    constexpr char qrProgram[] = R"(Z:\input\qrencode.exe)";
+    constexpr const char *qrArguments[][5]{{"-t", "ASCII", "-m", "-1", "Forge"},
+                                           {"-t", "ASCII", "-m", "0", "1234567890"}};
+
+    void inspectMargin(forge_rt_execution *execution) {
+        const integers::Guest guest(*execution);
+        const auto pointer = [&](uint64_t address) { return guest.read<uint64_t>(address); };
+        const auto cell = pointer(argvSlot);
+        REQUIRE(cell && !pointer(cell));
+        forge_rt_memory_fault fault{};
+        REQUIRE(forge_rt_write_guest(guest.instance, guest.thread, guest.token, argvSlot, 8, &cell,
+                                     8, &fault) == FORGE_RT_GUEST_FAULT);
+        REQUIRE(fault.address == argvSlot && fault.reason == FORGE_RT_FAULT_PERMISSION);
+        REQUIRE(pointer(base) && pointer(base + 8) && pointer(base + 16));
+
+        constexpr auto out = argumentOutputs;
+        int32_t result = 17;
+        REQUIRE(forge_rt_msvcrt_getmainargs(guest.instance, guest.thread, out, out + 8, out + 16, 0,
+                                            0, &result, &fault) == FORGE_RT_OK);
+        REQUIRE(result == 0 && guest.read<int32_t>(out) == 6);
+        const auto argv = pointer(pointer(argvSlot));
+        REQUIRE(pointer(argvSlot) == cell && argv && argv == pointer(out + 8));
+        REQUIRE(!pointer(argv + 6 * sizeof(uint64_t)));
+
+        REQUIRE(execution->rcx < std::size(qrArguments));
+        const auto &args = qrArguments[execution->rcx];
+        const auto checkString = [&](uint64_t address, std::string_view text) {
+            for (char byte : text) {
+                REQUIRE(guest.read<char>(address) == byte);
+                ++address;
+            }
+
+            REQUIRE(guest.read<char>(address) == '\0');
+        };
+        checkString(pointer(argv), qrProgram);
+        for (size_t i = 0; i < std::size(args); ++i) {
+            checkString(pointer(argv + (i + 1) * sizeof(uint64_t)), args[i]);
+        }
+
+        // Pass optarg itself. The branch must use the signed Windows int result.
+        const auto optarg = pointer(argv + 4 * sizeof(uint64_t));
+        int32_t margin = 17;
+        REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, optarg, &margin, &fault) ==
+                FORGE_RT_OK);
+        REQUIRE(margin == (execution->rcx == 0 ? -1 : 0));
+        guest.errors(0);
+        const bool rejected = margin < 0;
+
+        const auto env = pointer(out + 16);
+        REQUIRE(env && !pointer(env + 8));
+        checkEnvironmentMutation(execution, pointer(env));
+        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, rejected, {}, 0};
+    }
+
+    void checkManagedMargins() {
+        constexpr forge_rt_import services[]{
+            {"msvcrt.dll", "__getmainargs"}, {"msvcrt.dll", "atoi"}, getEnvironment};
+        constexpr forge_rt_function_import functions[]{
+            {0, services[0]}, {8, services[1]}, {16, services[2]}};
+        constexpr forge_rt_data_import data{32, FORGE_RT_CRT_ARGV};
+        const forge_rt_backing storage{40, nullptr, nullptr, 0};
+        const forge_rt_region_template slots{base, 40, 0, 0, FORGE_RT_READ};
+        const forge_rt_function_import_artifact descriptor{
+            {{{FORGE_RT_FUNCTION_IMPORT_ARTIFACT_VERSION, base, 64, 48, 48, &storage, 1, &slots, 1,
+               services, std::size(services), inspectMargin},
+              "qrencode.exe"},
+             &data,
+             1},
+            functions,
+            std::size(functions)};
+        const auto &artifact = descriptor.crt.named.artifact;
+
+        for (size_t index = 0; index < std::size(qrArguments); ++index) {
+            const auto process = create();
+            const auto &args = qrArguments[index];
+            const char *env[]{"missing-separator"};
+            const forge_rt_process_startup startup{qrProgram, std::size(args), args, 1, env};
+            REQUIRE(forge_rt_process_register_with_startup(process.get(), &artifact, &startup) ==
+                    FORGE_RT_INVALID_ARGUMENT);
+            expectState(process.get(), FORGE_RT_PROCESS_CREATED);
+
+            env[0] = "FORGE=a b";
+            REQUIRE(forge_rt_process_register_with_startup(process.get(), &artifact, &startup) ==
+                    FORGE_RT_OK);
+            const forge_rt_entry_inputs inputs{index, 0};
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(process.get(), &inputs, &result) == FORGE_RT_OK);
+            REQUIRE(result.kind == FORGE_RT_RETURNED && result.status == FORGE_RT_OK);
+            REQUIRE(result.value == (index == 0));
+        }
     }
 
     void inspectCrtArguments(forge_rt_execution *execution) {
@@ -2048,6 +2142,7 @@ void testRuntimeProcess() {
     checkHeapBudgetRefund();
     checkEnvironment();
     checkCrtArguments();
+    checkManagedMargins();
     checkFunctionImports();
     checkCrtInputConsumers();
     checkIsolation();

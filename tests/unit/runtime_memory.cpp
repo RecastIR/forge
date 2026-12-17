@@ -152,6 +152,9 @@ namespace {
         static_assert(crtStrcmp.returningEffects == ReturningEffects::Unknown);
         static_assert(services[43].nativeSymbol == crtStricmp.nativeSymbol);
         static_assert(services[44].nativeSymbol == getEnvironmentVariableW.nativeSymbol);
+        static_assert(services[45].nativeSymbol == crtAtoi.nativeSymbol);
+        static_assert(services[46].nativeSymbol == crtStrtol.nativeSymbol);
+        static_assert(services[47].nativeSymbol == crtStrtoul.nativeSymbol);
         static_assert(getEnvironmentVariableW.requirement == Requirement::Process &&
                       getEnvironmentVariableW.lastError == LastError::OnFailure &&
                       getEnvironmentVariableW.result == Value::U32);
