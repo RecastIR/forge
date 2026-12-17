@@ -1,5 +1,6 @@
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
+#include <forge/service_signature.h>
 
 #include <array>
 #include <cstdio>
@@ -8,6 +9,7 @@
 #include <latch>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <thread>
 
 namespace {
@@ -568,6 +570,134 @@ namespace {
         REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
                 result.kind == FORGE_RT_RETURNED && result.value == 42);
     }
+
+    namespace integers {
+        constexpr uint64_t image = 0x140000000, input = image + 0x1000, guard = input + 4096;
+        constexpr uint32_t lastError = 0x87654321;
+        constexpr int32_t seed = 91;
+
+        struct Guest {
+            forge_rt_instance *instance;
+            forge_rt_thread_token thread;
+            forge_rt_invocation_token token = 0;
+            uint64_t cell = 0;
+
+            explicit Guest(const forge_rt_execution &execution)
+                : instance(execution.instance), thread(execution.thread) {
+                REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+                REQUIRE(forge_rt_msvcrt_errno(instance, thread, &cell) == FORGE_RT_OK);
+                REQUIRE(read<int32_t>(cell) == 0);
+                REQUIRE(forge_rt_set_last_error(instance, thread, lastError) == FORGE_RT_OK);
+            }
+
+            template <typename T> T read(uint64_t address) const {
+                T value{};
+                forge_rt_memory_fault fault{};
+                REQUIRE(forge_rt_read_guest(instance, thread, token, address, sizeof(value), &value,
+                                            sizeof(value), &fault) == FORGE_RT_OK);
+                return value;
+            }
+
+            void write(uint64_t address, const void *bytes, size_t size) const {
+                forge_rt_memory_fault fault{};
+                REQUIRE(forge_rt_write_guest(instance, thread, token, address, size, bytes, size,
+                                             &fault) == FORGE_RT_OK);
+            }
+
+            void prepare(uint64_t address, std::string_view bytes) const {
+                write(cell, &seed, sizeof(seed));
+                write(address, bytes.data(), bytes.size());
+            }
+
+            void errors(int32_t expected) const {
+                uint32_t last = 0;
+                REQUIRE(forge_rt_get_last_error(instance, thread, &last) == FORGE_RT_OK);
+                REQUIRE(last == lastError && read<int32_t>(cell) == expected);
+            }
+        };
+
+        void margins(const Guest &guest) {
+            struct Margin {
+                const char *text;
+                int32_t value;
+                bool rejected;
+            };
+
+            // qrenc.c checks margin < 0 after atoi(optarg) in S02, S03 and S07.
+            constexpr Margin cases[]{{"0", 0, false}, {"1", 1, false}, {"-1", -1, true}};
+
+            for (const auto &test : cases) {
+                guest.prepare(input, {test.text, std::strlen(test.text) + 1});
+                int32_t margin = 123;
+                forge_rt_memory_fault fault{31, 32, 33};
+                REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, input, &margin,
+                                             &fault) == FORGE_RT_OK);
+                REQUIRE(margin == test.value && (margin < 0) == test.rejected);
+                REQUIRE(fault.address == 31 && fault.access == 32 && fault.reason == 33);
+                guest.errors(seed);
+            }
+        }
+
+        void inspect(forge_rt_execution *execution) {
+            const Guest guest(*execution);
+            REQUIRE(guest.read<uint64_t>(image + 0x293c8) != 0);
+            margins(guest);
+
+            int32_t result = -987;
+            forge_rt_memory_fault fault{31, 32, 33};
+            guest.prepare(guard - 12, "-2147483649!");
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, guard - 12, &result,
+                                         &fault) == FORGE_RT_OK);
+            REQUIRE(result == INT32_MIN);
+            guest.errors(34);
+
+            guest.prepare(guard - 10, "2147483648");
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, guard - 10, &result,
+                                         &fault) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(result == INT32_MIN && fault.address == guard &&
+                    fault.access == FORGE_RT_READ && fault.reason == FORGE_RT_FAULT_UNMAPPED);
+            guest.errors(seed);
+            execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+        }
+
+        void checkImports() {
+            using namespace forge::win64;
+            static_assert(
+                crtAtoi.dll == "msvcrt.dll" && crtAtoi.name == "atoi" &&
+                crtAtoi.nativeSymbol == "forge_rt_msvcrt_atoi" && crtAtoi.result == Value::I32 &&
+                crtAtoi.requirement == Requirement::Process &&
+                crtAtoi.control == Control::Returns && crtAtoi.lastError == LastError::Preserve &&
+                crtAtoi.returningEffects == ReturningEffects::Unknown);
+
+            // Synthetic managed artifact using the retained Debug IAT RVA. Registration of
+            // an observed slot requires a catalogue match even without a generated entry.
+            constexpr forge_rt_import imports[]{{"msvcrt.dll", "atoi"}, {"msvcrt.dll", "_errno"}};
+            forge_rt_function_import functions[]{{0x293c8, imports[0]}};
+            const forge_rt_backing storage{4096 + 8, nullptr, nullptr, 0};
+            const forge_rt_region_template rows[]{
+                {input, 4096, 0, 0, FORGE_RT_READ | FORGE_RT_WRITE},
+                {image + 0x293c8, 8, 0, 4096, FORGE_RT_READ}};
+            const forge_rt_function_import_artifact descriptor{
+                {{{FORGE_RT_FUNCTION_IMPORT_ARTIFACT_VERSION, image, 0x30000, 0, 0, &storage, 1,
+                   rows, std::size(rows), imports, std::size(imports), inspect},
+                  "integers.exe"},
+                 nullptr,
+                 0},
+                functions,
+                std::size(functions)};
+            const auto &artifact = descriptor.crt.named.artifact;
+            const auto process = create();
+            functions[0].target.name = "atoI";
+            REQUIRE(forge_rt_process_register(process.get(), &artifact) ==
+                    FORGE_RT_INVALID_ARGUMENT);
+            expectState(process.get(), FORGE_RT_PROCESS_CREATED);
+            functions[0].target = imports[0];
+            REQUIRE(forge_rt_process_register(process.get(), &artifact) == FORGE_RT_OK);
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
+                    result.kind == FORGE_RT_RETURNED && result.value == 42);
+        }
+    } // namespace integers
 
     void inspectHeap(forge_rt_execution *execution) {
         auto *instance = execution->instance;
@@ -1268,6 +1398,7 @@ void testRuntimeProcess() {
     checkExecutableBackingVersions();
     checkParameters();
     checkComparison();
+    integers::checkImports();
     checkHeap();
     checkHeapBudgetRefund();
     checkCrtArguments();
