@@ -88,8 +88,13 @@ effects have separate owners.
 Certification requires individual review of the implementation and all
 reachable helpers. Argument direction alone supplies no guarantee.
 Faults, refused invocations, unresolved or unknown transfers and terminal
-outcomes supply no return proof. Only `_stricmp` opts in, pending independent
-review. Recovery does not consume the declaration.
+outcomes supply no return proof. Only `_stricmp` opts in. PE-entry recovery can use that exact binding to
+preserve an independently proved stack save across the call. The managed
+occurrence pins distinct stack and parameter mappings and backing objects.
+Its four-byte errno cell belongs to the latter, including on a successful
+null-error return. The caller must also prove disjointness from the return
+push, home area and declared stack arguments. Recovery refuses ambiguous
+bindings and unproved frames. [Saved imports](research/application-workloads/a2-rec2b1/README.md)
 [Implementation audit and alias boundary](research/application-workloads/a2-crt1/contract.md)
 
 ### Runtime source ownership

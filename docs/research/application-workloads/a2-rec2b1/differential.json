@@ -1,0 +1,52 @@
+{
+  "negative-tests": {
+    "run_id": "ccc8d5d5-58a7-4ce5-923f-d29de954b11d",
+    "fixture_artifact_id": "16685765070",
+    "native_tools": {
+      "forge": "46f62919d24ac5b00792e24c43b2b0a08a28a0ab87aabbb94904eb36e9d617e0",
+      "recovery_contract": "bb53b79db8ef8f61f48a15fa79748e97d44a05a5486dc83c158578fc54ad061e",
+      "lift_contract": "01a1013468113783d1f3874ad8a56857f838ad65e3bd641b21bbb6660affbb1d"
+    },
+    "status": "passed",
+    "suite_sha256": "d738bfeee1fff9f2968ce5456d9238f07176700c3cbf2a9e36d1bf056909a79c",
+    "passed": 26
+  },
+  "debug": {
+    "run_id": "7cfb58e2-eafb-4463-8766-0b17f01143a0",
+    "fixture_artifact_id": "16685765070",
+    "native_tools": {
+      "forge": "51d427a1ec942a28cdf8f812245ba03b511805162cace5060b2b0e7165623425",
+      "recovery_contract": "4e4c04c2cb6625d78a242fe13e61f24eb8dfb7eea02637916cd75ff6e6481b75",
+      "lift_contract": "8b5cc241aef76bd2ac1e8fabe30b62d1fac949512ba0e1ec735afdea0eb8c001"
+    },
+    "status": "passed",
+    "suite_sha256": "6200a211fc66db087685e4050d38c372761deb3fbb2e28b0eff36eba3b0040e6",
+    "executed": 82,
+    "passed": 82,
+    "blocked": 2,
+    "uncovered": 16,
+    "blockers": {
+      "runner/exit_and_stderr": "The function harness cannot return a full-width Windows termination status.",
+      "runner/exit_nonzero": "The function harness treats nonzero termination as a harness failure."
+    }
+  },
+  "release": {
+    "run_id": "38125f44-318c-4804-a85d-5c80366ac6ae",
+    "fixture_artifact_id": "16685765070",
+    "native_tools": {
+      "forge": "46f62919d24ac5b00792e24c43b2b0a08a28a0ab87aabbb94904eb36e9d617e0",
+      "recovery_contract": "bb53b79db8ef8f61f48a15fa79748e97d44a05a5486dc83c158578fc54ad061e",
+      "lift_contract": "01a1013468113783d1f3874ad8a56857f838ad65e3bd641b21bbb6660affbb1d"
+    },
+    "status": "passed",
+    "suite_sha256": "82896b748ed6524f22dce8ce997e5024d6e8e009f4225b6ff02b3a1ad83630dd",
+    "executed": 82,
+    "passed": 82,
+    "blocked": 2,
+    "uncovered": 16,
+    "blockers": {
+      "runner/exit_and_stderr": "The function harness cannot return a full-width Windows termination status.",
+      "runner/exit_nonzero": "The function harness treats nonzero termination as a harness failure."
+    }
+  }
+}

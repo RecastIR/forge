@@ -1,0 +1,451 @@
+Differential release: 95.14s wall, 4 worker(s), 3.45s Python CPU. analysis=6.26s, comparison=0.00s, configuration=8.15s, configuration invocations=4, lifting=2.29s, native build=82.73s, native build invocations=164, native_execution=227.36s, reference_validation=0.16s (summed across workers).
+PASSED arithmetic/add_i64 [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, add_i64 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED arithmetic/basic [release]
+  reference_validation=passed
+PASSED arithmetic/carry_chain [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, carry_chain 0x15cb i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/conditional_moves [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, conditional_moves 0x1789 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/extensions [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, extensions 0x15fc i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/flag_adc [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, flag_adc 0x1595 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/flag_add [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, flag_add 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/flag_sbb [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, flag_sbb 0x15a2 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/flag_sub [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, flag_sub 0x158a i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/imul_immediate [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, imul_immediate 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/integer_mix [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, integer_mix 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/joined_flags [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, joined_flags 0x1830 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/logic_flags [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, logic_flags 0x162e i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/memory_and32mi [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_and32mi 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/memory_cmp32mi [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_cmp32mi 0x44a4 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/memory_cmp32mr [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_cmp32mr 0x2788 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/memory_cmp64mi32 [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_cmp64mi32 0x6238 i64(i64,i64)
+  baseline: passed
+  o2: passed
+INFRASTRUCTURE_FAILURE arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=failed, comparison=not_run
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+baseline: native execution timeout
+  baseline: infrastructure_failure
+  o2: passed
+PASSED arithmetic/mixed_widths [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, mixed_widths 0x15f1 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/multiply_flags [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, multiply_flags 0x161a i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/neg_flags [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, neg_flags 0x15e2 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/observe_add_byte [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, observe_add_byte 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/observe_mov_ah [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, observe_mov_ah 0x17b3 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/observe_mov_ax [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, observe_mov_ax 0x19e3 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/observe_mov_eax [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, observe_mov_eax 0x1c14 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/observe_shr_dword [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, observe_shr_dword 0x1e44 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/predicates [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, predicates 0x165d i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/sequence_alias [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, sequence_alias 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/sequence_carry_borrow [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, sequence_carry_borrow 0x17bc i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/sequence_flag_preserve [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, sequence_flag_preserve 0x1999 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/sequence_join [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, sequence_join 0x1ea5 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/sequence_shift [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, sequence_shift 0x1be6 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/sequence_stack [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, sequence_stack 0x20f2 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/shift_dword [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, shift_dword 0x17df i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/shift_flags [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, shift_flags 0x179b i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/shift_one [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, shift_one 0x1813 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/shift_widths [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, shift_widths 0x17d0 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED arithmetic/weighted_pair_i64 [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, weighted_pair_i64 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED control_flow/branches [release]
+  reference_validation=passed
+PASSED control_flow/carry_loop [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_carry_loop 0x15ac i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/counted_sum [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_counted_sum 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/diamond [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_diamond 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/entry_backedge [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_entry_backedge 0x1653 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/flag_join [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_flag_join 0x1592 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/identical_successors [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_identical_successors 0x1665 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/jcc [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_jcc 0x15c0 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/jump_table [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_jump_table 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/multibyte_nop [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_multibyte_nop 0x16d0 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/nested_exits [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_nested_exits 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/partial_join [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_partial_join 0x1677 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/prefixed_nop [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_prefixed_nop 0x168c i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/shift_loop [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_shift_loop 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED control_flow/switch [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, cfg_switch 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED cpp/lifetime [release]
+  reference_validation=passed
+PASSED frames/branch_locals [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, branch_locals 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED frames/calculate [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, calculate 0x1530 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED frames/count_locals [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, count_locals 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED functions/calls [release]
+  reference_validation=passed
+PASSED functions/continuations [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_continuations 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED functions/flags [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_flags 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED functions/indirect_calls [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_indirect 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED functions/leaves [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_leaves 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED functions/mutual [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_mutual 0x15c0 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED functions/recursive [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_recursive 0x1600 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED functions/sequence [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, call_sequence 0x1590 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED globals/array [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, global_array 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED globals/counters [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, global_counters 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED globals/pointer [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, global_pointer 0x1530 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED globals/retarget [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, global_retarget 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED globals/rmw [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, global_rmw 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED globals/state [release]
+  reference_validation=passed
+PASSED globals/static_lookup [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, global_static 0x1530 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED image/direct [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, image_direct 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED image/lookup [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, lookup 0x1530 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED image/loop [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, image_loop 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED image/spill [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, image_spill 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED image/target_join [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, image_target_join 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED image/widths [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, image_widths 0x1590 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED imports/kernel32 [release]
+  reference_validation=passed
+PASSED imports/last_error [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, last_error 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED imports/lstrlen [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, string_length 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+UNCOVERED memory/arrays [release]
+  reference_validation=passed
+PASSED memory/branch [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, stack_branch 0x1628 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED memory/indexed [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, stack_indexed 0x15f6 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED memory/loop [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, stack_loop 0x164c i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED memory/overlap [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, stack_overlap 0x15d9 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED memory/roundtrip [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, stack_roundtrip 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+PASSED memory/widths [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, stack_widths 0x1598 i64(i64,i64)
+  baseline: passed
+  o2: passed
+BLOCKED runner/exit_and_stderr [release]
+  reference_validation=passed
+The function harness cannot return a full-width Windows termination status.
+BLOCKED runner/exit_nonzero [release]
+  reference_validation=passed
+The function harness treats nonzero termination as a harness failure.
+UNCOVERED runner/stderr_only [release]
+  reference_validation=passed
+UNCOVERED startup/argc [release]
+  reference_validation=passed
+UNCOVERED startup/argc_none [release]
+  reference_validation=passed
+UNCOVERED startup/argv [release]
+  reference_validation=passed
+UNCOVERED startup/argv_edges [release]
+  reference_validation=passed
+UNCOVERED startup/cleanup [release]
+  reference_validation=passed
+UNCOVERED startup/globals [release]
+  reference_validation=passed
+UNCOVERED startup/puts [release]
+  reference_validation=passed
+UNCOVERED startup/return [release]
+  reference_validation=passed
+PASSED workspace/checked [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, workspace_case 0x1580 i64(i64,i64)
+  baseline: passed
+  o2: passed
+81 passed, 82 executed, 16 reference only, 2 blocked. Report: $BUILD_ROOT/differential/windows-x64/release/suite.json

@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "compiler/src/lift/guarded_call.cpp": "960780addffd42f951a4e7a0889a3a122b6cff82bbdf9cb32b780b02dd59c1d0",
+    "compiler/src/lift/cfg.cpp": "37152db9d440e38bbc7062992300ab0f502e2376a2c2656e147f61887088ab64",
+    "compiler/src/lift/import_preservation.h": "4c7e276b0fd68d9fd6d9b87102f3855a1f8a7123469be8eeb018e9bbb651a792",
+    "tests/unit/recovery.cpp": "5022665bfede59c440309948918e69505b90fe0c2d95ed0a089ae9dd280a945a",
+    "tests/fixtures/executable-saved-import.s": "7ba39d70f8ca3cf88debe0c89721e9b3c06843ab772644de153e7f0601d359a6",
+    "tests/integration/saved_import.py": "381dadb33331c968b75a15bd946ab5f454c9c1908229701ad0493e65837e89e5"
+  },
+  "results": {
+    "initialization": {
+      "modified_sha256": "247bcad5feec14bc1dcf5d9a3b99ec5ca9a4dbcae4e4418b65b115c4b0e54092",
+      "cases": [
+        {
+          "fixture": "missing_init",
+          "sha256": "74543c21f6113a073cee0b24fec9594812c7c1b7735055a26b8202789dd4cd1b",
+          "call": "0x1031",
+          "slot": "0x2090",
+          "ordinary": "saved import: missing initialization",
+          "mutant": "published"
+        }
+      ]
+    },
+    "overlap": {
+      "modified_sha256": "ed9f79afaa73020656980182d2d1a90f44c5c4f2b44f34e529b791de8216e178",
+      "cases": [
+        {
+          "fixture": "partial",
+          "sha256": "b69029643d7aa7f0d6da80184b25c803ce0c36027eb32ed2177bc2ac7d59da0f",
+          "call": "0x102c",
+          "slot": "0x2090",
+          "ordinary": "saved import: partial or overlapping write",
+          "mutant": "published"
+        },
+        {
+          "fixture": "overlap",
+          "sha256": "c22edbf295e03c463547f207a2474dd723c968dd92179f8bd4b319b5062996ba",
+          "call": "0x102f",
+          "slot": "0x2090",
+          "ordinary": "saved import: partial or overlapping write",
+          "mutant": "published"
+        }
+      ]
+    },
+    "effects": {
+      "modified_sha256": "71d74278ef7640d973f3a14661141bcaf552e3d0538b0f27b99544e9f39d00ca",
+      "cases": [
+        {
+          "fixture": "across",
+          "sha256": "ad9271e63c4d7391f69a43a4e4752a32dd3f3ffe07f7ee2a7f9f7b51a4679def",
+          "call": "0x102f",
+          "slot": "0x2090",
+          "ordinary": "saved import: unknown returning service effects",
+          "mutant": "published"
+        }
+      ]
+    },
+    "errno": {
+      "modified_sha256": "fa5c7f1a0bb7e7776b5551917a4d3dff78f8be42da636d236b5844668ea4c1e1",
+      "contract_failure": "expected refusal 'unproved managed errno disjointness', got preservation"
+    },
+    "revalidation": {
+      "modified_sha256": "0f6dc8427989f5802ce5655b59ebb208c9a66cd7c473fb021337bca32dd4dbbb",
+      "cases": [
+        {
+          "fixture": "split different",
+          "sha256": "f7a63cac47cf1396c5ec55446457331a3d8f8749eb26b12746f99bb8deba5eb2",
+          "call": "0x1041",
+          "slot": "0x2090",
+          "ordinary": "saved import lost on an incoming path: conflicting IAT slots",
+          "mutant": "published"
+        },
+        {
+          "fixture": "split resumed different",
+          "sha256": "38e351d10f8b8874b038df965346e327d3c809deb24efa2e0d5c24ece2149153",
+          "call": "0x1046",
+          "slot": "0x2090",
+          "ordinary": "saved import lost on an incoming path: conflicting IAT slots",
+          "mutant": "published"
+        }
+      ]
+    },
+    "states": {
+      "modified_sha256": "221512c45136c1bb20c4e1522a8f045ddf4a67f496fbd37788b72d85e4faa79b",
+      "contract_failure": "expected saved-import refusal 'state budget exhausted', got edge budget exhausted"
+    },
+    "edges": {
+      "modified_sha256": "f0572687609e51cfdc130c4f46f30214cf4a0b379ebdd2552125cf41b5948325",
+      "contract_failure": "expected saved-import refusal 'edge budget exhausted', got success"
+    },
+    "grounding": {
+      "modified_sha256": "1335f61bedb039fc1aa47f6979d8dc30a247324adc57a331d05c3d4533f605b6",
+      "contract_failure": "expected saved-import refusal 'cyclic definition', got success"
+    },
+    "activation": {
+      "modified_sha256": "10f26df56c6459afa238d613c47e66b45efb6f0c5e2de2e01afcdac37ed7efde",
+      "contract_failure": "activation failed to recover a compatible prefix"
+    },
+    "join": {
+      "modified_sha256": "d6edc183a14bbdc7f93e21f7fd96d63543cb2dcae23993c3556473cd3f116a7c",
+      "contract_failure": "activation ignored a conflicting earlier predecessor"
+    },
+    "resume": {
+      "modified_sha256": "b2dea3fb8f197b8fb6a60ee1d99cefd894a42cd28ad28320423404410ddcf769",
+      "contract_failure": "late frame evidence did not revoke saved proof"
+    },
+    "restore": {
+      "modified_sha256": "47e4f7071d5f4f5e819b174325cb6a9f34b6e8a9c73fb717eb7f0e4923384658",
+      "contract_failure": "late frame evidence did not revoke saved proof"
+    },
+    "loss": {
+      "modified_sha256": "0df132ac619c300ea5b35c83e44ab955b6be5745158f4581b2da5233fcfab005",
+      "contract_failure": "late frame evidence did not revoke saved proof"
+    }
+  }
+}

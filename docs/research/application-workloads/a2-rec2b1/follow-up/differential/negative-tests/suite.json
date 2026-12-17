@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "stage": "negative_tests",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "test_both_conventional_initializer_tables",
+      "status": "passed"
+    },
+    {
+      "name": "test_bound_iat_and_external_call_frames",
+      "status": "passed"
+    },
+    {
+      "name": "test_calculate_driver",
+      "status": "passed"
+    },
+    {
+      "name": "test_changed_return",
+      "status": "passed"
+    },
+    {
+      "name": "test_continuation_faults",
+      "status": "passed"
+    },
+    {
+      "name": "test_conventional_startup_readiness",
+      "status": "passed"
+    },
+    {
+      "name": "test_harness_failure",
+      "status": "passed"
+    },
+    {
+      "name": "test_image_spill_selects_only_the_table",
+      "status": "passed"
+    },
+    {
+      "name": "test_inferred_diagnostic_call_sites",
+      "status": "passed"
+    },
+    {
+      "name": "test_instrumented_harness_link",
+      "status": "passed"
+    },
+    {
+      "name": "test_lstrlen_rebased_reference",
+      "status": "passed"
+    },
+    {
+      "name": "test_mixed_import_and_guest_call_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "test_mutable_state_in_a_fresh_process",
+      "status": "passed"
+    },
+    {
+      "name": "test_native_build_failures",
+      "status": "passed"
+    },
+    {
+      "name": "test_nonterminating_lifted_loop",
+      "status": "passed"
+    },
+    {
+      "name": "test_original_image_table",
+      "status": "passed"
+    },
+    {
+      "name": "test_other_conventional_startup_blockers",
+      "status": "passed"
+    },
+    {
+      "name": "test_real_unsupported_instruction_diagnostic",
+      "status": "passed"
+    },
+    {
+      "name": "test_runtime_entry",
+      "status": "passed"
+    },
+    {
+      "name": "test_signed_comparison_with_truncated_right_operand",
+      "status": "passed"
+    },
+    {
+      "name": "test_stack_index_scale",
+      "status": "passed"
+    },
+    {
+      "name": "test_stale_reference",
+      "status": "passed"
+    },
+    {
+      "name": "test_suite_build_isolates_native_link_failures",
+      "status": "passed"
+    },
+    {
+      "name": "test_undefined_af_at_shared_entry_and_return",
+      "status": "passed"
+    },
+    {
+      "name": "test_weighted_repeatability",
+      "status": "passed"
+    },
+    {
+      "name": "test_word_sign_extension",
+      "status": "passed"
+    }
+  ],
+  "run_id": "8D5DB8EA-D402-4EE1-8E79-B6030470F8DC",
+  "native_tools": {
+    "forge": "8ae94fd6c907b8bee673b8592fe68256354f3f895cca83b9b81cf76d349d125b",
+    "recovery_contract": "d11e98c6caa5a45c5de653dca61c5609d4d40afa89e99643c463f9d07ad8ba48",
+    "lift_contract": "d9dd4feb7c63b1f175e6faae72c96bce218c5b99a739e19b9fb329646f63382c"
+  },
+  "fixture_artifact_id": "16685765070"
+}

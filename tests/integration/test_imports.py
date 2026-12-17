@@ -5,7 +5,7 @@ import struct
 import sys
 import unittest
 
-from cli_case import Case, FIXTURES, FORGE
+from cli_case import Case, FIXTURES, FORGE, READOBJ
 from pe_layout import Layout
 
 
@@ -569,6 +569,90 @@ class Imports(Case):
         self.invoke_lift(self.patch("b805000000 39d1 7406", get, "c3"))
         # Save an opaque incoming RBX, retain a guest input in it across the service, then restore it.
         self.invoke_lift(self.patch("53 4889cb 4883ec20", get, "4889d8 4883c420 5b c3"))
+
+
+class SavedImports(Case):
+    def test_saved_import_refusals(self):
+        import saved_import
+
+        self.output = self.dir / "program"
+
+        # The saved import and its direct-register controls must reach the
+        # indicated stage at the exported CALL. An earlier refusal gives no credit.
+        proof = "saved import: "
+        late = "saved import lost on an incoming path: "
+        rejected = {
+            "direct exhausted": "unsupported register call",
+            "direct split different": "every incoming path",
+            "direct split resumed different": "every incoming path",
+            "direct bad_slot": "no complete validated IAT slot",
+            "saved bad_slot": "no complete validated IAT slot",
+            "direct missing_binding": "unsupported import msvcrt.dll!_stricmX",
+            "saved missing_binding": "unsupported import msvcrt.dll!_stricmX",
+            "missing_binding unresolved": proof + "unresolved or guest call",
+            "missing_init": proof + "missing initialization",
+            "split bypass": late + "unknown returning service effects",
+            "split different": late + "conflicting IAT slots",
+            "split resumed different": late + "conflicting IAT slots",
+            "split resumed frame_mismatch": late + "unproved stack coordinate",
+            "table different": proof + "conflicting IAT slots",
+            "producer_alias": proof + "source register clobbered",
+            "narrow": proof + "partial or overlapping write",
+            "narrow_reload": proof + "partial reload",
+            "partial": proof + "partial or overlapping write",
+            "overlap": proof + "partial or overlapping write",
+            "implicit_store": proof + "unknown memory write",
+            "locked_store": proof + "unknown memory write",
+            "shifted": proof + "unproved stack coordinate",
+            "pivot": proof + "unproved stack coordinate",
+            "inherited": proof + "unproved stack coordinate",
+            "alias": proof + "unknown write alias",
+            "guest": proof + "unresolved or guest call",
+            "across": proof + "unknown returning service effects",
+            "output": proof + "service may write through an output argument",
+            "outgoing": proof + "saved import overlaps outgoing stack arguments",
+            "across shadow": proof + "saved import overlaps home area",
+            "across return_slot": proof + "saved import overlaps return-address push",
+            "qualified shadow": proof + "saved import overlaps home area",
+            "qualified return_slot": proof + "saved import overlaps return-address push",
+            "exhausted": proof + "state budget exhausted",
+        }
+        for mode, reason in rejected.items():
+            with self.subTest(mode=mode):
+                pe = saved_import.assemble(self.dir, READOBJ, mode)
+                if "missing_binding" in mode:
+                    saved_import.missing(pe)
+                module = self.report(pe)["modules"][0]
+                site, = [int(e["rva"], 16) for e in module["exports"] if "site" in e["names"]]
+                layout = Layout(pe.read_bytes())
+                self.assertTrue(layout.data.startswith(bytes.fromhex("ff d0"), layout.file_offset(site)))
+
+                self.output.write_bytes(b"previous output")
+                result = self.invoke("lift", pe, "--executable", "--output", self.output,
+                                     "--diagnostics-format", "json", code=1)
+                self.assertEqual(self.output.read_bytes(), b"previous output")
+                self.assertEqual(result.stdout, b"")
+                diagnostic = json.loads(result.stderr)
+                self.assertEqual(diagnostic["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW", diagnostic)
+                ctx = diagnostic["context"]
+                self.assertTrue(ctx["entry_recovered"])
+                self.assertFalse(ctx["recovery_complete"])
+                self.assertEqual((ctx["instruction_rva"], ctx["opcode"], ctx["bytes"]),
+                                 (hex(site), "CALL64r", "ffd0"))
+                self.assertIn(reason, diagnostic["message"])
+                if "bad_slot" in mode:
+                    slot = layout.imported_slots()["kernel32.dll", "GetLastError"]
+                    self.assertEqual(ctx["iat_slot_rva"], hex(slot + 1))
+                elif mode.endswith("missing_binding"):
+                    slot = layout.imported_slots()["msvcrt.dll", "_stricmX"]
+                    self.assertEqual((ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                                     (hex(slot), "msvcrt.dll", "_stricmX"))
+                elif reason.startswith(late) or "every incoming path" in reason:
+                    # The diagnostic names the provisional slot that lost its proof.
+                    slot = layout.imported_slots()["kernel32.dll", "GetLastError"]
+                    self.assertEqual(ctx["iat_slot_rva"], hex(slot))
+                else:
+                    self.assertNotIn("iat_slot_rva", ctx)
 
 
 if __name__ == "__main__":

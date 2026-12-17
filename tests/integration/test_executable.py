@@ -4550,6 +4550,60 @@ class Native(Workspace):
         self.assertEqual((result.returncode, result.stdout, result.stderr),
                          (125, "", "forge: guest memory fault address=0x1 access=1 reason=2\n"))
 
+    def link_import_ir(self, source):
+        obj = source.with_suffix(".o")
+        run(LLC, "-filetype=obj", source, "-o", obj, check=True)
+        startup, runtime, sdk, *flags = LINK
+        run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
+            obj, startup, runtime, "-o", self.output, check=True)
+
+    def test_saved_import_dispatch(self):
+        import saved_import
+        from native_inputs import verified_variants
+
+        def execute(mode, base, name, text, expected):
+            path = self.dir / name
+            path.write_text(text)
+            for variant in verified_variants(OPT, path):
+                with self.subTest(base=hex(base), variant=variant.name):
+                    self.link_import_ir(variant)
+                    child = self.program()
+                    self.assertEqual((child.returncode, child.stdout, child.stderr), expected)
+                    print(f"saved-import {mode} {base:#x} {variant.name} exit {child.returncode}")
+
+        for mode in saved_import.POSITIVE:
+            with self.subTest(mode=mode):
+                pe = saved_import.assemble(self.dir, READOBJ, mode)
+                data, symbols = bounded_fixture(pe)
+                layout = Layout(data)
+                site = layout.file_offset(symbols["site"])
+                self.assertEqual(data[site:site+2], bytes.fromhex("ff d0"))
+                if not mode.startswith(("direct", "observe")):
+                    self.assertEqual(data[site-5:site], bytes.fromhex("48 8b 44 24 38"))
+                dll, name = (("msvcrt.dll", "_stricmp") if mode.startswith("qualified")
+                             else ("kernel32.dll", "GetLastError"))
+                slot = layout.imported_slots()[dll, name]
+                diagnostic = self.compile(pe)
+                self.assertEqual(diagnostic["code"], "EXECUTABLE_READY")
+                ctx = diagnostic["context"]
+                self.assertTrue(ctx["recovery_complete"])
+                self.assertFalse(ctx["unresolved_calls"])
+                self.assertIn({"dll": dll, "name": name}, ctx["execution_imports"])
+
+                for base in saved_import.BASES:
+                    ir = run(CONTRACT, "--guest-base", hex(base), pe, check=True).stdout
+                    # The source and each guard must read exactly this rebased qword.
+                    access = f"@forge_image_address(i64 {base + slot}, i64 8, i1 false,"
+                    self.assertGreaterEqual(ir.count(access), 2)
+                    if mode.startswith("qualified"):
+                        calls = 3 if mode == "qualified repeated" else 2
+                        self.assertEqual(ir.count(access), 1 + calls)
+                        self.assertEqual(ir.count("call i32 @forge_rt_msvcrt_stricmp("), calls)
+                    execute(mode, base, "baseline.ll", ir, (42, b"", b""))
+                    if mode == "saved":
+                        changed = saved_import.corrupt_reload(ir, access)
+                        execute(mode, base, "mismatch.ll", changed, (125, b"", b"forge: guest control fault\n"))
+
     def test_import_register_loop_and_identity(self):
         pe = image("import-register")
         diagnostic = self.compile(pe)
@@ -4570,11 +4624,7 @@ class Native(Workspace):
         self.assertIn(sleep, ir)
         mutated = self.dir / "mismatch.ll"
         mutated.write_text(ir.replace(sleep, setter, 1))
-        obj = self.dir / "mismatch.o"
-        run(LLC, "-filetype=obj", mutated, "-o", obj, check=True)
-        startup, runtime, sdk, *flags = LINK
-        run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
-            obj, startup, runtime, "-o", self.output, check=True)
+        self.link_import_ir(mutated)
         fault = run(self.output)
         self.assertEqual((fault.returncode, fault.stdout, fault.stderr),
                          (125, "", "forge: guest control fault\n"))

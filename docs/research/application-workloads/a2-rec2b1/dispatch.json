@@ -1,0 +1,36 @@
+[
+  {
+    "junit_sha256": "bf9332ab9610ecbf2ec9e7ba9b4996e8082bbdb3045c4e43cc5bf351ff040d73",
+    "tests": 89,
+    "incomplete": [
+      "build_config",
+      "native_console",
+      "guest_process",
+      "guest_process_managed"
+    ],
+    "native_executable_seconds": 92.9527,
+    "normal": 60,
+    "guard_faults": 4,
+    "rows_sha256": "71c8efae94128101041f47c8cc3fd714275246ccc0efb89b8d6c60b89437048c"
+  },
+  {
+    "junit_sha256": "d2df7bead70a845d0b42466aa50f1f1f31d98f27478f0c511513831dfe1805a6",
+    "tests": 89,
+    "incomplete": [
+      "build_config"
+    ],
+    "native_executable_seconds": 173.33,
+    "normal": 60,
+    "guard_faults": 4,
+    "rows_sha256": "71c8efae94128101041f47c8cc3fd714275246ccc0efb89b8d6c60b89437048c"
+  },
+  {
+    "junit_sha256": "6ebc034411873d6a81dcb418edc5e13686cc85a4f7f58a44467b22631d14440b",
+    "tests": 7,
+    "incomplete": [],
+    "native_executable_seconds": 62.0831,
+    "normal": 60,
+    "guard_faults": 4,
+    "rows_sha256": "71c8efae94128101041f47c8cc3fd714275246ccc0efb89b8d6c60b89437048c"
+  }
+]

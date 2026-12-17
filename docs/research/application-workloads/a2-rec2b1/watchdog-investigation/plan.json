@@ -1,0 +1,25 @@
+{
+  "campaign": "441c3337-03e2-4ebd-a388-9eb5d36ce126",
+  "pairs": [
+    "base",
+    "reviewed",
+    "corrected",
+    "reviewed",
+    "corrected",
+    "base",
+    "corrected",
+    "base",
+    "reviewed"
+  ],
+  "variants": [
+    "baseline",
+    "o2"
+  ],
+  "sources": {
+    "host.py": "93bccedc79002e9360f966234dcae06ca987bcc25a7d0abaea10d1d8d23e9909",
+    "original.py": "9c65c5b0f2da63d208ce74996a3e48d36a2cbf9f8ee6d5809c09f1ed6379788f",
+    "prepare.py": "bee44e6056d8ca7cb5e07882b931247c8f29cdd2e521e13f8b13efcc0bad1512",
+    "test_probe.py": "355d0286923a0d6dcc6f110764f4baf69e934911a880ce1277eb890dd91cf3df",
+    "trials.py": "435b48d3f0895b80a76bb8200d447526a480fdf6b01e5de2f5309d7a8df3191a"
+  }
+}

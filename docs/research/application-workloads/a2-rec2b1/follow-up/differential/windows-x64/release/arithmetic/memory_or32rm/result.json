@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "fixture_id": "arithmetic/memory_or32rm",
+  "build_config": "release",
+  "status": "infrastructure_failure",
+  "scope": "function",
+  "run_id": "D3F98532-DC8B-4814-B6F0-B36143ADD245",
+  "stages": {
+    "reference_validation": "passed",
+    "analysis": "passed",
+    "lifting": "passed",
+    "native_compilation": "passed",
+    "native_execution": "failed",
+    "comparison": "not_run"
+  },
+  "function": "memory_or32rm",
+  "signature": "i64(i64,i64)",
+  "native_target": "Darwin/arm64",
+  "binary_sha256": "19a98acf2c5568b143c8d87284528707ce853368258237033f12fcff3dde671b",
+  "reference": {
+    "execution_backend": "wine",
+    "wine_version": "wine-8.0 (Debian 8.0~repack-4)",
+    "container_image_id": "sha256:0fd312fc53b122694ede7d80f1afedd68ef5ccb4949f9ebc3e786a8df3588b09",
+    "container_platform": "linux/amd64",
+    "docker_host_arch": "x86_64",
+    "runner_version": "1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c",
+    "manifest_file": "manifests/arithmetic_memory_or32rm.json",
+    "manifest_sha256": "81a4527794dbc001039c54057e235a9bcedb27c05e471017a8aee34a191ac893",
+    "path": "release/arithmetic/memory_or32rm",
+    "result_sha256": "3decb2553f23f0ddfe774c56a12fa6644b1e54aae5cacd0a8380dafb6fa786f1"
+  },
+  "forge_sha256": "8ae94fd6c907b8bee673b8592fe68256354f3f895cca83b9b81cf76d349d125b",
+  "function_rva": "0x7fea",
+  "variants": {
+    "baseline": {
+      "fixture_id": "arithmetic/memory_or32rm",
+      "build_config": "release",
+      "binary_sha256": "19a98acf2c5568b143c8d87284528707ce853368258237033f12fcff3dde671b",
+      "run_id": "D3F98532-DC8B-4814-B6F0-B36143ADD245",
+      "canonical_ir_sha256": "9eca1f5b19913ec72987bc3a9b48088f9d63b89ab579071d62cc155fa62cd246",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "9eca1f5b19913ec72987bc3a9b48088f9d63b89ab579071d62cc155fa62cd246",
+      "execution_outcome": "timeout",
+      "native_process_status": null,
+      "cleanup": {
+        "status": "confirmed",
+        "group": 56152,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": -9,
+        "exit_observed": false,
+        "errors": []
+      },
+      "original_diagnostic": "native execution timeout",
+      "error_type": "ExecutionFailure",
+      "status": "infrastructure_failure",
+      "diagnostic": "native execution timeout",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    },
+    "o2": {
+      "fixture_id": "arithmetic/memory_or32rm",
+      "build_config": "release",
+      "binary_sha256": "19a98acf2c5568b143c8d87284528707ce853368258237033f12fcff3dde671b",
+      "run_id": "D3F98532-DC8B-4814-B6F0-B36143ADD245",
+      "canonical_ir_sha256": "9eca1f5b19913ec72987bc3a9b48088f9d63b89ab579071d62cc155fa62cd246",
+      "variant": "o2",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "passed",
+        "comparison": "passed"
+      },
+      "compiler_ir_sha256": "6b3196e9c46535715cbef87373a51dd1b39a780b14950c2ff1d06fd459045443",
+      "native_exit_code": 0,
+      "execution_outcome": "completed",
+      "cleanup": {
+        "status": "confirmed",
+        "group": 56466,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "status": "passed"
+    }
+  },
+  "failure_categories": [
+    "native_execution_failure"
+  ],
+  "diagnostic": "baseline: native execution timeout"
+}

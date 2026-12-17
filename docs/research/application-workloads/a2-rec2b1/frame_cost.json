@@ -1,0 +1,203 @@
+{
+  "input": {
+    "sha256": "5fba75f735ad237dea9bfe3f68b1fb71a32420fc852203d53d65e6bf8b77a4d5",
+    "bytes": 578027
+  },
+  "base": "0x140000000",
+  "load_note": "Concurrent native-dev CTest activity. Contention possible.",
+  "columns": [
+    "wall_us",
+    "parent_cpu_us",
+    "lifetime_peak_rss_bytes"
+  ],
+  "warmups_per_side": 1,
+  "pairs": 10,
+  "first_pair": [
+    "baseline",
+    "candidate"
+  ],
+  "alternating": true,
+  "observer_source": "950b247a0235a4bb5345f596f388f557965f4d4a17a74203b8d9cf3fa15ffe81",
+  "runner": "2190cd6e76fd81a9cd4bdfb24975445e5d7ebb43d898178d54e4af6b569c79ed",
+  "revisions": {
+    "baseline": {
+      "frame_tracking": false,
+      "cfg_sha256": "6863090c03537262d61a7cd7f82e5496cdf8905c45b4eb763bad3efb54d3c9a6",
+      "observer_sha256": "d3041ce392e1e4cf4291db851e057914d4ecf5b564c541b5f5c4676bc77edcd6"
+    },
+    "candidate": {
+      "frame_tracking": true,
+      "cfg_sha256": "a903355fb523db33a1f8ac11e2c7ee51d8a0b0b26d5ea69eb07427295297d548",
+      "observer_sha256": "d599d0bd622a81de4da935f27420da6662b7a464ec4b1413cbd0ad27d9b03713"
+    }
+  },
+  "configured": {
+    "archive_sha256": "08535ff2ee99e574a5837a5c6efce7e4b8be769c777f8fc5b036d80f7a04d8cf",
+    "compiler_sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+    "recipe_sha256": "f072b980c89660e1e228865ded376dba7e8719b108930721ba3861b6d978feb8",
+    "observer_sha256": "efce891976e3850396e2c6c8bb0af75afd9b979564d98061fd08d426cb6ba57e"
+  },
+  "recovery": {
+    "baseline": {
+      "samples": [
+        [
+          49248.791,
+          48775.0,
+          11812864
+        ],
+        [
+          47733.042,
+          47737.0,
+          11698176
+        ],
+        [
+          47549.291,
+          47555.0,
+          11763712
+        ],
+        [
+          47821.375,
+          47807.0,
+          11763712
+        ],
+        [
+          47545.792,
+          47552.0,
+          11730944
+        ],
+        [
+          69231.417,
+          66632.0,
+          11845632
+        ],
+        [
+          47734.125,
+          47738.0,
+          11747328
+        ],
+        [
+          47596.292,
+          47600.0,
+          11747328
+        ],
+        [
+          47708.958,
+          47714.0,
+          11747328
+        ],
+        [
+          47542.208,
+          47546.0,
+          11681792
+        ]
+      ],
+      "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x3c5d: CALL64pcrel32 [e896730100]: unsupported import msvcrt.dll!atoi at IAT slot 0x293c8",
+      "min_median_max": {
+        "wall_us": [
+          47542.208,
+          47721.0,
+          69231.417
+        ],
+        "parent_cpu_us": [
+          47546.0,
+          47725.5,
+          66632.0
+        ],
+        "lifetime_peak_rss_bytes": [
+          11681792,
+          11747328.0,
+          11845632
+        ]
+      }
+    },
+    "candidate": {
+      "samples": [
+        [
+          56809.875,
+          56687.0,
+          11878400
+        ],
+        [
+          56187.667,
+          56193.0,
+          11796480
+        ],
+        [
+          56252.833,
+          56256.0,
+          11845632
+        ],
+        [
+          56337.833,
+          56325.0,
+          11763712
+        ],
+        [
+          63553.167,
+          63109.0,
+          11878400
+        ],
+        [
+          56479.833,
+          56455.0,
+          11894784
+        ],
+        [
+          56342.333,
+          56336.0,
+          11845632
+        ],
+        [
+          63369.75,
+          62331.0,
+          11911168
+        ],
+        [
+          56099.166,
+          56102.0,
+          11927552
+        ],
+        [
+          76427.625,
+          72198.0,
+          11894784
+        ]
+      ],
+      "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x3c5d: CALL64pcrel32 [e896730100]: unsupported import msvcrt.dll!atoi at IAT slot 0x293c8",
+      "min_median_max": {
+        "wall_us": [
+          56099.166,
+          56411.083,
+          76427.625
+        ],
+        "parent_cpu_us": [
+          56102.0,
+          56395.5,
+          72198.0
+        ],
+        "lifetime_peak_rss_bytes": [
+          11763712,
+          11878400.0,
+          11927552
+        ]
+      }
+    },
+    "paired_candidate_minus_baseline_min_median_max": {
+      "wall_us": [
+        -12751.584,
+        8562.333,
+        28885.417
+      ],
+      "parent_cpu_us": [
+        -10177.0,
+        8558.0,
+        24652.0
+      ],
+      "lifetime_peak_rss_bytes": [
+        0,
+        98304.0,
+        212992
+      ]
+    }
+  }
+}

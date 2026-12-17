@@ -1,0 +1,1979 @@
+{
+  "bases": [
+    "0x140000000",
+    "0x143210000"
+  ],
+  "inputs": {
+    "Debug": {
+      "sha256": "5fba75f735ad237dea9bfe3f68b1fb71a32420fc852203d53d65e6bf8b77a4d5",
+      "baseline": {
+        "trace_sha256": "bfadd7326372d445a849c335c0f88f423e8d54f62674159ad890c592bbb2d2bd",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 119,
+          "rechecks": 31,
+          "positions": 157,
+          "edges": 159,
+          "peak_positions": 9,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [
+          {
+            "jump": "0x3beb",
+            "table": "0x1f278",
+            "count": 119,
+            "distinct": 20
+          },
+          {
+            "jump": "0x3d3a",
+            "table": "0x1f454",
+            "count": 42,
+            "distinct": 5
+          },
+          {
+            "jump": "0x3631",
+            "table": "0x1efcc",
+            "count": 14,
+            "distinct": 6
+          },
+          {
+            "jump": "0x33cf",
+            "table": "0x1eef8",
+            "count": 14,
+            "distinct": 12
+          },
+          {
+            "jump": "0x754d",
+            "table": "0x1f5c0",
+            "count": 9,
+            "distinct": 9
+          },
+          {
+            "jump": "0x7609",
+            "table": "0x1f5e4",
+            "count": 8,
+            "distinct": 8
+          },
+          {
+            "jump": "0x7b16",
+            "table": "0x1f618",
+            "count": 8,
+            "distinct": 8
+          },
+          {
+            "jump": "0x395d",
+            "table": "0x1f004",
+            "count": 14,
+            "distinct": 12
+          }
+        ],
+        "validated_guards": [
+          "0x14d0",
+          "0x1180",
+          "0x1010",
+          "0x1130",
+          "0x3b7e"
+        ],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x3c5d: CALL64pcrel32 [e896730100]: unsupported import msvcrt.dll!atoi at IAT slot 0x293c8",
+        "diagnostic_sha256": "9d391e27f7edc61616db39364a239844d1bd81e27d49444cceec091b7224589f"
+      },
+      "candidate": {
+        "trace_sha256": "98aacbf68bbe9027566f31fcd159f139a9713374a2236e562a04ff914f5dd363",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 119,
+          "rechecks": 31,
+          "positions": 157,
+          "edges": 159,
+          "peak_positions": 9,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [
+          {
+            "jump": "0x3beb",
+            "table": "0x1f278",
+            "count": 119,
+            "distinct": 20
+          },
+          {
+            "jump": "0x3d3a",
+            "table": "0x1f454",
+            "count": 42,
+            "distinct": 5
+          },
+          {
+            "jump": "0x3631",
+            "table": "0x1efcc",
+            "count": 14,
+            "distinct": 6
+          },
+          {
+            "jump": "0x33cf",
+            "table": "0x1eef8",
+            "count": 14,
+            "distinct": 12
+          },
+          {
+            "jump": "0x754d",
+            "table": "0x1f5c0",
+            "count": 9,
+            "distinct": 9
+          },
+          {
+            "jump": "0x7609",
+            "table": "0x1f5e4",
+            "count": 8,
+            "distinct": 8
+          },
+          {
+            "jump": "0x7b16",
+            "table": "0x1f618",
+            "count": 8,
+            "distinct": 8
+          },
+          {
+            "jump": "0x395d",
+            "table": "0x1f004",
+            "count": 14,
+            "distinct": 12
+          }
+        ],
+        "validated_guards": [
+          "0x14d0",
+          "0x1180",
+          "0x1010",
+          "0x1130",
+          "0x3b7e"
+        ],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x3c5d: CALL64pcrel32 [e896730100]: unsupported import msvcrt.dll!atoi at IAT slot 0x293c8",
+        "diagnostic_sha256": "9d391e27f7edc61616db39364a239844d1bd81e27d49444cceec091b7224589f"
+      }
+    },
+    "Release": {
+      "sha256": "3eb8645c604d237ea41fe2b674798933a2b6ad5c599e8ac3cf2df648601365ca",
+      "baseline": {
+        "trace_sha256": "e4157b6fefe8fc7011773dfe8e7776ff9a0b50f14949d8f64fb679722bd6224d",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 5,
+          "rechecks": 1,
+          "positions": 24,
+          "edges": 26,
+          "peak_positions": 9,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [
+          {
+            "jump": "0x17478",
+            "table": "0x1ae80",
+            "count": 119,
+            "distinct": 20
+          }
+        ],
+        "validated_guards": [
+          "0x14d0",
+          "0x1180",
+          "0x1010",
+          "0x1130",
+          "0x8750",
+          "0x86e0",
+          "0x14f0",
+          "0x8770",
+          "0x87b0",
+          "0x8950",
+          "0x8b40",
+          "0x8ee0",
+          "0x94a0",
+          "0x16b90",
+          "0x16ba0",
+          "0x16bb0",
+          "0x16cb0"
+        ],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x17901: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "diagnostic_sha256": "e8b521cf10d17294230cc940526152a7c20fc38019a0f4d4a16ca6c609b7f8a4",
+        "sites": {
+          "0x174dd": {
+            "direct_positions_edges": [
+              [
+                2,
+                2
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17901": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17b4e": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17bb1": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17bfd": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17c28": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17c53": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17ca2": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17e3c": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17e67": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17e92": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17ebd": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17ee8": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17f13": {
+            "direct_positions_edges": [],
+            "binding": null,
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          }
+        }
+      },
+      "candidate": {
+        "trace_sha256": "96a09f448b11ff1cd1ed8787440d732a6592ba93ccafc677b8399517736868ef",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 17,
+          "rechecks": 1,
+          "positions": 36,
+          "edges": 38,
+          "peak_positions": 9,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x17901",
+            "recheck": false,
+            "states": 9,
+            "edges": 9,
+            "payload_bytes": 688,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x178fc"
+            ],
+            "service": [
+              "0x174dd"
+            ],
+            "predecessors": [
+              "0x178fc",
+              "0x178f9",
+              "0x178f2",
+              "0x178eb",
+              "0x174e1",
+              "0x174df",
+              "0x174dd",
+              "0x174d8",
+              "0x174d1"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17b4e",
+            "recheck": false,
+            "states": 16,
+            "edges": 16,
+            "payload_bytes": 1024,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17b49"
+            ],
+            "service": [
+              "0x17901",
+              "0x174dd"
+            ],
+            "predecessors": [
+              "0x17b49",
+              "0x17b46",
+              "0x17b3f",
+              "0x17b38",
+              "0x17905",
+              "0x17903",
+              "0x17901",
+              "0x178fc",
+              "0x178f9",
+              "0x178f2",
+              "0x178eb",
+              "0x174e1",
+              "0x174df",
+              "0x174dd",
+              "0x174d8",
+              "0x174d1"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17bb1",
+            "recheck": false,
+            "states": 23,
+            "edges": 23,
+            "payload_bytes": 1360,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17bac"
+            ],
+            "service": [
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "predecessors": [
+              "0x17bac",
+              "0x17ba9",
+              "0x17ba2",
+              "0x17b9b",
+              "0x17b52",
+              "0x17b50",
+              "0x17b4e",
+              "0x17b49",
+              "0x17b46",
+              "0x17b3f",
+              "0x17b38",
+              "0x17905",
+              "0x17903",
+              "0x17901",
+              "0x178fc",
+              "0x178f9",
+              "0x178f2",
+              "0x178eb",
+              "0x174e1",
+              "0x174df",
+              "0x174dd",
+              "0x174d8",
+              "0x174d1"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17bfd",
+            "recheck": false,
+            "states": 30,
+            "edges": 30,
+            "payload_bytes": 1696,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17bf8"
+            ],
+            "service": [
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17c28",
+            "recheck": false,
+            "states": 37,
+            "edges": 37,
+            "payload_bytes": 2032,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17c23"
+            ],
+            "service": [
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17c53",
+            "recheck": false,
+            "states": 44,
+            "edges": 44,
+            "payload_bytes": 2368,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17c4e"
+            ],
+            "service": [
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17ca2",
+            "recheck": false,
+            "states": 51,
+            "edges": 51,
+            "payload_bytes": 2704,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17c9d"
+            ],
+            "service": [
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17e3c",
+            "recheck": false,
+            "states": 58,
+            "edges": 58,
+            "payload_bytes": 3040,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17e37"
+            ],
+            "service": [
+              "0x17ca2",
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17e67",
+            "recheck": false,
+            "states": 65,
+            "edges": 65,
+            "payload_bytes": 3376,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17e62"
+            ],
+            "service": [
+              "0x17e3c",
+              "0x17ca2",
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17e92",
+            "recheck": false,
+            "states": 72,
+            "edges": 72,
+            "payload_bytes": 3712,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17e8d"
+            ],
+            "service": [
+              "0x17e67",
+              "0x17e3c",
+              "0x17ca2",
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17ebd",
+            "recheck": false,
+            "states": 79,
+            "edges": 79,
+            "payload_bytes": 4048,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17eb8"
+            ],
+            "service": [
+              "0x17e92",
+              "0x17e67",
+              "0x17e3c",
+              "0x17ca2",
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17ee8",
+            "recheck": false,
+            "states": 86,
+            "edges": 86,
+            "payload_bytes": 4384,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17ee3"
+            ],
+            "service": [
+              "0x17ebd",
+              "0x17e92",
+              "0x17e67",
+              "0x17e3c",
+              "0x17ca2",
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x17f13",
+            "recheck": false,
+            "states": 93,
+            "edges": 93,
+            "payload_bytes": 4720,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x253b0",
+            "depth": 152,
+            "entry_offset": -96,
+            "producer": [
+              "0x174d1"
+            ],
+            "store": [
+              "0x174d8"
+            ],
+            "reload": [
+              "0x17f0e"
+            ],
+            "service": [
+              "0x17ee8",
+              "0x17ebd",
+              "0x17e92",
+              "0x17e67",
+              "0x17e3c",
+              "0x17ca2",
+              "0x17c53",
+              "0x17c28",
+              "0x17bfd",
+              "0x17bb1",
+              "0x17b4e",
+              "0x17901",
+              "0x174dd"
+            ],
+            "joins": []
+          }
+        ],
+        "tables": [
+          {
+            "jump": "0x17478",
+            "table": "0x1ae80",
+            "count": 119,
+            "distinct": 20
+          }
+        ],
+        "validated_guards": [
+          "0x14d0",
+          "0x1180",
+          "0x1010",
+          "0x1130",
+          "0x8750",
+          "0x86e0",
+          "0x14f0",
+          "0x8770",
+          "0x87b0",
+          "0x8950",
+          "0x8b40",
+          "0x8ee0",
+          "0x94a0",
+          "0x16b90",
+          "0x16ba0",
+          "0x16bb0",
+          "0x16cb0"
+        ],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x175d2: JMP64r [ffe0]: unsupported control transfer: unrecognized relative jump-table dispatch",
+        "diagnostic_sha256": "ded09e6336746be967bf8577c7f8923e12df1a7e664023b2ff92c4da5a7667ad",
+        "sites": {
+          "0x174dd": {
+            "direct_positions_edges": [
+              [
+                2,
+                2
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 0,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17901": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17b4e": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17bb1": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17bfd": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17c28": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17c53": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17ca2": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17e3c": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17e67": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17e92": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17ebd": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17ee8": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          },
+          "0x17f13": {
+            "direct_positions_edges": [
+              [
+                1,
+                1
+              ]
+            ],
+            "binding": [
+              "0x253b0",
+              "msvcrt.dll",
+              "_stricmp",
+              2
+            ],
+            "saved_queries": 1,
+            "rechecks": 0,
+            "function_validated": false,
+            "published_slot": null
+          }
+        }
+      }
+    },
+    "direct": {
+      "sha256": "9d06f02c681810c86410f90dd3eb01e9128a60020eb10c9ea569da149f82eb9b",
+      "baseline": {
+        "trace_sha256": "9955aa7cb06ae84db47eca576fc40975bd304ca7bf6ca02a120b75551d03c792",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 2,
+          "rechecks": 1,
+          "positions": 2,
+          "edges": 2,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "",
+        "published": {
+          "0x1009": "0x2098",
+          "0x101d": "0x2090"
+        }
+      },
+      "candidate": {
+        "trace_sha256": "f2eee0a8bb896e4200d977aeb2cf285b13febce921cce3755873461525e34901",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 2,
+          "rechecks": 1,
+          "positions": 2,
+          "edges": 2,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "",
+        "published": {
+          "0x1009": "0x2098",
+          "0x101d": "0x2090"
+        }
+      }
+    },
+    "saved": {
+      "sha256": "0eda763cd4c0ebcaf12c93ac07807ad89c769b6e2de858b9bf53f4061523b197",
+      "baseline": {
+        "trace_sha256": "b7859c78007202758901bb41fa23467c41301d32f4b83d60d86f77940445dc81",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1027: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "f3c94d079922f930eb0d21117648e1e08f1745035e993ca62a4b013dda0114ce",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 2,
+          "rechecks": 1,
+          "positions": 2,
+          "edges": 2,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x1027",
+            "recheck": false,
+            "states": 3,
+            "edges": 3,
+            "payload_bytes": 400,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1016"
+            ],
+            "store": [
+              "0x101d"
+            ],
+            "reload": [
+              "0x1022"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x1022",
+              "0x101d",
+              "0x1016"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x1027",
+            "recheck": true,
+            "states": 3,
+            "edges": 3,
+            "payload_bytes": 400,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1016"
+            ],
+            "store": [
+              "0x101d"
+            ],
+            "reload": [
+              "0x1022"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x1022",
+              "0x101d",
+              "0x1016"
+            ],
+            "joins": []
+          }
+        ],
+        "tables": [],
+        "diagnostic": "",
+        "published": {
+          "0x1009": "0x2098",
+          "0x1027": "0x2090"
+        }
+      }
+    },
+    "qualified repeated": {
+      "sha256": "31153db601d2724b97b45d9df05c31c9c16466e4e8b144205f540218cf745744",
+      "baseline": {
+        "trace_sha256": "4d24c50a1489f66058688e1413c865e5581df8cf0e5d98f453730c4c905b57f7",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 2,
+          "rechecks": 0,
+          "positions": 3,
+          "edges": 3,
+          "peak_positions": 2,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x104a: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "79a654985a234a1ebc0ca85aff7b7abd8887210916368dbe0cd2ec1f5ef8e598",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 6,
+          "rechecks": 3,
+          "positions": 8,
+          "edges": 8,
+          "peak_positions": 2,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x104a",
+            "recheck": false,
+            "states": 8,
+            "edges": 8,
+            "payload_bytes": 640,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x20e0",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1029"
+            ],
+            "store": [
+              "0x1030"
+            ],
+            "reload": [
+              "0x1045"
+            ],
+            "service": [
+              "0x1035"
+            ],
+            "predecessors": [
+              "0x1045",
+              "0x1043",
+              "0x103c",
+              "0x103a",
+              "0x1037",
+              "0x1035",
+              "0x1030",
+              "0x1029"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x1066",
+            "recheck": false,
+            "states": 14,
+            "edges": 14,
+            "payload_bytes": 928,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x20e0",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1029"
+            ],
+            "store": [
+              "0x1030"
+            ],
+            "reload": [
+              "0x1061"
+            ],
+            "service": [
+              "0x104a",
+              "0x1035"
+            ],
+            "predecessors": [
+              "0x1061",
+              "0x105a",
+              "0x1053",
+              "0x1051",
+              "0x104c",
+              "0x104a",
+              "0x1045",
+              "0x1043",
+              "0x103c",
+              "0x103a",
+              "0x1037",
+              "0x1035",
+              "0x1030",
+              "0x1029"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x104a",
+            "recheck": true,
+            "states": 8,
+            "edges": 8,
+            "payload_bytes": 640,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x20e0",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1029"
+            ],
+            "store": [
+              "0x1030"
+            ],
+            "reload": [
+              "0x1045"
+            ],
+            "service": [
+              "0x1035"
+            ],
+            "predecessors": [
+              "0x1045",
+              "0x1043",
+              "0x103c",
+              "0x103a",
+              "0x1037",
+              "0x1035",
+              "0x1030",
+              "0x1029"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x1066",
+            "recheck": true,
+            "states": 14,
+            "edges": 14,
+            "payload_bytes": 928,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x20e0",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1029"
+            ],
+            "store": [
+              "0x1030"
+            ],
+            "reload": [
+              "0x1061"
+            ],
+            "service": [
+              "0x104a",
+              "0x1035"
+            ],
+            "predecessors": [
+              "0x1061",
+              "0x105a",
+              "0x1053",
+              "0x1051",
+              "0x104c",
+              "0x104a",
+              "0x1045",
+              "0x1043",
+              "0x103c",
+              "0x103a",
+              "0x1037",
+              "0x1035",
+              "0x1030",
+              "0x1029"
+            ],
+            "joins": []
+          }
+        ],
+        "tables": [],
+        "diagnostic": "",
+        "published": {
+          "0x1009": "0x20c8",
+          "0x100f": "0x20d8",
+          "0x1035": "0x20e0",
+          "0x104a": "0x20e0",
+          "0x1066": "0x20e0",
+          "0x106d": "0x20d8",
+          "0x107a": "0x20c0"
+        }
+      }
+    },
+    "exhausted": {
+      "sha256": "cf5737745445ed93109db081a8fac578f5d150ad3445d7e20c9a2590b12e81b5",
+      "baseline": {
+        "trace_sha256": "072b181be8d95cc902ff338a779e4e5957a2032a5ab55cb6322ca2cf5b4ef83b",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1127: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "4f5015509146af5fd67c10785d6592afdf2fa221a9e3f547a1c1a9319e274948",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x1127",
+            "recheck": false,
+            "states": 256,
+            "edges": 256,
+            "payload_bytes": 12544,
+            "grounding_bytes": 0,
+            "verdict": "state budget exhausted",
+            "slot": null,
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [],
+            "store": [],
+            "reload": [
+              "0x1122"
+            ],
+            "service": [],
+            "joins": []
+          }
+        ],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1127: CALL64r [ffd0]: saved import: state budget exhausted",
+        "published": {}
+      }
+    },
+    "split": {
+      "sha256": "64e998a747453308ffb6d78d81ad6850d3f1d69a527ed75c1e295d0d1008a197",
+      "baseline": {
+        "trace_sha256": "fe967affb8d5d1a5b910fe17eddce2b966e93f90b1a88843bb0c8bcac67912b6",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1041: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "9718b2bc6018bc29dce5952632a980866b85b683e7fe061ace764dde92a84873",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 2,
+          "rechecks": 1,
+          "positions": 2,
+          "edges": 2,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x1041",
+            "recheck": false,
+            "states": 4,
+            "edges": 4,
+            "payload_bytes": 448,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1020"
+            ],
+            "store": [
+              "0x1027"
+            ],
+            "reload": [
+              "0x103c"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x103c",
+              "0x102c",
+              "0x1027",
+              "0x1020"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x1041",
+            "recheck": true,
+            "states": 6,
+            "edges": 7,
+            "payload_bytes": 544,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x102e",
+              "0x1020"
+            ],
+            "store": [
+              "0x1035",
+              "0x1027"
+            ],
+            "reload": [
+              "0x103c"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x103c",
+              "0x102c",
+              "0x103a",
+              "0x1035",
+              "0x102e",
+              "0x1027",
+              "0x1020"
+            ],
+            "joins": [
+              [
+                "0x103c",
+                "1",
+                [
+                  "0x102c",
+                  "0x103a"
+                ]
+              ]
+            ]
+          }
+        ],
+        "tables": [],
+        "diagnostic": "",
+        "published": {
+          "0x1009": "0x2098",
+          "0x1016": "0x2090",
+          "0x1041": "0x2090"
+        }
+      }
+    },
+    "table": {
+      "sha256": "5b37f260e6c323c848abc4440ef97941a3c89789b2f2aee97a4c51348b0c6e94",
+      "baseline": {
+        "trace_sha256": "6db008154393bf181498a35f99257456322987e03bb9f67b8024909af81d6a38",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [
+          {
+            "jump": "0x1039",
+            "table": "0x5000",
+            "count": 2,
+            "distinct": 2
+          }
+        ],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x104c: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "3dcf97e16ea42076045d536f392f78081879ca293226a9d9e0dca47a6e6e1573",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 2,
+          "rechecks": 1,
+          "positions": 2,
+          "edges": 2,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x104c",
+            "recheck": false,
+            "states": 12,
+            "edges": 13,
+            "payload_bytes": 832,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1016",
+              "0x103b"
+            ],
+            "store": [
+              "0x1042",
+              "0x101d"
+            ],
+            "reload": [
+              "0x1047"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x1047",
+              "0x1042",
+              "0x1039",
+              "0x1036",
+              "0x1032",
+              "0x102b",
+              "0x1029",
+              "0x1027",
+              "0x1024",
+              "0x1022",
+              "0x101d",
+              "0x1016",
+              "0x103b"
+            ],
+            "joins": [
+              [
+                "0x1047",
+                "1",
+                [
+                  "0x1042",
+                  "0x1039"
+                ]
+              ]
+            ]
+          },
+          {
+            "site": "0x104c",
+            "recheck": true,
+            "states": 12,
+            "edges": 13,
+            "payload_bytes": 832,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1016",
+              "0x103b"
+            ],
+            "store": [
+              "0x1042",
+              "0x101d"
+            ],
+            "reload": [
+              "0x1047"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x1047",
+              "0x1042",
+              "0x1039",
+              "0x1036",
+              "0x1032",
+              "0x102b",
+              "0x1029",
+              "0x1027",
+              "0x1024",
+              "0x1022",
+              "0x101d",
+              "0x1016",
+              "0x103b"
+            ],
+            "joins": [
+              [
+                "0x1047",
+                "1",
+                [
+                  "0x1042",
+                  "0x1039"
+                ]
+              ]
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "jump": "0x1039",
+            "table": "0x5000",
+            "count": 2,
+            "distinct": 2
+          }
+        ],
+        "diagnostic": "",
+        "published": {
+          "0x1009": "0x2098",
+          "0x104c": "0x2090"
+        }
+      }
+    },
+    "split resumed different": {
+      "sha256": "38e351d10f8b8874b038df965346e327d3c809deb24efa2e0d5c24ece2149153",
+      "baseline": {
+        "trace_sha256": "7f58cf600fb09960295d69d25a32fb0e4ba38fb6a59f2e7f7eaca0bffc9fedfa",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1046: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "d5687eaa009e2eac7fae73752c898a9e97a3c3eedefd53fe324393b78fa3bc7e",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 2,
+          "rechecks": 1,
+          "positions": 2,
+          "edges": 2,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x1046",
+            "recheck": false,
+            "states": 4,
+            "edges": 4,
+            "payload_bytes": 448,
+            "grounding_bytes": 144,
+            "verdict": "ok",
+            "slot": "0x2090",
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1020"
+            ],
+            "store": [
+              "0x1027"
+            ],
+            "reload": [
+              "0x1041"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x1041",
+              "0x102c",
+              "0x1027",
+              "0x1020"
+            ],
+            "joins": []
+          },
+          {
+            "site": "0x1046",
+            "recheck": true,
+            "states": 6,
+            "edges": 7,
+            "payload_bytes": 544,
+            "grounding_bytes": 0,
+            "verdict": "conflicting IAT slots",
+            "slot": null,
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [
+              "0x1033"
+            ],
+            "store": [
+              "0x103a",
+              "0x1027"
+            ],
+            "reload": [
+              "0x1041"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x1041",
+              "0x102c",
+              "0x103f",
+              "0x103a",
+              "0x1033",
+              "0x1027",
+              "0x1020"
+            ],
+            "joins": [
+              [
+                "0x1041",
+                "1",
+                [
+                  "0x102c",
+                  "0x103f"
+                ]
+              ]
+            ]
+          }
+        ],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1046: CALL64r [ffd0]: saved import lost on an incoming path: conflicting IAT slots",
+        "published": {}
+      }
+    },
+    "across": {
+      "sha256": "ad9271e63c4d7391f69a43a4e4752a32dd3f3ffe07f7ee2a7f9f7b51a4679def",
+      "baseline": {
+        "trace_sha256": "ae780690a442d759914358d329f26078f7bd2e8dac11feb9f8497735603b8e22",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 2,
+          "rechecks": 0,
+          "positions": 3,
+          "edges": 3,
+          "peak_positions": 2,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x102f: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "97d204e8ca4c81ed45b0804e8380d33ab47ec68797b663696d8041817fcbbccc",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 2,
+          "rechecks": 0,
+          "positions": 3,
+          "edges": 3,
+          "peak_positions": 2,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x102f",
+            "recheck": false,
+            "states": 4,
+            "edges": 4,
+            "payload_bytes": 448,
+            "grounding_bytes": 0,
+            "verdict": "unknown returning service effects",
+            "slot": null,
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [],
+            "store": [],
+            "reload": [
+              "0x102a"
+            ],
+            "service": [
+              "0x1022"
+            ],
+            "predecessors": [
+              "0x102a",
+              "0x1026",
+              "0x1024",
+              "0x1022"
+            ],
+            "joins": []
+          }
+        ],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x102f: CALL64r [ffd0]: saved import: unknown returning service effects",
+        "published": {}
+      }
+    },
+    "missing_init": {
+      "sha256": "74543c21f6113a073cee0b24fec9594812c7c1b7735055a26b8202789dd4cd1b",
+      "baseline": {
+        "trace_sha256": "f180b870662b9773b2df3f637ccfe4d50536a3f0d30f04a6dbf2ece8b077be5a",
+        "step_bytes": 312,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1031: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+        "published": {}
+      },
+      "candidate": {
+        "trace_sha256": "2d6c91430767efee99687a9e5c91b0215f1504f83f07917300f0964cc839b86d",
+        "step_bytes": 328,
+        "direct": {
+          "walks": 1,
+          "rechecks": 0,
+          "positions": 1,
+          "edges": 1,
+          "peak_positions": 1,
+          "over_limit": 0
+        },
+        "saved": [
+          {
+            "site": "0x1031",
+            "recheck": false,
+            "states": 6,
+            "edges": 6,
+            "payload_bytes": 544,
+            "grounding_bytes": 0,
+            "verdict": "missing initialization",
+            "slot": null,
+            "depth": 72,
+            "entry_offset": -16,
+            "producer": [],
+            "store": [
+              "0x1027"
+            ],
+            "reload": [
+              "0x102c"
+            ],
+            "service": [],
+            "predecessors": [
+              "0x102c",
+              "0x1027",
+              "0x100c",
+              "0x100a",
+              "0x1004",
+              "0x1000"
+            ],
+            "joins": [
+              [
+                "0x102c",
+                "1",
+                [
+                  "0x1027",
+                  "0x100c"
+                ]
+              ]
+            ]
+          }
+        ],
+        "tables": [],
+        "diagnostic": "LIFT_UNSUPPORTED_CONTROL_FLOW 0x1031: CALL64r [ffd0]: saved import: missing initialization",
+        "published": {}
+      }
+    }
+  }
+}

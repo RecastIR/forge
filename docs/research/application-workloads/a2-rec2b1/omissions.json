@@ -1,0 +1,96 @@
+{
+  "sources": {
+    "compiler/src/lift/guarded_call.cpp": "0d1a10cbca33c3c21cedb8c8231f40cebc59afe3c7475d7cad0aa4c2c5dbf731",
+    "compiler/src/lift/cfg.cpp": "a903355fb523db33a1f8ac11e2c7ee51d8a0b0b26d5ea69eb07427295297d548",
+    "compiler/src/lift/import_preservation.h": "4c7e276b0fd68d9fd6d9b87102f3855a1f8a7123469be8eeb018e9bbb651a792",
+    "tests/unit/recovery.cpp": "39cc628fa0434f35b0319a2334f46474abec20bb0a6df180a207bee86d802241",
+    "tests/fixtures/executable-saved-import.s": "7ba39d70f8ca3cf88debe0c89721e9b3c06843ab772644de153e7f0601d359a6",
+    "tests/integration/saved_import.py": "381dadb33331c968b75a15bd946ab5f454c9c1908229701ad0493e65837e89e5"
+  },
+  "results": {
+    "initialization": {
+      "modified_sha256": "297441ca6d55297d8aad33228455990d534a1b30f25c319f628ba3f5070e5498",
+      "cases": [
+        {
+          "fixture": "missing_init",
+          "sha256": "74543c21f6113a073cee0b24fec9594812c7c1b7735055a26b8202789dd4cd1b",
+          "call": "0x1031",
+          "slot": "0x2090",
+          "ordinary": "saved import: missing initialization",
+          "mutant": "published"
+        }
+      ]
+    },
+    "overlap": {
+      "modified_sha256": "09671675e8a67001903a238c1e2363d5166ebec1696e90a50e6ad4d5381e3f94",
+      "cases": [
+        {
+          "fixture": "partial",
+          "sha256": "b69029643d7aa7f0d6da80184b25c803ce0c36027eb32ed2177bc2ac7d59da0f",
+          "call": "0x102c",
+          "slot": "0x2090",
+          "ordinary": "saved import: partial or overlapping write",
+          "mutant": "published"
+        },
+        {
+          "fixture": "overlap",
+          "sha256": "c22edbf295e03c463547f207a2474dd723c968dd92179f8bd4b319b5062996ba",
+          "call": "0x102f",
+          "slot": "0x2090",
+          "ordinary": "saved import: partial or overlapping write",
+          "mutant": "published"
+        }
+      ]
+    },
+    "effects": {
+      "modified_sha256": "71d74278ef7640d973f3a14661141bcaf552e3d0538b0f27b99544e9f39d00ca",
+      "cases": [
+        {
+          "fixture": "across",
+          "sha256": "ad9271e63c4d7391f69a43a4e4752a32dd3f3ffe07f7ee2a7f9f7b51a4679def",
+          "call": "0x102f",
+          "slot": "0x2090",
+          "ordinary": "saved import: unknown returning service effects",
+          "mutant": "published"
+        }
+      ]
+    },
+    "errno": {
+      "modified_sha256": "fa5c7f1a0bb7e7776b5551917a4d3dff78f8be42da636d236b5844668ea4c1e1",
+      "contract_failure": "expected refusal 'unproved managed errno disjointness', got preservation"
+    },
+    "revalidation": {
+      "modified_sha256": "b17fdc8df30f7633fa3c89af439c3f8bbd815f82a0511bfd2733d4d247c795be",
+      "cases": [
+        {
+          "fixture": "split different",
+          "sha256": "f7a63cac47cf1396c5ec55446457331a3d8f8749eb26b12746f99bb8deba5eb2",
+          "call": "0x1041",
+          "slot": "0x2090",
+          "ordinary": "saved import lost on an incoming path: conflicting IAT slots",
+          "mutant": "published"
+        },
+        {
+          "fixture": "split resumed different",
+          "sha256": "38e351d10f8b8874b038df965346e327d3c809deb24efa2e0d5c24ece2149153",
+          "call": "0x1046",
+          "slot": "0x2090",
+          "ordinary": "saved import lost on an incoming path: conflicting IAT slots",
+          "mutant": "published"
+        }
+      ]
+    },
+    "states": {
+      "modified_sha256": "89babc48ed25db377543ed833fc317242b3f5b902f81bba8f519a7679f7e3848",
+      "contract_failure": "expected saved-import refusal 'state budget exhausted', got edge budget exhausted"
+    },
+    "edges": {
+      "modified_sha256": "3fe56f1e1cbe3d36d4f5fef17dd09d6aa4756c28e29a057f3cb97254bbcc454d",
+      "contract_failure": "expected saved-import refusal 'edge budget exhausted', got success"
+    },
+    "grounding": {
+      "modified_sha256": "0c1274698a9a4482ee8570c81c0c35bc22c8bc523386e70bce29259c91512410",
+      "contract_failure": "expected saved-import refusal 'cyclic definition', got success"
+    }
+  }
+}

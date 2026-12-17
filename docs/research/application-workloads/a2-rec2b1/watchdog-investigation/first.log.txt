@@ -1,0 +1,33 @@
+[1797195386174897000, [2.565, 2.336, 2.24], {}, {}, [[94102, 94100, 83.1, "other"]]]
+Differential release: 4.57s wall, 1 worker(s), 0.05s Python CPU. analysis=0.08s, comparison=0.00s, configuration=1.92s, configuration invocations=1, lifting=0.05s, native build=0.82s, native build invocations=2, native_execution=1.69s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/01-base/output/release/suite.json
+[1797195390832696000, [2.565, 2.336, 2.24], {}, {}, []]
+Differential release: 2.53s wall, 1 worker(s), 0.05s Python CPU. analysis=0.08s, comparison=0.00s, configuration=1.15s, configuration invocations=1, lifting=0.05s, native build=0.73s, native build invocations=2, native_execution=0.51s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/02-reviewed/output/release/suite.json
+[1797195393470773000, [2.52, 2.33, 2.239], {}, {}, []]
+Differential release: 2.67s wall, 1 worker(s), 0.05s Python CPU. analysis=0.07s, comparison=0.00s, configuration=1.26s, configuration invocations=1, lifting=0.05s, native build=0.78s, native build invocations=2, native_execution=0.49s, reference_validation=0.00s (summed across workers).
+PASSED arithmetic/memory_or32rm [release] function
+  reference_validation=passed, analysis=passed, lifting=passed, native_compilation=passed, native_execution=passed, comparison=passed
+  wine-8.0 (Debian 8.0~repack-4) -> Darwin/arm64, memory_or32rm 0x7fea i64(i64,i64)
+  baseline: passed
+  o2: passed
+1 passed, 1 executed, 0 reference only, 0 blocked. Report: $SRC/build/tmp/rec2b1b/campaign/03-corrected/output/release/suite.json
+[1797195396226313000, [2.558, 2.341, 2.243], {}, {"TOOL.R7": 1}, [[53646, 53484, 58.5, "other"], [95307, 94100, 74.0, "other"]]]
+Traceback (most recent call last):
+  File "$SRC/docs/research/application-workloads/a2-rec2b1/watchdog-investigation/trials.py", line 202, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "$SRC/docs/research/application-workloads/a2-rec2b1/watchdog-investigation/trials.py", line 195, in main
+    check(not isolate.sample(os.getpid()), "external work detected")
+  File "$SRC/docs/research/application-workloads/a2-rec2b1/watchdog-investigation/original.py", line 25, in check
+    raise ValueError(message)
+ValueError: external work detected

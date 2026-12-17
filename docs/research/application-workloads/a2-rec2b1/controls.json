@@ -1,0 +1,851 @@
+{
+  "inputs_sha256": {
+    "controls.json": "ae81ebfecc237d5629c054773a6a6484d40e8a81bfd2b05023f555996abd86cc",
+    "successors.json": "7ae8f5f7a796577f97967344b8528dc5d08a3b4f35be6bc23797d89407a62376",
+    "controls.py": "023566e6e16a149592ca92ff5fad613ac9b9a009ed5a598f4cb4d521c865c55c",
+    "executable-saved-import.s": "7ba39d70f8ca3cf88debe0c89721e9b3c06843ab772644de153e7f0601d359a6",
+    "saved_import.py": "381dadb33331c968b75a15bd946ab5f454c9c1908229701ad0493e65837e89e5",
+    "test_imports.py": "c9399ad3d09a4e5283e5ceaf02762efaf7820b8a0b9e8f10cde368e2bbf4c9e1",
+    "test_executable.py": "7f39a0ffbf6d290d495e8354e31ca3f55ed1cf2e26ce301b67d1cf0486d9e6f3",
+    "stricmp_fixture.py": "6644fbe72520379fe0d0edf31786132ee7bc6fa0534868bac2cb492b2b5bdeed",
+    "forge": "46f62919d24ac5b00792e24c43b2b0a08a28a0ab87aabbb94904eb36e9d617e0",
+    "recovery_contract": "bb53b79db8ef8f61f48a15fa79748e97d44a05a5486dc83c158578fc54ad061e",
+    "executable_contract": "055fad944af1c8efeb93034679b020c4eda1ffe4b227b25a3f0553386a214b57"
+  },
+  "executable_contract_bases": [
+    "0x140000000",
+    "0x143210000"
+  ],
+  "bindings_by_site": [
+    "IAT slot RVA",
+    "DLL!symbol"
+  ],
+  "originals": [
+    {
+      "case": "direct",
+      "sha256": "9d06f02c681810c86410f90dd3eb01e9128a60020eb10c9ea569da149f82eb9b",
+      "site": "0x101d",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x101d": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x101d"
+      ],
+      "target_qword_lookups": 2,
+      "historical_gate": "ready"
+    },
+    {
+      "case": "direct split",
+      "sha256": "bd4f2e44fbcdc7a33c462814597874bfe88a184ece7d81bf531847bba5c4f52d",
+      "site": "0x1032",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1032": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x1032"
+      ],
+      "target_qword_lookups": 3,
+      "historical_gate": "ready"
+    },
+    {
+      "case": "direct limit",
+      "sha256": "73cedffa9c4b070dd4cdc3d86ab089cb39b248e8f164960d4f4ad2a8c2ed91ca",
+      "site": "0x111c",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x111c": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x111c"
+      ],
+      "target_qword_lookups": 2,
+      "historical_gate": "ready"
+    },
+    {
+      "case": "observe across",
+      "sha256": "e971133afe49345b051e0082ef22ef6075e9fb57391b512cf6f8eb64e03fc433",
+      "site": "0x1042",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1022": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ],
+        "0x1042": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x1022",
+        "0x1042"
+      ],
+      "target_qword_lookups": 5,
+      "historical_gate": "ready"
+    },
+    {
+      "case": "observe output",
+      "sha256": "aea99287e7bf3c8414d3743e5bc2e4fa56256876621f2059679fa20cca157aa5",
+      "site": "0x1055",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1055": [
+          "0x20b8",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x1055"
+      ],
+      "target_qword_lookups": 3,
+      "historical_gate": "ready"
+    },
+    {
+      "case": "saved",
+      "sha256": "0eda763cd4c0ebcaf12c93ac07807ad89c769b6e2de858b9bf53f4061523b197",
+      "site": "0x1027",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1027": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x1027"
+      ],
+      "target_qword_lookups": 2,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "disjoint",
+      "sha256": "360c44034ed2eae95542ab6a9a294456fa2741e868039d167ce5bc4312bd5928",
+      "site": "0x1030",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1030": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x1030"
+      ],
+      "target_qword_lookups": 2,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "split",
+      "sha256": "64e998a747453308ffb6d78d81ad6850d3f1d69a527ed75c1e295d0d1008a197",
+      "site": "0x1041",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1041": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x1041"
+      ],
+      "target_qword_lookups": 3,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "split terminal",
+      "sha256": "65f5ab691dbaca82d1af07f89c571c1dee2a9f8b2eb32c7a3f0d13d2cf3f9fe5",
+      "site": "0x103e",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x103e": [
+          "0x20a0",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x103e"
+      ],
+      "target_qword_lookups": 2,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "direct exhausted",
+      "sha256": "1213bbebf9c3d26d2c018b05f3fafad9198dd38ad9ca922d331e132dd6d282db",
+      "site": "0x111d",
+      "stage": "direct register",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x111d: CALL64r [ffd0]: unsupported register call: expected a same-block RIP-relative LEA to the target register or a guarded read-only pointer chain",
+      "previous_output_preserved": true,
+      "historical_gate": "budget"
+    },
+    {
+      "case": "direct split different",
+      "sha256": "92d6e2a3835e1a8b0398fc4014f97003cbb1799b4f3191b45f2004ea288045f3",
+      "site": "0x1032",
+      "stage": "revalidation",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1032": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x1032: CALL64r [ffd0]: register call does not retain the same IAT load on every incoming path",
+      "previous_output_preserved": true,
+      "historical_gate": "late"
+    },
+    {
+      "case": "direct split resumed different",
+      "sha256": "e525b5fc1a8cf3b603434fbc4d781b8b79c5934923f74f02e2686b48b25a7517",
+      "site": "0x1037",
+      "stage": "revalidation",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1037": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x1037: CALL64r [ffd0]: register call does not retain the same IAT load on every incoming path",
+      "previous_output_preserved": true,
+      "historical_gate": "late"
+    },
+    {
+      "case": "direct bad_slot",
+      "sha256": "02f020a496b6616ef6d108ed382698a8ffa46cdc9168361f7f7525966f12f184",
+      "site": "0x101d",
+      "stage": "IAT ownership",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x101d: CALL64r [ffd0]: no complete validated IAT slot at 0x2091",
+      "previous_output_preserved": true,
+      "historical_gate": "ownership"
+    },
+    {
+      "case": "direct missing_binding",
+      "sha256": "7db02cc4163ae8d0b409455c1f2c0a8560dff69b8e099141aae71f2164cd991a",
+      "site": "0x1029",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1029": [
+          "0x20c0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [
+        "0x1029"
+      ],
+      "target_qword_lookups": 2,
+      "original_baseline_O2": {
+        "0x140000000": [
+          255,
+          255
+        ],
+        "0x143210000": [
+          255,
+          255
+        ]
+      },
+      "historical_gate": "binding"
+    },
+    {
+      "case": "saved missing_binding",
+      "sha256": "3609118b4377193d1669f4e9b91f8c2f6461b7b150d5f18b9b130d6d2532a7f6",
+      "site": "0x102e",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x102e": [
+          "0x20c0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [
+        "0x102e"
+      ],
+      "target_qword_lookups": 2,
+      "original_baseline_O2": {
+        "0x140000000": [
+          255,
+          255
+        ],
+        "0x143210000": [
+          255,
+          255
+        ]
+      },
+      "historical_gate": "reload"
+    },
+    {
+      "case": "missing_binding unresolved",
+      "sha256": "92a8e5df361867a4a490fc90be1c31e3a7e6d2c5649c993b05112ca82cd012b7",
+      "site": "0x1036",
+      "stage": "post-recovery register check",
+      "code": "LIFT_UNDEFINED_REGISTER",
+      "bindings": {
+        "0x1029": [
+          "0x20c0",
+          "msvcrt.dll!_stricmp"
+        ],
+        "0x1036": [
+          "0x20c0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [
+        "0x1029",
+        "0x1036"
+      ],
+      "diagnostic": "0x1036: CALL64r [ffd0]: read of undefined incoming RCX",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "split bypass",
+      "sha256": "33cec3a11cc58df504aac4bc899524792de033612574b74ff1d5d883a40864e7",
+      "site": "0x1035",
+      "stage": "revalidation",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1035": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x1035: CALL64r [ffd0]: saved import lost on an incoming path: unknown returning service effects",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "split different",
+      "sha256": "f7a63cac47cf1396c5ec55446457331a3d8f8749eb26b12746f99bb8deba5eb2",
+      "site": "0x1041",
+      "stage": "revalidation",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1041": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x1041: CALL64r [ffd0]: saved import lost on an incoming path: conflicting IAT slots",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "split resumed different",
+      "sha256": "38e351d10f8b8874b038df965346e327d3c809deb24efa2e0d5c24ece2149153",
+      "site": "0x1046",
+      "stage": "revalidation",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1046": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x1046: CALL64r [ffd0]: saved import lost on an incoming path: conflicting IAT slots",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "narrow",
+      "sha256": "ce98f279197edeeef0ab4980f77eb665324b8db153b312b882324874f3093b86",
+      "site": "0x1026",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1026: CALL64r [ffd0]: saved import: partial or overlapping write",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "partial",
+      "sha256": "b69029643d7aa7f0d6da80184b25c803ce0c36027eb32ed2177bc2ac7d59da0f",
+      "site": "0x102c",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102c: CALL64r [ffd0]: saved import: partial or overlapping write",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "overlap",
+      "sha256": "c22edbf295e03c463547f207a2474dd723c968dd92179f8bd4b319b5062996ba",
+      "site": "0x102f",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102f: CALL64r [ffd0]: saved import: partial or overlapping write",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "shifted",
+      "sha256": "128fd97d04f69db7ceecd5bb9f6743087bcd4bcd86cac72284d64c9c52804735",
+      "site": "0x102b",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102b: CALL64r [ffd0]: saved import: unproved stack coordinate",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "alias",
+      "sha256": "9a432ebb859d1bccf71402bf0b9714f95484a904f92cab41068e01b2d914c4e5",
+      "site": "0x103d",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x103d: CALL64r [ffd0]: saved import: unknown write alias",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "guest",
+      "sha256": "736cfc8c897e2409a4443481ed814c25b4169c13e4fcd2c5317a5317cc62e718",
+      "site": "0x102c",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102c: CALL64r [ffd0]: saved import: unresolved or guest call",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "across",
+      "sha256": "ad9271e63c4d7391f69a43a4e4752a32dd3f3ffe07f7ee2a7f9f7b51a4679def",
+      "site": "0x102f",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1022": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x102f: CALL64r [ffd0]: saved import: unknown returning service effects",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "output",
+      "sha256": "e2bb0f14573a29f3084580c3613cc0822874c27a41e607c1f41d57074b80ca3b",
+      "site": "0x1042",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1042: CALL64r [ffd0]: saved import: service may write through an output argument",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "outgoing",
+      "sha256": "c6876eacc9648a42ffb2fdb674f8f7316c2ead0627df9a6507951a371bc17a68",
+      "site": "0x103c",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x103c: CALL64r [ffd0]: saved import: saved import overlaps outgoing stack arguments",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "across shadow",
+      "sha256": "a5429bdec4c1fdae9b925660f8a321d9508d9fe5913b11927054b7dbba3e157d",
+      "site": "0x102f",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1022": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x102f: CALL64r [ffd0]: saved import: saved import overlaps home area",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "across return_slot",
+      "sha256": "10fc41062dc0f632b302bb2b1349aded30c9061f224cebe3924878b5f05c0af5",
+      "site": "0x102f",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1022": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x102f: CALL64r [ffd0]: saved import: saved import overlaps return-address push",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    },
+    {
+      "case": "exhausted",
+      "sha256": "cf5737745445ed93109db081a8fac578f5d150ad3445d7e20c9a2590b12e81b5",
+      "site": "0x1127",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1127: CALL64r [ffd0]: saved import: state budget exhausted",
+      "previous_output_preserved": true,
+      "historical_gate": "reload"
+    }
+  ],
+  "crt_successors": [
+    {
+      "case": "direct missing_binding",
+      "sha256": "0009ec9d51608b71dec0724b356aa641547ea0f535d9222f0e3a5353735145d5",
+      "site": "0x1029",
+      "stage": "service binding",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1029: CALL64r [ffd0]: unsupported import msvcrt.dll!_stricmX at IAT slot 0x20c0",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "saved missing_binding",
+      "sha256": "ffc015ce7ea8519bd18d5f6374fdb07054c6614a7239d13048c08f97b9ff9e61",
+      "site": "0x102e",
+      "stage": "service binding",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102e: CALL64r [ffd0]: unsupported import msvcrt.dll!_stricmX at IAT slot 0x20c0",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "missing_binding unresolved",
+      "sha256": "80de101c4f291dfaee1fed9612c54a619d8c349203a8156fd7fb497c4125053d",
+      "site": "0x1036",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1036: CALL64r [ffd0]: saved import: unresolved or guest call",
+      "previous_output_preserved": true
+    }
+  ],
+  "additional": [
+    {
+      "case": "split terminal live",
+      "sha256": "db170e6efb6f4c83f53ae581e6f67c452e7ec269411562384b63af3e052507c9",
+      "site": "0x103e",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x103e": [
+          "0x20a0",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x103e"
+      ],
+      "target_qword_lookups": 2
+    },
+    {
+      "case": "replacement",
+      "sha256": "779ad273be2bf18511802d6cbf5b41fbd7a75e25ed8db4cdc3b5ef6bc1ba9373",
+      "site": "0x102c",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x102c": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x102c"
+      ],
+      "target_qword_lookups": 2
+    },
+    {
+      "case": "table",
+      "sha256": "5b37f260e6c323c848abc4440ef97941a3c89789b2f2aee97a4c51348b0c6e94",
+      "site": "0x104c",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x104c": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [
+        "0x104c"
+      ],
+      "target_qword_lookups": 3
+    },
+    {
+      "case": "qualified",
+      "sha256": "84f61e91c9d40ae6104747af4fa7c3ad805447b9e4fbd12548da9d6dab63f0d4",
+      "site": "0x104f",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1035": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ],
+        "0x104f": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [
+        "0x1035",
+        "0x104f"
+      ],
+      "target_qword_lookups": 3,
+      "successor_of": "across"
+    },
+    {
+      "case": "qualified null_error",
+      "sha256": "10116a75b079a1a14abfee6fd8972c0391335cf18c1e9afd155327601dd772b9",
+      "site": "0x104c",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1030": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ],
+        "0x104c": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [
+        "0x1030",
+        "0x104c"
+      ],
+      "target_qword_lookups": 3,
+      "successor_of": "across"
+    },
+    {
+      "case": "qualified repeated",
+      "sha256": "31153db601d2724b97b45d9df05c31c9c16466e4e8b144205f540218cf745744",
+      "site": "0x1066",
+      "stage": "ready",
+      "code": "EXECUTABLE_READY",
+      "bindings": {
+        "0x1035": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ],
+        "0x104a": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ],
+        "0x1066": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [
+        "0x1035",
+        "0x104a",
+        "0x1066"
+      ],
+      "target_qword_lookups": 4,
+      "successor_of": "missing_binding unresolved"
+    },
+    {
+      "case": "saved bad_slot",
+      "sha256": "de767f2f8eae2ba8e7d311c7770d8c014b7a7430f8489f47bfcdde114b2d90f6",
+      "site": "0x1027",
+      "stage": "IAT ownership",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1027: CALL64r [ffd0]: no complete validated IAT slot at 0x2091",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "missing_init",
+      "sha256": "74543c21f6113a073cee0b24fec9594812c7c1b7735055a26b8202789dd4cd1b",
+      "site": "0x1031",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1031: CALL64r [ffd0]: saved import: missing initialization",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "split resumed frame_mismatch",
+      "sha256": "d28363a11654029b50aa96cf2f4e7e0b271a95bc8c3389864f63d01f909ee698",
+      "site": "0x104a",
+      "stage": "revalidation",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x104a": [
+          "0x2090",
+          "kernel32.dll!GetLastError"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x104a: CALL64r [ffd0]: saved import lost on an incoming path: unproved stack coordinate",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "table different",
+      "sha256": "87c5f08d57cfa8013d3159dc310b11352cd90238d592654e514def4f6c4d4d50",
+      "site": "0x104c",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x104c: CALL64r [ffd0]: saved import: conflicting IAT slots",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "producer_alias",
+      "sha256": "6ef45ef943fb665b177c2537c5db8423a0b0321017627b137896bcdde870e392",
+      "site": "0x1029",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1029: CALL64r [ffd0]: saved import: source register clobbered",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "narrow_reload",
+      "sha256": "dc66da05e3d96cdc3b7857f2f0ed2ca67d3ec29336c4f019c8a3416a4b530649",
+      "site": "0x1026",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1026: CALL64r [ffd0]: saved import: partial reload",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "implicit_store",
+      "sha256": "14a564b3c1774b8cf7627423b62236e19545d218d5f4b99cb222b19b3eec6ab3",
+      "site": "0x102a",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102a: CALL64r [ffd0]: saved import: unknown memory write",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "locked_store",
+      "sha256": "85333cc644181e5ceb9064e7b26b82206300b90a713d19fcde46b37757af4394",
+      "site": "0x102e",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102e: CALL64r [ffd0]: saved import: unknown memory write",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "pivot",
+      "sha256": "de13283574b8bf57059307bb00f8b93964dac75f05ad2ea608b1b796543b4c6f",
+      "site": "0x102d",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x102d: CALL64r [ffd0]: saved import: unproved stack coordinate",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "inherited",
+      "sha256": "fd15a2b8cd8767d18d32df309239c12b3fb2aa1633a32ba0fec55d971e95353b",
+      "site": "0x1029",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {},
+      "published": [],
+      "diagnostic": "0x1029: CALL64r [ffd0]: saved import: unproved stack coordinate",
+      "previous_output_preserved": true
+    },
+    {
+      "case": "qualified shadow",
+      "sha256": "dcda94bdd2f7b0188fbab3a483fe03d3a11408a9330f6bc929a865ef40b0ec43",
+      "site": "0x104f",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1035": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x104f: CALL64r [ffd0]: saved import: saved import overlaps home area",
+      "previous_output_preserved": true,
+      "successor_of": "across shadow"
+    },
+    {
+      "case": "qualified return_slot",
+      "sha256": "9db083af63d93e8038815cd3c929740ae28a837587f06fb46cad77c380ff4a86",
+      "site": "0x104f",
+      "stage": "saved import proof",
+      "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+      "bindings": {
+        "0x1035": [
+          "0x20e0",
+          "msvcrt.dll!_stricmp"
+        ]
+      },
+      "published": [],
+      "diagnostic": "0x104f: CALL64r [ffd0]: saved import: saved import overlaps return-address push",
+      "previous_output_preserved": true,
+      "successor_of": "across return_slot"
+    }
+  ]
+}
