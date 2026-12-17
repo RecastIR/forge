@@ -1,5 +1,7 @@
 # Report ownership and live callers
 
+**Historical review.** See [integrated authority and current controls](reconciliation.md) for A1.EXEC.1. Replay earlier 54-name expectations at the accepted 2b.1 revision.
+
 ## How to read the inventory
 
 [consumers.tsv](consumers.tsv) describes integrated main before this investigation. Source coordinates are repository-relative at the [base](README.md#baseline-and-parallel-work). Follow dependency IDs recursively. Other names designate leaf helpers or external commands. `bound_contracts` counts whole-file bindings, including code that a given caller never executes. `all` requires applicable ordinary native evidence for an authority change. `trial` and `compat` require those manual paths, `shell` requires the corresponding triggered producer, `portable` is limited to local checks for the research code. A zero count alone grants no permission to switch. The stage column identifies [review boundaries](decisions.md#implementation-roadmap). TOOL.2d.2 covers selection first (2s), provisioning (2b), gates (2g) and filter (2f). Provisioning is a proposed addition. Trial (3t) and host (3h) reuse remain investigations. Producer delegation (3p) and retirement (4) are conditional. Retain and preserve mean that the responsibility stays with its owner. History labels distinguish paths pinned by the frozen corpus (`frozen`, also used for the replay itself), shadow experiments (`shadow`) and separate applicability review (`review`).

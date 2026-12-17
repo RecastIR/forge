@@ -969,7 +969,10 @@ class StageOrchestrationTests(unittest.TestCase):
             shutil.copy2(diff.SUITE.parents[1] / "tools" / name, tools / name)
         integration = repo / "tests/integration"
         integration.mkdir(parents=True)
-        for name in ("lift_inventory.py", "process_inventory.py", "process-inventory.json"):
+        selections = tools / "ctest-junit"
+        selections.mkdir()
+        shutil.copy2(diff.SUITE.parents[1] / "tools/ctest-junit/selections.json", selections)
+        for name in ("lift_inventory.py", "process_inventory.py", "process-inventory.json", "ctest_selections.py"):
             shutil.copy2(diff.SUITE.parent / "integration" / name, integration)
         for name, command in (
                 ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),

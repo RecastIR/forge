@@ -1,0 +1,725 @@
+{
+  "base": "8ad875fa00ec1c9030191f0a828325993e09a683",
+  "producer": {
+    "main": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+    "candidate": "dd8282d932018ac9bb93ad807053a929016872c9",
+    "trigger": "13082889a2bcb434a190fa0b11e1164cfff4a788",
+    "candidate_and_trigger_tree": "88adc74b3c65e9dc14c879db83dcd0fcba2d39c3",
+    "tested_revision": "4229677841f8036888e3594e48a7541e592ee59c",
+    "tested_tree": "41d735b66dd9d28c2e242dfd32341422ffd52e62",
+    "run_id": "48956426210-1-4229677841f8036888e3594e48a7541e592ee59c"
+  },
+  "archive_sha256": "b1d84dd0e762e7f7377fb20824edb154e9583f3e8ad467ac334ae4af3650ff9d",
+  "aggregate": "48956426210-2-4229677841f8036888e3594e48a7541e592ee59c",
+  "authority": "Python",
+  "observations": [
+    {
+      "preset": "dev",
+      "case": "original",
+      "xml_sha256": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 0,
+      "python_stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "output_missing",
+      "xml_sha256": "533fa45bf33d99110369698c66a22a40b2c6c4eb41ca78b316a35dba5eb822a5",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "receipt_tail",
+      "xml_sha256": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "wrong_run",
+      "xml_sha256": "85ed97667e20e3c61c7abf016528fbb69a295107093367a631f2eafd228accae",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "wrong_command",
+      "xml_sha256": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "wrong_preset",
+      "xml_sha256": "73e137cb7fc1672c8ae6add52fc2efa3c032c8f03e94418c035c2e2f37013804",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "duration",
+      "xml_sha256": "5da8bb47808fc479e4744ab3d021c0515d75f8fc1d8a806aac912890be66f3f4",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 95.001s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "interval",
+      "xml_sha256": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "second_stdout",
+      "xml_sha256": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [
+        [
+          "guest_process",
+          "system-out",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "second_stderr",
+      "xml_sha256": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [
+        [
+          "guest_process",
+          "system-err",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "late_truncation",
+      "xml_sha256": "8913d67c09f31eb01321657f81264dfae875913e6100067edf6a936b2f9f4c87",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [
+        [
+          "cli",
+          "system-out",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "split_truncation",
+      "xml_sha256": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [
+        [
+          "cli",
+          "system-out",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "truncated_stdout",
+      "xml_sha256": "fea28e69468e7d6e0c2fe0ef317e75ae39a2ade8e942b2785419750c44f060c1",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-out\n"
+    },
+    {
+      "preset": "dev",
+      "case": "truncated_stderr",
+      "xml_sha256": "7b32d5c39370de10eac3fb6e3307b42fe911e7c76859a8bde05b3f25dfa12647",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-err\n"
+    },
+    {
+      "preset": "dev",
+      "case": "configured_command",
+      "xml_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+      "inventory_sha256": "7bf505b0409757c60526ec4588f04b02b1ac955f5db48d0dedf7fc72cecc829f",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "configured_lock",
+      "xml_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+      "inventory_sha256": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "missing_configuration",
+      "xml_sha256": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+      "inventory_sha256": "9496219299d0c244de2da5c964a6a2ac23824bc49a2df5051a9eef0bf0c37f24",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: dev: configured CTest inventory differs from the required suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "extra_observation",
+      "xml_sha256": "66215c235f7ad214d34bb88c51faf986de2af0deb56cadd845fcc9fbf985ed25",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "mandatory_failure",
+      "xml_sha256": "aa4d768931fcceed7810a70a007788ff3929fbde313116d2821f4ec9db64e84d",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "dev",
+      "case": "mandatory_duplicate",
+      "xml_sha256": "079527462493b6d2dffc153091831bd4281570df0c3e230e009ec609959b01be",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s, guest_process 30.1353s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "dev",
+      "case": "mandatory_skip",
+      "xml_sha256": "dc0894bad48370c76a24ceb0c5d00a4545c66038ea22e780b4c7a075ee0c66c4",
+      "inventory_sha256": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "dev",
+      "case": "missing_workspace_observations",
+      "xml_sha256": "66da1f8487308095bf3ecb23f575f67560f0a340b9d948f08d02f7cac5b46bd1",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: workspace_observations. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: workspace_observations. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "dev",
+      "case": "missing_workspace_reference",
+      "xml_sha256": "5142e5f621e7a9c36df68d9356e25ab8c07823ef50028bf0e082a53d5cc02477",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: workspace_reference. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: workspace_reference. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "dev",
+      "case": "missing_guest_process_managed",
+      "xml_sha256": "633262364a601d3e768ede9f1fff0420b7dd3d7107dd4f57ac1d559fe4dca191",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s\nRequired CTest oracles did not pass exactly once: guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process_managed. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "dev",
+      "case": "missing_entry_lifecycle_evidence",
+      "xml_sha256": "ba3656c4badaaa27443f0caede1ca86b613207661fece216b3582738042c6ce4",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "missing_from_both",
+      "xml_sha256": "ba3656c4badaaa27443f0caede1ca86b613207661fece216b3582738042c6ce4",
+      "inventory_sha256": "eb915110e7710a271f8b6c83ff302493b8055e795a65417dbc191d0fc36ac521",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: dev: configured CTest inventory differs from the required suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "nonmandatory_skipped",
+      "xml_sha256": "ba48e584a38a11f42cdaa80d6b0218dc948ac0c6620788e72c4859310e0d9474",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "nonmandatory_failure",
+      "xml_sha256": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "nonmandatory_duplicate",
+      "xml_sha256": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "overlap",
+      "xml_sha256": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 22.5534s\nRequired CTest oracles did not pass exactly once: guest_process, guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "dev",
+      "case": "managed_watchdog",
+      "xml_sha256": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+      "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.7791s, guest_process 30.1353s, guest_process_managed 65.001s\nRequired CTest oracles did not pass exactly once: guest_process_managed. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "sanitize",
+      "case": "original",
+      "xml_sha256": "7d525ce739ef5962798daf476a1f95007e2b507fd5973b7caffa948ef9ab50bc",
+      "inventory_sha256": "86bc02bf8016eb17eb1d55ce08c3aa410f84dc66823de31f8d4145ad49efa9d1",
+      "repeated_streams": [],
+      "python_exit": 0,
+      "python_stderr": "- guest_process process 57.877s (target 75s), managed 32.784s (target 50s), combined 90.661s (target 125s), observed owner span 587.616s, inter-group gap 497.373s, fixture 12.4171s. Forced cleanup excluded.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "sanitize",
+      "case": "missing_sanitizer",
+      "xml_sha256": "7d525ce739ef5962798daf476a1f95007e2b507fd5973b7caffa948ef9ab50bc",
+      "inventory_sha256": "a1cec0e570f6e8e77c0aab2cbeff0572d0ba0b0840af39c455d7ae40fadd9a00",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 12.4171s, guest_process 57.8766s, guest_process_managed 32.7841s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "original",
+      "xml_sha256": "4af326444a2a7beb00c729666cb7951d8294d5d38de8459f5a9cfb1890bc026f",
+      "inventory_sha256": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+      "repeated_streams": [],
+      "python_exit": 0,
+      "python_stderr": "- guest_process process 24.109s (target 45s), observed owner span 23.898s, inter-group gap 0.000s, fixture 9.51431s. Forced cleanup excluded.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "output_missing",
+      "xml_sha256": "333af64e7d772d91f064418b16ffa5ddda066fa4622a401e50adf926dcf7891f",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "receipt_tail",
+      "xml_sha256": "22876dfecc4dbdacc4a6330e0e722ea030286d87c4a3accbacd71d7c16f8fa9c",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "wrong_run",
+      "xml_sha256": "ea069c8aed615dc55e40db32a7af2353771feddd8d54618afa16108c7e2879bc",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "wrong_command",
+      "xml_sha256": "38c46bdb9a53ec1cc17eaa03260c51611bd905f65d156c617d0dcf8d98f2b7f7",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "wrong_preset",
+      "xml_sha256": "d66e7beaf90bf9ebb4238bf3b9cc061d651d9d784e2976b53e4f0951d2dd14c2",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "duration",
+      "xml_sha256": "986b8d247e614d2ddc88b4351ebf2fe50ef47f34d9b467099ae86496816a53f6",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 95.001s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "interval",
+      "xml_sha256": "54d60a73be7ae36edcb0a52001ff472ab0039c15f6f6d6cb5652229032cc43a6",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "second_stdout",
+      "xml_sha256": "a198574f909c2093a78f7cd10aa1a38dc196639efe96aab6fabd282892e36b8a",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [
+        [
+          "guest_process",
+          "system-out",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "second_stderr",
+      "xml_sha256": "a71334b5d0f3101eef3000b864f83b6a4a254c260d9bac810d23d33d802639ab",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [
+        [
+          "guest_process",
+          "system-err",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "late_truncation",
+      "xml_sha256": "9a241fcb5441c4b6adb27bb491c92dbe92825c71efe8d54ad6e13dd0119cd305",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [
+        [
+          "cli",
+          "system-out",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "split_truncation",
+      "xml_sha256": "0589c9e92f9c7ae11d23111278d958a9034ba25b6ed8d177cab6b9c57f12cc6a",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [
+        [
+          "cli",
+          "system-out",
+          2
+        ]
+      ],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "truncated_stdout",
+      "xml_sha256": "74658f9f3c6a16fb9f9a9b8bd78fae038a0e2e1081a3e43b4e33e2a7d53b8bed",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-out\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-out\n"
+    },
+    {
+      "preset": "release",
+      "case": "truncated_stderr",
+      "xml_sha256": "50ca8e80cccf832ced49c547a73afcade8d141193f99f7bf5833a1f544bcad66",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: cli: truncated CTest system-err\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-err\n"
+    },
+    {
+      "preset": "release",
+      "case": "configured_command",
+      "xml_sha256": "ac16bb56c334ac54650bb793eb3a117be3c92f0dcdfa3ace474e118a29da8ce4",
+      "inventory_sha256": "d982b446a648e75fdec83e7dc1d1bab545e8678c035e625c45258fa8a604c897",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: wrong native CTest command\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "configured_lock",
+      "xml_sha256": "ac16bb56c334ac54650bb793eb3a117be3c92f0dcdfa3ace474e118a29da8ce4",
+      "inventory_sha256": "0b21d9c5336dbd493bb7cceb5eb15f5130b58673ae2fd5a1fa665b17b85f36ab",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: guest_process: invalid scheduling, fixture or watchdog\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "missing_configuration",
+      "xml_sha256": "ac16bb56c334ac54650bb793eb3a117be3c92f0dcdfa3ace474e118a29da8ce4",
+      "inventory_sha256": "62cb765da8fb94ae83210e2e1c4a3e556c62becf5f64ea38385b30c59bcf640b",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: release: configured CTest inventory differs from the required suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "extra_observation",
+      "xml_sha256": "a4abefd3b4d7a0608c89f21e4a40279386ebfea3179d9323ec370171f2e31d93",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nCould not validate mandatory CTest results: incomplete configured CTest suite\n",
+      "shadow_exit": 0,
+      "shadow_stderr": ""
+    },
+    {
+      "preset": "release",
+      "case": "mandatory_failure",
+      "xml_sha256": "deee984bb3d9a2fb13299d0f7a4ef59ec6c370f6d9b3efc8bc0408684b207dca",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "release",
+      "case": "mandatory_duplicate",
+      "xml_sha256": "04acc3f98dd64eb4b38c5ab6937a530d0abec22a65cad8a2a3a789ee055c6d88",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    {
+      "preset": "release",
+      "case": "mandatory_skip",
+      "xml_sha256": "3031b33c469999292ed7783f198329ab10b364cef701d59cdb03174ce05c7970",
+      "inventory_sha256": "e5c446341f23ad5ecf0dea00b809ee1355170af2a6501723881ed044d1e55876",
+      "repeated_streams": [],
+      "python_exit": 1,
+      "python_stderr": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 9.51431s, guest_process 24.1089s\nRequired CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n",
+      "shadow_exit": 1,
+      "shadow_stderr": "Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.\n"
+    }
+  ],
+  "lazy": [
+    [
+      "missing",
+      "native_filter"
+    ],
+    [
+      "missing",
+      "release_filter"
+    ],
+    [
+      "missing",
+      "facts"
+    ],
+    [
+      "missing",
+      "release_on_release",
+      0,
+      0
+    ],
+    [
+      "missing",
+      "release_on_dev",
+      1,
+      0
+    ],
+    [
+      "missing",
+      "native_without_lifts"
+    ],
+    [
+      "missing",
+      "evidence_without_lifts"
+    ],
+    [
+      "fifo",
+      "native_filter"
+    ],
+    [
+      "fifo",
+      "release_filter"
+    ],
+    [
+      "fifo",
+      "facts"
+    ],
+    [
+      "fifo",
+      "release_on_release",
+      0,
+      0
+    ],
+    [
+      "fifo",
+      "release_on_dev",
+      1,
+      0
+    ],
+    [
+      "fifo",
+      "native_without_lifts"
+    ],
+    [
+      "fifo",
+      "evidence_without_lifts"
+    ]
+  ]
+}

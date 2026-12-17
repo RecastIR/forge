@@ -1,5 +1,7 @@
 # Compatibility at each boundary
 
+**Historical review.** See [integrated authority and current controls](reconciliation.md) for A1.EXEC.1. Replay earlier 54-name expectations at the accepted 2b.1 revision.
+
 ## What the producer actually wrote
 
 The [archive scan](reports.py) checked identities, UTF-8 decoding, XML declarations, namespace events, ElementTree facts and complete CLI results on the same bytes. [Per-member records](callers.json) separate the archive, member, producer when known, and local interpretation. All 14 declare XML 1.0 with UTF-8, without BOM or namespace declarations. All facts and gate bytes matched under the **current** policy.

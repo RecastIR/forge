@@ -11,21 +11,9 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests/integration"))
 import process_inventory as process
+from ctest_selections import BEHAVIOR as BEHAVIOR_TESTS, NATIVE as REQUIRED, RELEASE as RELEASE_REQUIRED
 from lift_inventory import GROUPS, validate_output, validate_configuration as lift_configuration
 
-
-REQUIRED = (
-    "workspace_observations", "workspace_reference", "architectural_observations", "asm_info_lifetime", "build_config", "build_provisioning", "cli", "codegen", "cpp_style", "dependencies",
-    "differential", "differential_coverage", "discovery", "executable_contract", "executable_object",
-    "executable_readiness", "execution_observation", "fixtures", "guest_checked_memory", "guest_image", "guest_imports",
-    "guest_indirect", "guest_jump", "guest_lstrlen", "guest_process", "guest_process_managed", "guest_service_abi", "guest_stack",
-    "independent_cpu_reference", "input_lifetime", "integer_semantics", *GROUPS, "lift_command", "lift_contract", "malformed", "metadata",
-    "native", "native_console", "native_executable", "recovery_contract", "runtime_c_smoke", "runtime_contract",
-    "runtime_ir_smoke", "runtime_memory_qualification", "runtime_process_admission", "runtime_reservation",
-    "runtime_sleep_adapter", "sequence_observations", "unicorn_reference_reset", "windows_differential_runner",
-    "windows_fatal_reference", "windows_fixture_manifest_validation",
-    "windows_fixture_manifests", "windows_fixture_shape", "windows_reference_runner",
-)
 
 # The mandatory filter is a subset. The complete configured native inventory
 # also includes these tests, even when both JUnit and configuration lose one.
@@ -40,13 +28,6 @@ NATIVE_TESTS = REQUIRED + (
     "runtime_target_profile", "target_contract", "windows_entry_lifecycle", "windows_provider_pair_reference",
     "windows_reference_lifecycle", "windows_reference_reliability", "windows_reference_symbolize",
 )
-
-RELEASE_REQUIRED = (
-    "cli", "execution_observation", "fixtures", "guest_process", "native_executable", "runtime_contract", "runtime_process_admission",
-)
-
-
-BEHAVIOR_TESTS = ("codegen", "native", "differential")
 
 
 def configured_commands(tests, preset):

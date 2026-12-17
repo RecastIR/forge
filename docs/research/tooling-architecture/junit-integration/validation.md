@@ -2,6 +2,8 @@
 
 Run from the repository root on the reviewed checkout, with the original Git objects available. This investigation used Linux amd64, Python 3.12.14 with the default 4,300-digit integer limit, Unicorn 2.1.4, Conan 2.34.0, CMake/CTest 4.5.1, GNU Make and GNU time 1.9. The official go1.27.4 Linux amd64 archive matched SHA-256 `7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840`. Provision dependencies before the offline build.
 
+For candidate validation use [the 2s reproduction](selection.md#portable-validation). The commands below describe the reviewed research checkout.
+
 ## Reviewed commands
 
 ```sh

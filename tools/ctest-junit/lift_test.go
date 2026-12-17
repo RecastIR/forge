@@ -10,7 +10,8 @@ const sampleInventory = `{"lift_general":{"z":{"operations":{"x":1},"subtests":[
 "lift_cyclic_state":{"s":{"operations":{},"subtests":[]}},"lift_writable_code":{"w":{"operations":{},"subtests":[]}}}`
 
 func TestInventoryOrderAndValidity(t *testing.T) {
-	groups, err := decodeInventory([]byte(sampleInventory))
+	selection := mustSelections(t)
+	groups, err := selection.decodeInventory([]byte(sampleInventory))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,11 +46,11 @@ lift record ["complete","lift_general",{}]`
 		{`"x":1`, `"x":false`}, {`"lift_general":`, `"lift_general":{},"lift_general":`},
 		{`"s":{"operations":{},"subtests":[]}`, ""},
 	} {
-		if _, err := decodeInventory([]byte(strings.Replace(sampleInventory, edit[0], edit[1], 1))); err == nil {
+		if _, err := selection.decodeInventory([]byte(strings.Replace(sampleInventory, edit[0], edit[1], 1))); err == nil {
 			t.Errorf("accepted inventory edit %q", edit)
 		}
 	}
-	if _, err := decodeInventory([]byte(sampleInventory + " {}")); err == nil {
+	if _, err := selection.decodeInventory([]byte(sampleInventory + " {}")); err == nil {
 		t.Fatal("accepted trailing value")
 	}
 }

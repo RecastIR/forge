@@ -1,10 +1,12 @@
 # Selection and standalone integration
 
-[TOOL-D13–D15](decisions.md) establish the architecture. The implementation below remains prospective. Review selections (2s), provisioning (2b), gates (2g) and filters (2f) independently.
+**Historical design.** The [reconciliation](reconciliation.md) supersedes the whole-gate proposal and its proposed session placement.
+
+[TOOL-D13–D15](decisions.md) establish the architecture. The [selection implementation](selection.md) is available on the 2s candidate. The [provisioning candidate](provisioning.md) is available for independent review. Gate and filter integration remain prospective. Review selections (2s), provisioning (2b), gates (2g) and filters (2f) independently.
 
 ## One selection owner
 
-Current [ordered Python declarations](../../../../tools/native_oracles.py#L14) expand three [lift groups](../../../../tests/integration/lift_inventory.py#L5) in place. There are 54 native names, seven Release names and three deterministic streams. The [generated Go copy](../../../../tools/ctest-junit/selections.go) records the hashes of both Python files. [selections.py](../junit-policy/selections.py) compares rendered bytes only when explicitly run. An ordinary Go build has no such freshness check.
+The [integrated incumbent](https://github.com/RecastIR/forge/blob/cd3a0bbe59dfc94000d8213194b713c0bbe07333/tools/native_oracles.py#L14) expanded three lift groups in place. The historical generated Go copy recorded the hashes of both Python files. The 2s candidate uses a [shared JSON source](../../../../tools/ctest-junit/selections.json) for both languages.
 
 | Choice | Distribution and source review | Cost and failure modes | Disposition |
 | --- | --- | --- | --- |
@@ -20,7 +22,7 @@ Embed the file using `go:embed`. A private Python data loader in `tests/integrat
 
 ## Build once
 
-Propose `make tools-ctest-junit`, a dedicated explicit Make target analogous to [TOOL.1](../../../../tools/build-shared-scalar.sh). Ordinary Make, provision, runtime and unrelated CTest targets gain no Go prerequisite. Use `<BUILD_ROOT>/tools/bin/ctest-junit` with default `build`. The new target and launcher described here are future work.
+Propose `make tools-ctest-junit`, a dedicated explicit Make target analogous to [TOOL.1](../../../../tools/build-shared-scalar.sh). Ordinary Make, provision, runtime and unrelated CTest targets gain no Go prerequisite. Use `<BUILD_ROOT>/tools/bin/ctest-junit` with default `build`. See the [implemented target and session interface](provisioning.md#developer-interface). The gate and filter callers described below are planned handoffs.
 
 1. Resolve relative roots from the physical repository root and accept absolute paths. Reuse TOOL.1 checks for Git metadata, tracked trees, aliases, build-owned directories, unrelated files and symlinks. Quote spaces throughout. Restrict this prototype to stable, trusted source and build directories, one checkout per root. Require native Linux/Darwin amd64 or arm64, reject translated Darwin builds. Native Forge production remains Darwin arm64.
 2. Parse the single exact `toolchain go1.27.4` in [tools/go.mod](../../../../tools/go.mod). Use the official host archive with verified checksum or an equivalently verified job install. Check `go version`, host OS and architecture. No automatic upgrade. Build in `tools` with the standard library, clean environment, trusted PATH, `GOTOOLCHAIN=local GOWORK=off GOENV=off GOPROXY=off GOSUMDB=off GOFLAGS= CGO_ENABLED=0`, explicit native GOOS/GOARCH and `GOCACHE=<BUILD_ROOT>/tools/cache/<pin>-<os>-<arch>`. Run `go build -mod=readonly -trimpath -buildvcs=false -o STAGED ./ctest-junit`. The compilation cache owns compiled objects only.
@@ -46,20 +48,8 @@ The official compressed 1.27.4 archives are 68,231,011 bytes for Darwin arm64 an
 
 ## Standalone boundary
 
-Work from [the actual launcher](../../../../tools/test-forge.sh#L85). Keep `set -eu`, subshell scope, worker validation before build side effects, `FORGE_TEST_RUN_ID`, provisioning flag, absolute BUILD_ROOT, matched native 900 s timeout, native 1 MiB passed and failed limits and Release 1 MiB passed limit. These are separate proposed call sites in the existing shell scopes. Each report path is `$BUILD_ROOT/<preset>/required-tests.xml`.
+[The integrated launcher](../../../../tools/test-forge.sh) retains Python authority. After Dev or Sanitize Make succeeds, the oracle stage calls `python3 -B tools/native_oracles.py --preset "$preset" "$result"`. A failed Make uses the same command for diagnostics and exits with the Make status. Preserve process summaries and the matched timeout.
 
-```sh
-# After a successful Dev or Sanitize CTest stage
-"$reader" --policy --root "$repo" --suite native -- "$result"
+Release still runs `python3 -B tools/native_oracles.py --suite release --ctest-regex` before Make. It checks each failure explicitly and calls `python3 -B tools/native_oracles.py --suite release --preset release "$result"` on success. Both output limits are 1 MiB. Keep the terminal dollar doubled for Make, a single anchor through shlex and the same fixture-expanded CTest selection.
 
-# In release_tests, before Make
-selection=$("$reader" --policy --root "$repo" --suite release --ctest-regex) || exit "$?"
-
-# In release_tests, after a successful Make invocation
-"$reader" --policy --root "$repo" --suite release -- "$result"
-```
-
-- **2g.** Keep `stage debug` for Dev and `stage sanitize`, then `dev_oracles` and `sanitize_oracles`. Remove only the previous report before CTest. A failed Make step stops native validation and retains its XML. Preserve the action's inventory recovery. For Release, keep the outer `stage release release_tests || status=1` and explicit checks inside it because the conditional can suppress shell errexit. Keep successful validation silent, rejection stderr intact and timing rows faithful to child status. No stale XML or silent retry.
-- **2f.** Change the filter substitution independently. Output ends in exactly one LF. Command substitution strips it. Keep the exact `-R` argument from [release_tests](../../../../tools/test-forge.sh#L105), including its escaped terminal dollar in the quoted Make assignment. The pattern inside the raw Make argument ends in `$$`, [Make export](../../../../Makefile) consumes one and [shlex.split](../../../../cmake/workflow.py#L291) passes one anchored regex to CTest. Reject empty or unexpected filter output before Make. Confirm exact names in configured and executed inventories including fixture expansion. Dev and Sanitize run full suites, never the mandatory-only filter.
-- Keep Release report removal before filter generation, preserve `required-tests.xml` on rejection, and continue independent Xcode and layout stages. On unavailable tools, fail the affected stage visibly even if its previous XML exists. Do not publish stale diagnostics as current results. See [compatibility controls](diagnostics.md).
-- After all four reviews, prefer the [combined qualification and activation](qualification.md#allocation-proposal-only) on one exact revision. If obligations cannot be met together, reassess the evidence and predecessor for each proposed boundary before seeking authorization. Canonical shared ownership remains a prerequisite in every sequence.
+See the [revised 2g handoff](reconciliation.md#revised-2g-handoff) for the narrow future boundary. Filter migration needs separate review.

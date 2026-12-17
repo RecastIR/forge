@@ -83,16 +83,16 @@ func (cases *orderedCases) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	return err
 }
 
-func decodeInventory(raw []byte) (liftInventory, error) {
+func (selection selections) decodeInventory(raw []byte) (liftInventory, error) {
 	var groups liftInventory
 	if err := json.Unmarshal(raw, &groups); err != nil {
 		return nil, err
 	}
-	if len(groups) != len(liftGroups) {
+	if len(groups) != len(selection.Groups) {
 		return nil, errors.New("unexpected lift group inventory")
 	}
 	seen := make(map[string]bool)
-	for _, group := range liftGroups {
+	for _, group := range selection.Groups {
 		if len(groups[group]) == 0 {
 			return nil, fmt.Errorf("empty or missing group %s", group)
 		}
@@ -106,13 +106,13 @@ func decodeInventory(raw []byte) (liftInventory, error) {
 	return groups, nil
 }
 
-func loadInventory(root string) (liftInventory, error) {
+func (selection selections) loadInventory(root string) (liftInventory, error) {
 	path := filepath.Join(root, "tests", "integration", "lift-inventory.json")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	groups, err := decodeInventory(data)
+	groups, err := selection.decodeInventory(data)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}

@@ -1,162 +1,235 @@
 {
-  "status": "proposal only, no successors approved or activated",
-  "base": "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
-  "decision_review": "0b5643d1d2a078a91acd0b8614d20b6bd30e8a12",
-  "decisions": "TOOL-D13 through TOOL-D18 accepted with sequencing amendment",
+  "status": "TOOL.2d.2r proposal only, Python gate authoritative, no successor activated",
+  "base": "8ad875fa00ec1c9030191f0a828325993e09a683",
+  "historical_proposals": {
+    "950b4851fb4257b49e20fdb727b8e31665799d6b": {
+      "base": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+      "proposal_sha256": "6febc25ffade3beea11bfd84a0fc7920403ca44bf7ca4c99fa60cadbfc84cfd7"
+    },
+    "633a533ff57ff335d38abb880dd3b5ffdaf7641c": {
+      "base": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+      "proposal_sha256": "3de43ee277825c893a3e42f0934b5919ae039e176ab7cf501822a2fa5bc802fe"
+    },
+    "00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec": {
+      "base": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+      "proposal_sha256": "b94ac9ed6637822ccad4345653b22c2ee99b38b82b9698039ae1a6f44d45a861"
+    },
+    "fd346e789b313d09f4f29c9b4aeea6312c910fab": {
+      "base": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+      "proposal_sha256": "a887075140f9c92825223af6430b0eb5758a6d53b1feef57ee94fdd1b7b0ef58"
+    }
+  },
   "selection": {
     "owner": "tools/ctest-junit/selections.json",
     "python_loader": "tests/integration/ctest_selections.py",
     "go_loader": "tools/ctest-junit/selections.go",
-    "generated_definitions_allowed": false
+    "configured_native_owner": "tools/native_oracles.py",
+    "process_owner": [
+      "tests/integration/process-inventory.json",
+      "tests/integration/process_evidence_fixtures.py",
+      "tests/integration/process_execution.py",
+      "tests/integration/process_inventory.py",
+      "tests/integration/test_process.py",
+      "tests/integration/test_process_inventory.py"
+    ]
   },
-  "deferred": [
-    "scoped immutable reuse investigation",
-    "producer delegation",
-    "retirement"
-  ],
-  "retain": "Python in-process callers, independent rereads, producer admission and aggregate verification",
-  "unresolved": "null future digests require final source, reviewed predecessor and complete form projection",
-  "preserve": "case, manifest, inputs, definitions, configurations, scope, limitations, observations, comparison policy, references, all original form obligations and associations except selected ID",
-  "applicability": "Only this integrated base. Recompute for any drift. No fresh execution or support claim.",
-  "stages": {
-    "tool2d2": {
-      "reviews": [
-        "tool2d2s",
-        "tool2d2b",
-        "tool2d2g",
-        "tool2d2f"
-      ],
-      "change": [
-        ".github/actions/native-test/action.yml",
-        ".github/actions/presets-quality/action.yml",
-        "Makefile",
-        "tests/differential/test_coverage.py",
-        "tests/integration/lift_inventory.py",
-        "tests/integration/test_build.py",
-        "tools/ctest-junit/selections.go",
-        "tools/native_oracles.py",
-        "tools/test-forge.sh"
-      ],
-      "bind": [
-        ".github/actions/presets-quality/action.yml",
-        "CMakePresets.json",
-        "Makefile",
-        "cmake/workflow.py",
-        "tests/differential/test_coverage.py",
-        "tests/integration/ctest_selections.py",
-        "tests/integration/test_build.py",
-        "tools/build-ctest-junit.sh",
-        "tools/ctest-junit/lift.go",
-        "tools/ctest-junit/main.go",
-        "tools/ctest-junit/parse.go",
-        "tools/ctest-junit/policy.go",
-        "tools/ctest-junit/selections.go",
-        "tools/ctest-junit/selections.json",
-        "tools/ctest-junit/xml_compat.go",
-        "tools/go.mod"
-      ],
-      "evidence": [
-        "Darwin provisioning",
-        "adverse controls",
-        "aggregate",
-        "compatibility",
-        "concurrency",
-        "executable identity",
-        "filter",
-        "gate",
-        "installed cost",
-        "ordinary",
-        "producer",
-        "registration",
-        "replay",
-        "selection",
-        "trial"
-      ],
-      "prerequisite": "shared data consumed by both languages before any active Go authority",
-      "applies_to": "all listed contracts via changed whole-file bindings",
-      "to_sha256": null,
-      "to_form_sha256": null
+  "retain": "Python preflight, process and full-suite admission, summaries, producer and aggregate verification",
+  "preserve": "All retained observations, form obligations, inputs, references, limitations and comparison policy",
+  "unresolved": "Reassess source closure at separately reviewed 2g and 2f and freeze before qualification",
+  "tool2d2r": {
+    "selected_contracts": 29,
+    "affected_forms": 29,
+    "retained_observations": 459,
+    "integrated_source_paths": 134,
+    "projected_distinct_source_paths": 160,
+    "direct_changes": [
+      "Makefile",
+      "tests/differential/test_coverage.py",
+      "tests/integration/lift_inventory.py",
+      "tools/native_oracles.py"
+    ],
+    "dynamic_inputs": {
+      "compilation-units": {
+        "count": 20,
+        "paths_and_sha256_digest": "6680089e4922157b3c3c4b9e8e5a6ebfea6c0eb6e064b248ac960e059c4f75d4"
+      },
+      "block-recovery": {
+        "count": 21,
+        "paths_and_sha256_digest": "b14b8bd5dcaf402729d2984dc253eef9f43a99b5b773604c5d05997dcd9d6221"
+      },
+      "native_differential": {
+        "count": 102,
+        "paths_and_sha256_digest": "1e109fcc288b5c454f67fef02da3a5b85302994b543facdacd528b5fff0e1aca"
+      }
+    },
+    "shared_scalar_inputs": {
+      ".github/actions/llvm/action.yml": "68cadff97b06fba2b8ab2ea5a05e5b209a3d1dac7009107a6577c91aeae140d3",
+      "cmake/ci_host.py": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+      "docs/research/shared-scalar-memory/fixtures/atomic-access.ll": "678b52c2c9410254c5cb8d6106bf4d291fb8b2e83408fc94eda02cd1e54cde56",
+      "docs/research/shared-scalar-memory/fixtures/helpers.cpp": "698e493609ed7edb9400f2f68493c4c6f02bd415b8bc369ec110b0a8c623b57d",
+      "docs/research/shared-scalar-memory/fixtures/helpers.h": "56d610542f1ce3ce576ef2ef202a0a1d5f810bb4c32138357c08a2a1bc45dd65",
+      "docs/research/shared-scalar-memory/fixtures/native.cpp": "067ef47cec4886437b63c7b021582494d8d341925f693c789e897b7b501cc58a",
+      "docs/research/shared-scalar-memory/fixtures/optimization.ll": "0ffd24f4c2745650f5b29b71a6fcf13035c8117975eca91f5303cc3543705e83",
+      "tools/go.mod": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+      "tools/internal/research/harness.go": "fb6d802a1414bb4b330e73b4d9b815d914cc59150ac3d8562efabbd119f7c9dd",
+      "tools/internal/research/identity.go": "b61dd10dad359c4ce68d611faeb95ca32dbd769d7f2ac00e71331b20cf9fbb81",
+      "tools/internal/research/stats.go": "c7457d40152a1c57211ce9eeef7b0bc44ad57344ecb8bc61bd314e420bf6947c",
+      "tools/internal/research/stats_test.go": "56c6aa3473e15dc9c688b7417519493ae9b217a6ec9f642a3af40cd39bc4321b",
+      "tools/shared-scalar/capture.go": "89a116de2da2266da6f7d75d65c0be752abc5e024f505c4596d394b2a6d578d1",
+      "tools/shared-scalar/coverage_test.go": "faabe8820bbb0e7f83004b227bb3aa765b1e66cff5050908fd05dbd605b6e90a",
+      "tools/shared-scalar/evidence_test.go": "5ad8dbf91ba3316c235d766581917a5afa8d8d5fe0d26f0b6f50729a80f366b6",
+      "tools/shared-scalar/main.go": "4cf88d31a0fef7d647f184899d713f0ebca1866ea147f11cef0f371892bfb9f8",
+      "tools/shared-scalar/process.go": "4a543716da99dfe25e851e3febdc102ef07fca8ce3cb24072d55efc4a3bfdf85",
+      "tools/shared-scalar/process_test.go": "cb8a6a40b6ac0e54d50702decc87afd7776bf2746db0ae24024213a153f67dd0",
+      "tools/shared-scalar/protocol.go": "e0e57cc6deeb9850bf341e2a5052ffb27617e507cd20ae0fecca17367ec5e595",
+      "tools/shared-scalar/protocol_test.go": "240517d3fedde62a61cea098fba4ec5b19181fa3ab3074e82bf7c9884980896f",
+      "tools/shared-scalar/validate.go": "3ff6a61f25bbb2d2fcfd03ca2d2a7ce6b51a05e7542f27b19a84cf179a0e5033"
+    },
+    "managed_capture_source_closures": {
+      "LEGACY_SOURCE_PATHS": {
+        "count": 19,
+        "sha256": "41b74287fdf7e96067a315680be53fa56621e6955111c779b7153e26a60ba480"
+      },
+      "PRE_HOST_SOURCE_PATHS": {
+        "count": 26,
+        "sha256": "ac05e523c9edd09669182cd0237d81904d106ea0f1ecb642f3414d22bf286a09"
+      },
+      "PRE_EXEC_SOURCE_PATHS": {
+        "count": 30,
+        "sha256": "a79a0bdd1ce28d532c265a03bb3256996646105494c880062e362a949503fd09"
+      },
+      "PRE_SPLIT_SOURCE_PATHS": {
+        "count": 31,
+        "sha256": "26d6e8804e6449f0289174233a4031a09a1227814f69cd63d2a6aaee8dad6c9d"
+      },
+      "SOURCE_PATHS": {
+        "count": 34,
+        "sha256": "b2a08e14227ed7253fb2a00b3b885eb445f837fe6789576c1c430c491c3ad583"
+      }
+    },
+    "pilot_source_changes": [
+      "tests/differential/test_coverage.py",
+      "tests/integration/ctest_selections.py",
+      "tests/integration/lift_inventory.py",
+      "tests/integration/test_ctest_junit_provisioning.py"
+    ],
+    "receipt_schema": 2,
+    "quick_sha256": "f8e6a8b4b2e4f1a37c6b4de7464aec79a5a31f08ab497d1cdedf36542784924f",
+    "observed_build_target": {
+      "arch": "amd64",
+      "os": "linux"
+    },
+    "inputs": {
+      "compilation": {
+        "tools/ctest-junit/lift.go": "46dcee4efa6251b996f77d8682b98164dff2d6d0f67513ffd84ec6360ee1bff9",
+        "tools/ctest-junit/main.go": "de8699285fd18a4124e2fb6a92e058719dd148f8461542feb380ee8e5640a595",
+        "tools/ctest-junit/parse.go": "165e43eb0246f9f46fd33cdb63130b9977196d2dd4079dc6026874415b0ba3ce",
+        "tools/ctest-junit/policy.go": "ed20069285485fbcf8972fbaf95ea889c4acf1cbe8205e705ef3560b4c585388",
+        "tools/ctest-junit/selections.go": "e945247564f84edb3268e7a9eda87c617e7778bb8ed3eb19dd8325970dcdb5bd",
+        "tools/ctest-junit/selections.json": "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4",
+        "tools/ctest-junit/xml_compat.go": "8b577b636dd2dab59ac36e82d2acc6964600dde64b65706ee143803f6cd219ed",
+        "tools/go.mod": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63"
+      },
+      "cross_language": {
+        "tests/integration/ctest_selections.py": "e5140f737ad2dda65c671d1d765abac3d6558f3880cd9ed082e4bd108d073b6a",
+        "tests/integration/lift_inventory.py": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5",
+        "tools/native_oracles.py": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+      },
+      "provisioning": {
+        "tools/build-ctest-junit.sh": "ed7c4ea7eccd1a0f5adaf87e6e9d21682f29f923dbd9fea954857e8a35d9fac4",
+        "tools/ctest-junit-go-distributions.json": "4bca55a2aaadfd671833d007eab99c1a935e6ae1943c9194ec1621a8bb0253ed",
+        "tools/provision_ctest_junit.py": "c91120bf0c76206dd44fe29ff5f519a1f11188b28cc784aaf5ff1d6067d4b428"
+      },
+      "selection_sha256": "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4"
     }
   },
-  "independent_reviews": {
-    "tool2d2s": {
-      "purpose": "canonical shared selection data and both loaders",
-      "change": [
-        "tools/native_oracles.py",
-        "tests/integration/lift_inventory.py",
-        "tools/ctest-junit/selections.go",
-        "tests/differential/test_coverage.py"
-      ],
+  "stages": {
+    "tool2d2": {
       "bind": [
-        "tools/ctest-junit/selections.json",
-        "tests/integration/ctest_selections.py",
-        "tools/ctest-junit/selections.go"
-      ],
-      "evidence": [
-        "selection",
-        "registration",
-        "producer",
-        "trial"
-      ]
-    },
-    "tool2d2b": {
-      "purpose": "build once and verify executable identity",
-      "change": [
-        "Makefile",
+        ".github/actions/ctest-junit-provision/action.yml",
         ".github/actions/native-test/action.yml",
         ".github/actions/presets-quality/action.yml",
-        "tests/integration/test_build.py"
-      ],
-      "bind": [
+        ".github/workflows/bench-native.yml",
+        ".github/workflows/ci.yml",
+        "CMakePresets.json",
+        "Makefile",
+        "cmake/workflow.py",
+        "docs/research/tooling-architecture/junit-integration/current.json",
+        "docs/research/tooling-architecture/junit-integration/current.py",
+        "docs/research/tooling-architecture/junit-policy/compare.py",
+        "docs/research/tooling-architecture/junit-policy/footprint.py",
+        "docs/research/tooling-architecture/junit-policy/mutations.py",
+        "docs/research/tooling-architecture/junit-policy/selection_checks.py",
+        "tests/differential/compare_hosts.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/qualification_evidence.py",
+        "tests/differential/reference/workspace_reference.py",
+        "tests/differential/test_coverage.py",
+        "tests/differential/workspace.py",
+        "tests/integration/ctest_selections.py",
+        "tests/integration/lift-inventory.json",
+        "tests/integration/lift_inventory.py",
+        "tests/integration/process-inventory.json",
+        "tests/integration/process_evidence_fixtures.py",
+        "tests/integration/process_execution.py",
+        "tests/integration/process_inventory.py",
+        "tests/integration/test_build.py",
+        "tests/integration/test_ctest_junit_provisioning.py",
+        "tests/integration/test_process.py",
+        "tests/integration/test_process_inventory.py",
+        "tests/integration/test_qualify_native_ctest.py",
+        "tools/build-ctest-junit.sh",
+        "tools/ctest-junit-go-distributions.json",
+        "tools/ctest-junit/benchmark_test.go",
         "tools/ctest-junit/lift.go",
+        "tools/ctest-junit/lift_test.go",
         "tools/ctest-junit/main.go",
         "tools/ctest-junit/parse.go",
         "tools/ctest-junit/policy.go",
+        "tools/ctest-junit/policy_test.go",
+        "tools/ctest-junit/selection_test.go",
         "tools/ctest-junit/selections.go",
+        "tools/ctest-junit/selections.json",
+        "tools/ctest-junit/testdata/selection-controls.json",
         "tools/ctest-junit/xml_compat.go",
         "tools/go.mod",
-        "tools/build-ctest-junit.sh",
+        "tools/host_evidence.py",
+        "tools/native_oracles.py",
+        "tools/provision_ctest_junit.py",
+        "tools/qualify-native-ctest.py",
+        "tools/test-forge.sh"
+      ],
+      "change": [
+        ".github/actions/ctest-junit-provision/action.yml",
         "Makefile",
-        ".github/actions/presets-quality/action.yml",
-        "tests/integration/test_build.py"
+        "docs/research/tooling-architecture/junit-integration/current.json",
+        "docs/research/tooling-architecture/junit-integration/current.py",
+        "docs/research/tooling-architecture/junit-policy/compare.py",
+        "docs/research/tooling-architecture/junit-policy/footprint.py",
+        "docs/research/tooling-architecture/junit-policy/mutations.py",
+        "docs/research/tooling-architecture/junit-policy/selection_checks.py",
+        "tests/differential/test_coverage.py",
+        "tests/integration/ctest_selections.py",
+        "tests/integration/lift_inventory.py",
+        "tests/integration/test_ctest_junit_provisioning.py",
+        "tools/build-ctest-junit.sh",
+        "tools/ctest-junit-go-distributions.json",
+        "tools/ctest-junit/benchmark_test.go",
+        "tools/ctest-junit/lift.go",
+        "tools/ctest-junit/lift_test.go",
+        "tools/ctest-junit/main.go",
+        "tools/ctest-junit/policy.go",
+        "tools/ctest-junit/policy_test.go",
+        "tools/ctest-junit/selection_test.go",
+        "tools/ctest-junit/selections.go",
+        "tools/ctest-junit/selections.json",
+        "tools/ctest-junit/testdata/selection-controls.json",
+        "tools/native_oracles.py",
+        "tools/provision_ctest_junit.py"
       ],
-      "evidence": [
-        "Darwin provisioning",
-        "concurrency",
-        "executable identity",
-        "installed cost"
-      ]
-    },
-    "tool2d2g": {
-      "purpose": "standalone native and Release gates",
-      "change": [
-        "tools/test-forge.sh",
-        "tests/differential/test_coverage.py"
-      ],
-      "bind": [
-        "tests/differential/test_coverage.py"
-      ],
-      "evidence": [
-        "gate",
-        "producer",
-        "adverse controls"
-      ]
-    },
-    "tool2d2f": {
-      "purpose": "CTest filter generation and transport",
-      "change": [
-        "tools/test-forge.sh",
-        "tests/differential/test_coverage.py"
-      ],
-      "bind": [
-        "cmake/workflow.py",
-        "CMakePresets.json",
-        "tests/differential/test_coverage.py"
-      ],
-      "evidence": [
-        "filter",
-        "registration"
-      ]
+      "generic_gate_sha256": null,
+      "filter_sha256": null,
+      "activation": null
     }
   },
   "runtime": {
@@ -166,546 +239,890 @@
     "report_sha256": null,
     "configured_inventory_sha256": null,
     "producer_revision": null,
-    "receipt": "resolve for each authorized platform, role, run and attempt"
+    "receipt": "resolve separately for each qualified producer, run and attempt"
   },
   "current_bindings": {
+    ".github/actions/ctest-junit-provision/action.yml": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "3270b97ab5e95926f3001786ca9a31a03da52e471916a772e952a9d5f1d025d4"
+    },
+    ".github/actions/differential-test/action.yml": {
+      "selected_count": 19,
+      "integrated_sha256": "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84",
+      "candidate_sha256": "011f8af26bb3ea925229adb121ab8d29201a76060e5cda53d6514f191b2f6a84"
+    },
     ".github/actions/native-test/action.yml": {
       "selected_count": 29,
-      "base_sha256": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+      "integrated_sha256": "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735",
+      "candidate_sha256": "3144c33428847ca5743d228a2bb369226093f6c0cef5bb28acb2af4359fc8735"
     },
     ".github/actions/presets-quality/action.yml": {
-      "selected_count": 0,
-      "base_sha256": "8190fd3d1dd8ab93bc390d73feb7db04ce7afbe28e46b0049eb81462bc985a14"
+      "selected_count": 29,
+      "integrated_sha256": "ecf99a5a6b42245de048c0e2f2933ebf6cdee2dfb7ebc391eeb30aa2ebedbee1",
+      "candidate_sha256": "ecf99a5a6b42245de048c0e2f2933ebf6cdee2dfb7ebc391eeb30aa2ebedbee1"
     },
     ".github/workflows/bench-native.yml": {
       "selected_count": 0,
-      "base_sha256": "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c"
+      "integrated_sha256": "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c",
+      "candidate_sha256": "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c"
     },
     ".github/workflows/ci.yml": {
       "selected_count": 10,
-      "base_sha256": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb"
+      "integrated_sha256": "2016ef76ba7e7ecef4904debd8695eb4f9212a295d2f5e97a963812dfa2ec43a",
+      "candidate_sha256": "2016ef76ba7e7ecef4904debd8695eb4f9212a295d2f5e97a963812dfa2ec43a"
     },
     "CMakeLists.txt": {
       "selected_count": 29,
-      "base_sha256": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7"
+      "integrated_sha256": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+      "candidate_sha256": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7"
     },
     "CMakePresets.json": {
-      "selected_count": 0,
-      "base_sha256": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30"
+      "selected_count": 29,
+      "integrated_sha256": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30",
+      "candidate_sha256": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30"
     },
     "Makefile": {
-      "selected_count": 0,
-      "base_sha256": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116"
+      "selected_count": 29,
+      "integrated_sha256": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+      "candidate_sha256": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+    },
+    "cmake/ci_host.py": {
+      "selected_count": 29,
+      "integrated_sha256": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+      "candidate_sha256": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce"
     },
     "cmake/dependencies.cmake": {
-      "selected_count": 19,
-      "base_sha256": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e"
+      "selected_count": 29,
+      "integrated_sha256": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+      "candidate_sha256": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e"
     },
     "cmake/llvm.cmake": {
       "selected_count": 29,
-      "base_sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483"
+      "integrated_sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+      "candidate_sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483"
     },
     "cmake/native_archive.cmake": {
-      "selected_count": 10,
-      "base_sha256": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682"
+      "selected_count": 29,
+      "integrated_sha256": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+      "candidate_sha256": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682"
     },
     "cmake/native_target.cmake": {
-      "selected_count": 10,
-      "base_sha256": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c"
+      "selected_count": 29,
+      "integrated_sha256": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+      "candidate_sha256": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c"
     },
     "cmake/native_target.h.in": {
-      "selected_count": 10,
-      "base_sha256": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c"
+      "selected_count": 29,
+      "integrated_sha256": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+      "candidate_sha256": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c"
     },
     "cmake/runtime_target.cmake": {
-      "selected_count": 10,
-      "base_sha256": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79"
+      "selected_count": 29,
+      "integrated_sha256": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+      "candidate_sha256": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79"
     },
     "cmake/workflow.py": {
-      "selected_count": 0,
-      "base_sha256": "8615cae38ac84ea51750cfcee60a364dac2ee6ae27004766f9f3d6b475a2e83a"
+      "selected_count": 29,
+      "integrated_sha256": "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+      "candidate_sha256": "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e"
     },
     "compiler/CMakeLists.txt": {
-      "selected_count": 10,
-      "base_sha256": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7"
+      "selected_count": 29,
+      "integrated_sha256": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+      "candidate_sha256": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7"
     },
     "docs/research/cpu3e-memory-events/capture_linux.py": {
       "selected_count": 10,
-      "base_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da"
+      "integrated_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+      "candidate_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da"
+    },
+    "docs/research/evidence_revisions.py": {
+      "selected_count": 29,
+      "integrated_sha256": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84",
+      "candidate_sha256": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84"
+    },
+    "docs/research/guest-instruction-qualification/applicability.py": {
+      "selected_count": 29,
+      "integrated_sha256": "275e2252c7064c1c80e035402f0b276dcc1d9e6dc0e285372578c488a55d3729",
+      "candidate_sha256": "275e2252c7064c1c80e035402f0b276dcc1d9e6dc0e285372578c488a55d3729"
+    },
+    "docs/research/guest-instruction-qualification/pilot.py": {
+      "selected_count": 29,
+      "integrated_sha256": "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f",
+      "candidate_sha256": "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f"
+    },
+    "docs/research/tooling-architecture/junit-integration/current.json": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "bf146978460237cbd2819730daf81b3de8073611e20206703b9cebf4d2cae4ab"
+    },
+    "docs/research/tooling-architecture/junit-integration/current.py": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "9fcbf0eb0d8236775115d46e25bf7d623cf0b3d5156c38b92f3f21a78c7bd963"
+    },
+    "docs/research/tooling-architecture/junit-policy/compare.py": {
+      "selected_count": 0,
+      "integrated_sha256": "db8997053220270611051e4cceb53de6974b35582c7c6dde1ed4bc3331fccd5c",
+      "candidate_sha256": "2ec8981c49b19e48a16051977cd4d2f522c7460e307747801344ca5dfc5323bd"
+    },
+    "docs/research/tooling-architecture/junit-policy/footprint.py": {
+      "selected_count": 0,
+      "integrated_sha256": "2f7fbc425ddad82947ca5d36d6492819d4d436345caddd948e585935ef968b65",
+      "candidate_sha256": "ad987b9ffbbcb319338f7596a0ee7baed7dd1a65562b3710a0e596517471578e"
+    },
+    "docs/research/tooling-architecture/junit-policy/mutations.py": {
+      "selected_count": 0,
+      "integrated_sha256": "ed97a1cbe849244785713d94b59cf3b8dfe2c72f2fef6323dab85b0dfabd8141",
+      "candidate_sha256": "e3e713d9d82c1bc195ed05ab4aa47f40855ac86c82e7dd3e74609271f2295c53"
+    },
+    "docs/research/tooling-architecture/junit-policy/selection_checks.py": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "9c0d2b24f55e2d1e2caddcaec3192db49e14d667d1da2a3de74f707536fb2820"
     },
     "runtime/CMakeLists.txt": {
-      "selected_count": 10,
-      "base_sha256": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2"
+      "selected_count": 29,
+      "integrated_sha256": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+      "candidate_sha256": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2"
     },
     "tests/CMakeLists.txt": {
       "selected_count": 29,
-      "base_sha256": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317"
+      "integrated_sha256": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+      "candidate_sha256": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01"
     },
     "tests/benchmarks/compilation/profile_ownership.py": {
       "selected_count": 19,
-      "base_sha256": "c091dd68b79e2393e2db982030f1ab6426fc011927bcb87067abe38961718cdc"
+      "integrated_sha256": "c091dd68b79e2393e2db982030f1ab6426fc011927bcb87067abe38961718cdc",
+      "candidate_sha256": "c091dd68b79e2393e2db982030f1ab6426fc011927bcb87067abe38961718cdc"
     },
     "tests/differential/build.py": {
       "selected_count": 19,
-      "base_sha256": "0beb792183cbd96a38cdc54ada8087cc8277ecf16b35326a86242d36b0a6afa0"
+      "integrated_sha256": "0beb792183cbd96a38cdc54ada8087cc8277ecf16b35326a86242d36b0a6afa0",
+      "candidate_sha256": "0beb792183cbd96a38cdc54ada8087cc8277ecf16b35326a86242d36b0a6afa0"
     },
     "tests/differential/caller_tables.py": {
       "selected_count": 19,
-      "base_sha256": "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd"
+      "integrated_sha256": "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd",
+      "candidate_sha256": "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd"
     },
     "tests/differential/compare_hosts.py": {
-      "selected_count": 0,
-      "base_sha256": "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de"
+      "selected_count": 29,
+      "integrated_sha256": "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+      "candidate_sha256": "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de"
     },
     "tests/differential/comparison.py": {
-      "selected_count": 19,
-      "base_sha256": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff"
+      "selected_count": 29,
+      "integrated_sha256": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+      "candidate_sha256": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff"
     },
     "tests/differential/coverage_report.py": {
-      "selected_count": 19,
-      "base_sha256": "a625b839738d3c74c7d60ef94d203de8417418fff32ac82a19aaa3433002231d"
+      "selected_count": 29,
+      "integrated_sha256": "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+      "candidate_sha256": "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8"
     },
     "tests/differential/differential.py": {
       "selected_count": 19,
-      "base_sha256": "b467dac5b7e698d85e1ecaa9eba042d66b8523c6e6df6a996e295e95dd0a869f"
+      "integrated_sha256": "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148",
+      "candidate_sha256": "da97d563633a3b8ab85ab52ad555fd95128d859228b1154a0977d9ae87d12148"
     },
     "tests/differential/evidence.py": {
       "selected_count": 19,
-      "base_sha256": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c"
+      "integrated_sha256": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+      "candidate_sha256": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c"
     },
     "tests/differential/fixture_images.py": {
       "selected_count": 19,
-      "base_sha256": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638"
+      "integrated_sha256": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+      "candidate_sha256": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638"
     },
     "tests/differential/fixtures/CMakeLists.txt": {
       "selected_count": 19,
-      "base_sha256": "0e3f0fdaf06d3b91fe5e5676ee3a86d3305bf2ed9fd6e596a988303205721b99"
+      "integrated_sha256": "ea46e520d501def8280b1c0700c8bd38543af4c61829b4902d18d9feeda1f997",
+      "candidate_sha256": "ea46e520d501def8280b1c0700c8bd38543af4c61829b4902d18d9feeda1f997"
     },
     "tests/differential/fixtures/arithmetic/architectural_observations.S": {
       "selected_count": 5,
-      "base_sha256": "bbe04817a5dd5b9841670edfddd297d9430ac9a9fc7e869a626606d446708bbc"
+      "integrated_sha256": "bbe04817a5dd5b9841670edfddd297d9430ac9a9fc7e869a626606d446708bbc",
+      "candidate_sha256": "bbe04817a5dd5b9841670edfddd297d9430ac9a9fc7e869a626606d446708bbc"
     },
     "tests/differential/fixtures/arithmetic/decimal_pairs.h": {
       "selected_count": 19,
-      "base_sha256": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b"
+      "integrated_sha256": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+      "candidate_sha256": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b"
     },
     "tests/differential/fixtures/arithmetic/imul_immediate.S": {
       "selected_count": 1,
-      "base_sha256": "5a64c700fdad225555e5ea8bda39f421269a301deb9a8cefd4ce4628194f226a"
+      "integrated_sha256": "5a64c700fdad225555e5ea8bda39f421269a301deb9a8cefd4ce4628194f226a",
+      "candidate_sha256": "5a64c700fdad225555e5ea8bda39f421269a301deb9a8cefd4ce4628194f226a"
     },
     "tests/differential/fixtures/arithmetic/imul_vectors.json": {
       "selected_count": 1,
-      "base_sha256": "5b05eb7abb4b5d1f575bf328dc6e7a79b9ccf61493502f5a0f17a1a2bea23916"
+      "integrated_sha256": "5b05eb7abb4b5d1f575bf328dc6e7a79b9ccf61493502f5a0f17a1a2bea23916",
+      "candidate_sha256": "5b05eb7abb4b5d1f575bf328dc6e7a79b9ccf61493502f5a0f17a1a2bea23916"
     },
     "tests/differential/fixtures/arithmetic/integer_cases.S": {
       "selected_count": 2,
-      "base_sha256": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566"
+      "integrated_sha256": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+      "candidate_sha256": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566"
     },
     "tests/differential/fixtures/arithmetic/integer_driver.c": {
       "selected_count": 19,
-      "base_sha256": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f"
+      "integrated_sha256": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+      "candidate_sha256": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f"
     },
     "tests/differential/fixtures/arithmetic/memory_operands.S": {
       "selected_count": 5,
-      "base_sha256": "04fa5b6bba32e60fbd9a8cfda065783cc56afe033cbf43fcd5b95c6250646120"
+      "integrated_sha256": "04fa5b6bba32e60fbd9a8cfda065783cc56afe033cbf43fcd5b95c6250646120",
+      "candidate_sha256": "04fa5b6bba32e60fbd9a8cfda065783cc56afe033cbf43fcd5b95c6250646120"
     },
     "tests/differential/fixtures/arithmetic/memory_vectors.json": {
       "selected_count": 5,
-      "base_sha256": "1bfe16a31ebd794c4cb22e6a4fe564f311a161ad4b7c8f9d31500c70ae8e3ed8"
+      "integrated_sha256": "1bfe16a31ebd794c4cb22e6a4fe564f311a161ad4b7c8f9d31500c70ae8e3ed8",
+      "candidate_sha256": "1bfe16a31ebd794c4cb22e6a4fe564f311a161ad4b7c8f9d31500c70ae8e3ed8"
     },
     "tests/differential/fixtures/arithmetic/operand.h": {
       "selected_count": 29,
-      "base_sha256": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342"
+      "integrated_sha256": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+      "candidate_sha256": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342"
     },
     "tests/differential/fixtures/arithmetic/sequence_observations.S": {
       "selected_count": 6,
-      "base_sha256": "242da564dcd0ec385a0a63f5ce0d82e50d6dcb6615f979198c3999fc20f120ad"
+      "integrated_sha256": "242da564dcd0ec385a0a63f5ce0d82e50d6dcb6615f979198c3999fc20f120ad",
+      "candidate_sha256": "242da564dcd0ec385a0a63f5ce0d82e50d6dcb6615f979198c3999fc20f120ad"
+    },
+    "tests/differential/fixtures/imports/lstrlen.S": {
+      "selected_count": 29,
+      "integrated_sha256": "b46a0b458983d67f15b7af0f5691a42f2bfd8c86297e56f2f473c520662f32af",
+      "candidate_sha256": "b46a0b458983d67f15b7af0f5691a42f2bfd8c86297e56f2f473c520662f32af"
     },
     "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": {
-      "selected_count": 10,
-      "base_sha256": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc"
+      "selected_count": 29,
+      "integrated_sha256": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+      "candidate_sha256": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc"
     },
     "tests/differential/fixtures/streams.h": {
       "selected_count": 19,
-      "base_sha256": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69"
+      "integrated_sha256": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+      "candidate_sha256": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69"
     },
     "tests/differential/lift_diagnostics.py": {
       "selected_count": 19,
-      "base_sha256": "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e"
+      "integrated_sha256": "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e",
+      "candidate_sha256": "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e"
     },
     "tests/differential/manifests.py": {
-      "selected_count": 19,
-      "base_sha256": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a"
+      "selected_count": 29,
+      "integrated_sha256": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+      "candidate_sha256": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a"
     },
     "tests/differential/native.py": {
       "selected_count": 19,
-      "base_sha256": "f6873e2c694f96242a0735a00a10478bc11124cc7413e70b3d7df78da51fb59e"
+      "integrated_sha256": "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37",
+      "candidate_sha256": "818d7f8d6a5d618c0babf43ea2ff98bd0bb0713312dd966f1662f8f37b785e37"
     },
     "tests/differential/process_owner.py": {
       "selected_count": 19,
-      "base_sha256": "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c"
+      "integrated_sha256": "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c",
+      "candidate_sha256": "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c"
     },
     "tests/differential/qualification.py": {
       "selected_count": 10,
-      "base_sha256": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b"
+      "integrated_sha256": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "candidate_sha256": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b"
     },
     "tests/differential/qualification_evidence.py": {
-      "selected_count": 16,
-      "base_sha256": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d"
+      "selected_count": 29,
+      "integrated_sha256": "b9ed2558bec319d3e07653e3d29a16e3230e8c51d7b591c8be7d6adde57aa683",
+      "candidate_sha256": "b9ed2558bec319d3e07653e3d29a16e3230e8c51d7b591c8be7d6adde57aa683"
     },
     "tests/differential/qualification_observations.py": {
       "selected_count": 10,
-      "base_sha256": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729"
+      "integrated_sha256": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+      "candidate_sha256": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729"
     },
     "tests/differential/reference/amsg_exit.py": {
-      "selected_count": 10,
-      "base_sha256": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd"
+      "selected_count": 29,
+      "integrated_sha256": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+      "candidate_sha256": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd"
     },
     "tests/differential/reference/artifacts.py": {
       "selected_count": 19,
-      "base_sha256": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608"
+      "integrated_sha256": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+      "candidate_sha256": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608"
     },
     "tests/differential/reference/capture.c": {
       "selected_count": 19,
-      "base_sha256": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d"
+      "integrated_sha256": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d",
+      "candidate_sha256": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d"
     },
     "tests/differential/reference/crt_streams.py": {
-      "selected_count": 16,
-      "base_sha256": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9"
+      "selected_count": 29,
+      "integrated_sha256": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+      "candidate_sha256": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9"
     },
     "tests/differential/reference/docker_wine.py": {
       "selected_count": 19,
-      "base_sha256": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73"
+      "integrated_sha256": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+      "candidate_sha256": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73"
+    },
+    "tests/differential/reference/execution_retirement.py": {
+      "selected_count": 29,
+      "integrated_sha256": "60cce6d9cffdebebe1e96493256d4a40db498a7bd3fb31db511096e7fe0f2938",
+      "candidate_sha256": "60cce6d9cffdebebe1e96493256d4a40db498a7bd3fb31db511096e7fe0f2938"
     },
     "tests/differential/reference/guest.py": {
       "selected_count": 19,
-      "base_sha256": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e"
+      "integrated_sha256": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+      "candidate_sha256": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e"
     },
     "tests/differential/reference/imul.py": {
-      "selected_count": 6,
-      "base_sha256": "39991ef37162ab5359ebb1902f2fcee3b8849bf321b9e9b26d89d7820cf469d9"
+      "selected_count": 19,
+      "integrated_sha256": "d87d7149b68870e5c05ff83c9e1d067c2da379f61ca3a46a1b70851bef34fe9b",
+      "candidate_sha256": "d87d7149b68870e5c05ff83c9e1d067c2da379f61ca3a46a1b70851bef34fe9b"
     },
     "tests/differential/reference/lifecycle.py": {
-      "selected_count": 16,
-      "base_sha256": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75"
+      "selected_count": 29,
+      "integrated_sha256": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+      "candidate_sha256": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75"
     },
     "tests/differential/reference/lifecycle_windows.py": {
       "selected_count": 6,
-      "base_sha256": "e371eee47b8b624a97eec13ba8ff0769c57691fa4081db576d79d280de0844f7"
+      "integrated_sha256": "e371eee47b8b624a97eec13ba8ff0769c57691fa4081db576d79d280de0844f7",
+      "candidate_sha256": "e371eee47b8b624a97eec13ba8ff0769c57691fa4081db576d79d280de0844f7"
     },
     "tests/differential/reference/protocol.py": {
       "selected_count": 19,
-      "base_sha256": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d"
+      "integrated_sha256": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+      "candidate_sha256": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d"
     },
     "tests/differential/reference/run.py": {
       "selected_count": 19,
-      "base_sha256": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543"
+      "integrated_sha256": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+      "candidate_sha256": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543"
+    },
+    "tests/differential/reference/workspace_reference.py": {
+      "selected_count": 19,
+      "integrated_sha256": "c454fc24c1b85ce9fb899d62a955ab7e1e8f8c114a12c1d3600c7f3f4b88fd98",
+      "candidate_sha256": "c454fc24c1b85ce9fb899d62a955ab7e1e8f8c114a12c1d3600c7f3f4b88fd98"
     },
     "tests/differential/startup.py": {
       "selected_count": 19,
-      "base_sha256": "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f"
+      "integrated_sha256": "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f",
+      "candidate_sha256": "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f"
     },
     "tests/differential/test_architectural_observations.py": {
       "selected_count": 11,
-      "base_sha256": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3"
+      "integrated_sha256": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3",
+      "candidate_sha256": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3"
     },
     "tests/differential/test_coverage.py": {
-      "selected_count": 0,
-      "base_sha256": "e184de34ac3607dbc1cceb90b245be86d2d7f0704889f76383299a6c635eb119"
+      "selected_count": 29,
+      "integrated_sha256": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+      "candidate_sha256": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
     },
     "tests/differential/test_imul_observations.py": {
       "selected_count": 1,
-      "base_sha256": "ac07694f739b8f38f0a264b17d3ee00ce37e6495fdfe86b169a88a235896c167"
+      "integrated_sha256": "ac07694f739b8f38f0a264b17d3ee00ce37e6495fdfe86b169a88a235896c167",
+      "candidate_sha256": "ac07694f739b8f38f0a264b17d3ee00ce37e6495fdfe86b169a88a235896c167"
     },
     "tests/differential/test_imul_reference.py": {
       "selected_count": 6,
-      "base_sha256": "d890fdd82beeabc2b983b9c17da798901fc0a508c956b89e705044406eef0948"
+      "integrated_sha256": "d890fdd82beeabc2b983b9c17da798901fc0a508c956b89e705044406eef0948",
+      "candidate_sha256": "d890fdd82beeabc2b983b9c17da798901fc0a508c956b89e705044406eef0948"
     },
     "tests/differential/test_memory_dependencies.py": {
       "selected_count": 10,
-      "base_sha256": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d"
+      "integrated_sha256": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+      "candidate_sha256": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d"
     },
     "tests/differential/test_memory_operand_observations.py": {
       "selected_count": 5,
-      "base_sha256": "2d74fbce1e091f05ac28ec73d316441f1a212fef3b9762a26ab7b1e78d21b7e7"
+      "integrated_sha256": "2d74fbce1e091f05ac28ec73d316441f1a212fef3b9762a26ab7b1e78d21b7e7",
+      "candidate_sha256": "2d74fbce1e091f05ac28ec73d316441f1a212fef3b9762a26ab7b1e78d21b7e7"
     },
     "tests/differential/test_memory_qualification.py": {
-      "selected_count": 10,
-      "base_sha256": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163"
+      "selected_count": 29,
+      "integrated_sha256": "439f8c8e4ede3f8874fbee533629a6ce9801eda65649572aed21d280b73b7075",
+      "candidate_sha256": "439f8c8e4ede3f8874fbee533629a6ce9801eda65649572aed21d280b73b7075"
     },
     "tests/differential/test_native_differential.py": {
       "selected_count": 19,
-      "base_sha256": "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1"
+      "integrated_sha256": "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1",
+      "candidate_sha256": "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1"
     },
     "tests/differential/test_sequence_observations.py": {
       "selected_count": 6,
-      "base_sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836"
+      "integrated_sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836",
+      "candidate_sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836"
     },
     "tests/differential/toolchain/Dockerfile": {
       "selected_count": 19,
-      "base_sha256": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f"
+      "integrated_sha256": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+      "candidate_sha256": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f"
     },
     "tests/differential/toolchain/windows-x64.cmake": {
       "selected_count": 19,
-      "base_sha256": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462"
+      "integrated_sha256": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+      "candidate_sha256": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462"
+    },
+    "tests/differential/workspace.py": {
+      "selected_count": 29,
+      "integrated_sha256": "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7",
+      "candidate_sha256": "fdc039ba201ca1dee140901d599df2001eb2d13823feb61aba894ed82d729ef7"
+    },
+    "tests/fixtures/add.c": {
+      "selected_count": 29,
+      "integrated_sha256": "4d87f03089f0d03bba63c125f36ef5b5a8f9564593cc2b53dc53981f528f6093",
+      "candidate_sha256": "4d87f03089f0d03bba63c125f36ef5b5a8f9564593cc2b53dc53981f528f6093"
+    },
+    "tests/fixtures/checked-memory.s": {
+      "selected_count": 29,
+      "integrated_sha256": "fd33c1bc9f7c01cb2c9e8c047632bbf6b7747335e0aa4e90a2472309ca65eec6",
+      "candidate_sha256": "fd33c1bc9f7c01cb2c9e8c047632bbf6b7747335e0aa4e90a2472309ca65eec6"
+    },
+    "tests/fixtures/critical-section.s": {
+      "selected_count": 29,
+      "integrated_sha256": "3d28c1479765979a0b67bb8860ba4510405147ad542dcc021afe69be58245037",
+      "candidate_sha256": "3d28c1479765979a0b67bb8860ba4510405147ad542dcc021afe69be58245037"
+    },
+    "tests/fixtures/crt-app-type.s": {
+      "selected_count": 29,
+      "integrated_sha256": "718467557112ad0cec1d65ff4570297196b88e54b8effd8430e587ea3e1e5527",
+      "candidate_sha256": "718467557112ad0cec1d65ff4570297196b88e54b8effd8430e587ea3e1e5527"
+    },
+    "tests/fixtures/crt-service-buffers.s": {
+      "selected_count": 29,
+      "integrated_sha256": "60e7c485e27294cfc7aa97b41ead4af8c4adaf1268e85eb3e250e8ca70b62657",
+      "candidate_sha256": "60e7c485e27294cfc7aa97b41ead4af8c4adaf1268e85eb3e250e8ca70b62657"
+    },
+    "tests/fixtures/executable-bounded-call.s": {
+      "selected_count": 29,
+      "integrated_sha256": "4acdbe028b35d5e92526c426111187e579e053a8c8b192f095c7c10d312a1283",
+      "candidate_sha256": "4acdbe028b35d5e92526c426111187e579e053a8c8b192f095c7c10d312a1283"
+    },
+    "tests/fixtures/executable-cmp16mi.s": {
+      "selected_count": 29,
+      "integrated_sha256": "2a73e5af354b2083a3002a562532d514d7d6a8df997a64b60ac1b3aaa34d153d",
+      "candidate_sha256": "2a73e5af354b2083a3002a562532d514d7d6a8df997a64b60ac1b3aaa34d153d"
+    },
+    "tests/fixtures/executable-cursor-call.s": {
+      "selected_count": 29,
+      "integrated_sha256": "59e1481008c484a5b1d7a8b688c1e7b2b1f95097fb444f513793bdc654214ae5",
+      "candidate_sha256": "59e1481008c484a5b1d7a8b688c1e7b2b1f95097fb444f513793bdc654214ae5"
+    },
+    "tests/fixtures/executable-execution-retirement.s": {
+      "selected_count": 29,
+      "integrated_sha256": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "candidate_sha256": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303"
+    },
+    "tests/fixtures/executable-forward-call.s": {
+      "selected_count": 29,
+      "integrated_sha256": "a32771cb660fa5708fae604e59cea843247a65c900623ac5a178bde927e46f0c",
+      "candidate_sha256": "a32771cb660fa5708fae604e59cea843247a65c900623ac5a178bde927e46f0c"
+    },
+    "tests/fixtures/executable-import-tail.s": {
+      "selected_count": 29,
+      "integrated_sha256": "d55da7d3dac0f5d2bd09b395d70ca8f5fff23c9acec22ac1b6f96520cdb73320",
+      "candidate_sha256": "d55da7d3dac0f5d2bd09b395d70ca8f5fff23c9acec22ac1b6f96520cdb73320"
+    },
+    "tests/fixtures/executable-tail-jump.s": {
+      "selected_count": 29,
+      "integrated_sha256": "8b59f9210c2788f0b6935e7e9b6970fd40a11cecb4050d573db00fee496c085b",
+      "candidate_sha256": "8b59f9210c2788f0b6935e7e9b6970fd40a11cecb4050d573db00fee496c085b"
+    },
+    "tests/fixtures/executable-virtual-protect.s": {
+      "selected_count": 29,
+      "integrated_sha256": "3f142c25a74009f5e76342b875d81d5a12f4a41b06ccbf014986a390c8fee66a",
+      "candidate_sha256": "3f142c25a74009f5e76342b875d81d5a12f4a41b06ccbf014986a390c8fee66a"
     },
     "tests/fixtures/generate.py": {
-      "selected_count": 16,
-      "base_sha256": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82"
+      "selected_count": 29,
+      "integrated_sha256": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+      "candidate_sha256": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82"
     },
     "tests/fixtures/image.s": {
-      "selected_count": 10,
-      "base_sha256": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482"
+      "selected_count": 29,
+      "integrated_sha256": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+      "candidate_sha256": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482"
     },
     "tests/fixtures/imul.s": {
       "selected_count": 1,
-      "base_sha256": "b6f60d1603034f97b83c714f868cb57e7f71403838445dff2f39afa5facd33e6"
+      "integrated_sha256": "b6f60d1603034f97b83c714f868cb57e7f71403838445dff2f39afa5facd33e6",
+      "candidate_sha256": "b6f60d1603034f97b83c714f868cb57e7f71403838445dff2f39afa5facd33e6"
+    },
+    "tests/fixtures/leaf-range.s": {
+      "selected_count": 29,
+      "integrated_sha256": "f91483020c990a20c915d4955547d2ca4afbe32da4e26e4a4b3baf77cd6b6521",
+      "candidate_sha256": "f91483020c990a20c915d4955547d2ca4afbe32da4e26e4a4b3baf77cd6b6521"
     },
     "tests/fixtures/memory-operands.s": {
       "selected_count": 5,
-      "base_sha256": "a053a24f27604ed99bedcda8a6d6cce1f603ee0d99bee7ff6bad2a297ae650f3"
+      "integrated_sha256": "a053a24f27604ed99bedcda8a6d6cce1f603ee0d99bee7ff6bad2a297ae650f3",
+      "candidate_sha256": "a053a24f27604ed99bedcda8a6d6cce1f603ee0d99bee7ff6bad2a297ae650f3"
     },
     "tests/fixtures/provider_pair.py": {
-      "selected_count": 10,
-      "base_sha256": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366"
+      "selected_count": 29,
+      "integrated_sha256": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+      "candidate_sha256": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366"
+    },
+    "tests/fixtures/recursive-continuation.s": {
+      "selected_count": 29,
+      "integrated_sha256": "e451b52b8b2ade8d9fc90045c872ae83ba25fe3ca8b7c26726ffbbb7bcbd8d61",
+      "candidate_sha256": "e451b52b8b2ade8d9fc90045c872ae83ba25fe3ca8b7c26726ffbbb7bcbd8d61"
+    },
+    "tests/fixtures/service-abi.s": {
+      "selected_count": 29,
+      "integrated_sha256": "51e8a104c0f64a55b2313c9d34b5da7e37f6d64a0aa20021ff01a670041d066b",
+      "candidate_sha256": "51e8a104c0f64a55b2313c9d34b5da7e37f6d64a0aa20021ff01a670041d066b"
     },
     "tests/fixtures/stack.s": {
-      "selected_count": 10,
-      "base_sha256": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb"
+      "selected_count": 29,
+      "integrated_sha256": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+      "candidate_sha256": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb"
+    },
+    "tests/fixtures/writable-code.s": {
+      "selected_count": 29,
+      "integrated_sha256": "6fc2aac7330eb7364a93fda099a67b5252fe9cfe9f7ab44e1a0b153ae25e1445",
+      "candidate_sha256": "6fc2aac7330eb7364a93fda099a67b5252fe9cfe9f7ab44e1a0b153ae25e1445"
     },
     "tests/integration/cli_case.py": {
       "selected_count": 29,
-      "base_sha256": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+      "integrated_sha256": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+      "candidate_sha256": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
     },
     "tests/integration/ctest_selections.py": {
       "selected_count": 0,
-      "base_sha256": null
+      "integrated_sha256": null,
+      "candidate_sha256": "e5140f737ad2dda65c671d1d765abac3d6558f3880cd9ed082e4bd108d073b6a"
     },
     "tests/integration/execution_observation.py": {
-      "selected_count": 10,
-      "base_sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438"
+      "selected_count": 29,
+      "integrated_sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+      "candidate_sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438"
     },
     "tests/integration/lift-inventory.json": {
       "selected_count": 29,
-      "base_sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+      "integrated_sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+      "candidate_sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+    },
+    "tests/integration/lift_evidence_fixtures.py": {
+      "selected_count": 29,
+      "integrated_sha256": "7d5eab9d2cbbc19cc9e4fee5ec3fd47099d006c07255b3fefecff59e37e16c8c",
+      "candidate_sha256": "7d5eab9d2cbbc19cc9e4fee5ec3fd47099d006c07255b3fefecff59e37e16c8c"
     },
     "tests/integration/lift_inventory.py": {
       "selected_count": 29,
-      "base_sha256": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+      "integrated_sha256": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+      "candidate_sha256": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
     },
     "tests/integration/memory_event_reference.py": {
-      "selected_count": 10,
-      "base_sha256": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db"
+      "selected_count": 29,
+      "integrated_sha256": "a04863c64c020b3becdf6f6e8557843d7a0fde213a545f00366308abcb93ce7b",
+      "candidate_sha256": "a04863c64c020b3becdf6f6e8557843d7a0fde213a545f00366308abcb93ce7b"
     },
     "tests/integration/memory_events.py": {
-      "selected_count": 10,
-      "base_sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      "selected_count": 29,
+      "integrated_sha256": "0814dffe82149cbc1c7e16f70d53dd3122fd1fd2398ae13f96e44da44d596ae6",
+      "candidate_sha256": "0814dffe82149cbc1c7e16f70d53dd3122fd1fd2398ae13f96e44da44d596ae6"
     },
     "tests/integration/native_inputs.py": {
-      "selected_count": 10,
-      "base_sha256": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608"
+      "selected_count": 29,
+      "integrated_sha256": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+      "candidate_sha256": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608"
     },
     "tests/integration/pe_layout.py": {
       "selected_count": 29,
-      "base_sha256": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c"
+      "integrated_sha256": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+      "candidate_sha256": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c"
+    },
+    "tests/integration/process-inventory.json": {
+      "selected_count": 29,
+      "integrated_sha256": "a72e82e609baef2296352cb96a14190f13dd7967fb3fc0b94f061078611f0e43",
+      "candidate_sha256": "a72e82e609baef2296352cb96a14190f13dd7967fb3fc0b94f061078611f0e43"
+    },
+    "tests/integration/process_evidence_fixtures.py": {
+      "selected_count": 29,
+      "integrated_sha256": "3d1212153aea1634cc96641c26df8dda5ced18b9feedafbeaff25921c58fb33a",
+      "candidate_sha256": "3d1212153aea1634cc96641c26df8dda5ced18b9feedafbeaff25921c58fb33a"
+    },
+    "tests/integration/process_execution.py": {
+      "selected_count": 29,
+      "integrated_sha256": "3ad040d93f2832b62909bd289bc5d6cddc214af188408484133cfb481d7c10c6",
+      "candidate_sha256": "3ad040d93f2832b62909bd289bc5d6cddc214af188408484133cfb481d7c10c6"
+    },
+    "tests/integration/process_inventory.py": {
+      "selected_count": 29,
+      "integrated_sha256": "c74b39fa9f5fd5f8fb14ab8b2760aa272107bdec816c3c6c44197cd8a75b5c36",
+      "candidate_sha256": "c74b39fa9f5fd5f8fb14ab8b2760aa272107bdec816c3c6c44197cd8a75b5c36"
     },
     "tests/integration/test_build.py": {
+      "selected_count": 29,
+      "integrated_sha256": "de606cc2eb6cd2624977f4ba4406fa9e7cfe234da9f9d912afa903e9684264ce",
+      "candidate_sha256": "de606cc2eb6cd2624977f4ba4406fa9e7cfe234da9f9d912afa903e9684264ce"
+    },
+    "tests/integration/test_ctest_junit_provisioning.py": {
       "selected_count": 0,
-      "base_sha256": "c5984d320a46adf24f6ec03e054067588221675c6e11401f495a44c5b5102ce0"
+      "integrated_sha256": null,
+      "candidate_sha256": "bbbff1be219b34fa9ece4870066159a6e6ae1a7fcc5622c9f0d80229134e9025"
     },
     "tests/integration/test_functions.py": {
       "selected_count": 29,
-      "base_sha256": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+      "integrated_sha256": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+      "candidate_sha256": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
     },
     "tests/integration/test_memory_event_reference.py": {
-      "selected_count": 10,
-      "base_sha256": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe"
+      "selected_count": 29,
+      "integrated_sha256": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+      "candidate_sha256": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe"
     },
     "tests/integration/test_memory_events.py": {
       "selected_count": 10,
-      "base_sha256": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551"
+      "integrated_sha256": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+      "candidate_sha256": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551"
     },
     "tests/integration/test_memory_variants.py": {
       "selected_count": 10,
-      "base_sha256": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b"
+      "integrated_sha256": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+      "candidate_sha256": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b"
     },
     "tests/integration/test_process.py": {
-      "selected_count": 10,
-      "base_sha256": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d"
+      "selected_count": 29,
+      "integrated_sha256": "d1391c9b853310c96a6baff44f9adfe28ba257d87c4289605c64ad1ad67b96c6",
+      "candidate_sha256": "d1391c9b853310c96a6baff44f9adfe28ba257d87c4289605c64ad1ad67b96c6"
+    },
+    "tests/integration/test_process_inventory.py": {
+      "selected_count": 29,
+      "integrated_sha256": "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+      "candidate_sha256": "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a"
     },
     "tests/integration/test_qualify_native_ctest.py": {
-      "selected_count": 0,
-      "base_sha256": "0efc76b39b3e67529f29b84a71dad3de35d381a879fee8533c8884899315234d"
+      "selected_count": 29,
+      "integrated_sha256": "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402",
+      "candidate_sha256": "c19838e44ffcc35e5803c194d7a88347c55d4a1e5cb2318e35e9123bd6743402"
     },
     "tests/integration/unicorn_reference.py": {
-      "selected_count": 10,
-      "base_sha256": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845"
+      "selected_count": 29,
+      "integrated_sha256": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+      "candidate_sha256": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845"
     },
     "tests/support/abi_services.cpp": {
-      "selected_count": 10,
-      "base_sha256": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363"
+      "selected_count": 29,
+      "integrated_sha256": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+      "candidate_sha256": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363"
     },
     "tests/support/abi_services.h": {
-      "selected_count": 10,
-      "base_sha256": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c"
+      "selected_count": 29,
+      "integrated_sha256": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "candidate_sha256": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c"
     },
     "tests/support/decimal_pairs.cpp": {
       "selected_count": 19,
-      "base_sha256": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      "integrated_sha256": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410",
+      "candidate_sha256": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
     },
     "tests/support/process.cpp": {
-      "selected_count": 10,
-      "base_sha256": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2"
+      "selected_count": 29,
+      "integrated_sha256": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+      "candidate_sha256": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2"
     },
     "tests/unit/imul.cpp": {
       "selected_count": 1,
-      "base_sha256": "f9bc0737d169847e4e491965d863f6d2e6ef34556fd00ebc362b41cd51625a55"
+      "integrated_sha256": "f9bc0737d169847e4e491965d863f6d2e6ef34556fd00ebc362b41cd51625a55",
+      "candidate_sha256": "f9bc0737d169847e4e491965d863f6d2e6ef34556fd00ebc362b41cd51625a55"
     },
     "tests/unit/lift.cpp": {
-      "selected_count": 10,
-      "base_sha256": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923"
+      "selected_count": 29,
+      "integrated_sha256": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+      "candidate_sha256": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923"
     },
     "tests/unit/memory_operands.cpp": {
       "selected_count": 5,
-      "base_sha256": "329214fa197808ae243e818b6f9506220b2078c65d5a232dc93bdce202f61596"
+      "integrated_sha256": "329214fa197808ae243e818b6f9506220b2078c65d5a232dc93bdce202f61596",
+      "candidate_sha256": "329214fa197808ae243e818b6f9506220b2078c65d5a232dc93bdce202f61596"
     },
     "tools/build-ctest-junit.sh": {
       "selected_count": 0,
-      "base_sha256": null
+      "integrated_sha256": null,
+      "candidate_sha256": "ed7c4ea7eccd1a0f5adaf87e6e9d21682f29f923dbd9fea954857e8a35d9fac4"
     },
-    "tools/build-shared-scalar.sh": {
+    "tools/ctest-junit-go-distributions.json": {
       "selected_count": 0,
-      "base_sha256": "4b95784be1f689ad8f7980b83d354caae1add6969189270788e14e54610c8f30"
+      "integrated_sha256": null,
+      "candidate_sha256": "4bca55a2aaadfd671833d007eab99c1a935e6ae1943c9194ec1621a8bb0253ed"
+    },
+    "tools/ctest-junit/benchmark_test.go": {
+      "selected_count": 0,
+      "integrated_sha256": "e6b6366d27d19d180ae2b4224159f8f58d39dcef6ac3467053dd1ae18ed8b51c",
+      "candidate_sha256": "36ed81e39f533ec591a3085c688b12acc4438245091647b0bdd13b998d8af42e"
     },
     "tools/ctest-junit/lift.go": {
       "selected_count": 0,
-      "base_sha256": "bfc2d8ca5ca45a9486656a7b6738a2e13238d79de9702ce676da024d2c7192f8"
+      "integrated_sha256": "bfc2d8ca5ca45a9486656a7b6738a2e13238d79de9702ce676da024d2c7192f8",
+      "candidate_sha256": "46dcee4efa6251b996f77d8682b98164dff2d6d0f67513ffd84ec6360ee1bff9"
+    },
+    "tools/ctest-junit/lift_test.go": {
+      "selected_count": 0,
+      "integrated_sha256": "a0eb06cdb468b94bf41a87c9fe54a836d64b9df7233425ef76dfefbfdf88d7a1",
+      "candidate_sha256": "091b0ffe4b3e294634c88360aa79265f44392a42c58804a73d4a94b395c2c995"
     },
     "tools/ctest-junit/main.go": {
       "selected_count": 0,
-      "base_sha256": "9f245faa28e7235c218d4979a06c403e8ec1b71fbdff80866a0c6b35ae5b27b2"
+      "integrated_sha256": "9f245faa28e7235c218d4979a06c403e8ec1b71fbdff80866a0c6b35ae5b27b2",
+      "candidate_sha256": "de8699285fd18a4124e2fb6a92e058719dd148f8461542feb380ee8e5640a595"
     },
     "tools/ctest-junit/parse.go": {
       "selected_count": 0,
-      "base_sha256": "165e43eb0246f9f46fd33cdb63130b9977196d2dd4079dc6026874415b0ba3ce"
+      "integrated_sha256": "165e43eb0246f9f46fd33cdb63130b9977196d2dd4079dc6026874415b0ba3ce",
+      "candidate_sha256": "165e43eb0246f9f46fd33cdb63130b9977196d2dd4079dc6026874415b0ba3ce"
     },
     "tools/ctest-junit/policy.go": {
       "selected_count": 0,
-      "base_sha256": "86f3653c4eee4b885fa3665f0623f66c2e41ee65ca4c59821e53a49853f13be7"
+      "integrated_sha256": "86f3653c4eee4b885fa3665f0623f66c2e41ee65ca4c59821e53a49853f13be7",
+      "candidate_sha256": "ed20069285485fbcf8972fbaf95ea889c4acf1cbe8205e705ef3560b4c585388"
+    },
+    "tools/ctest-junit/policy_test.go": {
+      "selected_count": 0,
+      "integrated_sha256": "fcb6500ff65cad0fdf4286e0b2162d667a85d16b220fefb413663ce8b98c7b7c",
+      "candidate_sha256": "4fd93f1fd08fb173983c639e5a6fb1729d687c2e27616708b9b0b0975f373eef"
+    },
+    "tools/ctest-junit/selection_test.go": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "461a99ec723bf5024a204670a290d2203b79240d0384551c8aa68614e31e656b"
     },
     "tools/ctest-junit/selections.go": {
       "selected_count": 0,
-      "base_sha256": "077796d03253449467c10eec45e35f652db3ade4d64d8a8fa806ca0b82399292"
+      "integrated_sha256": "077796d03253449467c10eec45e35f652db3ade4d64d8a8fa806ca0b82399292",
+      "candidate_sha256": "e945247564f84edb3268e7a9eda87c617e7778bb8ed3eb19dd8325970dcdb5bd"
     },
     "tools/ctest-junit/selections.json": {
       "selected_count": 0,
-      "base_sha256": null
+      "integrated_sha256": null,
+      "candidate_sha256": "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4"
+    },
+    "tools/ctest-junit/testdata/selection-controls.json": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "6b07b28b479f509cef1dbc15837dbe9968abc49b1a9a581f2e966ec6d5fa54f2"
     },
     "tools/ctest-junit/xml_compat.go": {
       "selected_count": 0,
-      "base_sha256": "8b577b636dd2dab59ac36e82d2acc6964600dde64b65706ee143803f6cd219ed"
+      "integrated_sha256": "8b577b636dd2dab59ac36e82d2acc6964600dde64b65706ee143803f6cd219ed",
+      "candidate_sha256": "8b577b636dd2dab59ac36e82d2acc6964600dde64b65706ee143803f6cd219ed"
     },
     "tools/go.mod": {
       "selected_count": 0,
-      "base_sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63"
+      "integrated_sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+      "candidate_sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63"
     },
     "tools/host_evidence.py": {
       "selected_count": 29,
-      "base_sha256": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+      "integrated_sha256": "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392",
+      "candidate_sha256": "e5d20ccfb41b9e2a92fd3a57934175a8395885de875c7e0934c5475af0854392"
     },
     "tools/native_oracles.py": {
       "selected_count": 29,
-      "base_sha256": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+      "integrated_sha256": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+      "candidate_sha256": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+    },
+    "tools/provision_ctest_junit.py": {
+      "selected_count": 0,
+      "integrated_sha256": null,
+      "candidate_sha256": "c91120bf0c76206dd44fe29ff5f519a1f11188b28cc784aaf5ff1d6067d4b428"
     },
     "tools/qualify-native-ctest.py": {
-      "selected_count": 0,
-      "base_sha256": "6b6b41c123598119131546157d3c3d2e7e7758091893fb05ae2665b05681820a"
+      "selected_count": 29,
+      "integrated_sha256": "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba",
+      "candidate_sha256": "eb82ea4c459bee0e9abd34da8d278586a9c6d6286c6fa7a4d78d477ad23444ba"
     },
     "tools/test-forge.sh": {
       "selected_count": 29,
-      "base_sha256": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      "integrated_sha256": "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba",
+      "candidate_sha256": "e8b02d3b02eaeeb9792fbe663bf03031630de98b2c95434058da446af28196ba"
     }
   },
   "current_form_digests": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8"
+      "contract_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf"
     },
     {
       "id": "x86-64.and.m32-imm32",
-      "contract_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8"
+      "contract_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6"
     },
     {
       "id": "x86-64.cmp.m32-imm32",
-      "contract_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b"
+      "contract_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959"
     },
     {
       "id": "x86-64.cmp.m32-r32",
-      "contract_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571"
+      "contract_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93"
     },
     {
       "id": "x86-64.cmp.m64-imm32",
-      "contract_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321"
+      "contract_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea"
     },
     {
       "id": "x86-64.imul.r32-r32-imm32",
-      "contract_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405"
+      "contract_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079"
+      "contract_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1"
+      "contract_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76"
+      "contract_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203"
+      "contract_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb"
+      "contract_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c"
+      "contract_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af"
+      "contract_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9"
+      "contract_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937"
+      "contract_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413"
+      "contract_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda"
+      "contract_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60"
+      "contract_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9"
+      "contract_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017"
+      "contract_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -713,7 +1130,7 @@
     },
     {
       "id": "x86-64.or.r32-m32",
-      "contract_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a"
+      "contract_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c"
     },
     {
       "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
@@ -721,31 +1138,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4"
+      "contract_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592"
+      "contract_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391"
+      "contract_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058"
+      "contract_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750"
+      "contract_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927"
+      "contract_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc"
+      "contract_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -753,16 +1170,38 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896"
+      "contract_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
     }
   ],
   "contracts": [
     {
-      "selected": "managed.crossing-rejection.a1cpu2.v2",
-      "from_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
+      "selected": "managed.crossing-rejection.ci6c1.v1",
+      "from_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0",
       "case": "managed/crossing-rejection",
       "forms": [
         "x86-64.observation.managed-crossing-rejection"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "managed-crossing-load-rejection",
@@ -775,22 +1214,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.crossing-rejection.tool2d2combined.v1",
-          "rollback": "managed.crossing-rejection.a1cpu2.v2",
-          "source_count": 62
+          "proposed": "managed.crossing-rejection.tool2d2combined.v2",
+          "rollback": "managed.crossing-rejection.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.exact-width.a1cpu2.v2",
-      "from_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
+      "selected": "managed.exact-width.ci6c1.v1",
+      "from_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c",
       "case": "managed/exact-width",
       "forms": [
         "x86-64.observation.managed-exact-width"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "managed-store-byte-extent",
@@ -802,22 +1264,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.exact-width.tool2d2combined.v1",
-          "rollback": "managed.exact-width.a1cpu2.v2",
-          "source_count": 62
+          "proposed": "managed.exact-width.tool2d2combined.v2",
+          "rollback": "managed.exact-width.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.memory-and32mi.a1cpu2.v2",
-      "from_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "selected": "managed.memory-and32mi.ci6c1.v1",
+      "from_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961",
       "case": "managed/memory-and32mi",
       "forms": [
         "x86-64.and.m32-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "and32mi-checked-access",
@@ -831,22 +1316,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-and32mi.tool2d2combined.v1",
-          "rollback": "managed.memory-and32mi.a1cpu2.v2",
-          "source_count": 63
+          "proposed": "managed.memory-and32mi.tool2d2combined.v2",
+          "rollback": "managed.memory-and32mi.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.memory-cmp32mi.a1cpu2.v2",
-      "from_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "selected": "managed.memory-cmp32mi.ci6c1.v1",
+      "from_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72",
       "case": "managed/memory-cmp32mi",
       "forms": [
         "x86-64.cmp.m32-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "cmp32mi-checked-access",
@@ -860,22 +1368,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-cmp32mi.tool2d2combined.v1",
-          "rollback": "managed.memory-cmp32mi.a1cpu2.v2",
-          "source_count": 63
+          "proposed": "managed.memory-cmp32mi.tool2d2combined.v2",
+          "rollback": "managed.memory-cmp32mi.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.memory-cmp32mr.a1cpu2.v2",
-      "from_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "selected": "managed.memory-cmp32mr.ci6c1.v1",
+      "from_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5",
       "case": "managed/memory-cmp32mr",
       "forms": [
         "x86-64.cmp.m32-r32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "cmp32mr-checked-access",
@@ -889,22 +1420,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-cmp32mr.tool2d2combined.v1",
-          "rollback": "managed.memory-cmp32mr.a1cpu2.v2",
-          "source_count": 63
+          "proposed": "managed.memory-cmp32mr.tool2d2combined.v2",
+          "rollback": "managed.memory-cmp32mr.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.memory-cmp64mi32.a1cpu2.v2",
-      "from_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "selected": "managed.memory-cmp64mi32.ci6c1.v1",
+      "from_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67",
       "case": "managed/memory-cmp64mi32",
       "forms": [
         "x86-64.cmp.m64-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "cmp64mi32-checked-access",
@@ -918,22 +1472,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-cmp64mi32.tool2d2combined.v1",
-          "rollback": "managed.memory-cmp64mi32.a1cpu2.v2",
-          "source_count": 63
+          "proposed": "managed.memory-cmp64mi32.tool2d2combined.v2",
+          "rollback": "managed.memory-cmp64mi32.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.memory-or32rm.a1cpu2.v2",
-      "from_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "selected": "managed.memory-or32rm.ci6c1.v1",
+      "from_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244",
       "case": "managed/memory-or32rm",
       "forms": [
         "x86-64.or.r32-m32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "or32rm-checked-access",
@@ -947,22 +1524,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-or32rm.tool2d2combined.v1",
-          "rollback": "managed.memory-or32rm.a1cpu2.v2",
-          "source_count": 63
+          "proposed": "managed.memory-or32rm.tool2d2combined.v2",
+          "rollback": "managed.memory-or32rm.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.prior-store.a1cpu2.v2",
-      "from_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
+      "selected": "managed.prior-store.ci6c1.v1",
+      "from_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617",
       "case": "managed/prior-store",
       "forms": [
         "x86-64.sequence.managed-prior-store"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "managed-prior-store",
@@ -975,22 +1575,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.prior-store.tool2d2combined.v1",
-          "rollback": "managed.prior-store.a1cpu2.v2",
-          "source_count": 62
+          "proposed": "managed.prior-store.tool2d2combined.v2",
+          "rollback": "managed.prior-store.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.rep-progress.a1cpu2.v2",
-      "from_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
+      "selected": "managed.rep-progress.ci6c1.v1",
+      "from_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8",
       "case": "managed/rep-progress",
       "forms": [
         "x86-64.observation.managed-rep-progress"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "managed-rep-committed-prefix",
@@ -1003,22 +1626,45 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.rep-progress.tool2d2combined.v1",
-          "rollback": "managed.rep-progress.a1cpu2.v2",
-          "source_count": 62
+          "proposed": "managed.rep-progress.tool2d2combined.v2",
+          "rollback": "managed.rep-progress.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "managed.scalar-faults.a1cpu2.v2",
-      "from_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
+      "selected": "managed.scalar-faults.ci6c1.v1",
+      "from_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c",
       "case": "managed/scalar-faults",
       "forms": [
         "x86-64.observation.managed-scalar-faults"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "managed-scalar-result",
@@ -1030,23 +1676,46 @@
         "reference",
         "sanitize"
       ],
-      "family": "managed",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.scalar-faults.tool2d2combined.v1",
-          "rollback": "managed.scalar-faults.a1cpu2.v2",
-          "source_count": 62
+          "proposed": "managed.scalar-faults.tool2d2combined.v2",
+          "rollback": "managed.scalar-faults.ci6c1.v1",
+          "source_count": 117,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.flag_add.a1cpu2.v1",
-      "from_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
+      "selected": "ordinary.arithmetic.flag_add.ci6c1.v1",
+      "from_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f",
       "case": "differential/arithmetic/flag_add",
       "forms": [
         "x86-64.add.r8-r8.low-byte.leaf",
         "x86-64.observation.differential-flag-add"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "add-flags-six"
@@ -1056,22 +1725,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.flag_add.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.flag_add.a1cpu2.v1",
-          "source_count": 58
+          "proposed": "ordinary.arithmetic.flag_add.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.flag_add.ci6c1.v1",
+          "source_count": 138,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
-      "from_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
+      "selected": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+      "from_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee",
       "case": "differential/arithmetic/imul_immediate",
       "forms": [
         "x86-64.imul.r32-r32-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "imul-result32",
@@ -1086,22 +1778,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.imul_immediate.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
-          "source_count": 70
+          "proposed": "ordinary.arithmetic.imul_immediate.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+          "source_count": 145,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
-      "from_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "selected": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+      "from_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9",
       "case": "differential/arithmetic/memory_and32mi",
       "forms": [
         "x86-64.and.m32-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "and32mi-result",
@@ -1116,22 +1831,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
-          "source_count": 71
+          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+          "source_count": 145,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
-      "from_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "selected": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+      "from_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814",
       "case": "differential/arithmetic/memory_cmp32mi",
       "forms": [
         "x86-64.cmp.m32-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "cmp32mi-result",
@@ -1146,22 +1884,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
-          "source_count": 71
+          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+          "source_count": 145,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
-      "from_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "selected": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+      "from_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc",
       "case": "differential/arithmetic/memory_cmp32mr",
       "forms": [
         "x86-64.cmp.m32-r32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "cmp32mr-result",
@@ -1176,22 +1937,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
-          "source_count": 71
+          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+          "source_count": 145,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
-      "from_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "selected": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+      "from_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323",
       "case": "differential/arithmetic/memory_cmp64mi32",
       "forms": [
         "x86-64.cmp.m64-imm32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "cmp64mi32-result",
@@ -1206,22 +1990,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
-          "source_count": 71
+          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+          "source_count": 145,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
-      "from_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
+      "selected": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+      "from_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427",
       "case": "differential/arithmetic/memory_or32rm",
       "forms": [
         "x86-64.or.r32-m32"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "or32rm-result",
@@ -1236,23 +2043,46 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
-          "source_count": 71
+          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+          "source_count": 145,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
-      "from_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
+      "selected": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+      "from_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93",
       "case": "differential/arithmetic/observe_add_byte",
       "forms": [
         "x86-64.add.r8-r8.low-byte.leaf",
         "x86-64.observation.differential-observe-add-byte"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "add-result8",
@@ -1266,23 +2096,46 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
-      "from_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
+      "selected": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+      "from_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e",
       "case": "differential/arithmetic/observe_mov_ah",
       "forms": [
         "x86-64.mov.ah-dl.leaf",
         "x86-64.observation.differential-observe-mov-ah"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "alias8-written-byte",
@@ -1296,23 +2149,46 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
-      "from_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
+      "selected": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+      "from_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585",
       "case": "differential/arithmetic/observe_mov_ax",
       "forms": [
         "x86-64.mov.ax-dx.leaf",
         "x86-64.observation.differential-observe-mov-ax"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "alias16-written-word",
@@ -1326,23 +2202,46 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
-      "from_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
+      "selected": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+      "from_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30",
       "case": "differential/arithmetic/observe_mov_eax",
       "forms": [
         "x86-64.mov.eax-edx.leaf",
         "x86-64.observation.differential-observe-mov-eax"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "alias32-result",
@@ -1356,23 +2255,46 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
-      "from_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
+      "selected": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+      "from_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda",
       "case": "differential/arithmetic/observe_shr_dword",
       "forms": [
         "x86-64.observation.differential-observe-shr-dword",
         "x86-64.shr.r32-cl.leaf"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "shr-result32",
@@ -1386,22 +2308,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
-      "from_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
+      "selected": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+      "from_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73",
       "case": "differential/arithmetic/sequence_alias",
       "forms": [
         "x86-64.sequence.differential-sequence-alias"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "sequence-alias-composed-parent",
@@ -1414,22 +2359,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_alias.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.sequence_alias.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
-      "from_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
+      "selected": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+      "from_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "forms": [
         "x86-64.sequence.differential-sequence-carry-borrow"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "sequence-add-low-result",
@@ -1442,22 +2410,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
-      "from_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
+      "selected": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+      "from_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "forms": [
         "x86-64.sequence.differential-sequence-flag-preserve"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "sequence-cmp-setb-parent",
@@ -1470,22 +2461,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
-      "from_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
+      "selected": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+      "from_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972",
       "case": "differential/arithmetic/sequence_join",
       "forms": [
         "x86-64.sequence.differential-sequence-join"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "sequence-join-merged-parent",
@@ -1498,22 +2512,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_join.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.sequence_join.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
-      "from_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
+      "selected": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+      "from_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d",
       "case": "differential/arithmetic/sequence_shift",
       "forms": [
         "x86-64.sequence.differential-sequence-shift"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "sequence-shr-parent",
@@ -1526,22 +2563,45 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_shift.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.sequence_shift.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
-      "from_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
+      "selected": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+      "from_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77",
       "case": "differential/arithmetic/sequence_stack",
       "forms": [
         "x86-64.sequence.differential-sequence-stack"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "sequence-stack-call-readback",
@@ -1554,23 +2614,46 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_stack.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
-          "source_count": 59
+          "proposed": "ordinary.arithmetic.sequence_stack.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+          "source_count": 139,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     },
     {
-      "selected": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
-      "from_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
+      "selected": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+      "from_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866",
       "case": "differential/arithmetic/shift_dword",
       "forms": [
         "x86-64.observation.differential-shift-dword",
         "x86-64.shr.r32-cl.leaf"
+      ],
+      "changed_identities": [
+        {
+          "identity": "source:Makefile",
+          "reviewed": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+          "current": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337"
+        },
+        {
+          "identity": "source:tests/differential/test_coverage.py",
+          "reviewed": "3af7269169981ce7e1fbc06fe5a596b9a2d52da148824430bf6483f0d6381ce0",
+          "current": "7dd03667f6d1d8ad43a5fb7b3f920113303f975bb4dfdf88380210166baea940"
+        },
+        {
+          "identity": "source:tests/integration/lift_inventory.py",
+          "reviewed": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+          "current": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5"
+        },
+        {
+          "identity": "source:tools/native_oracles.py",
+          "reviewed": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+          "current": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0"
+        }
       ],
       "observations": [
         "shr-result32",
@@ -1581,13 +2664,14 @@
         "debug",
         "release"
       ],
-      "family": "ordinary",
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.shift_dword.tool2d2combined.v1",
-          "rollback": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
-          "source_count": 58
+          "proposed": "ordinary.arithmetic.shift_dword.tool2d2combined.v2",
+          "rollback": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+          "source_count": 138,
+          "to_sha256": null,
+          "to_form_sha256": null
         }
       ]
     }

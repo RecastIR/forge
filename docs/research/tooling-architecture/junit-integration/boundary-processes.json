@@ -1,0 +1,292 @@
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpus": 5,
+  "python": "3.12.14",
+  "samples": {
+    "reviewed": {
+      "cold": [
+        {
+          "processes": 207,
+          "images": {
+            "build-ctest-junit.sh": 1,
+            "dirname": 1,
+            "python3": 1,
+            "git": 5,
+            "go": 7,
+            "compile": 116,
+            "asm": 71,
+            "link": 4,
+            "file": 1,
+            ".ctest-junit-25wv55xu": 1
+          }
+        }
+      ],
+      "warm": [
+        {
+          "processes": 28,
+          "images": {
+            "build-ctest-junit.sh": 1,
+            "dirname": 1,
+            "python3": 1,
+            "git": 5,
+            "go": 9,
+            "compile": 3,
+            "asm": 3,
+            "link": 4,
+            "file": 1,
+            ".ctest-junit-hwyttxlx": 1
+          }
+        }
+      ],
+      "writers": [],
+      "dev": {
+        "processes": 12,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "dirname": 1,
+          "python3": 1,
+          "git": 4,
+          "go": 3,
+          "compile": 1,
+          "asm": 1,
+          "link": 1,
+          "ctest-junit": 1
+        }
+      },
+      "rejected": {
+        "processes": 12,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "dirname": 1,
+          "python3": 1,
+          "git": 4,
+          "go": 3,
+          "compile": 1,
+          "asm": 1,
+          "link": 1,
+          "ctest-junit": 1
+        }
+      },
+      "release": {
+        "processes": 12,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "dirname": 1,
+          "python3": 1,
+          "git": 4,
+          "go": 3,
+          "compile": 1,
+          "asm": 1,
+          "link": 1,
+          "ctest-junit": 1
+        }
+      },
+      "filter": {
+        "processes": 12,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "dirname": 1,
+          "python3": 1,
+          "git": 4,
+          "go": 3,
+          "compile": 1,
+          "asm": 1,
+          "link": 1,
+          "ctest-junit": 1
+        }
+      },
+      "verify": {
+        "processes": 12,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "dirname": 1,
+          "python3": 1,
+          "git": 4,
+          "go": 3,
+          "compile": 1,
+          "asm": 1,
+          "link": 1
+        }
+      }
+    },
+    "candidate": {
+      "cold": [
+        {
+          "processes": 206,
+          "images": {
+            "build-ctest-junit.sh": 1,
+            "python3": 1,
+            "git": 5,
+            "go": 7,
+            "compile": 116,
+            "asm": 71,
+            "link": 4,
+            "file": 1,
+            ".ctest-junit-o16c5mjh": 1
+          }
+        }
+      ],
+      "warm": [
+        {
+          "processes": 27,
+          "images": {
+            "build-ctest-junit.sh": 1,
+            "python3": 1,
+            "git": 5,
+            "go": 9,
+            "compile": 3,
+            "asm": 3,
+            "link": 4,
+            "file": 1,
+            ".ctest-junit-vvknrt8n": 1
+          }
+        }
+      ],
+      "writers": [],
+      "dev": {
+        "processes": 5,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "python3": 1,
+          "git": 4,
+          "ctest-junit": 1
+        }
+      },
+      "rejected": {
+        "processes": 5,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "python3": 1,
+          "git": 4,
+          "ctest-junit": 1
+        }
+      },
+      "release": {
+        "processes": 5,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "python3": 1,
+          "git": 4,
+          "ctest-junit": 1
+        }
+      },
+      "filter": {
+        "processes": 5,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "python3": 1,
+          "git": 4,
+          "ctest-junit": 1
+        }
+      },
+      "verify": {
+        "processes": 10,
+        "images": {
+          "build-ctest-junit.sh": 1,
+          "python3": 1,
+          "git": 4,
+          "go": 2,
+          "compile": 1,
+          "asm": 1,
+          "link": 1
+        }
+      }
+    },
+    "bare": {
+      "dev": {
+        "processes": 1,
+        "images": {
+          "ctest-junit": 1
+        }
+      },
+      "rejected": {
+        "processes": 1,
+        "images": {
+          "ctest-junit": 1
+        }
+      },
+      "release": {
+        "processes": 1,
+        "images": {
+          "ctest-junit": 1
+        }
+      },
+      "filter": {
+        "processes": 1,
+        "images": {
+          "ctest-junit": 1
+        }
+      }
+    },
+    "python": {
+      "dev": {
+        "processes": 1,
+        "images": {
+          "python3.12": 1
+        }
+      },
+      "rejected": {
+        "processes": 1,
+        "images": {
+          "python3.12": 1
+        }
+      },
+      "release": {
+        "processes": 1,
+        "images": {
+          "python3.12": 1
+        }
+      },
+      "filter": {
+        "processes": 1,
+        "images": {
+          "python3.12": 1
+        }
+      }
+    }
+  },
+  "reports": {
+    "rejected": {
+      "id": "hosted-second-sanitize",
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-receipts.tar.xz",
+      "archive_sha256": "752223f360d38d76263c3d697ed4b23c1caddfe5a9726ff71bd6cde05f21084f",
+      "member": "artifacts/native-timings-sanitize-a1/required-tests.xml",
+      "member_sha256": "fb7db97864307374d7a531bccce9c018087456edaeb80b4dcafcc8668474d0e3",
+      "tested_producer": "1c52b9ce3efd6f0f3d2df3743833ad25a6b64076",
+      "run": 48836006383,
+      "attempt": 1,
+      "cmake": null,
+      "siblings": {
+        "inventory.json": "c1017ad11900dd37ec357e6acbf4f50cfb8d9e6492e3b8437f81ab5730dfe0f9"
+      }
+    },
+    "dev": {
+      "id": "hosted-third-dev",
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-dev-a1/required-tests.xml",
+      "member_sha256": "c57a25e3274b54a80b36ff05ae437a8ef544edcf1bbdf194e520722491523242",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "cmake": "cmake version 4.5.1",
+      "siblings": {
+        "inventory.json": "f9f09772c3cbd354fec0614cb232dea5a3caff59bbf8862002011594720852b6",
+        "producer.json": "36ecfaddf23dde6adc7058616d0d9215cce6afacc8deeb41615df6dca73020dd"
+      }
+    },
+    "release": {
+      "id": "hosted-third-release",
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "member_sha256": "5ecd5697cb757a772809462f4f7e664c93326cecb6f67b9e280345220c09e94f",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "cmake": "cmake version 4.5.1",
+      "siblings": {}
+    }
+  },
+  "outputs": {}
+}

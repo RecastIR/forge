@@ -13,14 +13,14 @@ from inventory_controls import GROUPS, reject_inventory_mutant
 
 # label, case, file, unique original source, replacement. Never touch the checkout.
 EDITS = [
-    ("release_filter", "release_regex", "main", "opts.required = releaseRequired", "opts.required = nativeRequired"),
+    ("release_filter", "release_regex", "main", "required = selection.Release", "required = selection.Native"),
     ("duplicate_pass", "duplicate_mandatory", "policy", "len(positions) != 1", "len(positions) == 0"),
     ("status_ignored", "unexpected_status", "policy", 'status != "run"', 'status == "notrun"'),
     ("ignore_error", "error_marker", "policy", "case t.Error:", "case false:"),
     ("boolean_to_number", "ci5_complete_native", "policy", "r.status, r.failure,", "r.status, 0,"),
     ("missing_order", "native_compound", "policy", "return missing, nil", "slices.Reverse(missing); return missing, nil"),
     ("release_truncation", "release_native_system-out", "policy",
-     "slices.Contains(nativeRequired, name)", "slices.Contains(releaseRequired, name)"),
+     "slices.Contains(selection.Native, name)", "slices.Contains(selection.Release, name)"),
     ("ignore_stderr", "truncated_system-err", "policy", "stream = t.SystemErr", "stream = nil"),
     ("first_present", "overwrite_system-out_last", "policy",
      "selected[name] = *stream", "if _, ok := selected[name]; !ok { selected[name] = *stream }"),

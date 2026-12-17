@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 
-GROUPS = ("lift_general", "lift_cyclic_state", "lift_writable_code")
+from ctest_selections import LIFT_GROUPS as GROUPS
+
 PREFIX = "lift record "
 
 
