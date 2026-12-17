@@ -1199,17 +1199,18 @@ namespace forge {
     }
 
     namespace {
-        void appendIatDirectory(const llvm::object::COFFObjectFile &coff,
-                                std::vector<RvaRange> &ranges) {
+        std::optional<RvaRange> iatDirectory(const llvm::object::COFFObjectFile &coff) {
             const auto *iat = coff.getDataDirectory(llvm::COFF::IAT);
             if (iat && bool(iat->Size) != bool(iat->RelativeVirtualAddress)) {
                 throw InspectionError("incomplete import address table directory");
             }
 
             if (iat && iat->Size) {
-                ranges.push_back({iat->RelativeVirtualAddress,
-                                  uint64_t(iat->RelativeVirtualAddress) + iat->Size});
+                return RvaRange{iat->RelativeVirtualAddress,
+                                uint64_t(iat->RelativeVirtualAddress) + iat->Size};
             }
+
+            return {};
         }
 
         void requireStableOwnership(uint32_t owner, RvaRange field,
@@ -1271,7 +1272,9 @@ namespace forge {
 
     std::vector<RvaRange> ParsedImage::loaderWrittenRanges() const {
         auto ranges = tlsAndConfigWrites();
-        appendIatDirectory(*coff, ranges);
+        if (const auto directory = iatDirectory(*coff)) {
+            ranges.push_back(*directory);
+        }
 
         size_t records = 1'000'000, names = 0;
         ImportReader reader{
@@ -1321,7 +1324,11 @@ namespace forge {
 
         otherWrites = mergeRanges(std::move(otherWrites));
         writes.insert(writes.end(), otherWrites.begin(), otherWrites.end());
-        appendIatDirectory(*coff, writes);
+        result.directory = iatDirectory(*coff);
+        if (result.directory) {
+            writes.push_back(*result.directory);
+        }
+
         writes = mergeRanges(std::move(writes));
         const RelocationIndex relocations(metadata.relocations);
         for (const auto &descriptor : descriptors) {
@@ -1347,6 +1354,25 @@ namespace forge {
             return a.addressTableRva < b.addressTableRva;
         });
         return result;
+    }
+
+    bool ImportBindings::overlapsIat(RvaRange field) const {
+        if (directory && directory->begin < field.end && field.begin < directory->end) {
+            return true;
+        }
+
+        // Descriptor spans are disjoint, sorted and include their final null slot.
+        const auto after =
+            llvm::lower_bound(descriptors, field.end, [](const Import &descriptor, uint64_t end) {
+                return descriptor.addressTableRva < end;
+            });
+        if (after == descriptors.begin()) {
+            return false;
+        }
+
+        const auto &owner = *std::prev(after);
+        const auto size = (owner.symbols.size() + uint64_t{1}) * importSlotWidth;
+        return uint64_t(owner.addressTableRva) + size > field.begin;
     }
 
     std::optional<ImportSlot> ImportBindings::at(uint32_t slotRva) const & {

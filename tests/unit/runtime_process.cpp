@@ -662,6 +662,125 @@ namespace {
             REQUIRE(rejected == 0b100);
         }
 
+        int32_t atoiValue(const Guest &guest, uint64_t address) {
+            int32_t value = -987;
+            forge_rt_memory_fault fault{31, 32, 33};
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, address, &value, &fault) ==
+                    FORGE_RT_OK);
+            REQUIRE(fault.address == 31 && fault.access == 32 && fault.reason == 33);
+            return value;
+        }
+
+        void atoiReturns(const Guest &guest) {
+            struct Case {
+                std::string_view text;
+                int32_t value, error;
+            };
+
+            constexpr Case cases[]{{" \t+42!", 42, seed},
+                                   {" -!", 0, seed},
+                                   {"2147483647!", INT32_MAX, seed},
+                                   {"-2147483648!", INT32_MIN, seed},
+                                   {"2147483648!", INT32_MAX, 34},
+                                   {"-2147483649!", INT32_MIN, 34}};
+
+            for (const auto &test : cases) {
+                // The delimiter is the last readable byte. Check the entire writable page.
+                const auto start = guard - test.text.size();
+                guest.prepare(start, test.text);
+                guest.write(output, &sentinel, sizeof(sentinel));
+                using Page = std::array<uint8_t, guard - input>;
+                const auto before = guest.read<Page>(input);
+                REQUIRE(atoiValue(guest, start) == test.value);
+                guest.errors(test.error);
+                REQUIRE(guest.read<Page>(input) == before);
+            }
+
+            // Without a command line the byte following errno is unmapped.
+            guest.prepare(guest.cell, "2147");
+            int32_t value = 17;
+            forge_rt_memory_fault fault{};
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, guest.cell, &value,
+                                         &fault) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(value == 17 && fault.address == guest.cell + 4 &&
+                    fault.access == FORGE_RT_READ && fault.reason == FORGE_RT_FAULT_UNMAPPED);
+            guest.errors(0x37343132); // "2147" in the little-endian cell.
+        }
+
+        void atoiStack(const Guest &guest, const forge_rt_execution &execution) {
+            constexpr uint64_t offset = 64;
+            constexpr auto start = FORGE_RT_STACK_BASE + offset;
+            guest.prepare(start, "2147483648");
+            std::array<uint8_t, FORGE_RT_STACK_SIZE> marks{};
+            std::memcpy(marks.data(), execution.stackMarks, marks.size());
+            REQUIRE(marks[offset + 10] == FORGE_RT_MARK_UNINITIALIZED);
+
+            // Saturation cannot turn a missing stop byte into a returning error.
+            int32_t value = 17;
+            forge_rt_memory_fault fault{};
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, start, &value, &fault) ==
+                    FORGE_RT_GUEST_FAULT);
+            REQUIRE(value == 17 && fault.address == start + 10 && fault.access == FORGE_RT_READ &&
+                    fault.reason == FORGE_RT_FAULT_STACK);
+            guest.errors(seed);
+            REQUIRE(!std::memcmp(marks.data(), execution.stackMarks, marks.size()));
+
+            guest.write(start + 10, "!", 1);
+            std::memcpy(marks.data(), execution.stackMarks, marks.size());
+            REQUIRE(atoiValue(guest, start) == INT32_MAX);
+            guest.errors(34);
+            REQUIRE(!std::memcmp("2147483648!", execution.stackBytes + offset, 11));
+            REQUIRE(!std::memcmp(marks.data(), execution.stackMarks, marks.size()));
+        }
+
+        void inspectAtoiAlias(forge_rt_execution *execution) {
+            const Guest guest(*execution);
+            uint64_t line = 0;
+            REQUIRE(forge_rt_get_command_line_a(guest.instance, guest.thread, &line) ==
+                    FORGE_RT_OK);
+            REQUIRE(line == guest.cell + 4);
+            using Suffix = std::array<char, 8>;
+            const auto before = guest.read<Suffix>(line);
+            REQUIRE(!std::memcmp(before.data(), "483648!", before.size()));
+
+            // Start inside errno, then at its first byte. Only the latter overflows.
+            guest.prepare(guest.cell, "2147");
+            REQUIRE(atoiValue(guest, guest.cell + 1) == 147483648);
+            guest.errors(0x37343132);
+            REQUIRE(atoiValue(guest, guest.cell) == INT32_MAX);
+            guest.errors(34);
+            REQUIRE(guest.read<Suffix>(line) == before);
+            REQUIRE(guest.read<uint8_t>(base + 2) == initial);
+
+            int32_t value = 17;
+            forge_rt_memory_fault fault{};
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, base + 5, &value, &fault) ==
+                    FORGE_RT_GUEST_FAULT);
+            REQUIRE(value == 17 && fault.address == base + 5 && fault.access == FORGE_RT_READ &&
+                    fault.reason == FORGE_RT_FAULT_PERMISSION);
+            guest.errors(34);
+            execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+        }
+
+        void checkAtoiAlias() {
+            const forge_rt_import imports[]{{"msvcrt.dll", "atoi"},
+                                            {"msvcrt.dll", "_errno"},
+                                            {"kernel32.dll", "GetCommandLineA"}};
+            auto artifact = artifactWith(inspectAtoiAlias);
+            const forge_rt_region_template rows[]{regions[0], {base + 5, 1, 0, 0, FORGE_RT_WRITE}};
+            artifact.regions = rows;
+            artifact.regionCount = std::size(rows);
+            artifact.imports = imports;
+            artifact.importCount = std::size(imports);
+            const forge_rt_process_startup startup{"483648!", 0, nullptr, 0, nullptr};
+            const auto process = create();
+            REQUIRE(forge_rt_process_register_with_startup(process.get(), &artifact, &startup) ==
+                    FORGE_RT_OK);
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&
+                    result.kind == FORGE_RT_RETURNED && result.value == 42);
+        }
+
         void readBoundaries(const Guest &guest) {
             int32_t result = -987;
             forge_rt_memory_fault fault{31, 32, 33};
@@ -816,6 +935,10 @@ namespace {
             std::string text(limit, '9');
             text.back() = '!';
             guest.prepare(digits, text);
+            REQUIRE(atoiValue(guest, digits) == INT32_MAX);
+            guest.errors(34);
+
+            guest.write(guest.cell, &seed, sizeof(seed));
             int32_t value = 17;
             forge_rt_memory_fault fault{31, 32, 33};
             REQUIRE(forge_rt_msvcrt_strtol(guest.instance, guest.thread, digits, output, 10, &value,
@@ -826,6 +949,12 @@ namespace {
             guest.prepare(digits + limit - 1, "9!");
             guest.write(output, &sentinel, sizeof(sentinel));
             value = 17;
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, digits, &value, &fault) ==
+                    FORGE_RT_RESOURCE_EXHAUSTED);
+            REQUIRE(value == 17 && guest.read<uint64_t>(output) == sentinel);
+            REQUIRE(fault.address == 31 && fault.access == 32 && fault.reason == 33);
+            guest.errors(seed);
+
             REQUIRE(forge_rt_msvcrt_strtol(guest.instance, guest.thread, digits, output, 10, &value,
                                            &fault) == FORGE_RT_RESOURCE_EXHAUSTED);
             REQUIRE(value == 17 && guest.read<uint64_t>(output) == sentinel);
@@ -838,6 +967,9 @@ namespace {
             const Guest guest(*execution);
             constexpr uint64_t destination = FORGE_RT_STACK_BASE + 64;
             guest.prepare(UINT64_MAX - 1, "7!");
+            REQUIRE(atoiValue(guest, UINT64_MAX - 1) == 7);
+            guest.errors(seed);
+
             int32_t value = 17;
             forge_rt_memory_fault fault{};
             REQUIRE(forge_rt_msvcrt_strtol(guest.instance, guest.thread, UINT64_MAX - 1,
@@ -846,6 +978,13 @@ namespace {
             guest.errors(seed);
 
             guest.prepare(UINT64_MAX - 3, "1234");
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, UINT64_MAX - 3, &value,
+                                         &fault) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(value == 7 && fault.address == UINT64_MAX - 3 &&
+                    fault.access == FORGE_RT_READ && fault.reason == FORGE_RT_FAULT_OVERFLOW);
+            guest.errors(seed);
+            fault = {};
+
             REQUIRE(forge_rt_msvcrt_strtol(guest.instance, guest.thread, UINT64_MAX - 3,
                                            destination, 0, &value, &fault) == FORGE_RT_GUEST_FAULT);
             REQUIRE(fault.address == UINT64_MAX - 3 && fault.access == FORGE_RT_READ &&
@@ -876,17 +1015,21 @@ namespace {
             const auto c = guest.read<uint64_t>(image + 0x294c8);
             REQUIRE(a && b && c && a != b && b != c && c != a);
             margins(guest);
+            atoiReturns(guest);
+            atoiStack(guest, *execution);
             readBoundaries(guest);
             endPointers(guest);
             radices(guest);
             scanBudget(guest);
+            checkAtoiAlias();
+            guest.errors(seed);
 
             // Suspend this occurrence while another uses the same host thread,
             // starts with clean errno, and sets EINVAL in its own cell.
             const forge_rt_backing storage{4, nullptr, nullptr, 0};
             const forge_rt_region_template row{UINT64_MAX - 3, 4, 0, 0,
                                                FORGE_RT_READ | FORGE_RT_WRITE};
-            constexpr forge_rt_import service{"msvcrt.dll", "strtol"};
+            constexpr forge_rt_import services[]{{"msvcrt.dll", "strtol"}, {"msvcrt.dll", "atoi"}};
             const forge_rt_artifact artifact{FORGE_RT_ARTIFACT_VERSION,
                                              UINT64_MAX - 3,
                                              4,
@@ -896,8 +1039,8 @@ namespace {
                                              1,
                                              &row,
                                              1,
-                                             &service,
-                                             1,
+                                             services,
+                                             std::size(services),
                                              topOfAddressSpace};
             const auto other = create();
             REQUIRE(forge_rt_process_register(other.get(), &artifact) == FORGE_RT_OK);
@@ -914,7 +1057,10 @@ namespace {
                                            &fault) == FORGE_RT_INVALID_ARGUMENT);
             REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, input, &value, nullptr) ==
                     FORGE_RT_INVALID_ARGUMENT);
+            guest.prepare(input, "2147483648!");
             execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+            REQUIRE(forge_rt_msvcrt_atoi(guest.instance, guest.thread, input, &value, &fault) ==
+                    FORGE_RT_INVALID_STATE);
             REQUIRE(forge_rt_msvcrt_strtol(guest.instance, guest.thread, input, output, 1, &value,
                                            &fault) == FORGE_RT_INVALID_STATE);
             REQUIRE(value == 17 && guest.read<uint64_t>(output) == sentinel);
@@ -926,7 +1072,8 @@ namespace {
             using namespace forge::win64;
             static_assert(crtAtoi.name == "atoi" &&
                           crtAtoi.nativeSymbol == "forge_rt_msvcrt_atoi" &&
-                          crtAtoi.result == Value::I32 && crtAtoi.arguments.size() == 1);
+                          crtAtoi.result == Value::I32 && crtAtoi.arguments.size() == 1 &&
+                          crtAtoi.returningEffects == ReturningEffects::ReadOnlyInputsExceptErrno);
             static_assert(crtStrtol.name == "strtol" &&
                           crtStrtol.nativeSymbol == "forge_rt_msvcrt_strtol" &&
                           crtStrtol.result == Value::I32);
@@ -938,14 +1085,14 @@ namespace {
                 REQUIRE(service.dll == "msvcrt.dll" &&
                         service.requirement == Requirement::Process &&
                         service.control == Control::Returns &&
-                        service.lastError == LastError::Preserve &&
-                        service.returningEffects == ReturningEffects::Unknown);
+                        service.lastError == LastError::Preserve);
                 REQUIRE(service.arguments[0].access == Access::Input &&
                         service.arguments[0].extent == Extent::CString &&
                         !service.arguments[0].optional);
             }
 
             for (const auto &service : {crtStrtol, crtStrtoul}) {
+                REQUIRE(service.returningEffects == ReturningEffects::Unknown);
                 REQUIRE(service.arguments.size() == 3 && service.arguments[2].type == Value::I32);
                 const auto end = service.arguments[1];
                 REQUIRE(end.access == Access::Output && end.extent == Extent::Fixed &&

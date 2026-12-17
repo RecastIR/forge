@@ -34,7 +34,7 @@ NATIVE_TESTS = REQUIRED + (
     "compilation_scalability_harness", "compilation_scalability_summary", "entry_lifecycle_evidence",
     "entry_lifecycle_observer", "imul_contract", "imul_observations", "imul_reference",
     "instruction_qualification", "instruction_qualification_evidence", "instruction_qualification_validation",
-    "memory_operand_contract", "memory_operand_observations", "native_abi_contract", "native_archive_contract",
+    "local_call_contract", "memory_operand_contract", "memory_operand_observations", "native_abi_contract", "native_archive_contract",
     "provider_pair_boundary", "provider_pair_evidence", "provider_pair_shape", "reference_process_exit",
     "reference_reliability_evidence", "research_evidence", "runtime_host_output", "runtime_startup_contract",
     "runtime_target_profile", "target_contract", "windows_entry_lifecycle", "windows_provider_pair_reference",

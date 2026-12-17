@@ -35,6 +35,12 @@ namespace forge::x86 {
         uint32_t producer, slot;
     };
 
+    struct RegisterLoad {
+        uint32_t slot;
+        // Only recovery can establish that no part belongs to an IAT.
+        bool localCandidate = false;
+    };
+
     struct Step {
         uint32_t rva, next;
         llvm::MCInst inst;
@@ -43,8 +49,8 @@ namespace forge::x86 {
         Flow flow = Flow::Fallthrough;
         std::optional<GuardedPointerCall> guardedPointerCall = {};
         // A full-width RIP-relative load reaches this register on every incoming path.
-        // Recovery separately validates ownership and binds the indicated IAT slot.
-        std::optional<uint32_t> registerImportSlot = {};
+        // Recovery establishes import ownership or proves an adjacent local pointer load.
+        std::optional<RegisterLoad> registerLoad = {};
 
         // Provisional until the complete loop and every incoming edge validate.
         enum class TableCandidate { None, Forward, Cursor };
@@ -74,6 +80,9 @@ namespace forge::x86 {
         }
 
         bool isRegisterCall() const { return opcode == "CALL64r"; }
+
+        const RegisterLoad &requireRegisterLoad() const &;
+        const RegisterLoad &requireRegisterLoad() const && = delete;
 
         bool isRepeatedQwordStore() const { return opcode == "STOSQ" && bytes == "\xf3\x48\xab"; }
 
@@ -116,8 +125,9 @@ namespace forge::x86 {
 
     using LeafStepCheck = llvm::function_ref<void(const Step &, Flow)>;
     // A recorded call may initially have no proven return. Recovery resumes its next PC
-    // when the target acquires a reachable RET. The callback lives only during advance().
-    using CallFlow = llvm::function_ref<Flow(const Step &, std::optional<int64_t> guestTarget)>;
+    // when the target acquires a reachable RET. The callback may classify a reaching load
+    // as a local candidate and lives only during advance().
+    using CallFlow = llvm::function_ref<Flow(Step &, std::optional<int64_t> guestTarget)>;
     using BlockEdgeVisitor = llvm::function_ref<void(const Step &, uint32_t destination)>;
 
     ControlFlowGraph discoverCFG(llvm::StringRef bytes, uint32_t begin,
@@ -127,13 +137,14 @@ namespace forge::x86 {
     class RecordedCFG {
       public:
         RecordedCFG(llvm::StringRef bytes, uint32_t begin, const llvm::MCDisassembler &dis,
-                    const llvm::MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
+                    const llvm::MCInstrInfo &info, JumpTableReader &tables, bool allowRegisterLoads,
                     BranchEvaluator &branches, CallInputAnalysis &inputs);
         ~RecordedCFG();
         bool advance(CallFlow classify);
         void resume(uint32_t instruction);
         void refreshCallInputs(uint32_t site);
         void validateInputPaths();
+        bool predecessors(uint32_t rva, llvm::function_ref<bool(const Step &)> visit) const;
         const std::map<uint32_t, Step> &steps() const &;
         const std::map<uint32_t, Step> &steps() const && = delete;
         // Visit the current block exits after advance() drains the pending paths.

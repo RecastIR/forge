@@ -60,6 +60,21 @@ records local catalogue and managed results and explains how to compare the Wind
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
+[Writable local pointer calls at PE entry (A2.REC.3)](research/application-workloads/a2-rec3/README.md)
+demonstrates the local proof, the live target guard and the original Debug refusal.
+
+[Managed `atoi` and the remaining Debug proof (A2.REC.3a)](research/application-workloads/a2-rec3/atoi.md)
+traces the errno exception and the original store refusal at `0x42a8`.
+
+[Frame stores and the remaining guest-call effects (A2.REC.3b)](research/application-workloads/a2-rec3/frame-stores.md)
+accounts for all 11 stores and measures why `0x3c88` still fails after proving `0x42a8`.
+
+[Debug `getopt_long` write footprint](research/application-workloads/a2-rec3/getopt.md)
+traces the argv swaps, index pointer, option flags and nested calls against the writable cell.
+
+[Debug `argv` allocation and signed permutation bounds](research/application-workloads/a2-rec3/argv.md)
+checks all three `permute_args` callers and identifies the missing lifetime and return guarantees.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 

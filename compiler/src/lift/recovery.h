@@ -196,7 +196,8 @@ namespace forge::x86 {
 
     enum class RecoveryOrigin { UnwindBacked, InferredLeaf };
     // A complete group includes table-discovered entries. A PE entry additionally
-    // admits register-held imports; a standalone function cannot call managed initializers.
+    // admits register-held imports and proven local loads. A standalone function
+    // cannot call managed initializers.
     enum class RecoveryMode { CompleteGroup, FunctionLift, PeEntry };
 
     struct RecoveredFunction {

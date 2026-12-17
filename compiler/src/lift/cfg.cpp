@@ -18,6 +18,14 @@
 namespace forge::x86 {
     using namespace llvm;
 
+    const RegisterLoad &Step::requireRegisterLoad() const & {
+        if (!registerLoad) {
+            reject(FailureCode::LiftingInternal, "missing recorded reaching load");
+        }
+
+        return *registerLoad;
+    }
+
     InspectionError Step::errorAtInstruction(FailureCode kind, const Twine &reason,
                                              FailureContext context) const {
         auto encoded = toHex(bytes, true);
@@ -223,10 +231,10 @@ namespace forge::x86 {
           public:
             Discovery(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                       const MCInstrInfo &info, LeafStepCheck validateLeaf, JumpTableReader *tables,
-                      bool registerImports, BranchEvaluator *branches, CallInputAnalysis *inputs)
+                      bool allowRegisterLoads, BranchEvaluator *branches, CallInputAnalysis *inputs)
                 : bytes(bytes), begin(begin), end(begin + static_cast<uint32_t>(bytes.size())),
                   dis(dis), info(info), validateLeaf(validateLeaf), tables(tables),
-                  registerImports(registerImports), branches(branches), inputs(inputs) {
+                  allowRegisterLoads(allowRegisterLoads), branches(branches), inputs(inputs) {
                 leaders.emplace(begin, Leader{begin, true, {}});
                 pending.push_back(begin);
             }
@@ -237,6 +245,11 @@ namespace forge::x86 {
             void resume(uint32_t instruction);
             void refreshCallInputs(uint32_t site);
             void validateInputPaths();
+
+            bool predecessors(uint32_t rva, llvm::function_ref<bool(const Step &)> visit) const {
+                return visitPredecessors(decoded, branchPredecessors, rva, true, visit);
+            }
+
             bool hasBypassedProof() const;
             void visitBlockEdges(BlockEdgeVisitor visit) const;
             ControlFlowGraph finish();
@@ -248,7 +261,7 @@ namespace forge::x86 {
             const MCInstrInfo &info;
             LeafStepCheck validateLeaf;
             JumpTableReader *tables;
-            bool registerImports;
+            bool allowRegisterLoads;
             BranchEvaluator *branches;
             CallInputAnalysis *inputs;
             std::set<uint32_t> inputBranches;
@@ -273,7 +286,7 @@ namespace forge::x86 {
             std::map<uint32_t, TableEdges> resolved;
             std::vector<std::pair<uint32_t, uint32_t>> registerProofs;
             std::multimap<uint32_t, uint32_t> branchPredecessors;
-            std::vector<uint32_t> registerImportCalls;
+            std::vector<uint32_t> registerLoads;
             std::set<uint32_t> unresolved;
             unsigned tableEntries = 0;
             void resolve(uint32_t site);
@@ -281,7 +294,7 @@ namespace forge::x86 {
             bool lostDefinition(const TableEdges &edges) const;
             std::optional<uint32_t> tableBypass(uint32_t site, const RelativeTable &proof) const;
             std::optional<uint32_t> registerBypass(uint32_t producer, uint32_t call) const;
-            std::optional<uint32_t> unprovenRegisterImport() const;
+            std::optional<uint32_t> unprovenRegisterLoad() const;
             void validateGuards() const;
 
             using TableOrigin = std::pair<uint32_t, unsigned>; // Dispatch RVA, entry index.
@@ -328,7 +341,7 @@ namespace forge::x86 {
             auto &leader = found->second;
             leader.explicitEntry |= explicitEntry;
 
-            if ((registerImports || inputs || tables) && explicitEntry) {
+            if ((allowRegisterLoads || inputs || tables) && explicitEntry) {
                 branchPredecessors.emplace(target, s.rva);
             }
 
@@ -419,12 +432,12 @@ namespace forge::x86 {
                 }
             }
 
-            if (registerImports && (!lea || producer->second.inst.getOperand(0).getReg() !=
-                                                call.inst.getOperand(0).getReg())) {
-                call.registerImportSlot =
-                    reachingImportSlot(decoded, branchPredecessors, call, info, regs);
-                if (call.registerImportSlot) {
-                    registerImportCalls.push_back(call.rva);
+            if (allowRegisterLoads && (!lea || producer->second.inst.getOperand(0).getReg() !=
+                                                   call.inst.getOperand(0).getReg())) {
+                if (const auto slot =
+                        reachingRegisterSlot(decoded, branchPredecessors, call, info, regs)) {
+                    call.registerLoad = RegisterLoad{*slot};
+                    registerLoads.push_back(call.rva);
                     return {};
                 }
             }
@@ -797,14 +810,14 @@ namespace forge::x86 {
             return {};
         }
 
-        std::optional<uint32_t> Discovery::unprovenRegisterImport() const {
+        std::optional<uint32_t> Discovery::unprovenRegisterLoad() const {
             // An edge discovered after the first visit can carry a different definition,
             // including through a resumed guest call or a newly resolved jump table.
-            for (auto site : registerImportCalls) {
+            for (auto site : registerLoads) {
                 const auto &call = decoded.at(site);
-                if (reachingImportSlot(decoded, branchPredecessors, call, info,
-                                       *dis.getContext().getRegisterInfo()) !=
-                    call.registerImportSlot) {
+                if (reachingRegisterSlot(decoded, branchPredecessors, call, info,
+                                         *dis.getContext().getRegisterInfo()) !=
+                    call.requireRegisterLoad().slot) {
                     return site;
                 }
             }
@@ -813,7 +826,7 @@ namespace forge::x86 {
         }
 
         bool Discovery::hasBypassedProof() const {
-            if (unprovenRegisterImport()) {
+            if (unprovenRegisterLoad()) {
                 return true;
             }
 
@@ -829,12 +842,19 @@ namespace forge::x86 {
         }
 
         void Discovery::validateGuards() const {
-            if (auto site = unprovenRegisterImport()) {
+            if (auto site = unprovenRegisterLoad()) {
                 const auto &call = decoded.at(*site);
+                const auto &load = call.requireRegisterLoad();
+                if (load.localCandidate) {
+                    call.reject(FailureCode::UnsupportedControlFlow,
+                                "edge bypasses adjacent load of local pointer at " +
+                                    hex(load.slot));
+                }
+
                 call.reject(
                     FailureCode::UnsupportedControlFlow,
                     "register call does not retain the same IAT load on every incoming path", {},
-                    call.registerImportSlot);
+                    load.slot);
             }
 
             for (const auto &[producer, call] : registerProofs) {
@@ -1011,16 +1031,22 @@ namespace forge::x86 {
     };
 
     RecordedCFG::RecordedCFG(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
-                             const MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
-                             BranchEvaluator &branches, CallInputAnalysis &inputs)
-        : state(std::make_unique<State>(bytes, begin, dis, info, nullptr, &tables, registerImports,
-                                        &branches, &inputs)) {}
+                             const MCInstrInfo &info, JumpTableReader &tables,
+                             bool allowRegisterLoads, BranchEvaluator &branches,
+                             CallInputAnalysis &inputs)
+        : state(std::make_unique<State>(bytes, begin, dis, info, nullptr, &tables,
+                                        allowRegisterLoads, &branches, &inputs)) {}
 
     RecordedCFG::~RecordedCFG() = default;
 
     bool RecordedCFG::advance(CallFlow classify) { return state->advance(classify); }
 
     void RecordedCFG::validateInputPaths() { state->validateInputPaths(); }
+
+    bool RecordedCFG::predecessors(uint32_t rva,
+                                   llvm::function_ref<bool(const Step &)> visit) const {
+        return state->predecessors(rva, visit);
+    }
 
     void RecordedCFG::refreshCallInputs(uint32_t site) { state->refreshCallInputs(site); }
 

@@ -42,7 +42,8 @@ class Admission(unittest.TestCase):
         for preset in ("dev", "sanitize", "release"):
             tests = suite(preset)
             release = preset == "release"
-            self.assertEqual(len(tests), 7 if release else 89)
+            self.assertEqual(len(tests), 7 if release else 90)
+            self.assertEqual(sum(t["name"] == "local_call_contract" for t in tests), int(not release))
             commands = native.configured_commands(tests, preset)
             cases = results(preset)
             seconds, _ = policy.results(cases, release=release, commands=commands, run="synthetic", preset=preset)

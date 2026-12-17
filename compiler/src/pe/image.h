@@ -92,6 +92,8 @@ namespace forge {
 
         llvm::ArrayRef<Import> entries() const && = delete;
 
+        // Include partial slots, descriptor terminators and the aggregate IAT directory.
+        bool overlapsIat(RvaRange field) const;
         std::optional<ImportSlot> at(uint32_t slotRva) const &;
         std::optional<ImportSlot> at(uint32_t) const && = delete;
 
@@ -99,6 +101,7 @@ namespace forge {
         friend class ParsedImage;
         // Sorted by the beginning of each disjoint descriptor-owned IAT span.
         std::vector<Import> descriptors;
+        std::optional<RvaRange> directory;
     };
 
     struct Export {

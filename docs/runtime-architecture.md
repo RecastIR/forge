@@ -61,7 +61,7 @@ establish guest unwind or resumability.
 
 1. **Identify the import.** The PE reader relates an import address table (IAT) slot to its owning descriptor and symbol. Recovery validates the slot and call evidence, including a supported linker thunk or statically proved register target where applicable. It selects the normalized DLL and exact export name from the Windows x64 service catalogue. An unsupported or ambiguous call produces a lift diagnostic. [PE import evidence](../compiler/src/pe/image.h) · [Call recovery](../compiler/src/lift/recovery.cpp)
 2. **Lower the guest call.** The shared C++ catalogue is the single source of function service contracts for compiler and runtime. Each declaration names the DLL, export and native symbol, checks the C adapter prototype, and specifies the guest calling convention, argument and result types, pointer access and extent, last-error policy, process requirement, and returning or terminal control flow. Group analysis uses those facts for memory planning. Emission reads Windows registers or checked stack slots at their declared widths and calls the bound native symbol with the instance, thread and any result or fault slots. [Service catalogue](../runtime/include/forge/service_signature.h) · [Argument positions](../compiler/src/lift/service_location.h) · [Call emission](../compiler/src/lift/lift.cpp)
-3. **Bind process storage at registration.** An artifact can separately describe observed function IAT slots and CRT data imports. The runtime publishes stable opaque guest addresses for imported functions and guest cell addresses for supported data exports. A recovered register call checks the target against its IAT value before calling the linked adapter. Merely loading a function address does not request the process resources needed to *execute* that service. Artifact tables describe that artifact's uses. Introducing a second runtime signature registry would give those uses competing definitions. [Artifact contract](../runtime/include/forge/process.h) · [Imported function addresses](#imported-function-addresses)
+3. **Bind process storage at registration.** An artifact can separately describe observed function IAT slots and CRT data imports. The runtime publishes stable opaque guest addresses for imported functions and guest cell addresses for supported data exports. A recovered register-held import checks the target against its IAT value before calling the linked adapter. Merely loading a function address does not request the process resources needed to *execute* that service. Artifact tables describe that artifact's uses. Introducing a second runtime signature registry would give those uses competing definitions. [Artifact contract](../runtime/include/forge/process.h) · [Imported function addresses](#imported-function-addresses)
 4. **Execute and return.** Win32 or CRT implements observable results, error state and side effects, using checked guest access and any required native operation. The native status reports bridge success or failure separately from the Windows return value. Generated code checks that status before consuming outputs or continuing. Managed terminal calls propagate a tagged result to the host without taking the guest fallthrough. [Service buffer helpers](../runtime/include/forge/service_memory.h) · [Execution checks](../compiler/src/lift/execution_checks.cpp)
 
 ### Returning service effects
@@ -74,7 +74,7 @@ return that resumes the guest, including a CRT error result.
 | Declaration | Required inputs and scope | Possible guest writes |
 | --- | --- | --- |
 | `ReadOnlyInputs` | Checked nonoptional C strings, instance scope | None, including errno |
-| `ReadOnlyInputsExceptErrno` | Checked nullable C strings, managed process scope | Only the calling occurrence’s exact four-byte mapped errno cell, even if an argument overlaps it |
+| `ReadOnlyInputsExceptErrno` | Managed process scope with checked nullable C strings, or one required checked C string bounded at exactly 1 MiB with an I32 result | Only the calling occurrence’s exact four-byte mapped errno cell, even if an argument overlaps it |
 
 Both require a fixed Windows x64 returning service with integer scalar
 result and preserved LastError. Guest reads stay within the declared
@@ -88,9 +88,15 @@ effects have separate owners.
 Certification requires individual review of the implementation and all
 reachable helpers. Argument direction alone supplies no guarantee.
 Faults, refused invocations, unresolved or unknown transfers and terminal
-outcomes supply no return proof. Only `_stricmp` opts in, pending independent
-review. Recovery does not consume the declaration.
-[Implementation audit and alias boundary](research/application-workloads/a2-crt1/contract.md)
+outcomes supply no return proof. The only opt-ins are
+[`_stricmp`](research/application-workloads/a2-crt1/contract.md) and
+[`atoi`](#managed-msvcrt-integer-conversions), both with the errno exception.
+The [PE-entry local pointer proof](program-architecture.md#writable-local-pointer-cells)
+uses these declarations only for preservation of private image bytes.
+The process owns the mapped errno cell separately and places it outside
+the image and primary stack. A returning service with `Unknown` effects
+blocks this proof. No stack-reload or general input preservation follows
+from this use.
 
 ### Runtime source ownership
 
@@ -510,8 +516,7 @@ Each observation saves a unique raw JSON file in the working directory or the ex
 
 The [service catalogue](../runtime/include/forge/service_signature.h) binds three
 narrow `msvcrt.dll` imports to the [CRT byte services](../runtime/src/compat/crt/msvcrt.cpp).
-They require a pending managed invocation, preserve LastError and keep
-[returning effects](#returning-service-effects) at `Unknown`. Guest addresses are
+They require a pending managed invocation and preserve LastError. Guest addresses are
 64 bits. Windows `int`, `long` and `unsigned long` are
 [32 bits](https://learn.microsoft.com/en-us/cpp/cpp/data-type-ranges?view=msvc-170).
 
@@ -520,6 +525,15 @@ They require a pending managed invocation, preserve LastError and keep
 | [`atoi`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi-atoi-l-wtoi-wtoi-l?view=msvc-170) | Signed decimal, no end pointer | Clamp to `INT32_MIN` or `INT32_MAX` |
 | [`strtol`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l?view=msvc-170) | Signed, base 0 or 2–36 | Clamp to `INT32_MIN` or `INT32_MAX` |
 | [`strtoul`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l?view=msvc-170) | Unsigned, base 0 or 2–36 | Return `UINT32_MAX` |
+
+Of these three, only `atoi` declares [returning effects](#returning-service-effects).
+The adapter fixes base 10 and passes no end pointer. On a successful return
+it either leaves guest memory alone or sets mapped errno to 34 after the
+last checked read. Input may begin in that cell or span its boundary.
+Overlapping bytes can change on overflow. A null input faults.
+Both `strtol` and `strtoul` can publish a guest pointer and remain `Unknown`,
+even at sites that appear to pass a null end pointer.
+[Whole-call audit and alias tests](research/application-workloads/a2-rec3/atoi.md#whole-call-proof)
 
 These references describe Microsoft's documented CRT. **Legacy DLL behavior
 is unmeasured.** The following details are provisional Forge policy.
