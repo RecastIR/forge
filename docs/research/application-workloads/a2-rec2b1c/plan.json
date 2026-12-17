@@ -1,0 +1,84 @@
+{
+  "task": "A2.REC.2b.1c",
+  "main": "827e96d753a96bbbc25a75735c802431c7b38947",
+  "application": "7f29434e5780cad7e36ef69deb12dcde00f3ceba",
+  "test_merge": "58cb82a6ef83806f4605e01aff624c53b8fa6950",
+  "application_tree": "ac930a5602dbf746ff027a82fde52b8256f9fc37",
+  "caps": {
+    "seconds": 3600,
+    "focus": 48,
+    "suites": 12,
+    "pairs_per_target": 3
+  },
+  "focus": [
+    "dev-minimal",
+    "dev-probe",
+    "sanitize-even",
+    "sanitize-odd",
+    "main-probe",
+    "main-minimal"
+  ],
+  "workers": {
+    "dev": 3,
+    "sanitize": 2,
+    "release": 1,
+    "differential": 4
+  },
+  "cohorts": {
+    "dev": [
+      "native_console",
+      "guest_image",
+      "guest_stack"
+    ],
+    "sanitize": [
+      "native_executable",
+      "native_console"
+    ]
+  },
+  "conditional_pairs": [
+    "dev-BC",
+    "sanitize-BC",
+    "dev-CB",
+    "sanitize-CB",
+    "dev-BC",
+    "sanitize-BC"
+  ],
+  "watchdog_target_seconds": {
+    "dev_console": [
+      180,
+      144
+    ],
+    "dev_executable": [
+      180,
+      144
+    ],
+    "sanitize_executable": [
+      180,
+      144
+    ],
+    "sanitize_console": [
+      300,
+      240
+    ],
+    "release_executable": [
+      180,
+      144
+    ],
+    "ordinary": [
+      95,
+      75
+    ],
+    "managed": [
+      65,
+      50
+    ],
+    "combined": [
+      160,
+      125
+    ],
+    "release_process": [
+      95,
+      45
+    ]
+  }
+}

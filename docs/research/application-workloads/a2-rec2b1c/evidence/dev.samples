@@ -1,0 +1,20 @@
+1112922307356333 1797199008934833000 (1.31591796875, 1.716796875, 2.35986328125)
+1
+Load Avg: 1.32, 1.72, 2.36
+CPU usage: 9.66% user, 6.82% sys, 83.51% idle
+PhysMem: 84G used (3315M wired, 569M compressor), 11G unused.
+1112986420635916 1797199073063784000 (1.734375, 1.7763671875, 2.33642578125)
+1
+Load Avg: 1.68, 1.76, 2.33
+CPU usage: 9.14% user, 5.3% sys, 85.81% idle
+PhysMem: 84G used (3315M wired, 569M compressor), 11G unused.
+1113025840496708 1797199112484111000 (2.18310546875, 1.8818359375, 2.34765625)
+1
+Load Avg: 2.17, 1.88, 2.35
+CPU usage: 6.57% user, 3.36% sys, 90.5% idle
+PhysMem: 84G used (3313M wired, 569M compressor), 11G unused.
+1113054872873666 1797199141516621000 (2.05322265625, 1.8759765625, 2.328125)
+1
+Load Avg: 2.05, 1.88, 2.33
+CPU usage: 8.97% user, 4.40% sys, 86.62% idle
+PhysMem: 84G used (3321M wired, 569M compressor), 11G unused.

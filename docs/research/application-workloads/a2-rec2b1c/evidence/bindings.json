@@ -1,0 +1,57 @@
+{
+  "dev": {
+    "inputs": {
+      "hello.exe": "a7d85dfd0525cfeefc5f3a32b020623f956ff91dd9af644ba3c436d6b96445a3"
+    },
+    "interpreter": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "products": {
+      "forge": "8ae94fd6c907b8bee673b8592fe68256354f3f895cca83b9b81cf76d349d125b",
+      "libforge_core.a": "2b66b09a2d669faa13166e7274839795fc0ab2ef93f922a9841766e0932aaff3",
+      "libforge_runtime.a": "7c5d8215010613048104f4f76765acc986be4f061d8fce6d69cdcd167e5b30d0",
+      "libforge_startup.a": "6cd0fcb283e265528c7734d396fecf572ccb5d99839b84ec4cb200267c97defb",
+      "tests/executable_contract": "425ebe3deff2474192363ac482b82ca40d2e6182a9b631266b32d4288b30ddd9",
+      "tests/invalid_artifact": "91890cf5c17d4c128b3c0d006335c498f39d85af4c628fc175553137b940c3c2"
+    },
+    "python_sha256": "92c58b6032c27880fc0d4c3dd37bf5cd89bb3a34d4e16c489bda96f686f5de8e",
+    "readobj_sha256": "f6fac4c8aa986e878b22eddbf57729fb7e9fd4174e817c25df593334cb36b63c",
+    "registration_sha256": "97a85e93924923b3f27071ce2daaa363f07af699f0f1c22a5f62b9d1f0742dea",
+    "subprocess_sha256": "85d29b2bf0249f5436838298c9a60ee93508b1102e9ac43b001f8a7e7ae8f375"
+  },
+  "main": {
+    "inputs": {
+      "hello.exe": "a7d85dfd0525cfeefc5f3a32b020623f956ff91dd9af644ba3c436d6b96445a3"
+    },
+    "interpreter": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "products": {
+      "forge": "eb73ab901231ac7ed7668ba2557a9ccbf21becf7b013d98e79719718fceb2749",
+      "libforge_core.a": "277676270a12ded489e77cadd8b7fb2065606b901be5e1339c8404bf125f63f3",
+      "tests/executable_contract": "f2360087121ebb021cbd142defc67d1a00f3e0241a60d61d3f4e46bfed5717b4"
+    },
+    "python_sha256": "92c58b6032c27880fc0d4c3dd37bf5cd89bb3a34d4e16c489bda96f686f5de8e",
+    "readobj_sha256": "f6fac4c8aa986e878b22eddbf57729fb7e9fd4174e817c25df593334cb36b63c",
+    "registration_sha256": "25247e47a54a3828c5cbe8370a4ca7ae0b322e1bd00237fab03381b5d7b5056b",
+    "subprocess_sha256": "85d29b2bf0249f5436838298c9a60ee93508b1102e9ac43b001f8a7e7ae8f375"
+  },
+  "sanitize": {
+    "inputs": {
+      "executable-call.exe": "2c6ba9b129d04332000b2e6f5beefa80a36fccb2e12d7a91695884a9e616edb7",
+      "executable-data.exe": "704a7a1051e3f41f63fc19388178cda4b53252d52869836fcc60eabd373d5e06",
+      "executable-fault.exe": "db1d4447047af4ec9022dc0c017fbd04b063c90ea0a83fc5840ce611fc11f3e1",
+      "executable-last-error.exe": "a40d96d9bce1558d7e9347c2c3d378311654de5c56c5fc72ddf2aa96ffca058c",
+      "executable-return.exe": "5f340917714fdced41bdc0c6c93769000180a330463ceb6be1bdf4eb4f6976e8"
+    },
+    "interpreter": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "products": {
+      "forge": "574e63e59ac45ae866d831e85afe10387106783cafaf9062f93f22a18843af83",
+      "libforge_core.a": "1df53fff475d30f7bf0947bd1cd1f0dfd187662cd8fe980518554aee9967b1a2",
+      "libforge_runtime.a": "48d7ad9c2d348561c83c194bfda57e94a51b5f51325b0ab93bb2e69890df3f9f",
+      "libforge_startup.a": "ef2f57bc7ab541ed7bfce0b9aed421084e10f056b74ce105fcc4202f860f7bab",
+      "tests/executable_contract": "1e33a3eba7b65f24a953b628c231ebfe18e2eecde90ea5c4dc56d11f25c3383d",
+      "tests/invalid_artifact": "559d5ec96d31e45661d6ef620820a57ad0a6be8f020f97884c135e024825073c"
+    },
+    "python_sha256": "92c58b6032c27880fc0d4c3dd37bf5cd89bb3a34d4e16c489bda96f686f5de8e",
+    "readobj_sha256": "f6fac4c8aa986e878b22eddbf57729fb7e9fd4174e817c25df593334cb36b63c",
+    "registration_sha256": "fa090649aa131935bcaa0bd79d239f415d5017a13c200e51001164f58bbc0cd7",
+    "subprocess_sha256": "85d29b2bf0249f5436838298c9a60ee93508b1102e9ac43b001f8a7e7ae8f375"
+  }
+}

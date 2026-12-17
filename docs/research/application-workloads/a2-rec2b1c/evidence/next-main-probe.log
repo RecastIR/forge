@@ -1,0 +1,6 @@
+test_hello (test_executable.Console.test_hello) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.076s
+
+OK
