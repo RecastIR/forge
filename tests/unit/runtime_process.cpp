@@ -160,6 +160,12 @@ namespace {
                     FORGE_RT_OK &&
                 error == (activeProbe ? 0u : 22u));
 
+        // Both occurrences have the same VA but hold different bytes.
+        uint64_t match = 0;
+        REQUIRE(forge_rt_msvcrt_strchr(instance, thread, base + 2, tag, &match, &fault) ==
+                    FORGE_RT_OK &&
+                match == base + 2);
+
         for (const auto address : {base + 8, FORGE_RT_ENTRY_RSP + 8}) {
             uint8_t observed = 0;
             REQUIRE(forge_rt_read_guest(instance, thread, invocation, address, 1, &observed, 1,
@@ -206,6 +212,9 @@ namespace {
                 previous == UINT64_MAX);
         int32_t order = 17;
         uint32_t length = 17;
+        REQUIRE(forge_rt_msvcrt_strchr(probe.instance, probe.thread, base + 2, 51, &previous,
+                                       &fault) == FORGE_RT_INVALID_INVOCATION &&
+                previous == UINT64_MAX);
         REQUIRE(forge_rt_get_environment_variable_w(probe.instance, probe.thread, 0, 0, 0, &length,
                                                     &fault) == FORGE_RT_INVALID_INVOCATION &&
                 length == 17);
@@ -240,6 +249,9 @@ namespace {
         REQUIRE(result.kind == FORGE_RT_RETURNED && result.value == 31);
         probe.resume.count_down();
         running.join();
+        REQUIRE(forge_rt_msvcrt_strchr(probe.instance, probe.thread, base + 2, 51, &previous,
+                                       &fault) == FORGE_RT_INVALID_INVOCATION &&
+                previous == UINT64_MAX);
         REQUIRE(forge_rt_msvcrt_abort(probe.instance, probe.thread) == FORGE_RT_INVALID_INVOCATION);
         REQUIRE(forge_rt_msvcrt_stricmp(probe.instance, probe.thread, 0, 0, &order, &fault) ==
                     FORGE_RT_INVALID_INVOCATION &&
@@ -671,6 +683,92 @@ namespace {
             return value;
         }
 
+        uint64_t find(const Guest &guest, uint64_t address, int32_t character) {
+            uint64_t result = sentinel;
+            forge_rt_memory_fault fault{31, 32, 33};
+            REQUIRE(forge_rt_msvcrt_strchr(guest.instance, guest.thread, address, character,
+                                           &result, &fault) == FORGE_RT_OK);
+            REQUIRE(fault.address == 31 && fault.access == 32 && fault.reason == 33);
+            guest.errors(seed);
+            return result;
+        }
+
+        void sizeOptions(const Guest &guest) {
+            // qrenc.c's optstring and its required-argument "size" record (index 4).
+            constexpr char options[] = "ho:r:l:s:v:m:d:t:Skci8MV";
+            guest.prepare(input, {options, sizeof(options)});
+            const auto letter = find(guest, input, 's');
+            REQUIRE(letter == input + 7 && guest.read<uint8_t>(letter + 1) == ':');
+
+            constexpr char size[] = "size=0";
+            const auto start = guard - sizeof(size);
+            guest.prepare(start, {size, sizeof(size)});
+            using Page = std::array<uint8_t, guard - input>;
+            const auto before = guest.read<Page>(input);
+            const auto separator = find(guest, start, '=');
+            REQUIRE(separator == start + 4 && guest.read<uint8_t>(separator + 1) == '0');
+            REQUIRE(atoiValue(guest, separator + 1) == 0);
+            REQUIRE(guest.read<Page>(input) == before);
+
+            guest.write(separator + 1, "7", 1);
+            REQUIRE(atoiValue(guest, separator + 1) == 7);
+
+            constexpr char name[] = "size";
+            const auto bare = guard - sizeof(name);
+            guest.prepare(bare, {name, sizeof(name)});
+            REQUIRE(find(guest, bare, '=') == 0);
+            REQUIRE(find(guest, bare, 0) == guard - 1);
+            uint64_t length = sentinel;
+            forge_rt_memory_fault fault{};
+            REQUIRE(forge_rt_msvcrt_strlen(guest.instance, guest.thread, bare, &length, &fault) ==
+                        FORGE_RT_OK &&
+                    length == 4);
+            guest.errors(seed);
+        }
+
+        void borrowedMatch(const Guest &guest) {
+            // The little-endian errno seed is itself a one-byte string.
+            guest.write(guest.cell, &seed, sizeof(seed));
+            REQUIRE(find(guest, guest.cell, seed) == guest.cell);
+            REQUIRE(find(guest, guest.cell, 0) == guest.cell + 1);
+            guest.prepare(guard - 2, "x!");
+            REQUIRE(find(guest, guard - 2, '!') == guard - 1);
+            uint64_t result = sentinel;
+            forge_rt_memory_fault fault{};
+            REQUIRE(forge_rt_msvcrt_strchr(guest.instance, guest.thread, guard - 2, '?', &result,
+                                           &fault) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(result == sentinel && fault.address == guard && fault.access == FORGE_RT_READ &&
+                    fault.reason == FORGE_RT_FAULT_UNMAPPED);
+            guest.errors(seed);
+
+            constexpr char pair[] = "a=b";
+            uint64_t block = 0;
+            REQUIRE(forge_rt_msvcrt_malloc(guest.instance, guest.thread, sizeof(pair), &block) ==
+                        FORGE_RT_OK &&
+                    block != 0);
+            guest.prepare(block, {pair, sizeof(pair)});
+            const auto match = find(guest, block, '=');
+            REQUIRE(match == block + 1);
+            guest.write(match, "!", 1);
+            REQUIRE(guest.read<uint8_t>(block + 1) == '!');
+            guest.write(block + 1, "?", 1);
+            REQUIRE(guest.read<uint8_t>(match) == '?');
+            REQUIRE(forge_rt_msvcrt_free(guest.instance, guest.thread, block) == FORGE_RT_OK);
+
+            // Query before any allocator reuse. A VA carries no allocation generation.
+            uint8_t byte = 42;
+            REQUIRE(forge_rt_read_guest(guest.instance, guest.thread, guest.token, match, 1, &byte,
+                                        1, &fault) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(byte == 42 && fault.address == match &&
+                    fault.reason == FORGE_RT_FAULT_UNMAPPED);
+            fault = {};
+            REQUIRE(forge_rt_msvcrt_strchr(guest.instance, guest.thread, match, '?', &result,
+                                           &fault) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(result == sentinel && fault.address == match && fault.access == FORGE_RT_READ &&
+                    fault.reason == FORGE_RT_FAULT_UNMAPPED);
+            guest.errors(seed);
+        }
+
         void atoiReturns(const Guest &guest) {
             struct Case {
                 std::string_view text;
@@ -1014,6 +1112,10 @@ namespace {
             const auto b = guest.read<uint64_t>(image + 0x294c0);
             const auto c = guest.read<uint64_t>(image + 0x294c8);
             REQUIRE(a && b && c && a != b && b != c && c != a);
+            const auto search = guest.read<uint64_t>(image + 0x29490);
+            REQUIRE(search && search != a && search != b && search != c);
+            sizeOptions(guest);
+            borrowedMatch(guest);
             margins(guest);
             atoiReturns(guest);
             atoiStack(guest, *execution);
@@ -1068,7 +1170,7 @@ namespace {
             guest.errors(seed);
         }
 
-        void checkImports() {
+        void checkSignatures() {
             using namespace forge::win64;
             static_assert(crtAtoi.name == "atoi" &&
                           crtAtoi.nativeSymbol == "forge_rt_msvcrt_atoi" &&
@@ -1098,21 +1200,29 @@ namespace {
                 REQUIRE(end.access == Access::Output && end.extent == Extent::Fixed &&
                         end.size == 8 && end.optional);
             }
+        }
+
+        void checkImports() {
+            checkSignatures();
 
             // Synthetic managed artifact using the retained Debug IAT RVAs. Registration of
             // an observed slot requires a catalogue match even without a generated entry.
             constexpr forge_rt_import imports[]{{"msvcrt.dll", "atoi"},
                                                 {"msvcrt.dll", "strtol"},
                                                 {"msvcrt.dll", "strtoul"},
-                                                {"msvcrt.dll", "_errno"}};
-            forge_rt_function_import functions[]{
-                {0x293c8, imports[0]}, {0x294c0, imports[1]}, {0x294c8, imports[2]}};
-            const forge_rt_backing storage{4096 + 32, nullptr, nullptr, 0};
+                                                {"msvcrt.dll", "_errno"},
+                                                {"msvcrt.dll", "strchr"}};
+            forge_rt_function_import functions[]{{0x293c8, imports[0]},
+                                                 {0x29490, imports[4]},
+                                                 {0x294c0, imports[1]},
+                                                 {0x294c8, imports[2]}};
+            const forge_rt_backing storage{4096 + 40, nullptr, nullptr, 0};
             const forge_rt_region_template rows[]{
                 {input, 4096, 0, 0, FORGE_RT_READ | FORGE_RT_WRITE},
                 {split, 4, 0, 4096, FORGE_RT_READ | FORGE_RT_WRITE},
                 {split + 4, 4, 0, 4100, FORGE_RT_READ},
                 {image + 0x293c8, 8, 0, 4104, FORGE_RT_READ},
+                {image + 0x29490, 8, 0, 4128, FORGE_RT_READ},
                 {image + 0x294c0, 16, 0, 4112, FORGE_RT_READ}};
             const forge_rt_function_import_artifact descriptor{
                 {{{FORGE_RT_FUNCTION_IMPORT_ARTIFACT_VERSION, image, 0x30000, 0, 0, &storage, 1,
@@ -1133,6 +1243,16 @@ namespace {
                     FORGE_RT_INVALID_ARGUMENT);
             expectState(process.get(), FORGE_RT_PROCESS_CREATED);
             functions[0].target = imports[0];
+
+            for (const forge_rt_import wrong : {forge_rt_import{"msvcrt.dll", "strchR"},
+                                                forge_rt_import{"ucrtbase.dll", "strchr"}}) {
+                functions[1].target = wrong;
+                REQUIRE(forge_rt_process_register(process.get(), &artifact) ==
+                        FORGE_RT_INVALID_ARGUMENT);
+                expectState(process.get(), FORGE_RT_PROCESS_CREATED);
+            }
+
+            functions[1].target = imports[4];
             REQUIRE(forge_rt_process_register(process.get(), &artifact) == FORGE_RT_OK);
             forge_rt_process_result result{};
             REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK &&

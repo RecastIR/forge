@@ -156,6 +156,18 @@ namespace {
         static_assert(services[45].nativeSymbol == crtAtoi.nativeSymbol);
         static_assert(services[46].nativeSymbol == crtStrtol.nativeSymbol);
         static_assert(services[47].nativeSymbol == crtStrtoul.nativeSymbol);
+        static_assert(services[48].nativeSymbol == "forge_rt_msvcrt_strchr");
+        static_assert(crtStrchr.error().empty() && crtStrchr.dll == "msvcrt.dll" &&
+                      crtStrchr.name == "strchr" && crtStrchr.result == Value::Address &&
+                      crtStrchr.requirement == Requirement::Instance &&
+                      crtStrchr.returningEffects == ReturningEffects::Unknown &&
+                      crtStrchr.lastError == LastError::Preserve &&
+                      !crtStrchr.returnsProcessStorage);
+        static_assert(
+            crtStrchr.arguments.size() == 2 && crtStrchr.arguments[1].type == Value::I32 &&
+            crtStrchr.arguments[0].access == Access::Input &&
+            crtStrchr.arguments[0].extent == Extent::CString &&
+            crtStrchr.arguments[0].size == 1024 * 1024 && !crtStrchr.arguments[0].optional);
         static_assert(getEnvironmentVariableW.requirement == Requirement::Process &&
                       getEnvironmentVariableW.lastError == LastError::OnFailure &&
                       getEnvironmentVariableW.result == Value::U32);
@@ -246,7 +258,10 @@ namespace {
         }
 
         constexpr auto exceptErrno = ReturningEffects::ReadOnlyInputsExceptErrno;
-        return rejected(crtStrtol, &ServiceBinding::returningEffects, exceptErrno) &&
+        return rejected(crtStrchr, &ServiceBinding::returningEffects,
+                        ReturningEffects::ReadOnlyInputs) &&
+               rejected(crtStrchr, &ServiceBinding::returningEffects, exceptErrno) &&
+               rejected(crtStrtol, &ServiceBinding::returningEffects, exceptErrno) &&
                rejected(crtStrtoul, &ServiceBinding::returningEffects, exceptErrno) &&
                rejected(crtAtoi, &ServiceBinding::requirement, Requirement::Instance) &&
                rejected(crtAtoi, &ServiceBinding::result, Value::U32) &&
@@ -1121,6 +1136,59 @@ namespace {
         REQUIRE(call(base) == FORGE_RT_INVALID_THREAD && length == 5);
     }
 
+    void testByteSearch() {
+        constexpr uint64_t page = 0x140002000, start = page - 3;
+        constexpr std::array<uint8_t, 3> first{'a', 0x80, 'a'};
+        constexpr std::array<uint8_t, 5> second{0xff, 0, 'b', 'c', 'd'};
+        uint8_t denied = 'z';
+        uint64_t claim = 0;
+        const auto end = page + second.size();
+        const forge_rt_image_region rows[]{
+            {start, first.size(), first.data(), FORGE_RT_READ, nullptr},
+            {page, second.size(), second.data(), FORGE_RT_READ, nullptr},
+            {end, 1, &denied, FORGE_RT_WRITE, &claim},
+        };
+        const forge_rt_image image{start, end + 1 - start, rows, std::size(rows)};
+        const auto owner = createInstance();
+        Activation active{owner.get(), createThread(owner.get())};
+        REQUIRE(active.enter(image) == FORGE_RT_OK);
+        REQUIRE(forge_rt_set_last_error(owner.get(), active.thread, 77) == FORGE_RT_OK);
+        forge_rt_memory_fault fault{11, 12, 13};
+        uint64_t result = 31;
+        const auto search = [&](uint64_t input, int32_t ch) {
+            return forge_rt_msvcrt_strchr(owner.get(), active.thread, input, ch, &result, &fault);
+        };
+
+        REQUIRE(search(start, 'a') == FORGE_RT_OK && result == start);
+        REQUIRE(search(start, 'A') == FORGE_RT_OK && result == 0);
+        REQUIRE(search(start, 'b') == FORGE_RT_OK && result == 0);
+        REQUIRE(search(start, -128) == FORGE_RT_OK && result == start + 1);
+        REQUIRE(search(start, 0x180) == FORGE_RT_OK && result == start + 1);
+        REQUIRE(search(start, -1) == FORGE_RT_OK && result == page);
+        REQUIRE(search(start, 0x100) == FORGE_RT_OK && result == page + 1);
+        REQUIRE(search(page + 1, 0) == FORGE_RT_OK && result == page + 1);
+        REQUIRE(search(page + 1, 'b') == FORGE_RT_OK && result == 0);
+        REQUIRE(search(page + 2, 'd') == FORGE_RT_OK && result == end - 1);
+        REQUIRE(forge_rt_msvcrt_strchr(owner.get(), active.thread, start, 0, nullptr, &fault) ==
+                FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(forge_rt_msvcrt_strchr(owner.get(), active.thread, start, 0, &result, nullptr) ==
+                FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(forge_rt_msvcrt_strchr(owner.get(), 0, start, 0, &result, &fault) ==
+                FORGE_RT_INVALID_THREAD);
+        expectFault(fault, {11, 12, 13});
+
+        REQUIRE(search(page + 2, 'z') == FORGE_RT_GUEST_FAULT && result == end - 1);
+        expectFault(fault, {end, FORGE_RT_READ, FORGE_RT_FAULT_PERMISSION});
+        REQUIRE(search(end + 1, 0) == FORGE_RT_GUEST_FAULT && result == end - 1);
+        expectFault(fault, {end + 1, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED});
+        REQUIRE(search(0, 0) == FORGE_RT_GUEST_FAULT && result == end - 1);
+        expectFault(fault, {0, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED});
+        uint32_t last = 0;
+        REQUIRE(forge_rt_get_last_error(owner.get(), active.thread, &last) == FORGE_RT_OK);
+        REQUIRE(last == 77 && denied == 'z');
+        REQUIRE(active.leave() == FORGE_RT_OK);
+    }
+
     void testStringLimitAndOverflow() {
         constexpr size_t limit = size_t{1024} * 1024;
         std::vector<uint8_t> bytes(limit + 1, 'x');
@@ -1133,10 +1201,24 @@ namespace {
         int32_t length = -1;
         forge_rt_memory_fault fault{17, 18, 19};
         bytes[limit] = 0;
+        uint64_t match = 987;
+        const auto search = [&](uint64_t input, int32_t ch) {
+            return forge_rt_msvcrt_strchr(instance.get(), active.thread, input, ch, &match, &fault);
+        };
+
+        REQUIRE(search(row.start, 0) == FORGE_RT_RESOURCE_EXHAUSTED && match == 987);
+        expectFault(fault, {17, 18, 19});
+        bytes[limit - 1] = '!';
+        REQUIRE(search(row.start, '!') == FORGE_RT_OK && match == row.start + limit - 1);
+        bytes[limit - 1] = 0;
+        REQUIRE(search(row.start, 0) == FORGE_RT_OK && match == row.start + limit - 1);
+        bytes[limit - 1] = 'x';
+
         REQUIRE(forge_rt_lstrlen_a(instance.get(), active.thread, row.start, &length, &fault) ==
                 FORGE_RT_RESOURCE_EXHAUSTED);
         REQUIRE(length == -1);
         expectFault(fault, {17, 18, 19});
+
         for (const size_t end : {size_t{255}, size_t{256}, size_t{257}, limit - 1}) {
             bytes[end] = 0;
             REQUIRE(forge_rt_lstrlen_a(instance.get(), active.thread, row.start, &length, &fault) ==
@@ -1152,10 +1234,15 @@ namespace {
         const forge_rt_image_region top{UINT64_MAX, 1, &topByte, readWrite, &topClaim};
         const forge_rt_image topImage{UINT64_MAX, 1, &top, 1};
         REQUIRE(active.enter(topImage) == FORGE_RT_OK);
+        REQUIRE(search(UINT64_MAX, 0) == FORGE_RT_OK && match == UINT64_MAX);
+        REQUIRE(search(UINT64_MAX, 'x') == FORGE_RT_OK && !match);
         REQUIRE(forge_rt_lstrlen_a(instance.get(), active.thread, UINT64_MAX, &length, &fault) ==
                 FORGE_RT_OK);
         REQUIRE(length == 0);
         topByte = 'x';
+        REQUIRE(search(UINT64_MAX, 'x') == FORGE_RT_OK && match == UINT64_MAX);
+        REQUIRE(search(UINT64_MAX, 0) == FORGE_RT_GUEST_FAULT && match == UINT64_MAX);
+        expectFault(fault, {UINT64_MAX, FORGE_RT_READ, FORGE_RT_FAULT_OVERFLOW});
         REQUIRE(forge_rt_lstrlen_a(instance.get(), active.thread, UINT64_MAX, &length, &fault) ==
                 FORGE_RT_GUEST_FAULT);
         REQUIRE(length == 0);
@@ -1232,6 +1319,7 @@ void forgeMemoryTransferProbe() noexcept {
 
 void testRuntimeMemory() {
     testMsvcrtBytes();
+    testByteSearch();
     testBoundedServiceBuffer();
     testStringService();
     testStringLimitAndOverflow();

@@ -435,6 +435,10 @@ namespace forge::win64 {
     inline constexpr Argument outputBytes{Value::Address, Access::Output, Extent::CountArgument, 2};
     inline constexpr auto crtStrlen = bind<Value::U64, byteString>(
         "msvcrt.dll", "strlen", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strlen));
+    inline constexpr Argument crtSearchString{Value::Address, Access::Input, Extent::CString,
+                                              1024 * 1024};
+    inline constexpr auto crtStrchr = bind<Value::Address, crtSearchString, Argument{Value::I32}>(
+        "msvcrt.dll", "strchr", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strchr));
     inline constexpr auto crtStrcmp = bind<Value::I32, byteString, byteString>(
         "msvcrt.dll", "strcmp", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_strcmp));
     inline constexpr auto crtStricmp = withReturningEffects(
@@ -681,5 +685,6 @@ namespace forge::win64 {
         crtAtoi,
         crtStrtol,
         crtStrtoul,
+        crtStrchr,
     };
 } // namespace forge::win64
