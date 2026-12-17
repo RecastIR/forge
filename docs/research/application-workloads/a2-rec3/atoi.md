@@ -186,6 +186,9 @@ cross-checked against the file, distinct from the measured stops above.
 
 ## One next step
 
+This was the A2.REC.3a handoff. [A2.REC.3b](frame-stores.md) now measures
+the frame-store proof and the next refusal.
+
 Isolate **frame-store disjointness at `0x42a8`** in a bounded REC/MEM
 fixture. Decide whether recovery can reuse a minimal stack-provenance
 fact before the graph is sealed. Require agreement on every incoming and

@@ -1,8 +1,12 @@
 # A2.REC.3 — Writable local calls at PE entry
 
-**[A2.REC.3a update](atoi.md)** — Debug now crosses `atoi` and stops on
-the store at `0x42a8`. The call at `0x3c88` remains unresolved.
-[Current checks and replay](atoi-replay.md)
+**[A2.REC.3b update](frame-stores.md)** — Debug proves the stack interval
+at `0x42a8`. The call at `0x3c88` still fails on the image effects of
+`getopt_long` at `0x42a3`. Release still refuses `0x17901`.
+[Checks, costs and replay](frame-replay.md)
+
+**[A2.REC.3a](atoi.md)** established the managed `atoi` effect and stopped at
+`0x42a8`. [Earlier checks and replay](atoi-replay.md)
 
 ## Original A2.REC.3 result
 

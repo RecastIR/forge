@@ -25,7 +25,12 @@ The gate writes `build/<preset>/stages.tsv` and
 
 The Dev and Sanitize inventory has 90 entries. This includes
 `local_call_contract`, which builds disposable PE inputs and inspects recovery,
-rebased bytes and checked transfer IR without executing guest code.
+rebased bytes and checked transfer IR without executing guest code. Its
+[frame loop](../tests/integration/test_local_call.py) pairs a certified
+import with an unsummarized guest callee. The [IR checks](../tests/unit/local_call.cpp)
+cover the dword store and marks, the argument and live target guard at two
+bases, and rejection of an image overlapping the stack. Negative cases
+exercise stack bounds, joins, late edges, replay and separate proof budgets.
 
 The 27 ordinary and retirement
 methods run in `guest_process` with a 75 s target and 95 s timeout. The
