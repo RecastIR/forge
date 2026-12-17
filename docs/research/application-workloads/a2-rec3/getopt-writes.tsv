@@ -1,0 +1,135 @@
+function	pc	opcode	kind	bytes	destination	call	reach
+0xd4d0	0xd4d0	PUSH64r	push	8	entry RSP -8	-	return-route
+0xd4d0	0xd4d2	PUSH64r	push	8	entry RSP -16	-	return-route
+0xd4d0	0xd4d4	PUSH64r	push	8	entry RSP -24	-	return-route
+0xd4d0	0xd4d5	PUSH64r	push	8	entry RSP -32	-	return-route
+0xd4d0	0xd4d6	PUSH64r	push	8	entry RSP -40	-	return-route
+0xd4d0	0xd4d7	PUSH64r	push	8	entry RSP -48	-	return-route
+0xd4d0	0xd563	MOV64mr	indirect	8	[r8] argv cycle	-	return-route
+0xd4d0	0xd566	MOV64mr	indirect	8	[r9] argv anchor	-	return-route
+0xd5a0	0xd5a0	PUSH64r	push	8	entry RSP -8	-	prefix
+0xd5a0	0xd5a1	PUSH64r	push	8	entry RSP -16	-	prefix
+0xd5a0	0xd5a2	PUSH64r	push	8	entry RSP -24	-	prefix
+0xd5a0	0xd5ac	MOV64mr	stack	8	entry RSP +32	-	prefix
+0xd5a0	0xd5b4	MOV64mr	stack	8	entry RSP +16	-	prefix
+0xd5a0	0xd5b9	MOV64mr	stack	8	entry RSP +24	-	prefix
+0xd5a0	0xd5be	MOV64mr	stack	8	entry RSP -32	-	prefix
+0xd5a0	0xd5c3	CALL64pcrel32	guest	8	entry RSP -80	0x1a950	prefix
+0xd5a0	0xd5d3	CALL64pcrel32	guest	8	entry RSP -80	0x1aa50	prefix
+0xd5a0	0xd5e5	CALL64pcrel32	unsupported	8	entry RSP -80	0x1b028 -> 0x293f8 msvcrt.dll!fprintf	prefix
+0xd5a0	0xd5ef	CALL64pcrel32	guest	8	entry RSP -80	0x1aa50	beyond-stop
+0xd5a0	0xd5fd	CALL64pcrel32	bound	8	entry RSP -80	0x1b110 -> 0x294e0 msvcrt.dll!vfprintf	beyond-stop
+0xd5a0	0xd607	CALL64pcrel32	guest	8	entry RSP -80	0x1aa50	beyond-stop
+0xd5a0	0xd614	CALL64pcrel32	unsupported	8	entry RSP -80	0x1b030 -> 0x29400 msvcrt.dll!fputc	beyond-stop
+0xd630	0xd630	PUSH64r	push	8	entry RSP -8	-	prefix
+0xd630	0xd632	PUSH64r	push	8	entry RSP -16	-	prefix
+0xd630	0xd634	PUSH64r	push	8	entry RSP -24	-	prefix
+0xd630	0xd636	PUSH64r	push	8	entry RSP -32	-	prefix
+0xd630	0xd638	PUSH64r	push	8	entry RSP -40	-	prefix
+0xd630	0xd639	PUSH64r	push	8	entry RSP -48	-	prefix
+0xd630	0xd63a	PUSH64r	push	8	entry RSP -56	-	prefix
+0xd630	0xd63b	PUSH64r	push	8	entry RSP -64	-	prefix
+0xd630	0xd64d	MOV64mr	stack	8	entry RSP +8	-	prefix
+0xd630	0xd65b	MOV64mr	stack	8	entry RSP +16	-	prefix
+0xd630	0xd668	MOV32mr	stack	4	entry RSP -76	-	prefix
+0xd630	0xd66f	MOV64mr	stack	8	entry RSP +32	-	prefix
+0xd630	0xd677	MOV32mr	stack	4	entry RSP -80	-	prefix
+0xd630	0xd67b	MOV32mr	image	4	0x1c0ec	-	prefix
+0xd630	0xd681	CALL64pcrel32	unsupported	8	entry RSP -144	0x1b0c0 -> 0x29490 msvcrt.dll!strchr	prefix
+0xd630	0xd6ab	MOV64mr	stack	8	entry RSP -88	-	beyond-stop
+0xd630	0xd6c1	MOV32mr	stack	4	entry RSP -96	-	beyond-stop
+0xd630	0xd6e2	MOV32mi	stack	4	entry RSP -96	-	beyond-stop
+0xd630	0xd703	CALL64pcrel32	bound	8	entry RSP -144	0x1b0e0 -> 0x294b0 msvcrt.dll!strncmp	beyond-stop
+0xd630	0xd70f	CALL64pcrel32	bound	8	entry RSP -144	0x1b0d0 -> 0x294a0 msvcrt.dll!strlen	beyond-stop
+0xd630	0xd752	MOV32mr	stack	4	entry RSP -96	-	beyond-stop
+0xd630	0xd796	MOV32mi	image	4	0x1c0e8	-	beyond-stop
+0xd630	0xd80b	MOV32mr	image	4	0x1c0e8	-	beyond-stop
+0xd630	0xd831	MOV64mr	image	8	0x27f30	-	beyond-stop
+0xd630	0xd84b	MOV32mr	indirect	4	[rax] longindex	-	beyond-stop
+0xd630	0xd85e	MOV32mr	indirect	4	[rdx] flag	-	beyond-stop
+0xd630	0xd873	MOV64mr	stack	8	entry RSP -96	-	beyond-stop
+0xd630	0xd878	CALL64pcrel32	bound	8	entry RSP -144	0x1b0d0 -> 0x294a0 msvcrt.dll!strlen	beyond-stop
+0xd630	0xd8ab	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	beyond-stop
+0xd630	0xd8e5	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	beyond-stop
+0xd630	0xd912	MOV32mr	image	4	0x1c0ec	-	beyond-stop
+0xd630	0xd919	MOV64mr	image	8	0x27f30	-	beyond-stop
+0xd630	0xd94a	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	beyond-stop
+0xd630	0xd958	MOV32mr	stack	4	entry RSP -80	-	beyond-stop
+0xd630	0xd965	MOV32mr	image	4	0x1c0e8	-	beyond-stop
+0xd630	0xd96f	MOV32mr	image	4	0x1c0ec	-	beyond-stop
+0xd630	0xd997	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	beyond-stop
+0xd630	0xd9ad	MOV32mr	image	4	0x1c0ec	-	beyond-stop
+0xd9d0	0xd9d0	PUSH64r	push	8	entry RSP -8	-	return-route
+0xd9d0	0xd9d2	PUSH64r	push	8	entry RSP -16	-	return-route
+0xd9d0	0xd9d4	PUSH64r	push	8	entry RSP -24	-	return-route
+0xd9d0	0xd9d6	PUSH64r	push	8	entry RSP -32	-	return-route
+0xd9d0	0xd9d8	PUSH64r	push	8	entry RSP -40	-	return-route
+0xd9d0	0xd9d9	PUSH64r	push	8	entry RSP -48	-	return-route
+0xd9d0	0xd9da	PUSH64r	push	8	entry RSP -56	-	return-route
+0xd9d0	0xd9db	PUSH64r	push	8	entry RSP -64	-	return-route
+0xd9d0	0xda4f	MOV64mi32	image	8	0x27f30	-	return-route
+0xd9d0	0xda62	MOV32mi	image	4	0x1c0d4	-	return-route
+0xd9d0	0xda6c	MOV32mi	image	4	0x1c0d8	-	return-route
+0xd9d0	0xda80	MOV32mi	image	4	0x27f38	-	return-route
+0xd9d0	0xdab1	MOV64mr	image	8	0x1c0e0	-	return-route
+0xd9d0	0xdaf0	CALL64pcrel32	guest	8	entry RSP -144	0xd4d0	return-route
+0xd9d0	0xdaf9	MOV32mi	image	4	0x1c0d4	-	return-route
+0xd9d0	0xdb05	MOV32mr	image	4	0x1c0d8	-	return-route
+0xd9d0	0xdb0e	MOV32mr	image	4	0x1c0ec	-	return-route
+0xd9d0	0xdb59	CALL64pcrel32	unsupported	8	entry RSP -144	0x1b0c0 -> 0x29490 msvcrt.dll!strchr	prefix
+0xd9d0	0xdb67	MOV32mr	stack	4	entry RSP -104	-	prefix
+0xd9d0	0xdb7c	CALL64pcrel32	guest	8	entry RSP -144	0xd630	prefix
+0xd9d0	0xdb9d	MOV64mr	image	8	0x1c0e0	-	return-route
+0xd9d0	0xdbba	CALL64pcrel32	unsupported	8	entry RSP -144	0x1b0c0 -> 0x29490 msvcrt.dll!strchr	prefix
+0xd9d0	0xdbf2	ADD32mi8	image	4	0x1c0ec	-	beyond-stop
+0xd9d0	0xdc00	MOV32mi	image	4	0x27f38	-	return-route
+0xd9d0	0xdc0a	MOV32mi	image	4	0x1c0ec	-	return-route
+0xd9d0	0xdc20	CALL64m	bound	8	entry RSP -144	0x292b0 kernel32.dll!GetEnvironmentVariableW	return-route
+0xd9d0	0xdc34	MOV32mr	image	4	0x1c0d0	-	return-route
+0xd9d0	0xdc6c	CALL64pcrel32	unsupported	8	entry RSP -144	0x1b0c0 -> 0x29490 msvcrt.dll!strchr	prefix
+0xd9d0	0xdc94	MOV64mr	image	8	0x1c0e0	-	beyond-stop
+0xd9d0	0xdcad	CALL64pcrel32	unsupported	8	entry RSP -144	0x1b0c0 -> 0x29490 msvcrt.dll!strchr	prefix
+0xd9d0	0xdccd	MOV64mi32	image	8	0x27f30	-	beyond-stop
+0xd9d0	0xdce8	MOV64mr	image	8	0x27f30	-	beyond-stop
+0xd9d0	0xdcf9	MOV64mr	image	8	0x1c0e0	-	beyond-stop
+0xd9d0	0xdd00	MOV32mr	image	4	0x1c0ec	-	beyond-stop
+0xd9d0	0xdd10	MOV32mr	image	4	0x1c0d8	-	return-route
+0xd9d0	0xdd4b	MOV64mr	image	8	0x1c0e0	-	return-route
+0xd9d0	0xdd5c	MOV32mr	image	4	0x1c0ec	-	return-route
+0xd9d0	0xdd62	MOV32mi	image	4	0x1c0d4	-	return-route
+0xd9d0	0xdd6c	MOV32mi	image	4	0x1c0d8	-	return-route
+0xd9d0	0xdd93	MOV64mr	image	8	0x27f30	-	return-route
+0xd9d0	0xdd9a	MOV32mr	image	4	0x1c0ec	-	return-route
+0xd9d0	0xddb5	CALL64pcrel32	guest	8	entry RSP -144	0xd4d0	return-route
+0xd9d0	0xddba	MOV32mr	image	4	0x1c0ec	-	return-route
+0xd9d0	0xdde7	MOV64mr	image	8	0x1c0e0	-	return-route
+0xd9d0	0xde10	MOV32mr	image	4	0x1c0ec	-	return-route
+0xd9d0	0xde16	MOV64mr	image	8	0x1c0e0	-	return-route
+0xd9d0	0xde2e	MOV32mr	stack	4	entry RSP -76	-	return-route
+0xd9d0	0xde32	CALL64pcrel32	guest	8	entry RSP -144	0xd4d0	return-route
+0xd9d0	0xde3f	MOV32mr	image	4	0x1c0ec	-	return-route
+0xd9d0	0xde57	MOV64mr	image	8	0x1c0e0	-	return-route
+0xd9d0	0xde6c	ADD32mi8	image	4	0x1c0ec	-	return-route
+0xd9d0	0xde84	MOV32mr	image	4	0x1c0e8	-	return-route
+0xd9d0	0xdea4	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	prefix
+0xd9d0	0xdeaf	MOV64mr	image	8	0x1c0e0	-	prefix
+0xd9d0	0xded0	MOV32mr	image	4	0x1c0ec	-	beyond-stop
+0xd9d0	0xdee8	MOV64mr	image	8	0x1c0e0	-	beyond-stop
+0xd9d0	0xdf06	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	beyond-stop
+0xd9d0	0xdf0b	MOV32mi	image	4	0x1c0e8	-	beyond-stop
+0xd9d0	0xdf2a	MOV32mr	image	4	0x1c0d4	-	beyond-stop
+0xd9d0	0xdf35	MOV32mr	image	4	0x1c0d4	-	return-route
+0xd9d0	0xdf47	MOV64mr	image	8	0x1c0e0	-	beyond-stop
+0xd9d0	0xdf4e	MOV32mi	stack	4	entry RSP -104	-	beyond-stop
+0xd9d0	0xdf67	CALL64pcrel32	guest	8	entry RSP -144	0xd630	beyond-stop
+0xd9d0	0xdf75	MOV64mr	image	8	0x1c0e0	-	beyond-stop
+0xd9d0	0xdf8e	MOV32mr	image	4	0x1c0ec	-	beyond-stop
+0xd9d0	0xdfa1	MOV64mr	image	8	0x27f30	-	beyond-stop
+0xd9d0	0xdfb4	MOV64mr	image	8	0x1c0e0	-	beyond-stop
+0xd9d0	0xdfd5	CALL64pcrel32	guest	8	entry RSP -144	0xd5a0	beyond-stop
+0xd9d0	0xdfda	MOV32mr	image	4	0x1c0e8	-	beyond-stop
+0xe030	0xe039	MOV32mi	stack	4	entry RSP -16	-	return-route
+0xe030	0xe041	MOV64mr	stack	8	entry RSP -24	-	return-route
+0xe030	0xe046	CALL64pcrel32	guest	8	entry RSP -64	0xd9d0	return-route
+0x1aa50	0x1aa50	PUSH64r	push	8	entry RSP -8	-	prefix
+0x1aa50	0x1aa57	CALL64pcrel32	bound	8	entry RSP -48	0x1af98 -> 0x29350 msvcrt.dll!__iob_func	prefix
