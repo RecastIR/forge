@@ -21,6 +21,12 @@ forge_rt_status forge_rt_msvcrt_free(forge_rt_instance *instance, forge_rt_threa
                                      uint64_t address) FORGE_CRT_NOEXCEPT;
 forge_rt_status forge_rt_msvcrt_errno(forge_rt_instance *instance, forge_rt_thread_token thread,
                                       uint64_t *outAddress) FORGE_CRT_NOEXCEPT;
+
+/* Managed C-locale conversions use Windows 32-bit results and 64-bit guest addresses. */
+forge_rt_status forge_rt_msvcrt_atoi(forge_rt_instance *, forge_rt_thread_token, uint64_t string,
+                                     int32_t *outResult,
+                                     forge_rt_memory_fault *fault) FORGE_CRT_NOEXCEPT;
+
 /* An imported __argv receives the same fresh guest vector as the argv output. Only that
  * exact output may overlap the cell. Other overlaps report FORGE_RT_UNSUPPORTED_CRT_ARGV_ALIAS
  * after guest access checks and before allocation or publication. */

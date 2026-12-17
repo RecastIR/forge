@@ -2,6 +2,7 @@
 #include "../process_state.h"
 #include "../string_scan.h"
 
+#include <bit>
 #include <stdexcept>
 #include <vector>
 
@@ -44,6 +45,56 @@ namespace {
 
             return status;
         });
+    }
+
+    constexpr int32_t windowsErange = 34;
+
+    bool integerSpace(uint8_t byte) { return byte == ' ' || (byte >= '\t' && byte <= '\r'); }
+
+    forge_rt_status decimalInteger(const GuestBuffer<crtIntegerString> &input, int32_t &result,
+                                   bool &overflow) {
+        bool leading = true, negative = false;
+        uint32_t magnitude = 0;
+
+        for (uint64_t offset = 0; offset < crtIntegerString.size; ++offset) {
+            uint8_t byte;
+            const auto status = input.readScalar(offset, byte);
+
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
+
+            if (leading) {
+                if (integerSpace(byte)) {
+                    continue;
+                }
+
+                leading = false;
+
+                if (byte == '+' || byte == '-') {
+                    negative = byte == '-';
+                    continue;
+                }
+            }
+
+            if (byte < '0' || byte > '9') {
+                result = std::bit_cast<int32_t>(negative ? 0u - magnitude : magnitude);
+                return FORGE_RT_OK;
+            }
+
+            // Saturate in unsigned arithmetic but still require the first non-digit.
+            const uint32_t limit = uint32_t{INT32_MAX} + negative;
+            const auto next = uint64_t{magnitude} * 10 + (byte - '0');
+
+            if (next > limit) {
+                overflow = true;
+                magnitude = limit;
+            } else {
+                magnitude = static_cast<uint32_t>(next);
+            }
+        }
+
+        return FORGE_RT_RESOURCE_EXHAUSTED;
     }
 
     int32_t normalizedOrder(uint8_t left, uint8_t right) { return (left > right) - (left < right); }
@@ -129,6 +180,35 @@ extern "C" forge_rt_status forge_rt_msvcrt_stricmp(forge_rt_instance *instance,
 
                            return compare(first, second, UINT64_MAX, order, foldedDifference);
                        });
+}
+
+extern "C" forge_rt_status forge_rt_msvcrt_atoi(forge_rt_instance *instance,
+                                                forge_rt_thread_token thread, uint64_t string,
+                                                int32_t *result,
+                                                forge_rt_memory_fault *fault) noexcept {
+    return checkedCall(
+        instance, thread, result, fault, [&](ServiceInvocation &call, int32_t &value) {
+            const auto admitted = forge::runtime::withInstance(instance, [&](const auto &owner) {
+                return forge::runtime::checkPendingExecution(owner, thread);
+            });
+
+            if (admitted != FORGE_RT_OK) {
+                return admitted;
+            }
+
+            const auto input = guestBuffer<crtAtoi, 0>(call, std::tie(string));
+            bool overflow = false;
+            const auto status = decimalInteger(input, value, overflow);
+
+            if (status != FORGE_RT_OK || !overflow) {
+                return status;
+            }
+
+            return forge::runtime::withInstance(instance, [](auto &owner) {
+                owner.windows->crtErrno = windowsErange;
+                return FORGE_RT_OK;
+            });
+        });
 }
 
 extern "C" forge_rt_status forge_rt_msvcrt_strncmp(forge_rt_instance *instance,
