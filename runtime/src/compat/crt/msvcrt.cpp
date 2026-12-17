@@ -250,6 +250,26 @@ namespace {
         });
     }
 
+    forge_rt_status findByte(const GuestBuffer<crtSearchString> &input, uint64_t address,
+                             uint8_t target, uint64_t &result) {
+        for (uint64_t offset = 0; offset < crtSearchString.size; ++offset) {
+            uint8_t byte;
+            const auto status = input.readScalar(offset, byte);
+
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
+
+            // The successful read checked this exact sum. A hit needs no later byte.
+            if (byte == target || !byte) {
+                result = byte == target ? address + offset : 0;
+                return FORGE_RT_OK;
+            }
+        }
+
+        return FORGE_RT_RESOURCE_EXHAUSTED;
+    }
+
     int32_t normalizedOrder(uint8_t left, uint8_t right) { return (left > right) - (left < right); }
 
     int32_t foldedDifference(uint8_t left, uint8_t right) {
@@ -296,6 +316,18 @@ extern "C" forge_rt_status forge_rt_msvcrt_strlen(forge_rt_instance *instance,
                        [&](ServiceInvocation &call, uint64_t &length) {
                            const auto string = guestBuffer<crtStrlen, 0>(call, std::tie(address));
                            return forge::runtime::scanString(string, UINT64_MAX, length);
+                       });
+}
+
+extern "C" forge_rt_status forge_rt_msvcrt_strchr(forge_rt_instance *instance,
+                                                  forge_rt_thread_token thread, uint64_t address,
+                                                  int32_t character, uint64_t *result,
+                                                  forge_rt_memory_fault *fault) noexcept {
+    return checkedCall(instance, thread, result, fault,
+                       [&](ServiceInvocation &call, uint64_t &match) {
+                           const auto args = std::tie(address, character);
+                           const auto input = guestBuffer<crtStrchr, 0>(call, args);
+                           return findByte(input, address, static_cast<uint8_t>(character), match);
                        });
 }
 

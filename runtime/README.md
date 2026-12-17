@@ -16,6 +16,8 @@ Managed `KERNEL32.dll!GetEnvironmentVariableW` reads a private snapshot of the A
 
 The managed `msvcrt.dll!__argv` data import exposes a writable per-process pointer cell through a protected IAT slot. In Forge's development model a successful `__getmainargs` stores the returned vector there. Legacy Windows qualification remains open. [Argument storage and alias policy](../docs/runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage)
 
+The checked `msvcrt.dll!strchr` adapter searches up to 1 MiB, including NUL. Its 64-bit result is zero or a guest address into the original input. The caller must keep that storage live. [Byte search and faults](../docs/runtime-architecture.md#checked-msvcrt-byte-search)
+
 Managed `msvcrt.dll!_stricmp` compares narrow strings under the fixed C locale and returns the exact folded byte difference. A null argument returns `INT_MAX` and sets the four-byte cell exposed by `_errno` to 22. Forge handles null before reading either string, including mixed null and unreadable inputs. [Scope and returning effects](../docs/runtime-architecture.md#returning-service-effects)
 
 Managed `msvcrt.dll!atoi`, `strtol` and `strtoul` parse narrow C-locale inputs with a scan limit of 1 MiB. Each returns a 32-bit value. Both `strtol` and `strtoul` can write a checked 64-bit guest end pointer. [Conversion policy and failure behavior](../docs/runtime-architecture.md#managed-msvcrt-integer-conversions) · [Reproduce the Windows probe](../docs/research/application-workloads/a2-crt3/README.md)

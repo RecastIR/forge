@@ -189,11 +189,15 @@ def link_pe(obj, tools, imports):
 
 def build_pe(directory, tools):
     inputs(directory)
-    obj = directory / "integers.obj"
+    return compile_probe(directory / "integers.obj", tools, SOURCE, IMPORTS)
+
+
+def compile_probe(obj, tools, source, imports):
+    """Build a freestanding observer with direct DLL imports, without host builtins."""
     subprocess.run([tools / "clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-O0", "-ffreestanding",
                     "-fno-builtin", "-fno-stack-protector", "-funwind-tables", "-Wall", "-Wextra", "-Werror",
-                    "-I", directory, "-c", SOURCE, "-o", obj], check=True, timeout=30)
-    return link_pe(obj, tools, IMPORTS)
+                    "-I", obj.parent, "-c", source, "-o", obj], check=True, timeout=30)
+    return link_pe(obj, tools, imports)
 
 
 def build_caller(directory, tools):
@@ -208,7 +212,7 @@ def build_caller(directory, tools):
     return pe
 
 
-def inspect(pe, tools, imports=IMPORTS):
+def inspect_imports(pe, tools, imports):
     data = pe.read_bytes()
     layout = Layout(data)
     headers = subprocess.check_output([tools / "llvm-readobj", "--file-headers", "--coff-imports", pe],
@@ -223,10 +227,15 @@ def inspect(pe, tools, imports=IMPORTS):
             or any(f"Name: {dll}\n" not in headers for dll in imports)):
         raise ValueError(f"unexpected PE imports {slots}")
     base, = struct.unpack_from("<Q", data, layout.opt + 24)
+    return layout, slots, base, disassembly
+
+
+def inspect(pe, tools, imports=IMPORTS):
+    layout, slots, base, disassembly = inspect_imports(pe, tools, imports)
     calls = {}
     for site in re.findall(r"^\s*([0-9a-f]+):\s+ff 15(?: [0-9a-f]{2}){4}\s+callq?\s", disassembly, re.M):
         rva = int(site, 16) - base
-        displacement, = struct.unpack_from("<i", data, layout.file_offset(rva) + 2)
+        displacement, = struct.unpack_from("<i", layout.data, layout.file_offset(rva) + 2)
         calls.setdefault(rva + 6 + displacement, []).append(rva)
     for name in CONVERSIONS:
         slot = slots["msvcrt.dll", name]
@@ -236,7 +245,7 @@ def inspect(pe, tools, imports=IMPORTS):
         print(f"msvcrt.dll!{name} call {sites[0]:#x} IAT {slot:#x}")
 
 
-def capture(pe, digest, directory):
+def capture(pe, digest, directory, *, expected_bytes=len(CASES) * ROW.size):
     """Keep a raw Windows run, including partial records on a non-returning call."""
     if sys.platform != "win32" or platform.machine().lower() != "amd64" or struct.calcsize("P") != 8:
         raise ValueError("capture requires native x64 Windows and a 64-bit Python")
@@ -257,7 +266,7 @@ def capture(pe, digest, directory):
     info["bytes"] = raw.stat().st_size
     info["stdout_sha256"] = sha256(raw.read_bytes()).hexdigest()
     (directory / "capture.json").write_text(json.dumps(info, indent=2) + "\n")
-    if info["exit"] != 0 or errors.stat().st_size or info["bytes"] != len(CASES) * ROW.size:
+    if info["exit"] != 0 or errors.stat().st_size or info["bytes"] != expected_bytes:
         raise ValueError(f"Windows execution incomplete or failed, see {directory}")
     print(f"Saved {info['bytes']} raw bytes to {raw}")
 

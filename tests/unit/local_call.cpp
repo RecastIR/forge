@@ -320,6 +320,84 @@ namespace {
                    *callee);
     }
 
+    const CallBase &serviceCall(const Function &body, StringRef name) {
+        const CallBase *found = nullptr;
+
+        for (const auto &step : instructions(body)) {
+            const auto *call = dyn_cast<CallBase>(&step);
+            const auto *target = call ? call->getCalledFunction() : nullptr;
+
+            if (target && target->getName() == name) {
+                check(!found, "duplicate service call");
+                found = call;
+            }
+        }
+
+        check(found, "missing service call");
+        return *found;
+    }
+
+    // The fixture has a single straight-line path to each of these register reads.
+    const Value *registerSource(const Value *value, unsigned index, const DominatorTree &tree) {
+        const auto *read = dyn_cast<LoadInst>(value);
+        check(read && read->getType()->isIntegerTy(64) &&
+                  field(read->getPointerOperand(), "registers", index),
+              "wrong service register or width");
+        const StoreInst *last = nullptr;
+
+        for (const auto &step : instructions(read->getFunction())) {
+            const auto *write = dyn_cast<StoreInst>(&step);
+
+            if (write && field(write->getPointerOperand(), "registers", index) &&
+                tree.dominates(write, read) && (!last || tree.dominates(last, write))) {
+                last = write;
+            }
+        }
+
+        check(last, "missing service register definition");
+        return last->getValueOperand();
+    }
+
+    void checkSearch(const x86::ValidatedEntry &entry, uint64_t base) {
+        LLVMContext context;
+        ExecutableReadiness readiness;
+        const auto module = generateExecutableIR(entry.analysis, base, context, readiness);
+        verifyLiftedIR(*module, entry.analysis.module().path, entry.rva);
+        auto *body = module->getFunction("forge_guest_" + utohexstr(entry.rva, true));
+        check(body, "missing search caller");
+        const DominatorTree tree(*body);
+        const auto &search = serviceCall(*body, "forge_rt_msvcrt_strchr");
+        const auto &convert = serviceCall(*body, "forge_rt_msvcrt_atoi");
+        check(search.arg_size() == 6 && convert.arg_size() == 5, "missing result or fault slot");
+
+        const auto rcx = x86::ServiceLocation{0}.registerIndex();
+        const auto rdx = x86::ServiceLocation{1}.registerIndex();
+        const auto *character = dyn_cast<TruncInst>(search.getArgOperand(3));
+        check(number(registerSource(search.getArgOperand(2), rcx, tree),
+                     base + symbol(entry.analysis, "option")) &&
+                  character && character->getType()->isIntegerTy(32) &&
+                  number(registerSource(character->getOperand(0), rdx, tree), '='),
+              "strchr lost RCX or EDX");
+
+        const auto *branch = dyn_cast<CondBrInst>(search.getParent()->getTerminator());
+        const auto *ok = branch ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+        check(ok && ok->getPredicate() == ICmpInst::ICMP_EQ && ok->getOperand(0) == &search &&
+                  number(ok->getOperand(1), FORGE_RT_OK),
+              "unchecked search status");
+
+        const auto *suffix =
+            dyn_cast<BinaryOperator>(registerSource(convert.getArgOperand(2), rcx, tree));
+        check(suffix && suffix->getOpcode() == Instruction::Add &&
+                  suffix->getType()->isIntegerTy(64) && number(suffix->getOperand(0), 1),
+              "atoi did not receive the suffix address");
+        const auto *match = dyn_cast<LoadInst>(registerSource(suffix->getOperand(1), 0, tree));
+        check(match && match->getType()->isIntegerTy(64) &&
+                  match->getPointerOperand() == search.getArgOperand(4) &&
+                  tree.dominates(branch->getSuccessor(0), match->getParent()) &&
+                  tree.dominates(match, &convert),
+              "RAX must receive the full guest pointer only on success");
+    }
+
     // Source recovery is base-independent. No executable can use the
     // disjointness fact with an image reservation covering the stack.
     void checkStackConflict(const AnalyzedImage &analysis) {
@@ -389,6 +467,14 @@ int main(int argc, char **argv) try {
         mode == "function" ? x86::RecoveryMode::FunctionLift : x86::RecoveryMode::PeEntry;
     const x86::RecoveredFunctionGroup group(entry, win64::services, partial, recovery, bound);
     report(group);
+
+    if (mode == "search") {
+        const uint64_t base = analysis.module().imageBase;
+        checkSearch(entry, base);
+        checkSearch(entry, base + (uint64_t{1} << 32U));
+        outs() << "verified\n";
+    }
+
     if (mode == "verify" || mode == "frame") {
         const uint64_t base = analysis.module().imageBase;
         checkImage(entry, base, mode == "frame");

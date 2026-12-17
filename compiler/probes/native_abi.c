@@ -33,6 +33,7 @@ FORGE_NATIVE_FUNCTION(forge_rt_get_std_handle);
 FORGE_NATIVE_FUNCTION(forge_rt_write_file);
 FORGE_NATIVE_FUNCTION(forge_rt_lstrlen_a);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_strlen);
+FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_strchr);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_strcmp);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_stricmp);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_strncmp);

@@ -176,6 +176,11 @@ forge_rt_status forge_rt_sleep(forge_rt_instance *instance, forge_rt_thread_toke
 forge_rt_status forge_rt_msvcrt_strlen(forge_rt_instance *, forge_rt_thread_token, uint64_t address,
                                        uint64_t *result,
                                        forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
+/* Search up to 1 MiB for the low byte of character, including the terminating NUL.
+ * The result borrows the input mapping. Zero means no match. */
+forge_rt_status forge_rt_msvcrt_strchr(forge_rt_instance *, forge_rt_thread_token, uint64_t address,
+                                       int32_t character, uint64_t *result,
+                                       forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
 forge_rt_status forge_rt_msvcrt_strcmp(forge_rt_instance *, forge_rt_thread_token, uint64_t left,
                                        uint64_t right, int32_t *result,
                                        forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;

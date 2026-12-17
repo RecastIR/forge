@@ -20,13 +20,13 @@ class LocalCall(unittest.TestCase):
         cls.addClassCleanup(work.cleanup)
         cls.folder = Path(work.name)
         (cls.folder / "crt.def").write_text(
-            "LIBRARY msvcrt.dll\nEXPORTS\n__iob_func\natoi\nstrlen\n_stricmp\n_onexit\nexit\nUnknown\n")
+            "LIBRARY msvcrt.dll\nEXPORTS\n__iob_func\natoi\nstrlen\n_stricmp\n_onexit\nexit\nUnknown\nstrchr\n")
         (cls.folder / "kernel.def").write_text("LIBRARY KERNEL32.dll\nEXPORTS\nGetLastError\n")
         for lib in ("crt", "kernel"):
             subprocess.run([DLLTOOL, "-m", "i386:x86-64", "-d", lib + ".def", "-l", lib + ".lib"],
                            cwd=cls.folder, check=True, timeout=30)
 
-    def image(self, *, prior="", between="", later="", outer=None, extra="", edits=()):
+    def image(self, *, prior="", between="", later="", outer=None, extra="", edits=(), exports=()):
         code = SOURCE.replace("# prior", prior).replace("# between", between).replace("# later", later)
         for marker in ("# prior", "# between", "# later"):
             self.assertEqual(SOURCE.count(marker), 1)
@@ -54,7 +54,8 @@ root:
         entry = "root" if outer is not None else "entry"
         subprocess.run([LINK, "/threads:1", "/nodefaultlib", "/timestamp:0", f"/entry:{entry}",
                         "/subsystem:console", "/out:case.exe", "case.obj", "crt.lib", "kernel.lib",
-                        *("/export:" + label for label in LABELS)], cwd=self.folder, check=True, timeout=30)
+                        *("/export:" + label for label in (*LABELS, *exports))],
+                       cwd=self.folder, check=True, timeout=30)
         return bytearray((self.folder / "case.exe").read_bytes())
 
     def probe(self, data, mode="inspect", reason=None, code="LIFT_UNSUPPORTED_CONTROL_FLOW"):
@@ -182,6 +183,40 @@ root:
         self.assertLess(self.import_thunk(data, rows, "atoi"), labels["load_cell"])
         self.assertEqual(self.import_thunk(data, rows, "__iob_func"), labels["nested"])
         self.assertEqual(labels["invoke"] + 2, labels["resume"])
+
+    def test_borrowed_search_result(self):
+        # Use a direct import thunk like the parser. RAX + 1 must reach atoi intact.
+        search = """leaq option(%rip), %rcx
+    movl $61, %edx
+    callq strchr"""
+        consume = """
+    testq %rax, %rax
+    je 1f
+    leaq 1(%rax), %rcx
+    callq atoi
+1:"""
+        text = '.section .rdata,"dr"\n.globl option\noption: .asciz "size=0"'
+        data = self.image(later=search + consume, extra=text, exports=("option",))
+        names, rows = self.recovered(data, "search")
+        self.assertIn("verified", rows)
+        offset = Layout(data).file_offset(names["option"])
+        self.assertEqual(data[offset:offset + 7], b"size=0\0")
+        site = self.import_thunk(data, rows, "strchr")
+        self.assertGreater(site, names["resume"])
+        self.assertLess(site, self.import_thunk(data, rows, "atoi"))
+
+        # A successful binding still cannot preserve the writable call target.
+        earlier = self.image(prior=search, extra=text)
+        labels, partial = self.probe(earlier, reason="unproved returning call effects")
+        site = self.import_thunk(earlier, partial, "strchr")
+        self.assertLess(site, labels["load_cell"])
+
+        wrong = earlier.copy()
+        at = wrong.index(b"strchr\0")
+        wrong[at:at + 6] = b"strchR"
+        _, refused = self.probe(wrong, "raw", "msvcrt.dll!strchR")
+        self.assertFalse(any(line.startswith(f"import {site} ") for line in refused))
+        self.assertIn(f"failure {site} {Layout(wrong).imported_slots()['msvcrt.dll', 'strchR']}", refused)
 
     def frame_image(self, prior, *, extra="", later="", outer=None, edits=()):
         prologue = """pushq %rbp

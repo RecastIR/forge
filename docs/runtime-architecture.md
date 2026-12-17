@@ -118,7 +118,7 @@ At the source root, `managed_process.cpp` assembles the executable process insid
 | [compat/win32/environment.cpp](../runtime/src/compat/win32/environment.cpp) | Managed `GetEnvironmentVariableW` | Win32 borrows the active occurrence's private startup snapshot. | Read a bounded name and check the whole value plus NUL before publishing bytes. |
 | [compat/crt/crt_parameters.cpp](../runtime/src/compat/crt/crt_parameters.cpp), [compat/crt/crt_parameters.h](../runtime/src/compat/crt/crt_parameters.h) | MSVCRT argument parsing, environment storage, relocated guest cells and `__getmainargs` | CRT. Keep parsing and guest layout together. Its writable argv copies use the process heap. | Publish guest addresses into process-owned storage and validate the output slots before allocation. |
 | [compat/crt/standard_streams.cpp](../runtime/src/compat/crt/standard_streams.cpp) | Legacy standard FILE records, text-mode output and terminal stream flushing | CRT owns the records and buffers, borrows the Win32 standard handles and uses their host output resources for physical writes. | Retire mappings before freeing their backing. Preflight input and the required tail allocation before publishing any output prefix. |
-| [compat/crt/msvcrt.cpp](../runtime/src/compat/crt/msvcrt.cpp) | Byte-string comparison, length, copy and integer conversion adapters | CRT. Extend the existing byte-service module for related behavior. | Use checked guest buffers and preserve the declared fault and return semantics. |
+| [compat/crt/msvcrt.cpp](../runtime/src/compat/crt/msvcrt.cpp) | Byte-string search, comparison, length, copy and integer conversion adapters | CRT. Extend the existing byte-service module for related behavior. | Use checked guest buffers and preserve the declared fault and return semantics. |
 | [compat/crt/math_error.cpp](../runtime/src/compat/crt/math_error.cpp) | Legacy `__setusermatherr` registration | CRT replaces the process’s opaque handler VA after validating the pending invocation. | Never dereference, translate or call the stored VA. Preserve last error and errno. |
 | [compat/crt/fatal.cpp](../runtime/src/compat/crt/fatal.cpp) | Legacy MSVCRT fatal diagnostic and exit | CRT selects the diagnostic for the signed error identifier and borrows the process's stderr. | Validate the pending invocation before output and publish the guest exit through core. |
 | [compat/string_scan.h](../runtime/src/compat/string_scan.h) | Shared checked NUL scan for Win32 `lstrlenA` and CRT `strlen` and `puts` | Shared compatibility. Each caller supplies its scan limit and limit-exhaustion status. | A speculative chunk crossing an inaccessible byte must still find a preceding NUL. |
@@ -489,6 +489,37 @@ policy**. Windows precedence is unobserved. Required inaccessible
 non-null bytes follow the checked guest fault contract. Locale changes,
 other locales and invalid-parameter handler dispatch are unsupported.
 [Windows evidence and native comparison](research/application-workloads/a2-crt1/README.md)
+
+### Checked MSVCRT byte search
+
+The exact `msvcrt.dll!strchr` binding takes a required guest address in RCX
+and a signed 32-bit character in EDX. In Forge's fixed byte profile the
+low eight bits select the byte. RAX receives the first matching guest VA
+or zero. [Microsoft includes the terminating NUL in the search](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strchr-wcschr-mbschr-mbschr-l?view=msvc-170).
+Non-ASCII narrowing and error-state behavior remain provisional pending
+a legacy Windows x64 comparison. No locale changes or multibyte decoding.
+
+The [adapter](../runtime/src/compat/crt/msvcrt.cpp) borrows the active
+invocation on a standalone instance or in a managed process. Each
+[checked read](#checked-guest-buffers) covers one byte up to and including
+the first match or NUL. Neither an inaccessible suffix nor a missing later
+terminator prevents a match. The successful read validates the exact
+64-bit sum returned to the caller. A null input or inaccessible required
+byte reports a guest read fault. Address wrap reports overflow at the
+original VA. Exhausting 1 MiB without either stopping byte returns
+`FORGE_RT_RESOURCE_EXHAUSTED`. This ceiling is a Forge resource policy.
+
+The caller supplies disjoint native outputs. Only success publishes the
+result. Only a guest fault publishes fault detail. No guest write, errno
+or LastError change, allocation, callback, retained pointer or lifetime
+extension occurs. The returned address can alias writable input, including
+mapped errno. It confers no access rights or allocation identity. After
+release, even equal bits may refer to different storage. Consumers must
+check access again. The catalogue keeps `returnsProcessStorage` false and
+[returning effects](#returning-service-effects) at `Unknown`. An address
+result cannot use the current integer-only preservation declarations.
+[Caller checks, parser writes and entry measurements](research/application-workloads/a2-crt4/README.md)
+· [Opt-in Windows comparison](research/application-workloads/a2-crt4/replay.md#opt-in-windows-comparison)
 
 ### Win32 environment lookup
 
