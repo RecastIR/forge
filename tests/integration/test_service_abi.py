@@ -120,9 +120,21 @@ class ServiceAbi(unittest.TestCase):
         self.execute("stack_count", [(0, 0, b"65\n"), (1, 0, b"67\n")], True)
         self.execute("zero_count", [(1, 0, b"W0\n"), (0, 0, None)], True)
 
+    def test_utf16_extents(self):
+        # The adapter writes the whole capacity; a save just past those bytes survives.
+        self.execute("wide_disjoint_spill", [(0, 0, b"U5\n")], True)
+        # Each extent selects every section its bytes reach, not its units.
+        for entry in ("wide_boundary", "wide_name_boundary"):
+            self.execute(entry, [(0, 0, b"U2\n")], True)
+        # An unbounded capacity selects contiguous writable data and faults past it.
+        self.execute("wide_dynamic", [(0, 0, b"U2\n"), (1, 0, b"U2\n"), (2, 0, b"U2\n"), (3, 0, None)], True)
+        self.execute("wide_zero", [(0, 0, b"U2\n"), (1, 0, b"U2\n")], True)
+
     def test_rejections(self):
         for entry, checked, reason in (("bad_sig", False, b"vector values"),
                                        ("stale_spill", True, b"proven image/stack provenance"),
+                                       ("wide_stale_spill", True, b"proven image/stack provenance"),
+                                       ("wide_readonly", True, b"requires writable PE data"),
                                        ("nested_overlap", True, b"proven image/stack provenance"),
                                        ("readonly_output", True, b"requires writable PE data"),
                                        ("void_result", False, b"undefined RAX"),
