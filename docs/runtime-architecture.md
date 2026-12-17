@@ -74,7 +74,7 @@ return that resumes the guest, including a CRT error result.
 | Declaration | Required inputs and scope | Possible guest writes |
 | --- | --- | --- |
 | `ReadOnlyInputs` | Checked nonoptional C strings, instance scope | None, including errno |
-| `ReadOnlyInputsExceptErrno` | Checked nullable C strings, managed process scope | Only the calling occurrence’s exact four-byte mapped errno cell, even if an argument overlaps it |
+| `ReadOnlyInputsExceptErrno` | Managed process scope with checked nullable C strings, or one required checked C string bounded at exactly 1 MiB with an I32 result | Only the calling occurrence’s exact four-byte mapped errno cell, even if an argument overlaps it |
 
 Both require a fixed Windows x64 returning service with integer scalar
 result and preserved LastError. Guest reads stay within the declared
@@ -88,14 +88,15 @@ effects have separate owners.
 Certification requires individual review of the implementation and all
 reachable helpers. Argument direction alone supplies no guarantee.
 Faults, refused invocations, unresolved or unknown transfers and terminal
-outcomes supply no return proof. Only `_stricmp` opts in, pending independent
-review. The [PE-entry local pointer proof](program-architecture.md#writable-local-pointer-cells)
+outcomes supply no return proof. The only opt-ins are
+[`_stricmp`](research/application-workloads/a2-crt1/contract.md) and
+[`atoi`](#managed-msvcrt-integer-conversions), both with the errno exception.
+The [PE-entry local pointer proof](program-architecture.md#writable-local-pointer-cells)
 uses these declarations only for preservation of private image bytes.
 The process owns the mapped errno cell separately and places it outside
-the image and primary stack. A returning service with `Unknown` effects,
-including `atoi`, blocks this proof. No stack-reload or general input
-preservation follows from this use.
-[Implementation audit and alias boundary](research/application-workloads/a2-crt1/contract.md)
+the image and primary stack. A returning service with `Unknown` effects
+blocks this proof. No stack-reload or general input preservation follows
+from this use.
 
 ### Runtime source ownership
 
@@ -515,8 +516,7 @@ Each observation saves a unique raw JSON file in the working directory or the ex
 
 The [service catalogue](../runtime/include/forge/service_signature.h) binds three
 narrow `msvcrt.dll` imports to the [CRT byte services](../runtime/src/compat/crt/msvcrt.cpp).
-They require a pending managed invocation, preserve LastError and keep
-[returning effects](#returning-service-effects) at `Unknown`. Guest addresses are
+They require a pending managed invocation and preserve LastError. Guest addresses are
 64 bits. Windows `int`, `long` and `unsigned long` are
 [32 bits](https://learn.microsoft.com/en-us/cpp/cpp/data-type-ranges?view=msvc-170).
 
@@ -525,6 +525,14 @@ They require a pending managed invocation, preserve LastError and keep
 | [`atoi`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi-atoi-l-wtoi-wtoi-l?view=msvc-170) | Signed decimal, no end pointer | Clamp to `INT32_MIN` or `INT32_MAX` |
 | [`strtol`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l?view=msvc-170) | Signed, base 0 or 2–36 | Clamp to `INT32_MIN` or `INT32_MAX` |
 | [`strtoul`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l?view=msvc-170) | Unsigned, base 0 or 2–36 | Return `UINT32_MAX` |
+
+Only `atoi` declares [returning effects](#returning-service-effects).
+The adapter fixes base 10 and passes no end pointer. On a successful return
+it either leaves guest memory alone or sets mapped errno to 34 after the
+last checked read. Input may begin in that cell or span its boundary.
+Overlapping bytes can change on overflow. A null input faults.
+Both `strtol` and `strtoul` can publish a guest pointer and remain `Unknown`,
+even at sites that appear to pass a null end pointer.
 
 These references describe Microsoft's documented CRT. **Legacy DLL behavior
 is unmeasured.** The following details are provisional Forge policy.

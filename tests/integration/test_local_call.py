@@ -20,7 +20,7 @@ class LocalCall(unittest.TestCase):
         cls.addClassCleanup(work.cleanup)
         cls.folder = Path(work.name)
         (cls.folder / "crt.def").write_text(
-            "LIBRARY msvcrt.dll\nEXPORTS\n__iob_func\natoi\n_stricmp\n_onexit\nexit\nUnknown\n")
+            "LIBRARY msvcrt.dll\nEXPORTS\n__iob_func\natoi\nstrlen\n_stricmp\n_onexit\nexit\nUnknown\n")
         (cls.folder / "kernel.def").write_text("LIBRARY KERNEL32.dll\nEXPORTS\nGetLastError\n")
         for lib in ("crt", "kernel"):
             subprocess.run([DLLTOOL, "-m", "i386:x86-64", "-d", lib + ".def", "-l", lib + ".lib"],
@@ -86,6 +86,18 @@ root:
         self.assertFalse(any(row.startswith(f"binding {labels['invoke']} ") for row in rows))
         return labels, rows
 
+    def import_thunk(self, data, rows, name):
+        layout = Layout(data)
+        slot = layout.imported_slots()["msvcrt.dll", name]
+        record, = (row for row in rows if row.startswith("import ") and row.split()[2] == name)
+        _, site, _, actual, thunk = record.split()
+        self.assertEqual(int(actual), slot)
+        offset = layout.file_offset(int(thunk))
+        self.assertEqual(data[offset:offset + 2], b"\xff\x25")
+        disp, = struct.unpack_from("<i", data, offset + 2)
+        self.assertEqual(int(thunk) + 6 + disp, slot)
+        return int(site)
+
     def test_recovery_and_checked_transfer(self):
         data = self.image()
         names, rows = self.recovered(data, "verify")
@@ -97,13 +109,8 @@ root:
         field, = struct.unpack_from("<Q", data, layout.file_offset(names["cell"]))
         self.assertEqual(field, base + names["accessor"])
         self.assertEqual(list(layout.dir64_fields()), [names["cell"]])
-        slot = layout.imported_slots()["msvcrt.dll", "__iob_func"]
-        nested, = (row for row in rows if row.startswith("import "))
-        thunk = int(nested.split()[-1])
-        self.assertEqual(nested, f"import {names['nested']} __iob_func {slot} {thunk}")
-        self.assertEqual(data[layout.file_offset(thunk):][:2], b"\xff\x25")
-        disp, = struct.unpack_from("<i", data, layout.file_offset(thunk) + 2)
-        self.assertEqual(thunk + 6 + disp, slot)
+        self.assertEqual(sum(row.startswith("import ") for row in rows), 1)
+        self.assertEqual(self.import_thunk(data, rows, "__iob_func"), names["nested"])
         self.probe(data, "function", "unsupported register call")
         # The production parse policy omits exports. Verify the same records without them.
         _, raw = self.probe(data, "raw")
@@ -162,13 +169,36 @@ root:
         self.probe(outer, "other", "no complete validated IAT slot")
         self.probe(self.image(outer="movb $1, cell(%rip)"), reason="overlapping write")
 
+    def string_call(self, service, destination="other", later=""):
+        return self.image(prior=f"leaq number(%rip), %rcx\ncallq {service}", later=later,
+                          extra='number: .asciz "0"',
+                          edits=[("movl $7, other", f"movl %eax, {destination}")])
+
+    def test_atoi_before_disjoint_store(self):
+        data = self.string_call("atoi")
+        labels, rows = self.recovered(data)
+        self.assertEqual(sum(row.startswith("import ") for row in rows), 2)
+        self.assertLess(self.import_thunk(data, rows, "atoi"), labels["load_cell"])
+        self.assertEqual(self.import_thunk(data, rows, "__iob_func"), labels["nested"])
+        self.assertEqual(labels["invoke"] + 2, labels["resume"])
+
+    def check_refused_prefix(self, data, service, reason):
+        labels, rows = self.probe(data, reason=reason)
+        self.assertEqual(sum(row.startswith("import ") for row in rows), 1)
+        self.assertLess(self.import_thunk(data, rows, service), labels["load_cell"])
+        self.assertIn(f"failure {labels['invoke']} 0", rows)
+        self.assertFalse(any(row.startswith(("binding ", f"body {labels['accessor']} "))
+                             for row in rows))
+
     def test_unknown_import_before_disjoint_store(self):
-        data = self.image(prior="leaq number(%rip), %rcx\ncallq atoi", extra='number: .asciz "0"',
-                          edits=[("movl $7, other", "movl %eax, other")])
-        labels, rows = self.probe(data, reason="unproved returning call effects")
-        prior, = (row for row in rows if row.startswith("import "))
-        self.assertIn(" atoi ", prior)
-        self.assertLess(int(prior.split()[1]), labels["load_cell"])
+        # A resolved, input-only import with no returning-effect declaration.
+        self.check_refused_prefix(self.string_call("strlen"), "strlen",
+                                  "unproved returning call effects")
+
+    def test_atoi_does_not_hide_writes(self):
+        self.check_refused_prefix(self.string_call("atoi", "cell+4"), "atoi", "overlapping write")
+        late = self.string_call("atoi", later="movb $1, cell(%rip)\njmp load_cell")
+        self.check_refused_prefix(late, "atoi", "overlapping write")
 
     def test_late_edges(self):
         for later, reason in [

@@ -145,10 +145,11 @@ namespace {
         REQUIRE(active.leave() == FORGE_RT_OK);
     }
 
-    constexpr bool returningEffectContracts() {
+    constexpr bool catalogueEffects() {
         using namespace forge::win64;
-        constexpr auto readOnly = withReturningEffects(crtStrcmp, ReturningEffects::ReadOnlyInputs);
-        static_assert(readOnly.error().empty() && crtStricmp.error().empty());
+        static_assert(crtStricmp.error().empty() && crtAtoi.error().empty());
+        static_assert(crtAtoi.arguments.size() == 1 && !crtAtoi.arguments[0].optional &&
+                      crtAtoi.arguments[0].size == 1024 * 1024);
         static_assert(crtStrcmp.returningEffects == ReturningEffects::Unknown);
         static_assert(services[43].nativeSymbol == crtStricmp.nativeSymbol);
         static_assert(services[44].nativeSymbol == getEnvironmentVariableW.nativeSymbol);
@@ -165,22 +166,36 @@ namespace {
         static_assert(utf16Bytes(UINT32_MAX) == 8589934590ULL);
 
         for (const auto &service : services) {
-            const auto expected = service.nativeSymbol == crtStricmp.nativeSymbol
-                                      ? ReturningEffects::ReadOnlyInputsExceptErrno
-                                      : ReturningEffects::Unknown;
+            const bool certified = service.nativeSymbol == crtStricmp.nativeSymbol ||
+                                   service.nativeSymbol == crtAtoi.nativeSymbol;
+            const auto expected =
+                certified ? ReturningEffects::ReadOnlyInputsExceptErrno : ReturningEffects::Unknown;
+
             if (service.returningEffects != expected) {
                 return false;
             }
         }
+
+        return true;
+    }
+
+    static_assert(catalogueEffects());
+
+    // Representable in the fixed uint8_t type, deliberately absent from the catalogue.
+    constexpr auto invalidEffects = static_cast<forge::win64::ReturningEffects>(255);
+
+    constexpr bool returningEffectContracts() {
+        using namespace forge::win64;
+        constexpr auto readOnly = withReturningEffects(crtStrcmp, ReturningEffects::ReadOnlyInputs);
+        static_assert(readOnly.error().empty());
 
         constexpr auto rejected = [](ServiceBinding binding, auto member, auto replacement) {
             binding.*member = replacement;
             return !binding.error().empty();
         };
 
-        for (const auto &service : {readOnly, crtStricmp}) {
-            if (!rejected(service, &ServiceBinding::returningEffects,
-                          static_cast<ReturningEffects>(255)) ||
+        for (const auto &service : {readOnly, crtStricmp, crtAtoi}) {
+            if (!rejected(service, &ServiceBinding::returningEffects, invalidEffects) ||
                 !rejected(service, &ServiceBinding::convention, Convention::Variadic) ||
                 !rejected(service, &ServiceBinding::control, Control::Terminates) ||
                 !rejected(service, &ServiceBinding::callback, Callback::Registration) ||
@@ -200,15 +215,48 @@ namespace {
                 {Value::Address, Access::InOut, Extent::Fixed, 4, first.optional},
                 {Value::Address, Access::Input, Extent::Fixed, 4, first.optional},
             };
-            for (const auto second : incompatible) {
+
+            const auto rejectsPair = [&](Argument second) {
                 const auto args = std::array{first, second};
-                if (!rejected(service, &ServiceBinding::arguments, args)) {
-                    return false;
-                }
+                return rejected(service, &ServiceBinding::arguments, args);
+            };
+
+            if (!std::ranges::all_of(incompatible, rejectsPair)) {
+                return false;
             }
         }
 
-        return rejected(readOnly, &ServiceBinding::requirement, Requirement::Process) &&
+        for (const auto size : {0u, crtIntegerString.size - 1, crtIntegerString.size + 1}) {
+            auto input = crtIntegerString;
+            input.size = size;
+            const auto args = std::array{input};
+
+            if (!rejected(crtAtoi, &ServiceBinding::arguments, args)) {
+                return false;
+            }
+        }
+
+        for (const auto access : {Access::Input, Access::Output, Access::InOut}) {
+            const auto args =
+                std::array{Argument{Value::Address, access, Extent::Fixed, crtIntegerString.size}};
+
+            if (!rejected(crtAtoi, &ServiceBinding::arguments, args)) {
+                return false;
+            }
+        }
+
+        constexpr auto exceptErrno = ReturningEffects::ReadOnlyInputsExceptErrno;
+        return rejected(crtStrtol, &ServiceBinding::returningEffects, exceptErrno) &&
+               rejected(crtStrtoul, &ServiceBinding::returningEffects, exceptErrno) &&
+               rejected(crtAtoi, &ServiceBinding::requirement, Requirement::Instance) &&
+               rejected(crtAtoi, &ServiceBinding::result, Value::U32) &&
+               rejected(crtAtoi, &ServiceBinding::arguments,
+                        parameters<crtIntegerString, crtIntegerString>) &&
+               rejected(crtAtoi, &ServiceBinding::arguments,
+                        parameters<crtIntegerString, nullableString>) &&
+               rejected(crtAtoi, &ServiceBinding::arguments,
+                        parameters<nullableString, crtIntegerString>) &&
+               rejected(readOnly, &ServiceBinding::requirement, Requirement::Process) &&
                rejected(crtStricmp, &ServiceBinding::requirement, Requirement::Instance) &&
                rejected(readOnly, &ServiceBinding::arguments, crtStricmp.arguments) &&
                rejected(crtStricmp, &ServiceBinding::arguments, readOnly.arguments);

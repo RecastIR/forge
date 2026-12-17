@@ -79,6 +79,8 @@ Only recovery rooted at the original PE entry can admit a `MOV r64, [RIP + disp3
 
 The recovered guest call records the MOV as evidence and the next PC as its continuation. Only a possible return resumes decoding. The load still uses checked guest memory, the cell stays writable, and guest argument setup and the target body retain their normal semantics. The existing 64-bit live register check compares against the selected guest base plus target RVA before changing RSP or writing the return slot. A mismatch reports `FORGE_RT_FAULT_CONTROL`. This check cannot supply missing recovery evidence. Stack reloads, memory-indirect calls and tail jumps have separate rules.
 
+For example, the mapped errno write allowed on a managed `atoi` return is disjoint from a private image cell. The proof still checks the caller’s store of EAX and all earlier predecessors. A resolved `strlen` call has no declared preservation guarantee and stops the walk.
+
 [Local proof](../compiler/src/lift/local_call.cpp) · [Recovery](../compiler/src/lift/recovery.cpp) · [Synthetic contract](../tests/integration/test_local_call.py)
 
 ### Direct tail transfers

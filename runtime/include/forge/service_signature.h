@@ -41,6 +41,9 @@ namespace forge::win64 {
     // Match the compiler's per-table indirect dispatch budget.
     inline constexpr uint64_t maxInitializerEntries = 1024;
 
+    // Includes the lookahead or stopping byte of a checked integer conversion.
+    inline constexpr unsigned maxIntegerStringBytes = 1024 * 1024;
+
     constexpr std::optional<uint64_t> initializerRangeBytes(uint64_t first, uint64_t last) {
         constexpr auto stride = sizeof(uint64_t);
         if (first % stride || last % stride || first > last ||
@@ -213,9 +216,15 @@ namespace forge::win64 {
                 return "returning effects require input strings";
             }
 
+            // Keep nullable comparisons separate from the single required, bounded input.
+            const bool boundedConversion = permitsErrno && result == Value::I32 &&
+                                           arguments.size() == 1 &&
+                                           arguments.front().size == maxIntegerStringBytes;
+
             for (const auto &arg : arguments) {
                 if (arg.type != Value::Address || arg.access != Access::Input ||
-                    arg.extent != Extent::CString || arg.optional != permitsErrno) {
+                    arg.extent != Extent::CString ||
+                    (arg.optional != permitsErrno && !boundedConversion)) {
                     return "incompatible input string for returning effects";
                 }
             }
@@ -434,10 +443,12 @@ namespace forge::win64 {
             FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_stricmp), Requirement::Process),
         ReturningEffects::ReadOnlyInputsExceptErrno);
     inline constexpr Argument crtIntegerString{Value::Address, Access::Input, Extent::CString,
-                                               1024 * 1024};
-    inline constexpr auto crtAtoi = bind<Value::I32, crtIntegerString>(
-        "msvcrt.dll", "atoi", LastError::Preserve, FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_atoi),
-        Requirement::Process);
+                                               maxIntegerStringBytes};
+    inline constexpr auto crtAtoi =
+        withReturningEffects(bind<Value::I32, crtIntegerString>(
+                                 "msvcrt.dll", "atoi", LastError::Preserve,
+                                 FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_atoi), Requirement::Process),
+                             ReturningEffects::ReadOnlyInputsExceptErrno);
     inline constexpr Argument crtIntegerEnd{Value::Address, Access::Output, Extent::Fixed, 8, true};
     inline constexpr auto crtStrtol =
         bind<Value::I32, crtIntegerString, crtIntegerEnd, Argument{Value::I32}>(
