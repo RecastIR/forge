@@ -61,6 +61,10 @@ records local catalogue and managed results and explains how to compare the Wind
 follows the borrowed `strchr` result through both size-option paths, bounds the two parser writes
 and separates new import bindings from the unchanged entry refusals.
 
+[qrencode Debug argv lifetime](research/application-workloads/qrencode-argv/README.md)
+traces the two vectors, the saved count and pointer, and the null sentinel through
+initialization and all 31 incoming edges to the option loop.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
