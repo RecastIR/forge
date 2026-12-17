@@ -152,7 +152,7 @@ root:
             ("rep stosq", "unknown write extent"),
             ("syscall", "unknown write extent"),
             ("lock cmpxchgq %rcx, cell(%rip)", "unknown write extent"),
-            ("movq %rax, (%rsp)", "unknown store destination"),
+            ("leaq cell(%rip), %rsp\nmovq %rax, (%rsp)", "unproved stack frame"),
             ("callq accessor", "unproved returning call effects"),
             ("je 1f\nmovb $1, cell(%rip)\n1:", "overlapping write"),
         ]:
@@ -163,6 +163,7 @@ root:
         self.recovered(self.image(prior="1: decl %edx\njne 1b"))
         self.recovered(self.image(prior="callq _stricmp"))
         self.recovered(self.image(prior="pushq %rax\npopq %rax"))
+        self.recovered(self.image(prior="movq %rax, (%rsp)"))
         self.recovered(self.image(later="movq $0, cell(%rip)"))
         outer = self.image(outer="movb $1, other(%rip)")
         self.recovered(outer)
@@ -181,6 +182,54 @@ root:
         self.assertLess(self.import_thunk(data, rows, "atoi"), labels["load_cell"])
         self.assertEqual(self.import_thunk(data, rows, "__iob_func"), labels["nested"])
         self.assertEqual(labels["invoke"] + 2, labels["resume"])
+
+    def frame_image(self, prior, *, extra="", later="", outer=None, edits=()):
+        prologue = """pushq %rbp
+    .seh_pushreg %rbp
+    pushq %rbx
+    .seh_pushreg %rbx
+    subq $104, %rsp
+    .seh_stackalloc 104
+    leaq 96(%rsp), %rbp
+    .seh_setframe %rbp, 96"""
+        return self.image(prior=prior, extra=extra, later=later, outer=outer, edits=[
+            ("subq $40, %rsp\n    .seh_stackalloc 40", prologue),
+            ("addq $40, %rsp", "addq $104, %rsp\n    popq %rbx\n    popq %rbp"),
+            *edits,
+        ])
+
+    def test_frame_loop_after_return(self):
+        loop = """again:
+    leaq number(%rip), %rcx
+    callq {callee}
+    movl %eax, -28(%rbp)
+    cmpl $0, -28(%rbp)
+    jne again"""
+        number = 'number: .asciz "0"\n'
+        data = self.frame_image(loop.format(callee="atoi"), extra=number)
+        labels, rows = self.recovered(data, "frame")
+        self.assertIn("verified", rows)
+        self.assertLess(self.import_thunk(data, rows, "atoi"), labels["load_cell"])
+        self.assertEqual(self.import_thunk(data, rows, "__iob_func"), labels["nested"])
+        self.assertEqual(labels["invoke"] + 2, labels["resume"])
+
+        # The checked return restores RBP, but supplies no image-effect summary.
+        helper = """.text
+.seh_proc helper
+helper:
+    pushq %rbp
+    .seh_pushreg %rbp
+    .seh_endprologue
+    xorl %ebp, %ebp
+    xorl %eax, %eax
+    popq %rbp
+    retq
+.seh_endproc"""
+        data = self.frame_image(loop.format(callee="helper"), extra=number + helper)
+        names, rows = self.probe(data, reason="unproved returning call effects at 0x1012")
+        self.assertIn(f"failure {names['invoke']} 0", rows)
+        self.assertFalse(any(row.startswith(("binding ", "import ", f"body {names['accessor']} "))
+                             for row in rows))
 
     def check_refused_prefix(self, data, service, reason):
         labels, rows = self.probe(data, reason=reason)

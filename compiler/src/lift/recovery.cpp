@@ -949,9 +949,19 @@ namespace forge::x86 {
         }
 
         void GroupDiscovery::proveCell(LocalCall &candidate, const Step &call) const {
-            const auto graph = [&](uint32_t caller) -> const RecordedCFG * {
-                const auto it = staging.find(caller);
-                if (it == staging.end() || !it->second.code.section.immutable()) {
+            const auto graph = [&](CallLocation point) -> const RecordedCFG * {
+                const auto it = staging.find(point.caller);
+                if (it == staging.end() || it->second.failure ||
+                    !it->second.code.section.immutable()) {
+                    return nullptr;
+                }
+
+                // Admission can record an origin before a later check fails.
+                // Its diagnostic continuation cannot witness a frame transition.
+                const auto &calls = it->second.resolutions;
+                const auto site = calls.find(point.instruction);
+                if (site != calls.end() &&
+                    std::holds_alternative<std::exception_ptr>(site->second)) {
                     return nullptr;
                 }
 

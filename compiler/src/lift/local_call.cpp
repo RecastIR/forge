@@ -1,4 +1,5 @@
 #include "lift/local_call.h"
+#include "lift/frame_store.h"
 
 #include "llvm/MC/MCInstrInfo.h"
 
@@ -49,56 +50,6 @@ namespace forge::x86 {
     }
 
     namespace {
-        // Prove only writes whose complete destination is known at every guest base.
-        // PUSH and the CALL return slot use checked stack-only accesses. An arbitrary
-        // store through RSP (or any other GPR) does not have that guarantee.
-        std::optional<llvm::StringRef> interference(const Step &step, RvaRange field,
-                                                    const Module &module,
-                                                    const CallInputAnalysis &inputs,
-                                                    const llvm::MCInstrInfo &instructions,
-                                                    const InstructionOperands &operands) {
-            const auto &desc = instructions.get(step.inst.getOpcode());
-            if (desc.isCall()) {
-                if (!inputs.preservesImage(step.rva)) {
-                    return "unproved returning call effects";
-                }
-
-                return {};
-            }
-
-            if (stackInstruction(step.opcode)) {
-                return {};
-            }
-
-            const auto op = integerInstruction(step.opcode);
-            if (!op || !memoryDestination(op->form) || op->op == Op::Cmp) {
-                if (desc.mayStore() || desc.hasUnmodeledSideEffects() || step.isAtomicExchange() ||
-                    step.isRepeatedQwordStore()) {
-                    return "unknown write extent";
-                }
-
-                return {};
-            }
-
-            const auto slot = operands.ripRva(step, 0);
-            if (!slot || !std::in_range<uint32_t>(*slot)) {
-                return "unknown store destination";
-            }
-
-            operands.decodeAddress(step, 0, true);
-            const uint64_t begin = static_cast<uint32_t>(*slot);
-            const uint64_t end = begin + op->width / 8;
-            if (end > module.sizeOfImage) {
-                return "store outside the image";
-            }
-
-            if (begin < field.end && field.begin < end) {
-                return "overlapping write";
-            }
-
-            return {};
-        }
-
         struct Prefix {
             LocalCall &candidate;
             const Module &module;
@@ -108,6 +59,56 @@ namespace forge::x86 {
             const InstructionOperands &operands;
 
             const RvaRange field;
+            FrameStores frames{inputs, graph, instructions, operands};
+
+            // A checked frame store only settles this write. The walk must
+            // still visit its predecessors and prove each returning call's effects.
+            std::optional<llvm::StringRef> interference(uint32_t function, const Step &step) {
+                const auto &desc = instructions.get(step.inst.getOpcode());
+                if (desc.isCall()) {
+                    if (!inputs.preservesImage(step.rva)) {
+                        return "unproved returning call effects";
+                    }
+
+                    return {};
+                }
+
+                if (stackInstruction(step.opcode)) {
+                    return {};
+                }
+
+                const auto op = integerInstruction(step.opcode);
+                if (!op || !memoryDestination(op->form) || op->op == Op::Cmp) {
+                    if (desc.mayStore() || desc.hasUnmodeledSideEffects() ||
+                        step.isAtomicExchange() || step.isRepeatedQwordStore()) {
+                        return "unknown write extent";
+                    }
+
+                    return {};
+                }
+
+                const auto slot = operands.ripRva(step, 0);
+                if (!slot && op->form == Form::Store && step.inst.getOperand(0).getReg()) {
+                    return frames.check(function, step, op->width / 8);
+                }
+
+                if (!slot || !std::in_range<uint32_t>(*slot)) {
+                    return "unknown store destination";
+                }
+
+                operands.decodeAddress(step, 0, true);
+                const uint64_t begin = static_cast<uint32_t>(*slot);
+                const uint64_t end = begin + op->width / 8;
+                if (end > module.sizeOfImage) {
+                    return "store outside the image";
+                }
+
+                if (begin < field.end && field.begin < end) {
+                    return "overlapping write";
+                }
+
+                return {};
+            }
 
             // The initial load is a position. Only traversed predecessors consume edges.
             std::set<std::pair<uint32_t, uint32_t>> seen = {{candidate.caller, candidate.producer}};
@@ -157,7 +158,7 @@ namespace forge::x86 {
             }
 
             void check(CallLocation point) {
-                const auto *cfg = graph(point.caller);
+                const auto *cfg = graph(point);
                 if (!cfg) {
                     reject("unavailable or mutable caller path", point.instruction);
                 }
@@ -167,8 +168,7 @@ namespace forge::x86 {
                 }
 
                 const auto before = [&](const Step &step) {
-                    if (const auto why =
-                            interference(step, field, module, inputs, instructions, operands)) {
+                    if (const auto why = interference(point.caller, step)) {
                         reject(*why, step.rva);
                     }
 
@@ -190,7 +190,7 @@ namespace forge::x86 {
         const uint64_t cell = call.requireRegisterLoad().slot;
         Prefix prefix{candidate, module, inputs, graph, instructions, operands, {cell, cell + 8}};
         candidate.origins.clear();
-        const auto *cfg = graph(candidate.caller);
+        const auto *cfg = graph({candidate.caller, candidate.producer});
         if (!cfg || adjacentPointerLoad(*cfg, call) != candidate.producer) {
             prefix.reject("edge bypasses adjacent load", call.rva);
         }

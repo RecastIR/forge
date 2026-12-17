@@ -79,6 +79,7 @@
   "compiler/src/lift/executable.cpp": "platform-sensitive",
   "compiler/src/lift/execution_checks.cpp": "platform-sensitive",
   "compiler/src/lift/execution_context.cpp": "platform-sensitive",
+  "compiler/src/lift/frame_store.cpp": "platform-sensitive",
   "compiler/src/lift/group_analysis.cpp": "platform-sensitive",
   "compiler/src/lift/guarded_call.cpp": "platform-sensitive",
   "compiler/src/lift/image_memory.cpp": "platform-sensitive",

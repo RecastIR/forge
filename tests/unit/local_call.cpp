@@ -13,6 +13,8 @@
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/raw_ostream.h"
 
+#include <optional>
+
 namespace {
     using namespace forge;
     using namespace llvm;
@@ -113,19 +115,87 @@ namespace {
         throw std::runtime_error("load lost checked guest memory resolution");
     }
 
-    void checkArgument(const Instruction &load, const Function &callee, const DominatorTree &tree) {
+    // The loop fixture sets RCX for atoi before preparing the local call's ECX.
+    // It must also keep the checked dword store of EAX and its byte origins.
+    void checkFrameLoop(const StoreInst &input, const StoreInst &argument,
+                        const DominatorTree &tree) {
+        const StoreInst *marks = nullptr, *data = nullptr;
+        const CallBase *conversion = nullptr;
+        for (const auto &step : instructions(input.getFunction())) {
+            const auto *call = dyn_cast<CallBase>(&step);
+            const auto *target = call ? call->getCalledFunction() : nullptr;
+            if (target && target->getName() == "forge_rt_msvcrt_atoi") {
+                check(!conversion, "duplicate conversion");
+                conversion = call;
+            }
+
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (!store) {
+                continue;
+            }
+
+            const auto *dest = store->getPointerOperand();
+            const auto *part = dyn_cast<TruncInst>(store->getValueOperand());
+            const auto *address = dyn_cast<GetElementPtrInst>(dest);
+            if (!part || !part->getType()->isIntegerTy(32) || !address) {
+                continue;
+            }
+
+            const auto *source = dyn_cast<LoadInst>(part->getOperand(0));
+            const auto *backing = dyn_cast<LoadInst>(address->getPointerOperand());
+            if (!source || !backing) {
+                continue;
+            }
+
+            const auto name = backing->getPointerOperand()->getName();
+            if (name == "stack.bytes" && field(source->getPointerOperand(), "registers", 0)) {
+                check(!data, "duplicate frame write");
+                data = store;
+            }
+
+            if (name == "stack.valid" && field(source->getPointerOperand(), "register.marks", 0)) {
+                check(!marks, "duplicate mark write");
+                marks = store;
+            }
+        }
+
+        check(conversion && marks && data && tree.dominates(&input, conversion) &&
+                  tree.dominates(conversion, marks) && tree.dominates(marks, data) &&
+                  tree.dominates(data, &argument),
+              "missing conversion or frame writes");
+        const auto *bytes = cast<GetElementPtrInst>(data->getPointerOperand());
+        const auto *valid = cast<GetElementPtrInst>(marks->getPointerOperand());
+        check(bytes->getOperand(1) == valid->getOperand(1), "frame and mark offsets disagree");
+    }
+
+    void checkArgument(const Instruction &load, const Function &callee, const DominatorTree &tree,
+                       std::optional<uint64_t> string) {
         const auto rcx = x86::ServiceLocation{0}.registerIndex();
-        const StoreInst *argument = nullptr;
+        const StoreInst *argument = nullptr, *input = nullptr;
         for (const auto &step : instructions(load.getFunction())) {
             const auto *store = dyn_cast<StoreInst>(&step);
-            if (store && field(store->getPointerOperand(), "registers", rcx)) {
-                check(!argument, "unexpected overwrite of the guest argument");
-                argument = store;
+            if (!store || !field(store->getPointerOperand(), "registers", rcx)) {
+                continue;
             }
+
+            if (string && number(store->getValueOperand(), *string)) {
+                check(!input, "duplicate conversion argument");
+                input = store;
+                continue;
+            }
+
+            check(!argument, "unexpected overwrite of the guest argument");
+            argument = store;
         }
 
         check(argument && number(argument->getValueOperand(), 2) && tree.dominates(argument, &load),
               "caller lost the ECX argument before the pointer load");
+
+        if (string) {
+            check(input, "missing conversion argument");
+            checkFrameLoop(*input, *argument, tree);
+        }
+
         bool consumed = false, nested = false;
         for (const auto &step : instructions(callee)) {
             if (const auto *read = dyn_cast<LoadInst>(&step)) {
@@ -143,6 +213,7 @@ namespace {
 
     struct Transfer {
         uint64_t cell, target, resume;
+        bool frameLoop;
     };
 
     void checkGuard(Function &body, Transfer expected, const Function &callee) {
@@ -165,7 +236,8 @@ namespace {
         check(branch && branch->getCondition() == comparison, "comparison did not guard transfer");
 
         const DominatorTree tree(body);
-        checkArgument(*load, callee, tree);
+        checkArgument(*load, callee, tree,
+                      expected.frameLoop ? std::optional(expected.cell + 16) : std::nullopt);
         const auto *match = branch->getSuccessor(0);
         const Instruction *invoke = nullptr, *slot = nullptr, *rsp = nullptr;
         for (const auto &step : instructions(body)) {
@@ -210,7 +282,7 @@ namespace {
         checkFault(*branch->getSuccessor(1));
     }
 
-    void checkImage(const x86::ValidatedEntry &entry, uint64_t base) {
+    void checkImage(const x86::ValidatedEntry &entry, uint64_t base, bool frameLoop) {
         const auto &analysis = entry.analysis;
         const auto cell = symbol(analysis, "cell");
         const auto target = symbol(analysis, "accessor");
@@ -241,7 +313,9 @@ namespace {
         auto *body = module->getFunction("forge_guest_" + utohexstr(entry.rva, true));
         const auto *callee = module->getFunction("forge_guest_" + utohexstr(target, true));
         check(body && callee, "missing guest body");
-        checkGuard(*body, {base + cell, base + target, base + symbol(analysis, "resume")}, *callee);
+        checkGuard(*body,
+                   {base + cell, base + target, base + symbol(analysis, "resume"), frameLoop},
+                   *callee);
     }
 
     void reportCall(const x86::ResolvedCallSite &site) {
@@ -296,10 +370,10 @@ int main(int argc, char **argv) try {
         mode == "function" ? x86::RecoveryMode::FunctionLift : x86::RecoveryMode::PeEntry;
     const x86::RecoveredFunctionGroup group(entry, win64::services, partial, recovery, bound);
     report(group);
-    if (mode == "verify") {
+    if (mode == "verify" || mode == "frame") {
         const uint64_t base = analysis.module().imageBase;
-        checkImage(entry, base);
-        checkImage(entry, base + (uint64_t{1} << 32U));
+        checkImage(entry, base, mode == "frame");
+        checkImage(entry, base + (uint64_t{1} << 32U), mode == "frame");
         outs() << "verified\n";
     }
 } catch (const InspectionError &error) {

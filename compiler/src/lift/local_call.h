@@ -18,7 +18,9 @@ namespace forge::x86 {
                                 const ImageInitialization &init,
                                 llvm::ArrayRef<RvaRange> functions);
 
-    using CallerCFG = llvm::function_ref<const RecordedCFG *(uint32_t)>;
+    // Only immutable staged bodies, excluding failed bodies and deferred errors
+    // at the requested instruction. Other arms can still have deferred failures.
+    using CallerCFG = llvm::function_ref<const RecordedCFG *(CallLocation)>;
     void proveLocalCall(LocalCall &candidate, const Step &call, const Module &module,
                         const CallInputAnalysis &inputs, CallerCFG graph,
                         const llvm::MCInstrInfo &instructions, const InstructionOperands &operands);
