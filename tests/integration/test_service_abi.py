@@ -1,5 +1,7 @@
 """Execute SDK-free Windows x64 calls against statically bound test adapters."""
+from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import platform
 import signal
@@ -7,19 +9,25 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from native_inputs import verified_variants
 
 
 class EnvironmentRecords(unittest.TestCase):
-    def test_comparison_policy(self):
+    @staticmethod
+    def records():
         import environment_fixture as env
         fill = b"\xa5" * 24
         value = fill[:4] + b"A\0=\0B\0\0\0" + fill[12:]
         empty = fill[:4] + b"\0\0" + fill[6:]
-        raw = b"".join(env.ROW.pack(0x53100000 + i, eax, 203 if i == 4 else 0x53100000 + i, data)
-                       for i, (eax, data) in enumerate(((4, fill), (4, fill), (3, value), (3, value),
-                                                       (0, fill), (1, fill), (0, empty))))
+        rows = [(4, fill), (4, fill), (3, value), (3, value), (0, fill), (1, fill), (0, empty)]
+        return b"".join(env.ROW.pack(0x53100000 + i, eax, 203 if i == 4 else 0x53100000 + i, data)
+                        for i, (eax, data) in enumerate(rows))
+
+    def test_comparison_policy(self):
+        import environment_fixture as env
+        raw = self.records()
 
         def changed(row, offset):
             pos = env.ROW.size * row + offset
@@ -38,6 +46,74 @@ class EnvironmentRecords(unittest.TestCase):
             env.compare(observed, windows=True)
             with self.assertRaises(ValueError):
                 env.compare(observed, windows=False)
+
+    def test_raw_environment_survives_rejection(self):
+        import environment_fixture as env
+        original = self.records()
+        damaged = bytearray(original)
+        damaged[2 * env.ROW.size + 4] ^= 1
+        cases = [(0, bytes(damaged), b"", "exact"), (1, original, b"", "exit"),
+                 (0, original, b"warning", "stderr")]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(env, "check_shape"):
+            pe = Path(tmp) / "input.exe"
+            pe.write_bytes(b"mock PE")
+            for status, stdout, stderr, reason in cases:
+                with self.subTest(reason=reason):
+                    child = subprocess.CompletedProcess([], status, stdout, stderr)
+                    with patch.object(subprocess, "run", side_effect=[None, child]):
+                        with self.assertRaisesRegex(ValueError, reason):
+                            env.observe(pe, "forge", raw_dir=tmp)
+                    paths = list(Path(tmp).glob("*.json"))
+                    self.assertEqual(len(paths), 1)
+                    saved = json.loads(paths[0].read_text())
+                    self.assertEqual(saved["backend"], "forge")
+                    self.assertEqual(saved["pe_sha256"], sha256(pe.read_bytes()).hexdigest())
+                    self.assertEqual((saved["exit"], bytes.fromhex(saved["stderr"])), (status, stderr))
+                    retained = bytes.fromhex(saved["stdout"])
+                    self.assertEqual(retained, stdout)
+                    self.assertEqual(len(list(env.ROW.iter_unpack(retained))), 7)
+                    paths[0].unlink()
+
+
+class ArgvRecords(unittest.TestCase):
+    def test_child_environment_and_mismatch(self):
+        import argv_fixture as argv
+        symbol = dict(name="__argv", iat_slot_rva="0x2078", catalogued_data_export=True,
+                      catalogued_service=False)
+        diagnostic = {"context": {"load_imports": [{"dll": "msvcrt.dll", "symbols": [symbol]}]}}
+        lift = subprocess.CompletedProcess([], 0, b"", json.dumps(diagnostic).encode())
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(argv, "check_image", return_value=0x2078),
+              patch.dict(os.environ, {"UNRELATED": "café"}), patch.object(platform, "platform", return_value="mock"),
+              patch.object(argv, "print", create=True)):
+            pe = Path(tmp) / "input.exe"
+            pe.write_bytes(b"mock PE")
+            for host, machine, forge in (("Windows", "AMD64", None), ("Darwin", "arm64", "forge")):
+                for mismatch in (False, True):
+                    out = Path(tmp) / f"{host}-{mismatch}"
+                    status, stdout, stderr = argv.EXPECTED
+                    if mismatch:
+                        stdout = stdout[:-1] + b"!"
+                    child = subprocess.CompletedProcess([], status, stdout, stderr)
+                    with (self.subTest(host=host, mismatch=mismatch), patch.object(platform, "system", return_value=host),
+                          patch.object(platform, "machine", return_value=machine),
+                          patch.object(subprocess, "run", return_value=lift) as tool,
+                          patch.object(argv.lifecycle, "run", return_value=child) as launch):
+                        if mismatch:
+                            with self.assertRaises(SystemExit):
+                                argv.capture(pe, out, forge)
+                        else:
+                            argv.capture(pe, out, forge)
+                        if forge:
+                            tool.assert_called_once()
+                            self.assertNotIn("env", tool.call_args.kwargs)
+                        else:
+                            tool.assert_not_called()
+                        launch.assert_called_once()
+                        self.assertEqual(launch.call_args.kwargs["env"], {"FORGE": "a b"})
+                        saved = json.loads((out / "raw.json").read_text())
+                        self.assertEqual(saved["environment"], {"FORGE": "a b"})
+                        self.assertEqual((saved["exit"], saved["stdout"], saved["stderr"]),
+                                         (status, stdout.hex(), stderr.hex()))
 
 
 def run(*command):
@@ -72,7 +148,8 @@ class ServiceAbi(unittest.TestCase):
         import environment_fixture as environment
         with tempfile.TemporaryDirectory() as tmp:
             pe = environment.assemble(Path(tmp), Path(OPT).parent)
-            environment.observe(pe, FORGE)
+            observed = environment.observe(pe, FORGE)
+            Path(observed["raw_path"]).unlink()
 
     def test_legacy_integer_conversions(self):
         import crt_integers

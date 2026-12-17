@@ -22,6 +22,7 @@ PE_SHA256 = "de583ce8429547ef26d2e6b93e61ea44665e326e22861b66fec80a1968c78ba1"
 ROW = b"\x03\0\0\0\x01\x01\x01\x01a b\0a b\0"
 EXPECTED = (42, ROW + ROW + b"\x01\0\x01\x01! b\0a b\0" + bytes(8), b"")
 ARGS = ("a b", "")
+ENVIRONMENT = {"FORGE": "a b"}
 
 
 def check_image(data):
@@ -100,12 +101,13 @@ def capture(pe, out, forge):
             raise ValueError(f"missing managed data binding {symbols}")
 
     try:
-        result = lifecycle.run([binary, *ARGS], 10, capture_output=True)
+        result = lifecycle.run([binary, *ARGS], 10, capture_output=True, env=ENVIRONMENT)
     except (lifecycle.LifecycleTimeout, lifecycle.ObserverFailure) as error:
         lifecycle.retain(error.lifecycle, "argv", out)
         raise
     observation = dict(platform=platform.platform(), pe_sha256=hashlib.sha256(data).hexdigest(),
-                       target="forge" if forge else "windows", args=ARGS, exit=result.returncode,
+                       target="forge" if forge else "windows", args=ARGS, environment=ENVIRONMENT,
+                       exit=result.returncode,
                        stdout=result.stdout.hex(), stderr=result.stderr.hex())
     (out / "raw.json").write_text(json.dumps(observation, indent=2) + "\n")
     print(observation)

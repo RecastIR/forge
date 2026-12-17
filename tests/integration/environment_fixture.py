@@ -80,7 +80,7 @@ def compare(raw, *, windows):
     return observations
 
 
-def observe(pe, forge=None):
+def observe(pe, forge=None, *, raw_dir=None):
     check_shape(pe)
     digest = hashlib.sha256(pe.read_bytes()).hexdigest()
     if forge is None:
@@ -94,10 +94,23 @@ def observe(pe, forge=None):
             binary = Path(tmp) / "environment"
             subprocess.run([forge, "lift", pe, "--executable", "--output", binary], check=True, timeout=30)
             child = subprocess.run([binary], env=ENVIRONMENT, capture_output=True, timeout=10)
-    if child.returncode or child.stderr:
-        raise ValueError(f"fixture exit {child.returncode}, stderr {child.stderr!r}")
-    return dict(pe_sha256=digest, backend="windows" if forge is None else "forge",
-                rows=compare(child.stdout, windows=forge is None))
+
+    backend = "windows" if forge is None else "forge"
+    # Capture outside the temporary lift directory so a rejected comparison survives.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="ascii", dir=raw_dir, delete=False,
+                                     prefix=f"environment-{backend}-", suffix=".json") as raw:
+        json.dump(dict(pe_sha256=digest, backend=backend, environment=ENVIRONMENT,
+                       exit=child.returncode, stdout=child.stdout.hex(), stderr=child.stderr.hex()),
+                  raw, indent=2)
+        raw.write("\n")
+
+    try:
+        if child.returncode or child.stderr:
+            raise ValueError(f"fixture exit {child.returncode}, stderr {child.stderr!r}")
+        rows = compare(child.stdout, windows=forge is None)
+    except ValueError as error:
+        raise ValueError(f"{error}, raw result retained in {raw.name}") from error
+    return dict(pe_sha256=digest, backend=backend, raw_path=raw.name, rows=rows)
 
 
 if __name__ == "__main__":
@@ -106,6 +119,7 @@ if __name__ == "__main__":
     mode.add_argument("--build", type=Path, metavar="LLVM_BIN")
     mode.add_argument("--windows", action="store_true")
     mode.add_argument("--forge", type=Path, metavar="FORGE")
+    parser.add_argument("--raw-dir", type=Path, default=Path.cwd(), help="existing capture directory")
     parser.add_argument("pe", type=Path)
     args = parser.parse_args()
     if args.build:
@@ -114,4 +128,4 @@ if __name__ == "__main__":
         args.pe.write_bytes(data)
         print(hashlib.sha256(data).hexdigest())
     else:
-        print(json.dumps(observe(args.pe.resolve(), args.forge), indent=2))
+        print(json.dumps(observe(args.pe.resolve(), args.forge, raw_dir=args.raw_dir), indent=2))
