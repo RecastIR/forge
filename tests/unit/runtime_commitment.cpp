@@ -545,12 +545,13 @@ namespace {
     void testParameterCharge() {
         std::array<uint8_t, 0x200> headers{};
         const forge_rt_backing backings[]{{headers.size(), headers.data(), nullptr, 0},
-                                          {16, nullptr, nullptr, 0}};
+                                          {24, nullptr, nullptr, 0}};
         const forge_rt_region_template rows[]{
             {sectionImageBase, headers.size(), 0, 0, FORGE_RT_READ},
-            {sectionImageBase + page, 16, 1, 0, FORGE_RT_READ}};
+            {sectionImageBase + page, 24, 1, 0, FORGE_RT_READ}};
         constexpr forge_rt_data_import slots[]{{0x1000, FORGE_RT_CRT_ACMDLN},
-                                               {0x1008, FORGE_RT_CRT_INITENV}};
+                                               {0x1008, FORGE_RT_CRT_INITENV},
+                                               {0x1010, FORGE_RT_CRT_ARGV}};
         constexpr forge_rt_import imports[]{{"kernel32.dll", "GetCommandLineA"},
                                             {"msvcrt.dll", "__getmainargs"},
                                             {"kernel32.dll", "GetStartupInfoA"}};
@@ -566,10 +567,12 @@ namespace {
                                            imports,
                                            std::size(imports),
                                            measureParameterCharge};
-        const forge_rt_crt_artifact artifact{{descriptor, "charge.exe"}, slots, std::size(slots)};
-
         const auto charge = [&](const std::string &path, std::span<const std::string> arguments,
-                                std::span<const std::string> environment) {
+                                std::span<const std::string> environment, bool withArgv = false) {
+            const forge_rt_crt_artifact artifact{{descriptor, "charge.exe"},
+                                                 slots,
+                                                 withArgv ? std::size(slots)
+                                                          : std::size(slots) - 1};
             std::vector<const char *> argumentText, variableText;
 
             for (const auto &argument : arguments) {
@@ -591,7 +594,8 @@ namespace {
             }
 
             REQUIRE(returned(outcome));
-            REQUIRE(parameterCommitted == parameterBytes(path, arguments, environment));
+            const auto extraCell = withArgv ? sizeof(uint64_t) : 0;
+            REQUIRE(parameterCommitted == parameterBytes(path, arguments, environment) + extraCell);
             REQUIRE(parameterCommitted < parameterExtent);
             return FORGE_RT_OK;
         };
@@ -607,6 +611,8 @@ namespace {
         REQUIRE(parameterBytes(longest, {}, fullEnvironment) == 2326633);
         REQUIRE(charge(longest, {}, fullEnvironment) == FORGE_RT_OK);
         REQUIRE(parameterCommitted == 2326633);
+        REQUIRE(charge(longest, {}, fullEnvironment, true) == FORGE_RT_OK);
+        REQUIRE(parameterCommitted == 2326641);
 
         const std::string oneArgument[]{"a"};
         REQUIRE(charge(longest + "x", {}, fullEnvironment) == FORGE_RT_INVALID_ARGUMENT);

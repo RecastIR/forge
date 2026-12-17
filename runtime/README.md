@@ -12,7 +12,13 @@ Process artifacts can publish read-only function IAT slots containing stable gue
 
 A managed guest can set, replace, or clear its process-wide top-level exception filter and retrieve the previous guest address. A guest fault still terminates execution. [Top-level exception filter registration](../docs/runtime-architecture.md#top-level-exception-filter-registration)
 
+Managed `KERNEL32.dll!GetEnvironmentVariableW` reads a private snapshot of the ASCII startup environment, including for guests without CRT imports. It matches keys case-insensitively and measures output in UTF-16LE units. [Lookup policy, bounds and comparison fixture](../docs/runtime-architecture.md#win32-environment-lookup)
+
+The managed `msvcrt.dll!__argv` data import exposes a writable per-process pointer cell through a protected IAT slot. In Forge's development model a successful `__getmainargs` stores the returned vector there. Legacy Windows qualification remains open. [Argument storage and alias policy](../docs/runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage)
+
 Managed `msvcrt.dll!_stricmp` compares narrow strings under the fixed C locale and returns the exact folded byte difference. A null argument returns `INT_MAX` and sets the four-byte cell exposed by `_errno` to 22. Forge handles null before reading either string, including mixed null and unreadable inputs. [Scope and returning effects](../docs/runtime-architecture.md#returning-service-effects)
+
+Managed `msvcrt.dll!atoi`, `strtol` and `strtoul` parse narrow C-locale inputs with a scan limit of 1 MiB. Each returns a 32-bit value. Both `strtol` and `strtoul` can write a checked 64-bit guest end pointer. [Conversion policy and failure behavior](../docs/runtime-architecture.md#managed-msvcrt-integer-conversions) · [Reproduce the Windows probe](../docs/research/application-workloads/a2-crt3/README.md)
 
 Legacy MSVCRT's `__set_app_type(int)` selects the effective application type in the managed process. With console routing, `_amsg_exit(int)` reports a fatal CRT error through the process's captured stderr and returns a tagged guest exit with code 255 to the host. The standalone executable exits with the same status. A required GUI diagnostic produces a tagged unsupported result. [Fatal CRT diagnostics](../docs/runtime-architecture.md#fatal-crt-diagnostics)
 

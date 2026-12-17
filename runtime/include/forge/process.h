@@ -161,6 +161,7 @@ typedef struct forge_rt_named_artifact {
 #define FORGE_RT_CRT_INITENV UINT32_C(2)
 #define FORGE_RT_CRT_FMODE UINT32_C(3)
 #define FORGE_RT_CRT_COMMODE UINT32_C(4)
+#define FORGE_RT_CRT_ARGV UINT32_C(5)
 
 typedef struct forge_rt_data_import {
     uint32_t slotRva;
@@ -236,7 +237,9 @@ typedef struct forge_rt_loader_pages_artifact {
 
 /* Borrowed during registration. Arguments exclude argv[0]. A null executablePath defaults to
  * C:\\ plus the original PE basename in a v2 descriptor. Inputs to command-line services are
- * ASCII and the encoded command line is limited to 32767 UTF-16 units including the NUL. */
+ * ASCII and the encoded command line is limited to 32767 UTF-16 units including the NUL.
+ * Environment consumers accept up to 131072 ASCII NAME=value entries, 1 MiB including
+ * their NULs. Win32 reads the first case-insensitive match independently of CRT writes. */
 typedef struct forge_rt_process_startup {
     const char *executablePath;
     size_t argumentCount;

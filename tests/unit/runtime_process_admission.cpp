@@ -257,6 +257,47 @@ namespace {
 
     constexpr uint64_t sentinel = 0xa5a5a5a5a5a5a5a5;
 
+    void integerOutput(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        constexpr uint64_t source = FORGE_RT_STACK_BASE + 128;
+        constexpr char digits[] = "4294967296!";
+        forge_rt_invocation_token token{};
+        forge_rt_memory_fault fault{31, 32, 33};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, source, sizeof(digits), digits,
+                                     sizeof(digits), &fault) == FORGE_RT_OK);
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        instance->windows->crtErrno = 91;
+
+        uint32_t value = 17;
+        const auto convert = [&] {
+            return forge_rt_msvcrt_strtoul(instance, thread, source, imageBase, 10, &value, &fault);
+        };
+        const auto end = [&] {
+            uint64_t address{};
+            REQUIRE(forge_rt_read_guest(instance, thread, token, imageBase, 8, &address, 8,
+                                        &fault) == FORGE_RT_OK);
+            return address;
+        };
+
+        // Realization of a pristine writable image page can fail even after validation.
+        rejectAllocations = true;
+        const auto failed = convert();
+        rejectAllocations = false;
+        REQUIRE(failed == FORGE_RT_RESOURCE_EXHAUSTED && value == 17 && end() == sentinel);
+        REQUIRE(instance->windows->crtErrno == 91 &&
+                instance->addressSpace.realizedRanges().empty());
+        REQUIRE(fault.address == 31 && fault.access == 32 && fault.reason == 33);
+        uint32_t last{};
+        REQUIRE(forge_rt_get_last_error(instance, thread, &last) == FORGE_RT_OK && last == 73);
+
+        REQUIRE(convert() == FORGE_RT_OK && value == UINT32_MAX && end() == source + 10);
+        REQUIRE(instance->windows->crtErrno == 34);
+        REQUIRE(forge_rt_get_last_error(instance, thread, &last) == FORGE_RT_OK && last == 73);
+        returnToHost(execution);
+    }
+
     void mainArgsOutputs(forge_rt_execution *execution) {
         auto *instance = execution->instance;
         const auto thread = execution->thread;
@@ -750,7 +791,8 @@ namespace {
     constexpr uint64_t readOnlyPage = imageBase + 2 * page, partialPage = imageBase + 3 * page;
     constexpr uint64_t omittedPage = imageBase + 4 * page, sealedPage = imageBase + 6 * page;
 
-    void runPrecedenceImage(void (*entry)(forge_rt_execution *)) {
+    void runPrecedenceImage(void (*entry)(forge_rt_execution *),
+                            std::span<const forge_rt_data_import> data = {}) {
         constexpr auto rw = FORGE_RT_READ | FORGE_RT_WRITE;
         constexpr uint64_t storage = 5 * page;
         std::array<uint8_t, storage> initial;
@@ -779,7 +821,7 @@ namespace {
                                            std::size(imports),
                                            entry};
         const forge_rt_protection_artifact artifact{
-            {{{{descriptor, "precedence.exe"}, nullptr, 0}, nullptr, 0}, 3},
+            {{{{descriptor, "precedence.exe"}, data.data(), data.size()}, nullptr, 0}, 3},
             sections,
             std::size(sections)};
         forge_rt_process *process = nullptr;
@@ -918,6 +960,104 @@ namespace {
         REQUIRE(result == 71 && instance->heap.size() == blocks);
         REQUIRE(memoryState(*instance) == before && pristine(guestBytes<8>(execution, argv)));
         REQUIRE(execution->stackMarks[160] == FORGE_RT_MARK_UNINITIALIZED);
+        returnToHost(execution);
+    }
+
+    constexpr forge_rt_data_import argvImport{2 * page + 16, FORGE_RT_CRT_ARGV};
+
+    constexpr auto countOutput = FORGE_RT_STACK_BASE + 160, argvOutput = countOutput + 8,
+                   envOutput = countOutput + 16, pristineOutput = imageBase + page;
+
+    void checkArgvRejections(uint64_t cell, const auto &invoke, const auto &unchanged,
+                             const int32_t &result, const forge_rt_memory_fault &fault) {
+        // A conflict cannot spend even the first allocation on a pristine image output.
+        const auto reject = [&](std::array<uint64_t, 3> outputs, forge_rt_status expected) {
+            forge::test::resetAllocationCount();
+            rejectAllocations = true;
+            const auto status = invoke(outputs[0], outputs[1], outputs[2]);
+            rejectAllocations = false;
+            REQUIRE(status == expected && result == 71 && forge::test::allocationCount() == 0);
+            unchanged();
+        };
+        constexpr auto alias = FORGE_RT_UNSUPPORTED_CRT_ARGV_ALIAS;
+        reject({cell, argvOutput, envOutput}, alias);
+        reject({countOutput, argvOutput, cell}, alias);
+        reject({countOutput, cell, cell}, alias);
+        reject({cell - 1, argvOutput, envOutput}, alias);
+        reject({pristineOutput, cell + 1, envOutput}, alias);
+        reject({countOutput, cell - 7, envOutput}, alias);
+        reject({countOutput, argvOutput, cell + 7}, alias);
+        reject({cell, argvOutput, readOnlyPage}, FORGE_RT_GUEST_FAULT);
+        REQUIRE(fault.address == readOnlyPage && fault.reason == FORGE_RT_FAULT_PERMISSION);
+        reject({countOutput, UINT64_MAX, cell}, FORGE_RT_GUEST_FAULT);
+        REQUIRE(fault.address == UINT64_MAX && fault.reason == FORGE_RT_FAULT_OVERFLOW);
+        reject({countOutput, argvOutput, readOnlyPage}, FORGE_RT_GUEST_FAULT);
+        REQUIRE(fault.address == readOnlyPage && fault.reason == FORGE_RT_FAULT_PERMISSION);
+    }
+
+    void argvPublication(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto pointer = [&](uint64_t address) {
+            const auto bytes = guestBytes<8>(execution, address);
+            uint64_t value;
+            std::memcpy(&value, bytes.data(), sizeof(value));
+            return value;
+        };
+        const auto cell = pointer(imageBase + argvImport.slotRva);
+        forge_rt_memory_fault fault{};
+        int32_t result = 71;
+        const auto invoke = [&](uint64_t argcOut, uint64_t argvOut, uint64_t envOut) {
+            return forge_rt_msvcrt_getmainargs(instance, thread, argcOut, argvOut, envOut, 0, 0,
+                                               &result, &fault);
+        };
+        REQUIRE(cell && !pointer(cell));
+        REQUIRE(invoke(countOutput, argvOutput, envOutput) == FORGE_RT_OK && result == 0);
+        const auto first = pointer(argvOutput);
+        REQUIRE(first && pointer(cell) == first && pointer(first) && !pointer(first + 8));
+
+        // Use distinct sentinels so even a premature store of the same argc or envp is visible.
+        forge_rt_invocation_token token{};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        std::array<uint8_t, 24> sentinels;
+        sentinels.fill(0x5a);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, countOutput, sentinels.size(),
+                                     sentinels.data(), sentinels.size(), &fault) == FORGE_RT_OK);
+        const auto cells = guestBytes<24>(execution, cell - 8);
+        const auto before = memoryState(*instance);
+        const auto usage = instance->windows->heapUsage;
+        const auto blocks = instance->heap.size();
+        const auto hint = instance->nextHeapAddress;
+        const auto unchanged = [&] {
+            REQUIRE(guestBytes<24>(execution, countOutput) == sentinels);
+            REQUIRE(guestBytes<24>(execution, cell - 8) == cells);
+            REQUIRE(pristine(guestBytes<8>(execution, pristineOutput)));
+            REQUIRE(memoryState(*instance) == before && instance->windows->heapUsage == usage);
+            REQUIRE(instance->heap.size() == blocks && instance->nextHeapAddress == hint);
+        };
+
+        result = 71;
+        checkArgvRejections(cell, invoke, unchanged, result, fault);
+
+        // Refuse output preparation, then the vector allocation itself.
+        rejectAllocations = true;
+        const auto preparation = invoke(countOutput, pristineOutput, envOutput);
+        rejectAllocations = false;
+        REQUIRE(preparation == FORGE_RT_RESOURCE_EXHAUSTED && result == 71);
+        unchanged();
+
+        rejectAllocations = true;
+        const auto exhausted = invoke(countOutput, argvOutput, envOutput);
+        rejectAllocations = false;
+        REQUIRE(exhausted == FORGE_RT_OK && result == -1 && instance->windows->crtErrno == 12);
+        unchanged();
+
+        // An exact alias publishes the new vector once and leaves the old vector live.
+        REQUIRE(invoke(countOutput, cell, envOutput) == FORGE_RT_OK && result == 0);
+        const auto second = pointer(cell);
+        REQUIRE(second && second != first && pointer(second) && !pointer(second + 8));
+        REQUIRE(pointer(first) != pointer(second) && pointer(envOutput));
+        REQUIRE(instance->heap.size() == blocks + 1);
         returnToHost(execution);
     }
 
@@ -1554,6 +1694,7 @@ int main() {
     checkProtectionAllocation(failQueryAllocation);
     checkProtectionAllocation(queryOutsideWindowsAllocation, 0x1000);
     checkProtectionAllocation(queryOutsideWindowsAllocation, UINT64_C(0x7ffffffee000));
+    checkProtectionAllocation(integerOutput);
     checkProtectionAllocation(mainArgsOutputs);
     constexpr auto aboveStack = FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE;
     checkProtectionAllocation(startupOutputs<true>, aboveStack);
@@ -1563,6 +1704,7 @@ int main() {
     // a discarded output probe.
     runPrecedenceImage(checkedWritePrecedence);
     runPrecedenceImage(mainArgsPrecedence);
+    runPrecedenceImage(argvPublication, std::span(&argvImport, 1));
     runPrecedenceImage(probePrecedence);
     runTrimmedImage(resultBytesPrecedence);
     checkProtectionAllocation(nonImageOutputPrecedence, adjacentImage);

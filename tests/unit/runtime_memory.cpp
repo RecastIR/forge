@@ -151,6 +151,18 @@ namespace {
         static_assert(readOnly.error().empty() && crtStricmp.error().empty());
         static_assert(crtStrcmp.returningEffects == ReturningEffects::Unknown);
         static_assert(services[43].nativeSymbol == crtStricmp.nativeSymbol);
+        static_assert(services[44].nativeSymbol == getEnvironmentVariableW.nativeSymbol);
+        static_assert(services[45].nativeSymbol == crtAtoi.nativeSymbol);
+        static_assert(services[46].nativeSymbol == crtStrtol.nativeSymbol);
+        static_assert(services[47].nativeSymbol == crtStrtoul.nativeSymbol);
+        static_assert(getEnvironmentVariableW.requirement == Requirement::Process &&
+                      getEnvironmentVariableW.lastError == LastError::OnFailure &&
+                      getEnvironmentVariableW.result == Value::U32);
+        static_assert(!getEnvironmentVariableW.validArgument(
+            {Value::Address, Access::Input, Extent::Utf16String, 0}));
+        static_assert(!getEnvironmentVariableW.validArgument(
+            {Value::Address, Access::Output, Extent::Utf16Capacity, 1, true}));
+        static_assert(utf16Bytes(UINT32_MAX) == 8589934590ULL);
 
         for (const auto &service : services) {
             const auto expected = service.nativeSymbol == crtStricmp.nativeSymbol
@@ -249,6 +261,16 @@ namespace {
         forge_rt_memory_fault fault{17, 18, 19};
         ServiceInvocation call{active.instance, active.thread, fault};
         REQUIRE(call.resolveCurrent() == FORGE_RT_OK);
+
+        const auto args = std::tuple{row.start, row.start, 3u};
+        const auto name = guestBuffer<getEnvironmentVariableW, 0>(call, args);
+        uint16_t unit = 17;
+        REQUIRE(name.readScalar(65534, unit) == FORGE_RT_INVALID_ARGUMENT && unit == 17);
+        const auto wide = guestBuffer<getEnvironmentVariableW, 1>(call, args);
+        REQUIRE(wide.writeScalar(4, uint16_t{65}) == FORGE_RT_OK);
+        REQUIRE(wide.writeScalar(5, uint16_t{66}) == FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(bytes[4] == 65 && bytes[5] == 0 && bytes[6] == 0);
+        bytes.fill(0);
 
         const auto view = guestBuffer<binding, 0>(call, std::tuple{row.start, 4u});
         REQUIRE(view.validate() == FORGE_RT_OK);
@@ -933,6 +955,14 @@ namespace {
         for (const auto address : {base, uint64_t{0}}) {
             REQUIRE(forge_rt_msvcrt_stricmp(rt, thread, address, base, &order, &fault) ==
                     FORGE_RT_INVALID_STATE);
+            uint32_t value = 42;
+            REQUIRE(forge_rt_msvcrt_atoi(rt, thread, address, &order, &fault) ==
+                    FORGE_RT_INVALID_STATE);
+            REQUIRE(forge_rt_msvcrt_strtol(rt, thread, address, base, 10, &order, &fault) ==
+                    FORGE_RT_INVALID_STATE);
+            REQUIRE(forge_rt_msvcrt_strtoul(rt, thread, address, base, 1, &value, &fault) ==
+                        FORGE_RT_INVALID_STATE &&
+                    value == 42);
             REQUIRE(order == 0);
             expectFault(fault, {1, 2, 3});
         }

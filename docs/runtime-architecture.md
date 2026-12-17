@@ -39,7 +39,7 @@ After R3.3
 | --- | --- | --- |
 | Process, threads and invocations | An embedding host owns its standalone instance or its managed process handle. In managed mode the handle owns one loaded image occurrence with its instance, primary thread and execution record. Core admits the run and retires it once. The thread record owns its last-error value and active invocation association. | Generated code and adapters borrow the instance and thread token. Guest identity follows that pair across host threads. Stack access requires the current synchronous invocation. |
 | Image, stack and mappings | A function artifact owns its generated image backing and each entry activation owns its stack. A managed process borrows immutable artifact tables and bytes, owns fresh writable backing for each occurrence, and owns its stack and registers. The core address space owns the allocation records, backing records, views, page-state runs and write realization in both modes, and borrows every backing’s storage except a sparse private reservation’s host mapping, which it owns and returns exactly once. | Registration borrows stable descriptors and byte ranges. An allocation can contain inaccessible holes. Writable aliases are views of one backing and share its claim. Leave retires a stack before its storage expires. Detach or close retires image mappings before the owner releases their storage. |
-| Parameters and CRT state | The occurrence’s Windows state owns the command line, primary TIB, CRT startup data and errno. One errno cell serves the single primary guest thread. | The host lends startup inputs during registration. Core mapping records borrow stable descriptors, strings and cells. Guest services return addresses in that mapping. |
+| Parameters and CRT state | The occurrence’s Windows state owns the command line, private environment snapshot, primary TIB, CRT startup data and errno. One errno cell serves the single primary guest thread. | The host lends startup inputs during registration. Core mapping records borrow stable descriptors, strings and cells. The Win32 environment snapshot remains outside the guest mapping. |
 | Heap | The core instance owns the process’s heap blocks and their backing. Its address space owns each block’s allocation, backing record and view. MSVCRT defines allocation sizes, budget and error results. | Checked guest access and writable CRT argv copies use the same blocks. Free removes the allocation, its view and its backing record before releasing its bytes. |
 | Handles and descriptors | Win32 assigns opaque process-scoped guest handles. The host retains its original descriptors. The process owns close-on-exec duplicates of available standard streams when an imported service needs them. | A synchronous write borrows a duplicate for the transfer. Completion, including a fault, retires the duplicates before the host sees the final process state. Embedders retain ownership of host signal policy. |
 | Critical sections | The Windows state owns the live objects keyed by guest address, including each guest owner token and recursion depth. | The caller owns the opaque 40-byte storage. A checked service call borrows it only for the duration of the call. |
@@ -109,9 +109,10 @@ At the source root, `managed_process.cpp` assembles the executable process insid
 | [core/heap.cpp](../runtime/src/core/heap.cpp), [compat/crt/process_heap.cpp](../runtime/src/compat/crt/process_heap.cpp) | Guest heap allocation and free, CRT allocation services and writable argv copies | Core maintains blocks and allocation hints, and publishes each block through the address space. CRT owns the budget, per-block charge, errno and guest return values. Core refuses a block that the commit ceiling cannot admit before acquiring its storage. | Publish the mapping before exposing the VA. Remove it before freeing the block. A failed publication releases the block and keeps the hint. |
 | [compat/process_state.h](../runtime/src/compat/process_state.h), [compat/process_state.cpp](../runtime/src/compat/process_state.cpp) | Windows state and the combined parameter mapping | One aggregate owns Win32 parameters, optional CRT startup data, errno, charged heap usage, standard handles, the filter and the math-error handler VA. Core borrows its mapping descriptor and rows. | Preserve the guest layout, including the reserved TIB holes. Its addresses stay stable until mapping retirement. |
 | [compat/win32/process_parameters.cpp](../runtime/src/compat/win32/process_parameters.cpp), [compat/win32/process_parameters.h](../runtime/src/compat/win32/process_parameters.h) | Windows command line, primary TIB and accessors | Win32 owns the strings, stack bounds and TIB self pointer. CRT can consume the command line during startup. | Preserve the narrow and wide strings across guest calls. |
+| [compat/win32/environment.cpp](../runtime/src/compat/win32/environment.cpp) | Managed `GetEnvironmentVariableW` | Win32 borrows the active occurrence's private startup snapshot. | Read a bounded name and check the whole value plus NUL before publishing bytes. |
 | [compat/crt/crt_parameters.cpp](../runtime/src/compat/crt/crt_parameters.cpp), [compat/crt/crt_parameters.h](../runtime/src/compat/crt/crt_parameters.h) | MSVCRT argument parsing, environment storage, relocated guest cells and `__getmainargs` | CRT. Keep parsing and guest layout together. Its writable argv copies use the process heap. | Publish guest addresses into process-owned storage and validate the output slots before allocation. |
 | [compat/crt/standard_streams.cpp](../runtime/src/compat/crt/standard_streams.cpp) | Legacy standard FILE records, text-mode output and terminal stream flushing | CRT owns the records and buffers, borrows the Win32 standard handles and uses their host output resources for physical writes. | Retire mappings before freeing their backing. Preflight input and the required tail allocation before publishing any output prefix. |
-| [compat/crt/msvcrt.cpp](../runtime/src/compat/crt/msvcrt.cpp) | Byte-string comparison, length and copy adapters | CRT. Extend the existing byte-service module for related behavior. | Use checked guest buffers and preserve the declared fault and return semantics. |
+| [compat/crt/msvcrt.cpp](../runtime/src/compat/crt/msvcrt.cpp) | Byte-string comparison, length, copy and integer conversion adapters | CRT. Extend the existing byte-service module for related behavior. | Use checked guest buffers and preserve the declared fault and return semantics. |
 | [compat/crt/math_error.cpp](../runtime/src/compat/crt/math_error.cpp) | Legacy `__setusermatherr` registration | CRT replaces the process’s opaque handler VA after validating the pending invocation. | Never dereference, translate or call the stored VA. Preserve last error and errno. |
 | [compat/crt/fatal.cpp](../runtime/src/compat/crt/fatal.cpp) | Legacy MSVCRT fatal diagnostic and exit | CRT selects the diagnostic for the signed error identifier and borrows the process's stderr. | Validate the pending invocation before output and publish the guest exit through core. |
 | [compat/string_scan.h](../runtime/src/compat/string_scan.h) | Shared checked NUL scan for Win32 `lstrlenA` and CRT `strlen` and `puts` | Shared compatibility. Each caller supplies its scan limit and limit-exhaustion status. | A speculative chunk crossing an inaccessible byte must still find a preceding NUL. |
@@ -126,7 +127,7 @@ At the source root, `managed_process.cpp` assembles the executable process insid
 | [startup.h](../runtime/src/startup.h), [startup.cpp](../runtime/src/startup.cpp) | Shared artifact validation and managed registration/run/destruction | `startup::runArtifact` owns the process handle and returns the stage/status/full guest result. | Release the process on every admitted exit; preserve full terminal value and distinguish failed stages. |
 | [platform/darwin/startup.cpp](../runtime/src/platform/darwin/startup.cpp) | Native `main`, host signals and inputs, diagnostics and exit rendering | Darwin executable policy in the separate startup archive. | Consume the settled full guest outcome, then apply the existing Darwin exit-interface projection. |
 
-For each recovered call, composition matches the DLL case-insensitively and the export name exactly against the service catalogue. The matched native adapter selects standard handles, command-line strings or CRT arguments. Data imports identify the CRT cells to initialize and bind. Function-address imports occupy a reserved hole in the same core address space. Their identity uses the catalogue entry’s index, so a repeated import gets the same guest VA and distinct exports get distinct VAs even if they share an adapter. Reading an IAT address alone consumes no startup inputs. [Registration and resource selection](../runtime/src/managed_process.cpp) · [Service catalogue](../runtime/include/forge/service_signature.h)
+For each recovered call, composition matches the DLL case-insensitively and the export name exactly against the service catalogue. The matched native adapter selects standard handles, command-line strings, environment storage or CRT arguments. Data imports identify the CRT cells to initialize and bind. Function-address imports occupy a reserved hole in the same core address space. Their identity uses the catalogue entry’s index, so a repeated import gets the same guest VA and distinct exports get distinct VAs even if they share an adapter. Reading an IAT address alone consumes no startup inputs. [Registration and resource selection](../runtime/src/managed_process.cpp) · [Service catalogue](../runtime/include/forge/service_signature.h)
 
 `runtime/include/forge/` remains the external include path. `runtime.h`, `process.h` and `msvcrt_process.h` declare C entry points and ABI types. Runtime ABI version negotiation and artifact descriptor versions are separate contracts. `guest_range.h`, `service_signature.h` and `service_memory.h` provide C++ range, binding and buffer contracts at source level. Private state layouts, locks and host mechanism interfaces belong behind those headers. The [target-compiled native ABI observation](host-architecture.md#target-sensitive-llvm-and-native-abi) compares emitted structures/signatures with these authoritative definitions independently of the compiler build machine. [External headers](../runtime/include/forge/)
 
@@ -455,9 +456,17 @@ The native launcher uses the original PE basename under the guest path `C:\` and
 
 The primary thread has a private GS base. `NT_TIB.Self`, `StackBase` and `StackLimit` are guest memory and initially reflect the actual thread and its stack bounds. Unimplemented TEB fields occupy reserved holes. A scalar access missing the generated PE lookup can resolve through the same checked process reservations used by native service copies. Its native storage borrow expires at the end of the guest instruction.
 
-Legacy MSVCRT owns writable guest cells for `_acmdln`, `__initenv`, `_fmode` and `_commode`. Version 3 artifacts identify their IAT slots. Each slot occupies eight distinct bytes of private PE backing and holds its cell's guest address. Registration rejects slots that overlap in guest or backing addresses and any writable guest mapping of slot bytes.
+Legacy MSVCRT owns writable guest cells for `_acmdln`, `__initenv`, `_fmode`, `_commode` and `__argv`. Version 3 artifacts identify their IAT slots. Each slot occupies eight distinct bytes of private PE backing and holds its cell's guest address. Registration rejects slots that overlap in guest or backing addresses and any writable guest mapping of slot bytes.
 
 The declared imports determine which startup inputs registration consumes. `_fmode` defaults to text and `_commode` to zero, independent of the command line and environment. `_acmdln` receives a writable copy of the Windows command line. `__initenv` receives the initial guest environment. `__getmainargs` requires both inputs. Each call reads the current `__initenv` pointer and builds a fresh writable argv vector and strings from the original command line. It supports the default wildcard and new-handler modes. [Microsoft CRT argument contract](https://learn.microsoft.com/en-us/cpp/c-runtime-library/getmainargs-wgetmainargs) · [Pinned Wine CRT implementation](https://github.com/wine-mirror/wine/blob/wine-8.0/dlls/msvcrt/data.c)
+
+**Legacy `__argv` development model.** Forge binds the exact ordinary named, eager `msvcrt.dll!__argv` data import (kind 5). Only importers allocate the extra eight-byte cell. The data import alone consumes neither the command line nor the environment. Reading the protected IAT slot gives the stable guest address of the writable cell. Reading that cell gives a guest `char **`, initially null. The [qrencode startup inventory](research/application-workloads/a2-1/inventory.md) distinguishes this global from the application's subsequent copy. The application's `__p___argv` helper needs no additional binding.
+
+Each successful `__getmainargs` publishes the same fresh vector VA to the cell and the caller's argv output. The vector ends in a null pointer. Editing a vector element or its string is visible through both pointers. Editing an independent application copy leaves the CRT bytes intact. The next successful call replaces the cell, leaving earlier vectors subject to ordinary heap lifetime. Guest stores to the cell change the visible pointer until the next success. The runtime never follows it to build, free or reclaim a vector. Freeing a vector can leave a stale guest value.
+
+The argv output may coincide exactly with the cell. Any other overlap of a caller output with that cell gives `FORGE_RT_UNSUPPORTED_CRT_ARGV_ALIAS`. Guest faults take precedence in the usual output order. Rejection precedes realization and allocation. Failure leaves the cell and caller outputs unpublished, including on a heap refusal (`-1` with `ENOMEM`). These rules concern only the imported cell.
+
+Microsoft describes [the globals](https://learn.microsoft.com/en-us/cpp/c-runtime-library/argc-argv-wargv?view=msvc-170) and [argument parsing](https://learn.microsoft.com/en-us/cpp/c-runtime-library/getmainargs-wgetmainargs?view=msvc-170). Initial state at raw PE entry, pointer identity across calls, overwrite, failure and alias behavior on legacy Windows x64 MSVCRT remain unqualified. Preserve the fresh-vector contract if future observations differ and record the disagreement separately. [Focused comparison](../tests/differential/fixtures/startup/README.md#legacy-argv-data-probe)
 
 The managed CRT heap exposes `malloc`, `calloc`, `free` and `_errno`. Allocations are 16-byte aligned and belong to one process. Free retires the mapping before releasing the backing. Zero-length allocations receive a distinct guest address. Failed or overflowing allocations return zero and set guest errno to `ENOMEM`. The initial process budget is 64 MiB including a 256-byte charge per allocation for metadata. Each block's bytes are also charged to the occurrence's guest commitment account. A request that its 16 GiB ceiling cannot admit also returns zero with `ENOMEM`. That ceiling is a core limit, independent of the CRT budget. [Commit ceiling](guest-memory-architecture.md#commit-ceiling) A `free` outside the set of live allocation starts reports an invalid argument. [CRT process ABI](../runtime/include/forge/msvcrt_process.h) · [Windows malloc contract](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/malloc)
 
@@ -474,6 +483,79 @@ policy**. Windows precedence is unobserved. Required inaccessible
 non-null bytes follow the checked guest fault contract. Locale changes,
 other locales and invalid-parameter handler dispatch are unsupported.
 [Windows evidence and native comparison](research/application-workloads/a2-crt1/README.md)
+
+### Win32 environment lookup
+
+A recovered `KERNEL32.dll!GetEnvironmentVariableW` call selects the environment independently of the command line and CRT. Registration validates the borrowed list once for the selected consumers. It accepts up to 131,072 ASCII `NAME=value` entries totaling at most 1 MiB including their NULs. Names must be nonempty. The first `=` separates the key from the value. Invalid startup input returns `FORGE_RT_INVALID_ARGUMENT` and leaves registration retryable.
+
+Win32 keeps its own NUL-separated UTF-16LE copy until rollback or close. It folds only ASCII A–Z for comparison and takes the **first** matching key in supplied order. Values retain their spelling, including additional equals signs. CRT storage preserves the original list, including duplicates. Guest writes to its strings or `__initenv` leave the Win32 snapshot intact. Lookup never consults the host environment.
+
+RCX and RDX hold guest addresses for the name and output. R8D supplies capacity in 16-bit units and EAX receives the DWORD result. The catalogue's `Utf16String` and `Utf16Capacity` extents use the same widened byte counts in image planning, stack analysis and checked buffers. Returning effects remain `Unknown`. The adapter reads up to 32,767 units including the terminator. An empty name, an equals sign, a non-ASCII unit or exhaustion of this bound returns `FORGE_RT_UNSUPPORTED_ENVIRONMENT_NAME`. An inaccessible required address, including null, produces a guest fault. Neither outcome publishes a DWORD or changes last error.
+
+The [Windows API contract](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentvariablew) counts the NUL for insufficient space and excludes it on success. A missing key returns zero and sets the calling thread's last error to [ERROR_ENVVAR_NOT_FOUND (203)](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-). Forge skips the output entirely on a miss, sizing call or short buffer. With room it writes exactly the value and one NUL through a single preflighted guest copy. A present empty value needs one unit for sizing and returns zero after writing it.
+
+**Comparison status.** First-match ordering, unchanged short buffers, the scan bound and preservation of seeded last error on every hit are Forge policies. Windows leaves short-buffer contents undefined. Empty-value observations, non-missing last error and duplicate handling remain unmeasured on Windows. The [seven-call fixture](../tests/fixtures/executable-environment.s) uses only `EMPTY=` and `FORGE_A2=A=B`. Duplicate ordering is a separate [process test](../tests/unit/runtime_process.cpp). No application or production qualification follows from these checks.
+
+Build once with LLVM 23.1.5 and transfer that same PE to Windows x64 and a matching Forge build on macOS ARM64. Run each observation command on its respective host from the repository root.
+
+```sh
+python3 -B tests/integration/environment_fixture.py --build "$LLVM_BIN" environment.exe
+python -B tests/integration/environment_fixture.py --windows environment.exe
+python3 -B tests/integration/environment_fixture.py --forge build/dev/forge environment.exe
+```
+
+Each observation saves a unique raw JSON file in the working directory or the existing directory selected by `--raw-dir`. It records the PE hash, backend, controlled environment, exit code and both streams in hex before validating status, stderr or rows. A failed comparison reports the file path. A successful comparison includes it as `raw_path`. Keep both raw files and decoded results with the OS build and tool versions. Require matching PE SHA-256 values. The [runner](../tests/integration/environment_fixture.py) checks a clean exit, empty stderr, row order, DWORD returns, UTF-16LE bytes, guards and the missing-key error against literals. It retains all last-error and buffer observations, excluding the interiors of short and missing Windows buffers and non-missing Windows last error from equality requirements. The Windows path uses the existing lifecycle observer. The native `guest_service_abi` case uses the executable lift and the same oracle.
+
+### Managed MSVCRT integer conversions
+
+The [service catalogue](../runtime/include/forge/service_signature.h) binds three
+narrow `msvcrt.dll` imports to the [CRT byte services](../runtime/src/compat/crt/msvcrt.cpp).
+They require a pending managed invocation, preserve LastError and keep
+[returning effects](#returning-service-effects) at `Unknown`. Guest addresses are
+64 bits. Windows `int`, `long` and `unsigned long` are
+[32 bits](https://learn.microsoft.com/en-us/cpp/cpp/data-type-ranges?view=msvc-170).
+
+| Import and Microsoft CRT documentation | Forge result | Range error |
+| --- | --- | --- |
+| [`atoi`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi-atoi-l-wtoi-wtoi-l?view=msvc-170) | Signed decimal, no end pointer | Clamp to `INT32_MIN` or `INT32_MAX` |
+| [`strtol`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l?view=msvc-170) | Signed, base 0 or 2–36 | Clamp to `INT32_MIN` or `INT32_MAX` |
+| [`strtoul`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l?view=msvc-170) | Unsigned, base 0 or 2–36 | Return `UINT32_MAX` |
+
+These references describe Microsoft's documented CRT. **Legacy DLL behavior
+is unmeasured.** The following details are provisional Forge policy.
+
+* The fixed C locale recognizes space, TAB, LF, VT, FF and CR, one optional
+  sign and ASCII digits or letters of either case. Base 0 selects decimal,
+  octal after a leading zero, or hexadecimal for `0x`/`0X` followed by a hex
+  digit. Base 16 accepts the same prefix. Without that digit the zero counts
+  and the scan stops at `x`. There is no binary prefix.
+* The scanner accumulates a bounded unsigned magnitude, widening each step
+  to 64 bits. For `strtoul`, a minus sign negates an in-range magnitude
+  modulo 2³². Even with a minus sign, an overflowing magnitude saturates. All range
+  errors set mapped errno to [`ERANGE` (34)](https://learn.microsoft.com/en-us/cpp/c-runtime-library/errno-constants?view=msvc-170).
+  The scanner still consumes every valid digit.
+* A null `endptr` suppresses the store. Otherwise the service writes the
+  64-bit guest address of the first unconsumed byte. With no digits the
+  result is zero and the end address is the original input, before whitespace
+  and sign. In-range results and no digits preserve errno. Invalid bases use that
+  same zero and original address, set `EINVAL` (22) and bypass input reads.
+  Forge does not dispatch invalid-parameter handlers or change locale.
+* Each required byte passes through checked guest memory. With a valid base, a null
+  source raises a guest read fault. A delimiter or NUL ends the scan without reading past it.
+  The 1 MiB budget includes lookahead and the stopping byte. Requiring
+  another byte returns `FORGE_RT_RESOURCE_EXHAUSTED`. The scanner uses
+  constant storage and never calls a host conversion routine.
+* All input reads finish before any store, including when `endptr` overlaps
+  input. Under the instance lock, core validates and prepares the complete
+  eight-byte write, including page realization. Only then can the service
+  publish the pointer and update the current occurrence's four-byte `_errno`
+  cell. A failed read, rejected write or exhaustion leaves the result, guest
+  output and errno untouched. Guest faults retain the checked address,
+  access and reason.
+
+[Managed observations and Windows probe](research/application-workloads/a2-crt3/README.md)
+
+The [managed S07 and S02 regression](research/application-workloads/a2-int1/README.md) passes the guest address from `argv[4]` through `atoi` in the same invocation that reads the `__argv` cell and checks the Win32 snapshot after a CRT mutation. This exercises the managed services independently of application admission.
 
 ### Win32 startup information
 

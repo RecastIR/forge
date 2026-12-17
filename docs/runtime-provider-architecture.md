@@ -78,7 +78,7 @@ The architecture does not assume that every runtime component is interchangeable
 | [`Report`, `Dependency`](../compiler/src/pe/dependencies.h) | Static dependency edges and their status: `resolved`, `external_api`, `unresolved_contract`, `missing`, `ambiguous`, `incompatible`, `inaccessible`. [Dependency resolution](inspection.md#dependency-resolution) | **Retain** as the inspection authority. Provider resolution consumes it and does not replace its search policy. |
 | [`ImportBindings`, `ImportSlot`](../compiler/src/pe/image.h) | IAT slot ownership, lookup identity and stability under relocation and loader writes. | **Retain.** The slot is the binding site for every imported callable or data target. |
 | [`ServiceBinding` and `services`](../runtime/include/forge/service_signature.h) | Native service contracts: DLL and export, native symbol, argument types, pointer direction and extent, last-error policy, process requirement, control flow, callback kind. 43 bindings: 22 `kernel32.dll`, 21 `msvcrt.dll`. | **Retain as the only native signature authority.** Extend it only for a concrete native adapter. |
-| [`crtDataExport`](../compiler/src/lift/executable.cpp) | The four legacy MSVCRT data cells `_acmdln`, `__initenv`, `_fmode`, `_commode`. | **Retain.** It is the current data-export binding for form A. General data exports arrive with guest images. |
+| [`crtDataExport`](../compiler/src/lift/executable.cpp) | The legacy MSVCRT cells `_acmdln`, `__initenv`, `_fmode`, `_commode` and [`__argv` (development model)](runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage). | **Retain.** It is the current data-export binding for form A. General data exports arrive with guest images. |
 | [`validateEagerImports`, `validateReachableHandlers`](../compiler/src/lift/executable.cpp) | Publication gates: every eager import is satisfied, and no reachable function declares an unsupported handler. | **Retain unchanged.** Provider resolution adds ways to satisfy an import. It never waives the gate. |
 | [`ExecutableReadiness`](../compiler/src/lift/lift.h) | Owned facts about recovery progress, imports, slots, tables and failures. [Readiness report](diagnostics.md#executable-readiness) | **Extend** with resolved targets and their provenance when the first target outside the catalogue and the CRT cells exists. |
 | [`forge_rt_artifact` versions 1–8](../runtime/include/forge/process.h) | The resolved execution data of one recovered group at a fixed guest load base. | **Extend through a new version** when a composition has more than one image. [Interface evolution](guest-memory-architecture.md#interface-evolution) |
@@ -102,7 +102,7 @@ The architecture does not assume that every runtime component is interchangeable
 
 | Capability | State at the audited revision |
 | --- | --- |
-| One translated EXE per process, native KERNEL32 and legacy MSVCRT services, four CRT data cells, bounded same-image initializer and termination callbacks | **Current.** |
+| One translated EXE per process, native KERNEL32 and legacy MSVCRT services, five CRT data cells, bounded same-image initializer and termination callbacks | **Current.** |
 | Static dependency inspection across DLLs, including exports and forwarder strings | **Current**, inspection only. Export binding, forwarder resolution and API-set mapping are outside the resolver. [Inspection](inspection.md#dependency-resolution) |
 | DLL lifting | **Current rejection.** `validateEntry` reports `ENTRY_DLL`. [Entry gate](../compiler/src/lift/recovery.cpp) |
 | Executables with a TLS directory, an embedded manifest, delayed or bound imports | **Current rejection** as unsupported startup. [PE admission](../compiler/src/pe/pe.cpp) · [Import admission](../compiler/src/lift/executable.cpp) |
@@ -320,7 +320,7 @@ The rule constrains each domain, not each runtime occurrence. An occurrence does
 | **Locale and encoding** | Locale handles, ctype tables, code pages, conversions. | None. ASCII contracts only. | **Deferred.** One occurrence and one version when introduced. |
 | **Exported mutable cells** | Every direct access, every importer's slot and any accessor function. | `CrtParameters` cells in the parameter mapping. Each IAT slot holds the cell's guest address. | One guest storage identity. Adapters derive views. No second mutable copy. [Exported data](#exported-data-and-mutable-storage) |
 | **Runtime TLS** | Slot allocation and per-thread payloads and destructors. | Win32 `DynamicTls` for the primary thread. Static TLS is rejected. | A runtime-owned TLS index does not make its payload platform-owned. Both outlive the detach that uses them. |
-| **Argument and environment storage** | Command line, parsed argv, environment snapshots, their exported cells. | Win32 owns the command line. CRT owns parsing, `__initenv` and argv copies on the process heap. | Windows process inputs are platform state. Each runtime's mutable snapshot is its own. Distinct snapshots are legitimate. |
+| **Argument and environment storage** | Command line, parsed argv, environment snapshots, their exported cells. | Win32 owns the command line and its [private environment snapshot](runtime-architecture.md#win32-environment-lookup). CRT owns parsing, writable environment storage, the optional `__argv` cell and argv copies on the process heap. | Windows process inputs are platform state. Each runtime's mutable snapshot is its own. Distinct snapshots are legitimate. |
 | **Initialization and termination** | Registration, deregistration, ordered callbacks, reentrant registration, stream drain. | The compiled `_initterm` dispatcher and the process's `TerminationRegistry`. | One lifecycle owner per runtime occurrence. `_cexit`, CRT `exit` and `ExitProcess` remain different operations. |
 | **Retained callbacks** | The registration, its origin evidence and its delivery. | `TerminationRegistry` stores `{site, target}` guest values. The filter and math-error handler are stored and never called. | A retained callback is a guest value with registration evidence. It is matched to a translated entry at delivery. |
 | **Active and detached execution batches** | The active table and every batch an execution has detached. | Forge's legacy cleanup pops from one live stack and has no detached batch. | A component with detached batches owns each batch's release exactly once, including on a terminal outcome. [Terminal outcomes](#terminal-outcomes-and-provider-loops) |
@@ -335,7 +335,7 @@ The rule constrains each domain, not each runtime occurrence. An occurrence does
 | Locate | Imports and search paths. | Dependency edges with status. | **Current.** Dependency inspection. |
 | Resolve names | An import's module name and symbol. | The guest contract it denotes, after API-set and forwarder resolution under the selected profile. | **Proposed.** Not implemented. Unresolved names stay unresolved. |
 | Select | Guest contracts, explicit selections, defaults. | One binding per contract, one coherent provider closure per state/effect domain; preserve original occurrence boundaries. | **Accepted within D07** for domain coherence; selection machinery remains proposed. [Selection policy](#provider-selection-and-blueprint-integration) |
-| Bind | Selected providers. | One target per callable requirement and one per data requirement. | **Current** for native services and the four data cells. **Proposed** for guest exports. |
+| Bind | Selected providers. | One target per callable requirement and one per data requirement. | **Current** for native services and the five data cells. **Proposed** for guest exports. |
 | Close | Bindings and roots. | The transitive closure of code, data, initialization, TLS and callback targets. | **Current** within one image. **Proposed** across images. |
 
 ### Callable targets
@@ -360,7 +360,7 @@ Every imported data requirement resolves to exactly one data target.
 | Data target | Evidence required | Authoritative storage | Import slot |
 | --- | --- | --- | --- |
 | **Guest-image storage** | A data export of an admitted image occurrence, resolved by name or ordinal, at an RVA inside that occurrence's mapped data. | The bytes at that occurrence and RVA, in the occurrence's backing. **Proposed (RTP.4a).** | That storage's guest address. |
-| **Provider-owned guest-visible storage** | A recognized data export of a provider whose state is not a guest image. **Current:** `crtDataExport` recognizes `_acmdln`, `__initenv`, `_fmode` and `_commode` of `msvcrt.dll`. | A process-owned guest cell that the provider's runtime occurrence owns. **Current:** the `CrtParameters` cells in the parameter mapping. | That cell's guest address. **Current.** |
+| **Provider-owned guest-visible storage** | A recognized data export of a provider whose state is not a guest image. **Current:** `crtDataExport` recognizes `_acmdln`, `__initenv`, `_fmode`, `_commode` and `__argv` of `msvcrt.dll`. | A process-owned guest cell that the provider's runtime occurrence owns. **Current:** the `CrtParameters` cells in the parameter mapping. | That cell's guest address. **Current.** |
 | **Unsupported or unresolved data requirement** | Neither of the above. | None. | Nothing is published. **Current.** |
 
 The existing `crtDataExport` behavior is unchanged. It is the second row, not a special case outside the model.
@@ -388,7 +388,7 @@ The existing `crtDataExport` behavior is unchanged. It is the second row, not a 
 Exported mutable data has one authoritative guest storage identity: one range of guest bytes with one owner.
 
 - For guest-image storage, it is the bytes at the export's RVA in the exporting occurrence's backing.
-- For provider-owned storage, it is a process-owned guest cell that the provider's runtime occurrence owns, as the four MSVCRT cells are today.
+- For provider-owned storage, it is a process-owned guest cell that the provider's runtime occurrence owns, as the five MSVCRT cells are today.
 - Every importer's slot holds that storage's guest address. An alias holds the same address.
 - A provider alias never creates a second independently mutable copy. A native adapter that needs the value reads the guest cell through checked access. It does not cache a mirror.
 - An accessor function does not replace a directly readable cell.
@@ -894,7 +894,7 @@ Two structural points apply to the first row as well. Selected for all of `msvcr
 
 **Implemented validation:** PE inspection of machine, imports and exports through `forge inspect`. Search-order and ambiguity reporting. The behavioral evidence is retained research, not a Forge admission result.
 **Proposed behavior:** every check in the first table as a composition validation, and the three-way behavioral assessment.
-**Exact current execution blockers:** `validateEntry` rejects a DLL with `ENTRY_DLL`. A recovered group borrows one analyzed image. The artifact describes one image at one base. Registration accepts one artifact per process. No provider selection input exists. Import slots bind only to the catalogue or the four CRT cells.
+**Exact current execution blockers:** `validateEntry` rejects a DLL with `ENTRY_DLL`. A recovered group borrows one analyzed image. The artifact describes one image at one base. Registration accepts one artifact per process. No provider selection input exists. Import slots bind only to the catalogue or the five CRT cells.
 
 ### Composition F — Contradictory selection
 
@@ -1053,7 +1053,7 @@ selection input, native adapter, loader lifecycle or later profile machinery.
 
 **P5. Guest-visible data identity.**
 - *Direction:* exported mutable data has one authoritative guest storage identity. It is either guest-image storage at an image occurrence and RVA, or provider-owned guest-visible storage such as the existing CRT cells. Every importer's slot, every alias and every relocated pointer inside the image refer to that storage. No native mirror. `crtDataExport` behavior is unchanged.
-- *Evidence:* the four MSVCRT cells. RTP.1's mutable-cell root rule.
+- *Evidence:* the five MSVCRT cells. RTP.1's mutable-cell root rule.
 - *Alternatives:* accessor functions in place of cells. Per-importer copies synchronized at call boundaries.
 - *Why not:* direct guest reads and writes bypass both.
 - *Consequences:* the `provider-pair` fixture tests this through three access paths: an importer's slot, a relocated pointer and a direct read.
