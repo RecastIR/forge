@@ -50,9 +50,9 @@ sources examined settle it in only three ways:
    proof grows with the program prefix.
 2. **Cover everything.** K5 translates every byte offset, so no legal
    destination inside the text can be missing.
-3. **Cover a stated set and report the rest.** K2, K3 and K4 do this. They
-   guarantee that no wrong code runs. They do not guarantee that a legal
-   call is preserved.
+3. **Cover a stated set and report the rest.** K2, K3 and K4 do this. Done
+   with checks, it guarantees that no wrong code runs. It does not
+   guarantee that a legal call is preserved.
 
 No source examined proves coverage for a computed target without proving
 identity. rev.ng measures coverage and aborts on a miss
@@ -124,7 +124,7 @@ in which that scenario can occur.
 | R4 valid B, no translation | RB | MC | MC, fatal with the address | MC, print and abort | UB | Cannot arise inside the text. Outside it, n/s. |
 | R5 invalid address | RB. The retained check would fault. | GF, see below | MC, not told apart from R4 | x86-64 guest: native jump to the raw address (V2). Other guests: abort. | UB | n/s |
 | R6 pointer load faults | GF at the load | GF at the load | n/s | Host fault on a raw pointer (V2) | The same (V2) | n/s |
-| R7 import address | EP for an import slot, which is tested first. RB for a local cell that holds an import address. | The same, with MC in place of RB | EP through the thunk region | Native jump into a host library. Same-ISA only. | Abort, unwind to `root`, then the same | Native call, detail n/s |
+| R7 import address | EP for an import slot, which is tested first. RB for a local cell that holds an import address. | The same, with MC in place of RB | EP through the thunk region | Native jump into a host library. Same-ISA only. | UB for a computed call. Where the call edge already names the symbol, the call raises through the host unwinder, and reading did not settle whether `root` resumes. | Native call, detail n/s |
 | R8 interior of a translated function | RB | MC | MC | EP at a registered block start. MC elsewhere. | UB | EP |
 | R9 late predecessor | Re-proved on the settled graph. RB if the proof is lost. | RB if the edge bypasses the load. Otherwise the live check decides. | Live value decides | Live value decides | Live value decides | Live value decides |
 
@@ -184,10 +184,12 @@ exercise. Its parts:
 
 * **The set.** The entries the image can name without arithmetic: code
   addresses in relocated cells, code addresses formed by a RIP-relative
-  LEA in decoded code, the PE entry and the TLS callbacks. #153 already
-  [counted it][s153-sets]: 32 per build, of which 31 are recorded function
-  entries, and at most 74 in Debug and 73 in Release if every cell with an
-  unrecorded value held a new code address *(observed)*.
+  LEA in decoded code, the PE entry and the TLS callbacks. #153 defined this
+  set as its strategy S2b and [counted it][s153-sets]: 32 per build, of
+  which 31 are recorded function entries, and at most 74 in Debug and 73 in
+  Release if every cell with an unrecorded value held a new code address
+  *(observed)*. Its tables do not say which member is not a recorded entry.
+  That one would need Forge's leaf admission or be left out.
 * **Why it is not a proof.** A program may form a code address by
   arithmetic. An LEA in code that was never decoded is not seen. The claim
   is conditional on those premises, and a miss is reported.
@@ -220,8 +222,8 @@ No execution is claimed anywhere in this section.
 
 | | Debug `3c88` and its family of 37 | Release `17901` and twelve reloads |
 | --- | --- | --- |
-| K0 | Stops at `3c88` *(measured)*. | Stops at `17901` *(measured)*. No rule recognizes the producer. |
-| K1 | Stops at `3c88`. Sharing saves visits and adds no precision. The first obstacle is the unproved effect of one call. | A local stack proof gives thirteen conditional identities (#152). `main` still cannot publish. |
+| K0 | Stops at `3c88` *(measured)*. | Stops at `17901` *(measured)*. No rule recognizes the producer. One more identity rule, the local stack proof #152 describes, would give thirteen conditional identities. `main` still could not publish. |
+| K1 | Stops at `3c88`. Sharing saves visits and adds no precision. The first obstacle is the unproved effect of one call. | As K0. There is nothing to share. |
 | K2 | The refusal disappears *in the model*. #153 infers that the next refusal is the guest's own `fprintf`, after 32 of the 37 calls. | Does not apply as written. The same guard against the published `_stricmp` address is the import analogue and the same decision. |
 | K0+K3 | The same edge. No decoded store with a known destination writes the cell, so the result is the same as K2 here *(observed in [#153's cell table][s153-cells])*. | The reload needs no stack proof to be safe. The live value is tested against published import addresses. |
 | K0+K4, K0+K5 | As K0+K3 | As K0+K3 |
@@ -346,16 +348,19 @@ Neither row is a measurement of Forge. Each keeps its own baseline.
 
 ElevatorII has Forge's guest and host ISAs. It also reports that return
 mispredictions rose 7 to 27 times on four benchmarks, because every return
-goes through the table. x86recomp reports, for one game on one host, that a
-change to how flags are spilled removed 44% of its store-to-load conflicts
-and 2.7% of the work in a frame.
+goes through the table. x86recomp reports, on one Zen 5 host, that a change
+to how flags are spilled at calls removed 44% of one game's store-to-load
+conflicts and 2.7% of the work per frame in another *(published in its
+design document)*. State kept in memory at call boundaries has a cost that
+depends on how it is laid out.
 
 ### The most consequential unknown
 
 **P5 held, in a changed form.** The lookup is cheap under every design.
-The uniform state transfer that costs rev.ng the difference between 3.20×
-and 2.25× is one Forge already makes at every call. What Forge would pay
-for a caller-independent entry is not time. It is **proofs**.
+rev.ng pays the difference between 3.20× and 2.25× for a uniform state at
+every block. Forge already keeps a uniform state at every call, which is
+all a function-level lookup needs. What Forge would pay for a
+caller-independent entry is not time. It is **proofs**.
 
 A function that can be reached through a lookup has an unknown caller.
 Every fact in it that was derived by enumerating callers is then refused or
@@ -401,11 +406,11 @@ ordering rule, the return protection and the frame facts are properties of
 the x64 call instruction and the Windows x64 ABI. This matches CPU.0, which
 assigns call and return machine effects to the ISA and stack and
 preservation proofs to the guest ABI
-([§4.4][cpu44]), and which records that "the x64 execution record and
-return-stack model cannot be reused unchanged" for a Windows ARM64 guest
+([§4.4][cpu44]), and which records for a Windows ARM64 guest: "The x64 execution record and
+return-stack model cannot be reused unchanged"
 ([§7][cpu7]).
 
-**P6 held, by argument and by two published figures.** On a link-register
+**P6 held by argument, with one published figure in support.** On a link-register
 guest a return is a branch to a register. A design that pairs it with its
 call can check it by comparison and return natively. A design that does
 not must look every return up. rev.ng's call recognition is written for
@@ -454,10 +459,17 @@ allows one instruction for it. Neither changes the lookup.
 | Faults and memory | The classes of outcome | Fault order and progress. Memory ordering between guest and host, which is CPU.4. | — |
 
 This is consistent with the [guest composition][ga-dims], which keeps
-machine, format, platform and ABI as independent dimensions, and with its
-rule that a guest address is never equated with a native one
-([§4][ga-addr]). K4 and x64-mode K3 break that rule as implemented. The
-combinations keep it.
+machine family, execution mode, platform, ABI and executable format as
+independent dimensions, and with its rule that a guest address is never
+equated with a native one ([§4][ga-addr]). K4 and x64-mode K3 break that
+rule as implemented. The combinations keep it.
+
+One conflict is worth recording. The composition validates one execution
+mode with the machine family and says: "No mixed-mode transition is
+admitted." ARM and Thumb change mode at an indirect branch. The stress case
+is therefore outside what the composition admits today, whichever lookup
+is chosen. It would need the mode to be part of a code address's identity,
+as rev.ng has it.
 
 CPU.0 defers multi-ISA feasibility to CPU.5 until a consumer exists.
 Nothing here is a reason to bring it forward.
@@ -487,7 +499,7 @@ Correctness first, then cost and portability, as the protocol requires.
 | K1 | As K0 | None | None | No precision gained. Slower in #153's harness. | As K0 |
 | K2 | No | Debug: the cell proof. Release: none as written. | None | Removes the prefix proof for this shape | Yes. It is a comparison. |
 | K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate)* | **Unknown** | Yes, with a mode in the key |
-| K0+K4 | Yes, plus block starts | As K0+K3 | Uniform state at every block. 3.20× against 2.25× in rev.ng's own same-ISA comparison *(published)*. | Larger than K0+K3 | Yes |
+| K0+K4 | Yes, plus block starts | As K0+K3 | Uniform state at every block. 3.20× against 2.25× in rev.ng's own same-ISA comparison *(published)*. | Larger than K0+K3, by argument: every block gains an unknown predecessor | Yes |
 | K0+K5 | Yes, by construction | As K0+K3 | 2.48× to 3.40× native and 51× code in ElevatorII *(published)* | All caller facts lost | Cost varies by ISA |
 
 K1 is dominated by K0: it changes no row. K0+K4 and K0+K5 are dominated
