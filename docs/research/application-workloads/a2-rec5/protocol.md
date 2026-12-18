@@ -1,0 +1,225 @@
+# A2.REC.5 · Criteria fixed before the comparison
+
+**Question.** When can Forge let the guest compute a call destination at run
+time and still guarantee correct execution using only code compiled ahead of
+time? Which facts must be established before execution, which can be checked
+at the transfer, and which are needed only to optimize?
+
+This file was committed before any pinned upstream source was read beyond
+its file listing and before any candidate was ranked. The criteria,
+disqualifying outcomes, candidates and table rows below are not tuned
+afterwards. Every later change is listed under
+[Departures](#departures-recorded-after-this-commit) with its reason.
+
+This is architecture research. It authorizes no implementation, adoption or
+change to execution policy. Windows x64 to native macOS ARM64 AOT stays the
+sole production path.
+
+## Pins
+
+All were checked against their remotes on 2026-12-18.
+
+| Source | Revision | Note |
+| --- | --- | --- |
+| Forge evidence base, [#150](https://github.com/RecastIR/forge/pull/150) | `31ee52a3ab5435cd0833cc8ba72d7efca48f7332`, tree `d1ea807f5152240c56dda8f72e56f3d846e6132a` | Tip of `codex/qrencode-argv-lifetime`. 80 commits ahead of `main` at `2c834e19`, none behind. |
+| [#151](https://github.com/RecastIR/forge/pull/151) | `521bf0f88e30a78f4af013bc8ef122d3cde7d6a5` | Open draft on #150. Read-only source. |
+| [#152](https://github.com/RecastIR/forge/pull/152) | `1269f9182dd6345993101a90b4e0402c195eb122` | Open draft on #151. Read-only source. |
+| [#153](https://github.com/RecastIR/forge/pull/153) | `52036818671fa82b6c3c03a4326e0f5254681882` | Open draft on #150. Read-only source. |
+| rev.ng | [`bb735a4cc038168918d2d478d3e75d258bc669e2`](https://github.com/revng/revng/tree/bb735a4cc038168918d2d478d3e75d258bc669e2) | Committed 2026-12-11. Identical to the head of upstream `develop` on the check date. GPL-2.0. |
+| x86recomp | [`1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e`](https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md) | MIT. Upstream `main` has moved since. |
+| N64Recomp | [`598ce2080004a5672d604dceadbda436045307b7`](https://github.com/N64Recomp/N64Recomp/blob/598ce2080004a5672d604dceadbda436045307b7/README.md) | MIT. Head of upstream `main` on the check date. |
+| ElevatorII | [arXiv 2611.19577](https://arxiv.org/abs/2611.19577) v1, 2026-11-14 | Only version listed. |
+
+`AGENTS.md` is byte-identical at the evidence base and at `main`. No pull
+request newer than #153 existed on the check date.
+[#112](https://github.com/RecastIR/forge/pull/112),
+[#129](https://github.com/RecastIR/forge/pull/129),
+[#132](https://github.com/RecastIR/forge/pull/132) and
+[#133](https://github.com/RecastIR/forge/pull/133) were open drafts and are
+not touched.
+
+## Prior exposure
+
+Before writing these criteria the author had read:
+
+* the three draft READMEs and the first part of #153's protocol;
+* Forge's [admission contracts](../../../program-architecture.md#statically-resolved-register-calls),
+  [REC.1 §5–§6 and D1–D11](../../block-oriented-code-recovery.md#5-control-flow-and-incomplete-knowledge)
+  and the [call lowering](../../../../compiler/src/lift/lift.cpp) at the
+  evidence base;
+* the file names and sizes of the rev.ng tree at its pin, and nothing inside
+  those files;
+* a summary of the ElevatorII abstract: superset disassembly of x86 into
+  AArch64, 2.5× native run time on eleven SPEC integer benchmarks, 51× code
+  size.
+
+The author also had general background on rev.ng's published design, which
+is what the [predictions](#predictions) are written from. The x86recomp and
+N64Recomp documents, the three rev.ng papers and the ElevatorII body had not
+been read at their pins.
+
+## Terms
+
+* **Legal destination.** A guest address that the unmodified image could
+  transfer to at this instruction on some execution in scope. The scope is one
+  managed process, immutable image code and catalogued imports. Code generated
+  or loaded at run time is outside it.
+* **Coverage.** Every legal destination in scope has a translation compiled
+  ahead of time, and the entry that translation exposes accepts the state the
+  transfer delivers. Coverage says nothing about which destination is taken.
+* **Identity.** The compiler knows the destination, or a finite set that
+  contains it, at one call site.
+* **Entry contract.** What a translated entry requires of the incoming
+  registers, flags, stack, return slot and any hidden operand.
+* **Miss.** The live value has no translation, or has one whose entry
+  contract the incoming state does not meet.
+
+## Fact classes
+
+Each candidate is decomposed into the same three classes. A candidate that
+needs a class-O fact for correctness is recorded as needing it in class E.
+
+| Class | Meaning | Examples |
+| --- | --- | --- |
+| **E** | Must be established before execution | Instruction boundaries, code immutability, which guest addresses own a translation, each translation's entry contract |
+| **T** | Can be checked at the transfer | Full-width membership of the live address, import precedence, entry-contract compatibility, checked load and frame order |
+| **O** | Needed only to optimize | Exact target identity, caller-specialized callee facts such as modified non-volatile registers, may-return, register and flag definedness, hidden operands, inlining |
+
+## Candidates
+
+| Id | Candidate | Primary source |
+| --- | --- | --- |
+| K0 | Forge's existing identity proofs and bounded tables | Evidence base |
+| K1 | Stronger shared static analysis: the same premises, reused or summarized | #151, #153 |
+| K2 | #153's guarded initial target for a never-stored cell | #153 |
+| K3 | Function-level AOT lookup | x86recomp, N64Recomp |
+| K4 | Block dispatch with isolated functions | rev.ng |
+| K5 | Superset coverage of every byte offset | ElevatorII |
+
+A combination is listed only when it changes at least one row of the outcome
+table or one application refusal.
+
+A veto applies to a candidate as its source implements it. When one named
+change would remove the veto, the changed design is ranked as a separate
+candidate and the change is charged to it.
+
+## Disqualifying outcomes
+
+Correctness is a prerequisite. Any one of these removes a candidate from
+ranking.
+
+| # | Outcome |
+| --- | --- |
+| V1 | Execution continues in a native body that is not the translation of the guest's actual full 64-bit destination, or in one whose entry contract the incoming state does not satisfy. |
+| V2 | A raw guest address is used as a trusted host pointer or host branch target. |
+| V3 | A miss is undefined, silent or resolved by guessing. The only admissible outcomes are refusing the build, reporting missing coverage, or raising one defined and attributed guest fault. |
+| V4 | A legal call that now faults is reported as preserved behavior or counted as coverage. |
+| V5 | The order of pointer load, load fault, target check, return-slot write and frame change is altered, or import precedence or the protected return is weakened. |
+| V6 | Correctness depends on a JIT or an interpreter at run time. |
+| V7 | Ghidra output, a manifest, symbols or a profile is the sole basis of a completeness claim. Each may propose candidates, refute a claim or guide optimization under a live check. |
+| V8 | The answer depends on discovery order, or uses a fact that depends on the edge under review. |
+
+A legal call lost to a new fault is a behavior change. It does not disqualify
+a candidate that reports it as one. Whether it is acceptable is a maintainer
+decision.
+
+## Comparative criteria
+
+Applied only to candidates that survive the vetoes.
+
+| # | Criterion | What is recorded |
+| --- | --- | --- |
+| C1 | Coverage argument | What establishes coverage, what it trusts, and the scope it covers: recorded function entries, recovered instruction starts, or every byte of executable sections. |
+| C2 | Entry universality | Which entries accept an unknown caller's state, and which class-O facts Forge's lowering consumes today that such an entry must give up or re-derive. |
+| C3 | Miss behavior | The class of every row in the outcome table. |
+| C4 | Application effect | Which refusal at Debug `0x3c88` and at Release `0x17901` and its twelve successors disappears, and where each remaining obligation moves: TLS callbacks, startup, switches, services. No execution is claimed. |
+| C5 | Cost | Lookup work per indirect call, lookup storage, code growth, lost LLVM optimization, state transfers and fallback frequency at run time. Discovery work, build time and peak memory at build time. Reported separately. |
+| C6 | Guest portability | What is reusable for a link-register guest and under one stress case, and what stays guest-specific: decode, state, ABI, faults, memory ordering. Executable format, platform services and host code generation are kept apart. |
+| C7 | Fit and policy | Conflicts with REC D1–D11, the admission contracts and runtime ownership, and the exact decision a maintainer would have to make. |
+
+Every figure carries one label: **observed** (in committed Forge evidence or
+by reading pinned source), **published** (with the paper's hardware, workload
+and baseline), **estimate** (with its inputs and arithmetic) or **unknown**.
+Reading source establishes what code says. Nothing here was executed, so no
+upstream behavior is claimed as measured.
+
+Storage bounds use `entries × entry width` with both factors stated. No
+estimate is reported as a compiler or run-time measurement.
+
+## Common outcome table
+
+Each candidate fills the same rows.
+
+| Row | Scenario at one indirect call |
+| --- | --- |
+| R1 | The cell still names the initial target A. |
+| R2 | The program legally replaced A with B. B has a translation with a caller-independent entry. |
+| R3 | As R2, but the only translation of B was specialized for a different caller. |
+| R4 | B is valid guest code with no translation. |
+| R5 | The value is not a valid code address. |
+| R6 | The pointer load itself faults. |
+| R7 | The value is an import's published address. |
+| R8 | The value is the interior of a translated function. |
+| R9 | A predecessor discovered late reaches the call with a different value. |
+
+Columns: first observable difference from the original program, whether the
+full 64-bit guest address decides the outcome, checked access order, import
+precedence, guest frame at the outcome, protected return, effects already
+committed, and one class: **refuse build**, **missing coverage reported**,
+**guest fault** or **execution preserved**.
+
+## Call shapes
+
+Verdicts are given per shape. The shapes are the seven rows of
+[#153's census table](https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/README.md#decision-by-call-shape),
+with [#151's rows](https://github.com/RecastIR/forge/blob/521bf0f88e30a78f4af013bc8ef122d3cde7d6a5/docs/research/application-workloads/a2-rec4/README.md#what-changes-the-decision)
+mapped onto them. Both censuses count 134 Debug and 126 Release sites.
+
+## Predictions
+
+Each can fail. A failed prediction is reported as failed.
+
+1. **P1.** rev.ng's recompiled output answers a miss with a failing default
+   path. No completeness proof stands behind its dispatcher.
+2. **P2.** Isolated functions are a fast path over a root dispatcher that
+   keeps the whole guest CPU state in memory, so any translated block accepts
+   any incoming state.
+3. **P3.** Leaving that fast path on unexpected control flow depends on host
+   unwinding in a way specific to ELF.
+4. **P4.** Granting target identity at both anchor sites leaves TLS, startup,
+   switch and service obligations open in both builds.
+5. **P5.** The largest performance unknown is the cost of a caller-independent
+   entry, not the cost of the lookup.
+6. **P6.** On a link-register guest a lookup design generalizes only if
+   returns are checked continuations. If every return is a lookup, the cost
+   model changes.
+
+## Verdicts
+
+One verdict per call shape and a separate verdict on the broader
+architecture.
+
+* **Retain** — the current design matches the useful evidence, or every
+  alternative fails a veto or adds nothing on C1 to C4.
+* **Revise, conditional on** a named maintainer decision — an alternative
+  survives the vetoes, removes a refusal without a new application-specific
+  premise, and its costs under C5 to C7 are stated.
+* **Insufficient evidence** — the committed evidence and pinned sources
+  cannot separate the explanations.
+
+Each verdict states its decisive evidence, its strongest objection and a
+counterexample or reversal condition. The report ends with one follow-up, a
+measurable application checkpoint and a stopping condition. The follow-up is
+not begun.
+
+## Limits of this study
+
+One serial work stream. Read-only upstream access and committed Forge
+evidence only. No prototype, script, source import, dependency change, build,
+guest execution, private binary, provisioning, hosted job or native
+qualification. Upstream source is read from temporary clones outside the
+repository and cited by file, symbol and line at the pinned revision.
+
+## Departures recorded after this commit
+
+None at the time of this commit.
