@@ -1,0 +1,18 @@
+image	shape	sites	reachable	target_known	fields	first	field_names
+Debug	cell-adjacent	37	37	37	1	0x1624	0x1c1e0 __imp___acrt_iob_func
+Debug	cell-held	1	1	0	1	0xcc66	0x27e60 stUserMathErr
+Debug	iat-adjacent	55	47	55	2	0x32c4	-
+Debug	iat-held	8	7	8	6	0x11e6	-
+Debug	iat-memory	21	17	21	13	0x1258	-
+Debug	pointer-register	4	3	0	0	0x124a	-
+Debug	result-register	3	0	0	0	0xcd0b	-
+Debug	table-memory	1	1	1	1	0xc4a0	-
+Debug	table-register	4	4	4	2	0xb165	0x1c040 maskMakers; 0x1c080 maskMakers
+Release	cell-held	3	3	2	2	0x2d85	0x18170 __imp___acrt_iob_func; 0x23e40 stUserMathErr
+Release	cell-memory	33	33	33	1	0x1695	0x18170 __imp___acrt_iob_func
+Release	frame-reload	13	13	13	1	0x17901	-
+Release	iat-held	9	8	9	7	0x11e6	-
+Release	iat-memory	56	41	56	15	0x1258	-
+Release	pointer-register	4	3	0	0	0x124a	-
+Release	result-register	3	0	0	0	0x8f7b	-
+Release	table-memory	5	3	5	3	0x7dd0	0x1c320 maskMakers; 0x1c520 maskMakers
