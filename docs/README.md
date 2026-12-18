@@ -69,6 +69,9 @@ initialization and all 31 incoming edges to the option loop.
 compares per-site proofs, shared facts and finite target sets across both qrencode
 builds and explains which evidence could advance each refusal.
 
+[Release guard at `0x178e9` (A2.REC.4 follow-up)](research/application-workloads/a2-rec4-guard/README.md)
+rechecks all three switches and the thirteen saved import identities on the recorded caller graph.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
