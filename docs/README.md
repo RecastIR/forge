@@ -65,6 +65,10 @@ and separates new import bindings from the unchanged entry refusals.
 traces the two vectors, the saved count and pointer, and the null sentinel through
 initialization and all 31 incoming edges to the option loop.
 
+[Indirect calls at application scale (A2.REC.4)](research/application-workloads/a2-rec4/README.md)
+compares per-site proofs, shared facts and finite target sets across both qrencode
+builds and explains which evidence could advance each refusal.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
