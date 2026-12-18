@@ -45,8 +45,8 @@ One cell carries all 73 rows: MinGW's `__imp___acrt_iob_func`.
 * *Measured.* `3c88` is refused at `42a3` for unproved call effects, 24
   positions into the walk.
 * *Modelled, calibrated at that site only.* The other 36 Debug sites are
-  refused by the same walk. With budgets lifted, every one needs 459 to
-  1,023 positions against a limit of 256 and reaches a PE entry preceded
+  refused by the same walk. With budgets lifted, every one needs 452 to
+  1,016 positions against a limit of 256 and reaches a PE entry preceded
   by two TLS callbacks. The 36 Release uses have no applicable rule.
 * *Modelled.* Each Debug site owes 317 to 729 distinct stores through
   computed pointers or of unknown extent. The count follows prefix size
@@ -111,11 +111,14 @@ local to the activation because the slot is redefined there. Sharing or a
 target set would add nothing.
 
 *Strongest objection.* The argument holds on the recorded graph of
-`main`. That graph has three table jumps. The guard before the one at
-`178e9` is not a supported form at this pin, so its edge list is itself
-unproved. [#152](https://github.com/RecastIR/forge/pull/152) audits it.
-The frozen experiment staged 13 bindings and published none, according to
-[#151](https://github.com/RecastIR/forge/pull/151).
+`main`, which has three computed jumps. Each recorded edge list has one
+entry per value its guard admits, and each guard reaches its jump along
+one path. [Table](switches.tsv) So the graph is complete if the guards
+are accepted. Two of them, a byte compare at `175b9` and a compare of
+image memory at `178c8`, match no documented switch form, so nothing in
+`main` can publish yet. That is a missing rule, not an unknown about the
+program. The frozen experiment staged 13 bindings and published none,
+according to [#151](https://github.com/RecastIR/forge/pull/151).
 
 *What would reverse it.* A path on which another store reaches a reload,
 an unrecorded edge into the chain, or a rule that cannot keep its binding

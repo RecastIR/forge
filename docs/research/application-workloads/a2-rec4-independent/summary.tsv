@@ -8,7 +8,7 @@ Debug	as written: admitted	0
 Debug	prefix over 256 positions	37
 Debug	prefix over 256 edges	37
 Debug	prefix positions min	2
-Debug	prefix positions max	1023
+Debug	prefix positions max	1016
 Debug	reaches PE entry	37
 Debug	TLS callbacks before entry	2
 Debug	sites with an independent caller in the prefix	1
@@ -17,8 +17,8 @@ Debug	A premises min	0
 Debug	A premises max	729
 Debug	spearman(prefix positions, A premises)	0.938
 Debug	spearman(premises, A premises)	0.957
-Debug	family: sum of per-site prefix positions	22131
-Debug	family: distinct prefix positions	1225
+Debug	family: sum of per-site prefix positions	21872
+Debug	family: distinct prefix positions	1218
 Debug	family: sum of per-site tagged premises	96624
 Debug	family: distinct tagged premises	4389
 Debug	family: distinct G0	1071
@@ -58,7 +58,7 @@ Release	as written: admitted	0
 Release	prefix over 256 positions	36
 Release	prefix over 256 edges	36
 Release	prefix positions min	2
-Release	prefix positions max	910
+Release	prefix positions max	892
 Release	reaches PE entry	36
 Release	TLS callbacks before entry	2
 Release	sites with an independent caller in the prefix	1
@@ -67,8 +67,8 @@ Release	A premises min	0
 Release	A premises max	718
 Release	spearman(prefix positions, A premises)	0.953
 Release	spearman(premises, A premises)	0.957
-Release	family: sum of per-site prefix positions	18898
-Release	family: distinct prefix positions	1055
+Release	family: sum of per-site prefix positions	18575
+Release	family: distinct prefix positions	1037
 Release	family: sum of per-site tagged premises	69144
 Release	family: distinct tagged premises	3016
 Release	family: distinct G0	1044
@@ -87,9 +87,9 @@ Release	entry-reachable call sites of services with a declared effect	19
 Release	entry-reachable call sites of catalogued services without one	323
 Release	entry-reachable call sites of services outside the catalogue	155
 Release	intra-function: sites	35
-Release	intra-function: positions summed	6822
-Release	intra-function: edge visits summed	7920
-Release	intra-function: distinct positions	737
+Release	intra-function: positions summed	6801
+Release	intra-function: edge visits summed	7899
+Release	intra-function: distinct positions	726
 Release	intra-function: sites over 256 positions or edge visits	22
 Release	family: next call in address order is tagged C	31
 Release	family: next call in address order is tagged R	1

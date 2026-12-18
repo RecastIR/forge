@@ -181,3 +181,9 @@ measurement. This section was added with the report.
    addresses inside a body. The sweep began charging the invalidation
    walk. Tables for services and cells were added. The verdicts did not
    change. The claims made for the control model were narrowed.
+10. **Two residual differences were closed after publication.** The
+    predecessor index counted alignment padding that no edge enters. With
+    that removed, Release intra-function totals equal #151's exactly, and
+    prefix sizes fell by up to 18 positions. A table of every computed
+    jump was added to bound what the reload argument borrows from the
+    graph of `main`. No verdict changed.

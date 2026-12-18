@@ -70,7 +70,7 @@ its checks or budgets and tags what it meets. [Per-call table](anchors.tsv)
 
 | Part of the prefix | Positions | Discharged today | Open |
 | --- | ---: | --- | --- |
-| Walked in `mainCRTStartup`, `__tmainCRTStartup`, `main`, calls included | 457 | 44 disjoint or frame stores | 10 stores through computed pointers |
+| Walked in `mainCRTStartup`, `__tmainCRTStartup`, `main`, calls included | 450 | 44 disjoint or frame stores | 10 stores through computed pointers |
 | Of those, calls crossed | 38 | 18: `atoi` × 4, `_stricmp` × 14 | 10 catalogued services without a declared effect, 9 guest calls, 1 call at `124a` whose candidate the census does not derive |
 | `getopt_long` at `42a3`: 7 functions | 703 | 74 stores | 4 pointer stores, 11 + 2 service calls, 17 guest calls |
 | `color_set` at `41a2` and `41f0`: 49 functions | 8,536 | 522 stores | 293 pointer stores, 92 + 72 service calls, 215 guest calls, 50 stores outside the walk's forms |
@@ -97,7 +97,7 @@ budget runs out before the walk leaves `main`.
 | Reason | Kind | Evidence |
 | --- | --- | --- |
 | Unproved returning call effects at `42a3` | Measured | [CRT.4](../a2-crt4/README.md#measured-recovery). Reproduced by the model at 24 / 23. |
-| Position and edge budgets | Modelled | The settled walk through `main` alone needs 282 positions and 318 edges against 256 and 256. With startup it needs 460 and 518. |
+| Position and edge budgets | Modelled | The settled walk through `main` alone needs 282 positions and 318 edges against 256 and 256. With startup it needs 453 and 511. |
 | Pre-entry TLS callbacks | Modelled from the contract | Both images list two callbacks. The walk rejects at the PE entry whenever any exist. |
 
 Removing one leaves the other two. In the model, all 37 Debug and all 36
@@ -137,14 +137,30 @@ frame slot in the current activation, a read-only service in between, the
 ordinary import binding and a live comparison with the loader-published
 address before the frame changes.
 
-One premise is borrowed. "Every recorded path" assumes the recorded graph
-of `main` is complete. `main` has three table jumps, at `17478`, `175d2`
-and `178e9`. The guard before the last compares a value in writable
-memory and reloads it, which is not a
-[supported switch form](../../../program-architecture.md#bounded-indirect-branches)
-at this pin. Until those edge lists are proved, an unrecorded edge into
-the chain cannot be excluded. [#152](https://github.com/RecastIR/forge/pull/152)
-audits that guard.
+One premise is borrowed, and it can be bounded. "Every recorded path"
+assumes the recorded graph of `main` is complete. `main` has three
+computed jumps. [Table of all 36 in both builds](switches.tsv)
+
+| Jump | Guard | Bound | Recorded entries | Destinations |
+| --- | --- | ---: | ---: | ---: |
+| `17478` | `cmp eax` at `17466`, base held in a register | 118 | 119 | 20 |
+| `175d2` | `cmp al` at `175b9`, index zero-extended from AL | 41 | 42 | 5 |
+| `178e9` | `cmp` of an image dword at `178c8`, reloaded at `178d5` | 13 | 14 | 12 |
+
+Each list has exactly one entry per value its guard admits. Each guard
+reaches its jump along a single path. At `178e9` the compare and the
+reload read the same address with only the conditional jump between
+them, so the index can exceed the bound only if something writes that
+dword between two adjacent instructions.
+
+So the recorded graph is complete if the three guards are accepted. The
+first is the documented held-base form. I found no
+[documented form](../../../program-architecture.md#bounded-indirect-branches)
+for the byte compare or for the compare of image memory. Until a rule
+accepts them, recovery cannot certify those edges and nothing in `main`
+can publish, the reloads included. That is a missing rule, not an unknown
+about the program. [#152](https://github.com/RecastIR/forge/pull/152)
+audits the third guard.
 
 **The same reasoning covers the other twelve, by induction.** Reload *k*
 crosses only earlier reloads. Admitting them in order uses each site's
@@ -198,7 +214,7 @@ Granting every target identity would not finish either build.
 | The stack probe | Above. |
 | Pre-entry TLS callbacks | Two per image. Their run-time dispatch is a separate contract. |
 | Indexed table calls | `maskMakers` and its micro-QR twin: four sites per build with reviewed initial targets. The documented table rules are walks. The [switch rule](../../../program-architecture.md#bounded-indirect-branches) lists calls through tables as unsupported. The index bounds were not examined. |
-| A Release switch guard at `178e9` | Named as open by the [other draft](https://github.com/RecastIR/forge/pull/151). Not examined here. |
+| Two Release switch guards in `main` | The byte compare at `175b9` and the image-memory compare at `178c8` match no documented form. Their edge lists equal their bounds. [Switches](switches.tsv) |
 
 No guest executed. No edge was published. Progress here means a changed
 first refusal, measured by the existing observers in a later assignment.

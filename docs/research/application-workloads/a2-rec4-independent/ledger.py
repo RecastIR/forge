@@ -133,6 +133,20 @@ class Image:
             elif row["assembly"] == "mov rbp, rsp":
                 self.frame_mov.add(self.owner[pc])
 
+        # Alignment padding after an unconditional transfer has no incoming edge. A decoder
+        # that follows control flow never reaches it, so it precedes nothing.
+        self.padding = set()
+        work = [pc for pc in self.order if not self.preds.get(pc) and self.owner[pc] != pc]
+        while work:
+            pc = work.pop()
+            require(self.rows[pc]["opcode"].startswith("NOOP"), f"dead code at {pc:#x}")
+            self.padding.add(pc)
+            for target in self.successors(pc):
+                if pc in self.preds.get(target, ()):
+                    self.preds[target].remove(pc)
+                    if not self.preds[target] and self.owner[target] != target:
+                        work.append(target)
+
     def section(self, rva):
         for name, begin, end, permissions in self.sections:
             if begin <= rva < end:

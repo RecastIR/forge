@@ -368,14 +368,57 @@ def main():
     models = {name: Model(image, census.census(image), names, preserving)
               for name, image in images.items()}
     mode = sys.argv[1:] or ["--sites"]
-    require(mode in (["--sites"], ["--summary"], ["--reloads"], ["--anchors"], ["--services"]),
-            "usage: obligations.py [--sites | --summary | --reloads | --anchors | --services]")
+    require(mode in (["--sites"], ["--summary"], ["--reloads"], ["--anchors"], ["--services"],
+                     ["--switches"]),
+            "usage: obligations.py [--sites | --summary | --reloads | --anchors | --services"
+            " | --switches]")
     if mode == ["--anchors"]:
         print("image\tsite\tfunction\tcall\ttag\tcallee\tcone_functions\tcone_positions\t" +
               "\t".join(TAGS))
         for name, pc in (("Debug", 0x3c88), ("Release", 0x1749c)):
             for row in crossings(models[name], pc):
                 print(*row, sep="\t")
+        return
+
+    if mode == ["--switches"]:
+        # The reload proof reads the recorded graph of main. These are its computed jumps.
+        print("image\tfunction\tjump\ttable\tcompare\tcompared\tbound\tentries\t"
+              "entries_equal_bound_plus_one\tdistinct_targets\tsingle_path_from_compare\t"
+              "reload_reads_compared_address")
+        for name, model in models.items():
+            image = model.image
+            for pc in image.order:
+                row = image.rows[pc]
+                if row["opcode"] != "JMP64r" or not row["edge"].startswith("initial-rel32"):
+                    continue
+
+                def address(position):
+                    """The memory operand as an image RVA, or as written when it is a frame."""
+                    text = image.rows[position]["assembly"].split(" #")[0]
+                    operand = text[text.index("[") + 1:text.index("]")]
+                    return image.rip(position) if operand.startswith("rip") else operand
+
+                # Back along the only predecessor to the bound check.
+                at, single, reload = pc, True, None
+                while not image.rows[at]["opcode"].startswith("CMP"):
+                    single &= len(image.preds[at]) == 1
+                    if image.rows[at]["opcode"] == "MOV32rm":
+                        reload = address(at)
+                    (at,) = image.preds[at][:1]
+                text = image.rows[at]["assembly"].split(" #")[0]
+                operand, bound = text[4:].rsplit(", ", 1)
+                same = "-"
+                if "[" in operand:
+                    same = str(reload == address(at)).lower()
+                    operand = "image dword" if "[rip" in operand else "frame dword"
+                compared = operand
+                targets = row["ordered_targets"].split(",")
+                require(len(targets) == int(bound, 16) + 1 and single and same != "false",
+                        f"the guard at {at:#x} does not account for the edges of {pc:#x}")
+                print(name, image.label(image.owner[pc]), f"{pc:#x}", row["edge"].split("@")[1],
+                      f"{at:#x}", compared, int(bound, 16), len(targets),
+                      str(len(targets) == int(bound, 16) + 1).lower(), len(set(targets)),
+                      str(single).lower(), same, sep="\t")
         return
 
     if mode == ["--services"]:

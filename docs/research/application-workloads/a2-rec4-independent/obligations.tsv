@@ -1,76 +1,76 @@
 image	site	shape	function	as_written	at	positions	edges	prefix_positions	prefix_edges	functions	independent	reaches_entry	cone_functions	premises	G0	G1	S0	S1	S2	C	R	U	A	W
-Debug	0x1624	cell-adjacent	usage	frame store through MOV RBP, RSP	0x160e	4	3	488	549	4	0	true	69	10169	650	54	18	120	74	258	1	1	317	0
-Debug	0x1634	cell-adjacent	usage	frame store through MOV RBP, RSP	0x160e	4	3	488	549	4	0	true	69	10169	650	54	18	120	74	258	1	1	317	0
-Debug	0x1844	cell-adjacent	readFile	frame store through MOV RBP, RSP	0x182f	4	3	516	577	4	0	true	69	10200	653	54	18	121	76	258	2	1	317	0
-Debug	0x187e	cell-adjacent	readFile	unproved returning call effects	0x1869	4	3	521	582	4	0	true	69	10205	653	54	18	121	77	258	2	1	317	0
-Debug	0x18fb	cell-adjacent	openFile	frame store through MOV RBP, RSP	0x18ca	5	4	1016	1143	12	0	true	271	25815	1071	1322	19	264	158	804	16	1	729	0
-Debug	0x192d	cell-adjacent	openFile	frame store through MOV RBP, RSP	0x1916	4	3	1023	1150	12	0	true	271	25815	1071	1322	19	264	158	804	16	1	729	0
-Debug	0x1986	cell-adjacent	writePNG	frame store through MOV RBP, RSP	0x1976	2	1	844	945	6	0	true	271	25775	1071	1322	19	264	158	804	16	1	729	0
-Debug	0x238c	cell-adjacent	writeXPM	frame store through MOV RBP, RSP	0x2375	4	3	865	965	6	0	true	271	25773	1071	1322	19	264	158	804	16	1	729	0
-Debug	0x28e4	cell-adjacent	writeANSI	frame store through MOV RBP, RSP	0x28cd	4	3	881	983	6	0	true	271	25773	1071	1322	19	264	158	804	16	1	729	0
-Debug	0x2fe2	cell-adjacent	writeASCII	frame store through MOV RBP, RSP	0x2fcb	4	3	876	979	6	0	true	271	25778	1071	1322	19	264	158	804	16	1	729	0
-Debug	0x32d9	cell-adjacent	qrencode	unproved returning call effects	0x32c4	5	4	558	625	4	0	true	230	22634	996	1012	18	211	115	673	8	1	664	0
-Debug	0x3338	cell-adjacent	qrencode	unproved returning call effects	0x32ad	16	15	564	631	4	0	true	230	22640	996	1012	18	210	115	673	8	1	664	0
-Debug	0x3386	cell-adjacent	qrencode	unproved returning call effects	0x32ad	26	27	574	644	4	0	true	230	22650	996	1012	18	210	115	673	8	1	664	0
-Debug	0x3521	cell-adjacent	qrencode	unproved returning call effects	0x339b	5	4	586	657	4	0	true	230	22662	996	1012	18	210	115	674	9	1	664	0
-Debug	0x368f	cell-adjacent	qrencodeStructured	unproved returning call effects	0x42a3	79	86	561	631	4	0	true	100	14622	876	95	18	131	101	412	4	1	485	0
-Debug	0x36c3	cell-adjacent	qrencodeStructured	unproved returning call effects	0x42a3	88	98	578	655	4	0	true	100	14639	881	95	18	131	101	412	4	1	485	0
-Debug	0x370d	cell-adjacent	qrencodeStructured	unproved returning call effects	0x36eb	5	4	584	661	4	0	true	100	14645	882	95	18	131	102	412	4	1	485	0
-Debug	0x3803	cell-adjacent	qrencodeStructured	unproved returning call effects	0x37ee	5	4	626	705	4	0	true	249	23596	1023	1089	19	235	117	715	8	1	706	0
-Debug	0x3860	cell-adjacent	qrencodeStructured	unproved returning call effects	0x37d1	15	14	770	865	4	0	true	264	25418	1059	1276	19	261	158	782	15	1	726	0
-Debug	0x3910	cell-adjacent	qrencodeStructured	unproved returning call effects	0x38e9	8	7	768	863	4	0	true	264	25417	1059	1276	19	261	158	782	15	1	726	0
-Debug	0x3af7	cell-adjacent	qrencodeStructured	unproved returning call effects	0x3929	5	4	770	865	4	0	true	264	25418	1059	1276	19	261	158	782	15	1	726	0
-Debug	0x3c88	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	460	518	3	0	true	69	10145	650	51	18	120	74	258	1	1	317	0
-Debug	0x3ce1	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	460	518	3	0	true	69	10145	650	51	18	120	74	258	1	1	317	0
-Debug	0x3d82	cell-adjacent	main	unproved returning call effects	0x42a3	32	65	461	553	3	0	true	69	10146	650	51	18	120	74	258	1	1	317	0
-Debug	0x3de0	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	460	518	3	0	true	69	10145	650	51	18	120	74	258	1	1	317	0
-Debug	0x3e39	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	460	518	3	0	true	69	10145	650	51	18	120	74	258	1	1	317	0
-Debug	0x4110	cell-adjacent	main	unproved returning call effects	0x42a3	129	128	461	519	3	0	true	69	10146	650	51	18	120	74	258	1	1	317	0
-Debug	0x41bb	cell-adjacent	main	unproved returning call effects	0x41a2	4	3	459	517	3	0	true	69	10144	650	51	18	120	74	258	1	1	317	0
-Debug	0x4209	cell-adjacent	main	unproved returning call effects	0x41f0	4	3	459	517	3	0	true	69	10144	650	51	18	120	74	258	1	1	317	0
-Debug	0x4252	cell-adjacent	main	unproved returning call effects	0x42a3	15	114	459	617	3	0	true	69	10144	650	51	18	120	74	258	1	1	317	0
-Debug	0x42f7	cell-adjacent	main	unproved returning call effects	0x42a3	12	11	466	524	3	0	true	69	10151	650	51	18	120	74	258	1	1	317	0
-Debug	0x436d	cell-adjacent	main	unproved returning call effects	0x42a3	21	21	486	546	3	0	true	69	10171	652	51	18	121	74	258	1	1	317	0
-Debug	0x439b	cell-adjacent	main	unproved returning call effects	0x437f	5	4	497	558	3	0	true	69	10182	653	51	18	121	75	258	2	1	317	0
-Debug	0x43f5	cell-adjacent	main	unproved returning call effects	0x42a3	26	26	508	570	3	0	true	100	14570	869	95	18	131	101	412	4	1	485	0
-Debug	0x443a	cell-adjacent	main	unproved returning call effects	0x42a3	32	33	514	577	3	0	true	100	14576	869	95	18	131	101	412	4	1	485	0
-Debug	0x44a8	cell-adjacent	main	unproved returning call effects	0x42a3	47	50	529	595	3	0	true	100	14591	871	95	18	131	101	412	4	1	485	0
-Debug	0x44e6	cell-adjacent	main	unproved returning call effects	0x42a3	53	57	535	602	3	0	true	100	14597	871	95	18	131	101	412	4	1	485	0
+Debug	0x1624	cell-adjacent	usage	frame store through MOV RBP, RSP	0x160e	4	3	481	542	4	0	true	69	10162	650	54	18	120	74	258	1	1	317	0
+Debug	0x1634	cell-adjacent	usage	frame store through MOV RBP, RSP	0x160e	4	3	481	542	4	0	true	69	10162	650	54	18	120	74	258	1	1	317	0
+Debug	0x1844	cell-adjacent	readFile	frame store through MOV RBP, RSP	0x182f	4	3	509	570	4	0	true	69	10193	653	54	18	121	76	258	2	1	317	0
+Debug	0x187e	cell-adjacent	readFile	unproved returning call effects	0x1869	4	3	514	575	4	0	true	69	10198	653	54	18	121	77	258	2	1	317	0
+Debug	0x18fb	cell-adjacent	openFile	frame store through MOV RBP, RSP	0x18ca	5	4	1009	1136	12	0	true	271	25808	1071	1322	19	264	158	804	16	1	729	0
+Debug	0x192d	cell-adjacent	openFile	frame store through MOV RBP, RSP	0x1916	4	3	1016	1143	12	0	true	271	25808	1071	1322	19	264	158	804	16	1	729	0
+Debug	0x1986	cell-adjacent	writePNG	frame store through MOV RBP, RSP	0x1976	2	1	837	938	6	0	true	271	25768	1071	1322	19	264	158	804	16	1	729	0
+Debug	0x238c	cell-adjacent	writeXPM	frame store through MOV RBP, RSP	0x2375	4	3	858	958	6	0	true	271	25766	1071	1322	19	264	158	804	16	1	729	0
+Debug	0x28e4	cell-adjacent	writeANSI	frame store through MOV RBP, RSP	0x28cd	4	3	874	976	6	0	true	271	25766	1071	1322	19	264	158	804	16	1	729	0
+Debug	0x2fe2	cell-adjacent	writeASCII	frame store through MOV RBP, RSP	0x2fcb	4	3	869	972	6	0	true	271	25771	1071	1322	19	264	158	804	16	1	729	0
+Debug	0x32d9	cell-adjacent	qrencode	unproved returning call effects	0x32c4	5	4	551	618	4	0	true	230	22627	996	1012	18	211	115	673	8	1	664	0
+Debug	0x3338	cell-adjacent	qrencode	unproved returning call effects	0x32ad	16	15	557	624	4	0	true	230	22633	996	1012	18	210	115	673	8	1	664	0
+Debug	0x3386	cell-adjacent	qrencode	unproved returning call effects	0x32ad	26	27	567	637	4	0	true	230	22643	996	1012	18	210	115	673	8	1	664	0
+Debug	0x3521	cell-adjacent	qrencode	unproved returning call effects	0x339b	5	4	579	650	4	0	true	230	22655	996	1012	18	210	115	674	9	1	664	0
+Debug	0x368f	cell-adjacent	qrencodeStructured	unproved returning call effects	0x42a3	79	86	554	624	4	0	true	100	14615	876	95	18	131	101	412	4	1	485	0
+Debug	0x36c3	cell-adjacent	qrencodeStructured	unproved returning call effects	0x42a3	88	98	571	648	4	0	true	100	14632	881	95	18	131	101	412	4	1	485	0
+Debug	0x370d	cell-adjacent	qrencodeStructured	unproved returning call effects	0x36eb	5	4	577	654	4	0	true	100	14638	882	95	18	131	102	412	4	1	485	0
+Debug	0x3803	cell-adjacent	qrencodeStructured	unproved returning call effects	0x37ee	5	4	619	698	4	0	true	249	23589	1023	1089	19	235	117	715	8	1	706	0
+Debug	0x3860	cell-adjacent	qrencodeStructured	unproved returning call effects	0x37d1	15	14	763	858	4	0	true	264	25411	1059	1276	19	261	158	782	15	1	726	0
+Debug	0x3910	cell-adjacent	qrencodeStructured	unproved returning call effects	0x38e9	8	7	761	856	4	0	true	264	25410	1059	1276	19	261	158	782	15	1	726	0
+Debug	0x3af7	cell-adjacent	qrencodeStructured	unproved returning call effects	0x3929	5	4	763	858	4	0	true	264	25411	1059	1276	19	261	158	782	15	1	726	0
+Debug	0x3c88	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	453	511	3	0	true	69	10138	650	51	18	120	74	258	1	1	317	0
+Debug	0x3ce1	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	453	511	3	0	true	69	10138	650	51	18	120	74	258	1	1	317	0
+Debug	0x3d82	cell-adjacent	main	unproved returning call effects	0x42a3	32	65	454	546	3	0	true	69	10139	650	51	18	120	74	258	1	1	317	0
+Debug	0x3de0	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	453	511	3	0	true	69	10138	650	51	18	120	74	258	1	1	317	0
+Debug	0x3e39	cell-adjacent	main	unproved returning call effects	0x42a3	24	23	453	511	3	0	true	69	10138	650	51	18	120	74	258	1	1	317	0
+Debug	0x4110	cell-adjacent	main	unproved returning call effects	0x42a3	129	128	454	512	3	0	true	69	10139	650	51	18	120	74	258	1	1	317	0
+Debug	0x41bb	cell-adjacent	main	unproved returning call effects	0x41a2	4	3	452	510	3	0	true	69	10137	650	51	18	120	74	258	1	1	317	0
+Debug	0x4209	cell-adjacent	main	unproved returning call effects	0x41f0	4	3	452	510	3	0	true	69	10137	650	51	18	120	74	258	1	1	317	0
+Debug	0x4252	cell-adjacent	main	unproved returning call effects	0x42a3	15	114	452	610	3	0	true	69	10137	650	51	18	120	74	258	1	1	317	0
+Debug	0x42f7	cell-adjacent	main	unproved returning call effects	0x42a3	12	11	459	517	3	0	true	69	10144	650	51	18	120	74	258	1	1	317	0
+Debug	0x436d	cell-adjacent	main	unproved returning call effects	0x42a3	21	21	479	539	3	0	true	69	10164	652	51	18	121	74	258	1	1	317	0
+Debug	0x439b	cell-adjacent	main	unproved returning call effects	0x437f	5	4	490	551	3	0	true	69	10175	653	51	18	121	75	258	2	1	317	0
+Debug	0x43f5	cell-adjacent	main	unproved returning call effects	0x42a3	26	26	501	563	3	0	true	100	14563	869	95	18	131	101	412	4	1	485	0
+Debug	0x443a	cell-adjacent	main	unproved returning call effects	0x42a3	32	33	507	570	3	0	true	100	14569	869	95	18	131	101	412	4	1	485	0
+Debug	0x44a8	cell-adjacent	main	unproved returning call effects	0x42a3	47	50	522	588	3	0	true	100	14584	871	95	18	131	101	412	4	1	485	0
+Debug	0x44e6	cell-adjacent	main	unproved returning call effects	0x42a3	53	57	528	595	3	0	true	100	14590	871	95	18	131	101	412	4	1	485	0
 Debug	0xcc66	cell-held	__mingw_raise_matherr	independent or unknown caller	0xcc30	2	1	2	1	1	1	false	0	1	0	0	0	0	0	0	0	0	0	0
-Release	0x1695	cell-memory	usage	unproved returning call effects	0x17458	21	20	444	505	4	0	true	69	10078	646	36	5	120	74	258	14	1	319	0
-Release	0x16e7	cell-memory	usage	unproved returning call effects	0x17458	21	20	444	505	4	0	true	69	10078	646	36	5	120	74	258	14	1	319	0
-Release	0x1852	cell-tail	openFile	unproved returning call effects	0x178c3	64	63	906	1025	11	0	true	190	21919	1039	89	6	290	153	688	25	1	718	0
-Release	0x187f	cell-memory	openFile	unproved returning call effects	0x186a	4	3	910	1029	11	0	true	190	21919	1039	89	6	290	153	688	25	1	718	0
-Release	0x1b51	cell-memory	writeANSI.isra.0	unproved returning call effects	0x194f	5	4	767	867	5	0	true	190	21887	1039	89	6	290	153	688	25	1	718	0
-Release	0x1f3c	cell-memory	writeXPM.isra.0	unproved returning call effects	0x1bc1	5	4	749	848	5	0	true	190	21887	1039	89	6	290	153	688	25	1	718	0
-Release	0x2848	cell-memory	writeASCII.isra.0	unproved returning call effects	0x2660	5	4	761	862	5	0	true	190	21891	1039	89	6	290	153	688	25	1	718	0
-Release	0x2d85	cell-held	qrencodeStructured	unproved returning call effects	0x2edc	7	6	547	622	4	0	true	142	15729	757	43	6	250	85	449	17	1	530	0
-Release	0x2e8b	cell-held	qrencodeStructured	unproved returning call effects	0x2edc	7	6	547	622	4	0	true	142	15729	757	43	6	250	85	449	17	1	530	0
-Release	0x2ef0	cell-memory	qrencodeStructured	unproved returning call effects	0x2e9a	8	9	650	745	4	0	true	185	21529	1035	89	6	285	153	657	24	1	713	0
-Release	0x2f14	cell-memory	qrencodeStructured	unproved returning call effects	0x2d0c	9	8	650	741	4	0	true	185	21529	1035	89	6	285	153	657	24	1	713	0
-Release	0x2f51	cell-memory	qrencodeStructured	unproved returning call effects	0x2c0e	5	4	511	583	4	0	true	69	10148	647	36	5	121	78	258	15	1	320	0
-Release	0x2f75	cell-memory	qrencodeStructured	unknown store destination	0x17801	46	46	507	579	4	0	true	69	10144	647	36	5	121	77	258	15	1	320	0
-Release	0x2f99	cell-memory	qrencodeStructured	unproved returning call effects	0x2f33	4	3	550	625	4	0	true	142	15732	757	43	6	251	85	449	17	1	530	0
+Release	0x1695	cell-memory	usage	unproved returning call effects	0x17458	21	20	437	498	4	0	true	69	10071	646	36	5	120	74	258	14	1	319	0
+Release	0x16e7	cell-memory	usage	unproved returning call effects	0x17458	21	20	437	498	4	0	true	69	10071	646	36	5	120	74	258	14	1	319	0
+Release	0x1852	cell-tail	openFile	unproved returning call effects	0x178c3	64	63	889	1008	11	0	true	190	21902	1039	89	6	290	153	688	25	1	718	0
+Release	0x187f	cell-memory	openFile	unproved returning call effects	0x186a	4	3	892	1011	11	0	true	190	21902	1039	89	6	290	153	688	25	1	718	0
+Release	0x1b51	cell-memory	writeANSI.isra.0	unproved returning call effects	0x194f	5	4	750	850	5	0	true	190	21870	1039	89	6	290	153	688	25	1	718	0
+Release	0x1f3c	cell-memory	writeXPM.isra.0	unproved returning call effects	0x1bc1	5	4	732	831	5	0	true	190	21870	1039	89	6	290	153	688	25	1	718	0
+Release	0x2848	cell-memory	writeASCII.isra.0	unproved returning call effects	0x2660	5	4	744	845	5	0	true	190	21874	1039	89	6	290	153	688	25	1	718	0
+Release	0x2d85	cell-held	qrencodeStructured	unproved returning call effects	0x2edc	7	6	540	615	4	0	true	142	15722	757	43	6	250	85	449	17	1	530	0
+Release	0x2e8b	cell-held	qrencodeStructured	unproved returning call effects	0x2edc	7	6	540	615	4	0	true	142	15722	757	43	6	250	85	449	17	1	530	0
+Release	0x2ef0	cell-memory	qrencodeStructured	unproved returning call effects	0x2e9a	8	9	633	728	4	0	true	185	21512	1035	89	6	285	153	657	24	1	713	0
+Release	0x2f14	cell-memory	qrencodeStructured	unproved returning call effects	0x2d0c	9	8	633	724	4	0	true	185	21512	1035	89	6	285	153	657	24	1	713	0
+Release	0x2f51	cell-memory	qrencodeStructured	unproved returning call effects	0x2c0e	5	4	504	576	4	0	true	69	10141	647	36	5	121	78	258	15	1	320	0
+Release	0x2f75	cell-memory	qrencodeStructured	unknown store destination	0x17801	46	46	500	572	4	0	true	69	10137	647	36	5	121	77	258	15	1	320	0
+Release	0x2f99	cell-memory	qrencodeStructured	unproved returning call effects	0x2f33	4	3	543	618	4	0	true	142	15725	757	43	6	251	85	449	17	1	530	0
 Release	0x8ed6	cell-held	__mingw_raise_matherr	independent or unknown caller	0x8ea0	2	1	2	1	1	1	false	0	1	0	0	0	0	0	0	0	0	0	0
-Release	0x1749c	cell-memory	main	unproved returning call effects	0x17458	17	16	418	476	3	0	true	69	10056	647	36	5	120	74	258	14	1	319	0
-Release	0x1751c	cell-memory	main	unproved returning call effects	0x17458	17	16	418	476	3	0	true	69	10056	647	36	5	120	74	258	14	1	319	0
-Release	0x17584	cell-memory	main	unproved returning call effects	0x17458	17	16	418	476	3	0	true	69	10056	647	36	5	120	74	258	14	1	319	0
-Release	0x17637	cell-memory	main	unproved returning call effects	0x17625	4	3	417	475	3	0	true	69	10055	646	36	5	120	74	258	14	1	319	0
-Release	0x1767c	cell-memory	main	unproved returning call effects	0x17458	17	16	418	476	3	0	true	69	10056	647	36	5	120	74	258	14	1	319	0
-Release	0x176d2	cell-memory	main	unproved returning call effects	0x176c0	4	3	417	475	3	0	true	69	10055	646	36	5	120	74	258	14	1	319	0
-Release	0x178ad	cell-memory	main	unproved returning call effects	0x17bda	21	21	527	595	3	0	true	137	15157	732	41	5	216	83	433	17	1	494	0
-Release	0x1797b	cell-memory	main	unproved returning call effects	0x17458	10	109	417	575	3	0	true	69	10055	646	36	5	120	74	258	14	1	319	0
-Release	0x179a4	cell-memory	main	unproved returning call effects	0x17458	22	55	418	510	3	0	true	69	10056	647	36	5	120	74	258	14	1	319	0
-Release	0x17a1b	cell-memory	main	unproved returning call effects	0x178c3	9	9	541	611	3	0	true	167	19487	950	76	5	224	107	585	18	1	660	0
-Release	0x17b19	cell-memory	main	unproved returning call effects	0x17458	10	9	423	481	3	0	true	69	10061	646	36	5	120	74	258	14	1	319	0
-Release	0x17b8d	cell-memory	main	unproved returning call effects	0x17458	16	16	429	488	3	0	true	69	10067	646	36	5	120	74	258	14	1	319	0
-Release	0x17c6d	cell-memory	main	unproved returning call effects	0x17e06	5	4	524	591	3	0	true	137	15154	732	41	5	217	83	433	17	1	494	0
-Release	0x17cc0	cell-memory	main	unknown store destination	0x17801	7	6	465	526	3	0	true	69	10103	646	36	5	121	77	258	15	1	320	0
-Release	0x17cea	cell-memory	main	unknown store destination	0x17801	15	15	473	535	3	0	true	69	10111	647	36	5	121	77	258	15	1	320	0
-Release	0x17d0e	cell-memory	main	unproved returning call effects	0x178c3	4	3	536	605	3	0	true	167	19482	950	76	5	224	107	585	18	1	660	0
-Release	0x17d32	cell-memory	main	unknown store destination	0x17801	13	13	471	533	3	0	true	69	10109	647	36	5	121	77	258	15	1	320	0
-Release	0x17d56	cell-memory	main	unknown store destination	0x17801	7	6	465	526	3	0	true	69	10103	646	36	5	121	77	258	15	1	320	0
-Release	0x17d80	cell-memory	main	unproved returning call effects	0x177f1	4	3	453	513	3	0	true	69	10091	646	36	5	120	77	258	15	1	319	0
-Release	0x17da4	cell-memory	main	unproved returning call effects	0x177dc	6	5	449	509	3	0	true	69	10087	646	36	5	120	76	258	15	1	319	0
-Release	0x17dc8	cell-memory	main	unproved returning call effects	0x17b8d	7	6	439	499	3	0	true	69	10077	646	36	5	120	75	258	15	1	319	0
-Release	0x17f37	cell-memory	main	unproved returning call effects	0x17f13	6	5	419	477	3	0	true	69	10057	646	36	5	120	74	258	14	1	319	0
+Release	0x1749c	cell-memory	main	unproved returning call effects	0x17458	17	16	411	469	3	0	true	69	10049	647	36	5	120	74	258	14	1	319	0
+Release	0x1751c	cell-memory	main	unproved returning call effects	0x17458	17	16	411	469	3	0	true	69	10049	647	36	5	120	74	258	14	1	319	0
+Release	0x17584	cell-memory	main	unproved returning call effects	0x17458	17	16	411	469	3	0	true	69	10049	647	36	5	120	74	258	14	1	319	0
+Release	0x17637	cell-memory	main	unproved returning call effects	0x17625	4	3	410	468	3	0	true	69	10048	646	36	5	120	74	258	14	1	319	0
+Release	0x1767c	cell-memory	main	unproved returning call effects	0x17458	17	16	411	469	3	0	true	69	10049	647	36	5	120	74	258	14	1	319	0
+Release	0x176d2	cell-memory	main	unproved returning call effects	0x176c0	4	3	410	468	3	0	true	69	10048	646	36	5	120	74	258	14	1	319	0
+Release	0x178ad	cell-memory	main	unproved returning call effects	0x17bda	21	21	520	588	3	0	true	137	15150	732	41	5	216	83	433	17	1	494	0
+Release	0x1797b	cell-memory	main	unproved returning call effects	0x17458	10	109	410	568	3	0	true	69	10048	646	36	5	120	74	258	14	1	319	0
+Release	0x179a4	cell-memory	main	unproved returning call effects	0x17458	22	55	411	503	3	0	true	69	10049	647	36	5	120	74	258	14	1	319	0
+Release	0x17a1b	cell-memory	main	unproved returning call effects	0x178c3	9	9	534	604	3	0	true	167	19480	950	76	5	224	107	585	18	1	660	0
+Release	0x17b19	cell-memory	main	unproved returning call effects	0x17458	10	9	416	474	3	0	true	69	10054	646	36	5	120	74	258	14	1	319	0
+Release	0x17b8d	cell-memory	main	unproved returning call effects	0x17458	16	16	422	481	3	0	true	69	10060	646	36	5	120	74	258	14	1	319	0
+Release	0x17c6d	cell-memory	main	unproved returning call effects	0x17e06	5	4	517	584	3	0	true	137	15147	732	41	5	217	83	433	17	1	494	0
+Release	0x17cc0	cell-memory	main	unknown store destination	0x17801	7	6	458	519	3	0	true	69	10096	646	36	5	121	77	258	15	1	320	0
+Release	0x17cea	cell-memory	main	unknown store destination	0x17801	15	15	466	528	3	0	true	69	10104	647	36	5	121	77	258	15	1	320	0
+Release	0x17d0e	cell-memory	main	unproved returning call effects	0x178c3	4	3	529	598	3	0	true	167	19475	950	76	5	224	107	585	18	1	660	0
+Release	0x17d32	cell-memory	main	unknown store destination	0x17801	13	13	464	526	3	0	true	69	10102	647	36	5	121	77	258	15	1	320	0
+Release	0x17d56	cell-memory	main	unknown store destination	0x17801	7	6	458	519	3	0	true	69	10096	646	36	5	121	77	258	15	1	320	0
+Release	0x17d80	cell-memory	main	unproved returning call effects	0x177f1	4	3	446	506	3	0	true	69	10084	646	36	5	120	77	258	15	1	319	0
+Release	0x17da4	cell-memory	main	unproved returning call effects	0x177dc	6	5	442	502	3	0	true	69	10080	646	36	5	120	76	258	15	1	319	0
+Release	0x17dc8	cell-memory	main	unproved returning call effects	0x17b8d	7	6	432	492	3	0	true	69	10070	646	36	5	120	75	258	15	1	319	0
+Release	0x17f37	cell-memory	main	unproved returning call effects	0x17f13	6	5	412	470	3	0	true	69	10050	646	36	5	120	74	258	14	1	319	0

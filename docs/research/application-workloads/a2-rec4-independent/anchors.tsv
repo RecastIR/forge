@@ -1,5 +1,5 @@
 image	site	function	call	tag	callee	cone_functions	cone_positions	G0	G1	S0	S1	S2	C	R	U	A	W
-Debug	0x3c88	-	-	instructions	walked prefix	0	457	44	0	0	0	0	0	0	0	10	0
+Debug	0x3c88	-	-	instructions	walked prefix	0	450	44	0	0	0	0	0	0	0	10	0
 Debug	0x3c88	__tmainCRTStartup	0x11e6	S1	Sleep	0	0	0	0	0	0	0	0	0	0	0	0
 Debug	0x3c88	__tmainCRTStartup	0x124a	U	indirect call without a candidate	0	0	0	0	0	0	0	0	0	0	0	0
 Debug	0x3c88	__tmainCRTStartup	0x124c	C	_pei386_runtime_relocator	8	437	9	0	0	8	0	17	0	0	12	0
@@ -38,7 +38,7 @@ Debug	0x3c88	main	0x40e5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
 Debug	0x3c88	main	0x41a2	C	color_set	49	8536	522	50	0	92	72	215	0	0	293	0
 Debug	0x3c88	main	0x41f0	C	color_set	49	8536	522	50	0	92	72	215	0	0	293	0
 Debug	0x3c88	main	0x42a3	C	getopt_long	7	703	74	0	0	11	2	17	0	0	4	0
-Release	0x1749c	-	-	instructions	walked prefix	0	415	37	0	0	0	0	0	0	0	10	0
+Release	0x1749c	-	-	instructions	walked prefix	0	408	37	0	0	0	0	0	0	0	10	0
 Release	0x1749c	__tmainCRTStartup	0x11e6	S1	Sleep	0	0	0	0	0	0	0	0	0	0	0	0
 Release	0x1749c	__tmainCRTStartup	0x124a	U	indirect call without a candidate	0	0	0	0	0	0	0	0	0	0	0	0
 Release	0x1749c	__tmainCRTStartup	0x124c	C	_pei386_runtime_relocator	8	437	9	0	0	8	0	17	0	0	12	0

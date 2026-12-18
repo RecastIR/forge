@@ -36,7 +36,9 @@ graph. It asserts the measured refusal, 24 positions and 23 edges at
 `42a3`, and the recorded 282 positions and 318 edge visits through `main`.
 It does not model three things the compiler also checks: a callee body
 with deferred failures, the frame analysis budgets of 1,024 and 4,096,
-and callback origins. Its refusal labels are its own.
+and callback origins. Its refusal labels are its own. Alignment padding
+that no recorded edge enters is left out, as a decoder that follows
+control flow would leave it out.
 [Per-site table](obligations.tsv) · [Totals](summary.tsv)
 
 | Cell family | Debug | Release |
@@ -48,7 +50,7 @@ and callback origins. Its refusal labels are its own.
 | Model's first refusal: frame store through `MOV RBP, RSP` | 9 | 0 |
 | Model's first refusal: unknown store destination | 0 | 5 |
 | Prefix over 256 positions with the budget lifted | 37 | 36 |
-| Prefix positions, smallest to largest | 459 – 1,023 | 417 – 910 |
+| Prefix positions, smallest to largest | 452 – 1,016 | 410 – 892 |
 | Pointer-store premises per site, smallest to largest | 317 – 729 | 319 – 718 |
 | Rank correlation, prefix size against those premises | 0.94 | 0.95 |
 
@@ -90,8 +92,8 @@ finding.
 
 | | Debug | Release |
 | --- | ---: | ---: |
-| Prefix positions summed over sites | 22,131 | 18,898 |
-| Distinct prefix positions | 1,225 | 1,055 |
+| Prefix positions summed over sites | 21,872 | 18,575 |
+| Distinct prefix positions | 1,218 | 1,037 |
 | Tagged premises summed over sites | 96,624 | 69,144 |
 | Distinct tagged premises | 4,389 | 3,016 |
 
@@ -385,7 +387,7 @@ I read its models only after the first tables here were committed.
 | --- | --- | --- |
 | Census partition | 134 and 126 | The same. Its "other register" class is split in three here. |
 | Debug intra-function prefixes | 6,070 positions, 6,920 edges, 18 of 37 over a cap | Identical when the walk stops at the function boundary |
-| Release intra-function prefixes | 6,801 and 7,899, 22 of 35 over a cap | 6,822 and 7,920, 22 of 35. The 21-visit difference is unexplained. |
+| Release intra-function prefixes | 6,801 and 7,899, 22 of 35 over a cap | Identical. An earlier version here read 21 higher: it counted padding rows that no edge enters as predecessors. |
 | Scope of the prefix | Within one function | Through every caller to the PE entry, as production walks |
 | Sharing | Adds no precision | Agreed, as defined |
 | Release reloads | Revise the evidence accepted, per site | Agreed on the reasoning. Labelled as retaining the strategy here. |
@@ -397,4 +399,7 @@ I read its models only after the first tables here were committed.
 later without knowledge of it. I have read only its description. It
 reports 13 of 13 saved `_stricmp` identities surviving in its caller
 model. The reload table reaches the same count from reaching definitions
-on the recorded graph.
+on the recorded graph. Its description counts 175 entries across the
+three switches of Release `main` and 12 destinations at `178e9`. The
+[switch table](switches.tsv) here agrees: 119 + 42 + 14 entries, 12
+destinations.

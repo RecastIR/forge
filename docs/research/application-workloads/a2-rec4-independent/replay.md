@@ -43,7 +43,7 @@ directory and the documentation index.
 ## Tables
 
 Every committed table except the timing observation is regenerated in
-normal and optimized mode and compared byte for byte. There are 13.
+normal and optimized mode and compared byte for byte. There are 14.
 
 ```bash
 while read -r script flag table; do
@@ -60,6 +60,7 @@ obligations.py --summary summary.tsv
 obligations.py --reloads reloads.tsv
 obligations.py --anchors anchors.tsv
 obligations.py --services services.tsv
+obligations.py --switches switches.tsv
 targets.py - targets.tsv
 targets.py --sets sets.tsv
 targets.py --cells cells.tsv
@@ -72,9 +73,9 @@ python3.12 -B -m tabnanny "$S"
 
 | Check built into the script | Fails when |
 | --- | --- |
-| `ledger.py` | The archive digest or size differs, or a member exceeds 3 MB |
+| `ledger.py` | The archive digest or size differs, a member exceeds 3 MB, or a row that no edge enters is anything but padding |
 | `census.py` | The totals are not 134 and 126, or a site disagrees with its reviewed A2.1 edge label |
-| `obligations.py` | The modelled walk for Debug `3c88` does not stop at `42a3` after 24 positions and 23 edges, or the settled walk through `main` is not 282 positions and 318 edge visits |
+| `obligations.py` | The modelled walk for Debug `3c88` does not stop at `42a3` after 24 positions and 23 edges, the settled walk through `main` is not 282 positions and 318 edge visits, or a computed jump has an edge list that differs from its guard bound plus one |
 | `targets.py` | A known candidate lies outside the image-closed set, or a table slot disagrees with its recorded value |
 | `controls.py` | A studied or degraded variant continues at a wrong body, a studied strategy depends on discovery order, or a broken variant is never wrong |
 | `scale.py` | Nothing. Every position is clean by design, so it compares cost only. |
@@ -124,7 +125,7 @@ case "$T" in "$R"/build/tmp/rec4-independent-*) rm -rf -- "$T" ;; esac
   precedence, protected returns or a fact that depends on its own edge.
 * `obligations.py` does not model callee bodies with deferred failures,
   the frame analysis budgets or callback origins.
-* Intra-function prefix totals for Release differ from the other draft's by
-  21 positions and 21 edges. The cause was not found.
+* Two Release switch guards in `main` match no documented form. The reload
+  argument holds on the recorded graph and inherits their acceptance.
 * No guest executed. No compiler, sanitizer, lint or hosted check ran,
   because nothing they cover changed.
