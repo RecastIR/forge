@@ -110,7 +110,7 @@ occur before the compiler has a readiness report.
 | Context | Interpretation |
 | --- | --- |
 | `architecture`, `entry_rva`, `entry_recovered`, `recovery_complete` | Detected PE machine, header entry and the progress of static recovery. |
-| `calls`, `unresolved_calls`, `tail_transfers` | Sites identified by caller and instruction RVAs. A resolved guest transfer carries its target RVA. Imported tails can carry IAT slot and import identity, with null target RVA for a direct IAT tail. |
+| `calls`, `unresolved_calls`, `tail_transfers` | Sites identified by caller and instruction RVAs. A resolved guest transfer carries its target RVA. Imported tails can carry IAT slot and import identity, with null target RVA for a direct IAT tail. A call through a writable local pointer cell adds [`writable_cell`](#writable-cell-calls). |
 | `imports`, `execution_imports`, `load_imports` | Bindings encountered during eager admission or recovery, services encountered during recovery alone, and parsed eager and delayed import directories, respectively. Per-slot `catalogued_service` and `catalogued_data_export` flag candidate bindings. Executable admission separately checks slot and metadata integrity. |
 | `tls`, `entry_unwind_handler` | Parsed TLS information and entry unwind handler evidence when available. |
 | `branch_proofs`, `revoked_branch_proofs` | Conditional edge evidence and operand definitions. A revoked proof records which edge was restored and the invalidating evidence. |
@@ -119,6 +119,51 @@ occur before the compiler has a readiness report.
 Read the [renderer](../cli/src/diagnostic.cpp) for the emitted fields and
 the [recovery contracts](program-architecture.md#current-architecture)
 for the evidence behind them.
+
+### Writable-cell calls
+
+A CALL whose register was loaded from a
+[writable local pointer cell](program-architecture.md#writable-local-pointer-cells)
+says why recovery admitted its one target. The row keeps `caller_rva`,
+`instruction_rva` and `target_rva` and adds a `writable_cell` object. Direct
+calls, imported services and table calls never carry it, and their rows are
+unchanged.
+
+| Field | Meaning |
+| --- | --- |
+| `cell_rva` | The aligned qword the register was loaded from. |
+| `producer_rva` | The adjacent `MOV r64, [RIP + disp32]` that loaded it. |
+| `admission` | `prefix-proof`: every decoded path from PE entry to the load preserves the cell. `guarded-initial-target`: the [image scan](program-architecture.md#guarded-initial-target) found nothing that names the cell. This basis is experimental. |
+| `cell_value_proved` | `true` only for `prefix-proof`. With `false`, nothing shows that the cell still holds its initial value at the call. |
+| `guard.evidence` | Always `static`. The object describes the comparison Forge emits. It is never a fault that a run observed. |
+| `guard.expected_target_rva` | The one value the live 64-bit register is compared with before RSP or the return slot changes. It equals `target_rva`. |
+| `guard.mismatch_fault` | What any other live value raises: `FORGE_RT_FAULT_CONTROL`. |
+
+The text renderer adds one indented line under the call:
+
+```text
+  0x1000 calls 0x1021 at 0x101a
+    through writable cell 0x3008 loaded at 0x1013: guarded initial target, cell value not proved; static guard expects 0x1021, any other value raises FORGE_RT_FAULT_CONTROL where Windows would call it
+```
+
+A proved cell reads `prefix proof, cell value proved` and ends at the fault
+name. With a guarded initial target the mismatch is reachable by a guest
+that does nothing invalid: a store through a computed alias can put another
+legal function pointer in the cell. Windows calls it. Forge stops.
+
+The basis is reported for complete and partial recovery, and when startup
+admission or IR generation fails after recovery completed. A site whose
+admitted target has no recovered body appears under `unresolved_calls` with
+the same object. A refused site, and a site that an abandoned attempt had
+staged, has no admission and no object.
+
+**A run does not attribute the fault.** The emitted guard records only the
+generic `FORGE_RT_FAULT_CONTROL`. The process result names neither the call
+site nor the live value, and the same fault code serves every other control
+check. A run that stops there cannot tell a legal replacement from an
+invalid address, or this guard from another. Use these static rows to list
+the sites where the fault can arise. Attributing an observed fault needs a
+runtime change that [has not been made](research/application-workloads/a2-rec5-load-only/README.md#runtime-attribution).
 
 ## Failure codes
 

@@ -1,0 +1,27 @@
+case	mode	calls	cells	code bytes added	outcome	guarded sites	proved sites	attempts	scans	reuses	windows	relocations	windows per full scan
+cells=1	recover	64	1	262144	recovered	64	0	1	1	63	263054	2	263054
+cells=2	recover	64	2	262144	recovered	64	0	1	2	62	526108	6	263054
+cells=4	recover	64	4	262144	recovered	64	0	1	4	60	1052216	20	263054
+cells=16	recover	64	16	262144	recovered	64	0	1	16	48	4208864	272	263054
+cells=32	recover	64	32	262144	recovered	64	0	1	32	32	8417728	1056	263054
+cells=64	recover	64	64	262144	recovered	64	0	1	64	0	16835456	4160	263054
+code=64K	recover	64	8	65536	recovered	64	0	1	8	56	531568	72	66446
+code=64K	generate	64	8	65536	recovered	64	0	1	8	56	531568	72	66446
+code=256K	recover	64	8	262144	recovered	64	0	1	8	56	2104432	72	263054
+code=256K	generate	64	8	262144	recovered	64	0	1	8	56	2104432	72	263054
+code=1024K	recover	64	8	1048576	recovered	64	0	1	8	56	8395888	72	1049486
+code=1024K	generate	64	8	1048576	recovered	64	0	1	8	56	8395888	72	1049486
+code=4096K	recover	64	8	4194304	recovered	64	0	1	8	56	33561712	72	4195214
+code=4096K	generate	64	8	4194304	recovered	64	0	1	8	56	33561712	72	4195214
+no cell, code=64K	recover	64	0	65536	recovered	0	0	1	0	0	0	0	66190
+no cell, code=64K	generate	64	0	65536	recovered	0	0	1	0	0	0	0	66190
+no cell, code=256K	recover	64	0	262144	recovered	0	0	1	0	0	0	0	262798
+no cell, code=256K	generate	64	0	262144	recovered	0	0	1	0	0	0	0	262798
+no cell, code=1024K	recover	64	0	1048576	recovered	0	0	1	0	0	0	0	1049230
+no cell, code=1024K	generate	64	0	1048576	recovered	0	0	1	0	0	0	0	1049230
+no cell, code=4096K	recover	64	0	4194304	recovered	0	0	1	0	0	0	0	4194958
+no cell, code=4096K	generate	64	0	4194304	recovered	0	0	1	0	0	0	0	4194958
+one cell, 37 calls	recover	37	1	262144	recovered	37	0	1	1	36	262676	2	262676
+one cell, 256 calls	recover	256	1	262144	recovered	256	0	1	1	255	265742	2	265742
+observer replay	observe	64	8	262144	recovered	64	0	2	8	120	2104432	72	263054
+lost proof replay	recover	64	8	262144	LIFT_UNSUPPORTED_CONTROL_FLOW	0	0	2	9	120	2105515	81	263073

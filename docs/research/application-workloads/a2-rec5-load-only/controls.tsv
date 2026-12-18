@@ -1,0 +1,78 @@
+finding	scope	control	starting driver	corrected driver
+F7	both	an ordinary build against itself	passes	passes
+F7	both	the ordinary and the instrumented build as recorded	passes	passes
+F7	recover	scan ns, total ns and peak RSS changed	passes	passes
+F7	recover	outcome changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in outcome
+F7	recover	guarded sites changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in guarded sites
+F7	recover	proved sites changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in proved sites
+F7	recover	attempts changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in attempts
+F7	recover	scans changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in scans
+F7	recover	reuses changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in reuses
+F7	recover	windows changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in windows
+F7	recover	relocations changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in relocations
+F7	recover	windows per full scan changed in every repeat	passes	fails: computed store before the load-cost-recover-1: the builds differ in windows per full scan
+F7	recover	scans changed in one repeat	passes	fails: computed store before the load-cost-recover: its repeats disagree
+F7	recover	scans changed in one repeat of both builds	passes	fails: computed store before the load-cost-recover: its repeats disagree
+F7	recover	one record missing	fails	fails: computed store before the load-cost-recover: missing a repeat
+F7	recover	one record missing from both builds	passes	fails: computed store before the load-cost-recover: missing a repeat
+F7	recover	record with 11 fields	passes	fails: computed store before the load-cost-recover-1: a cost record has 12 fields, not 11
+F7	recover	record with 13 fields	passes	fails: computed store before the load-cost-recover-1: a cost record has 12 fields, not 13
+F7	recover	record with a count that is not a number	passes	fails: computed store before the load-cost-recover-1: cost fields are decimal counts
+F7	recover	record of two lines	passes	fails: computed store before the load-cost-recover-1: a cost record is one line
+F7	recover	record without its line end	passes	fails: computed store before the load-cost-recover-1: a cost record is one line
+F7	recover	empty record	passes	fails: computed store before the load-cost-recover-1: a cost record is one line
+F7	recover	diagnostic bytes beside a record	passes	fails: computed store before the load-cost-recover-1: the cost driver failed
+F7	recover	exit status of a record changed	passes	fails: computed store before the load-cost-recover-1: the cost driver failed
+F7	observe	scan ns, total ns and peak RSS changed	passes	passes
+F7	observe	outcome changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in outcome
+F7	observe	guarded sites changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in guarded sites
+F7	observe	proved sites changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in proved sites
+F7	observe	attempts changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in attempts
+F7	observe	scans changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in scans
+F7	observe	reuses changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in reuses
+F7	observe	windows changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in windows
+F7	observe	relocations changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in relocations
+F7	observe	windows per full scan changed in every repeat	passes	fails: computed store before the load-cost-observe-1: the builds differ in windows per full scan
+F7	observe	scans changed in one repeat	passes	fails: computed store before the load-cost-observe: its repeats disagree
+F7	observe	scans changed in one repeat of both builds	passes	fails: computed store before the load-cost-observe: its repeats disagree
+F7	observe	one record missing	fails	fails: computed store before the load-cost-observe: missing a repeat
+F7	observe	one record missing from both builds	passes	fails: computed store before the load-cost-observe: missing a repeat
+F7	observe	record with 11 fields	passes	fails: computed store before the load-cost-observe-1: a cost record has 12 fields, not 11
+F7	observe	record with 13 fields	passes	fails: computed store before the load-cost-observe-1: a cost record has 12 fields, not 13
+F7	observe	record with a count that is not a number	passes	fails: computed store before the load-cost-observe-1: cost fields are decimal counts
+F7	observe	record of two lines	passes	fails: computed store before the load-cost-observe-1: a cost record is one line
+F7	observe	record without its line end	passes	fails: computed store before the load-cost-observe-1: a cost record is one line
+F7	observe	empty record	passes	fails: computed store before the load-cost-observe-1: a cost record is one line
+F7	observe	diagnostic bytes beside a record	passes	fails: computed store before the load-cost-observe-1: the cost driver failed
+F7	observe	exit status of a record changed	passes	fails: computed store before the load-cost-observe-1: the cost driver failed
+F7	observers	diagnostic bytes of an observer changed	fails	fails: computed store before the load-head-report-1: the builds differ in stderr
+F7	observers	rows of an observer changed	fails	fails: computed store before the load-head-report-1: the builds differ in stdout
+F7	observers	exit status of an observer changed	passes	fails: computed store before the load-head-report-1: the builds differ in exit
+F7	observers	one repeat of an observer changed in both builds	passes	fails: computed store before the load-head-report: its repeats disagree
+F7	observers	an observation this driver does not record	passes	fails: computed store before the load-head-report-3: not an observation this script records
+F8	fixture	computed store before the load	passes its stop conditions; admitted 3, staged at settlement 3, published 3	site criterion met; path complete returning path
+F8	fixture	lost proof	stops; admitted 3, staged at settlement 3, published 3	site criterion NOT met (the first refusal is still a writable-cell refusal: its diagnostic is a writable-cell proof); path partial: recovered nonempty target body no (absent from the published group)
+F8	fixture	complete returning path	passes its stop conditions; admitted 1, staged at settlement 1, published 1	site criterion met; path complete returning path
+F8	fixture	later unrelated failure	passes its stop conditions; admitted 1, staged at settlement 1, published 1	site criterion met; path complete returning path
+F8	fixture	target body fails	passes its stop conditions; admitted 1, staged at settlement 1, published 1	site criterion met; path partial: recovered nonempty target body no (present with an empty body)
+F8	fixture	target body never reached	passes its stop conditions; admitted 1, staged at settlement 1, published 1	site criterion met; path partial: recovered nonempty target body no (absent from the published group)
+F8	fixture	target does not return	passes its stop conditions; admitted 1, staged at settlement 1, published 1	site criterion met; path partial: normal continuation no (the call ends its block)
+F8	fixture	late producer bypass	stops; admitted 0, staged at settlement 0, published 0	site criterion NOT met (the edge is not settled and partitioned: admitted no (not admitted in the final attempt); staged before the recheck no (not staged at settlement); revalidated in a valid attempt no (absent after the recheck); in the caller's call map no (an earlier stage failed)) (the first refusal is still a writable-cell refusal: it is at 0x101a, a call that an attempt admitted and then lost); path not established
+F8	fixture	caller never partitioned	stops; admitted 1, staged at settlement 1, published 0	site criterion undetermined: in the caller's call map unknown (the caller was not partitioned); path not established
+F8	changed streams of complete returning path	the final attempt recorded as abandoned	not applicable	site criterion NOT met (the edge is not settled and partitioned: revalidated in a valid attempt no (the attempt was abandoned); in the caller's call map no (absent from the partitioned caller)); path not established
+F8	changed streams of complete returning path	the final attempt never validated	not applicable	site criterion NOT met (the edge is not settled and partitioned: in the caller's call map no (absent from the partitioned caller)); path not established
+F8	changed streams of complete returning path	only the row before the recheck remains	not applicable	rejects the streams: a settlement record disagrees with its rows
+F8	changed streams of complete returning path	the recheck recorded as losing the site	not applicable	site criterion NOT met (the edge is not settled and partitioned: revalidated in a valid attempt no (lost at the recheck: changed by this control); in the caller's call map no (absent from the partitioned caller)); path not established
+F8	changed streams of complete returning path	no settlement in the final attempt	not applicable	site criterion NOT met (the edge is not settled and partitioned: in the caller's call map no (absent from the partitioned caller)); path not established
+F8	changed streams of complete returning path	a published call whose settlement the trace lost	not applicable	site criterion NOT met (the streams contradict themselves: in the caller's call map holds at 0x101a without every earlier stage); path not established
+F8	changed streams of late producer bypass	only the abandoned attempt remains	not applicable	site criterion NOT met (the edge is not settled and partitioned: revalidated in a valid attempt no (lost at the recheck: cannot prove writable pointer cell 0x3008 from load 0x1013: edge bypasses adjacent load at 0x101a); in the caller's call map no (an earlier stage failed)) (the first refusal is still a writable-cell refusal: it is at 0x101a, a call that an attempt admitted and then lost); path not established
+F8	changed streams of complete returning path	a settlement record that disagrees with its rows	not applicable	rejects the streams: a settlement record disagrees with its rows
+F8	changed streams of late producer bypass	a lost proof in an attempt recorded as valid	not applicable	rejects the streams: an attempt outlived a lost proof
+F8	changed streams of complete returning path	another target in the traced call row	not applicable	rejects the streams: cell row at 0x101a disagrees with the plain report
+F8	changed streams of complete returning path	another recorded continuation in the traced call row	not applicable	rejects the streams: cell row at 0x101a disagrees with the plain report
+F8	changed streams of complete returning path	the graph continues elsewhere	not applicable	site criterion met; path partial: normal continuation no (recorded 0x101c, graph step 0x101d)
+F8	changed streams of complete returning path	the call ends its block	not applicable	site criterion met; path partial: normal continuation no (the call ends its block)
+F8	changed streams of complete returning path	an empty body in the call row alone	not applicable	rejects the streams: body of the target at 0x101a
+F8	changed streams of complete returning path	an empty target body	not applicable	site criterion met; path partial: recovered nonempty target body no (present with an empty body)
+F8	changed streams of complete returning path	a row that is not instrumentation	not applicable	rejects the streams: the trace changed recovery
+F8	changed streams of complete returning path	the walk changed another trace row	not applicable	rejects the streams: the diagnostic walk changed the trace

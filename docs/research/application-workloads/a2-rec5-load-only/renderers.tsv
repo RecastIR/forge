@@ -1,0 +1,17 @@
+fixture	cell	code	basis rows at start	basis rows at candidate	start equals candidate without them
+admitted	unreferenced	EXECUTABLE_READY	0	1	yes
+admitted	referenced	EXECUTABLE_READY	0	1	yes
+later body fails	unreferenced	LIFT_UNSUPPORTED_CONTROL_FLOW	0	1	yes
+later body fails	referenced	LIFT_UNSUPPORTED_CONTROL_FLOW	0	1	yes
+target body fails	unreferenced	LIFT_INVALID_ENCODING	0	1	yes
+target body fails	referenced	LIFT_INVALID_ENCODING	0	1	yes
+generation fails	unreferenced	LIFT_UNSUPPORTED_INSTRUCTION	0	1	yes
+generation fails	referenced	LIFT_UNSUPPORTED_INSTRUCTION	0	1	yes
+two sites	unreferenced	LIFT_UNDEFINED_REGISTER	0	2	yes
+two sites	referenced	LIFT_UNSUPPORTED_CONTROL_FLOW	0	1	yes
+late producer bypass	unreferenced	LIFT_UNSUPPORTED_CONTROL_FLOW	0	0	yes
+late producer bypass	referenced	LIFT_UNSUPPORTED_CONTROL_FLOW	0	0	yes
+import slot	unreferenced	EXECUTABLE_READY	0	0	yes
+import slot	referenced	EXECUTABLE_READY	0	0	yes
+startup refuses	unreferenced	EXECUTABLE_UNSUPPORTED_STARTUP	0	1	yes
+startup refuses	referenced	LIFT_UNSUPPORTED_CONTROL_FLOW	0	0	yes

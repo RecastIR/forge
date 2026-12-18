@@ -1,0 +1,48 @@
+statistic	scope	value
+rows	all	52
+rows	with a scan	36
+rows	with a scan, without generate	28
+scan time, rows whose maximum exceeds 1.15 x median	with a scan	7 of 36
+scan time, largest increase over the median	with a scan	67.6 % from 117.00 to 196.09 ms, code=64K generate O0
+scan time, largest decrease below the median	with a scan	5.9 % from 117.00 to 110.06 ms, code=64K generate O0
+total time, rows whose maximum exceeds 1.15 x median	with a scan	7 of 36
+total time, largest increase over the median	with a scan	61.3 % from 131.14 to 211.48 ms, code=64K generate O0
+total time, largest decrease below the median	with a scan	6.0 % from 11.69 to 10.99 ms, code=64K generate O2
+scan time, rows whose maximum exceeds 1.15 x median	with a scan, without generate	6 of 28
+scan time, largest increase over the median	with a scan, without generate	35.7 % from 231.07 to 313.61 ms, code=4096K recover O2
+scan time, largest decrease below the median	with a scan, without generate	3.8 % from 6900.90 to 6636.02 ms, code=4096K recover O0
+total time, rows whose maximum exceeds 1.15 x median	with a scan, without generate	6 of 28
+total time, largest increase over the median	with a scan, without generate	35.7 % from 231.62 to 314.24 ms, code=4096K recover O2
+total time, largest decrease below the median	with a scan, without generate	4.5 % from 5.74 to 5.48 ms, code=64K recover O2
+median scan ns per window, O0	with a scan	197.28 to 220.10 over 18 rows
+median scan ns per window, O0	with a scan, without generate	197.28 to 213.47 over 14 rows
+median scan ns per window, O2	with a scan	6.88 to 11.56 over 18 rows
+median scan ns per window, O2	with a scan, without generate	6.88 to 11.56 over 14 rows
+relocation visits	cells=1 recover	2 = 1 scans x 2 relocations, beside 263054 windows
+relocation visits	cells=2 recover	6 = 2 scans x 3 relocations, beside 526108 windows
+relocation visits	cells=4 recover	20 = 4 scans x 5 relocations, beside 1052216 windows
+relocation visits	cells=16 recover	272 = 16 scans x 17 relocations, beside 4208864 windows
+relocation visits	cells=32 recover	1056 = 32 scans x 33 relocations, beside 8417728 windows
+relocation visits	cells=64 recover	4160 = 64 scans x 65 relocations, beside 16835456 windows
+relocation visits	code=64K recover	72 = 8 scans x 9 relocations, beside 531568 windows
+relocation visits	code=64K generate	72 = 8 scans x 9 relocations, beside 531568 windows
+relocation visits	code=256K recover	72 = 8 scans x 9 relocations, beside 2104432 windows
+relocation visits	code=256K generate	72 = 8 scans x 9 relocations, beside 2104432 windows
+relocation visits	code=1024K recover	72 = 8 scans x 9 relocations, beside 8395888 windows
+relocation visits	code=1024K generate	72 = 8 scans x 9 relocations, beside 8395888 windows
+relocation visits	code=4096K recover	72 = 8 scans x 9 relocations, beside 33561712 windows
+relocation visits	code=4096K generate	72 = 8 scans x 9 relocations, beside 33561712 windows
+relocation visits	one cell, 37 calls recover	2 = 1 scans x 2 relocations, beside 262676 windows
+relocation visits	one cell, 256 calls recover	2 = 1 scans x 2 relocations, beside 265742 windows
+relocation visits	observer replay observe	72 = 8 scans x 9 relocations, beside 2104432 windows
+relocation visits	lost proof replay recover	81 = 9 scans x 9 relocations, beside 2105515 windows
+peak RSS MiB, O0	1, 2, 4, 16, 32 and 64 cells at 256 KiB of code	9.7, 9.7, 9.7, 9.8, 9.8, 9.8
+peak RSS MiB, O0	code=64K: eight cells scanned, then no cell	9.5, 9.3
+peak RSS MiB, O0	code=256K: eight cells scanned, then no cell	9.7, 9.5
+peak RSS MiB, O0	code=1024K: eight cells scanned, then no cell	10.5, 10.2
+peak RSS MiB, O0	code=4096K: eight cells scanned, then no cell	13.5, 13.3
+peak RSS MiB, O2	1, 2, 4, 16, 32 and 64 cells at 256 KiB of code	8.2, 8.2, 8.2, 8.2, 8.2, 8.2
+peak RSS MiB, O2	code=64K: eight cells scanned, then no cell	8.0, 7.8
+peak RSS MiB, O2	code=256K: eight cells scanned, then no cell	8.2, 8.0
+peak RSS MiB, O2	code=1024K: eight cells scanned, then no cell	9.0, 8.7
+peak RSS MiB, O2	code=4096K: eight cells scanned, then no cell	12.0, 11.8

@@ -353,6 +353,56 @@ namespace forge {
                                                             : llvm::json::Value(nullptr)}};
         }
 
+        // The comparison Forge emits for a call through a writable local pointer cell.
+        // These rows are recovery evidence. They never report a fault that a run observed,
+        // and a run's control fault names neither the site nor the live value.
+        constexpr llvm::StringLiteral cellMismatchFault = "FORGE_RT_FAULT_CONTROL";
+
+        llvm::StringRef admissionName(x86::CellAdmission basis) {
+            switch (basis) {
+            case x86::CellAdmission::PrefixProof:
+                return "prefix-proof";
+            case x86::CellAdmission::GuardedInitialTarget:
+                return "guarded-initial-target";
+            }
+
+            llvm_unreachable("unknown cell admission");
+        }
+
+        llvm::json::Object writableCellRow(const ExecutableWritableCell &cell, uint32_t expected) {
+            const bool proved = cell.basis == x86::CellAdmission::PrefixProof;
+            llvm::json::Object guard{{"evidence", "static"},
+                                     {"expected_target_rva", hex(expected)},
+                                     {"mismatch_fault", cellMismatchFault}};
+
+            return llvm::json::Object{{"cell_rva", hex(cell.cellRva)},
+                                      {"producer_rva", hex(cell.producerRva)},
+                                      {"admission", admissionName(cell.basis)},
+                                      {"cell_value_proved", proved},
+                                      {"guard", std::move(guard)}};
+        }
+
+        void printWritableCell(const ExecutableWritableCell &cell, uint32_t expected,
+                               llvm::raw_ostream &out) {
+            out << "    through writable cell " << hex(cell.cellRva) << " loaded at "
+                << hex(cell.producerRva) << ": ";
+
+            if (cell.basis == x86::CellAdmission::PrefixProof) {
+                out << "prefix proof, cell value proved";
+            } else {
+                out << "guarded initial target, cell value not proved";
+            }
+
+            out << "; static guard expects " << hex(expected) << ", any other value raises "
+                << cellMismatchFault;
+
+            if (cell.basis == x86::CellAdmission::GuardedInitialTarget) {
+                out << " where Windows would call it";
+            }
+
+            out << '\n';
+        }
+
         llvm::json::Array tailRows(const std::vector<ExecutableTailTransfer> &transfers) {
             llvm::json::Array rows;
             for (const auto &edge : transfers) {
@@ -423,7 +473,12 @@ namespace forge {
                                         {"instruction_rva", hex(site.instructionRva)}};
 
                 if (site.targetRva && std::in_range<uint32_t>(*site.targetRva)) {
-                    call["target_rva"] = hex(static_cast<uint32_t>(*site.targetRva));
+                    const auto target = static_cast<uint32_t>(*site.targetRva);
+                    call["target_rva"] = hex(target);
+
+                    if (site.writableCell) {
+                        call["writable_cell"] = writableCellRow(*site.writableCell, target);
+                    }
                 } else if (site.targetRva) {
                     call["branch_target"] = *site.targetRva;
                 }
@@ -433,8 +488,13 @@ namespace forge {
 
             llvm::json::Array calls;
             for (const auto &call : readiness.calls) {
-                calls.emplace_back(
-                    transferRow(call.callerRva, call.instructionRva, call.targetRva));
+                auto row = transferRow(call.callerRva, call.instructionRva, call.targetRva);
+
+                if (call.writableCell) {
+                    row["writable_cell"] = writableCellRow(*call.writableCell, call.targetRva);
+                }
+
+                calls.emplace_back(std::move(row));
             }
 
             fields["calls"] = std::move(calls);
@@ -594,6 +654,10 @@ namespace forge {
         for (const auto &call : readiness.calls) {
             out << "  " << hex(call.callerRva) << " calls " << hex(call.targetRva) << " at "
                 << hex(call.instructionRva) << '\n';
+
+            if (call.writableCell) {
+                printWritableCell(*call.writableCell, call.targetRva, out);
+            }
         }
 
         for (const auto &branch : readiness.branches) {
@@ -669,6 +733,10 @@ namespace forge {
             }
 
             out << '\n';
+
+            if (call.writableCell && call.targetRva && std::in_range<uint32_t>(*call.targetRva)) {
+                printWritableCell(*call.writableCell, static_cast<uint32_t>(*call.targetRva), out);
+            }
         }
     }
 } // namespace forge

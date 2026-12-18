@@ -2,6 +2,7 @@
 
 #include "analysis/exception_scope.h"
 #include "lift/branch_proof.h"
+#include "lift/cell_admission.h"
 #include "target/configuration.h"
 
 #include <cstdint>
@@ -47,8 +48,16 @@ namespace forge {
         std::string dll, name;
     };
 
+    // Static recovery evidence for a CALL whose register was loaded from a writable local
+    // pointer cell. The call's target RVA is the value the emitted comparison expects.
+    struct ExecutableWritableCell {
+        uint32_t producerRva, cellRva;
+        x86::CellAdmission basis;
+    };
+
     struct ExecutableCall {
         uint32_t callerRva, instructionRva, targetRva;
+        std::optional<ExecutableWritableCell> writableCell = {};
     };
 
     struct ExecutableTailTransfer {
@@ -61,6 +70,9 @@ namespace forge {
     struct ExecutableUnresolvedCall {
         uint32_t callerRva, instructionRva;
         std::optional<int64_t> targetRva;
+        // Only a site that recovery admitted before a later dependency failed. A refused
+        // or revoked site has no admission basis.
+        std::optional<ExecutableWritableCell> writableCell = {};
     };
 
     struct ExecutableInitializerTable {

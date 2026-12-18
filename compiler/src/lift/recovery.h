@@ -1,6 +1,7 @@
 #pragma once
 
 #include "forge/service_signature.h"
+#include "lift/cell_admission.h"
 #include "lift/cfg.h"
 #include "pe/image.h"
 
@@ -44,6 +45,9 @@ namespace forge::x86 {
         CallKind kind;
         uint32_t evidenceRva;
         bool recursiveTail = false; // Rejected by recovery, retained for failure reporting.
+        // Set when the register was loaded from a writable local pointer cell. The
+        // evidence RVA is then that load.
+        std::optional<WritableCellCall> writableCell = {};
     };
 
     struct ReverseTableProof {

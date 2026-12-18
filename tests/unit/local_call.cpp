@@ -4,6 +4,7 @@
 #include "lift/operands.h"
 #include "lift/recovery.h"
 #include "lift/service_location.h"
+#include "report.h"
 
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/IR/Dominators.h"
@@ -214,7 +215,7 @@ namespace {
     }
 
     struct Transfer {
-        uint64_t cell, target, resume;
+        uint64_t cell, target, resume, alternate;
         bool frameLoop;
     };
 
@@ -276,11 +277,19 @@ namespace {
                   tree.dominates(rsp, invoke),
               "target check must precede the return slot, RSP update and guest transfer");
 
-        // Inject a live value with identical low 32 bits. Fold the emitted predicate only.
-        auto *wrong = ConstantInt::get(live->getType(), expected.target ^ (uint64_t{1} << 32U));
-        comparison->setOperand(0, wrong);
-        check(number(ConstantFoldInstruction(comparison, body.getDataLayout()), 0),
-              "changed high bits did not select the failure edge");
+        // Inject live values and fold the emitted predicate only. Nothing executes. In
+        // order: identical low 32 bits, another recorded guest entry, a four-byte store over
+        // the low half, a mid-body address and null.
+        const uint64_t high = expected.target & ~uint64_t{UINT32_MAX};
+        for (const auto value :
+             {expected.target ^ (uint64_t{1} << 32U), expected.alternate,
+              high | (~expected.target & UINT32_MAX), expected.target + 1, uint64_t{0}}) {
+            check(value != expected.target, "injected value equals the admitted target");
+            comparison->setOperand(0, ConstantInt::get(live->getType(), value));
+            check(number(ConstantFoldInstruction(comparison, body.getDataLayout()), 0),
+                  "another live value did not select the failure edge");
+        }
+
         checkFault(*branch->getSuccessor(1));
     }
 
@@ -316,7 +325,8 @@ namespace {
         const auto *callee = module->getFunction("forge_guest_" + utohexstr(target, true));
         check(body && callee, "missing guest body");
         checkGuard(*body,
-                   {base + cell, base + target, base + symbol(analysis, "resume"), frameLoop},
+                   {base + cell, base + target, base + symbol(analysis, "resume"), base + entry.rva,
+                    frameLoop},
                    *callee);
     }
 
@@ -423,6 +433,29 @@ namespace {
             outs() << "register " << site.caller << ' ' << site.instruction << ' '
                    << site.guest().evidenceRva << ' ' << site.guest().rva << ' '
                    << site.continuation.value_or(0) << '\n';
+            if (const auto &cell = site.guest().writableCell) {
+                const bool proved = cell->basis == x86::CellAdmission::PrefixProof;
+                outs() << (proved ? "prefix-proof " : "guarded-initial-target ") << site.instruction
+                       << ' ' << cell->cell << '\n';
+            }
+        }
+    }
+
+    // What executable generation leaves for both renderers, complete or partial.
+    void renderReadiness(const AnalyzedImage &analysis) {
+        LLVMContext context;
+        ExecutableReadiness readiness;
+        std::optional<InspectionError> failure;
+        try {
+            generateExecutableIR(analysis, analysis.module().imageBase, context, readiness);
+        } catch (const InspectionError &error) {
+            failure = error;
+        }
+
+        for (const bool json : {false, true}) {
+            outs() << (json ? "json\n" : "text\n");
+            printExecutableDiagnostic(readiness, analysis.module().path, "out",
+                                      failure ? &*failure : nullptr, json, outs());
         }
     }
 
@@ -451,6 +484,11 @@ int main(int argc, char **argv) try {
         for (const auto &name : item.names) {
             outs() << "label " << name << ' ' << item.rva << '\n';
         }
+    }
+
+    if (mode == "readiness") {
+        renderReadiness(analysis);
+        return 0;
     }
 
     const auto partial = [](const x86::RecoveredFunctionGroup &group,
