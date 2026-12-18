@@ -111,8 +111,7 @@ pointer computed elsewhere can still reach the cell. The condition only
 makes the initial value a well-founded guess.
 
 In the terms of the [protocol](protocol.md#fact-classes), the guard takes a
-class-O fact, the identity of the target, and uses it as the whole coverage
-set. Coverage of every *other* legal destination is not attempted. The live
+class-O fact, the exact target, and uses it as the whole target set. Coverage of every *other* legal destination is not attempted. The live
 comparison is class T and already exists.
 
 **What a maintainer would authorize by accepting it:**
@@ -327,16 +326,20 @@ They do not decide how a call target is justified.
 
 | Site | Fact demanded today | Class today | Already checked at the transfer |
 | --- | --- | --- | --- |
-| Debug `3c88` | The cell holds `1aa50` on every path from process start | E, identity | Full-width equality with the admitted target, before the frame changes |
-| Release `17901` | The slot holds the `_stricmp` address on every path from the save | E, identity | The same comparison against the loader-published slot value, for register import calls |
+| Debug `3c88` | The cell holds `1aa50` on every path from process start | E, exact target | Full-width equality with the admitted target, before the frame changes |
+| Release `17901` | The slot holds the `_stricmp` address on every path from the save | E, exact target | The same comparison against the loader-published slot value, for register import calls |
 
-Both stops are identity proofs. Neither is a coverage proof: recovery never
-asks whether some *other* translated entry could correctly take the call.
+Both stops are proofs of an exact target. Neither is a proof about a set:
+recovery never asks whether some *other* translated entry could correctly
+take the call. The study first wrote "identity" here, which its protocol
+defines more widely
+([two senses](comparison.md#the-answer-fact-by-fact))
+*([corrected, D6](corrections.md#d-forge-facts-and-framing))*.
 
 ## What call lowering assumes downstream
 
 [`lowerCall`](../../../../compiler/src/lift/lift.cpp#L815-L894) is where
-target identity is consumed. Each assumption below would need an answer
+the exact target is consumed. Each assumption below would need an answer
 before any call could be dispatched on a live value.
 
 | # | Assumption | Where | What a live-dispatched call would need |
@@ -348,7 +351,7 @@ before any call could be dispatched on a live value.
 | 5 | Whether the continuation exists depends on the callee's `mayReturn`. In lowering it selects a returning or a terminal arm. In recovery it decides whether the bytes after the call are decoded at all: a call to a callee with no known return is terminal, and its caller waits ([`recovery.cpp` L539–L545](../../../../compiler/src/lift/recovery.cpp#L539-L545)). The contract says "Only a possible return resumes decoding." A table site falls through if any target can return ([L575–L592](../../../../compiler/src/lift/recovery.cpp#L575-L592)). | L800–L810, L868 | The same rule over the site's set: a continuation if any member can return, and a terminal arm for each that cannot. A continuation forced where no member is known to return would decode bytes that nothing shows to be code *([corrected, D7](corrections.md#d-forge-facts-and-framing))*. |
 | 6 | Which registers and flags are defined after the call comes from the callee's summary. A table call takes the [intersection over its targets](../../../../compiler/src/lift/call_flow.cpp#L56-L83). | L883–L886 | The weakest summary of any possible target. Reads the caller can prove defined today may become unprovable. |
 | 7 | The return is the other half of the call: the caller's own activation checks RSP, the stored address and the slot's protection. | [`pushReturn` and `popReturn`](../../../../compiler/src/lift/memory.cpp#L236-L270), L841, L881 | Unchanged. It does not depend on which body ran. |
-| 8 | A callee knows all its callers. The cell proof and the [frame-store proof](../../../program-architecture.md#frame-stores-during-recovery) reject an "independent or unknown caller". | [L142–L146](../../../../compiler/src/lift/local_call.cpp#L142-L146) | Any function that can be reached through a lookup has an unknown caller. Every proof that enumerates callers would be refused for it, or would need an entry contract that does not depend on callers. |
+| 8 | A callee's entering sites are enumerated. Direct calls and table sites are recorded as edges, and entry facts are a meet over them. A walk that reaches a body with no such edge is refused with the diagnostic "independent or unknown caller". | [`local_call.cpp` L142–L146](../../../../compiler/src/lift/local_call.cpp#L142-L146), [`call_flow.cpp` L93–L109, L175–L211](../../../../compiler/src/lift/call_flow.cpp#L93-L211) | It depends on the form. A site that chooses among a compiled set adds one enumerated edge per member, as a table site does today, so the meet weakens and the enumeration stays. An independent entry or a process-wide lookup has no enumeration, and every proof that walks callers is refused for it. As published, this row said any function reached through a lookup "has an unknown caller", which merged the two ([what a run-time choice erases](comparison.md#what-a-run-time-choice-does-to-caller-knowledge)) *([corrected, F1 and D4](corrections.md#f1-caller-knowledge))*. |
 
 Rows 4, 6 and 8 are class-O facts that lowering and recovery consume as
 if they were class E. Row 5 is class O in lowering and class E in

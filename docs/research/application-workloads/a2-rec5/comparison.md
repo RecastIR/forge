@@ -27,7 +27,7 @@ one indirect call in Forge. "Today" is the evidence base at `31ee52a3`.
 | --- | --- | --- | --- |
 | Bytes and instruction boundaries of every translated body, and that the code cannot change | E | E | A check at the transfer cannot repair a body that was decoded wrongly. |
 | Which guest addresses own a translation, and what each entry requires of the incoming state | E | E, per site | The transfer check needs something to compare against. |
-| That this set holds **every** legal destination of the site | E, if the legal call must be preserved | E, as identity | No check can create a translation. Without this fact a miss on a legal destination is a behavior change. |
+| That this set holds **every** legal destination of the site | E, if the legal call must be preserved | E, as one exact target or one bounded table | No check can create a translation. Without this fact a miss on a legal destination is a behavior change. |
 | The live full-width address is in the set | T | T | It is a comparison. [Lowering][lower] already emits it before the return slot is written. |
 | Import precedence | T | T | Published import addresses are reserved outside the image, so the test is on the value. |
 | Order of load, load fault, check, return write and frame change | T | T | Fixed by [`lowerCall`][lower]. |
@@ -37,19 +37,31 @@ one indirect call in Forge. "Today" is the evidence base at `31ee52a3`.
 | Which non-volatile registers the callee modifies | O | **E** | Saving and checking all eight is always sound. |
 | Whether the callee can return | O for choosing a returning or a terminal arm. **E for decoding** the continuation. | **E** | Recovery resumes decoding after a call only when a return is possible ([contract][cell]). A continuation forced where no return is known would decode bytes that nothing shows to be code, which is the first row of this table *([corrected, D7](corrections.md#d-forge-facts-and-framing))*. |
 | Which registers and flags are defined after the return | O under machine semantics | **E** | The register always holds bits. Forge's [strict profile][regproofs] refuses a read it cannot prove defined. That is a Forge policy, not a guest requirement. |
-| Who the callers of a function are | O | **E** | The [cell][cell] and [frame-store][frame] proofs reject an "independent or unknown caller". |
+| Which sites can enter a function | O for the check at the transfer. E for every fact Forge derives as a meet over those sites. | **E** | Recovery records each direct call and each table site as an entering edge, and derives entry definitions, caller constants, the [cell][cell] walk and [frame stores][frame] from them. A site that chooses among a compiled set adds edges and keeps this fact. An independent entry or a process-wide lookup gives it up ([below](#what-a-run-time-choice-does-to-caller-knowledge)) *([corrected, F1 and D4](corrections.md#f1-caller-knowledge))*. |
 
 Five facts in bold are consumed before execution today. Four are needed
-only to optimize or to satisfy a Forge policy. Target identity is one of
+only to optimize or to satisfy a Forge policy. The exact target is one of
 them, and both `qrencode` stops are refusals to establish it. The fifth,
 whether the callee can return, is an optimization fact in lowering and an
 admission fact in recovery.
 
+**Two senses of "identity"**
+*([corrected, D6](corrections.md#d-forge-facts-and-framing))*. The
+[protocol](protocol.md#terms) defines identity as knowing "the
+destination, or a finite set that contains it". By that definition a
+bounded table is identity, and identity is a coverage claim for one site.
+This study's summaries used the word for the narrower thing: which single
+destination is taken. From here on the two are named apart. The **exact
+target** is the one destination. The **target set** is the finite list a
+site may take. Forge needs the set before execution and the exact target
+only to optimize.
+
 One fact cannot move. Coverage has to be settled before execution, and the
 sources examined settle it in only three ways:
 
-1. **Prove it.** K0 and K1 prove identity, which implies coverage. The
-   proof grows with the program prefix.
+1. **Prove it.** K0 and K1 prove the exact target or one bounded table.
+   Either is a complete set for its site. The proof grows with the
+   program prefix.
 2. **Cover everything.** K5 translates every byte offset, so no legal
    destination inside the text can be missing.
 3. **Cover a stated set and stop on the rest.** K2, K3 and K4 do this. Done
@@ -58,8 +70,9 @@ sources examined settle it in only three ways:
    differs: x86recomp and rev.ng's `root` name the address, and K2's fault
    names only its class.
 
-No source examined proves coverage for a computed target without proving
-identity. rev.ng measures coverage and aborts on a miss
+No source examined proves that a set is complete for a computed target
+except by proving the exact target or a bounded table. rev.ng measures
+coverage and aborts on a miss
 ([trace](revng.md#an-address-with-no-translation)). x86recomp reports the
 missing address so that it can be added by hand. ElevatorII avoids the
 question by translating everything.
@@ -224,6 +237,9 @@ exercise. Its parts:
   independent entry, defines RSP alone and would refuse at least 20 of
   the 31 members
   ([count](../a2-rec5-callers/README.md#the-image-closed-set-member-by-member)).
+  A site that lists a member is a known entering site of it, so the
+  member's callers stay enumerated
+  ([below](#what-a-run-time-choice-does-to-caller-knowledge)).
   **V8 is open here.** The published contract kept discovery monotone by
   assuming nothing about any caller. A filter judged against entries that
   are meets over the admitted sites feeds back on itself. The filter has
@@ -258,6 +274,112 @@ question does not cover.
 caller-derived fact. An entry at an arbitrary offset has no enumerated
 predecessor, so Forge's strict definedness proofs would have nothing to
 stand on.
+
+## What a run-time choice does to caller knowledge
+
+*([corrected, F1](corrections.md#f1-caller-knowledge))* As published, this
+study said in several places that a function reached through a lookup has
+an unknown caller, and in the follow-up that entering it through listed
+edges loses nothing. The two contradict each other. Three different things
+were being called by one name.
+
+| What is unknown before execution | A site that chooses among a compiled set | An independent callback entry | A process-wide lookup |
+| --- | --- | --- | --- |
+| **The exact target** this execution takes | Unknown. Chosen at run time among the site's members. | Not applicable. No guest site makes the transfer. | Unknown |
+| **The targets this site can take** | Known: the site's list. Any other value faults. | Not applicable | Known only as every registered entry |
+| **The sites that can enter this body** | Known: its direct calls and every site that lists it | **Unknown.** The entry assumes RSP and nothing else. | **Unknown.** Any site that uses the lookup may enter. |
+
+A run-time choice among a compiled set removes the first row and neither
+of the others. Forge's bounded tables already work this way:
+
+- Recovery stages each table target from the table's call site, by the
+  same step as a direct call
+  ([`recovery.cpp` L548–L573](../../../../compiler/src/lift/recovery.cpp#L548-L573)).
+- Flow analysis visits every target of a site with the caller's state at
+  that call ([`call_flow.cpp` L93–L109](../../../../compiler/src/lift/call_flow.cpp#L93-L109))
+  and meets it into the target's entry
+  ([L195–L211](../../../../compiler/src/lift/call_flow.cpp#L195-L211)).
+- Only a callback that was admitted independently starts from RSP alone
+  ([L185–L193](../../../../compiler/src/lift/call_flow.cpp#L185-L193)).
+
+So "a looked-up function has an unknown caller" is withdrawn for a
+per-site set. It stands for the independent entry and for a process-wide
+lookup, which is what K0+K5 and rev.ng's `root` are.
+
+### What a new entering site can still do
+
+Listing a member at a site adds a predecessor to that member. Every
+caller-derived fact is a meet over predecessors. A new one keeps the fact
+or weakens it. It never strengthens it. Three steps in recovery depend on
+callers, and a weakened fact can travel through all three.
+
+| Step | What a caller decides | Where |
+| --- | --- | --- |
+| **Branch pruning** | When every admitted caller passes the same constant in a register, a `cmp reg, imm` and its conditional branch are decided, and the other arm is not recovered. | [`cfg.cpp` L529–L547](../../../../compiler/src/lift/cfg.cpp#L529-L547), [`call_inputs.cpp` L109–L149](../../../../compiler/src/lift/call_inputs.cpp#L109-L149) |
+| **Returnability** | If the callee's only `ret` is on the arm that was not recovered, the callee has no known return. A call to it is terminal and the caller is put on a waiting list. | [`recovery.cpp` L539–L545](../../../../compiler/src/lift/recovery.cpp#L539-L545) |
+| **Continuation discovery** | The bytes after a terminal call are not decoded. They are decoded only once a return is found. A table site falls through if any target can return. | [L575–L592](../../../../compiler/src/lift/recovery.cpp#L575-L592), [L664–L687](../../../../compiler/src/lift/recovery.cpp#L664-L687), [contract][cell] |
+
+### How a late predecessor invalidates a conclusion
+
+Take a site found late: a new member of a set, a newly proved table
+target, or a direct call in bytes that were only just decoded. Suppose it
+passes a different constant in the tested register, or none that is
+known.
+
+1. Validation collects each branch decision again over the callers as
+   they now stand. It finds a conflicting or an unknown incoming value and
+   revokes the decision
+   ([`call_inputs.cpp` L130–L142, L180–L187, L199–L225](../../../../compiler/src/lift/call_inputs.cpp#L130-L225)).
+2. Recovery does not patch the graph. It starts a fresh discovery from the
+   selected root with that branch open, so that "already-partitioned
+   bodies and return continuations are rebuilt together"
+   ([`call_inputs.h` L19–L24](../../../../compiler/src/lift/call_inputs.h#L19-L24)).
+3. The arm that was pruned is now recovered. If it holds a `ret`, the
+   callee can return, each waiting caller resumes, and the bytes after
+   each of those calls are decoded for the first time.
+4. Those continuations may hold further calls, tables and sets, which add
+   predecessors of their own.
+5. After eight invalidated attempts the final pass turns caller-dependent
+   proofs off
+   ([`recovery.cpp` L1064–L1072](../../../../compiler/src/lift/recovery.cpp#L1064-L1072),
+   [contract](../../../program-architecture.md#conditional-branch-evaluation-during-recovery)).
+
+So one late predecessor can overturn more than one branch. It can overturn
+the callee's non-return, the absence of its callers' continuations, and
+whatever was concluded about the bodies those continuations reach. Forge
+handles this soundly today, by replay on the settled graph. The price is
+attempts, of which it allows eight.
+
+**This is why V8 stays open for a checked set.** A set's membership at a
+site is to be filtered by each member's entry requirement and return
+summary. Both are caller-derived for that member. Listing the member adds
+the site to its predecessors, which can weaken its entry facts, reopen a
+branch, change its return summary, and so change whether it passes the
+filter at this site or at another. Whether a definition of the filter
+exists that reaches the same sets in every discovery order was not
+examined. Nothing in this study shows that it does.
+
+### What this leaves for `__acrt_iob_func`
+
+None of the three steps has anything to act on in this helper. It has no
+conditional branch. Its `ret` is on its only path. Its one callee is a
+catalogued import that returns an address. One fact in it rests on its
+callers: ECX is defined at entry. Every transfer listed for it writes ECX
+first ([inventory](../a2-rec5-callers/README.md#the-transfers-that-enter-the-helper)).
+
+| Entry | ECX at entry | The read of ECX at its third instruction |
+| --- | --- | --- |
+| Enumerated edges: 12 direct calls and the 37 Debug or 35 Release calls through the cell, with the Release tail jump | Defined on every edge, so defined in the meet | Admissible |
+| Independent callback entry | Not defined | Refused, and the build with it |
+
+A late predecessor could invalidate one conclusion here: that ECX is
+defined at entry. It would have to be a transfer that does not write ECX.
+None of the 49 Debug or 48 Release transfers is one.
+
+That is all the follow-up establishes for this helper. It is a **static
+inference** from the rules and the archived instruction rows. Both builds
+stop in recovery at the evidence base, so Forge admitted no fact, lost
+none and gained no call site.
 
 ## Application effect
 
@@ -414,15 +536,26 @@ none in another *([corrected, C4](corrections.md#c-published-baselines))*.
 ### The most consequential unknown
 
 **P5 held, in a changed form.** The lookup is cheap under every design.
-rev.ng pays the difference between 3.20× and 2.25× for a uniform state at
-every block. Forge already keeps a uniform state at every call, which is
-all a function-level lookup needs. What Forge was expected to pay for a
+Forge already keeps a uniform state at every call, which is all a
+function-level lookup needs. What Forge was expected to pay for a
 caller-independent entry was not time. It was **proofs**.
 
-A function that can be reached through a lookup has callers that no proof
-enumerates. Every fact in it that was derived by enumerating callers is
-then refused or must be re-derived without them. As published, this
-section listed three groups:
+As published, this section began: "A function that can be reached through
+a lookup has callers that no proof enumerates." That is true of a
+process-wide lookup and of an independent entry. It is not true of a site
+that chooses among a compiled set, whose sites are enumerated
+([above](#what-a-run-time-choice-does-to-caller-knowledge)). It also said
+rev.ng "pays the difference between 3.20× and 2.25×" for a uniform state,
+which the paper does not say
+([trace](revng.md#what-the-trace-establishes)). Both sentences are
+withdrawn *([corrected, F1](corrections.md#f1-caller-knowledge) and
+[B6](corrections.md#b-revng-trace))*.
+
+The unknown is therefore narrower than "what an unknown caller costs". For
+a per-site set it has two parts: how far each member's caller-derived
+facts weaken once the listing sites join its predecessors, and whether
+the sets can be defined without depending on discovery order. As
+published, this section listed three groups of caller-derived facts:
 
 1. reads of registers and flags at entry that are proved defined because
    every known caller defines them;
@@ -441,11 +574,16 @@ it admits for refusals elsewhere.
 
 * **Seven rules consult a caller, not three groups.** Caller constants,
   registration wrappers and address facts were not listed.
-* **No admitted fact is lost per call site gained** at the two cell
-  targets. One fact there rests on callers: ECX is defined at entry. All
-  49 Debug and 47 Release entering sites supply it.
-* **That holds only for the right entry.** Entered through Forge's
-  existing independent entry, the target is refused, with at least 20 of
+* **For one helper, the register side is settled by reading.** The two
+  cell targets are one function, `__acrt_iob_func`. One fact in it rests
+  on callers: ECX is defined at entry. All 49 Debug and 48 Release
+  transfers that enter it write ECX first. As published, this bullet read
+  "No admitted fact is lost per call site gained" and counted 47 Release
+  sites. Nothing was admitted or gained, because both builds stop in
+  recovery, and the Release count left out the tail jump at `1852`
+  *([corrected, F1](corrections.md#f1-caller-knowledge))*.
+* **That holds only for enumerated edges.** Entered through Forge's
+  existing independent entry, the helper is refused, with at least 20 of
   the 31 members.
 * **Two parts were not counted.** Address facts and the upper bound of
   each site's set need the group analysis that runs only after an anchor

@@ -12,27 +12,51 @@ Evidence: Forge's code at `31ee52a3`, the
 [A2.1 archive](../a2-1/evidence/receipts.tar.xz) and the tables of
 [#153](https://github.com/RecastIR/forge/pull/153) at `52036818`.
 
+**Corrected on 2026-12-18** after an independent review. The result is
+restated as a static inference, the transfers into the helper are
+recounted with the Release tail jump, and two conclusions are withdrawn.
+Each corrected passage is marked, and the
+[dispositions](../a2-rec5/corrections.md) list them.
+
 ## Result
 
 The two cell targets are the same function in both builds:
 `__acrt_iob_func`, at `1aa50` in Debug and `16cc0` in Release.
 
-| Question | Debug | Release |
+**This is a static inference about one helper**
+*([corrected, F1](../a2-rec5/corrections.md#f1-caller-knowledge))*. Both
+builds stop in recovery at the evidence base, at `3c88` and `17901`. Forge
+admitted no fact in either, so none was lost and no call site was gained.
+As published, this table had the row "Admitted facts lost per call site
+gained: 0 per 37, 0 per 35". That row named a measurement that was not
+made. It is withdrawn.
+
+| Read from the archived instruction rows | Debug | Release |
 | --- | ---: | ---: |
-| Facts in the target's body that rest on its callers | 1 | 1 |
-| Call sites on the cell that supply that fact | 37 of 37 | 35 of 35 |
-| Direct callers that supply it | 12 of 12 | 12 of 12 |
-| Facts lost if the cell sites enter as listed edges | 0 | 0 |
-| **Admitted facts lost per call site gained** | **0 per 37** | **0 per 35** |
+| Facts in the helper's body that rest on its callers | 1 | 1 |
+| Direct calls of the helper | 12 | 12 |
+| Calls through the cell | 37 | 35 |
+| Separate tail jump through the cell, at `1852` | 0 | 1 |
+| **Transfers that enter the helper** | **49** | **48** |
+| Of those, ECX written in the straight-line run before the transfer | 49 | 48 |
+| Call continuations whose first use of RAX is a read | 37 of 37 | 35 of 35 |
 | Entries that could take each call, of 31 | 9 to 28 | 7 to 28 |
 
-The one fact is that ECX is defined at entry. Every cell site writes ECX
-with an immediate, or clears it, within two rows before the call.
+The one fact is that ECX is defined at entry.
+
+**What survives for this helper.** If each of these transfers were an
+enumerated edge into the helper, the meet at its entry would still define
+ECX, and its one read of ECX would stay admissible. Nothing else in the
+body rests on a caller
+([why](../a2-rec5/comparison.md#what-this-leaves-for-__acrt_iob_func)).
+That is a reading of the rules as written against the instruction rows.
+It says what the rules would need. It does not say what recovery would
+admit, because recovery does not reach these functions.
 
 Three findings follow.
 
-1. **The cost the study feared is not there for these targets.** One fact
-   rests on callers, and every caller supplies it.
+1. **For this one helper, the register side does not stand in the way.**
+   One fact rests on callers, and every listed transfer supplies it.
 2. **"Unknown caller" cannot mean Forge's existing independent entry.**
    That contract defines RSP and nothing else. Under it the one fact is
    lost and the build is refused. At least 20 of the 31 functions in the
@@ -43,11 +67,12 @@ Three findings follow.
    larger than a single guarded target everywhere, and it needs a per-site
    filter that Forge does not have.
 
-The study fixed two readings in advance. The first, that only the initial
-target could take the call, did not hold. The second did: no admitted fact
-is lost, so a set costs a table and a filter, and belongs in front of the
-maintainer with the other
-[reserved decisions](../a2-rec5/README.md#decisions-reserved-for-the-maintainer).
+The study fixed two readings in advance. Neither can be claimed as it was
+written. The first was that only the initial target could take the call.
+It did not hold. The second was that no admitted fact is lost. Nothing was
+admitted, so that reading was never tested. As published, this paragraph
+went on: "so a set costs a table and a filter". That does not follow, and
+it is withdrawn.
 
 The count **stopped early on one rule and one bound**, as its stopping
 condition requires. Both need facts that Forge computes only after
@@ -60,7 +85,9 @@ Every number here was **read**: from Forge's source for the rules, and
 from the archived instruction rows for the bodies and sites. None was
 produced by Forge. Neither build passes recovery, so Forge holds no
 admitted fact for any function below. "Fact" means what a body needs under
-the rules as written.
+the rules as written. "Lost" and "kept" below mean what those rules would
+refuse or accept if recovery reached the body. Neither word reports an
+outcome.
 
 Reading has two bounds that matter.
 
@@ -101,6 +128,14 @@ differently.
 The independent entry is the only one that matches "unknown caller" as the
 study used the phrase. It supplies no argument register.
 
+The second row is the one a checked set would use. A site that lists a
+member is recorded as an entering site of it, like a direct call. So a
+run-time choice among a compiled set leaves the member's callers
+enumerated. What it leaves unknown is which member a given execution
+takes. The study's comparison sets
+[the three unknowns side by side](../a2-rec5/comparison.md#what-a-run-time-choice-does-to-caller-knowledge)
+*([corrected, F1](../a2-rec5/corrections.md#f1-caller-knowledge))*.
+
 ## The two targets
 
 The body is the same eleven instructions in both builds.
@@ -129,39 +164,89 @@ ret
 | C7 | No read of the return slot | 0 |
 
 Its only callee is the import `__iob_func`, reached through its thunk,
-which the [catalogue][catalogue-iob] binds. So the count has no
-descendants to follow.
+which the [catalogue][catalogue-iob] binds with an address result. So the
+count has no descendants to follow, and the helper's return does not
+depend on which site enters it.
 
-**Who supplies ECX.** In each build twelve direct calls enter the body:
-three from `_lock_file`, three from `_unlock_file`, three from `warnx`,
-two from `__report_error` and one from `_matherr`. Ten write ECX in the
-row before the call. Two write it earlier in the same run. No row between
-writes ECX, and none is a branch target.
+### The transfers that enter the helper
 
-The cell sites do the same:
+*([corrected, F1 and the addendum](../a2-rec5/corrections.md#f1-caller-knowledge))*
 
-| | Debug `1c1e0` | Release `18170` |
+| | Debug | Release |
 | --- | ---: | ---: |
-| Sites | 37 | 35 |
-| ECX written by `mov ecx, imm` or `xor ecx, ecx`, one row before | 0 | 28 |
-| The same, two rows before | 37 | 7 |
-| Rows from that write to the call that are a branch target | 0 of 74 | 0 of 42 |
-| First use of RAX after the call is a read | 37 | 35 |
+| Direct calls | 12 | 12 |
+| Calls through the cell | 37 | 35 |
+| Separate tail jump, Release `1852` | 0 | 1 |
+| **Total** | **49** | **48** |
 
-The fourth row counts the call row and any row between it and the write.
-It was tested against every direct branch target and every recorded
-jump-table target in the image. The fifth follows unconditional jumps.
+As published, this note counted 49 and 47 "entering sites". The Release
+figure left out the tail jump.
+
+**Two inventories give different Release counts, and both are right.**
+
+| Inventory | Debug | Release | What it counts |
+| --- | ---: | ---: | --- |
+| The A2.1 archive: rows its `edge` column labels `initial-iob` | 37 | 34 | Transfers the archive itself resolves to the cell's initial target. Debug: the 37 `call rax` rows that follow a load of the cell. Release: the 33 memory calls and the memory jump at `1852`, whose operands name the cell. |
+| #153's [`sites.tsv`][s153-sites]: call sites whose field is the cell | 37 | 35 | **Calls** that go through the cell. Release: the 33 memory calls and the two `call r13` at `2d85` and `2e8b`, where a register holds the pointer loaded at `2c74`. |
+
+The archive labels the two `call r13` rows `unknown`, so it has the jump
+and not those calls. #153's table is a census of calls, so it has those
+calls and not the jump. The union is 36 Release transfers through the
+cell: 33 + 2 + 1. With 12 direct calls that is 48. The 36 is also the
+number of uses of `18170` that #153's scope note leaves without a rule.
+
+**The tail jump.** `openFile` ends with
+`jmp qword ptr [rip + 0x16917]` at `1852`, whose operand is the cell
+`18170`. ECX is written by `mov ecx, 0x1` at `1848`, three rows earlier.
+The two rows between are `add rsp, 0x20` and `pop rbx`. Neither writes
+ECX and neither is a branch target. The jump is a transfer of another
+kind: it enters the helper with `openFile`'s caller as the return
+continuation, so it is not one of the 72 call continuations below, and it
+needs the tail-call frame contract as well as a target rule.
+
+**ECX on each listed transfer.** The twelve direct calls are the same in
+both builds: three from `_lock_file`, three from `_unlock_file`, three
+from `warnx`, two from `__report_error` and one from `_matherr`.
+
+| Rows from the write of ECX to the transfer | Debug direct | Debug cell | Release direct | Release cell calls | Release tail jump |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 0 | 10 | 28 | 0 |
+| 2 | 0 | 37 | 0 | 7 | 0 |
+| 3 | 1 | 0 | 1 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 0 | 0 |
+| **Transfers** | **12** | **37** | **12** | **35** | **1** |
+| Rows after the write, up to and including the transfer, that are a branch target | 0 | 0 | 0 | 0 | 0 |
+
+Every write is `mov ecx, imm` or `xor ecx, ecx`. The last row was tested
+against every direct branch target and every recorded jump-table target
+in the image.
+
+**RAX at each of the 72 call continuations.**
+
+| First use of RAX after the call | Debug | Release |
+| --- | ---: | ---: |
+| `mov rcx, rax` | 32 | 30 |
+| `mov r9, rax` | 1 | 2 |
+| `mov rbx, rax` | 0 | 2 |
+| `mov rdi, rax` | 0 | 1 |
+| A store of RAX to a frame slot | 4 | 0 |
+| **Continuations** | **37** | **35** |
+| Reached in the next row | 35 | 3 |
+| Reached after one unconditional jump | 2 | 0 |
+| Reached after one to three rows that neither name RAX nor branch | 0 | 32 |
+
+All 72 read RAX before anything writes it. No conditional branch stands
+between any call and that read, so each continuation has one path to it.
 
 **So the answer depends on the entry.**
 
-* **Listed edges.** The meet over 12 direct and 37 or 35 cell sites still
-  defines ECX. Nothing is lost.
+* **Enumerated edges.** The meet over the 49 or 48 transfers still
+  defines ECX. The rules would keep the one fact.
 * **Independent entry.** ECX is undefined at entry. Lowering rejects the
-  read at the third instruction, which refuses the build. No site is
-  gained.
+  read at the third instruction, which refuses the build.
 
-For this one target, a single guarded target and a set cost the same in
-lost facts. What a set adds is other members.
+For this one helper, a single guarded target and a set need the same
+entry fact. What a set adds is other members.
 
 ## The image-closed set, member by member
 
@@ -278,21 +363,29 @@ marked, and its
 | The study said | The count finds |
 | --- | --- |
 | "Every member is treated as having an unknown caller from the start." ([the entry contract](../a2-rec5/comparison.md#combinations-that-change-an-outcome)) | Under Forge's only such contract, at least 20 of 31 members are refused. A member needs the registers its own body reads. That requirement can be read from the body and its direct callees without any caller. A filter judged against entries that are meets over the admitted sites feeds back on itself, so the study's discovery-order veto is open until the filter is defined without that dependence. That was not examined. |
-| What Forge would pay for a caller-independent entry "is not time. It is **proofs**." | For the two targets it pays none. One fact rests on callers, and all 49 and 47 entering sites supply it. |
+| What Forge would pay for a caller-independent entry "is not time. It is **proofs**." | For the one helper at the two targets, the rules would need one caller-derived fact, and all 49 and 48 listed transfers supply it. That is read, not admitted. As published, this cell said "it pays none" and counted 47. |
 | Three groups of caller-derived facts | Seven rules. C2, C5 and C6 were not listed. |
 | "Its tables do not say which member is not a recorded entry." | It is `__CTOR_LIST__`, which is data. |
 | A per-site filter is a part of K0+K3 | It is needed. Three members leave RAX undefined, and at least six besides the target pass. Forge's table analysis has no filter today. It meets every target. |
-| "What an unknown caller costs in Forge. Unmeasured. It decides between a single guarded target and a set." | Counted for the two targets: nothing. So it no longer separates the two. The filter and the policy for a replaced pointer do. |
+| "What an unknown caller costs in Forge. Unmeasured. It decides between a single guarded target and a set." | A site that lists a member does not make its callers unknown, so the question was put wrongly. For the one helper the register side is settled by reading. What separates a single guarded target from a set is the filter, the evidence that a member can occur, and the policy for a replaced pointer. |
 
 The study's verdicts are not restated here. The rows marked
 **insufficient evidence** stay so: for the pointer tables and the cursor
-walks, only the register side was counted. One reversal condition the
-study fixed in advance was met: no admitted fact is lost, so the set goes
-to the maintainer as a reserved decision.
+walks, only the register side was counted.
+
+As published, this section ended: "One reversal condition the study fixed
+in advance was met: no admitted fact is lost, so the set goes to the
+maintainer as a reserved decision." The condition asked for a count of
+admitted facts lost. None was admitted. **The condition is not met as it
+was defined**, and the set stays at insufficient evidence
+*([corrected, F1](../a2-rec5/corrections.md#f1-caller-knowledge) and
+[F2](../a2-rec5/corrections.md#f2-cost-of-a-checked-set))*.
 
 ## Limitations
 
-* Read, not measured. Forge produced none of these numbers.
+* Read, not measured. Forge produced none of these numbers. Both builds
+  stop in recovery before any function here is admitted, so no statement
+  is about an admission, a refusal that occurred, or a call site gained.
 * The archive's function inventory marks all 31 members liftable. That
   flag comes from the A2.1 revision and is not an admission. `_matherr`
   uses SSE instructions, and three members hold calls of shapes that no
@@ -325,6 +418,9 @@ filter. No owner, borrow or lifetime is involved, and none changes.
 | Archive hash against `SHA256SUMS` | Matches `24a433e3…` |
 | Member list against #153's `sets.tsv` | Same counts in both builds: 99 and 98 relocated cells, 25 known code cells, 4 addresses formed by LEA, 32 members, 31 recorded entries |
 | Site list against #153's `sites.tsv` | 37 and 35 cell sites, 13 and 26 other sites |
+| Transfers into the helper, recounted for the corrections | 12 direct calls in each build, 37 and 35 calls through the cell, one Release tail jump: 49 and 48. The archive's `initial-iob` rows are 37 and 34. |
+| ECX before each of the 49 and 48 transfers | Written in the same straight-line run in every case, 1 to 5 rows earlier, with no branch target after the write |
+| RAX after each of the 72 cell calls | A read in every case, with no conditional branch before it |
 | Cited line ranges in Forge at `31ee52a3` | Re-read |
 | Relative links and anchors | Passed |
 | Whitespace | No trailing space, tab or conflict marker |
