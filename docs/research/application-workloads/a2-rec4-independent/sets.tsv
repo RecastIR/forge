@@ -1,0 +1,35 @@
+image	measure	value
+Debug	recorded function entries	321
+Debug	function imports with a loader-published address	69
+Debug	DIR64 relocated cells	99
+Debug	DIR64 cells in .CRT	4
+Debug	DIR64 cells in .data	25
+Debug	DIR64 cells in .rdata	69
+Debug	DIR64 cells in .text	1
+Debug	cells with a known code value	25
+Debug	cells with a known data value	32
+Debug	cells whose value the archive does not record	42
+Debug	distinct code addresses in relocated cells	25
+Debug	distinct code addresses formed by RIP-relative LEA	4
+Debug	LEA-formed addresses that are recorded entries	4
+Debug	PE entry and TLS callbacks	3
+Debug	image-closed set named by this evidence	32
+Debug	members that are recorded entries	31
+Debug	upper bound with every unknown cell a new code address	74
+Release	recorded function entries	250
+Release	function imports with a loader-published address	69
+Release	DIR64 relocated cells	98
+Release	DIR64 cells in .CRT	4
+Release	DIR64 cells in .data	12
+Release	DIR64 cells in .rdata	81
+Release	DIR64 cells in .text	1
+Release	cells with a known code value	25
+Release	cells with a known data value	32
+Release	cells whose value the archive does not record	41
+Release	distinct code addresses in relocated cells	25
+Release	distinct code addresses formed by RIP-relative LEA	4
+Release	LEA-formed addresses that are recorded entries	4
+Release	PE entry and TLS callbacks	3
+Release	image-closed set named by this evidence	32
+Release	members that are recorded entries	31
+Release	upper bound with every unknown cell a new code address	73
