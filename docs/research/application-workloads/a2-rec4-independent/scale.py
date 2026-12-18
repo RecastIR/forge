@@ -137,7 +137,10 @@ def shared_facts(graph, batches):
         while stack:
             node = stack.pop()
             if facts.pop(node, None) is not None:
+                # Finding what a late edge invalidates is work of its own.
                 work["invalidated"] += 1
+                work["positions"] += 1
+                work["edges"] += len(graph.succs[node])
                 stack.extend(graph.succs[node])
 
         work["rechecks"] += len(graph.sites)
@@ -187,7 +190,7 @@ def main():
     if sys.argv[1:] and not timing:
         raise SystemExit("usage: scale.py [--timing]")
 
-    extra = "\tmedian_microseconds\tpeak_kibibytes" if timing else ""
+    extra = "\tmedian_microseconds\trange_microseconds\tpeak_kibibytes" if timing else ""
     print("varied\tdemands\tshared_positions\tlate_batches\tstrategy\t" + "\t".join(COLUMNS) +
           extra)
     for dimension, setting in configurations():
@@ -214,7 +217,8 @@ def main():
                 peak = tracemalloc.get_traced_memory()[1]
                 tracemalloc.stop()
                 observed[name] = (f"{statistics.median(samples[name]) / 1000:.0f}",
-                                  f"{peak / 1024:.0f}")
+                                  f"{min(samples[name]) / 1000:.0f}-"
+                                  f"{max(samples[name]) / 1000:.0f}", f"{peak / 1024:.0f}")
 
         for name, work in results.items():
             print(dimension, setting["demands"], setting["shared"], setting["batches"], name,

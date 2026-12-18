@@ -1,0 +1,5 @@
+image	cell	section	relocated	initial_target	call_sites	loads	stores_with_known_destination	address_formed_by_lea	known_cells_pointing_at_it	cells_with_unrecorded_value
+Debug	0x1c1e0	.data	true	0x1aa50	37	37	0	0	0	42
+Debug	0x27e60	.bss	false	-	1	1	1	0	0	42
+Release	0x18170	.data	true	0x16cc0	35	35	0	0	0	41
+Release	0x23e40	.bss	false	-	1	1	1	0	0	41

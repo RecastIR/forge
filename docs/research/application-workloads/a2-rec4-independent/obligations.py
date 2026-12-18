@@ -301,7 +301,7 @@ def measure(model):
         seen, visits, stepped, functions, independent, entered = model.prefix(producer)
         tagged, cone, everything = model.premises(stepped, cell)
         records.append({
-            "image": image.name, "site": pc, "shape": shape, "cell": cell,
+            "image": image.name, "site": pc, "shape": shape, "cell": cell, "producer": producer,
             "function": image.label(image.owner[pc]), "refusal": reason, "at": at,
             "positions": positions, "edges": edges, "prefix": len(seen), "visits": visits,
             "functions": len(functions), "independent": len(independent), "entered": entered,
@@ -328,7 +328,9 @@ def reloads(model):
             "site": pc, "load": load, "stores": sorted(stores), "opened": opened,
             "values": sorted(f"{kind}:{field}" for kind, field in values),
             "crossed": len(crossed), "calls": len(calls), "tags": tags, "cone": len(cone),
-            "reloads": len(earlier & crossed)})
+            "reloads": len(earlier & crossed),
+            "stack": sum(image.rows[at]["classifier"] == "stack"
+                         or ledger.writes_register(image, at, "rsp") for at in crossed)})
         earlier.add(pc)
     return rows
 
@@ -366,8 +368,8 @@ def main():
     models = {name: Model(image, census.census(image), names, preserving)
               for name, image in images.items()}
     mode = sys.argv[1:] or ["--sites"]
-    require(mode in (["--sites"], ["--summary"], ["--reloads"], ["--anchors"]),
-            "usage: obligations.py [--sites | --summary | --reloads | --anchors]")
+    require(mode in (["--sites"], ["--summary"], ["--reloads"], ["--anchors"], ["--services"]),
+            "usage: obligations.py [--sites | --summary | --reloads | --anchors | --services]")
     if mode == ["--anchors"]:
         print("image\tsite\tfunction\tcall\ttag\tcallee\tcone_functions\tcone_positions\t" +
               "\t".join(TAGS))
@@ -376,20 +378,53 @@ def main():
                 print(*row, sep="\t")
         return
 
+    if mode == ["--services"]:
+        print("image\tservice\ttag\tcall_sites_reachable_from_entry\ttail_jumps")
+        for name, model in models.items():
+            image = model.image
+            calls, tails, tags = Counter(), Counter(), {}
+            for pc in image.order:
+                row = image.rows[pc]
+                if image.owner[pc] not in model.reachable:
+                    continue
+
+                identity = None
+                if row["opcode"].startswith("CALL"):
+                    kind, detail, _ = model.callee(pc)
+                    if kind == "import":
+                        identity = detail
+                        calls[identity[1]] += 1
+                elif (row["opcode"] == "JMP64m" and row["edge"] == "IAT"
+                      and image.owner[pc] in model.recorded):
+                    identity = image.imports[image.rip(pc)]
+                    tails[identity[1]] += 1
+                if identity:
+                    tags[identity[1]] = model.service(identity)
+
+            for service in sorted(tags, key=lambda s: (tags[s], -calls[s] - tails[s], s)):
+                print(name, service, tags[service], calls[service], tails[service], sep="\t")
+        return
+
     if mode == ["--reloads"]:
         print("site\tload\treaching_stores\tvalues\tentry_open\tcrossed\tcalls\t" +
-              "\t".join(TAGS) + "\tcone_functions\tearlier_reloads_crossed")
+              "\t".join(TAGS) + "\tcone_functions\tearlier_reloads_crossed\t"
+              "stack_pointer_writes_crossed")
         for row in reloads(models["Release"]):
             print(f"{row['site']:#x}", f"{row['load']:#x}",
                   ",".join(f"{store:#x}" for store in row["stores"]), ",".join(row["values"]),
                   str(row["opened"]).lower(), row["crossed"], row["calls"],
-                  *(row["tags"][tag] for tag in TAGS), row["cone"], row["reloads"], sep="\t")
+                  *(row["tags"][tag] for tag in TAGS), row["cone"], row["reloads"],
+                  row["stack"], sep="\t")
         return
 
     measured = {name: measure(model) for name, model in models.items()}
     anchor = next(record for record in measured["Debug"] if record["site"] == 0x3c88)
     require((anchor["refusal"], anchor["at"], anchor["positions"], anchor["edges"]) ==
             ("unproved returning call effects", 0x42a3, 24, 23), "Debug anchor calibration")
+
+    edges = set()
+    settled, visits = ledger.reverse_closure(models["Debug"].image, 0x3c81, edges)
+    require((len(settled), visits, len(edges)) == (282, 318, 314), "settled main calibration")
 
     if mode == ["--sites"]:
         print("image\tsite\tshape\tfunction\tas_written\tat\tpositions\tedges\tprefix_positions\t"
@@ -452,6 +487,56 @@ def main():
         line("family: catalogued services lacking a declaration",
              sum(tag == "S1" for tag, _ in services))
         line("family: services outside the catalogue", sum(tag == "S2" for tag, _ in services))
+
+        image = model.image
+        reach = Counter()
+        for pc in image.order:
+            if image.rows[pc]["opcode"].startswith("CALL") and image.owner[pc] in model.reachable:
+                kind, detail, _ = model.callee(pc)
+                if kind == "import":
+                    reach[model.service(detail)] += 1
+        line("entry-reachable call sites of services with a declared effect", reach["S0"])
+        line("entry-reachable call sites of catalogued services without one", reach["S1"])
+        line("entry-reachable call sites of services outside the catalogue", reach["S2"])
+
+        # The same family with each walk stopped at its function boundary.
+        direct = [record for record in iob if record["shape"] != "cell-tail"]
+        local = [ledger.reverse_closure(image, record["producer"]) for record in direct]
+        line("intra-function: sites", len(direct))
+        line("intra-function: positions summed", sum(len(seen) for seen, _ in local))
+        line("intra-function: edge visits summed", sum(visits for _, visits in local))
+        line("intra-function: distinct positions",
+             len(set().union(*(seen for seen, _ in local))))
+        line("intra-function: sites over 256 positions or edge visits",
+             sum(len(seen) > BUDGET or visits > BUDGET for seen, visits in local))
+
+        following, callees = Counter(), Counter()
+        for record in direct:
+            index = image.order.index(record["site"]) + 1
+            tag = "none"
+            while index < len(image.order) and \
+                    image.owner[image.order[index]] == image.owner[record["site"]]:
+                if image.rows[image.order[index]]["opcode"].startswith("CALL"):
+                    tag = model.tag(image.order[index], None)[0]
+                    break
+                index += 1
+            following[tag] += 1
+            callees[model.tag(image.order[index], None)[1]] += tag == "C"
+        for tag, count in sorted(following.items()):
+            line(f"family: next call in address order is tagged {tag}", count)
+
+        # What stands behind the guest function most of those sites call next.
+        entry = int(callees.most_common(1)[0][0], 16)
+        behind = model.closure([entry])
+        outside = 0
+        for pc in image.order:
+            if image.rows[pc]["opcode"].startswith("CALL") and image.owner[pc] in behind:
+                kind, detail, _ = model.callee(pc)
+                outside += kind == "import" and model.service(detail) == "S2"
+        line("family: most common next callee", f"{entry:#x} {image.label(entry)}")
+        line("family: sites calling it next", callees.most_common(1)[0][1])
+        line("family: functions behind it", len(behind))
+        line("family: call sites of services outside the catalogue behind it", outside)
 
 
 if __name__ == "__main__":

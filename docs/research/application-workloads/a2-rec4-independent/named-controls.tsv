@@ -16,4 +16,3 @@ null cell	guest fault	refused	refused	faithful fault	faithful fault
 pointer store of a mid-body address	mid-body	refused	refused	unsupported transfer	unsupported transfer
 exhausted budget	body	budget exhausted	budget exhausted	exact	exact
 ten late edges, limit 8 (8 replays, provable true)	body	refused	refused	exact	exact
-import slot	service	import path	import path	import path	import path

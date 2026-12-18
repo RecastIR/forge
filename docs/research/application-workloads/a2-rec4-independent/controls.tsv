@@ -1,11 +1,12 @@
 strategy	studied	refused	exact	faithful fault	unsupported transfer	spurious fault	WRONG	order_dependent
 per-site	true	295686	351	0	0	0	0	0
 shared	true	295686	351	0	0	0	0	0
-site-closed	true	0	54281	50042	32721	158993	0	0
-image-closed	true	0	172853	50042	32721	40421	0	0
-no guard	false	0	54281	0	0	0	241756	0
-low-dword guard	false	0	54281	38881	32721	158993	11161	0
+site-closed	true	0	54281	43882	38881	158993	0	0
+image-closed	true	0	172853	43882	38881	40421	0	0
+early verdict, check kept	false	295686	11505	1482	1313	5369	0	19318
+no check	false	0	54281	0	0	0	241756	0
+32-bit check	false	0	54281	32721	38881	158993	11161	0
 frame first	false	0	54281	0	0	0	241756	0
-stale shared fact	false	295686	11505	0	0	0	8164	19318
-publish early	false	295686	11505	0	0	0	8164	19318
-# executed cases 296037; per-site and shared verdicts disagree in 0
+early verdict, no check	false	295686	11505	0	0	0	8164	19318
+address-keyed fact, no check	false	294084	1323	0	0	0	630	0
+# executed cases 296037; distinct live values at the call 17; per-site and shared verdicts disagree in 0

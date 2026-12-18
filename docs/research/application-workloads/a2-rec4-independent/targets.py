@@ -94,7 +94,34 @@ def membership(image, sites):
 def main():
     images = ledger.load()
     mode = sys.argv[1:] or ["--shapes"]
-    require(mode in (["--shapes"], ["--sets"]), "usage: targets.py [--shapes | --sets]")
+    require(mode in (["--shapes"], ["--sets"], ["--cells"]),
+            "usage: targets.py [--shapes | --sets | --cells]")
+    if mode == ["--cells"]:
+        print("image\tcell\tsection\trelocated\tinitial_target\tcall_sites\tloads\t"
+              "stores_with_known_destination\taddress_formed_by_lea\t"
+              "known_cells_pointing_at_it\tcells_with_unrecorded_value")
+        for name, image in images.items():
+            _, known, _, unknown = closed(image)
+            sites = [site for site in census.census(image) if site["shape"].startswith("cell-")]
+            for cell in sorted({int(site["field"], 16) for site in sites}):
+                inside = range(cell, cell + 8)
+                loads = stores = leas = 0
+                for pc in image.order:
+                    at = image.rip(pc)
+                    store = image.store(pc)
+                    if store and store[0] == "image":
+                        stores += store[1] < cell + 8 and cell < store[1] + store[2]
+                    elif at in inside:
+                        formed_here = image.rows[pc]["assembly"].startswith("lea ")
+                        leas += formed_here
+                        loads += not formed_here
+                print(name, f"{cell:#x}", image.section(cell)[0],
+                      str(cell in image.relocations).lower(),
+                      f"{known[cell]:#x}" if cell in known else "-",
+                      sum(int(site["field"], 16) == cell for site in sites), loads, stores, leas,
+                      sum(value in inside for value in known.values()), len(unknown), sep="\t")
+        return
+
     if mode == ["--sets"]:
         print("image\tmeasure\tvalue")
         for name, image in images.items():
@@ -137,6 +164,7 @@ def main():
             def count(key):
                 return sum(row[key] for row in rows)
 
+            require(not count("outside"), f"{name} {shape}: a known candidate is outside the set")
             print(name, shape, len(rows), count("known"), count("import"), count("image"),
                   count("outside"), len(rows) - count("known"), count("relocated"),
                   count("entry"), sep="\t")

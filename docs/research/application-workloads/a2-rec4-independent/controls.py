@@ -5,6 +5,12 @@ Recovery sees only the static class of each prefix operation. The concrete machi
 what the operation does to the cell. Every program, executed path and discovery order in scope
 is enumerated. The script exits non-zero if a strategy under study ever continues at a body
 other than the guest's own target, or if a deliberately broken variant is not caught.
+
+Much of the result follows from how each strategy is defined. A strategy that compares the
+live value before the frame changes cannot continue elsewhere, and a verdict taken on the
+settled graph cannot depend on discovery order. The broken and degraded variants show which
+single defect removes each property. Import precedence, protected returns and facts that
+depend on the edge under review are outside this machine.
 """
 
 import itertools
@@ -17,6 +23,7 @@ MID = F + 8                                             # inside F's body
 HIGH = F ^ (1 << 32)                                    # equals F in the low 32 bits only
 IMPORT = 0x7FF800001000                                 # loader-published import address
 ENTRIES = {F, G, H}
+INSIDE = {entry + 8 for entry in ENTRIES | {IMPORT}}    # not the start of anything
 TAKEN = {F, G}                                          # entries whose address the image forms
 BUDGET, REPLAYS = 2, 8
 
@@ -53,10 +60,10 @@ def reference(value):
         return ("body", value)
     if value == IMPORT:
         return ("service", value)
-    return ("mid-body", value) if value == MID else ("guest fault", value)
+    return ("mid-body", value) if value in INSIDE else ("guest fault", value)
 
 
-def proof(paths, budget=BUDGET):
+def proof(paths, budget=BUDGET, trusted=()):
     """The per-site preservation proof over the visible paths, or the first refusal."""
     for independent, operations in paths:
         if independent is not None:
@@ -65,7 +72,7 @@ def proof(paths, budget=BUDGET):
             return "budget exhausted"
         for name in operations:
             seen = OPERATIONS[name][0]
-            if seen != "clean":
+            if seen != "clean" and seen not in trusted:
                 return REFUSALS[seen]
     return None
 
@@ -98,10 +105,13 @@ def admit(strategy, paths, order):
             # A new incoming edge discards the site verdict. Prefix facts stay valid.
             shared_proof([paths[index] for index in order[:count]], facts)
         return shared_proof(settled, facts)
-    if strategy in ("stale shared fact", "publish early"):
-        # Both keep the verdict reached on the first discovered path.
+    if strategy.startswith("early verdict"):
+        # The verdict reached on the first discovered path is never revisited.
         return proof([paths[order[0]]])
-    return None      # the finite-set strategies and their broken guards admit on storage alone
+    if strategy == "address-keyed fact, no check":
+        # A fact about the cell's address survives the reuse of that address.
+        return proof(settled, trusted=("allocator",))
+    return None      # the finite-set strategies and their broken checks admit on storage alone
 
 
 def execute(strategy, value):
@@ -114,9 +124,9 @@ def execute(strategy, value):
         if value not in TAKEN | {IMPORT}:
             return events, ("fault", None)
         target = value
-    elif strategy in ("no guard", "stale shared fact", "publish early"):
+    elif strategy.endswith("no check"):
         target = F
-    elif strategy == "low-dword guard":
+    elif strategy == "32-bit check":
         events.append("guard")
         if value & 0xFFFFFFFF != F & 0xFFFFFFFF:
             return events, ("fault", None)
@@ -169,9 +179,12 @@ def programs():
 
 
 STUDIED = ("per-site", "shared", "site-closed", "image-closed")
-# The first three are the site-closed set with a defective check. The last two are proofs that
-# keep a verdict a later edge has invalidated and then omit the check.
-BROKEN = ("no guard", "low-dword guard", "frame first", "stale shared fact", "publish early")
+# The first three are the site-closed set with a defective check. The last two are proofs
+# with one unsound step and no check. Each must be caught continuing at a wrong body.
+BROKEN = ("no check", "32-bit check", "frame first", "early verdict, no check",
+          "address-keyed fact, no check")
+# The same unsound proof with the check kept. It may fault. It must never be wrong.
+DEGRADED = ("early verdict, check kept",)
 NAMED = (
     ("provable positive", ((None, ("disjoint store", "read-only service")),), 0),
     ("partial overwrite, low byte", ((None, ("low byte store",)),), 0),
@@ -215,25 +228,34 @@ def main():
             print(name, reference(value)[0],
                   *(judge(strategy, paths, order, taken) for strategy in STUDIED), sep="\t")
 
-        tight = proof(((None, ("nop", "nop", "nop")),))
-        print("exhausted budget", "body", tight, tight, "exact", "exact", sep="\t")
+        long = ((None, ("nop", "nop", "nop")),)
+        tight = proof(long)
+        print("exhausted budget", "body", tight, tight,
+              *(judge(strategy, long, (0,), 0) for strategy in STUDIED[2:]), sep="\t")
         verdict, replays, provable = replay_limit()
+        late = ((None, ("nop",)),) * 10
         print(f"ten late edges, limit {REPLAYS} ({replays} replays, provable {provable})".lower(),
-              "body", verdict, verdict, "exact", "exact", sep="\t")
-        print("import slot", "service", *("import path" for _ in STUDIED), sep="\t")
+              "body", verdict, verdict,
+              *(judge(strategy, late, tuple(range(10)), 9) for strategy in STUDIED[2:]), sep="\t")
         return
 
     if sys.argv[1:]:
         raise SystemExit("usage: controls.py [--named]")
 
-    tallies = {strategy: Counter() for strategy in STUDIED + BROKEN}
+    tallies = {strategy: Counter() for strategy in STUDIED + DEGRADED + BROKEN}
     unstable = Counter()
+    live = set()
     disagreements = cases = 0
     for paths in programs():
         orders = list(itertools.permutations(range(len(paths))))
         for taken in range(len(paths)):
             cases += 1
-            for strategy in STUDIED + BROKEN:
+            independent, operations = paths[taken]
+            value = F if independent is None else independent
+            for name in operations:
+                value = OPERATIONS[name][1](value)
+            live.add(value)
+            for strategy in STUDIED + DEGRADED + BROKEN:
                 outcomes = {judge(strategy, paths, order, taken) for order in orders}
                 unstable[strategy] += len(outcomes) > 1
                 for outcome in outcomes:
@@ -247,13 +269,13 @@ def main():
     for strategy, tally in tallies.items():
         print(strategy, str(strategy in STUDIED).lower(), *(tally[name] for name in classes),
               unstable[strategy], sep="\t")
-    print(f"# executed cases {cases}; per-site and shared verdicts disagree in {disagreements}")
+    print(f"# executed cases {cases}; distinct live values at the call {len(live)}; "
+          f"per-site and shared verdicts disagree in {disagreements}")
 
     failures = [strategy for strategy in STUDIED
                 if tallies[strategy]["WRONG"] or unstable[strategy]]
-    missed = [strategy for strategy in BROKEN
-              if not tallies[strategy]["WRONG"] and not unstable[strategy]]
-    # A zero-operation IAT slot never reaches the local rule: ownership is tested first.
+    failures += [strategy for strategy in DEGRADED if tallies[strategy]["WRONG"]]
+    missed = [strategy for strategy in BROKEN if not tallies[strategy]["WRONG"]]
     if failures or missed or disagreements or proof(((None, ("nop",) * 3),)) is None:
         raise SystemExit(f"K1 violated: {failures}; broken variants not caught: {missed}")
 
