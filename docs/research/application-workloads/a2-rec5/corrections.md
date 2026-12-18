@@ -218,6 +218,8 @@ of guest addresses is read directly from source.
 | Protocol text above its departures | Byte-identical to the published revision. |
 | Scope and whitespace | Only the two study directories and `docs/README.md`. `git diff --check` passed. |
 | #154, #157, #158 and #159 | Not read. Independence from #154 is kept. |
+| Trial merges with the heads of #154, #156, #157, #158 and #159 | No conflict in any. Only the result was read. |
+| #153's record | Still no comment and no review on 2026-12-18. Its head is still `9d8e0d56`. |
 | The rev.ng diagram | **Not rendered.** No renderer was installed. |
 | Build, tests, `make format-check`, `make lint`, `make sanitize`, guest execution, hosted jobs, native qualification | **Not run.** Markdown only, and the assignment forbids them. |
 

@@ -389,8 +389,9 @@ read-only count.
   its tree.
 * Every statement about what Forge would admit, lose or gain at the two
   anchors is a reading of the rules. Both builds stop in recovery.
-* #156 was read as a report. Its code was not reviewed, and none of its
-  tests was run here.
+* #156 was read for what it reports and for which files it changes. Its
+  code was not reviewed for correctness, and none of its tests was run
+  here.
 * ElevatorII, x86recomp and N64Recomp were read as documents.
 * The combinations in the comparison are analyses. None exists as code.
 * Two builds of one C program from one toolchain. They say nothing about
@@ -431,6 +432,7 @@ No sanitizer ran. No component was instrumented or exercised.
 | Links to the drafts and their anchors, at the revisions named | Passed |
 | Other external links | Every pinned GitHub file and commit exists. Five of six other links loaded when the study was published. The 2016 DOI redirects to its publisher, which refused the automated request. They were not all fetched again for the corrections. |
 | The rev.ng diagram | **Not rendered.** No renderer was installed. Its syntax was read by eye. |
+| Trial merges with the heads of #154, #156, #157, #158 and #159 | No conflict in any. Only the result was read. |
 | Scope of the diff | Only this directory, the follow-up's directory and two entries in `docs/README.md` |
 | Whitespace | `git diff --check` passed |
 | Build, tests, format, lint, sanitizers, guest execution, hosted jobs, native qualification | **Not run.** Markdown only, and the study's constraints forbid them. |

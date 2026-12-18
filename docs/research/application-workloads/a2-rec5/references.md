@@ -356,7 +356,9 @@ the three was opened, and nothing in this study comes from them.
 * **A2.REC.6 is not begun here.** #159 carries that name. This study
   proposes no follow-up of its own and takes nothing from it.
 * **None touches this study's two directories**, by the directory
-  listing above.
+  listing above. A trial merge of this branch with each of the three
+  heads, and with the heads of #154 and #156, produced a tree with no
+  conflict. `git merge-tree` reports that without any file being read.
 
 ## Repeating the checks
 
