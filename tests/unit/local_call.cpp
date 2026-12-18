@@ -412,8 +412,6 @@ namespace {
               "RAX must receive the full guest pointer only on success");
     }
 
-    // Source recovery is base-independent. No executable can use the
-    // disjointness fact with an image reservation covering the stack.
     const Value *stackIndex(const Value *address, StringRef name) {
         const auto *gep = dyn_cast<GetElementPtrInst>(address);
         if (!gep || gep->getNumIndices() != 1) {
@@ -610,6 +608,8 @@ namespace {
               "selector reload bypassed JA");
     }
 
+    // Source recovery is base-independent. No executable can use the
+    // disjointness fact with an image reservation covering the stack.
     void checkStackConflict(const AnalyzedImage &analysis) {
         LLVMContext context;
         ExecutableReadiness readiness;
@@ -636,31 +636,42 @@ namespace {
         }
     }
 
+    void reportSwitch(const x86::RecoveredFunction &fn, const x86::GuestBlock &block,
+                      const x86::RelativeTable &table) {
+        check(!block.steps.empty() && block.exit == x86::Flow::Indirect &&
+                  block.successors.size() == table.count,
+              "incomplete switch or fallthrough");
+        const auto branch = llvm::find_if(fn.graph, [&](const auto &row) {
+            const auto &steps = row.second.steps;
+            return !steps.empty() && steps.back().rva == table.guardRva;
+        });
+        check(branch != fn.graph.end(), "missing switch guard block");
+
+        const auto &guard = branch->second.steps.back();
+        const auto &edges = branch->second.successors;
+        check(guard.flow == x86::Flow::Conditional && guard.admitsTaken() &&
+                  guard.admitsFallthrough() && edges.size() == 2 &&
+                  edges[0] == guard.relativeTarget() && edges[1] == guard.next &&
+                  fn.graph.contains(edges[0]) && fn.graph.contains(edges[1]),
+              "missing switch default or in-range edge");
+        outs() << "switch " << block.steps.back().rva << ' ' << table.compareRva << ' '
+               << table.guardRva << ' ' << table.loadRva << ' ' << table.tableRva << ' '
+               << edges[0];
+        for (const auto target : block.successors) {
+            check(fn.graph.contains(target), "unpartitioned switch target");
+            outs() << ' ' << target;
+        }
+
+        outs() << '\n';
+    }
+
     void report(const x86::RecoveredFunctionGroup &group) {
         for (const auto &[rva, fn] : group.functions()) {
             outs() << "body " << rva << ' ' << fn.mayReturn << '\n';
             for (const auto &[leader, block] : fn.graph) {
-                if (!block.table) {
-                    continue;
+                if (block.table) {
+                    reportSwitch(fn, block, *block.table);
                 }
-
-                const auto &table = *block.table;
-                check(block.exit == x86::Flow::Indirect && block.successors.size() == table.count,
-                      "incomplete switch or fallthrough");
-                const auto *guard = fn.instructionContaining(table.guardRva);
-                check(guard && guard->flow == x86::Flow::Conditional && guard->admitsTaken() &&
-                          guard->admitsFallthrough(),
-                      "missing switch default");
-                outs() << "switch " << block.steps.back().rva << ' ' << table.compareRva << ' '
-                       << table.guardRva << ' ' << table.loadRva << ' ' << table.tableRva << ' '
-                       << guard->relativeTarget();
-
-                for (const auto target : block.successors) {
-                    check(fn.graph.contains(target), "unpartitioned switch target");
-                    outs() << ' ' << target;
-                }
-
-                outs() << '\n';
             }
 
             for (const auto &[pc, site] : fn.calls) {
