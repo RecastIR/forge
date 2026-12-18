@@ -219,13 +219,24 @@ exercise. Its parts:
 * **The set.** The entries the image can name without arithmetic: code
   addresses in relocated cells, code addresses formed by a RIP-relative
   LEA in decoded code, the PE entry and the TLS callbacks. #153 defined this
-  set as its strategy S2b and [counted it][s153-sets]: 32 per build, of
-  which 31 are recorded function entries, and at most 74 in Debug and 73 in
-  Release if every cell with an unrecorded value held a new code address
-  *(observed)*. The member that is not a recorded entry is
-  `__CTOR_LIST__`, a data label inside `.text`. It is left out, so 31
-  remain
-  *([amended](protocol.md#amendments-after-the-follow-up))*.
+  set as its strategy S2b and [counted it][s153-sets] *(observed)*:
+
+  | Named by | Per build |
+  | --- | ---: |
+  | Distinct code addresses in relocated cells | 25 |
+  | Distinct code addresses formed by a RIP-relative LEA | 4 |
+  | The PE entry and two TLS callbacks | 3 |
+  | **Named addresses** | **32** |
+  | Of those, a data label inside `.text`: `__CTOR_LIST__`, one of the 25 | 1 |
+  | **Function entries** | **31** |
+
+  A set of entries holds the 31. The thirty-second address is not code
+  and cannot be entered. #153 also gives an upper bound, 74 in Debug and
+  73 in Release, for the case that each of the 42 and 41 cells with an
+  unrecorded value holds a new code address. With `__CTOR_LIST__` left
+  out that is 73 and 72 entries: 31 + 42 and 31 + 41
+  *([amended](protocol.md#amendments-after-the-follow-up);
+  [corrected, F2](corrections.md#f2-cost-of-a-checked-set))*.
 * **Why it is not a proof.** A program may form a code address by
   arithmetic. An LEA in code that was never decoded is not seen. The claim
   is conditional on those premises, and a miss is reported.
@@ -252,10 +263,13 @@ exercise. Its parts:
   the continuation's facts as strong as the site demands, at the price of
   reporting a miss for a member that would leave a read undefined.
   The count shows it is needed and new. Three members leave RAX
-  undefined, and at least six besides the initial target pass at each of
-  the 72 cell sites. Forge's table analysis has no filter today. It meets
-  every target, at entry and at return
-  *([amended](protocol.md#amendments-after-the-follow-up))*.
+  undefined, and at least six besides the initial target are
+  register-compatible at each of the 72 cell sites. Forge's table
+  analysis has no filter today. It meets every target, at entry and at
+  return *([amended](protocol.md#amendments-after-the-follow-up))*.
+  Being register-compatible is the weakest of three conditions
+  ([below](#what-a-checked-set-costs)). How the filter should be defined
+  is left to later work.
 * **The lowering.** A bounded table already has the shape, in two
   switches ([L764–L813][tables-code]). `checkedTableTarget` switches on the
   full-width guest address with a control fault as its default.
@@ -274,6 +288,43 @@ question does not cover.
 caller-derived fact. An entry at an arbitrary offset has no enumerated
 predecessor, so Forge's strict definedness proofs would have nothing to
 stand on.
+
+## What a checked set costs
+
+*([corrected, F2](corrections.md#f2-cost-of-a-checked-set))* As published,
+this study concluded from the follow-up that a set "costs a table and a
+per-site filter, not proofs". The count cannot carry that conclusion. It
+answers one of three questions about a member, for one helper, by
+reading.
+
+| Question about listing member M at site S | What settles it | State of the evidence |
+| --- | --- | --- |
+| **Register compatibility.** Does S define what M reads, and M what S's continuation reads? | M's body and S's straight-line run | Read for the 72 cell sites: 9 Debug and 7 Release members by reading, 18 and 20 not decided |
+| **Evidence that M can occur at S.** | A store, relocation or address formation that puts M's address where S loads it | **None for any member but the initial target.** #153 found no store whose destination is known to be either cell. |
+| **Coverage.** Does S's list hold every legal destination, in every incoming state it can arrive with? | A proof about every write to the cell | **Absent**, and no check supplies it. This is the first fact a set would have to trade against a located miss. |
+
+[One member](../a2-rec5-callers/README.md#three-questions-a-member-has-to-answer)
+shows the gap. `__p__fmode` reads no register and writes RAX, so it is
+register-compatible at all 72 sites. Nothing is seen to put its address
+in the cell those sites call through, and listing it would bring no site
+closer to holding every legal destination. It would add 72 arms and 72
+entering edges for no execution that is known to exist.
+
+**What stays unresolved, and is not priced by any figure here:**
+
+| Open item | Why the count does not close it |
+| --- | --- |
+| Address facts | A set joins the pointer facts of every member's arguments and result. Forge decides them in an analysis that runs only after recovery succeeds, and recovery stops at both anchors. `__p__fmode` and the helper already differ here: one returns a pointer to an integer, the other a stream. |
+| Per-site eligibility | Whether RDX and R8 are defined at a site is a flow fact across joins and callees. 18 Debug and 20 Release members are undecided for that reason. |
+| Discovery order (V8) | Membership depends on entry and return summaries that depend on which sites list the member ([below](#what-a-run-time-choice-does-to-caller-knowledge)). No order-independent definition was examined. |
+| Code growth | One arm per member per site, and possibly a second body for a member whose entry facts weaken. Neither was measured. Forge's emitted size is not recorded for either build. |
+| Run-time cost | A search and the capture of all eight non-volatile registers at each site. Neither was measured. The application does not run. |
+| Evidence of occurrence | The count has none, as above. Without it a list is a guess that happens to type-check on registers. |
+
+So the cost of a set is **not established**. Storage is the one part that
+can be bounded from the inventories, and it is small
+([below](#target-counts-and-lookup-storage)). Filter design and any
+experiment are later work.
 
 ## What a run-time choice does to caller knowledge
 
@@ -403,7 +454,7 @@ Where each remaining obligation goes:
 | Startup stack probe at `c929` | Open | Open, unchanged |
 | Switch guards in Release `main` | Two of three match no documented form. Nothing in `main` can publish. | Open, unchanged. The frozen experiment on #129 staged all thirteen reloads and still stopped at the jump `175d2`. |
 | New under K2 | — | A build-time marking of every checked site. The scope note asks for it. At #156 the recovered call carries the flag and only a test executable prints it. No run-time attribution is specified. |
-| New under K0+K3 | — | A caller-independent contract for every set member, a reported-miss channel, and a readiness report that marks such sites as unproved |
+| New under K0+K3 | — | An entry requirement for every set member that is read from its own body, a per-site filter that does not depend on discovery order, evidence that each listed member can occur, a located miss, and a readiness report that marks such sites as unproved |
 
 **P4 held.** Granting identity at both anchors leaves TLS, startup, switch
 and service obligations open in both builds. The call question is
@@ -423,19 +474,36 @@ All observed, from the frozen inventories.
 | Indirect call sites | 134 | 126 |
 | Sites that do not call through an import slot | 50 | 61 |
 | Function imports | 69 | 69 |
-| Image-closed code-pointer set | 32 | 32 |
-| The same if every unrecorded cell were a new code address | 74 | 73 |
+| Addresses named by the image-closed rule | 32 | 32 |
+| Of those, function entries, after leaving out `__CTOR_LIST__` | 31 | 31 |
+| Cells whose value the archive does not record | 42 | 41 |
+| Entries if every such cell held a new function entry | 73 | 72 |
 
 ### Target counts and lookup storage
 
-Estimates. Each is `entries × entry width` with both factors shown. A
-sparse entry is assumed to be a 64-bit guest address and a 64-bit body
-reference, 16 bytes. A dense entry is assumed to be 8 bytes.
+Estimates, under four assumptions that are choices of this study
+*([corrected, F2](corrections.md#f2-cost-of-a-checked-set))*:
 
-| Design | Entries | Storage, Debug | Storage, Release | Comparisons at most |
+1. **Storage** is `entries × entry width` for one shared table. A sparse
+   entry is a 64-bit guest address and a 64-bit body reference, 16 bytes.
+   A dense entry is 8 bytes. Forge's lowering today is a per-site switch
+   and holds no such table, so this column prices a form Forge does not
+   emit.
+2. **Comparisons** are probes of a balanced binary search over n sorted
+   full-width addresses, at most ⌊log₂ n⌋ + 1. Each probe is one compare
+   and up to two conditional branches. A chain of equality tests would
+   take up to n. Which form LLVM picks for a switch is unknown.
+3. **The upper bound** on the set assumes every cell with an unrecorded
+   value holds a distinct new function entry, that every LEA that forms a
+   code address is in the archived disassembly, and that no code address
+   is formed by arithmetic. The last two are premises of the set, not
+   facts.
+4. **No per-site filter** is applied, because none is defined.
+
+| Design | Entries | Storage, Debug | Storage, Release | Probes at most |
 | --- | --- | --- | --- | --- |
 | K0, K2: one target per site | 1 | none | none | 1 |
-| K0+K3, image-closed set | 32, at most 74 and 73 | 512 B, at most 1,184 B | 512 B, at most 1,168 B | 5, at most 7 |
+| K0+K3, image-closed set | 31, at most 73 and 72 | 496 B, at most 1,168 B | 496 B, at most 1,152 B | 5, at most 7 |
 | K0+K3 over every recorded entry | 321 and 250 | 5,136 B | 4,000 B | 9 and 8 |
 | Import addresses | 69 | 1,104 B | 1,104 B | 7 |
 | K3 as x86recomp builds it: dense, one entry per text byte | 106,952 and 94,120 | 855,616 B | 752,960 B | bounds check and one load |
@@ -443,18 +511,25 @@ reference, 16 bytes. A dense entry is assumed to be 8 bytes.
 | K0+K4, upper bound: every instruction row | 28,239 and 24,556 | 451,824 B | 392,896 B | 15 |
 | K0+K5: one entry per text byte | 106,952 and 94,120 | 855,616 B | 752,960 B | bounds check and one load |
 
-If every non-import site carried its own copy of the largest set, Debug
-would hold 50 × 74 = 3,700 case arms and Release 61 × 73 = 4,453. That is
-an upper bound before any per-site filter.
+As published, the K0+K3 row gave 32 entries, 512 B, and at most 74 and
+73 entries in 1,184 B and 1,168 B. Those counted `__CTOR_LIST__` as an
+entry.
 
-Lookup storage is small under every design. It does not separate them.
+In the per-site form Forge emits, the measure is case arms. If every
+non-import site listed all 31 entries, Debug would hold 50 × 31 = 1,550
+arms and Release 61 × 31 = 1,891. At the upper bound it is 50 × 73 =
+3,650 and 61 × 72 = 4,392. Each is before any per-site filter.
+
+Lookup storage is small under every design. It does not separate them,
+and it is the only part of a set's cost that these inventories bound
+([what stays unresolved](#what-a-checked-set-costs)).
 
 ### Code growth
 
 | Design | Figure | Label |
 | --- | --- | --- |
 | K0, K2 | No added bodies | Observed by reading: the target body is already emitted. |
-| K0+K3 | No added bodies. Each member needs one body whose facts do not depend on callers. Whether today's body can serve is the unknown below. | Unknown |
+| K0+K3 | One switch arm per listed member per site: between 1,550 and 3,650 arms in Debug and 1,891 and 4,392 in Release with no filter. Whether a member whose entry facts weaken needs a second body is not known. | Unknown. The arm counts are estimates. No emitted size is measured. |
 | K0+K5 | ElevatorII's output is 51× the size of code compiled natively from source for the same benchmark, and 43× to 57× by benchmark. The paper gives no ratio to the x86-64 input. No figure for `qrencode` follows: no native ARM64 build of it is in the evidence. | Published, for SPEC. As published, this study called the ratio "51× the input's code" and multiplied both builds' `.text` by it. Those byte counts are withdrawn *([corrected, C1](corrections.md#c-published-baselines))*. |
 | K0+K5, decode work | 106,952 decode starts against 28,239 archived instruction rows: 3.79 times as many in Debug. 3.83 in Release. | Estimate |
 | Forge's own emitted size for either build | — | Unknown. No committed measurement. |
@@ -469,7 +544,7 @@ in the body of the paper; its abstract says "2-3% hot code")*.
 | --- | --- | --- |
 | K0, and K2 in the adjacent-load form | Nothing. One full-width comparison is already emitted for a register call to an import or to a target that a RIP-relative load proved ([L827–L838][lower]). | Observed by reading |
 | K2 carried to the Release forms | New lowering for each of three forms: a call from memory, a call through a register loaded elsewhere, and a tail jump. None has a comparison today. Each needs its own evidence for the order of load, fault, check and frame change. Not priced *([corrected, A4](corrections.md#a-decision-record))*. | Unknown |
-| K0+K3 | A range test for import addresses, then a search of at most 7 comparisons, or a switch that LLVM may lower as a table. Which form LLVM chooses is unknown. | Estimate |
+| K0+K3 | A range test for import addresses, then a search of at most 7 probes, or a switch that LLVM may lower as a table. Which form LLVM chooses is unknown. | Estimate |
 | K0+K3, non-volatile registers | Capture and check of all eight, where today only the callee's known-modified subset is handled. The size of today's subsets is unknown. | Estimate |
 | K0+K5 | A bounds check, a table load and an indirect branch, on every indirect branch **and every return** | Published description |
 
@@ -500,7 +575,7 @@ before a formatted write, not one inside an inner loop.
 | Forge, K0 | The Debug family's 37 walks visit 21,872 positions, of which 1,218 are distinct, and carry 96,624 tagged premises, of which 4,389 are distinct. | [#153's model][s153-summary] | Observed in a model, not in the compiler |
 | Forge, K1 | A shared proof took 60 µs against 14 µs for one demand, and 1,909 µs against 826 µs for 64. A finite set took 3 µs and 14 µs. | [#153's synthetic harness][s153-timing] | Observed in a harness, not in the compiler |
 | K2 | One scan of the decoded instructions for stores to the cell and for its address | — | Estimate |
-| K0+K3 | One pass over 99 and 98 relocated cells and over the decoded LEAs, repeated to a fixed point. At most 3,700 and 4,453 site-and-member checks. | — | Estimate |
+| K0+K3 | One pass over 99 and 98 relocated cells and over the decoded LEAs, repeated to a fixed point. At most 3,650 and 4,392 site-and-member checks in each round. The number of rounds, and whether replays from the root add to them, is not known. | — | Estimate |
 | rev.ng 2016 | About 110 s for one ARM program of 305 KiB on average | AMD Opteron 8378, 32 GiB, coreutils, static | Published |
 | rev.ng 2017, time | 44.57 s for `ls` built for x86-64, 31.59 s on a development branch | Intel i7-6820HQ at 2.7 GHz, 32 GiB, ten runs | Published |
 | rev.ng 2017, memory | For `ls`: 1.78 GiB on MIPS and 1.19 GiB on ARM, reduced to 899 MiB and 476 MiB on a development branch, in what the paper calls preliminary testing | Not stated. The paper says its test servers have differing hardware, and it gives the machine above for timing only *([corrected, C4](corrections.md#c-published-baselines))*. | Published |
@@ -589,8 +664,10 @@ it admits for refusals elsewhere.
   each site's set need the group analysis that runs only after an anchor
   is admitted.
 
-So at the two cell targets K0+K3 costs a table and a per-site filter, not
-proofs.
+As published, this section concluded: "So at the two cell targets K0+K3
+costs a table and a per-site filter, not proofs." That is withdrawn. The
+count settles the register side for one helper and
+[leaves the rest open](#what-a-checked-set-costs).
 
 **How it was defined.** One read-only pass per build, with no change
 to admission. For each member of the image-closed set, count the admitted
@@ -598,6 +675,13 @@ facts in its body that depend on an enumerated caller, by the three groups
 above. For each of the 50 and 61 non-import sites, record the size of its
 filtered set. The decisive figure is admitted facts lost per call site
 gained. This is the [follow-up](README.md#one-follow-up).
+
+**What the follow-up could and could not deliver.** The decisive figure
+needs admitted facts and gained call sites. Neither build passes
+recovery, so the pass had neither to count. It delivered what the rules
+would need, read from the instruction rows. The test fixed in advance,
+"if the number is small, K0+K3 costs a table", was therefore never run as
+defined, and its small-number branch cannot be claimed.
 
 ## Other guest instruction sets
 
@@ -735,16 +819,42 @@ Correctness first, then cost and portability, as the protocol requires.
 | K0 | Only by refusing every program that has one | None | None | Grows with the prefix: 453 positions to the PE entry at `3c88` | The rule is. The shapes are x64 and MinGW. |
 | K1 | As K0 | None | None | No precision gained. Slower in #153's harness. | As K0 |
 | K2 | No | Debug: the cell proof. Release: none as written. | None | Removes the prefix proof for this shape | Yes. It is a comparison. |
-| K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate)* | None at the two cell targets, counted after publication. Address facts are not counted. The per-site filter is new analysis. | Yes, with a mode in the key |
-| K0+K4 | Yes, plus block starts | As K0+K3 | Uniform state at every block. 3.20× against 2.25× in rev.ng's own same-ISA comparison *(published)*. | Larger than K0+K3, by argument: every block gains an unknown predecessor | Yes |
+| K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate, not measured)* | **Not established.** The register side is read for one helper. Address facts, per-site eligibility, discovery order and code growth are open. The per-site filter is new analysis. | Yes, with a mode in the key |
+| K0+K4 | Yes, inside the set, which also holds block starts | As K0+K3 | A uniform state at every listed block start. Not measured. rev.ng's 3.20× against 2.25× compares two whole configurations and does not price it. | Larger than K0+K3, by argument: a listed block start is entered in the middle of a function, so facts that hold along the fall-through path are met with each listing site's state | Yes |
 | K0+K5 | Yes, by construction | As K0+K3 | 2.48× to 3.40× against native, and output 51× the size of natively compiled code, in ElevatorII *(published, on SPEC)* | All caller facts lost | Cost varies by ISA |
 
-K1 is dominated by K0: it changes no row. K0+K4 and K0+K5 are dominated
-for calls by K0+K3: neither changes a row that a census site can exercise,
-and each costs more. That leaves K0, K2 and K0+K3. K0+K3's one unknown is
-now counted in part: no fact is lost at the two cell targets, and address
-facts are not counted. It is still not ranked on cost here
+K1 is dominated by K0: it changes no row.
+
+**All three combinations preserve a legally replaced pointer**, each
+inside what it compiles
+*([corrected, D3](corrections.md#d-forge-facts-and-framing))*. As
+published, the summary called K0+K3 "the only design studied" that does.
+The table above never said so. What sets K0+K3 apart is narrower, and
+part of it is not measured:
+
+- **Observed.** Neither K0+K4 nor K0+K5 changes a row that a census site
+  can exercise. No site in either build has an interior target, so their
+  extra coverage has no consumer here.
+- **By argument, not measured.** Each would cost Forge more than K0+K3:
+  K0+K4 in mid-function entries, K0+K5 in every caller-derived fact. The
+  only figures are published ones for other systems on other programs.
+- **Not established.** What K0+K3 itself costs
+  ([above](#what-a-checked-set-costs)).
+
+So K0+K4 and K0+K5 are ranked below K0+K3 for calls on these two builds.
+That leaves K0, K2 and K0+K3, and K0+K3 is not ranked on cost
 *([amended](protocol.md#amendments-after-the-follow-up))*.
+
+**Evidence that would change the ranking:**
+
+| Evidence | Effect |
+| --- | --- |
+| A call site, in these builds or another workload, whose legal target is inside a function or is not a recorded entry | K0+K4's or K0+K5's extra rows gain a consumer, and "no census site can exercise it" stops holding. |
+| A demonstration that no per-site filter can be defined independently of discovery order | K0+K3 falls to V8, and K0+K4 with it, since it filters the same way. K0+K5 needs no discovery and becomes the only combination left that preserves a replacement. |
+| A measurement of the reads Forge would refuse at entries with no enumerated caller, against the facts a set weakens | It replaces the two "by argument" lines above with figures, in either direction. |
+| Evidence that a member other than the initial target can occur at a cell site | K0+K3 gains its first preserved execution over K2. Without it, K0+K3 and K2 preserve the same executions at those sites. |
+| A workload in which a legally replaced pointer is observed, or shown not to occur | It decides whether preserving a replacement is worth any of the three. Today there is one program-written callback cell per build and no observation. |
+| A guest with fixed-width instructions | K0+K5's cost in decode starts falls to a linear sweep, and its rank on that guest is a separate question. |
 
 ## Limits
 

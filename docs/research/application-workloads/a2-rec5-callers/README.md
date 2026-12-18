@@ -40,7 +40,7 @@ made. It is withdrawn.
 | **Transfers that enter the helper** | **49** | **48** |
 | Of those, ECX written in the straight-line run before the transfer | 49 | 48 |
 | Call continuations whose first use of RAX is a read | 37 of 37 | 35 of 35 |
-| Entries that could take each call, of 31 | 9 to 28 | 7 to 28 |
+| Members that are register-compatible with each cell call, of 31 | 9 to 28 | 7 to 28 |
 
 The one fact is that ECX is defined at entry.
 
@@ -62,10 +62,12 @@ Three findings follow.
    lost and the build is refused. At least 20 of the 31 functions in the
    image-closed set fail the same way. A set needs an entry that supplies
    what each member's own body reads.
-3. **The initial target is not the only entry that could take a call.**
-   At least six other members pass at every site. A set is therefore
-   larger than a single guarded target everywhere, and it needs a per-site
-   filter that Forge does not have.
+3. **The initial target is not the only member that is
+   register-compatible.** At least six other members are, at every cell
+   site. That is the weakest of
+   [three questions](#three-questions-a-member-has-to-answer) a member has
+   to answer, and the only one this count answers. Nothing here shows that
+   any of the six can occur at those sites.
 
 The study fixed two readings in advance. Neither can be claimed as it was
 written. The first was that only the initial target could take the call.
@@ -291,6 +293,47 @@ What the set would cost under each rule:
 A member passes at a site when the site defines every register the member
 reads at entry, and the member leaves RAX defined if the continuation
 reads it. All 72 cell sites write RCX, and all 72 read RAX afterwards.
+"Passes" means **register-compatible** and nothing more.
+
+### Three questions a member has to answer
+
+*([corrected, F2](../a2-rec5/corrections.md#f2-cost-of-a-checked-set))* As
+published, this section read as if passing made a member a candidate for
+the site. Three separate things have to hold, and the count reaches only
+the first.
+
+| Question | What would answer it | Answered here |
+| --- | --- | --- |
+| **Register compatibility.** Does the site define what the member reads, and does the member define what the continuation reads? | The member's body and the site's straight-line run | Yes, for the members decided by reading |
+| **Evidence that the destination can occur.** Can the member's address be the value in this cell at this call? | A store, a relocation or an address formation that puts it there | **No.** #153 found no store whose destination is known to be [either cell][s153-cells]. |
+| **Coverage.** Does the site's list hold every destination a legal execution can produce, with every incoming state it can arrive in? | A proof about every write to the cell, or a located miss for the rest | **No.** This is the fact the study says cannot be created by a check. |
+
+**One member shows the difference: `__p__fmode`**, at `1a920` in Debug and
+`16b90` in Release. Its body is three instructions in both builds:
+
+```text
+mov rax, qword ptr [rip + …]   ; .refptr.__imp__fmode
+mov rax, qword ptr [rax]
+ret
+```
+
+| Question | `__p__fmode` at the 72 cell sites |
+| --- | --- |
+| Register compatibility | **Yes, at all 72.** It reads no incoming register and writes RAX on its only path. |
+| Evidence that it can occur there | **None.** It is a member because the relocated cell `__imp___p__fmode` holds its address, at `1c180` in Debug and `18110` in Release. No archived instruction names that cell. Its one entering transfer in the archive is the direct call from `pre_c_init` at `1077`, in both builds. Nothing is seen to copy its address into the cell the 72 sites call through. |
+| Coverage | **Adds nothing.** Listing it does not bring the site closer to holding every legal destination. If a legal execution replaced the pointer, nothing says the new value would be this one. |
+
+So listing `__p__fmode` at those sites would add 72 switch arms, 72
+entering edges to its body and one more member for every caller's
+return-side meet. It would preserve no execution that is known to exist.
+It would also be wrong in a way registers do not show: the helper returns
+a stream pointer and `__p__fmode` returns a pointer to an integer mode
+flag, which is an address fact, and address facts are
+[not counted](#where-the-count-stopped).
+
+The counts below are therefore counts of register compatibility. They are
+an upper limit on what a filter could admit on that side alone. They are
+not a count of candidates.
 
 | At each of the 72 cell sites | Debug | Release |
 | --- | ---: | ---: |
@@ -309,11 +352,12 @@ The undecided members are the twelve mask functions and two TLS
 callbacks, which need RDX or R8, and four whose return was not decided.
 At the other 33 Release sites the two bare-`ret` members join them.
 
-If each site kept its own list, as table sites do today, the lower bound
-is 37 × 9 = 333 switch arms in Debug and 35 × 7 = 245 in Release
-*(estimate)*. #153 found no store whose destination is known to be
-[either cell][s153-cells]. So nothing in the decoded code is seen to put
-another member there.
+If each site listed every member that is register-compatible by reading,
+as table sites list their targets today, that is 37 × 9 = 333 switch arms
+in Debug and 35 × 7 = 245 in Release *(estimate)*. #153 found no store
+whose destination is known to be [either cell][s153-cells]. So nothing in
+the decoded code is seen to put another member there, and none of those
+arms beyond the initial target has evidence behind it.
 
 The other 39 sites that do not call through an import slot, by the
 register side alone:
@@ -366,7 +410,8 @@ marked, and its
 | What Forge would pay for a caller-independent entry "is not time. It is **proofs**." | For the one helper at the two targets, the rules would need one caller-derived fact, and all 49 and 48 listed transfers supply it. That is read, not admitted. As published, this cell said "it pays none" and counted 47. |
 | Three groups of caller-derived facts | Seven rules. C2, C5 and C6 were not listed. |
 | "Its tables do not say which member is not a recorded entry." | It is `__CTOR_LIST__`, which is data. |
-| A per-site filter is a part of K0+K3 | It is needed. Three members leave RAX undefined, and at least six besides the target pass. Forge's table analysis has no filter today. It meets every target. |
+| A per-site filter is a part of K0+K3 | It is needed. Three members leave RAX undefined, and at least six besides the target are register-compatible. Forge's table analysis has no filter today. It meets every target. Register compatibility is not evidence that a member can occur at a site, and the count has none for any member but the initial target. |
+| The count would show whether K0+K3 "costs a table" | It cannot. It reaches the register side for one helper. Address facts, the upper bound of each site's set, discovery order, code growth and run-time cost are all outside it. Filter design and experiments are later work. |
 | "What an unknown caller costs in Forge. Unmeasured. It decides between a single guarded target and a set." | A site that lists a member does not make its callers unknown, so the question was put wrongly. For the one helper the register side is settled by reading. What separates a single guarded target from a set is the filter, the evidence that a member can occur, and the policy for a replaced pointer. |
 
 The study's verdicts are not restated here. The rows marked
@@ -396,6 +441,11 @@ was defined**, and the set stays at insufficient evidence
   into their callees. `mainCRTStartup` spans three labels in the archive,
   and its eight rows were read by address.
 * The filter is an argument. No such mechanism exists or was prototyped.
+  How to define it, and whether it can be defined without depending on
+  discovery order, is left to later work.
+* Register compatibility is the only one of the three questions answered.
+  No member other than the initial target has evidence that it can occur
+  at a cell site.
 * Two builds of one C program. Both targets are the same eleven
   instructions from the same runtime.
 * Nothing here says what a set costs at run time.

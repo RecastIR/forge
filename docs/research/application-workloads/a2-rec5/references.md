@@ -136,22 +136,27 @@ first table and are observed.
 | Indirect call sites | 134 | 126 | #153 `census.tsv` |
 | Of those, through an import slot | 84 | 65 | #153 `census.tsv`: the three `iat-` shapes |
 | Function imports | 69 | 69 | #153 `sets.tsv` |
-| Image-closed set | 32 | 32 | #153 `sets.tsv` |
-| Its upper bound | 74 | 73 | #153 `sets.tsv` |
+| Addresses named by the image-closed rule | 32 | 32 | #153 `sets.tsv`: 25 in relocated cells, 4 formed by LEA, 3 for the PE entry and TLS callbacks |
+| Of those, function entries | 31 | 31 | #153 `sets.tsv`. The other is `__CTOR_LIST__`, one of the 25, named by the [count](../a2-rec5-callers/README.md#the-image-closed-set-member-by-member). |
+| Cells with no recorded value | 42 | 41 | #153 `sets.tsv` |
+| #153's upper bound on named addresses | 74 | 73 | #153 `sets.tsv`: 32 + 42 and 32 + 41 |
 
 | Figure | Arithmetic | Result |
 | --- | --- | --- |
 | Sites not through an import slot | 134 − 84 and 126 − 65 | 50 and 61 |
-| Sparse table, image-closed set | 32 × 16 B | 512 B |
-| The same at its upper bound | 74 × 16 B and 73 × 16 B | 1,184 B and 1,168 B |
+| Function entries at the upper bound | 31 + 42 and 31 + 41 | 73 and 72 |
+| Sparse table, image-closed set | 31 × 16 B | 496 B. As published: 32 × 16 B = 512 B, which counted `__CTOR_LIST__`. |
+| The same at its upper bound | 73 × 16 B and 72 × 16 B | 1,168 B and 1,152 B. As published: 1,184 B and 1,168 B. |
 | Sparse table, every function record | 321 × 16 B and 250 × 16 B | 5,136 B and 4,000 B |
 | Import addresses | 69 × 16 B | 1,104 B |
 | Dense table, one entry per text byte | 106,952 × 8 B and 94,120 × 8 B | 855,616 B and 752,960 B, or 835.6 KiB and 735.3 KiB |
 | Block starts | 28,239 ÷ 4.22 and 24,556 ÷ 4.22 | 6,692 and 5,819 |
 | Table over block starts | 6,692 × 16 B and 5,819 × 16 B | 107,072 B and 93,104 B |
 | Table over every instruction row | 28,239 × 16 B and 24,556 × 16 B | 451,824 B and 392,896 B |
-| Comparisons in a balanced search | ⌈log₂ n⌉ for n = 32, 74, 73, 69, 321, 250, 6,692, 28,239 | 5, 7, 7, 7, 9, 8, 13, 15 |
-| Case arms if every such site held the largest set | 50 × 74 and 61 × 73 | 3,700 and 4,453 |
+| Probes in a balanced binary search | ⌊log₂ n⌋ + 1 for n = 31, 73, 72, 69, 321, 250, 6,692, 5,819, 28,239, 24,556 | 5, 7, 7, 7, 9, 8, 13, 13, 15, 15. As published the formula was ⌈log₂ n⌉, which gives 5 for n = 32 where a membership search needs 6. For the sizes now used the two agree. |
+| Case arms if every such site listed all 31 entries | 50 × 31 and 61 × 31 | 1,550 and 1,891 |
+| The same at the upper bound | 50 × 73 and 61 × 72 | 3,650 and 4,392. As published: 3,700 and 4,453. |
+| Arms at the cell sites for the members that are register-compatible by reading | 37 × 9 and 35 × 7 | 333 and 245 |
 | Superset code | **Withdrawn.** As published: `.text` bytes × 51, × 43 and × 57, giving 5.20 MiB for Debug and 4.58 MiB for Release. | None. ElevatorII's ratio divides its output by natively compiled AArch64 code for the same benchmark, not by the x86-64 input. No native ARM64 build of `qrencode` is in the evidence, so there is nothing to multiply *([corrected, C1](corrections.md#c-published-baselines))*. |
 | Decode starts per archived instruction row | 106,952 ÷ 28,239 and 94,120 ÷ 24,556 | 3.79 and 3.83 |
 
@@ -160,6 +165,16 @@ Assumptions, each a choice of this study:
 * A sparse entry is a 64-bit guest address and a 64-bit reference to a
   body. A dense entry is 8 bytes. Neither width is taken from a source.
   ElevatorII does not state its entry width.
+* Storage prices one shared table. Forge emits a per-site switch and has
+  no such table, so the arm counts are the nearer measure of what Forge
+  would emit.
+* A probe is one three-way comparison of a full-width address. Which
+  form LLVM gives a switch over these values is not known.
+* The upper bound on the set assumes that every cell with no recorded
+  value holds a distinct new function entry, that every LEA that forms a
+  code address is in the archived disassembly, and that no code address
+  is formed by arithmetic.
+* No per-site filter is applied to any count, because none is defined.
 * 4.22 instructions per block is the 2016 paper's figure for x86-64
   coreutils built with GCC 4.9.2 and musl. It is applied to two MinGW
   builds of another program.
@@ -180,7 +195,7 @@ source was read.
 | P2 | Isolated functions are a fast path over a dispatcher that keeps all CPU state in memory | **Held** | [Trace](revng.md#what-the-trace-establishes) |
 | P3 | Leaving the fast path depends on host unwinding in an ELF-specific way | **Held in part.** The exit uses the host unwinder and a C++ personality routine. At this revision only classified exits raise. A miss at an indirect call in isolated code does not unwind at all. | [Trace](revng.md#what-the-trace-establishes) |
 | P4 | Identity at both anchors leaves TLS, startup, switch and service obligations open | **Held** | [Comparison](comparison.md#application-effect) |
-| P5 | The largest performance unknown is the caller-independent entry, not the lookup | **Held, in a changed form.** The lookup is cheap. The entry's cost in Forge was expected to be lost proofs, not time. Counted after publication: none at the two cell targets. | [Comparison](comparison.md#the-most-consequential-unknown) |
+| P5 | The largest performance unknown is the caller-independent entry, not the lookup | **Held, in a changed form.** The lookup is cheap. The entry's cost in Forge was expected to be lost proofs, not time. It is still unknown. The follow-up read the register side for one helper and measured nothing, and a per-site set keeps callers enumerated, so the question itself is narrower than first put. | [Comparison](comparison.md#the-most-consequential-unknown) |
 | P6 | On a link-register guest the design generalizes only if returns are checked continuations | **Held by argument only.** The published figure first cited in support is not specific to returns. No source measures an AArch64 guest, and rev.ng's own test never translates one. | [Comparison](comparison.md#the-same-call-and-return-on-two-guests) |
 
 No prediction failed outright. P1 and P3 were each wrong about isolated
