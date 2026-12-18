@@ -72,6 +72,9 @@ builds and explains which evidence could advance each refusal.
 [Release guard at `0x178e9` (A2.REC.4 follow-up)](research/application-workloads/a2-rec4-guard/README.md)
 rechecks all three switches and the thirteen saved import identities on the recorded caller graph.
 
+[Saved imports and switch recovery (A2.REC.5-Release)](research/application-workloads/a2-rec5-release/README.md)
+traces thirteen bindings through compiler revalidation, partition and an earlier refusal during ordered publication.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 

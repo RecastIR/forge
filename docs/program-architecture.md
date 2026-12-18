@@ -149,6 +149,50 @@ An address argument without guest-memory access is ordinary data at the bridge. 
 
 For a PE-entry executable, recovery can also trace up to 256 distinct predecessor instructions through branches, jump-table edges and loops to a full-width RIP-relative load of one ordinary function IAT slot. Each incoming path must carry that same slot. A [writable local pointer](#writable-local-pointer-cells) requires separate evidence and cannot substitute for a failed binding. The proof rejects an uninitialized path, register clobbers (including partial writes and volatile registers across calls), and ambiguous identities. The process loader publishes the slot's read-only guest value. Before pushing the return address or invoking the service, generated code compares the live register against that value and reports a control fault on mismatch. [Register-call fixture](../tests/fixtures/executable-import-register.s) · [Runtime contract](runtime-architecture.md#imported-function-addresses)
 
+#### Stack-saved ordinary imports
+
+In a recorded function reached from managed PE entry, a register CALL can
+also take its value from a stack reload. Discovery follows the target back
+to a qword MOV from `[RSP + displacement]`, the eight live bytes back to
+a full qword MOV store, and the source register back to a RIP-relative
+load. All paths must agree on the same nonnegative displacement, activation
+offset and ordinary IAT slot. The existing binder validates ownership,
+import identity and service availability. An uninitialized path, partial
+definition or cycle without a reaching load fails the proof.
+[Value walk](../compiler/src/lift/guarded_call.cpp)
+
+At the store, the [frame analysis](../compiler/src/lift/frame_store.cpp)
+must prove that every byte lies in checked storage at or above the current
+RSP and strictly below the activation's entry RSP. Every predecessor must
+agree on stack depth. A loop resuming a register call must carry the
+restored RSP. Such a call cannot establish new storage or witness a nested
+return. A tail entry, unknown activation or diagnostic continuation cannot
+establish a fresh checked frame.
+
+Between store and reload, a disjoint scalar MOV store needs a simple
+RSP-relative address. An unknown writer, partial overlap or stack movement
+loses the value, even if RSP is later restored. A replacement qword store
+must itself establish the value. Across a call the proof requires a unique
+valid service with [declared returning effects](runtime-architecture.md#returning-service-effects).
+The return push is below RSP. The save must clear the 32 home bytes and
+all stack argument slots. Managed errno is separate. Only earlier bound
+register calls can supply preservation. After the reload the walk admits
+control edges, NOPs and independent register setup that leave the live
+target intact. The checked loads, store, stack marks and full-width live
+target comparison remain in program order before the CALL changes the frame.
+
+Each site gets at most 256 distinct instruction, demand and register
+combinations and 256 incoming edge visits, including repeats. A separate
+frame query shares the existing limits of 1,024 positions and 4,096 edge
+visits across the site's stores. Discovery repeats the proof from scratch
+after return continuations, branch changes and table edges settle, before
+partition moves instructions. A changed proof or late activation origin
+requires replay from the root. After eight saved-proof invalidations the
+next attempt refuses further saved calls. A binding notification alone
+does not add a call to the recovered group. The ordered scan must reach
+that site. [Recovery and replay](../compiler/src/lift/recovery.cpp) ·
+[Partial publication example](research/application-workloads/a2-rec5-release/README.md)
+
 ### Bounded indirect calls through pointer tables
 
 For an ordinary memory CALL in an unwind-backed caller, Forge can prove a reverse traversal of an aligned array of guest function pointers. Recovery recognizes the decoded register roles and control flow. A RIP-relative address or an immutable relocated cell supplies the base. The low DWORD of the header supplies the count. A DWORD of all ones selects a forward qword scan for NULL. The zero guard precedes cursor initialization. The cursor and end pointer occupy distinct nonvolatile registers, and the returning loop subtracts eight before testing for another iteration. Recovery checks incoming edges again on the completed CFG, including edges discovered after a callee returns. The current supported instruction shapes are exercised in the [SDK-free fixture](../tests/fixtures/executable-bounded-call.s).
@@ -204,6 +248,23 @@ jmp     rax
 ```
 
 Recovery matches decoded operands. ADD must form the value consumed by JMP using the same base as the signed displacement load. Unsigned JA leaves indices 0 through the immediate bound on its fallthrough. A 32-bit register CMP requires a 32-bit copy immediately after JA that zero-extends the compared value into the actual address index on every incoming path. Two paths can both prove `ECX <= 1` while one still reaches the load with `RCX = 0x100000001`. Signed guards, unrelated index arithmetic, absolute VA tables and calls through tables are unsupported. [Recognition and entry validation](../compiler/src/lift/jump_table.cpp)
+
+Two further sequences use a signed dword load into RAX from a distinct
+table base plus four times RAX, then ADD and JMP. Neither permits an
+independent entry after CMP or a fallthrough from JMP.
+
+- `CMP AL, imm8` and unsigned JA must precede a RIP-relative table LEA
+  preserving AL, then `MOVZX EAX, AL`. The exact compared byte supplies
+  every index bit. No assumption about the upper input bits is needed.
+- Only at managed PE entry, `CMP dword ptr [RIP + disp32], imm8` and JA
+  can precede a reload into EAX of the exact same four bytes and then
+  the table LEA. The entire field must lie inside one private, cached,
+  non-discardable read/write data section's virtual extent and the image,
+  clear of directories, loader writes and fixups. Zero-fill is eligible.
+  The managed occurrence owns the live backing. Only JA intervenes, so
+  no writer, callback or mapping change can separate the reads. The
+  comparison and reload each retain their own checked access and fault
+  before the checked table load. A prior value of the field proves nothing.
 
 The split-address and held-base sequences use a 32-bit CMP with a sign-extended byte immediate and unsigned JA. A register comparison requires a dword self-copy on the in-range edge. With a nonvolatile register holding the table base, MOVSXD then loads into the index register from that base plus four times the index. [Held-base and frame controls](research/application-workloads/a2-rec1/README.md)
 

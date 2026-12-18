@@ -32,6 +32,14 @@ cover the dword store and marks, the argument and live target guard at two
 bases, and rejection of an image overlapping the stack. Negative cases
 exercise stack bounds, joins, late edges, replay and separate proof budgets.
 
+The same suite exercises [thirteen saved ordinary imports](../tests/integration/saved_import.py)
+and [three switches](../tests/fixtures/executable-saved-import.s) together.
+Two discovery orders and two bases cover the ordered table slots, default
+edges, full-width target guards, checked reads, flags and failure paths.
+The [static replay](research/application-workloads/a2-rec5-release/replay.md)
+also compares fresh queries on the completed graph in reverse order.
+Private application inputs are outside the suite.
+
 The 27 ordinary and retirement
 methods run in `guest_process` with a 75 s target and 95 s timeout. The
 managed method runs in `guest_process_managed` with a 50 s target and 65 s
