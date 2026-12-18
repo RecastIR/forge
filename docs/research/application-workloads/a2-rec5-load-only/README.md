@@ -17,8 +17,13 @@ proof exactly as it was.
 
 The first version of this report called such a cell *load-only*. That
 name claimed more than the scan shows, and review found two further gaps.
-This revision corrects all three. The directory keeps its name because
+That revision corrected all three. The directory keeps its name because
 [#156](https://github.com/RecastIR/forge/pull/156) already links it.
+
+A second review found three defects in the evidence tooling: F7 to F9
+below. This revision corrects them. It changes only files in this
+directory. The compiler, the CLI, the runtime and the tests are those of
+`d7280ead`.
 
 ## Review findings
 
@@ -26,21 +31,27 @@ This revision corrects all three. The directory keeps its name because
 | --- | --- |
 | **F4.** The contract said nothing can change a load-only cell. The scan excludes only references that the image itself makes. A store through a computed alias can install another legal function pointer. Windows would call it. Forge raises a control fault. | **Corrected.** The basis is now a [guarded initial target](../../../program-architecture.md#guarded-initial-target). The contract lists what the scan excludes and what it does not, states the difference from Windows and marks the basis experimental. The decision log, three guides, the code comments and the refusal note follow. Recovery behaviour is unchanged. |
 | **F5.** Forge's output could not tell a guarded call from a proved one. Only the contract executable printed a `load-only` row. | **Fixed.** Recovery carries a typed basis with the cell. Readiness carries caller, call, producer, cell, expected target and basis. Both renderers print them and say that the guard is static evidence. [Details](#what-reports-say) |
-| **F6.** The scan's cost was unmeasured as the number of cells grows. | **Measured** on synthetic images. One scan per distinct cell per recovery, across replays. Time grows with cells × executable bytes. Memory does not grow. [Details](#what-the-scan-costs) |
+| **F6.** The scan's cost was unmeasured as the number of cells grows. | **Measured** on synthetic images. One scan per distinct cell per recovery, across replays. Time grows with cells × executable bytes. Each scan also visits every relocation, and each distinct cell keeps one cache entry. [Details](#what-the-scan-costs) |
+| **F7.** `checkpoint.py same` skipped every scan-cost record. A changed scan count or recovery outcome in one build passed the comparison of the plain and the sanitized run. | **Fixed.** The comparison requires equal inventories, identical observer streams and exit statuses, a valid 12-field cost record and equal values in its nine deterministic fields. Only scan time, total time and peak RSS may differ. The starting driver passes 43 of 47 changed trees. The corrected one fails all 47. [Details](#comparing-two-builds) |
+| **F8.** The checkpoint took a call in the caller's call map as published evidence, even with an absent or empty target body and no continuation. Its settlement row was printed before the recheck. | **Fixed.** A site has six separate facts, tied to the final recovery attempt and the group it published. The site criterion and the path through the call are separate verdicts, and each can be unknown. The starting driver passes three synthetic images whose call has an empty body, no body or no continuation. [Details](#what-a-site-verdict-requires) |
+| **F9.** The variability summary miscounted its rows and gave the total-time extreme as the worst case. The memory and scaling text left out relocation visits and the cache entry per cell. | **Corrected** from the retained tables, which are unchanged. [`scan_summary.py`](scan_summary.py) recomputes every figure. [Details](#what-the-scan-costs) |
 
 F4 and F5 blocked production acceptance. Their correction does not grant
 it. The basis stays experimental until the
-[decisions below](#decisions-that-remain) are made.
+[decisions below](#decisions-that-remain) are made. A legal replacement
+of the cell's target still faults under Forge.
 
-Five other drafts share the A2.REC.5 or A2.REC.6 label or its inputs:
+Seven other drafts share the A2.REC.5 or A2.REC.6 label or its inputs:
 [#154](https://github.com/RecastIR/forge/pull/154),
 [#155](https://github.com/RecastIR/forge/pull/155),
 [#157](https://github.com/RecastIR/forge/pull/157),
-[#158](https://github.com/RecastIR/forge/pull/158) and
-[#159](https://github.com/RecastIR/forge/pull/159). The last three opened
-while this revision was built. Their descriptions were read before it was
-pushed. Nothing in them is used as evidence here, none is changed, and
-this work starts nothing under A2.REC.6.
+[#158](https://github.com/RecastIR/forge/pull/158),
+[#159](https://github.com/RecastIR/forge/pull/159),
+[#160](https://github.com/RecastIR/forge/pull/160) and
+[#161](https://github.com/RecastIR/forge/pull/161). Their titles and
+heads were read again before each push. Nothing in them is used as
+evidence here, none is changed, and this work starts nothing under
+A2.REC.6.
 
 ## State
 
@@ -48,7 +59,8 @@ this work starts nothing under A2.REC.6.
 | --- | --- |
 | Contract, decision log and guides | Corrected (F4) |
 | Admission basis in text and JSON reports | Implemented (F5) |
-| Scan cost on a synthetic matrix | Measured (F6) |
+| Scan cost on a synthetic matrix | Measured (F6). Summary corrected (F9) |
+| Checkpoint driver: comparison of two builds, and site verdicts | Corrected (F7, F8). 77 controls, under normal and optimized Python |
 | Synthetic contract tests, plain and sanitized | Passed, 41 tests |
 | Application checkpoint on the two qrencode images | **Pending.** Needs the maintainer's clearance. [Replay](#application-checkpoint) |
 | Executed controls for the fault side | **Not run.** No focused harness executes a translated fixture. The guard is checked in IR only. |
@@ -244,24 +256,66 @@ The scan column is from `recover` mode and the IR column from `generate`
 mode, so the two are separate runs. [All 52 rows](scan-observed.tsv)
 give the median, minimum and maximum of each.
 
-**Scaling.** Time is linear in distinct cells and linear in executable
-bytes: about 200 ns per window at `O0` and 7 to 8 ns at `O2`. It does not
-depend on how many calls share a cell. A replay costs nothing extra. In
-these images the scan is nearly all of recovery: without a cell, recovery
-takes 1.3 ms at `O0` and 0.25 ms at `O2` at every code size.
+**Scan work.** A scan first visits every base relocation of the image.
+It stops there if one of them points into the cell or cannot be read.
+Otherwise it judges every window of every executable section. In these
+images a scan visits `cells + 1` relocations, so 64 cells cost 4,160
+relocation visits beside 16.8 million windows. The relocation term is too
+small to show in these timings. It is still part of the work: an image
+with many relocations pays for each of them once per scanned cell, and no
+row here measures that.
 
-**Memory.** Peak resident size follows the image and not the scan. With
-4 MiB of code it is 13.5 MiB with eight cells and 13.3 MiB with none, at
-`O0`. The scan allocates nothing that grows with the image.
+**Scaling, as measured.** Over this matrix, scan time is proportional to
+the number of windows, which is cells × executable bytes. The median rate
+is 197 to 220 ns per window at `O0` and 6.9 to 11.6 ns at `O2`, over the
+18 rows of each build that scan. The highest `O2` values belong to the
+smallest images. Time does not depend on how many calls share a cell. A
+replay adds no scan. In these images the scan is nearly all of recovery:
+without a cell, recovery takes 1.2 to 1.3 ms at `O0` and 0.25 ms at `O2`
+at every code size.
 
-**Variability.** The medians are stable. Across the 28 rows that scan,
-the rate stays between 197 and 220 ns per window at `O0` and between 6.9
-and 11.6 ns at `O2`, where the highest values belong to the smallest
-images. Single runs are not stable. In seven of those rows the slowest of
-seven runs exceeds the median by more than 15 %, and by 61 % in the worst
-(131 ms median, 211 ms maximum). No run is more than 6 % faster than its
-median. The machine was not isolated. Read the medians and the minimum,
-not the maximum.
+**Memory.** Three things differ and only the first was measured.
+
+* *Observed peak resident size.* It is the peak of the whole process, to
+  0.1 MiB. It follows the image. With eight cells at `O0` it rises from
+  9.5 MiB at 64 KiB of code to 13.5 MiB at 4 MiB. Without a cell it rises
+  from 9.3 to 13.3 MiB. The eight-cell rows are 0.2 to 0.3 MiB higher at
+  every size. The two families of images differ in more than the scan, so
+  that difference is not attributed to it. From 1 to 64 cells at one size
+  the peak is 9.7 to 9.8 MiB at `O0` and 8.2 MiB at `O2`.
+* *Temporary storage of one scan.* By reading the code, it is bounded and
+  does not depend on the image: one scan value, a 16-byte copy of the
+  current window and one decoded instruction at a time. The section bytes
+  are borrowed from the parsed image and are not copied.
+* *Retained for the whole recovery.* The constructor keeps
+  [one cache entry per distinct examined cell](../../../../compiler/src/lift/recovery.cpp#L985-L998):
+  a map node with the cell's RVA and the first reference found, if any.
+  Entries are never dropped before recovery ends. Retained memory
+  therefore grows with the number of distinct cells. Sixty-four entries
+  are far below the resolution of the table, so the measurement neither
+  shows nor bounds their size.
+
+The earlier summary, that memory does not grow, was wrong. What the
+tables show is narrower: the peak does not grow measurably with up to 64
+cells, and it grows with the image whether or not a cell is scanned.
+
+**Variability.** The medians are stable and single runs are not. In 7 of
+the 36 rows that scan, the slowest of seven runs exceeds the median by
+more than 15 %. They are the same seven rows for scan time and for total
+time. Without the eight `generate` rows it is 6 of 28. The largest
+scan-time increase is 67.6 %, from 117.00 to 196.09 ms. The largest
+total-time increase is 61.3 %, from 131.14 to 211.48 ms. Both are the
+64 KiB `generate` row at `O0`. Without `generate`, the largest is 35.7 %
+for either time, in the 4 MiB `recover` row at `O2`. No run is more than
+6.0 % below its median. The machine was not isolated. Read the medians
+and the minimum, not the maximum.
+
+[`scan_summary.py`](scan_summary.py) recomputes these figures from the
+two tables into [`scan-summary.tsv`](scan-summary.tsv). No run was
+repeated and the tables are byte-identical to the first measurement. The
+earlier text read "seven of those rows" against 28 rows and gave 61 % as
+the worst case. The seven are out of 36, and 61 % is the total-time
+extreme of a row whose scan time rose by 67.6 %.
 
 **Build time.** Built back to back, the focused contract executable took
 51.0 s at the starting revision and 48.5 s at this one, which also
@@ -278,23 +332,31 @@ noise. The instrumented driver took 49.6 s at `O0` and 59.5 s at `O2`.
   branch predictor and the cache.
 * The timer and counters sit inside the measured code. The counters add
   one increment per window.
+* No image here has more than 65 relocations, so the relocation visits
+  of a scan are counted but their cost is not measured.
 * One machine, seven runs, no product build and no application image.
 
 **Is further work warranted?** Not for this experiment. The
 [committed ledger](../a2-rec4-independent/cells.tsv) shows at most one
 cell per qrencode image that can reach the scan, and the files are 578 KB
-and 483 KB. Even if every byte were code, one scan would take about
-0.12 s at `O0` and 4 ms at `O2` at the measured rates. That is a
-prediction. It is untested until the
+and 483 KB.
+
+Everything in the next two paragraphs is extrapolated from the synthetic
+rates above. None of it is measured. It leaves out the relocation visits
+and assumes the rate holds outside the measured range, which ends at
+64 cells in one row and at 4 MiB of code with eight cells in another.
+
+Even if every byte of a qrencode image were code, one scan would take
+about 0.12 s at `O0` and 4 ms at `O2`. That stays untested until the
 [checkpoint](#application-checkpoint) runs.
 
-The approach does not scale as it stands. Cost is cells × bytes, and both
-grow with a program. At the measured `O2` rate, 64 cells over 4 MiB of
-code would take about 1.8 s and 1,000 cells over 16 MiB about two
-minutes. The scan also has no budget of its own. One pass that indexes
-every candidate field would make it linear in bytes. Indexing and a new
-budget were deferred by the assignment and are not started. Either should
-come before any use on a larger program.
+The approach does not scale as it stands. Time is cells × bytes, plus
+cells × relocations, and all three grow with a program. At the `O2` rate,
+64 cells over 4 MiB of code would take about 1.8 s and 1,000 cells over
+16 MiB about two minutes. The scan also has no budget of its own. One
+pass that indexes every candidate field would make it linear in bytes.
+Indexing and a new budget were deferred by the assignment and are not
+started. Either should come before any use on a larger program.
 
 ## Departures from the scope
 
@@ -440,52 +502,101 @@ rechecked by inspection: the constant and its one use are unchanged.
 
 **Pending. Not run.** The prerequisite is the maintainer's explicit
 clearance to read the two pinned qrencode images, with the approved
-absolute root that holds `Debug-1` and `Release-1`. The assignment that
-produced this revision granted no private access, so no image was looked
-for, opened or read. The marker checks in the script confer no clearance.
+absolute root that holds `Debug-1` and `Release-1`. Neither assignment
+behind this report granted private access, so no image was looked for,
+opened or read. An earlier observation of Release alone does not clear
+this pair. The marker checks in the script confer no clearance.
 
 Everything that needs no image was done first. The observers below were
-built for both revisions, plain and sanitized, and run on two synthetic
+built for both revisions, plain and sanitized, and run on nine synthetic
 images by `checkpoint.py selftest`.
+
+### What a site verdict requires
+
+The traced observer only prints. [`checkpoint.py`](checkpoint.py) reads
+six facts about one site from its rows. All six name the same caller,
+producer, site, cell, basis and target, and all belong to the final
+recovery attempt and the group that attempt published.
+
+| Fact | Evidence | What it does not show |
+| --- | --- | --- |
+| Admitted | An `@admit` row in the final attempt. | That the call survives. |
+| Staged before the recheck | A `@staged` row. It is printed before the settled graph is rechecked. | Settlement. The recheck can still lose the call. |
+| Revalidated in a valid attempt | A `@revalidated` row after the recheck, no `@lost` row, a `@settled` record that agrees with its rows, and an attempt that ends `valid`. An abandoned attempt establishes nothing. | That the caller was partitioned. |
+| In the caller's call map | A `+cell` row of the published group. It must agree with the `guest` row that the untraced observer prints for the same call. | That the target has a body. Recovery inserts the call before it reaches the target. |
+| Recovered nonempty target body | The target is in the group with at least one block. | That the target returns. |
+| Normal continuation | The caller's partitioned graph goes on after the CALL, at the next step or the one successor block, and that address is the recorded continuation. A CALL that ends its block has none. | Anything about execution. |
+
+A fact that recovery stopped too early to show is **unknown**. The first
+four form a chain, and a later one cannot hold when an earlier one fails.
+Streams that say otherwise are reported as contradictory.
+
+The driver then gives two separate verdicts and one statement.
+
+* **Site criterion.** Met when the first four facts hold and the first
+  refusal, if any, is not a writable-cell refusal. Not met when one of
+  them fails. Undetermined when one is unknown and none fails.
+* **Path through the call.** *Complete returning path* only with a
+  nonempty target body that returns and a verified continuation.
+  Otherwise *partial*, with what is missing, or *not established*.
+* **Recovery** completed or stopped at its first refusal. Neither
+  verdict assesses execution readiness. Readiness treats an absent or
+  empty target body as an
+  [unresolved call](../../../../compiler/src/lift/executable.cpp#L127-L138),
+  and nothing here lifts or links.
+
+The counts of a cell are reported the same way: sites admitted in any
+attempt, then admitted, staged and revalidated in the final attempt, then
+sites in the call map, sites whose target has a body, and sites with a
+continuation. The call-map count and the count with bodies are separate
+numbers.
+
+**The observer supplies no recovery facts.** Its patch adds output
+statements and one diagnostic walk on a copy of the candidate. The driver
+requires three things of every image: the traced streams equal the
+untraced ones once the added rows are removed, the same trace built
+without the walk prints the same remaining rows, and each `+cell` row
+agrees with the untraced `guest` row.
 
 ### What it will record
 
 | Question | Source |
 | --- | --- |
 | Does the #153 base still match its record? | The compiler at `9d8e0d56` is byte-identical to the A2.CRT.4 candidate. Its [public digests](../a2-crt4/replay.md#private-entry-observations) and first refusals are required for both images. A difference disqualifies the comparison. |
-| Is cell `0x1c1e0` admitted, and for how many of its 37 sites? | Counts at admission, at settlement and in the published group. |
-| Does `0x3c81` → `0x3c88` → `0x1aa50` survive settlement and partition? | The same three points. Losing it at any of them stops the checkpoint. |
-| What is the first refusal now? | The failure row and diagnostic. A refusal that is still a writable-cell proof stops the checkpoint. |
-| What would the old walk have said? | A diagnostic walk on a copy of each admitted call, in a disposable source copy. Its result goes to a log and never to discovery. The script requires the traced observer to repeat the untraced one once the added rows are removed. |
-| What does the scan cost? | The [instrumented driver](scan_cost.cpp): scans, reuses, windows, time and peak memory. |
-| Is Release unchanged? | Its streams at the head must equal the base. The expected refusal is still `0x17901`. |
+| How many of the 37 sites of cell `0x1c1e0` reach each stage? | The seven counts above, against the [public site ledger](../a2-rec4-independent/sites.tsv). A site outside the ledger, or one with another producer or target, stops the checkpoint. |
+| Which function holds the edge? | The pinned base refusal names function `0x3b7e`, and the ledger calls it `main`. |
+| Does `0x3c81` → `0x3c88` → `0x1aa50` hold, and does the caller continue at `0x3c8a`? | The six facts for that site. |
+| What is the first refusal now? | The failure row and diagnostic. A refusal at a writable-cell call, or one whose diagnostic is a writable-cell proof, fails the criterion. |
+| What would the old walk have said? | The diagnostic walk at admission and before the recheck. |
+| What does the scan cost? | The [instrumented driver](scan_cost.cpp): scans, reuses, windows, relocation visits, time and peak memory, three runs in each of two modes. |
+| Is Release unchanged? | Its streams at the head must equal the base. The expected refusal is still `0x17901`. A difference is reported with its counts and is not pursued. |
 
 The next blocker is predicted to lie behind the guest's own `fprintf` at
-`0x1573`. That is a hypothesis from the ledger. The checkpoint records
-the first refusal and stops there. It does not pursue it.
+`0x1573`. That is a hypothesis from the ledger. If that function is
+partitioned before `main`, recovery stops before the call map of `main`
+exists, and the criterion will be reported as undetermined rather than
+met. The checkpoint records the first refusal and stops there. It does
+not pursue it.
 
 ### Stop conditions
 
 Stop and record the evidence at the first of: a failed synthetic control,
-a base that no longer matches its record, a lost edge at settlement or
-partition, the first new refusal, or any need to widen the scope. Do not
-relax the scan, add a service, a target or an operand form, or start
-A2.REC.6.
+a base that no longer matches its record, a reference that disqualifies
+the cell, an edge lost at admission, settlement or partition, the first
+new refusal, or any need to widen the scope. Do not relax the scan, add a
+service, a target or an operand form, or start A2.REC.6.
 
 ### Replay
 
-Run the [setup](#reproduce) and the synthetic checks first. All of them
-must pass. Then set `Q` to the approved root. The images are read only
-through the [pinned input checks](../a2-crt4/private_input.py): absolute
-path, no indirect ancestor, no reservation marker, one hard link, pinned
-size and SHA-256, verified before and after every observer. Each observer
-has 30 seconds. **Never execute or redistribute qrencode.** Keep `$T` and
-every stream private.
+Run the [setup](#reproduce) and the synthetic checks first. This block
+continues from them and still reads no application binary.
 
 ```bash
 export B=9d8e0d56012e747710d8d4a0a5078494d270cb84
 export H=$(git rev-parse HEAD)
 export W=tests/differential/workloads/qrencode D="$A/a2-rec5-load-only"
+S0=d7280ead3bb8963923148cbcbff038b5a6d4a3db
+git diff --quiet "$S0" "$H" -- . ":!$D"
 git diff --quiet "$H" -- compiler runtime/include cli/src
 test "$(git rev-parse "$B^{tree}")" = 75423ac92d1f88d6a49e18e19c0e2787502476d5
 
@@ -497,34 +608,136 @@ python3.12 -B -Werror "$D/scan_cost.py" instrument "$P/src"
 sed 's|tests/unit/local_call.cpp|scan_cost.cpp|' "$T/focus.bash" > "$P/focus.bash"
 (export R="$P/src" T="$P"; bash "$P/focus.bash" focus; bash "$P/focus.bash" san)
 
-for variant in ordinary instrumented; do (
+# The driver of the starting revision, unmodified, to show what it accepted.
+export TOP="$T" START="$T/starting-driver"
+mkdir "$START"
+for file in checkpoint.py checkpoint.inc; do git show "$S0:$D/$file" > "$START/$file"; done
+
+enter() {
   cost="$P/focus/out/contract"
-  T=$(mktemp -d "$T/checkpoint-$variant-XXXXXXXX")
-  export T TMPDIR="$T"
-  echo "$variant $T"
-  if [[ "$variant" = instrumented ]]; then
+  export T="$TOP/checkpoint-$1"
+  export TMPDIR="$T"
+  if [[ "$1" = instrumented ]]; then
     cost="$P/san/out/contract"
     export DRIVER="$CXX" ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+    export CXX="$T/clangxx"
+  fi
+}
+
+for variant in ordinary instrumented; do (
+  mkdir "$TOP/checkpoint-$variant"
+  enter "$variant"
+  if [[ "$variant" = instrumented ]]; then
     printf '#!/bin/bash\nexec "$DRIVER" -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all "$@"\n' > "$T/clangxx"
     chmod 700 "$T/clangxx"
-    export CXX="$T/clangxx"
   fi
   python3.12 -B -Werror "$D/checkpoint.py" prepare
   bash "$T/observe.bash"
   cd "$R"
+  if [[ "$variant" = ordinary ]]; then
+    # The trace observer exactly as the starting revision builds it.
+    python3.12 -B -Werror "$START/checkpoint.py" prepare
+    python3.12 -B -Werror "$START/checkpoint.py" sources
+    bash "$T/link.bash"
+    mv "$T/head/out/trace" "$START/trace"
+    python3.12 -B -Werror "$D/checkpoint.py" prepare
+  fi
   python3.12 -B -Werror "$D/checkpoint.py" sources
   bash "$T/link.bash"
   COST="$cost" python3.12 -B -Werror "$D/checkpoint.py" selftest
-  if [[ -n "${Q:-}" ]]; then
-    COST="$cost" python3.12 -B -Werror "$D/checkpoint.py" run
-  fi
 ); done
-python3.12 -B -Werror "$D/checkpoint.py" same "$T"/checkpoint-ordinary-* "$T"/checkpoint-instrumented-*
+python3.12 -B -Werror "$D/checkpoint.py" same "$TOP"/checkpoint-{ordinary,instrumented}
+for opt in '' -O; do
+  python3.12 -B -Werror $opt "$D/controls.py" "$TOP"/checkpoint-{ordinary,instrumented} "$START" |
+    cmp - "$D/controls.tsv"
+done
 ```
 
-Without `Q` the block stops after the synthetic run, which is what was
-done here. `same` requires byte-identical streams from the plain and the
-sanitized observers, apart from the timing columns of the cost rows.
+**Only with clearance**, and only after every line above has passed, set
+`Q` to the approved root and run the next block. The images are read only
+through the [pinned input checks](../a2-crt4/private_input.py): absolute
+path, no indirect ancestor, no reservation marker, one hard link, pinned
+size and SHA-256, verified before and after every observer. Each observer
+has 30 seconds. **Never execute, copy or redistribute qrencode.** Keep
+`$T` and every stream private, and publish only counts, RVAs and digests.
+
+```bash
+test -n "$Q"
+for variant in ordinary instrumented; do (
+  enter "$variant"
+  COST="$cost" python3.12 -B -Werror "$D/checkpoint.py" run
+); done
+python3.12 -B -Werror "$D/checkpoint.py" same "$TOP"/checkpoint-{ordinary,instrumented}
+```
+
+The second block was not run here.
+
+### Comparing two builds
+
+`same` reads every recorded stream of two finished trees. Both trees must
+hold the same observations, each with `stdout`, `stderr` and `exit`. An
+observer's three files must be identical in both runs of each build and
+across the builds. A scan-cost record must be one line of 12 fields: an
+outcome, eight counts, then scan time, total time and peak resident size.
+Its three repeats must agree on the first nine fields within a build, and
+the builds must agree on them, on an empty diagnostic stream and on a
+zero exit. Nothing else may vary.
+
+[`controls.py`](controls.py) changes copies of the recorded synthetic
+streams and runs both drivers on them. The starting driver is the file of
+`d7280ead`, unmodified. [All 77 rows](controls.tsv)
+
+| Control, for `recover` and for `observe` | Starting driver | Corrected driver |
+| --- | --- | --- |
+| The two builds as recorded. A build against itself. | Passes | Passes |
+| Scan time, total time and peak RSS changed in every repeat of one build | Passes | Passes |
+| Outcome changed in every repeat of one build | **Passes** | Fails |
+| Each of the eight counts changed in every repeat of one build | **Passes**, 8 of 8 | Fails, 8 of 8 |
+| Scans changed in one repeat, in one build or in both | **Passes** | Fails |
+| A record missing from both builds | **Passes** | Fails |
+| A record missing from one build | Fails | Fails |
+| A record with 11 or 13 fields, a count that is not a number, two lines, no line end, or nothing | **Passes**, 6 of 6 | Fails, 6 of 6 |
+| Diagnostic bytes beside a record, or a nonzero exit | **Passes** | Fails |
+| An observer's rows or diagnostic changed in one build | Fails | Fails |
+| An observer's exit status changed, one of its repeats changed in both builds, or an observation of an unknown kind | **Passes** | Fails |
+
+Of the 47 changed trees, the starting driver passes 43. The corrected
+driver fails all 47 and passes the four unchanged or timing-only ones.
+The table is identical under `python3.12 -O`.
+
+### Controls for the site verdict
+
+Each row is one synthetic image observed by both drivers. The starting
+driver ran with the trace observer that its own revision builds.
+
+| Image | Starting driver | Corrected driver |
+| --- | --- | --- |
+| Three calls, all complete | Passes its stop conditions | Criterion met. Complete returning path. |
+| One call, complete | Passes | Criterion met. Complete returning path. |
+| A later function fails, after the target was recovered | Passes | Criterion met. Complete returning path. Recovery stopped. |
+| The target's own body fails. It is in the group with no block. | **Passes** | Criterion met. **Partial:** empty target body. |
+| An earlier function fails. The target never enters the group. | **Passes** | Criterion met. **Partial:** target body absent. |
+| The target does not return. The CALL ends its block. | **Passes** | Criterion met. **Partial:** no normal continuation. |
+| Another cell's proof is lost and the first refusal is that proof | Stops | Criterion not met. Partial: target body absent. |
+| A later edge bypasses the load. The first attempt admits and stages the call, then loses it. | Stops, and reports no admission at all | Criterion not met. One site admitted in an attempt, none in the final one. |
+| An earlier function fails before the caller is partitioned | Stops: the edge is "missing at partition" | Criterion **undetermined**: the call map is unknown. Admitted, staged and revalidated are recorded. |
+
+The fourth, fifth and sixth rows are the defect. A retained call passed
+although its target had no recovered body or the caller did not continue. The starting trace also printed only the
+last attempt, so the eighth row showed nothing of the attempt that lost
+the call.
+
+Seventeen further controls change the recorded streams of one image and
+judge them again. A final attempt recorded as abandoned, a lost recheck,
+a missing settlement and an abandoned attempt alone all fail the
+criterion. A row before the recheck without its settlement, a settlement
+record that disagrees with its rows, a call row that names another target
+or continuation than the untraced observer, a body that the function row
+does not confirm, an added row that is not instrumentation and a walk
+that changes another row are all rejected. A continuation elsewhere, a
+CALL that ends its block and an empty body each turn the complete path
+into a partial one. The selftest also judges every image against a wrong
+target and a wrong continuation.
 
 **Recipe adaptations, all pinned in [`checkpoint.py`](checkpoint.py).**
 
@@ -534,48 +747,53 @@ sanitized observers, apart from the timing columns of the cost rows.
 | Both revisions link `local_call` and `frame_store`, and the linker is named with `--ld-path`. | The two substitutions of [A2.CRT.4](../a2-crt4/replay.md#private-entry-observations), each required to match once |
 | The base is `9d8e0d56`, the head is the commit under test. | `recovery.cpp` SHA-256 `b9be4254…5ef704c` and `ce5c0b2d…1682ee` |
 | The binding observer and its report are unmodified. | Report SHA-256 `c3bdc9c1…517f97fa` at both revisions |
-| The head gains a `trace` observer: the report plus one `cell` row per published cell call, linked with a traced copy of `recovery.cpp`. | Two anchors, each required to match once, and [`checkpoint.inc`](checkpoint.inc) |
+| The head gains a `trace` observer: the report plus one `+function` row per function and one `+cell` row per cell call, linked with a traced copy of `recovery.cpp`. A second build, `quiet`, omits the diagnostic walk. | Six anchors, each required to match once, and [`checkpoint.inc`](checkpoint.inc) |
 | The A2.CRT.4 snapshot is not used. | Its `0x3c88` snapshot anchors no longer exist at the head. |
 | Base expectations come from the public A2.CRT.4 record. | Four digests and two failure rows in `PINNED` |
 
-**Exercised here, on synthetic images only.** One image puts a computed
-store before the load: the base refuses the cell and the head admits and
-publishes three calls. The other loses a proof for a second cell: the
-head's first refusal is still a writable-cell proof, and the script
-reports the stop. An absent edge is reported as a stop in both. Plain and
-sanitized streams were identical. `checkpoint.py run` was started once
-with a root that does not exist and failed before opening anything. **No
-part of `run` beyond that has executed.**
+**Exercised here, on synthetic images only.** Nine images, plain and
+sanitized, with identical streams in both. `checkpoint.py run` was
+started once with a root that does not exist and failed before opening
+anything. **No part of `run` beyond that has executed.** Its Debug and
+Release branches, the ledger comparison and the 30-second limit on a real
+image are therefore unexercised.
 
 ## Checks
 
 `T` is a disposable directory under `build/tmp`. The build is the
 [pinned focused recipe](../a2-rec3/replay.md#check-recovery-and-unoptimized-ir)
 with the adaptations in [Reproduce](#reproduce), on arm64 macOS with
-LLVM 23.1.5 and Python 3.12. All checks ran serially in one slot. The
-last run executed the blocks of this report in order from a fresh
-directory, on the code of commit `fe041ab5`. Timed separately with the
-same recipe, the plain build took 36 s with a 476 MB peak and the
-sanitized build 57 s with a 758 MB peak. The whole replay, without the
-private step, took 13.5 minutes with a 1.04 GB peak.
+LLVM 23.1.5 and Python 3.12. All checks ran serially in one slot, with no
+other native work on the machine. The last run executed the blocks of
+this report in order from a fresh directory, on the tree of this
+revision, whose compiler, CLI, runtime and tests are those of `d7280ead`.
+The whole replay, without the private step, took 13 minutes with a
+1.0 GB peak.
 
 | Check | Result |
 | --- | --- |
 | `bash "$T/focus.bash" focus` | **Passed.** One warning, in untouched `operands.cpp:179`. |
-| `test_local_call.py` on that build | **Passed.** 41 tests in 17.9 s. |
+| `test_local_call.py` on that build | **Passed.** 41 tests in 17.5 s. |
 | `bash "$T/focus.bash" san` | **Passed.** The same warning. |
-| `test_local_call.py` on the sanitized build | **Passed.** 41 tests in 26.1 s, no sanitizer report. |
-| The five `admission_basis` tests on the starting revision | **Failed as required.** 5 of 5: 15 subtests with `KeyError: 'writable_cell'`, three on the reworded note. |
+| `test_local_call.py` on the sanitized build | **Passed.** 41 tests in 24.7 s, no sanitizer report. |
+| The five `admission_basis` tests on the starting revision `c906f759` | **Failed as required.** 5 of 5: 15 subtests with `KeyError: 'writable_cell'`, three on the reworded note. |
 | `renderers.py`, normal and `-O`, against `renderers.tsv` | **Passed.** With the two executables swapped it fails, as it must. |
 | `scan_cost.py counts` against `scan-counts.tsv`, both builds | **Passed.** |
-| `scan_cost.py measure` | **Ran.** 52 rows of 7 runs. An observation, not a pass or fail. |
-| `checkpoint.py selftest`, plain and sanitized, and `same` | **Passed.** |
+| `scan_cost.py measure` | **Ran** again, 52 rows of 7 runs, into scratch. The committed table is the first measurement and is unchanged. |
+| `scan_summary.py`, normal and `-O`, against `scan-summary.tsv` | **Passed.** |
+| The starting driver's own `trace` observer, built by its unmodified `sources` | **Built.** Used only by the controls. |
+| `checkpoint.py selftest`, plain and sanitized | **Passed.** Nine images, 108 observer runs and 12 cost records in each build, no sanitizer report. |
+| `checkpoint.py same` on the two builds | **Passed.** 108 observations identical in `stdout`, `stderr` and `exit`. 12 cost records agree on their nine deterministic fields. |
+| `controls.py`, normal and `-O`, against `controls.tsv` | **Passed.** 77 rows: 51 for the comparison and 26 for the site verdict. |
+| The starting driver on the same controls | **Passes 43 of 47** changed trees and **three** images without a body or continuation, as recorded in `controls.tsv`. |
 | `checkpoint.py run` | **Not run.** Needs clearance. |
 | `test_process_inventory.py Admission` | **Passed.** 8 tests. |
 | `literals.py`, normal and `-O`, against `literals.tsv` | **Passed.** |
 | `make format-check` | **Passed.** |
-| Pinned clang-tidy recipe on the five changed units | **Passed.** Compared with the same recipe on the starting revision, one finding is new: `#pragma once` in the new header, which is the repository's convention. |
-| `git diff --check`, `tabnanny`, relative links | **Passed.** |
+| `clang-format` on `checkpoint.inc`, a `-Werror` compile of every script, `tabnanny` | **Passed.** |
+| Pinned clang-tidy recipe on the five units changed since the base | **Passed**, with the findings of `d7280ead`. This revision changes no compiled unit. |
+| `git diff --check`, relative links of this report | **Passed.** 64 links, none broken. |
+| Everything outside this directory against `d7280ead` | **Unchanged.** `git diff --quiet` in the replay. |
 | Executed fault controls | **Not run.** No focused harness executes a translated fixture. |
 | `make lint`, `make test`, `make sanitize`, hosted checks, qualification | **Not run.** They need a configured full build or a hosted run. |
 | Differential comparison and Windows capture | **Not run.** |
@@ -583,9 +801,11 @@ private step, took 13.5 minutes with a 1.04 GB peak.
 The sanitized builds instrument the Forge compiler units in the recipe,
 the renderer, the contract executable and the observers with
 AddressSanitizer and UndefinedBehaviorSanitizer. The 41 tests exercise
-recovery, the scan, readiness and both renderers under them. The LLVM
-static libraries and the assembler and linker subprocesses are not
-instrumented. Leak detection was off.
+recovery, the scan, readiness and both renderers under them. The
+selftest exercises the two base observers and the four head observers,
+including the traced copy of `recovery.cpp` with and without its walk.
+The LLVM static libraries and the assembler and linker subprocesses are
+not instrumented. Leak detection was off.
 
 `tests/CMakeLists.txt` now compiles `cli/src/diagnostic.cpp` into
 `local_call_contract`, as `lift_command` already does. No CMake build
@@ -606,16 +826,24 @@ baseline change accompany this change. Review can disagree.
 | --- | --- | --- | --- |
 | Admission record | `GuestCallTarget` owns an optional `WritableCellCall` by value: one RVA and one enumerator. `ExecutableReadiness` owns copies in its two call vectors. | Nothing is borrowed. Readiness is filled from the recovered group while the group is alive, on the complete path and on the failure path, and holds only integers afterwards. | The five `admission_basis` tests, plain and sanitized. |
 | Renderers | The caller owns the readiness value and the stream. The JSON objects own their strings. | The fault name is a string literal. A row's target is range-checked before it is narrowed to 32 bits, and the cell line is printed only when that check passes. | Both renderers under ASan and UBSan in the same tests. |
-| Scan result per cell | The `RecoveredFunctionGroup` constructor owns the map. `cellReference` returns a reference into it. | A `std::map` keeps references valid across later insertions. The one caller uses the reference before the next lookup. The map outlives every discovery attempt. The image is immutable for the whole recovery, so an entry cannot go stale. | Replay cases, and the scan counts in [F6](#what-the-scan-costs). |
+| Scan result per cell | The `RecoveredFunctionGroup` constructor owns the map. `cellReference` returns a reference into it. | A `std::map` keeps references valid across later insertions. The one caller uses the reference before the next lookup. The map outlives every discovery attempt. The image is immutable for the whole recovery, so an entry cannot go stale. The map gains one entry per distinct examined cell and drops none before the constructor ends, so it grows with the number of cells and has no bound of its own. | Replay cases, and the scan counts in [F6](#what-the-scan-costs). The size of an entry is not measured. |
 | Code bytes the search reads | `ParsedImage` owns the file bytes. `initializedBytes` lends a view that the search uses only inside one call. | Every read copies at most 16 bytes into a zero-filled local array. `StringRef::substr` clamps the copy, so a window at the end of the file-backed bytes reads zeros, as the loader would supply. | The zero-tail and section-end cases. Sanitized run. Unchanged in this revision. |
 | Displacement arithmetic | Local values. | The field is sign-extended to 64 bits and added to a 32-bit RVA. Nothing can overflow. Truncation to 32 bits is an explicit unsigned conversion. | Negative, wrapped and out-of-image displacements in three tests. UBSan. Unchanged. |
 | Zero-filled tail | Local values. | The bounds are clamped between the file-backed end and the virtual end before conversion to unsigned. At most 75 windows are judged there. | 1 GiB virtual sections and the widened `.text` case. Unchanged. |
 | Relocated values | `ImageInitialization` owns the field index. The search borrows it for one call. | The parser has already placed every field inside one mapped section at its full width. Only DIR64 fields are read. Unsigned subtraction decides membership without overflow. | Values at bytes −1 to 8, unsupported type, conflict. Unchanged. |
 | The cell | The guest owns it. **It stays writable.** | Recovery reads only its initial value from the image. Generated code still loads it through checked guest memory and compares 64 bits before RSP or the return slot changes. Nothing protects it from a guest store. | IR verification at two bases with five injected values. **No execution.** |
-| Measurement and checkpoint code | The counters and trace rows exist only in disposable copies under `build/tmp`. | No instrumentation is in the tree. The diagnostic walk in the trace runs on a copy of the candidate and writes to a log. | Both scripts require every anchor to match once. The trace must repeat the untraced streams. |
+| Measurement code | The counters exist only in a disposable copy under `build/tmp`. | No instrumentation is in the tree. | The script requires every anchor to match once. |
+| Trace rows in the copy of `recovery.cpp` | Discovery owns `localCalls`, `staging` and the borrowed refusal map. The added statements borrow them inside the functions that already use them. | The rows are printed before and after `recheckLocalCalls`, while the staged graphs still exist, and they look up a step with the same expression the recheck uses. The refusal map is read with `find` and gains no entry. The attempt rows test the stored exception for presence only. The diagnostic walk copies the candidate, and its only output is a log line. | Nine synthetic images, plain and under ASan and UBSan. The traced streams must equal the untraced ones without the added rows, and a build without the walk must print the same remaining rows. Six anchors, each required to match once. |
+| Published-group rows in the copy of the report | The group owns its functions, graphs and call maps. The report borrows the group inside the callback that already inspects it. | Only const access. A step is indexed inside the bounds of its block. The one successor is read after its count is checked. The target is dereferenced only when it is in the group. | The same nine images and both builds. Each row must agree with the untraced `guest` row and with the function row of its target. |
+| Recorded streams | The driver owns its scratch tree under `build/tmp`, created with `umask 077`. | `same` and the controls read whole streams into memory. The synthetic ones are a few kilobytes. The controls change copies in a temporary directory and never the recorded tree. | 77 controls, under normal and optimized Python. |
+| Private images | The maintainer owns them. The driver would borrow each for reading through the [pinned input checks](../a2-crt4/private_input.py), with its identity, size and SHA-256 verified before and after every observer. Nothing copies, executes or writes one. | **Unexercised.** No image was opened. | `run` failed on a root that does not exist before opening anything. |
 
 Not verified: behaviour under memory pressure, any path that needs the
-runtime, and the fault side at run time. The scan has no budget.
+runtime, the fault side at run time, and every path of the driver that
+needs a real image. The scan has no budget and its cache has no bound.
+The sanitized observers instrument the Forge units of the recipe, the
+traced copy of `recovery.cpp` and both reports. The LLVM static libraries
+are not instrumented, and leak detection was off.
 
 ## Limitations
 
@@ -643,7 +871,17 @@ runtime, and the fault side at run time. The scan has no budget.
 * **TLS callbacks.** Recovery no longer refuses such a cell because of
   them. Executable generation still refuses any image that has them. Both
   qrencode images have two.
-* **Cost grows with cells × bytes** and has no budget.
+* **Cost grows with cells × bytes, plus cells × relocations,** and has no
+  budget. The cache keeps one entry per distinct cell until recovery
+  ends.
+* **The checkpoint driver has never read a real image.** Its verdicts are
+  exercised on nine synthetic images and on changed copies of their
+  streams. A real image can show a shape that none of them has.
+* **A site verdict is not a readiness claim.** It says what one recovery
+  attempt settled and published for one call. Nothing here lifts, links
+  or runs the result.
+* **The trace is pinned to one `recovery.cpp`.** Its six anchors and the
+  two source digests must be renewed with any compiler change.
 * **One program.** The basis was motivated by one idiom in two builds of
   one application.
 
@@ -656,7 +894,10 @@ session decision is not an approval of the basis. Each item below is
 still open.
 
 1. **Clearance to read the two private qrencode images.** The
-   [checkpoint](#application-checkpoint) is ready and has not started.
+   [checkpoint](#application-checkpoint) is ready and has not started. It
+   needs the approved absolute root and read-only use of exactly the
+   pinned Debug image of 578,027 bytes and the pinned Release image of
+   483,138 bytes.
 2. **Whether the guest-visible difference is acceptable at all**, now that
    it is stated plainly: a legal replacement faults under Forge.
 3. **The form of the policy amendment.**
@@ -769,6 +1010,16 @@ python3.12 -B -Werror "$E/scan_cost.py" measure "$L/llvm-mc" "$L/lld-link" \
   O0="$P/focus/out/contract" O2="$P/opt/out/contract" > "$T/scan-observed.tsv"
 ```
 
+The summary in this report is recomputed from the two retained tables,
+which must be the ones first recorded.
+
+```bash
+git diff --quiet d7280ead3bb8963923148cbcbff038b5a6d4a3db -- "$E/scan-observed.tsv" "$E/scan-counts.tsv"
+for opt in '' -O; do
+  python3.12 -B -Werror $opt "$E/scan_summary.py" | cmp - "$E/scan-summary.tsv"
+done
+```
+
 Formatting, lint and whitespace. The lint is the
 [pinned recipe](../a2-rec3/replay.md#check-formatting-ownership-and-targeted-lint)
 with `cli/src` on the include path, on the five changed units.
@@ -780,6 +1031,10 @@ sed -n '/^cat > "\$T\/tidy.bash" /,/^BASH$/p' "$A/a2-rec3/replay.md" | sed '1d;$
 bash "$T/tidy.bash" compiler/src/lift/{local_call,recovery,executable}.cpp \
   cli/src/diagnostic.cpp tests/unit/local_call.cpp > "$T/tidy.log" 2>&1
 python3.12 -B -m tabnanny "$E" tests/integration/test_local_call.py
+"$L/clang-format" --style=file --assume-filename=checkpoint.cpp < "$E/checkpoint.inc" | cmp - "$E/checkpoint.inc"
+for script in "$E"/*.py; do
+  python3.12 -B -Werror -c 'import pathlib, sys; compile(pathlib.Path(sys.argv[1]).read_text(), sys.argv[1], "exec")' "$script"
+done
 git diff --check
 git diff --check 9d8e0d56012e747710d8d4a0a5078494d270cb84 HEAD
 ```
