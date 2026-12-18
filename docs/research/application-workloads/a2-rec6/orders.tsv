@@ -1,0 +1,11 @@
+trial	permutations	settled	first_only_wrong	later_verdict_changes	returning	must_eax_must_zf_regions
+uniform	40320	resume	0	0	8	true/true/1
+one-terminal	40320	resume	5040	5040	7	true/true/1
+all-terminal	40320	terminal	0	0	0	true/true/
+late-return	40320	resume	35280	35280	1	true/true/1
+late-undefined-eax	40320	result	35280	35280	8	false/true/1
+late-undefined-zf	40320	flag	35280	35280	8	true/false/1
+late-address	40320	widen	35280	35280	8	true/true/1,2
+other-specialization	40320	entry	35280	35280	8	true/true/1
+late-bypass	40320	index	35280	35280	8	true/true/1
+late-unknown-write	40320	coverage	35280	35280	8	true/true/1

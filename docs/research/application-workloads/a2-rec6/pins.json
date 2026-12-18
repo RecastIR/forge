@@ -1,0 +1,78 @@
+{
+  "base": {
+    "commit": "31ee52a3ab5435cd0833cc8ba72d7efca48f7332",
+    "files": {
+      "AGENTS.md": "34c36cad6e9108b866296ec56e486755f29fd91b12dd77fac2face87bf654067",
+      "docs/program-architecture.md": "86121942f57ef22ea69602fdeaa7a5e096022b9d4ed0c13f254f64783ca061a6",
+      "docs/guest-memory-architecture.md": "aaf8ae8b627dfe3a31213c5fe31098f157803f8fd11224554403d732ae0b9767",
+      "docs/research/block-oriented-code-recovery.md": "413f925eecde3b0b6eaa5a8187b293595afb39b2f8b1618d5cbc7d67890f89d4",
+      "docs/research/architecture-integration/int1b/capability-matrix.md": "2269520496f40d93fde3876a5ebc7de4ae55afad530500ee8c4dcd05e565a5d3",
+      "docs/research/guest-cpu-architecture.md": "ce127361e17497b1c311c62c6ad319706091aa8c3e6c4eaa529731fcf4890e38",
+      "tools/qr-inventory/main.go": "6f76cd03fa4d998203b2769f2f28f3dcfaa3c1f9b911fda004691ea461a540c4",
+      "runtime/src/core/page_protection.cpp": "0192ab05bc3c3cde8fee9ad513ebea8746419619f11e0ee52dc9b962575314e9",
+      "compiler/src/lift/recovery.cpp": "b9be425401fe047e7d8dc6f66337104789b01ab2c8d9332bd4e60999f5ef704c",
+      "compiler/src/lift/recovery.h": "3af89a8f2b571cd7e54d58902e1872e8f32ecbbb032abda786f013955acd8e7e",
+      "compiler/src/lift/bounded_table.cpp": "2b36cdc819337742e236dda916c9373af94dcf3b6b96df57fabd72ea5fcebf46",
+      "compiler/src/lift/cfg.cpp": "13a35d862db5a34d7e49b2c90e42a2849f47888576febda47a09b78aca7bfbca",
+      "compiler/src/lift/guarded_call.cpp": "3f53b321c0e8aee5a55f4b52821d1a3802a5f944fac300c82690cb9fe9fbb894",
+      "compiler/src/lift/operands.cpp": "203fcdcc673d1ac0decf547a42d0442d22a52f0f5dd7039cf38923a527ac5a09",
+      "compiler/src/lift/local_call.cpp": "9d0a2d0094c34bd46a582e945b296ebfd3e74dc3d2c3f75c7e2bb3f293183e2a",
+      "compiler/src/lift/call_inputs.h": "9d0e68f0a44654e3136b9a8c94e57e9ba79a75237a10a059d7d7e09d9a55bd78",
+      "compiler/src/lift/call_inputs.cpp": "63783e4a266a9aa59e7c74d7f3f7612bb8314a1133321c01bdf443e63dba7f42",
+      "compiler/src/lift/group_analysis.cpp": "c1dd01ad9ce169c4aa577c28d6978daa065fc5255878a1544e6c36877f1f2530",
+      "compiler/src/lift/call_flow.cpp": "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f",
+      "compiler/src/lift/image_memory.cpp": "6805eedc716d8ce55f90cb498a5b3f4708f6b168b4a48709de6bce598f59bc22",
+      "compiler/src/lift/lift.cpp": "f931de1111437b22db0f53b728b1cf63ca7d1d542598aba2efc3a41f17ac1c97",
+      "compiler/src/lift/memory.cpp": "c0ed7eaa701d7c17b9d0447b01a0c752348e0cd91f9d9b027875cefb42c00bec",
+      "tests/integration/test_executable.py": "24bcabd0c7da013f0e0ae767ce891f2133d6058d312096557feb815665007736",
+      "docs/research/application-workloads/a2-1/inventory.md": "0e0a91abda61b324165aac450699263b72cdd004fded978580e54173536d83cd",
+      "docs/research/application-workloads/a2-1/tables.tsv": "b7409d3bd926ef4908db297fb61ce2afbff6dffd2010507735348b97c405bc2a",
+      "docs/research/application-workloads/a2-1/evidence/SHA256SUMS": "4f5b1a070183efbe1314a236c806c919a02bffe63087c0e9842413b79afc5e98",
+      "docs/research/application-workloads/a2-1/evidence/receipts.tar.xz": "24a433e35ccfd1cd05ab8beb6e6c666521bade90c1d1bc30090e6eec3d62b934",
+      "docs/research/application-workloads/qrencode-argv/README.md": "3ef114e64c3baf71de542a5693c7556b52810adb2be3dcc2457ced2c0ce5f517",
+      "docs/research/application-workloads/a2-crt4/README.md": "06fe878757d5223e52ab13b2ef03716487eebd4acc5cdfb8aa93b2930b9525cd"
+    }
+  },
+  "sites": {
+    "commit": "9d8e0d56012e747710d8d4a0a5078494d270cb84",
+    "files": {
+      "docs/research/application-workloads/a2-rec4-independent/sites.tsv": "48078c07b78a73d01760c9a4ea85ee99d96fa6878e9a70e29ef06b20b00cc0a1",
+      "docs/research/application-workloads/a2-rec4-independent/sets.tsv": "934a2bb3bf1689205afd56117512ea7ec7d0be284cf790067f72a2b826dfb08b",
+      "docs/research/application-workloads/a2-rec4-independent/application.md": "d6fc4bf6a64b1c0a34f95b383ceeba4ec2575b9b4c77269167fe18e488832e21"
+    }
+  },
+  "callers": {
+    "commit": "d08cbaaaf8612e62864a84b5d9fb4985a2457dd6",
+    "files": {
+      "docs/research/application-workloads/a2-rec5-callers/README.md": "13871b2385d8cf133ca840ad53795eab3762cf6cef6899857b6b6fda8e541dae",
+      "docs/research/application-workloads/a2-rec5/comparison.md": "3a2fb8d5845cb1f3ba5e2257e703dc35c0533c6e294a2c88501b5c4c8485fd4f"
+    }
+  },
+  "guard": {
+    "commit": "c906f759b32bd573fe02e5bc39a8bbdb063e5d12",
+    "files": {
+      "docs/research/application-workloads/a2-rec5-load-only/README.md": "a43386a6a8ba8edfd6ff0ec81f4295bd28782b08701888754e1794edc2a30ee4"
+    }
+  },
+  "reval": {
+    "commit": "2884f0da361943aca0b51c1004eddfbb39d00ee7",
+    "files": {
+      "docs/research/application-workloads/a2-rec5-release/README.md": "b0a3c9f9003b653cf49f4a99203acfd715815f781a31b728474a6fc6f847b02c",
+      "docs/research/application-workloads/a2-rec5-release/ledger.txt": "f978646d932905477a695767f852dd91daff03f0699d2d5cff414cd8d1aa9b76"
+    }
+  },
+  "replace": {
+    "commit": "65b2edda5abfeded3a5740a3edbf8ebd5064d439",
+    "files": {
+      "docs/research/application-workloads/release-call-1749c/README.md": "65499cc8e6602fca95a2e24f03aaf441ca4861315d71f771429f38200479161a",
+      "docs/research/application-workloads/release-call-1749c/audit.txt": "4ba8a5f1c6a1a5764f17f1423defa9974b19e1ed0398387d1021f7fef4e95156",
+      "docs/research/application-workloads/release-call-1749c/synthetic.txt": "9915a347606b392f200df3c85bc02bc161e98a7f083c784538a754e1b7a11370"
+    }
+  },
+  "review157": {
+    "commit": "554f38bb9b7cf0e53107b781e3d4ddbbb1dfb761",
+    "files": {
+      "docs/research/application-workloads/a2-rec5-release/README.md": "f72c35ac9995eaad9473182cb06b6b4e8ce09a5ea0c34ee3eecf8b1b52801660"
+    }
+  }
+}
