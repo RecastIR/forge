@@ -28,6 +28,15 @@ draft did: #153.
 The three drafts were read with `git show <revision>:<path>` and never
 merged, rebased or checked out.
 
+Two later revisions were read for the
+[corrections](corrections.md) of 2026-12-18. Neither is a pin, and no
+figure in the comparison comes from either.
+
+| Source | Revision read | Used for |
+| --- | --- | --- |
+| #153, its later commit | `9d8e0d56012e747710d8d4a0a5078494d270cb84` | [`rec5-scope.md`][s153-scope]: what was approved, and what was left out |
+| [#156](https://github.com/RecastIR/forge/pull/156) | `c906f759b32bd573fe02e5bc39a8bbdb063e5d12` | Its [report][s156], its list of changed files and its change to the cell contract: what exists as code and what has run |
+
 ### rev.ng's dependencies
 
 The rev.ng tree pins none of them. It has no submodule file and its build
@@ -203,22 +212,40 @@ full.
 
 How this study treats it:
 
-* **The pin stays `52036818`.** That is the revision the assignment names. Every
-  link to #153 in this study is to that revision.
-* **The reported answer is not relied on.** This study was commissioned as
-  research with no change to execution policy authorized, and the commit
-  itself says a durable record is still owed. The decisions in the
-  [summary](README.md#decisions-reserved-for-the-maintainer) are written
-  as open.
-* **The two do not disagree.** The scope note's list of what a yes waives
-  and keeps matches what [Forge grounding](forge.md#153s-guard-against-a-legitimate-replacement)
+* **The pin stays `52036818`.** That is the revision the assignment names.
+  Every link to #153's evidence in this study is to that revision. Links
+  to the scope note are to `9d8e0d56`, where it first exists.
+* **The answer is stated as the note records it.** As published, this
+  study did not rely on the reported answer and wrote every decision as
+  open. That left its Debug recommendation behind the record. It is
+  corrected: the yes is reported with the limits the note gives it, the
+  durable record is reported as owed, and the
+  [reserved decisions](README.md#decisions-reserved-for-the-maintainer)
+  are split into what was answered and what was not
+  *([corrected, A1 and A2](corrections.md#a-decision-record))*. This study
+  still changes no execution policy and relies on the answer for no
+  figure.
+* **The two do not disagree on mechanism.** The scope note's list of what
+  a yes waives and keeps matches what [Forge grounding](forge.md#153s-guard-against-a-legitimate-replacement)
   found independently from the pin. Both state the same residual: a store
   through a computed pointer makes the translation fault where Windows
   would call the new target.
+* **They did disagree on scope, and this study was the broader one.** It
+  proposed one rule "keyed on the checked live value" that would also
+  cover the Release operand forms. The approved rule is keyed on the
+  adjacent producer and excludes those forms. That proposal is withdrawn
+  *([corrected, A4](corrections.md#a-decision-record))*.
 * **One point in it improves on this study's reading.** The condition is
-  made a function of the image and the cell alone, by scanning every
-  executable byte. That removes the dependence on discovery order that the
+  made a function of the image and the cell alone, by reading every
+  executable byte and every relocation (L1 to L4). That removes the
+  dependence on discovery order that the
   [comparison](comparison.md#vetoes) notes under V8.
+* **One point is in neither.** The fault that a replaced pointer raises
+  carries its class and no location. This study had said it names the
+  call site and the live value, which was wrong. The scope note says
+  emission does not change. Run-time attribution is therefore an open
+  item that the note does not list
+  *([corrected, A5](corrections.md#a-decision-record))*.
 * **The name collides.** That note calls its implementation assignment
   A2.REC.5. This study is the research assignment of the same name. The
   follow-up proposed here is therefore left unnumbered.
@@ -256,10 +283,20 @@ pushed. It showed one more.
 | Branch and head | `claude/a2-rec5-load-only-cells` at `c906f759b32bd573fe02e5bc39a8bbdb063e5d12`, based on #153's branch at `9d8e0d56` |
 | Where it writes | Four files in `compiler/src/lift/`, two test files, four guides, `docs/research/application-workloads/a2-rec5-load-only/` and one entry in `docs/README.md` |
 
-* **It was not read.** Only its metadata and file list were examined.
-  Nothing in this study or in the count comes from it.
+* **It was not read when this record was first written.** Only its
+  metadata and file list were examined then. Nothing in the study as
+  published, or in the count, comes from it.
+* **It was read on 2026-12-18 for the corrections**, at `c906f759`: its
+  report, its list of changed files and its change to the cell contract.
+  It is described as
+  [later experimental evidence](forge.md#156-experimental-evidence-that-came-later)
+  and kept apart from the evidence base. Its own first line is "Synthetic
+  evidence only. The application checkpoint has not run, and nothing here
+  is supported."
 * **It is the implementation that #153's later commit scoped**, by its
-  title and base. This study treats the decision it implements as open.
+  title, base and report. The decision it implements is the narrow one
+  recorded in the scope note. This study no longer writes that instance
+  as open *([corrected, A1](corrections.md#a-decision-record))*.
 * **It changes two files the count cites by line**, `local_call.cpp` and
   `recovery.cpp`. The count's line ranges are for `31ee52a3`, the base of
   this branch, where they hold.
@@ -301,3 +338,5 @@ above, with that repository's default branch.
 [s153-targets]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/targets.tsv
 [s153-summary]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/summary.tsv
 [s153-timing]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/timing-observed.tsv
+[s153-scope]: https://github.com/RecastIR/forge/blob/9d8e0d56012e747710d8d4a0a5078494d270cb84/docs/research/application-workloads/a2-rec4-independent/rec5-scope.md
+[s156]: https://github.com/RecastIR/forge/blob/c906f759b32bd573fe02e5bc39a8bbdb063e5d12/docs/research/application-workloads/a2-rec5-load-only/README.md
