@@ -114,14 +114,14 @@ class SavedImports:
             self.assertEqual(calls, [names[name] for name in provisional])
 
     def test_saved_effects(self):
-        data = self.saved_image(count=2)
+        data = self.saved_image()
         reason = "unproved returning effects"
         self.refused(data, reason, "invoke0", "unknown", ["seed"])
         self.refused(data, reason, "invoke0", "ambiguous", ["seed"])
         # Keep the saved source but bind an independently preserving seed.
         # The first saved import may bind without using its own return effect.
         seed = ("seed:", "movq __imp_atoi(%rip), %rax\nseed:")
-        data = self.saved_image([seed], count=2)
+        data = self.saved_image([seed])
         self.refused(data, reason, "invoke1", "unknown", ["invoke0"])
         self.saved_probe(self.saved_image([seed], count=1), "unknown")
 
@@ -152,8 +152,10 @@ class SavedImports:
             ("rep stosq", "unknown write"),
             ("addq $80, %rsp\nsubq $80, %rsp", "stack movement"),
             ("movb $0, %spl", "stack movement"),
+            ("pushq %rcx\npopq %rcx", "stack movement"),
             ("callq choose", "unproved returning effects"),
             ("callq strlen", "unproved returning effects"),
+            ("callq _onexit", "unproved returning effects"),
         ]:
             with self.subTest(text=text):
                 data = self.saved_image([("setup0:", "setup0:\n" + text)], count=1)

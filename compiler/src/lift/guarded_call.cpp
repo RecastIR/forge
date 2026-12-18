@@ -221,12 +221,12 @@ namespace forge::x86 {
             }
 
             void require(Demand demand, const Demand *user) {
+                if (states.size() == maxStates && !states.contains(demand)) {
+                    reject("saved import state budget exhausted", demand.before);
+                }
+
                 auto [it, inserted] = states.try_emplace(demand);
                 if (inserted) {
-                    if (states.size() > maxStates) {
-                        reject("saved import state budget exhausted", demand.before);
-                    }
-
                     pending.push_back(demand);
                 }
 
@@ -341,10 +341,11 @@ namespace forge::x86 {
             }
 
             void predecessor(const Demand &demand, const Step &step) {
-                if (++edges > maxEdges) {
+                if (edges == maxEdges) {
                     reject("saved import predecessor budget exhausted", step.rva);
                 }
 
+                ++edges;
                 if (demand.need == Need::Bytes) {
                     traceBytes(demand, step);
                     return;
