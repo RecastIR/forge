@@ -285,7 +285,26 @@ following were recorded as the evidence required them.
     proposes was authorized on 2026-12-18 and added to the same pull
     request as [a separate note](../a2-rec5-callers/README.md). It keeps
     the constraints of this protocol: read-only, Markdown only, nothing
-    built or executed. This study's text was changed only to point at it.
-    #154 gained commits in the meantime and was still not read.
+    built or executed. This study's text was first changed only to point
+    at it. #154 gained commits in the meantime and was still not read.
+
+### Amendments after the follow-up
+
+11. **The count's amendments were applied on 2026-12-18.** Each amended
+    passage carries a marker that links here. No verdict or
+    recommendation changed. No criterion, veto, table row or prediction
+    in this file was reworded.
+
+| Where | As published | Now |
+| --- | --- | --- |
+| Comparison, the entry contract | Every member has an unknown caller from the start, which keeps discovery monotone (V8) | A member is entered with what its own body reads. Forge's independent entry would refuse at least 20 of 31. V8 is open for the filter. |
+| Comparison, the per-site filter | A part of K0+K3 | Shown to be needed and new. Three members leave RAX undefined, and the table analysis meets every target. |
+| Comparison, the set | #153's tables do not say which member is not a recorded entry | It is `__CTOR_LIST__`, which is data. 31 remain. |
+| Comparison, the most consequential unknown | Three groups of caller-derived facts, their number recorded nowhere | Seven rules. No admitted fact lost per call site gained at the two cell targets. Address facts and each site's upper bound not counted. |
+| Comparison, the fit with REC D6 and the ranking | The cost in proofs is unknown | None at the two cell targets. Still not ranked on cost. |
+| Summary, what is left open and unresolved evidence 1 and 2 | The cost is unmeasured and decides between a guarded target and a set | Counted in part. The filter and the policy for a replaced pointer separate the two. |
+| Summary, the reversal condition and decision 5 | Whether to authorize the follow-up | The condition fixed in advance was met, so the set is put to the maintainer |
+| Summary, the last row of the recommendation table | Its cost in Forge is unmeasured | Counted on the register side only |
+| References, P5 | The entry's cost is unmeasured | None at the two cell targets |
 
 Prediction results are in [References](references.md#predictions).

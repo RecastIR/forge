@@ -270,13 +270,14 @@ Neither changes the figure for the two targets.
 
 ## What this changes in the study
 
-These are proposed amendments to the
-[study](../a2-rec5/README.md). Its text is left as published, apart from
-pointers to this note.
+These amendments were applied to the [study](../a2-rec5/README.md)
+after this note was first committed. Each amended passage there is
+marked, and its
+[protocol lists them](../a2-rec5/protocol.md#amendments-after-the-follow-up).
 
-| The study says | The count finds |
+| The study said | The count finds |
 | --- | --- |
-| "Every member is treated as having an unknown caller from the start." ([the entry contract](../a2-rec5/comparison.md#combinations-that-change-an-outcome)) | Under Forge's only such contract, at least 20 of 31 members are refused. A member needs the registers its own body reads. That requirement can be read from the body and its direct callees without any caller. Whether it keeps the result independent of discovery order was not examined. |
+| "Every member is treated as having an unknown caller from the start." ([the entry contract](../a2-rec5/comparison.md#combinations-that-change-an-outcome)) | Under Forge's only such contract, at least 20 of 31 members are refused. A member needs the registers its own body reads. That requirement can be read from the body and its direct callees without any caller. A filter judged against entries that are meets over the admitted sites feeds back on itself, so the study's discovery-order veto is open until the filter is defined without that dependence. That was not examined. |
 | What Forge would pay for a caller-independent entry "is not time. It is **proofs**." | For the two targets it pays none. One fact rests on callers, and all 49 and 47 entering sites supply it. |
 | Three groups of caller-derived facts | Seven rules. C2, C5 and C6 were not listed. |
 | "Its tables do not say which member is not a recorded entry." | It is `__CTOR_LIST__`, which is data. |
@@ -285,7 +286,9 @@ pointers to this note.
 
 The study's verdicts are not restated here. The rows marked
 **insufficient evidence** stay so: for the pointer tables and the cursor
-walks, only the register side was counted.
+walks, only the register side was counted. One reversal condition the
+study fixed in advance was met: no admitted fact is lost, so the set goes
+to the maintainer as a reserved decision.
 
 ## Limitations
 

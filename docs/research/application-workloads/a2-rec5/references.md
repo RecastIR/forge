@@ -154,7 +154,7 @@ source was read.
 | P2 | Isolated functions are a fast path over a dispatcher that keeps all CPU state in memory | **Held** | [Trace](revng.md#what-the-trace-establishes) |
 | P3 | Leaving the fast path depends on host unwinding in an ELF-specific way | **Held in part.** The exit uses the host unwinder and a C++ personality routine. At this revision only classified exits raise. The unclassified miss does not unwind at all. | [Trace](revng.md#what-the-trace-establishes) |
 | P4 | Identity at both anchors leaves TLS, startup, switch and service obligations open | **Held** | [Comparison](comparison.md#application-effect) |
-| P5 | The largest performance unknown is the caller-independent entry, not the lookup | **Held, in a changed form.** The lookup is cheap. The entry's cost in Forge is lost proofs, not time, and it is unmeasured. | [Comparison](comparison.md#the-most-consequential-unknown) |
+| P5 | The largest performance unknown is the caller-independent entry, not the lookup | **Held, in a changed form.** The lookup is cheap. The entry's cost in Forge was expected to be lost proofs, not time. Counted after publication: none at the two cell targets. | [Comparison](comparison.md#the-most-consequential-unknown) |
 | P6 | On a link-register guest the design generalizes only if returns are checked continuations | **Held by argument**, with one published figure in support. No source measures an AArch64 guest. | [Comparison](comparison.md#the-same-call-and-return-on-two-guests) |
 
 No prediction failed outright. P1 and P3 were each wrong about isolated

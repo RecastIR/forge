@@ -32,8 +32,9 @@ finished. It was not read, so the two are independent.
 **The follow-up was run.** After publication the
 [count](../a2-rec5-callers/README.md) proposed [below](#one-follow-up) was
 authorized and made. It answers the unknown this study calls most
-consequential and proposes six amendments. The text below is left as
-published.
+consequential. Its amendments are applied below. Each is marked and
+[listed in the protocol](protocol.md#amendments-after-the-follow-up). No
+verdict or recommendation changed.
 
 ## Recommendation by call shape
 
@@ -47,7 +48,7 @@ The shapes are the seven rows of #153's census. Sites are Debug / Release.
 | The same cell called from memory or a held register | 0 / 35 | **Revise on the same condition**, as one rule keyed on the checked live value | A check at the transfer does not care how the value reached the call. The operand forms become one. The one tail jump through the cell is not a call and needs the tail-call frame contract as well. |
 | Constructor list walked from memory | 1 / 1 | **Retain** | It is already a proved table with a per-site dispatch on the full guest address. |
 | Pointer table read by index | 4 / 4 | **Insufficient evidence** | An index-bound proof or a set of entries would each admit it. Neither was examined or priced. |
-| Cursor walks, a mutable callback cell, a service result | 8 / 8 | **Insufficient evidence** | For a cell the program writes at run time, no identity proof can exist. Only a set of entries can run it. Its cost in Forge is unmeasured. |
+| Cursor walks, a mutable callback cell, a service result | 8 / 8 | **Insufficient evidence** | For a cell the program writes at run time, no identity proof can exist. Only a set of entries can run it. Its cost in Forge is counted on the register side only *([amended](protocol.md#amendments-after-the-follow-up))*. |
 
 #153 prints 36 in the fourth row: 35 calls and one tail jump. This table
 counts calls
@@ -124,9 +125,13 @@ target that does not decode is not stated.
 A checked set of function entries, written K0+K3 in the comparison, is the
 only design studied that preserves a legally replaced pointer under
 Forge's existing checks. Its lookup is at most 1,184 bytes and seven
-comparisons on these builds *(estimate)*. Its real cost is the proofs that
-a function loses when it gains an unknown caller, and nobody has counted
-them. That is the [follow-up](#one-follow-up).
+comparisons on these builds *(estimate)*. Its expected cost was the
+proofs that a function loses when it gains an unknown caller. The
+[count](../a2-rec5-callers/README.md) found none lost at the two cell
+targets, provided each member is entered with what its own body reads.
+What it costs instead is a per-site filter that Forge's table analysis
+does not have. Its address facts are uncounted
+*([amended](protocol.md#amendments-after-the-follow-up))*.
 
 ## Strongest objection
 
@@ -159,7 +164,7 @@ miss the cell.
 | Recommendation | Reverses if |
 | --- | --- |
 | Retain the architecture | An application's required path contains a pointer the program supplies at run time. Identity proofs cannot admit it at any budget, and a set of entries stops being optional. |
-| Insufficient evidence on a set of entries | The follow-up's count. If few admitted facts are lost, the set should be put to the maintainer. If many are, it closes. |
+| Insufficient evidence on a set of entries | The follow-up's count. If few admitted facts are lost, the set should be put to the maintainer. If many are, it closes. **The count found none lost at the two cell targets, so the set is put to the maintainer as [decision 5](#decisions-reserved-for-the-maintainer).** The verdict's wording stays, because address facts and the other call shapes were not fully counted *([amended](protocol.md#amendments-after-the-follow-up))*. |
 | Revise the two cell shapes | A store with a known destination writes the cell, or one of the 42 Debug and 41 Release relocated values the archive does not record points at it. Then the initial value is no longer a well-founded guess for that cell. |
 | Retain the stack-reload proof | The switch guards in Release `main` are admitted. The reload then becomes the binding stop and should be decided together with the cells. |
 | Do not adopt block dispatch | The question becomes indirect jumps or returns rather than calls. Block entries are what those need. |
@@ -167,10 +172,16 @@ miss the cell.
 
 ## Unresolved evidence
 
-1. **What an unknown caller costs in Forge.** Unmeasured. It decides
-   between a single guarded target and a set.
+1. **What an unknown caller costs in Forge.** Counted after publication
+   for the two cell targets: no admitted fact is lost. It no longer
+   separates a single guarded target from a set. The per-site filter and
+   the policy for a replaced pointer do. Address facts and the upper
+   bound of each site's set are still uncounted
+   *([amended](protocol.md#amendments-after-the-follow-up))*.
 2. **The true size of the image-closed set.** #153 names 32 members per
-   build. 42 and 41 relocated cells have no recorded value, so the bound is
+   build. One is `__CTOR_LIST__`, which is data, so 31 are functions
+   *([amended](protocol.md#amendments-after-the-follow-up))*.
+   42 and 41 relocated cells have no recorded value, so #153's bound is
    74 and 73.
 3. **Anything at run time.** No guest has run under any strategy. There is
    no profile, no hot-call count, no emitted code size and no timing for
@@ -206,7 +217,14 @@ Nothing below is decided or assumed by this study.
    not code. Forge's control fault does not separate them today.
 4. **The stack reloads in Release.** A local proof as #152 describes, or
    the same guard. This can wait for the switch guards.
-5. **Whether to authorize the follow-up.** It changes no rule.
+5. **Whether a checked set of entries is worth the per-site filter it
+   needs.** The follow-up was authorized and run. It found no admitted
+   fact lost at the two cell targets, so this study's own
+   [reversal condition](#counterexample-and-reversal-conditions) puts
+   the set here. A yes would also need the discovery-order question in
+   the [entry contract](comparison.md#combinations-that-change-an-outcome)
+   answered
+   *([amended](protocol.md#amendments-after-the-follow-up))*.
 
 Unchanged and not open here: every admission rule, limit, hold and
 quarantine. TOOL and Darwin stay postponed.

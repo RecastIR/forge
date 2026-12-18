@@ -188,20 +188,37 @@ exercise. Its parts:
   set as its strategy S2b and [counted it][s153-sets]: 32 per build, of
   which 31 are recorded function entries, and at most 74 in Debug and 73 in
   Release if every cell with an unrecorded value held a new code address
-  *(observed)*. Its tables do not say which member is not a recorded entry.
-  That one would need Forge's leaf admission or be left out.
+  *(observed)*. The member that is not a recorded entry is
+  `__CTOR_LIST__`, a data label inside `.text`. It is left out, so 31
+  remain
+  *([amended](protocol.md#amendments-after-the-follow-up))*.
 * **Why it is not a proof.** A program may form a code address by
   arithmetic. An LEA in code that was never decoded is not seen. The claim
   is conditional on those premises, and a miss is reported.
-* **The entry contract.** Every member is treated as having an unknown
-  caller from the start. That keeps discovery monotone, so the result does
-  not depend on the order in which targets are found (V8). It is also the
-  cost: see [the unknown](#the-most-consequential-unknown).
+* **The entry contract.** Every member is entered with the registers its
+  own body reads, and with nothing that a particular caller happens to
+  define. That requirement is read from the body and its direct callees,
+  not from any caller. As published, this bullet gave every member "an
+  unknown caller from the start". Forge's only such contract, the
+  independent entry, defines RSP alone and would refuse at least 20 of
+  the 31 members
+  ([count](../a2-rec5-callers/README.md#the-image-closed-set-member-by-member)).
+  **V8 is open here.** The published contract kept discovery monotone by
+  assuming nothing about any caller. A filter judged against entries that
+  are meets over the admitted sites feeds back on itself. The filter has
+  to be defined so that no member's entry or return summary depends on
+  which sites include it. That was not examined
+  *([amended](protocol.md#amendments-after-the-follow-up))*.
 * **The per-site filter.** A site's set is the members whose requirements
   the site's state meets and whose return summary defines what the
   continuation reads. Both sides are known at build time. The filter keeps
   the continuation's facts as strong as the site demands, at the price of
   reporting a miss for a member that would leave a read undefined.
+  The count shows it is needed and new. Three members leave RAX
+  undefined, and at least six besides the initial target pass at each of
+  the 72 cell sites. Forge's table analysis has no filter today. It meets
+  every target, at entry and at return
+  *([amended](protocol.md#amendments-after-the-follow-up))*.
 * **The lowering.** [`callTableBodies`][tables-code] already emits a switch
   over full-width guest addresses with a control fault as its default,
   bounded at 1,024 entries per list. K2 is this design with one member.
@@ -359,12 +376,13 @@ depends on how it is laid out.
 **P5 held, in a changed form.** The lookup is cheap under every design.
 rev.ng pays the difference between 3.20× and 2.25× for a uniform state at
 every block. Forge already keeps a uniform state at every call, which is
-all a function-level lookup needs. What Forge would pay for a
-caller-independent entry is not time. It is **proofs**.
+all a function-level lookup needs. What Forge was expected to pay for a
+caller-independent entry was not time. It was **proofs**.
 
-A function that can be reached through a lookup has an unknown caller.
-Every fact in it that was derived by enumerating callers is then refused or
-must be re-derived without them:
+A function that can be reached through a lookup has callers that no proof
+enumerates. Every fact in it that was derived by enumerating callers is
+then refused or must be re-derived without them. As published, this
+section listed three groups:
 
 1. reads of registers and flags at entry that are proved defined because
    every known caller defines them;
@@ -372,16 +390,36 @@ must be re-derived without them:
    its callers;
 3. return-address reads that are resolved against each known continuation.
 
-How many admitted facts in the two builds fall in these three groups is
-not recorded anywhere. If the number is small, K0+K3 costs a table. If it
-is large, K0+K3 trades each call site it admits for refusals elsewhere.
+When this was written, the number of admitted facts in these groups was
+not recorded anywhere. The test was fixed in advance. If the number is
+small, K0+K3 costs a table. If it is large, K0+K3 trades each call site
+it admits for refusals elsewhere.
 
-**How to measure it later.** One read-only pass per build, with no change
+**Counted after publication.**
+[The count](../a2-rec5-callers/README.md) read the rules and both builds
+*([amended](protocol.md#amendments-after-the-follow-up))*.
+
+* **Seven rules consult a caller, not three groups.** Caller constants,
+  registration wrappers and address facts were not listed.
+* **No admitted fact is lost per call site gained** at the two cell
+  targets. One fact there rests on callers: ECX is defined at entry. All
+  49 Debug and 47 Release entering sites supply it.
+* **That holds only for the right entry.** Entered through Forge's
+  existing independent entry, the target is refused, with at least 20 of
+  the 31 members.
+* **Two parts were not counted.** Address facts and the upper bound of
+  each site's set need the group analysis that runs only after an anchor
+  is admitted.
+
+So at the two cell targets K0+K3 costs a table and a per-site filter, not
+proofs.
+
+**How it was defined.** One read-only pass per build, with no change
 to admission. For each member of the image-closed set, count the admitted
 facts in its body that depend on an enumerated caller, by the three groups
 above. For each of the 50 and 61 non-import sites, record the size of its
 filtered set. The decisive figure is admitted facts lost per call site
-gained. This is the [proposed follow-up](README.md#one-follow-up).
+gained. This is the [follow-up](README.md#one-follow-up).
 
 ## Other guest instruction sets
 
@@ -482,7 +520,7 @@ Nothing here is a reason to bring it forward.
 | [Cell contract][cell]: the live check "cannot supply missing recovery evidence" | **Conflict.** Under both, the check is all the evidence there is for values outside the set. |
 | CPU.0 [§4.4][cpu44]: do not "introduce arbitrary target execution to overcome a missing proof" | K2 runs one validated entry. K0+K3 runs validated entries only. Neither runs an arbitrary target. Whether a validated set counts is a reading for the maintainer. |
 | [REC D4][recd4]: typed edges with target-knowledge states and an explicit unknown remainder | **Fits.** A set edge whose remainder faults is already representable. |
-| [REC D6][recd6]: eligibility needs incoming state, outgoing mechanisms and continuation contracts | K0+K3 must state all three for an entry with an unknown caller. That is the unmeasured part. |
+| [REC D6][recd6]: eligibility needs incoming state, outgoing mechanisms and continuation contracts | K0+K3 must state all three for a set member. The count states the incoming registers and the returned RAX for the members it could decide. Address facts are not counted *([amended](protocol.md#amendments-after-the-follow-up))*. |
 | AGENTS.md: never report a guessed result as verified | The readiness report would have to mark each such site as unproved. |
 | Runtime ownership | No new owner. The miss uses core's existing control fault. The table is module-owned, like a bounded table. |
 
@@ -498,14 +536,16 @@ Correctness first, then cost and portability, as the protocol requires.
 | K0 | Only by refusing every program that has one | None | None | Grows with the prefix: 453 positions to the PE entry at `3c88` | The rule is. The shapes are x64 and MinGW. |
 | K1 | As K0 | None | None | No precision gained. Slower in #153's harness. | As K0 |
 | K2 | No | Debug: the cell proof. Release: none as written. | None | Removes the prefix proof for this shape | Yes. It is a comparison. |
-| K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate)* | **Unknown** | Yes, with a mode in the key |
+| K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate)* | None at the two cell targets, counted after publication. Address facts are not counted. The per-site filter is new analysis. | Yes, with a mode in the key |
 | K0+K4 | Yes, plus block starts | As K0+K3 | Uniform state at every block. 3.20× against 2.25× in rev.ng's own same-ISA comparison *(published)*. | Larger than K0+K3, by argument: every block gains an unknown predecessor | Yes |
 | K0+K5 | Yes, by construction | As K0+K3 | 2.48× to 3.40× native and 51× code in ElevatorII *(published)* | All caller facts lost | Cost varies by ISA |
 
 K1 is dominated by K0: it changes no row. K0+K4 and K0+K5 are dominated
 for calls by K0+K3: neither changes a row that a census site can exercise,
-and each costs more. That leaves K0, K2 and K0+K3. K0+K3 cannot be ranked
-on cost until its one unknown is measured.
+and each costs more. That leaves K0, K2 and K0+K3. K0+K3's one unknown is
+now counted in part: no fact is lost at the two cell targets, and address
+facts are not counted. It is still not ranked on cost here
+*([amended](protocol.md#amendments-after-the-follow-up))*.
 
 ## Limits
 
