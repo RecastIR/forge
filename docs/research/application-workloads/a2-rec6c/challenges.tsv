@@ -1,0 +1,26 @@
+case	expected_and_observed
+omit tail	reject six arrivals
+interior arrival	reject entry only
+different receiver	reject full pointer
+mode overwritten	reject operand 0x4579
+signed guard	reject successful check 0x319d
+mode may change	zero no longer excluded
+zero blocks	reject block count
+nonintegral parity	reject block lengths
+different width	reject width
+alignment divisor	reject marker division
+bad remainder	reject frame capacity
+conversion withdrawn	no version link
+shift adjacent store by two	width unknown
+independent byte check	reject inconsistent byte provenance
+adjacent writes	preserved
+one byte at upper end	version killed
+free frame instead of raw	no live source
+second free through old data slot	wrong owner
+break raw restore	incompatible first-loop return
+clobber R14 copy	stale raw pointer
+input spill high byte	last reload has no proven base
+return byte	continuation unproved
+reuse previous goal	reject stale consumer 0x35cd
+all premises granted in mock only	rule permits complete model
+restore any single gap	each blocks the model
