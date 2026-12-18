@@ -281,4 +281,11 @@ following were recorded as the evidence required them.
    was pushed and was not read.
    [Record](references.md#a-second-study-of-the-same-assignment)
 
+10. **The follow-up was run after publication.** The count this study
+    proposes was authorized on 2026-12-18 and added to the same pull
+    request as [a separate note](../a2-rec5-callers/README.md). It keeps
+    the constraints of this protocol: read-only, Markdown only, nothing
+    built or executed. This study's text was changed only to point at it.
+    #154 gained commits in the meantime and was still not read.
+
 Prediction results are in [References](references.md#predictions).

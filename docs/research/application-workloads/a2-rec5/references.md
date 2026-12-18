@@ -231,16 +231,18 @@ that did not exist when the pins were verified.
 | | |
 | --- | --- |
 | Pull request | [#154](https://github.com/RecastIR/forge/pull/154), a draft with this assignment's title, opened 2026-12-18T13:32:06Z |
-| Branch and head | `codex/a2-rec5-aot-coverage` at `3370380fda8fe507f763b44b91a337b24d389d75`, on the same base `31ee52a3` |
+| Branch and head | `codex/a2-rec5-aot-coverage` at `3370380fda8fe507f763b44b91a337b24d389d75`, on the same base `31ee52a3`. It later moved to `e3fa4bd400601db29e8722de4f0bbe2d9884d64d`, committed 2026-12-18T14:06:24Z, which was its head when the follow-up count was added. |
 | Where it writes | `docs/research/application-workloads/a2-rec5-aot/` and one entry in `docs/README.md` |
 
 * **It was not read.** Only its metadata, its file list and the position
-  of its index entry were examined. Nothing in this study comes from it,
+  of its index entry were examined. That holds for its later
+  commits too. Nothing in this study comes from it,
   so where the two agree or disagree, that is independent evidence.
 * **The two do not collide in the tree.** They write to different
   directories. Their index entries are at different places in
   `docs/README.md`, and a trial merge of the two heads with
-  `git merge-tree` produced a tree with no conflict.
+  `git merge-tree` produced a tree with no conflict. The trial was
+  repeated against its later head after the follow-up was added.
 * **Neither is merged or changed by the other.**
 
 ## Repeating the checks

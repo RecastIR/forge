@@ -29,6 +29,12 @@ another draft for this assignment, opened while this one was being
 finished. It was not read, so the two are independent.
 [Details](references.md#a-second-study-of-the-same-assignment)
 
+**The follow-up was run.** After publication the
+[count](../a2-rec5-callers/README.md) proposed [below](#one-follow-up) was
+authorized and made. It answers the unknown this study calls most
+consequential and proposes six amendments. The text below is left as
+published.
+
 ## Recommendation by call shape
 
 The shapes are the seven rows of #153's census. Sites are Debug / Release.
@@ -213,8 +219,11 @@ interpreter fallback stay out of production scope.
 
 ## One follow-up
 
-**Proposed · Count what an unknown caller would cost on the two frozen
-builds.** Not begun. It is left unnumbered, because #153's later commit
+**Run after publication · Count what an unknown caller would cost on the
+two frozen builds.** It was proposed here and not begun when this study
+was published. [The count](../a2-rec5-callers/README.md) reports it. The
+definition below is unchanged, so the result can be read against it. It
+is left unnumbered, because #153's later commit
 uses the next name for a different assignment. It is independent of that
 assignment. Neither needs the other.
 
@@ -282,7 +291,7 @@ No sanitizer ran. No component was instrumented or exercised.
 | Relative links and their anchors resolve in the branch tree | Passed |
 | Links to the three drafts and their anchors, at the pinned revisions | Passed |
 | Other external links | Every pinned GitHub file and commit exists. Five of six other links loaded. The 2016 DOI redirects to its publisher, which refused the automated request. |
-| Scope of the diff | Only this directory and one entry in `docs/README.md` |
+| Scope of the diff | Only this directory, the follow-up's directory and two entries in `docs/README.md` |
 | Whitespace | `git diff --check` passed |
 | Build, tests, format, lint, sanitizers, guest execution, hosted jobs | **Not run.** Markdown only, and the study's constraints forbid them. |
 
@@ -295,3 +304,4 @@ No sanitizer ran. No component was instrumented or exercised.
 | [revng.md](revng.md) | One indirect call and three transfers through rev.ng's source, with a diagram, a mapping to Forge's owners and a comparison with its papers |
 | [comparison.md](comparison.md) | Six candidates and three combinations: vetoes, outcome tables, application effect, cost, other guests |
 | [references.md](references.md) | Revisions, dependency provenance, paper hashes, every calculation, prediction results |
+| [The count](../a2-rec5-callers/README.md) | The follow-up, added after publication: caller-dependent facts in the two cell targets and entries that could take each call |
