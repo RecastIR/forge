@@ -1,0 +1,108 @@
+[trials]
+case	base	order	verdict	full_checks	state_visits	issued	used	retired	forgotten	retained
+ordinary	0x140000000	helper-first	proved	16	148	32	32	16	16	16
+ordinary	0x140000000	helper-last	proved	16	132	24	24	8	8	16
+ordinary	0x143210000	helper-first	proved	16	148	32	32	16	16	16
+ordinary	0x143210000	helper-last	proved	16	132	24	24	8	8	16
+late-nine	0x140000000	helper-first	outside	16	241	48	48	48	48	0
+late-nine	0x140000000	helper-last	outside	16	225	40	40	40	40	0
+late-nine	0x143210000	helper-first	outside	16	241	48	48	48	48	0
+late-nine	0x143210000	helper-last	outside	16	225	40	40	40	40	0
+missing-footprint	0x140000000	helper-first	unknown	16	73	18	18	18	18	0
+missing-footprint	0x140000000	helper-last	unknown	16	116	24	24	24	24	0
+missing-footprint	0x143210000	helper-first	unknown	16	73	18	18	18	18	0
+missing-footprint	0x143210000	helper-last	unknown	16	116	24	24	24	24	0
+
+[ordered slots]
+base	i	slot_va	entry_va	return_va	eax_tag	stack_bytes
+0x140000000	0	0x140006000	0x140003140	0x140002404	105	16
+0x140000000	1	0x140006008	0x140003080	0x140002404	102	16
+0x140000000	2	0x140006010	0x1400031c0	0x140002404	107	8
+0x140000000	3	0x140006018	0x140003000	0x140002404	100	8
+0x140000000	4	0x140006020	0x140003100	0x140002404	104	24
+0x140000000	5	0x140006028	0x140003040	0x140002404	101	16
+0x140000000	6	0x140006030	0x140003180	0x140002404	106	16
+0x140000000	7	0x140006038	0x1400030c0	0x140002404	103	24
+0x143210000	0	0x143216000	0x143213140	0x143212404	105	16
+0x143210000	1	0x143216008	0x143213080	0x143212404	102	16
+0x143210000	2	0x143216010	0x1432131c0	0x143212404	107	8
+0x143210000	3	0x143216018	0x143213000	0x143212404	100	8
+0x143210000	4	0x143216020	0x143213100	0x143212404	104	24
+0x143210000	5	0x143216028	0x143213040	0x143212404	101	16
+0x143210000	6	0x143216030	0x143213180	0x143212404	106	16
+0x143210000	7	0x143216038	0x1432130c0	0x143212404	103	24
+
+[settled]
+case	arrivals	direct_cmp	helper_inputs	copy_cmp	exits	outside	missing	published_ids
+ordinary	0,1,2,3,4,5,6,7	1,2,3,4,5,6,7,8	1,2,3,4,5,6,7,8	1,2,3,4,5,6,7,8	8	-	-	H1,H2,H3,H4,H5,H6,H7,H8,M0,M1,M2,M3,M4,M5,M6,M7
+late-nine	0,1,2,3,4,5,6,7,9	1,2,3,4,5,6,7,8	1,2,3,4,5,6,7,8	1,2,3,4,5,6,7,8,9	8	9	-	-
+missing-footprint	0,1,2,3,4,5,6,7	1,2,3,4,5,6,7,8	1,2,3,4,5,6,7,8	-	8	-	1,2,3,4,5,6,7,8	-
+
+[final graph]
+case	states	transitions
+ordinary	82	89
+late-nine	93	107
+missing-footprint	66	65
+
+[helper]
+case	RSI	R15	stack_bytes	base1_return	base2_return
+ordinary	I	T	32	0x140002445	0x143212445
+late-nine	I	T	32	0x140002445	0x143212445
+missing-footprint	?	T	32	0x140002445	0x143212445
+
+[path tree]
+case	complete	before_bad_read	missing_fact	safe_reads	shortest_witness
+ordinary	256	0	0	255	-
+late-nine	256	255	0	255	seed args(0) read(0) post(0) score(0) copy(0) help(1) returned(1) extra(1) copyTest(9) args(9) read(9)
+missing-footprint	1	0	8	8	seed args(0) read(0) post(0) score(0) copy(0) help(1) restore(RSI=?)
+
+[discovery]
+case	order	revision	arms	visible_blocks	copy_cmp_predecessors	retired_on_entry	issued	states	reads	arrivals	local
+ordinary	helper-first	1	copy	10	1	0	16	66	8	0,1,2,3,4,5,6,7	prefix-ok
+ordinary	helper-first	2	copy+direct	12	1	16	16	82	8	0,1,2,3,4,5,6,7	prefix-ok
+ordinary	helper-last	1	direct	8	0	0	8	50	8	0,1,2,3,4,5,6,7	prefix-ok
+ordinary	helper-last	2	direct+copy	12	1	8	16	82	8	0,1,2,3,4,5,6,7	prefix-ok
+late-nine	helper-first	1	copy	10	1	0	16	66	8	0,1,2,3,4,5,6,7	prefix-ok
+late-nine	helper-first	2	copy+direct	12	1	16	16	82	8	0,1,2,3,4,5,6,7	prefix-ok
+late-nine	helper-first	3	copy+direct	13	2	16	16	93	8	0,1,2,3,4,5,6,7,9	outside
+late-nine	helper-last	1	direct	8	0	0	8	50	8	0,1,2,3,4,5,6,7	prefix-ok
+late-nine	helper-last	2	direct+copy	12	1	8	16	82	8	0,1,2,3,4,5,6,7	prefix-ok
+late-nine	helper-last	3	direct+copy	13	2	16	16	93	8	0,1,2,3,4,5,6,7,9	outside
+missing-footprint	helper-first	1	copy	10	1	0	2	7	1	0	unknown
+missing-footprint	helper-first	2	copy+direct	12	1	2	16	66	8	0,1,2,3,4,5,6,7	unknown
+missing-footprint	helper-last	1	direct	8	0	0	8	50	8	0,1,2,3,4,5,6,7	prefix-ok
+missing-footprint	helper-last	2	direct+copy	12	1	8	16	66	8	0,1,2,3,4,5,6,7	unknown
+
+[work]
+case	order	full_model	full_reference	helper_checks	reads	cache_hits	helper_uses	visits	sends	peak_pending
+ordinary	helper-first	8	8	2	16	8	16	148	154	2
+ordinary	helper-last	8	8	2	16	8	8	132	138	2
+late-nine	helper-first	8	8	2	24	16	24	241	261	3
+late-nine	helper-last	8	8	2	24	16	16	225	245	3
+missing-footprint	helper-first	8	8	2	9	1	9	73	71	2
+missing-footprint	helper-last	8	8	2	16	8	8	116	114	2
+
+[lifetime events]
+case	order	timeline
+ordinary	helper-first	B1 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8 B2 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 Strue PM0 PH1 PM1 PH2 PM2 PH3 PM3 PH4 PM4 PH5 PM5 PH6 PM6 PH7 PM7 PH8
+ordinary	helper-last	B1 +M0 UM0 +M1 UM1 +M2 UM2 +M3 UM3 +M4 UM4 +M5 UM5 +M6 UM6 +M7 UM7 FM0 FM1 FM2 FM3 FM4 FM5 FM6 FM7 -M0 -M1 -M2 -M3 -M4 -M5 -M6 -M7 B2 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 Strue PM0 PH1 PM1 PH2 PM2 PH3 PM3 PH4 PM4 PH5 PM5 PH6 PM6 PH7 PM7 PH8
+late-nine	helper-first	B1 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8 B2 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8 B3 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 Sfalse FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8
+late-nine	helper-last	B1 +M0 UM0 +M1 UM1 +M2 UM2 +M3 UM3 +M4 UM4 +M5 UM5 +M6 UM6 +M7 UM7 FM0 FM1 FM2 FM3 FM4 FM5 FM6 FM7 -M0 -M1 -M2 -M3 -M4 -M5 -M6 -M7 B2 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8 B3 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 Sfalse FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8
+missing-footprint	helper-first	B1 +M0 UM0 +H1 UH1 FM0 FH1 -M0 -H1 B2 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 Sfalse FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8
+missing-footprint	helper-last	B1 +M0 UM0 +M1 UM1 +M2 UM2 +M3 UM3 +M4 UM4 +M5 UM5 +M6 UM6 +M7 UM7 FM0 FM1 FM2 FM3 FM4 FM5 FM6 FM7 -M0 -M1 -M2 -M3 -M4 -M5 -M6 -M7 B2 +M0 UM0 +H1 UH1 +M1 UM1 +H2 UH2 +M2 UM2 +H3 UH3 +M3 UM3 +H4 UH4 +M4 UM4 +H5 UH5 +M5 UM5 +H6 UH6 +M6 UM6 +H7 UH7 +M7 UM7 +H8 UH8 Sfalse FM0 FH1 FM1 FH2 FM2 FH3 FM3 FH4 FM4 FH5 FM5 FH6 FM6 FH7 FM7 FH8 -M0 -H1 -M1 -H2 -M2 -H3 -M3 -H4 -M4 -H5 -M5 -H6 -M6 -H7 -M7 -H8
+
+[checker challenges]
+mutation	rejection
+skip-invalidation	surviving old revision
+orphan-consumer	dangling dependent
+reuse-old-id	old generation
+publish-refused	premature publication
+leave-live-on-refusal	retained after refusal or missing ticket
+ignore-predecessor	open inventory
+writable-alias	unsealed table
+partial-fixup	DIR64 coverage
+same-low-half	uncovered full VA
+without-zero-seed	missing index origin
+ninth-slot	unsafe read attempt
+changed-return-address	stale continuation
+seventeenth-check	full target budget
