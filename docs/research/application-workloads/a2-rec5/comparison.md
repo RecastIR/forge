@@ -71,7 +71,7 @@ question by translating everything.
 | **K0** Forge proofs and bounded tables | Decoded operands, relocated cells, table extents, per site | A proof that the site reaches one target or one bounded table | The proved targets only. Their facts were derived for the enumerated callers. | No build. A retained check faults if the proof was wrong. |
 | **K1** Shared static analysis | The same | The same premises, summarized once | The same | The same |
 | **K2** #153's guarded initial target | The relocated initial value of a cell that the image only loads. At #153's pin the condition was that "no decoded instruction stores to or takes the address of" the cell. The rule approved since replaces it with [L1 to L4](forge.md#what-was-approved-on-153-and-what-was-not), which read every executable byte and every relocation *([corrected, A3](corrections.md#a-decision-record))*. | Nothing. The initial value is a well-founded guess. | The one target, in the adjacent-load form | Control fault before the frame changes. Its record holds the fault class only. |
-| **K3** Function-level lookup | x86recomp: a disassembler's function list, exports and a per-game manifest ([L199–L201][x86-list]). N64Recomp: supplied symbols ([README][n64]). | The supplied list | Every listed function: one body per function over a context structure | x86recomp: fatal, with the address ([L28–L32][x86-goals]). N64Recomp: left to the runtime's lookup, n/s. |
+| **K3** Function-level lookup | x86recomp: a disassembler's function list, exports and a per-game manifest ([L200–L202][x86-list]). N64Recomp: supplied symbols ([README][n64]). | The supplied list | Every listed function: one body per function over a context structure | x86recomp: fatal, with the address ([L28–L32][x86-goals]). N64Recomp: left to the runtime's lookup, n/s. |
 | **K4** rev.ng block dispatch | Constants in code and data that pass an executable-address test, plus fall-through and call-site successors. A value analysis also covers the program counter written before each exit, indirect calls included, and may enumerate that exit's targets ([trace](revng.md#what-decides-which-guest-addresses-receive-a-translation)) *([corrected, B3](corrections.md#b-revng-trace))*. | Nothing. Measured in 2016 at 89.56% to 95.37% of a reference (published). | `root`: every registered block start. Isolated: every function entry. | `root`: print and abort. Isolated, as emitted IR: `unreachable` at an indirect call, and a host return at an indirect tail jump. |
 | **K5** ElevatorII superset | No discovery. Every byte offset of the text is decoded. | Construction, for targets inside the translated text | Every offset: 33 pinned values are canonical at each boundary | n/s for an offset that is out of range or does not decode |
 
@@ -333,12 +333,13 @@ Lookup storage is small under every design. It does not separate them.
 | --- | --- | --- |
 | K0, K2 | No added bodies | Observed by reading: the target body is already emitted. |
 | K0+K3 | No added bodies. Each member needs one body whose facts do not depend on callers. Whether today's body can serve is the unknown below. | Unknown |
-| K0+K5 | 51× the input's code, 43× to 57× by benchmark. Applied to Debug: 5,454,552 bytes, range 4,598,936 to 6,096,264. Release: 4,800,120 bytes, range 4,047,160 to 5,364,840. | Estimate from a published ratio. The ratio was measured on other programs. |
+| K0+K5 | ElevatorII's output is 51× the size of code compiled natively from source for the same benchmark, and 43× to 57× by benchmark. The paper gives no ratio to the x86-64 input. No figure for `qrencode` follows: no native ARM64 build of it is in the evidence. | Published, for SPEC. As published, this study called the ratio "51× the input's code" and multiplied both builds' `.text` by it. Those byte counts are withdrawn *([corrected, C1](corrections.md#c-published-baselines))*. |
 | K0+K5, decode work | 106,952 decode starts against 28,239 archived instruction rows: 3.79 times as many in Debug. 3.83 in Release. | Estimate |
 | Forge's own emitted size for either build | — | Unknown. No committed measurement. |
 
 ElevatorII reports that 96.9% of its emitted code was never reached, 1.8%
-was on confirmed paths and 1.3% was candidate landing sites *(published)*.
+was on confirmed paths and 1.3% was candidate landing sites *(published,
+in the body of the paper; its abstract says "2-3% hot code")*.
 
 ### Work at each call
 
@@ -379,7 +380,8 @@ before a formatted write, not one inside an inner loop.
 | K2 | One scan of the decoded instructions for stores to the cell and for its address | — | Estimate |
 | K0+K3 | One pass over 99 and 98 relocated cells and over the decoded LEAs, repeated to a fixed point. At most 3,700 and 4,453 site-and-member checks. | — | Estimate |
 | rev.ng 2016 | About 110 s for one ARM program of 305 KiB on average | AMD Opteron 8378, 32 GiB, coreutils, static | Published |
-| rev.ng 2017 | 44.57 s for `ls`, 31.59 s on a development branch. Peak memory 1.19 to 1.78 GiB, reduced to 476 to 899 MiB. | Intel i7-6820HQ at 2.7 GHz, 32 GiB, ten runs | Published |
+| rev.ng 2017, time | 44.57 s for `ls` built for x86-64, 31.59 s on a development branch | Intel i7-6820HQ at 2.7 GHz, 32 GiB, ten runs | Published |
+| rev.ng 2017, memory | For `ls`: 1.78 GiB on MIPS and 1.19 GiB on ARM, reduced to 899 MiB and 476 MiB on a development branch, in what the paper calls preliminary testing | Not stated. The paper says its test servers have differing hardware, and it gives the machine above for timing only *([corrected, C4](corrections.md#c-published-baselines))*. | Published |
 | ElevatorII | Translation time and memory | — | Not stated |
 
 ### Run time, as published
@@ -389,15 +391,25 @@ Neither row is a measurement of Forge. Each keeps its own baseline.
 | Source | Slowdown against native | Setting |
 | --- | --- | --- |
 | rev.ng 2019 | 2.25× isolated, 3.20× `root` only, 6.11× QEMU | SPECint 2006. GCC 4.9.3. x86-64 Linux to x86-64 Linux. Intel Xeon L5420 at 2.50 GHz, 24 GB. QEMU 2.5.0, LLVM 7.0. Three runs. |
-| ElevatorII | 2.48× with a profile, 3.40× without, 2.53× Box64 0.4.1, 12.70× QEMU-user 8.2.2. By benchmark 1.4× to 6.9× with the profile. | SPECrate 2026 Integer, 11 of 14 benchmarks, 45 reference inputs. x86-64 to AArch64. 64-core Ampere Altra at 3.0 GHz, 64 GB. GCC 13.3.0 at `-O2`. Median of three. |
+| ElevatorII | 2.48× with a profile, 3.40× without, 2.53× Box64 0.4.1, 12.70× QEMU-user 8.2.2. By benchmark 1.4× to 6.9× with the profile and 1.4× to 9.6× without. | SPECrate 2026 Integer, 11 of 14 benchmarks, 45 reference inputs. x86-64 to AArch64. 64-core Ampere Altra at 3.0 GHz, 64 GB. GCC 13.3.0 at `-O2`. Median of three. |
 
-ElevatorII has Forge's guest and host ISAs. It also reports that return
-mispredictions rose 7 to 27 times on four benchmarks, because every return
-goes through the table. x86recomp reports, on one Zen 5 host, that a change
-to how flags are spilled at calls removed 44% of one game's store-to-load
-conflicts and 2.7% of the work per frame in another *(published in its
-design document)*. State kept in memory at call boundaries has a cost that
-depends on how it is laid out.
+ElevatorII has Forge's guest and host ISAs. For its build **without** a
+profile it reports that "mispredictions rise by 7 to 27×" on four
+benchmarks. The same passage says every guest return and indirect branch
+is dispatched through the address table. The paper does not say the rise
+is in returns, and of a fifth benchmark it says mispredictions rise "in
+every class of branch, direct branches included". As published, this
+study called the figure return mispredictions and gave the table as the
+cause. Neither is in the paper
+*([corrected, C3](corrections.md#c-published-baselines))*.
+
+x86recomp reports, on one Zen 5 host, that a change to how flags are
+spilled at calls removed 44% of one game's store-to-load conflicts outside
+its frame limiter. Work per frame fell 2.7% in a frame-capped game. In
+another game the frame time changed by less than run-to-run noise
+*(published in its design document, [L226–L229][x86-zen])*. So state kept
+in memory at call boundaries had a measurable cost in one program and
+none in another *([corrected, C4](corrections.md#c-published-baselines))*.
 
 ### The most consequential unknown
 
@@ -476,15 +488,18 @@ preservation proofs to the guest ABI
 return-stack model cannot be reused unchanged"
 ([§7][cpu7]).
 
-**P6 held by argument, with one published figure in support.** On a link-register
-guest a return is a branch to a register. A design that pairs it with its
+**P6 held by argument only**
+*([corrected, C3](corrections.md#c-published-baselines))*. As published,
+this line added "with one published figure in support". That figure was
+ElevatorII's misprediction rise, which the paper does not tie to returns.
+On a link-register guest a return is a branch to a register. A design that pairs it with its
 call can check it by comparison and return natively. A design that does
 not must look every return up. rev.ng's call recognition is written for
 both conventions: it looks for a store of the next address to the link
 register or to the top of the stack
 ([trace](revng.md#trace-1-one-indirect-call)). ElevatorII does not pair
-them and reports the misprediction cost above. No source read here
-measures an AArch64 guest.
+them: it sends every guest return through its address table. It publishes
+no cost for returns alone. No source read here measures an AArch64 guest.
 
 What rev.ng's own test shows is narrower than "written for both
 conventions" *([corrected, B7](corrections.md#b-revng-trace))*. Its
@@ -515,12 +530,14 @@ Two consequences for the candidates:
 * Every lookup design needs the key to be the pair of address and mode.
   That is a change to an identity, not to the mechanism.
 * Superset coverage has a different price on each ISA. On x86-64 every
-  byte offset is a possible start, which is where the 51× comes from. On
-  AArch64 every instruction is four bytes and aligned, so decoding every
-  aligned word is an ordinary linear sweep. On ARM with Thumb it is two
-  decodings per region. **The coverage problem this study examines is
-  hardest on the one guest Forge has.** A design chosen for x86-64 should
-  not be assumed necessary elsewhere.
+  byte offset is a possible start, and ElevatorII's size ratio was
+  measured on that guest. On AArch64 every instruction is four bytes and
+  aligned, so decoding every aligned word is an ordinary linear sweep. On
+  ARM with Thumb it is two decodings per region. **By the number of
+  possible starts, the coverage problem this study examines is hardest on
+  the one guest Forge has.** A design chosen for x86-64 should not be
+  assumed necessary elsewhere. This is an argument from the encodings. No
+  source read here measures a superset on a fixed-width guest.
 
 MIPS delay slots stress a different part. The instruction after a
 jump-and-link executes before the transfer, and it can also be a branch
@@ -582,7 +599,7 @@ Correctness first, then cost and portability, as the protocol requires.
 | K2 | No | Debug: the cell proof. Release: none as written. | None | Removes the prefix proof for this shape | Yes. It is a comparison. |
 | K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate)* | None at the two cell targets, counted after publication. Address facts are not counted. The per-site filter is new analysis. | Yes, with a mode in the key |
 | K0+K4 | Yes, plus block starts | As K0+K3 | Uniform state at every block. 3.20× against 2.25× in rev.ng's own same-ISA comparison *(published)*. | Larger than K0+K3, by argument: every block gains an unknown predecessor | Yes |
-| K0+K5 | Yes, by construction | As K0+K3 | 2.48× to 3.40× native and 51× code in ElevatorII *(published)* | All caller facts lost | Cost varies by ISA |
+| K0+K5 | Yes, by construction | As K0+K3 | 2.48× to 3.40× against native, and output 51× the size of natively compiled code, in ElevatorII *(published, on SPEC)* | All caller facts lost | Cost varies by ISA |
 
 K1 is dominated by K0: it changes no row. K0+K4 and K0+K5 are dominated
 for calls by K0+K3: neither changes a row that a census site can exercise,
@@ -596,8 +613,10 @@ facts are not counted. It is still not ranked on cost here
 * Every combination is an analysis. None exists as code.
 * ElevatorII, x86recomp and N64Recomp were read as documents. Their
   behavior on a miss is as their authors describe it.
-* Estimates that reuse a published ratio assume it transfers to two small
-  C programs built by one toolchain. It may not.
+* One estimate still reuses a published ratio: block starts, from 4.22
+  instructions per block. It assumes the ratio transfers to two small C
+  programs built by one toolchain. It may not. The estimate that reused
+  ElevatorII's size ratio is withdrawn.
 * The census has no C++ virtual call and one program-written callback
   cell per build, with one call through it. The rows R2 to R4 are argued,
   not observed on `qrencode`.
@@ -625,8 +644,9 @@ facts are not counted. It is still not ranked on cost here
 [s153-timing]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/timing-observed.tsv
 [x86-goals]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L28-L32
 [x86-arena]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L135-L141
-[x86-list]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L199-L201
+[x86-list]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L200-L202
 [x86-x64]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L974-L978
+[x86-zen]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L226-L229
 [n64]: https://github.com/N64Recomp/N64Recomp/blob/598ce2080004a5672d604dceadbda436045307b7/README.md
 [rev-isexec]: https://github.com/revng/revng/blob/bb735a4cc038168918d2d478d3e75d258bc669e2/share/revng/support.c#L430-L439
 [rev-meta]: https://github.com/revng/revng/blob/bb735a4cc038168918d2d478d3e75d258bc669e2/include/revng/Support/MetaAddress.h#L554-L580

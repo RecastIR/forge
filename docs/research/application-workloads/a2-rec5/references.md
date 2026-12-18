@@ -68,12 +68,29 @@ Each was read from the authors' copy. The hash is of the file read.
 | 2019 | A. Gussoni, A. Di Federico, P. Fezzardi and G. Agosta. *Performance, Correctness, Exceptions: Pick Three.* BAR 2019. [doi:10.14722/bar.2019.23093](https://dx.doi.org/10.14722/bar.2019.23093) | `rev.ng/downloads/bar-2019-paper.pdf` | `49b85754a23a2f8107ad1121e820e3610656637a9b91cf42af26f40c5d9a2de7` |
 | ElevatorII | Chen, McGowan and Franz, UC Irvine. arXiv 2611.19577 v1, 2026-11-14. | [arxiv.org/abs/2611.19577v1][elev] and its HTML rendering | Not hashed. The HTML was read. |
 
-The 2019 paper was read as a PDF. The 2016 and 2017 papers were converted
-to text with the `pdftotext` already installed on the machine and read as
-text. The ElevatorII paper is a preprint. As read, two sentences of its prose do
-not match its own table, and this study uses the table: 80% ahead of QEMU
-where the table gives 5.1 times, and 2 to 3% hot code where the table
-gives 1.8%.
+The 2019 paper was read as a PDF, and for the corrections also as text
+converted from the same file. The 2016 and 2017 papers were converted to
+text with the `pdftotext` already installed on the machine and read as
+text. The ElevatorII paper is a preprint.
+
+As published, this note said two sentences of ElevatorII's prose do not
+match its own table. That was wrong
+*([corrected, C2](corrections.md#c-published-baselines))*:
+
+* **"80% ahead of QEMU" and "5× faster" are one result.** The table's
+  totals are 8,816 s with the profile and 45,108 s for QEMU-user.
+  1 − 8,816 ÷ 45,108 = 80.5% less time, and 45,108 ÷ 8,816 = 5.12 times.
+* **"2-3% hot code" is the abstract's wording.** The body gives 1.8% for
+  code on confirmed paths and 1.3% for candidate landing sites, and says
+  the remaining 96.9% is never reached. The paper does not derive the
+  abstract's range from those two figures. This study uses the body's
+  figures. That is a difference of precision inside the paper, not a
+  table against prose.
+
+Three things the paper does not state, each of which the
+[comparison](comparison.md#cost) would otherwise need: the ratio of its
+output to the x86-64 input, its translation time and memory, and the
+width of an address-table entry.
 
 ## Other documents
 
@@ -135,8 +152,7 @@ first table and are observed.
 | Table over every instruction row | 28,239 × 16 B and 24,556 × 16 B | 451,824 B and 392,896 B |
 | Comparisons in a balanced search | ⌈log₂ n⌉ for n = 32, 74, 73, 69, 321, 250, 6,692, 28,239 | 5, 7, 7, 7, 9, 8, 13, 15 |
 | Case arms if every such site held the largest set | 50 × 74 and 61 × 73 | 3,700 and 4,453 |
-| Superset code, Debug | 106,952 × 51, × 43, × 57 | 5,454,552 B, 4,598,936 B, 6,096,264 B. The first is 5.20 MiB. |
-| Superset code, Release | 94,120 × 51, × 43, × 57 | 4,800,120 B, 4,047,160 B, 5,364,840 B. The first is 4.58 MiB. |
+| Superset code | **Withdrawn.** As published: `.text` bytes × 51, × 43 and × 57, giving 5.20 MiB for Debug and 4.58 MiB for Release. | None. ElevatorII's ratio divides its output by natively compiled AArch64 code for the same benchmark, not by the x86-64 input. No native ARM64 build of `qrencode` is in the evidence, so there is nothing to multiply *([corrected, C1](corrections.md#c-published-baselines))*. |
 | Decode starts per archived instruction row | 106,952 ÷ 28,239 and 94,120 ÷ 24,556 | 3.79 and 3.83 |
 
 Assumptions, each a choice of this study:
@@ -147,8 +163,9 @@ Assumptions, each a choice of this study:
 * 4.22 instructions per block is the 2016 paper's figure for x86-64
   coreutils built with GCC 4.9.2 and musl. It is applied to two MinGW
   builds of another program.
-* 51×, 43× and 57× are ElevatorII's mean and range over eleven SPEC
-  benchmarks. The same caution applies.
+* 51× over the suite and 43× to 57× by benchmark are ElevatorII's ratios
+  of its output to natively compiled AArch64 code, over eleven SPEC
+  benchmarks. This study quotes them and applies them to nothing.
 * No figure is a measurement of Forge's compiler or of a translated
   program.
 
@@ -159,12 +176,12 @@ source was read.
 
 | | Prediction | Result | Where |
 | --- | --- | --- | --- |
-| P1 | rev.ng answers a miss with a failing default and no completeness proof | **Held for `root`.** Too generous for isolated code, where two defaults are `unreachable`. | [Trace](revng.md#what-the-trace-establishes) |
+| P1 | rev.ng answers a miss with a failing default and no completeness proof | **Held for `root`.** Too generous for isolated code, where three exits are a bare `unreachable` and an indirect tail jump is an unchecked host return. | [Trace](revng.md#what-the-trace-establishes) |
 | P2 | Isolated functions are a fast path over a dispatcher that keeps all CPU state in memory | **Held** | [Trace](revng.md#what-the-trace-establishes) |
-| P3 | Leaving the fast path depends on host unwinding in an ELF-specific way | **Held in part.** The exit uses the host unwinder and a C++ personality routine. At this revision only classified exits raise. The unclassified miss does not unwind at all. | [Trace](revng.md#what-the-trace-establishes) |
+| P3 | Leaving the fast path depends on host unwinding in an ELF-specific way | **Held in part.** The exit uses the host unwinder and a C++ personality routine. At this revision only classified exits raise. A miss at an indirect call in isolated code does not unwind at all. | [Trace](revng.md#what-the-trace-establishes) |
 | P4 | Identity at both anchors leaves TLS, startup, switch and service obligations open | **Held** | [Comparison](comparison.md#application-effect) |
 | P5 | The largest performance unknown is the caller-independent entry, not the lookup | **Held, in a changed form.** The lookup is cheap. The entry's cost in Forge was expected to be lost proofs, not time. Counted after publication: none at the two cell targets. | [Comparison](comparison.md#the-most-consequential-unknown) |
-| P6 | On a link-register guest the design generalizes only if returns are checked continuations | **Held by argument**, with one published figure in support. No source measures an AArch64 guest. | [Comparison](comparison.md#the-same-call-and-return-on-two-guests) |
+| P6 | On a link-register guest the design generalizes only if returns are checked continuations | **Held by argument only.** The published figure first cited in support is not specific to returns. No source measures an AArch64 guest, and rev.ng's own test never translates one. | [Comparison](comparison.md#the-same-call-and-return-on-two-guests) |
 
 No prediction failed outright. P1 and P3 were each wrong about isolated
 code in the direction of expecting more than the source provides.
