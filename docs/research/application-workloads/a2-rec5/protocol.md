@@ -222,4 +222,45 @@ repository and cited by file, symbol and line at the pinned revision.
 
 ## Departures recorded after this commit
 
-None at the time of this commit.
+No criterion, veto, candidate, row or prediction was reworded. The
+following were recorded as the evidence required them.
+
+### How the results are laid out
+
+1. **The outcome table is three tables.** The
+   [comparison](comparison.md#outcome-tables) reports the class of each row,
+   then the columns that do not vary by row, then the first difference, frame
+   and effects for each kind of stop. Nine rows, eight columns and nine
+   designs repeated the same cells many times. No row or column was dropped.
+2. **K3 and K4 are each reported in more than one form.** The vetoes differ
+   by form. K3 is x86recomp for a 32-bit guest, its x64 mode marked in
+   progress, and N64Recomp. K4 is `root` alone and `root` with isolated
+   functions, which are two branches of the same pipeline.
+3. **The surviving ideas are ranked as combinations.** K4 is removed by its
+   vetoes. K5 and x64-mode K3 could not be cleared from documents alone. The
+   rule above ranks a changed design separately when *one* named change
+   removes a veto. Here more than one was needed: checked guest memory, an
+   attributed miss and no native jump. The combinations K0+K3, K0+K4 and
+   K0+K5 take Forge's existing mechanisms for all three and are charged for
+   what remains.
+
+### Corrections to statements in this file
+
+4. **rev.ng's license.** The project is GPLv2 as a whole because it links
+   QEMU. Its own files are MIT. "GPL-2.0" in the pin table is incomplete.
+5. **x86recomp had not moved.** On 2026-12-18 the head of its `main` was the
+   pinned commit. "Upstream `main` has moved since" is wrong.
+6. **One census table sums to 127.** Both drafts' data files count 134 Debug
+   and 126 Release sites. The shape table in #153's README sums to 127 for
+   Release. One held-register site on the cell `23e40` appears in two rows.
+   This study uses 35 Release sites for the fourth shape, which is what
+   #153's own cell table gives.
+
+### Corrections to the plan that preceded this file
+
+7. **Where the Debug walk stops.** The plan said the walk stops inside
+   `getopt_long`. It stops at the call *to* `getopt_long` at `42a3` in
+   `main` and never enters it. [Forge grounding](forge.md#the-stop) states
+   it correctly.
+
+Prediction results are in [References](references.md#predictions).

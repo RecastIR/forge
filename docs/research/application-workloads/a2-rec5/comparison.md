@@ -1,0 +1,531 @@
+# Six ways to cover a computed call, judged on the same evidence
+
+[Summary](README.md) · [Criteria fixed first](protocol.md) ·
+[Forge grounding](forge.md) · [rev.ng source trace](revng.md) ·
+[References and calculations](references.md)
+
+Candidates, vetoes, criteria and table rows are the ones fixed in the
+[protocol](protocol.md) before any source was read. RVAs are hexadecimal.
+
+Every figure carries a label. **Observed** is committed Forge evidence or
+pinned source read for this study. **Published** is a paper's own
+measurement, quoted with its hardware, workload and baseline. **Estimate**
+is arithmetic shown in [References](references.md#calculations).
+**Unknown** is stated as unknown. Nothing was built or executed.
+
+Classes in the outcome tables: **RB** refuse the build · **MC** missing
+coverage reported · **GF** guest fault · **EP** execution preserved ·
+**UB** undefined, which is a veto · **n/s** not stated by the source.
+
+## The answer, fact by fact
+
+The question asks which facts must hold before execution, which can be
+checked at the transfer and which only optimize. This table answers it for
+one indirect call in Forge. "Today" is the evidence base at `31ee52a3`.
+
+| Fact | Class it needs | Class today | Why |
+| --- | --- | --- | --- |
+| Bytes and instruction boundaries of every translated body, and that the code cannot change | E | E | A check at the transfer cannot repair a body that was decoded wrongly. |
+| Which guest addresses own a translation, and what each entry requires of the incoming state | E | E, per site | The transfer check needs something to compare against. |
+| That this set holds **every** legal destination of the site | E, if the legal call must be preserved | E, as identity | No check can create a translation. Without this fact a miss on a legal destination is a behavior change. |
+| The live full-width address is in the set | T | T | It is a comparison. [Lowering][lower] already emits it before the return slot is written. |
+| Import precedence | T | T | Published import addresses are reserved outside the image, so the test is on the value. |
+| Order of load, load fault, check, return write and frame change | T | T | Fixed by [`lowerCall`][lower]. |
+| The return reaches the caller's own continuation | T | T | The [protected return slot][calls]. It does not depend on which body ran. |
+| This caller's state meets this entry's requirements | T, if the pairs are tabulated at build time | E: callers are enumerated | Both sides of each pair are known when the module is emitted. |
+| Exact identity of the target | O | **E** | The check does not need it. Lowering uses it to emit one direct call. |
+| Which non-volatile registers the callee modifies | O | **E** | Saving and checking all eight is always sound. |
+| Whether the callee can return | O for the call | **E** | It decides only whether the continuation is translated. |
+| Which registers and flags are defined after the return | O under machine semantics | **E** | The register always holds bits. Forge's [strict profile][regproofs] refuses a read it cannot prove defined. That is a Forge policy, not a guest requirement. |
+| Who the callers of a function are | O | **E** | The [cell][cell] and [frame-store][frame] proofs reject an "independent or unknown caller". |
+
+Five facts in bold are consumed before execution today and are needed only
+to optimize or to satisfy a Forge policy. Target identity is one of them.
+Both `qrencode` stops are refusals to establish it.
+
+One fact cannot move. Coverage has to be settled before execution, and the
+sources examined settle it in only three ways:
+
+1. **Prove it.** K0 and K1 prove identity, which implies coverage. The
+   proof grows with the program prefix.
+2. **Cover everything.** K5 translates every byte offset, so no legal
+   destination inside the text can be missing.
+3. **Cover a stated set and report the rest.** K2, K3 and K4 do this. They
+   guarantee that no wrong code runs. They do not guarantee that a legal
+   call is preserved.
+
+No source examined proves coverage for a computed target without proving
+identity. rev.ng measures coverage and aborts on a miss
+([trace](revng.md#an-address-with-no-translation)). x86recomp reports the
+missing address so that it can be added by hand. ElevatorII avoids the
+question by translating everything.
+
+## Candidates at a glance
+
+| | Targets discovered by | Coverage rests on | Entries that accept the incoming state | Miss |
+| --- | --- | --- | --- | --- |
+| **K0** Forge proofs and bounded tables | Decoded operands, relocated cells, table extents, per site | A proof that the site reaches one target or one bounded table | The proved targets only. Their facts were derived for the enumerated callers. | No build. A retained check faults if the proof was wrong. |
+| **K1** Shared static analysis | The same | The same premises, summarized once | The same | The same |
+| **K2** #153's guarded initial target | The relocated initial value of a cell that no decoded instruction stores to or takes the address of | Nothing. The initial value is a well-founded guess. | The one target | Control fault before the frame changes |
+| **K3** Function-level lookup | x86recomp: a disassembler's function list, exports and a per-game manifest ([L199–L201][x86-list]). N64Recomp: supplied symbols ([README][n64]). | The supplied list | Every listed function: one body per function over a context structure | x86recomp: fatal, with the address ([L28–L32][x86-goals]). N64Recomp: left to the runtime's lookup, n/s. |
+| **K4** rev.ng block dispatch | Constants in code and data that pass an executable-address test, plus fall-through and call-site successors ([trace](revng.md#what-decides-which-guest-addresses-receive-a-translation)) | Nothing. Measured in 2016 at 89.56% to 95.37% of a reference (published). | `root`: every registered block start. Isolated: every function entry. | `root`: print and abort. Isolated: `unreachable`. |
+| **K5** ElevatorII superset | No discovery. Every byte offset of the text is decoded. | Construction, for targets inside the translated text | Every offset: 33 pinned values are canonical at each boundary | n/s for an offset that is out of range or does not decode |
+
+### What Ghidra, manifests, symbols and profiles may do
+
+[V7](protocol.md#disqualifying-outcomes) allows each to propose, refute or
+guide. None may be the sole basis of a completeness claim.
+
+| Source | What it supplies | Limit |
+| --- | --- | --- |
+| Ghidra function list | Candidate entries. x86recomp starts from it. | A heuristic. It misses functions reached only through computed pointers and can name data as code. Every candidate would still need Forge's own entry validation. |
+| Manifest | Entries a person adds after a run reports a missing address | It is a user override. [AGENTS.md](../../../../AGENTS.md) requires overrides to stay separate from observed facts and forbids application-specific assumptions in generic stages. The loop needs guest execution to find each gap. |
+| Symbols | N64Recomp requires them. On Windows x64 the image's own function table plays this role for every non-leaf function. | A stripped PE has exports and unwind records. Leaf functions have neither. Forge's 321 and 250 recorded entries already come from this evidence. |
+| Profile | Which targets were reached. ElevatorII uses one to order optimization. | It shows what ran, never what cannot. ElevatorII's best figure uses a profile taken from the same inputs it is measured on, which limits how far that figure generalizes. No profile of `qrencode` exists, because the application does not run. |
+
+## Vetoes
+
+A veto applies to a candidate as its source implements it.
+"✗" is triggered, "–" is not, "?" is not established by the source read.
+
+| | V1 | V2 | V3 | V4 | V5 | V6 | V7 | V8 | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| K0 | – | – | – | – | – | – | – | – | [Contracts][cell] at the evidence base. |
+| K1 | – | – | – | – | – | – | – | – | Same outcomes as K0. A summary must not use a fact that depends on the edge under review. Both drafts keep that rule. |
+| K2 | – | – | – | – if the lost call is reported as lost | – | – | – | – with the existing settle step | The condition "no decoded instruction stores to the cell" depends on what has been decoded. [Step 4][cell] already repeats such checks on the settled graph. |
+| K3, x86recomp, 32-bit guest | – | – | – | – | ? | – | – | – | One 4 GiB reservation makes `base + A` total ([L135–L141][x86-arena]). The return address is pushed and the host return is used. No return check is described. No completeness is claimed, so V7 is not triggered. |
+| K3, x86recomp, x64 mode | – | **✗** | – | – | ? | – | – | – | The document says lifted code adds the address to the base without masking and that a wild pointer would reach host memory ([L974–L978][x86-x64]). The mode is marked in progress. |
+| K3, N64Recomp | – | ? | ? | – | ? | – | – | – | The README leaves the lookup and its miss to the runtime. |
+| K4, `root` | – | **✗** | – | – | – | – | – | – | Guest memory is a raw host access at the guest's own address. On an x86-64 guest an address outside the guest's code is jumped to natively ([trace](revng.md#an-address-with-no-translation)). |
+| K4, isolated | **✗** | **✗** | **✗** | – | – | – | – | – | The return address is not written and the host return is unchecked. Two defaults are `unreachable` ([trace](revng.md#an-unexpected-entry-into-a-translated-block)). |
+| K5 | – | ? | ? | – | – | – | – | – | The paper describes a bounds check and a table load. It does not say what follows a failed check, nor how guest memory is mapped. |
+
+**K4 is removed from ranking in both forms.** K3 for a 64-bit guest and K5
+cannot be cleared from the sources read. The protocol ranks a changed
+design as a separate candidate and charges the change to it. The ideas
+that survive are therefore ranked as
+[combinations](#combinations-that-change-an-outcome) with Forge's own
+checks, where the vetoed mechanisms are replaced by ones Forge already
+has.
+
+## Outcome tables
+
+The scenario is one indirect call whose pointer the guest loads from
+writable memory. The image's code is immutable. A row describes a program
+in which that scenario can occur.
+
+### Class of each outcome, as each source implements it
+
+| Row | K0 and K1 | K2 | K3, x86recomp 32-bit | K4 `root` | K4 isolated | K5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1 unchanged A | EP when [step 3][cell] holds. RB otherwise, which is both builds today. | EP | EP | EP | EP | EP |
+| R2 legal B, entry independent of the caller | RB | MC. A legal call is lost. | EP | EP | EP | EP |
+| R3 B translated only for another caller | RB | MC | Cannot arise. One body per function, state in a context structure. | Cannot arise | Cannot arise for registers. The return address is absent from guest memory (V1). | Cannot arise |
+| R4 valid B, no translation | RB | MC | MC, fatal with the address | MC, print and abort | UB | Cannot arise inside the text. Outside it, n/s. |
+| R5 invalid address | RB. The retained check would fault. | GF, see below | MC, not told apart from R4 | x86-64 guest: native jump to the raw address (V2). Other guests: abort. | UB | n/s |
+| R6 pointer load faults | GF at the load | GF at the load | n/s | Host fault on a raw pointer (V2) | The same (V2) | n/s |
+| R7 import address | EP for an import slot, which is tested first. RB for a local cell that holds an import address. | The same, with MC in place of RB | EP through the thunk region | Native jump into a host library. Same-ISA only. | Abort, unwind to `root`, then the same | Native call, detail n/s |
+| R8 interior of a translated function | RB | MC | MC | EP at a registered block start. MC elsewhere. | UB | EP |
+| R9 late predecessor | Re-proved on the settled graph. RB if the proof is lost. | RB if the edge bypasses the load. Otherwise the live check decides. | Live value decides | Live value decides | Live value decides | Live value decides |
+
+Against K0, K2 changes R1 from a refusal to preserved execution wherever
+step 3 cannot be proved. It turns every other refusal into a reported stop
+and preserves no execution in rows R2 to R8.
+
+### The columns that do not vary by row
+
+| | Full 64-bit address decides | Checked access order | Import precedence | Protected return |
+| --- | --- | --- | --- | --- |
+| K0, K1, K2 | Yes. Compared against the selected base plus the target RVA. | Load, load fault, comparison, return write, frame change ([L825–L841][lower]) | Before any local rule ([step 1][cell]) | Yes. The caller's own activation checks RSP, the stored address and the slot's protection. |
+| K3, x86recomp | The guest is 32-bit. A dense table is indexed by the offset into the text. | n/s | By address region | The return address is pushed. No check is described. |
+| K4 `root` | Yes. The dispatcher switches on the whole program counter. | Unchecked load, store of the return address, then dispatch | By an executable-range test, then a native jump | Not applicable. A return is dispatched like any jump. |
+| K4 isolated | Yes, in the function dispatcher | Unchecked | Direct calls by symbol. Indirect ones leave through `root`. | None |
+| K5 | A bounds check and a table load, as published | n/s | n/s | None. Every return goes through the table. |
+
+### First difference, frame and effects at each stop
+
+| Outcome | First observable difference from the original | Guest frame at the stop | Effects already committed |
+| --- | --- | --- | --- |
+| RB | No program exists. | None | None |
+| MC under K2 and the combinations | The original enters B. The translation stops and names the call site and the live value. | RSP unchanged. Return slot not written. | Everything before the call, including the pointer load |
+| GF for R5 under K0 and K2 | The original writes the return address, then faults fetching at the target. Forge stops before the write. Forge delivers no guest exception today, so both end the process. The reports differ. | Original: RSP lowered by eight. Forge: unchanged. | Everything before the call |
+| MC in rev.ng `root` | The original continues. The translation prints the address and aborts. | The return address is already stored and the program counter set. | The call's own effects as well |
+| MC in x86recomp | The original continues. The translation ends with the address. | n/s | n/s |
+
+Forge's control fault does not tell R4 from R5. In the original program a
+call to valid code continues and a call to an unmapped address faults. A
+test of the live value against the image's executable ranges would
+separate them on the miss path only. rev.ng makes exactly this test
+([`support.c` L430–L439][rev-isexec]) and then misuses the result. Whether
+Forge should report the two differently is a diagnostic decision for the
+maintainer.
+
+## Combinations that change an outcome
+
+Each takes one coverage idea and places it under Forge's existing checks:
+the checked load, the comparison before the frame changes, import
+precedence and the protected return. None is implemented anywhere. None was
+prototyped. Each is charged the changes it needs.
+
+| Row | K0+K3: a checked set of function entries | K0+K4: checked block entries | K0+K5: checked superset |
+| --- | --- | --- | --- |
+| R1 | EP | EP | EP |
+| R2 | EP when B is in the site's set. MC otherwise. | The same | EP |
+| R3 | MC. B has a translation, but not one with a caller-independent entry, so it is not in the set. | The same | Cannot arise. No entry is specialized. |
+| R4 | MC at run time, with the address | The same | MC only for an offset that does not decode |
+| R5 | GF | GF | GF |
+| R6 | GF at the load | GF at the load | GF at the load |
+| R7 | EP. Published import addresses are tested first and reach that service's bridge. | The same | The same |
+| R8 | MC | EP at a recovered block start. MC elsewhere. | EP where the offset decodes |
+| R9 | Live value decides | Live value decides | No discovery |
+
+**K0+K3** is the only combination that changes a row any census site can
+exercise. Its parts:
+
+* **The set.** The entries the image can name without arithmetic: code
+  addresses in relocated cells, code addresses formed by a RIP-relative
+  LEA in decoded code, the PE entry and the TLS callbacks. #153 already
+  [counted it][s153-sets]: 32 per build, of which 31 are recorded function
+  entries, and at most 74 in Debug and 73 in Release if every cell with an
+  unrecorded value held a new code address *(observed)*.
+* **Why it is not a proof.** A program may form a code address by
+  arithmetic. An LEA in code that was never decoded is not seen. The claim
+  is conditional on those premises, and a miss is reported.
+* **The entry contract.** Every member is treated as having an unknown
+  caller from the start. That keeps discovery monotone, so the result does
+  not depend on the order in which targets are found (V8). It is also the
+  cost: see [the unknown](#the-most-consequential-unknown).
+* **The per-site filter.** A site's set is the members whose requirements
+  the site's state meets and whose return summary defines what the
+  continuation reads. Both sides are known at build time. The filter keeps
+  the continuation's facts as strong as the site demands, at the price of
+  reporting a miss for a member that would leave a read undefined.
+* **The lowering.** [`callTableBodies`][tables-code] already emits a switch
+  over full-width guest addresses with a control fault as its default,
+  bounded at 1,024 entries per list. K2 is this design with one member.
+
+**K0+K4** adds R8 for block starts. No census site has an interior target:
+every candidate target that #153 could name is a recorded entry or an
+import. Its consumers would be indirect jumps and returns, which this
+question does not cover.
+
+**K0+K5** has the strongest coverage argument and gives up every
+caller-derived fact. An entry at an arbitrary offset has no enumerated
+predecessor, so Forge's strict definedness proofs would have nothing to
+stand on.
+
+## Application effect
+
+No execution is claimed anywhere in this section.
+
+| | Debug `3c88` and its family of 37 | Release `17901` and twelve reloads |
+| --- | --- | --- |
+| K0 | Stops at `3c88` *(measured)*. | Stops at `17901` *(measured)*. No rule recognizes the producer. |
+| K1 | Stops at `3c88`. Sharing saves visits and adds no precision. The first obstacle is the unproved effect of one call. | A local stack proof gives thirteen conditional identities (#152). `main` still cannot publish. |
+| K2 | The refusal disappears *in the model*. #153 infers that the next refusal is the guest's own `fprintf`, after 32 of the 37 calls. | Does not apply as written. The same guard against the published `_stricmp` address is the import analogue and the same decision. |
+| K0+K3 | The same edge. No decoded store with a known destination writes the cell, so the result is the same as K2 here *(observed in [#153's cell table][s153-cells])*. | The reload needs no stack proof to be safe. The live value is tested against published import addresses. |
+| K0+K4, K0+K5 | As K0+K3 | As K0+K3 |
+
+Where each remaining obligation goes:
+
+| Obligation | Under K0 | Under K2 or K0+K3 |
+| --- | --- | --- |
+| Service effects on image data | A premise of every cell proof. In the Debug family, 28 catalogued services lack a declaration and 30 are outside the catalogue *(#153)*. | No longer a premise of the call. It disappears from this question. |
+| Services that are not implemented | Open: 30 names at 160 Debug and 155 Release sites | Open, unchanged. This is what the application meets next. |
+| TLS callbacks | Reject the cell proof at the PE entry. Their dispatch is a separate contract. | Stop gating the call. The dispatch contract stays open. |
+| Startup stack probe at `c929` | Open | Open, unchanged |
+| Switch guards in Release `main` | Two of three match no documented form. Nothing in `main` can publish. | Open, unchanged. The frozen experiment on #129 staged all thirteen reloads and still stopped at the jump `175d2`. |
+| New under K0+K3 | — | A caller-independent contract for every set member, a reported-miss channel, and a readiness report that marks such sites as unproved |
+
+**P4 held.** Granting identity at both anchors leaves TLS, startup, switch
+and service obligations open in both builds. The call question is
+necessary for the application and far from sufficient.
+
+## Cost
+
+### Inputs
+
+All observed, from the frozen inventories.
+
+| | Debug | Release |
+| --- | --- | --- |
+| `.text` bytes | 106,952 | 94,120 |
+| Recorded function entries | 321 | 250 |
+| Instruction rows | 28,239 | 24,556 |
+| Indirect call sites | 134 | 126 |
+| Sites that do not call through an import slot | 50 | 61 |
+| Function imports | 69 | 69 |
+| Image-closed code-pointer set | 32 | 32 |
+| The same if every unrecorded cell were a new code address | 74 | 73 |
+
+### Target counts and lookup storage
+
+Estimates. Each is `entries × entry width` with both factors shown. A
+sparse entry is assumed to be a 64-bit guest address and a 64-bit body
+reference, 16 bytes. A dense entry is assumed to be 8 bytes.
+
+| Design | Entries | Storage, Debug | Storage, Release | Comparisons at most |
+| --- | --- | --- | --- | --- |
+| K0, K2: one target per site | 1 | none | none | 1 |
+| K0+K3, image-closed set | 32, at most 74 and 73 | 512 B, at most 1,184 B | 512 B, at most 1,168 B | 5, at most 7 |
+| K0+K3 over every recorded entry | 321 and 250 | 5,136 B | 4,000 B | 9 and 8 |
+| Import addresses | 69 | 1,104 B | 1,104 B | 7 |
+| K3 as x86recomp builds it: dense, one entry per text byte | 106,952 and 94,120 | 855,616 B | 752,960 B | bounds check and one load |
+| K0+K4: block starts, from rev.ng's published 4.22 instructions per block | 6,692 and 5,819 | 107,072 B | 93,104 B | 13 |
+| K0+K4, upper bound: every instruction row | 28,239 and 24,556 | 451,824 B | 392,896 B | 15 |
+| K0+K5: one entry per text byte | 106,952 and 94,120 | 855,616 B | 752,960 B | bounds check and one load |
+
+If every non-import site carried its own copy of the largest set, Debug
+would hold 50 × 74 = 3,700 case arms and Release 61 × 73 = 4,453. That is
+an upper bound before any per-site filter.
+
+Lookup storage is small under every design. It does not separate them.
+
+### Code growth
+
+| Design | Figure | Label |
+| --- | --- | --- |
+| K0, K2 | No added bodies | Observed by reading: the target body is already emitted. |
+| K0+K3 | No added bodies. Each member needs one body whose facts do not depend on callers. Whether today's body can serve is the unknown below. | Unknown |
+| K0+K5 | 51× the input's code, 43× to 57× by benchmark. Applied to Debug: 5,454,552 bytes, range 4,598,936 to 6,096,264. Release: 4,800,120 bytes, range 4,047,160 to 5,364,840. | Estimate from a published ratio. The ratio was measured on other programs. |
+| K0+K5, decode work | 106,952 decode starts against 28,239 recovered instructions: 3.79 times as many in Debug. 3.83 in Release. | Estimate |
+| Forge's own emitted size for either build | — | Unknown. No committed measurement. |
+
+ElevatorII reports that 96.9% of its emitted code was never reached, 1.8%
+was on confirmed paths and 1.3% was candidate landing sites *(published)*.
+
+### Work at each call
+
+| Design | Added at an indirect call | Label |
+| --- | --- | --- |
+| K0, K2 | Nothing. One full-width comparison is already emitted. | Observed by reading |
+| K0+K3 | A range test for import addresses, then a search of at most 7 comparisons, or a switch that LLVM may lower as a table. Which form LLVM chooses is unknown. | Estimate |
+| K0+K3, non-volatile registers | Capture and check of all eight, where today only the callee's known-modified subset is handled. The size of today's subsets is unknown. | Estimate |
+| K0+K5 | A bounds check, a table load and an indirect branch, on every indirect branch **and every return** | Published description |
+
+State transfers do not change. Forge's bodies already share one context
+through a pointer and every body takes the same leading argument
+([`ContextLayout::callBody`][ctx]). A direct call already leaves the guest
+state where a callee can read it. A looked-up call adds no transfer.
+*(Observed by reading. No measurement.)*
+
+Lost optimization differs by form. A per-site switch whose arms are direct
+calls keeps each arm visible to LLVM. A shared table reached by an
+indirect branch does not. rev.ng's notes record that register allocation
+on its single function can be prohibitively slow and its compile step
+disables one loop optimization
+([trace](revng.md#the-source-against-the-publications)).
+
+How often a miss would occur on `qrencode` is unknown. Which of its
+indirect calls are hot is unknown. The application does not run.
+
+### Build time and memory
+
+| Source | Figure | Hardware and workload | Label |
+| --- | --- | --- | --- |
+| Forge, K0 | The Debug family's 37 walks visit 21,872 positions, of which 1,218 are distinct, and carry 96,624 tagged premises, of which 4,389 are distinct. | [#153's model][s153-summary] | Observed in a model, not in the compiler |
+| Forge, K1 | A shared proof took 60 µs against 14 µs for one demand, and 1,909 µs against 826 µs for 64. A finite set took 3 µs and 14 µs. | [#153's synthetic harness][s153-timing] | Observed in a harness, not in the compiler |
+| K2 | One scan of the decoded instructions for stores to the cell and for its address | — | Estimate |
+| K0+K3 | One pass over 99 and 98 relocated cells and over the decoded LEAs, repeated to a fixed point. At most 3,700 and 4,453 site-and-member checks. | — | Estimate |
+| rev.ng 2016 | About 110 s for one ARM program of 305 KiB on average | AMD Opteron 8378, 32 GiB, coreutils, static | Published |
+| rev.ng 2017 | 44.57 s for `ls`, 31.59 s on a development branch. Peak memory 1.19 to 1.78 GiB, reduced to 476 to 899 MiB. | Intel i7-6820HQ at 2.7 GHz, 32 GiB, ten runs | Published |
+| ElevatorII | Translation time and memory | — | Not stated |
+
+### Run time, as published
+
+Neither row is a measurement of Forge. Each keeps its own baseline.
+
+| Source | Slowdown against native | Setting |
+| --- | --- | --- |
+| rev.ng 2019 | 2.25× isolated, 3.20× `root` only, 6.11× QEMU | SPECint 2006. GCC 4.9.3. x86-64 Linux to x86-64 Linux. Intel Xeon L5420 at 2.50 GHz, 24 GB. QEMU 2.5.0, LLVM 7.0. Three runs. |
+| ElevatorII | 2.48× with a profile, 3.40× without, 2.53× Box64 0.4.1, 12.70× QEMU-user 8.2.2. By benchmark 1.4× to 6.9× with the profile. | SPECrate 2026 Integer, 11 of 14 benchmarks, 45 reference inputs. x86-64 to AArch64. 64-core Ampere Altra at 3.0 GHz, 64 GB. GCC 13.3.0 at `-O2`. Median of three. |
+
+ElevatorII has Forge's guest and host ISAs. It also reports that return
+mispredictions rose 7 to 27 times on four benchmarks, because every return
+goes through the table. x86recomp reports, for one game on one host, that a
+change to how flags are spilled removed 44% of its store-to-load conflicts
+and 2.7% of the work in a frame.
+
+### The most consequential unknown
+
+**P5 held, in a changed form.** The lookup is cheap under every design.
+The uniform state transfer that costs rev.ng the difference between 3.20×
+and 2.25× is one Forge already makes at every call. What Forge would pay
+for a caller-independent entry is not time. It is **proofs**.
+
+A function that can be reached through a lookup has an unknown caller.
+Every fact in it that was derived by enumerating callers is then refused or
+must be re-derived without them:
+
+1. reads of registers and flags at entry that are proved defined because
+   every known caller defines them;
+2. [cell][cell] and [frame-store][frame] proofs that walk through the function to
+   its callers;
+3. return-address reads that are resolved against each known continuation.
+
+How many admitted facts in the two builds fall in these three groups is
+not recorded anywhere. If the number is small, K0+K3 costs a table. If it
+is large, K0+K3 trades each call site it admits for refusals elsewhere.
+
+**How to measure it later.** One read-only pass per build, with no change
+to admission. For each member of the image-closed set, count the admitted
+facts in its body that depend on an enumerated caller, by the three groups
+above. For each of the 50 and 61 non-import sites, record the size of its
+filtered set. The decisive figure is admitted facts lost per call site
+gained. This is the [proposed follow-up](README.md#one-follow-up).
+
+## Other guest instruction sets
+
+Nothing in this section was observed in Forge. Forge has one guest. The
+statements about other ISAs come from their public definitions and from
+how the sources read here handle them.
+
+### The same call and return on two guests
+
+| Step | Windows x64, `call qword ptr [mem]` | AArch64, `blr x16` |
+| --- | --- | --- |
+| Where the target comes from | A memory operand of the call itself | A register. Any load was an earlier, separate instruction. |
+| Load and its fault | Part of the call. Its order against the check matters (V5). | Not part of the call |
+| Membership check | On the full 64-bit value | On the full 64-bit value |
+| Return address | Written to the guest stack. RSP falls by eight. | Placed in the link register. No memory write. No stack change. |
+| What protects it | A [protected stack slot][calls]. A write that overlaps it fails. | Nothing comparable. The link register is an ordinary register. A non-leaf callee stores it in its own frame and may then reuse it. |
+| Return | Pops the slot. Forge checks the stored address and resumes the caller natively. | A branch to a register, by convention the link register. The check is a comparison of that register with the activation's expected continuation. |
+| Frame facts | 16-byte alignment and 32 bytes of shadow space | 16-byte alignment. No shadow space. |
+
+The membership check and the defined miss carry over unchanged. The
+ordering rule, the return protection and the frame facts are properties of
+the x64 call instruction and the Windows x64 ABI. This matches CPU.0, which
+assigns call and return machine effects to the ISA and stack and
+preservation proofs to the guest ABI
+([§4.4][cpu44]), and which records that "the x64 execution record and
+return-stack model cannot be reused unchanged" for a Windows ARM64 guest
+([§7][cpu7]).
+
+**P6 held, by argument and by two published figures.** On a link-register
+guest a return is a branch to a register. A design that pairs it with its
+call can check it by comparison and return natively. A design that does
+not must look every return up. rev.ng's call recognition is written for
+both conventions: it looks for a store of the next address to the link
+register or to the top of the stack
+([trace](revng.md#trace-1-one-indirect-call)). ElevatorII does not pair
+them and reports the misprediction cost above. No source read here
+measures an AArch64 guest.
+
+### One stress case: ARM and Thumb
+
+On a 32-bit ARM guest the low bit of a branch target selects the
+instruction set. The same bytes decode differently in each. A translation
+keyed by address alone would run the ARM translation of a Thumb entry,
+which is V1.
+
+rev.ng carries the mode in the key. Its address type has separate kinds
+for ARM and Thumb code and derives the kind from the low bit of the
+program counter ([`MetaAddress.h` L554–L580][rev-meta]). CPU.0 asks for the
+same thing: recovery needs "guest-address/mode identity" ([§4.4][cpu44]).
+
+Two consequences for the candidates:
+
+* Every lookup design needs the key to be the pair of address and mode.
+  That is a change to an identity, not to the mechanism.
+* Superset coverage has a different price on each ISA. On x86-64 every
+  byte offset is a possible start, which is where the 51× comes from. On
+  AArch64 every instruction is four bytes and aligned, so decoding every
+  aligned word is an ordinary linear sweep. On ARM with Thumb it is two
+  decodings per region. **The coverage problem this study examines is
+  hardest on the one guest Forge has.** A design chosen for x86-64 should
+  not be assumed necessary elsewhere.
+
+MIPS delay slots stress a different part. The instruction after a
+jump-and-link executes before the transfer, and it can also be a branch
+target of its own. N64Recomp duplicates it. rev.ng's call recognition
+allows one instruction for it. Neither changes the lookup.
+
+### What is reusable
+
+| | Reusable across guests | Guest-specific | Kept apart |
+| --- | --- | --- | --- |
+| Discovery | Closure over addresses the image names, to a fixed point. Typed set edges with an explicit unknown remainder ([REC D4][recd4]). | Recognizing address formation in code: one LEA on x64, a page-and-offset pair on AArch64 | Relocation records and the function table belong to the executable format |
+| Transfer | Membership of the full-width key. A defined, attributed miss. | The key's mode component. The order of the call instruction's own effects. | Import binding belongs to the platform's services |
+| Entry contract | The idea of a caller-independent entry and a per-site filter | Which registers are non-volatile, the frame facts, what a return is | Host code generation and native layout |
+| Faults and memory | The classes of outcome | Fault order and progress. Memory ordering between guest and host, which is CPU.4. | — |
+
+This is consistent with the [guest composition][ga-dims], which keeps
+machine, format, platform and ABI as independent dimensions, and with its
+rule that a guest address is never equated with a native one
+([§4][ga-addr]). K4 and x64-mode K3 break that rule as implemented. The
+combinations keep it.
+
+CPU.0 defers multi-ISA feasibility to CPU.5 until a consumer exists.
+Nothing here is a reason to bring it forward.
+
+## Fit with accepted contracts
+
+| Contract | K2 and K0+K3 |
+| --- | --- |
+| [REC §5.2][rec52]: the investigation "adds no dispatcher, interpreter, JIT, speculation or trap-based substitute for a missing destination" | **Conflict.** Both use a fault in place of a missing destination. K0+K3 is also a dispatcher. |
+| [Cell contract][cell]: the live check "cannot supply missing recovery evidence" | **Conflict.** Under both, the check is all the evidence there is for values outside the set. |
+| CPU.0 [§4.4][cpu44]: do not "introduce arbitrary target execution to overcome a missing proof" | K2 runs one validated entry. K0+K3 runs validated entries only. Neither runs an arbitrary target. Whether a validated set counts is a reading for the maintainer. |
+| [REC D4][recd4]: typed edges with target-knowledge states and an explicit unknown remainder | **Fits.** A set edge whose remainder faults is already representable. |
+| [REC D6][recd6]: eligibility needs incoming state, outgoing mechanisms and continuation contracts | K0+K3 must state all three for an entry with an unknown caller. That is the unmeasured part. |
+| AGENTS.md: never report a guessed result as verified | The readiness report would have to mark each such site as unproved. |
+| Runtime ownership | No new owner. The miss uses core's existing control fault. The table is module-owned, like a bounded table. |
+
+The conflict is one policy with two instances. It is the same decision
+both drafts name.
+
+## Ranking of what survives
+
+Correctness first, then cost and portability, as the protocol requires.
+
+| | Preserves a legal replacement | Refusals removed at the anchors | Cost at run time | Cost in proofs | Portable |
+| --- | --- | --- | --- | --- | --- |
+| K0 | Only by refusing every program that has one | None | None | Grows with the prefix: 453 positions to the PE entry at `3c88` | The rule is. The shapes are x64 and MinGW. |
+| K1 | As K0 | None | None | No precision gained. Slower in #153's harness. | As K0 |
+| K2 | No | Debug: the cell proof. Release: none as written. | None | Removes the prefix proof for this shape | Yes. It is a comparison. |
+| K0+K3 | Yes, inside the set | The same, plus the Release reloads and shapes with no rule today | A short search and eight register checks *(estimate)* | **Unknown** | Yes, with a mode in the key |
+| K0+K4 | Yes, plus block starts | As K0+K3 | Uniform state at every block. 3.20× against 2.25× in rev.ng's own same-ISA comparison *(published)*. | Larger than K0+K3 | Yes |
+| K0+K5 | Yes, by construction | As K0+K3 | 2.48× to 3.40× native and 51× code in ElevatorII *(published)* | All caller facts lost | Cost varies by ISA |
+
+K1 is dominated by K0: it changes no row. K0+K4 and K0+K5 are dominated
+for calls by K0+K3: neither changes a row that a census site can exercise,
+and each costs more. That leaves K0, K2 and K0+K3. K0+K3 cannot be ranked
+on cost until its one unknown is measured.
+
+## Limits
+
+* Every combination is an analysis. None exists as code.
+* ElevatorII, x86recomp and N64Recomp were read as documents. Their
+  behavior on a miss is as their authors describe it.
+* Estimates that reuse a published ratio assume it transfers to two small
+  C programs built by one toolchain. It may not.
+* The census has no C++ virtual call, no callback registered by the
+  program and no pointer that a decoded instruction rewrites. The rows R2
+  to R4 are argued, not observed on `qrencode`.
+* The image-closed set rests on #153's reading of the archive. 42 Debug
+  and 41 Release cells have no recorded value.
+
+[lower]: ../../../../compiler/src/lift/lift.cpp#L815-L894
+[tables-code]: ../../../../compiler/src/lift/lift.cpp#L764-L813
+[ctx]: ../../../../compiler/src/lift/execution_context.cpp#L54-L67
+[cell]: ../../../program-architecture.md#writable-local-pointer-cells
+[frame]: ../../../program-architecture.md#frame-stores-during-recovery
+[calls]: ../../../program-architecture.md#calls-returns-and-saved-registers
+[regproofs]: ../../../program-architecture.md#register-and-flag-proofs
+[rec52]: ../../block-oriented-code-recovery.md#52-when-a-partial-graph-is-valid
+[recd4]: ../../block-oriented-code-recovery.md#d4--control-flow-representation
+[recd6]: ../../block-oriented-code-recovery.md#d6--translation-eligibility
+[cpu44]: ../../guest-cpu-architecture.md#44-control-flow-code-recovery-and-executable-admission
+[cpu7]: ../../guest-cpu-architecture.md#7-architectural-stress-tests
+[ga-dims]: ../../../guest-architecture.md#independent-dimensions
+[ga-addr]: ../../../guest-architecture.md#4-guest-addresses-and-data-model-integration
+[s153-sets]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/sets.tsv
+[s153-cells]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/cells.tsv
+[s153-summary]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/summary.tsv
+[s153-timing]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/timing-observed.tsv
+[x86-goals]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L28-L32
+[x86-arena]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L135-L141
+[x86-list]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L199-L201
+[x86-x64]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md#L974-L978
+[n64]: https://github.com/N64Recomp/N64Recomp/blob/598ce2080004a5672d604dceadbda436045307b7/README.md
+[rev-isexec]: https://github.com/revng/revng/blob/bb735a4cc038168918d2d478d3e75d258bc669e2/share/revng/support.c#L430-L439
+[rev-meta]: https://github.com/revng/revng/blob/bb735a4cc038168918d2d478d3e75d258bc669e2/include/revng/Support/MetaAddress.h#L554-L580
