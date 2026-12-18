@@ -254,8 +254,9 @@ namespace forge::x86 {
             unsigned retries = 0;
         };
 
-        // The first reference to each examined writable pointer cell, or nothing for a
-        // load-only cell. The image decides each entry, so every replay reuses them.
+        // The first reference the image scan found for each examined writable pointer
+        // cell, or nothing when it found none. The image decides each entry, so every
+        // replay reuses them.
         using CellReferences = std::map<uint32_t, std::optional<CellReference>>;
 
         struct GroupDiscovery {
@@ -313,7 +314,10 @@ namespace forge::x86 {
                                       std::optional<int64_t> target);
             const ImportBindings &bindingsFor(const Step &step, uint32_t slot) const;
             void proveCell(LocalCall &candidate, const Step &call) const;
-            // Tells why the image evidence left a refused cell on the prefix proof.
+            // Scans the image once per cell for the whole recovery.
+            const std::optional<CellReference> &cellReference(uint32_t cell,
+                                                              const ImageInitialization &init);
+            // Tells why the image scan left a refused cell on the prefix proof.
             std::string referenceNote(uint32_t cell) const;
             std::optional<Flow> localFlow(uint32_t caller, FunctionDiscovery &active, Step &call);
             void recheckLocalCalls();
@@ -979,6 +983,20 @@ namespace forge::x86 {
                            operands);
         }
 
+        const std::optional<CellReference> &
+        GroupDiscovery::cellReference(uint32_t cell, const ImageInitialization &init) {
+            auto found = cellReferences.find(cell);
+            if (found == cellReferences.end()) {
+                const auto &image = entry.analysis.image();
+                found = cellReferences
+                            .emplace(cell, findCellReference(image, init, cell, dis, instructions,
+                                                             operands))
+                            .first;
+            }
+
+            return found->second;
+        }
+
         std::string GroupDiscovery::referenceNote(uint32_t cell) const {
             const auto found = cellReferences.find(cell);
             if (found == cellReferences.end()) {
@@ -990,7 +1008,7 @@ namespace forge::x86 {
                 return {};
             }
 
-            return "; the cell is not load-only: " + reference->describe();
+            return "; the image scan refused a guarded initial target: " + reference->describe();
         }
 
         std::optional<Flow> GroupDiscovery::localFlow(uint32_t caller, FunctionDiscovery &active,
@@ -1047,16 +1065,9 @@ namespace forge::x86 {
                             "writable pointer requires a stable recorded guest entry", target);
             }
 
-            auto reference = cellReferences.find(slot);
-            if (reference == cellReferences.end()) {
-                reference = cellReferences
-                                .emplace(slot, findCellReference(image, init, slot, dis,
-                                                                 instructions, operands))
-                                .first;
-            }
-
-            LocalCall candidate{caller, *producer, target};
-            candidate.loadOnly = !reference->second;
+            const auto basis = cellReference(slot, init) ? CellAdmission::PrefixProof
+                                                         : CellAdmission::GuardedInitialTarget;
+            LocalCall candidate{caller, *producer, target, {}, basis};
             try {
                 proveCell(candidate, call);
             } catch (const InspectionError &error) {
@@ -1224,7 +1235,7 @@ namespace forge::x86 {
                 CallKind kind;
                 int64_t target;
                 uint32_t evidence;
-                bool loadOnlyCell = false;
+                std::optional<WritableCellCall> writableCell;
                 if (const auto direct = step.directCallTarget()) {
                     kind = CallKind::Direct;
                     target = *direct;
@@ -1234,7 +1245,8 @@ namespace forge::x86 {
                     target = local->second.target;
                     evidence = local->second.producer;
                     kind = CallKind::RipRelativeRegister;
-                    loadOnlyCell = local->second.loadOnly;
+                    writableCell =
+                        WritableCellCall{step.requireRegisterLoad().slot, local->second.basis};
                 } else if (step.isRegisterCall()) {
                     const auto proof = step.guardedPointerCall
                                            ? pointerTarget(step, *step.guardedPointerCall)
@@ -1254,7 +1266,7 @@ namespace forge::x86 {
 
                 const auto address = static_cast<uint32_t>(target);
                 GuestCallTarget guest{address, kind, evidence};
-                guest.loadOnlyCell = loadOnlyCell;
+                guest.writableCell = writableCell;
                 const auto &site =
                     caller.calls
                         .emplace(step.rva,

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "lift/call_inputs.h"
+#include "lift/cell_admission.h"
 
 namespace llvm {
     class MCDisassembler;
@@ -12,9 +13,8 @@ namespace forge::x86 {
     struct LocalCall {
         uint32_t caller, producer, target;
         std::map<uint32_t, size_t> origins = {};
-        // The image only reads the cell. No prefix proof or origin applies, and the
-        // live target check alone excludes a value stored through a computed pointer.
-        bool loadOnly = false;
+        // A guarded initial target records no origins. No prefix was walked for it.
+        CellAdmission basis = CellAdmission::PrefixProof;
 
         std::optional<uint32_t> changedOrigin(const CallInputAnalysis &inputs) const;
     };
@@ -45,10 +45,12 @@ namespace forge::x86 {
         std::string describe() const;
     };
 
-    // Returns the first reference to a validated cell, or nothing when the image only
-    // loads it. The result depends on the image and the cell, never on what recovery has
-    // decoded. It covers every relocation and every executable byte at every instruction
-    // alignment. A store through a pointer computed from something else remains possible.
+    // Returns the first place where the image names a validated cell in a way that can
+    // change it or expose its address, or nothing when the scan finds none. The result
+    // depends on the image and the cell, never on what recovery has decoded. It covers
+    // every relocation and every executable byte at every instruction alignment. Finding
+    // nothing does not make the cell constant: it stays writable, and a store through a
+    // pointer computed from something else can still replace its contents.
     std::optional<CellReference> findCellReference(const ParsedImage &image,
                                                    const ImageInitialization &init, uint32_t cell,
                                                    const llvm::MCDisassembler &dis,

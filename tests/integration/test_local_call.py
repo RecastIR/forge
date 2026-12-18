@@ -1,4 +1,5 @@
 """PE-entry recovery and static IR checks. Never execute the generated guest."""
+import json
 from pathlib import Path
 import struct
 import subprocess
@@ -19,7 +20,8 @@ reference:
     leaq cell(%rip), %r11
     retq
 """
-NOTE = "; the cell is not load-only: "
+NOTE = "; the image scan refused a guarded initial target: "
+BASES = ("prefix-proof ", "guarded-initial-target ")
 READ, WRITE, EXECUTE, DISCARDABLE = 0x40000000, 0x80000000, 0x20000000, 0x02000000
 
 
@@ -37,7 +39,7 @@ class LocalCall(unittest.TestCase):
                            cwd=cls.folder, check=True, timeout=30)
 
     def image(self, *, prior="", between="", later="", outer=None, extra="", edits=(), exports=(),
-              load_only=False, base=None):
+              guarded=False, base=None):
         code = SOURCE.replace("# prior", prior).replace("# between", between).replace("# later", later)
         for marker in ("# prior", "# between", "# later"):
             self.assertEqual(SOURCE.count(marker), 1)
@@ -59,7 +61,7 @@ root:
     retq
 .seh_endproc
 """
-        if not load_only:
+        if not guarded:
             extra += REFERENCE
             exports = (*exports, "reference")
         (self.folder / "case.s").write_text(code + extra + "\n")
@@ -86,7 +88,7 @@ root:
         if reason is not None:
             self.assertTrue(result.stderr.startswith(code + " "), result.stderr)
             self.assertIn(reason, result.stderr)
-            # A refused proof says what kept the referenced cell from a checked admission.
+            # A refused proof says what kept the referenced cell from a guarded admission.
             if "reference" in labels and any(text in result.stderr for text in (
                     "cannot prove writable pointer cell", "unproved callback origin")):
                 self.assertIn(NOTE, result.stderr)
@@ -97,14 +99,15 @@ root:
             self.assertEqual(result.stderr, "")
         return labels, rows
 
-    def recovered(self, data, mode="inspect", returns=True, load_only=False):
+    def recovered(self, data, mode="inspect", returns=True, guarded=False):
         labels, rows = self.probe(data, mode)
         self.assertEqual([row for row in rows if row.startswith("register ")], [
             "register " + " ".join(str(labels[name]) for name in
                                    ("entry", "invoke", "load_cell", "accessor", "resume"))])
-        # The report separates a target proved by the prefix from one that is only checked.
-        self.assertEqual([row for row in rows if row.startswith("load-only ")],
-                         [f"load-only {labels['invoke']}"] if load_only else [])
+        # Every admitted site names its cell and exactly one basis.
+        basis = "guarded-initial-target" if guarded else "prefix-proof"
+        self.assertEqual([row for row in rows if row.startswith(BASES)],
+                         [f"{basis} {labels['invoke']} {labels['cell']}"])
         self.assertIn(f"body {labels['accessor']} {int(returns)}", rows)
         self.assertIn(f"body {labels['entry']} {int(returns)}", rows)
         self.assertFalse(any(row.startswith(f"binding {labels['invoke']} ") for row in rows))
@@ -140,9 +143,9 @@ root:
         _, raw = self.probe(data, "raw")
         self.assertEqual(raw, [row for row in rows if not row.startswith("label ") and row != "verified"])
 
-    def test_load_only_recovery_and_checked_transfer(self):
-        data = self.image(load_only=True)
-        names, rows = self.recovered(data, "verify", load_only=True)
+    def test_guarded_target_recovery_and_checked_transfer(self):
+        data = self.image(guarded=True)
+        names, rows = self.recovered(data, "verify", guarded=True)
         self.assertIn("verified", rows)
         self.assertEqual(list(Layout(data).dir64_fields()), [names["cell"]])
         _, raw = self.probe(data, "raw")
@@ -154,7 +157,7 @@ root:
             return [row for row in rows if row.startswith(("body ", "register "))]
         self.assertEqual(transfers(rows), transfers(proved))
 
-    def test_load_only_ignores_the_prefix(self):
+    def test_guarded_target_ignores_the_prefix(self):
         opaque = """.text
 .seh_proc opaque
 opaque:
@@ -190,32 +193,32 @@ opaque:
              dict(prior="again:", later="\n".join(["jne again"] * 9))),
         ]:
             with self.subTest(name=name, mode=mode):
-                _, rows = self.recovered(self.image(load_only=True, **fixture), mode, load_only=True)
+                _, rows = self.recovered(self.image(guarded=True, **fixture), mode, guarded=True)
                 self.assertEqual("verified" in rows, mode == "verify")
                 self.probe(self.image(**fixture), reason=reason)
 
         # A loader callback runs before the entry and has no prefix to prove.
         tls = dict(extra=".quad 0, 0, 0, callbacks, 0\ncallbacks: .quad accessor, 0")
-        for load_only in (True, False):
-            data = self.image(load_only=load_only, **tls)
+        for guarded in (True, False):
+            data = self.image(guarded=guarded, **tls)
             layout = Layout(data)
             struct.pack_into("<II", data, layout.directories + 9 * 8, min(layout.dir64_fields()) + 16, 40)
-            if load_only:
-                self.recovered(data, load_only=True)
+            if guarded:
+                self.recovered(data, guarded=True)
             else:
                 self.probe(data, reason="pre-entry TLS callback effects")
 
-    def test_load_only_keeps_ownership_validation_and_the_producer(self):
+    def test_guarded_target_keeps_ownership_validation_and_the_producer(self):
         def via(slot):
-            return self.image(load_only=True, edits=[("movq cell(%rip)", f"movq {slot}(%rip)")])
+            return self.image(guarded=True, edits=[("movq cell(%rip)", f"movq {slot}(%rip)")])
 
         labels, rows = self.probe(via("__imp___iob_func"))
         self.assertIn(f"binding {labels['invoke']} __iob_func", rows)
-        self.assertFalse(any(row.startswith(("register ", "load-only ")) for row in rows))
+        self.assertFalse(any(row.startswith(("register ", *BASES)) for row in rows))
         self.probe(via("__imp_Unknown"), reason="msvcrt.dll!Unknown")
 
-        original = self.image(load_only=True)
-        names, _ = self.recovered(original, load_only=True)
+        original = self.image(guarded=True)
+        names, _ = self.recovered(original, guarded=True)
         layout = Layout(original)
         cell = names["cell"]
         fixup = layout.dir64_fields()[cell]
@@ -234,7 +237,7 @@ opaque:
                 self.probe(data, reason=reason)
                 self.assertNotIn(NOTE, self.refusal)
 
-        data = self.image(load_only=True, extra=".quad 0, 0, 0, 0, 0")
+        data = self.image(guarded=True, extra=".quad 0, 0, 0, 0, 0")
         layout = Layout(data)
         tls = cell + 16
         struct.pack_into("<II", data, layout.directories + 9 * 8, tls, 40)
@@ -250,19 +253,19 @@ opaque:
             (dict(later="xor %eax, %eax\njmp invoke"), "edge bypasses adjacent load"),
         ]:
             with self.subTest(change=change):
-                names, rows = self.probe(self.image(load_only=True, **change), reason=reason)
+                names, rows = self.probe(self.image(guarded=True, **change), reason=reason)
                 self.assertIn(f"failure {names['invoke']} 0", rows)
                 self.assertNotIn(NOTE, self.refusal)
 
     def judged(self, text, form=None, offset=0, section=".text", **fixture):
         """Place one reference where recovery never goes, behind a call that the prefix proof refuses."""
         extra = fixture.pop("extra", "") + f"\n{section}\n.globl spot\nspot:\n{text}\n"
-        data = self.image(prior="callq accessor", extra=extra, exports=("spot",), load_only=True, **fixture)
+        data = self.image(prior="callq accessor", extra=extra, exports=("spot",), guarded=True, **fixture)
         return self.verdict(data, form, offset)
 
     def verdict(self, data, form=None, offset=0):
         if form is None:
-            return self.recovered(data, load_only=True)
+            return self.recovered(data, guarded=True)
         labels, rows = self.probe(data, reason="unproved returning call effects")
         self.assertIn(f"{NOTE}{form} at {labels['spot'] + offset:#x}\n", self.refusal)
         return labels, rows
@@ -330,9 +333,9 @@ opaque:
         self.judged("movabsq $cell, %rax", "relocated pointer", 2)
 
         # A fixup without one resolved 64-bit value leaves every cell on the proof.
-        data = self.image(prior="callq accessor", load_only=True, exports=("spot",),
+        data = self.image(prior="callq accessor", guarded=True, exports=("spot",),
                           extra='\n.section .rdata,"dr"\n.globl spot\nspot: .quad accessor, accessor\n')
-        labels, _ = self.recovered(data, load_only=True)
+        labels, _ = self.recovered(data, guarded=True)
         fields = Layout(data).dir64_fields()
         first, second = (fields[labels["spot"] + 8 * index] for index in range(2))
         for at, change, form in [(first, -0x7000, "relocation of an unsupported type"),
@@ -359,9 +362,9 @@ opaque:
         # Values that exist only after linking. No instruction decodes across the placeholder.
         filler = 0x7f7f7f7f7f7f7f7f
         for base in (None, 0x10000000, 0xffffffff80000000):
-            data = self.image(prior="callq accessor", load_only=True, exports=("spot",), base=base,
+            data = self.image(prior="callq accessor", guarded=True, exports=("spot",), base=base,
                               extra=f"\n.text\n.globl spot\nint3\nspot: .quad {filler:#x}\n")
-            labels, _ = self.recovered(data, load_only=True)
+            labels, _ = self.recovered(data, guarded=True)
             layout = Layout(data)
             preferred, = struct.unpack_from("<Q", data, layout.opt + 24)
             self.assertEqual(preferred, base or 0x140000000)
@@ -401,8 +404,8 @@ int3
 spot: .quad {filler:#x}
 .quad {filler:#x}
 """
-        data = self.image(prior="callq accessor", load_only=True, exports=("spot",), extra=extra)
-        labels, _ = self.recovered(data, load_only=True)
+        data = self.image(prior="callq accessor", guarded=True, exports=("spot",), extra=extra)
+        labels, _ = self.recovered(data, guarded=True)
         cell, spot = labels["cell"], labels["spot"]
         self.assertGreater(spot - cell, 1 << 31)
         at = Layout(data).file_offset(spot)
@@ -430,8 +433,8 @@ spot: .quad {filler:#x}
         self.assertGreater(labels["spot"], labels["cell"])
         self.judged("leaq cell+8(%rip), %rax", section=high)
 
-        data = self.image(prior="callq accessor", load_only=True)
-        names, _ = self.recovered(data, load_only=True)
+        data = self.image(prior="callq accessor", guarded=True)
+        names, _ = self.recovered(data, guarded=True)
         for flags, form in [
             (READ | EXECUTE, None),
             (READ | WRITE, None),
@@ -445,7 +448,7 @@ spot: .quad {filler:#x}
                 # A section with no file bytes is all zero. It can be very large.
                 layout.add_unused_section(1 << 30, flags)
                 if form is None:
-                    self.recovered(patched, load_only=True)
+                    self.recovered(patched, guarded=True)
                 else:
                     self.probe(patched, reason="unproved returning call effects")
                     self.assertIn(f"{NOTE}{form} at {added:#x}\n", self.refusal)
@@ -456,7 +459,7 @@ spot: .quad {filler:#x}
         text = layout.section_header(names["entry"])
         self.assertLess(layout.u32(text + 8), 4096)
         struct.pack_into("<I", patched, text + 8, 4096)
-        self.recovered(patched, load_only=True)
+        self.recovered(patched, guarded=True)
 
     def test_cell_evidence_is_independent_of_discovery(self):
         writer = """.text
@@ -472,7 +475,7 @@ spot:
         first = [(".seh_proc entry\nentry:", writer.replace(".text\n", "") + ".seh_proc entry\nentry:")]
         for name, place in [("after", dict(extra=writer)), ("before", dict(edits=first))]:
             with self.subTest(order=name):
-                options = dict(load_only=True, exports=("spot",), **place)
+                options = dict(guarded=True, exports=("spot",), **place)
                 # Recovery never decodes the store, and its position does not matter.
                 labels, _ = self.recovered(self.image(**options))
                 self.assertEqual(labels["spot"] < labels["entry"], name == "before")
@@ -481,6 +484,246 @@ spot:
                 labels, rows = self.probe(late, reason="unproved returning call effects")
                 self.assertIn(f"{NOTE}store at {labels['spot']:#x}\n", self.refusal)
                 self.assertIn(f"failure {labels['invoke']} 0", rows)
+
+    def readiness(self, data, code="EXECUTABLE_READY"):
+        """Both renderers of what executable generation leaves behind, complete or partial."""
+        pe = self.folder / "input.exe"
+        pe.write_bytes(data)
+        result = subprocess.run([CONTRACT, "readiness", pe], cwd=self.folder, text=True,
+                                capture_output=True, timeout=30)
+        self.assertEqual((result.returncode, result.stderr), (0, ""), result.stdout)
+        head, _, rest = result.stdout.partition("text\n")
+        text, _, encoded = rest.partition("json\n")
+        labels = {name: int(value) for name, value in (row.split()[1:] for row in head.splitlines())}
+        document = json.loads(encoded)
+        self.assertEqual(document["code"], code, document["message"])
+        return labels, text.splitlines(), document["context"]
+
+    def check_basis(self, labels, text, context, sites):
+        """Each named call site carries (basis, cell, load). No other row carries a basis."""
+        found = 0
+        for group, resolved in (("calls", True), ("unresolved_calls", False)):
+            for row in context[group]:
+                site = next((name for name in sites if hex(labels[name]) == row["instruction_rva"]), None)
+                if site is None:
+                    # An unrelated record keeps the fields it had before.
+                    self.assertLessEqual(set(row), {"caller_rva", "instruction_rva", "target_rva"})
+                    continue
+                basis, cell, load = sites[site]
+                found += 1
+                proved = basis == "prefix-proof"
+                self.assertEqual(row["target_rva"], hex(labels["accessor"]))
+                self.assertEqual(row["writable_cell"], {
+                    "cell_rva": hex(labels[cell]), "producer_rva": hex(labels[load]),
+                    "admission": basis, "cell_value_proved": proved,
+                    # What the emitted comparison expects and raises. Never an observed fault.
+                    "guard": {"evidence": "static", "expected_target_rva": hex(labels["accessor"]),
+                              "mismatch_fault": "FORGE_RT_FAULT_CONTROL"}})
+                call = (f"  {row['caller_rva']} calls {row['target_rva']} at {row['instruction_rva']}"
+                        if resolved else
+                        f"  unresolved call at {row['instruction_rva']} in {row['caller_rva']} to {row['target_rva']}")
+                detail = ("prefix proof, cell value proved" if proved else
+                          "guarded initial target, cell value not proved")
+                self.assertEqual(text[text.index(call) + 1],
+                                 f"    through writable cell {labels[cell]:#x} loaded at {labels[load]:#x}: {detail}; "
+                                 f"static guard expects {labels['accessor']:#x}, any other value raises "
+                                 "FORGE_RT_FAULT_CONTROL" + ("" if proved else " where Windows would call it"))
+        self.assertEqual(found, len(sites))
+        self.assertEqual(sum("writable cell" in line for line in text), len(sites))
+        self.assertNotIn("writable_cell", json.dumps({key: value for key, value in context.items()
+                                                      if key not in ("calls", "unresolved_calls")}))
+
+    FIRST = {"invoke": ("guarded-initial-target", "cell", "load_cell")}
+    PROVED = {"invoke": ("prefix-proof", "cell", "load_cell")}
+
+    def test_admission_basis_reaches_both_renderers(self):
+        for guarded, sites in ((True, self.FIRST), (False, self.PROVED)):
+            with self.subTest(guarded=guarded):
+                labels, text, context = self.readiness(self.image(guarded=guarded))
+                self.assertTrue(context["recovery_complete"])
+                self.check_basis(labels, text, context, sites)
+                self.assertEqual(len(context["calls"]), 1)
+                self.assertEqual(context["unresolved_calls"], [])
+                # The raw group reports the same basis for the same site and cell.
+                basis = sites["invoke"][0]
+                _, rows = self.probe(self.image(guarded=guarded))
+                self.assertIn(f"{basis} {labels['invoke']} {labels['cell']}", rows)
+
+    def test_admission_basis_leaves_other_calls_unchanged(self):
+        walker = """
+.text
+.globl walker, walk_load, walk_site, tabled, slots
+.seh_proc walker
+walker:
+    pushq %rsi
+    .seh_pushreg %rsi
+    pushq %rbx
+    .seh_pushreg %rbx
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    leaq slots(%rip), %rbx
+    leaq slots+8(%rip), %rsi
+    cmpq %rbx, %rsi
+    je 2f
+walk_load:
+    movq (%rbx), %rax
+    testq %rax, %rax
+    je 1f
+walk_site:
+    callq *%rax
+1:
+    addq $8, %rbx
+    cmpq %rbx, %rsi
+    jne walk_load
+2:
+    movl $1, %eax
+    addq $40, %rsp
+    popq %rbx
+    popq %rsi
+    retq
+.seh_endproc
+.seh_proc tabled
+tabled:
+    .seh_endprologue
+    xorl %eax, %eax
+    retq
+.seh_endproc
+.data
+.p2align 3
+slots: .quad tabled
+"""
+        # A direct call, a bounded table call and an imported service beside the cell call.
+        data = self.image(guarded=True, later=".globl direct\ndirect: callq walker", extra=walker,
+                          exports=("direct", "walker", "walk_load", "walk_site", "tabled", "slots"))
+        labels, text, context = self.readiness(data)
+        self.check_basis(labels, text, context, self.FIRST)
+
+        def row(caller, site, target):
+            return {"caller_rva": hex(labels[caller]), "instruction_rva": hex(labels[site]),
+                    "target_rva": hex(labels[target])}
+        self.assertEqual(context["calls"][1:], [row("entry", "direct", "walker"),
+                                                row("walker", "walk_site", "tabled")])
+        self.assertEqual(context["bounded_calls"], [{
+            "caller_rva": hex(labels["walker"]), "instruction_rva": hex(labels["walk_site"]),
+            "first_rva": hex(labels["slots"]), "last_rva": hex(labels["slots"] + 8),
+            "initial_target_rvas": [hex(labels["tabled"])], "pointer_load_rva": hex(labels["walk_load"])}])
+        self.assertEqual(context["imports"], [{"dll": "msvcrt.dll", "name": "__iob_func"}])
+        self.assertIn(f"  {labels['entry']:#x} calls {labels['walker']:#x} at {labels['direct']:#x}", text)
+        self.assertIn(f"  {labels['walker']:#x} calls {labels['tabled']:#x} at {labels['walk_site']:#x}", text)
+
+        # A register loaded from an import slot stays a service call and has no basis.
+        data = self.image(guarded=True, edits=[("movq cell(%rip)", "movq __imp___iob_func(%rip)")])
+        labels, text, context = self.readiness(data)
+        self.check_basis(labels, text, context, {})
+        self.assertEqual(context["calls"], [])
+
+    def test_admission_basis_survives_a_later_failure(self):
+        broken = """.text
+.seh_proc broken
+broken:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    callq Unknown
+    addq $40, %rsp
+    retq
+.seh_endproc
+"""
+        tls = dict(extra=".quad 0, 0, 0, callbacks, 0\ncallbacks: .quad accessor, 0")
+        for name, code, complete, unresolved, fixture in [
+            # Recovery stops in another body after the call was admitted and published.
+            ("another body", "LIFT_UNSUPPORTED_CONTROL_FLOW", False, False,
+             dict(later="callq broken", extra=broken)),
+            # The admitted target itself has no recovered body.
+            ("target body", "LIFT_INVALID_ENCODING", False, True,
+             dict(edits=[("movl %ecx, %ebx", ".byte 0x06")])),
+            ("target body", "LIFT_UNSUPPORTED_CONTROL_FLOW", False, True,
+             dict(edits=[("callq __iob_func", "callq *%rcx")])),
+            # Recovery completes. Startup admission or IR generation refuses afterwards.
+            ("startup", "EXECUTABLE_UNSUPPORTED_STARTUP", True, False, tls),
+            ("generation", "LIFT_UNSUPPORTED_INSTRUCTION", True, False,
+             dict(edits=[("movl %ecx, %ebx", "ud2")])),
+        ]:
+            for guarded, sites in ((True, self.FIRST), (False, self.PROVED)):
+                with self.subTest(name=name, code=code, guarded=guarded):
+                    data = self.image(guarded=guarded, **fixture)
+                    if fixture is tls:
+                        layout = Layout(data)
+                        struct.pack_into("<II", data, layout.directories + 9 * 8,
+                                         min(layout.dir64_fields()) + 16, 40)
+                        if not guarded:
+                            # The prefix proof refuses pre-entry callbacks before startup does.
+                            _, text, context = self.readiness(data, "LIFT_UNSUPPORTED_CONTROL_FLOW")
+                            self.check_basis({}, text, context, {})
+                            continue
+                    labels, text, context = self.readiness(data, code)
+                    self.assertEqual(context["recovery_complete"], complete)
+                    self.check_basis(labels, text, context, sites)
+                    admitted = "unresolved_calls" if unresolved else "calls"
+                    self.assertTrue(any("writable_cell" in row for row in context[admitted]))
+
+    def test_admission_basis_excludes_abandoned_and_refused_sites(self):
+        callback = "leaq entry(%rip), %rcx\ncallq _onexit"
+        for guarded, later, reason in [
+            # Staged on the first attempt, lost when the settled graph shows a second producer.
+            (True, "movq cell(%rip), %rax\njmp invoke", "edge bypasses adjacent load"),
+            (True, "xor %eax, %eax\njmp invoke", "edge bypasses adjacent load"),
+            (False, "movq cell(%rip), %rax\njmp invoke", "edge bypasses adjacent load"),
+            (False, "jmp load_cell", "unproved returning call effects"),
+            # Published by an attempt that a new callback origin then discards.
+            (False, callback, "unproved callback origin"),
+        ]:
+            with self.subTest(guarded=guarded, later=later):
+                data = self.image(guarded=guarded, later=later)
+                labels, _ = self.probe(data, reason=reason)
+                _, text, context = self.readiness(data, "LIFT_UNSUPPORTED_CONTROL_FLOW")
+                self.assertFalse(context["recovery_complete"])
+                self.check_basis(labels, text, context, {})
+                self.assertEqual(context["calls"], [])
+                self.assertEqual(context["unresolved_calls"], [
+                    {"caller_rva": hex(labels["entry"]), "instruction_rva": hex(labels["invoke"])}])
+
+        # The same callback leaves a guarded site admitted. It records no origins.
+        labels, text, context = self.readiness(self.image(guarded=True, later=callback))
+        self.check_basis(labels, text, context, self.FIRST)
+
+        # A refused second site leaves the first admission and gains no basis of its own.
+        second = ".globl load_two, invoke_two\nload_two: movq twin(%rip), %rax\ninvoke_two: callq *%rax"
+        twin = ".data\n.globl twin\ntwin: .quad accessor\n.text\nleaq twin(%rip), %r11\n"
+        data = self.image(guarded=True, later=second, extra=twin, exports=("load_two", "invoke_two", "twin"))
+        labels, text, context = self.readiness(data, "LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.check_basis(labels, text, context, self.FIRST)
+        # The first target has no published body yet, so its admitted call is listed as unresolved.
+        self.assertEqual(context["calls"], [])
+        self.assertEqual(context["unresolved_calls"][0],
+                         {"caller_rva": hex(labels["entry"]), "instruction_rva": hex(labels["invoke_two"])})
+        self.assertEqual(len(context["unresolved_calls"]), 2)
+
+    def test_admission_basis_for_two_sites_sharing_a_target(self):
+        second = ".globl load_two, invoke_two\nload_two: movq {}(%rip), %rax\ninvoke_two: callq *%rax"
+        twin = ".data\n.globl twin\ntwin: .quad accessor\n"
+        for name, guarded, cell, extra, exports in [
+            # One cell and one scan serve both sites.
+            ("one cell", True, "cell", "", ()),
+            # Two cells with the same initial target. Only the first is referenced.
+            ("two cells", False, "twin", twin, ("twin",)),
+        ]:
+            with self.subTest(name=name):
+                data = self.image(guarded=guarded, later=second.format(cell), extra=extra,
+                                  exports=("load_two", "invoke_two", *exports))
+                # Recovery completes. IR generation then refuses the second use of ECX.
+                labels, text, context = self.readiness(data, "LIFT_UNDEFINED_REGISTER")
+                self.assertTrue(context["recovery_complete"])
+                first = self.FIRST if guarded else self.PROVED
+                sites = {**first, "invoke_two": ("guarded-initial-target", cell, "load_two")}
+                self.check_basis(labels, text, context, sites)
+                self.assertEqual([row["target_rva"] for row in context["calls"]],
+                                 [hex(labels["accessor"])] * 2)
+                _, rows = self.probe(data)
+                self.assertEqual([row for row in rows if row.startswith(BASES)], [
+                    f"{sites[site][0]} {labels[site]} {labels[sites[site][1]]}"
+                    for site in ("invoke", "invoke_two")])
 
     def test_other_register_and_stack_reload(self):
         self.recovered(self.image(edits=[("movq cell(%rip), %rax", "movq cell(%rip), %r12"),

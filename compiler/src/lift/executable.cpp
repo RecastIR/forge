@@ -24,6 +24,16 @@ namespace forge::x86 {
             }
         }
 
+        std::optional<ExecutableWritableCell> writableCell(const ResolvedCallSite &call) {
+            const auto *guest = std::get_if<GuestCallTarget>(&call.target);
+            if (!guest || !guest->writableCell) {
+                return {};
+            }
+
+            return ExecutableWritableCell{guest->evidenceRva, guest->writableCell->cell,
+                                          guest->writableCell->basis};
+        }
+
         std::optional<ExecutableUnresolvedCall> failedCall(const RecoveredFunctionGroup &group,
                                                            const FailureContext &context) {
             if (context.sourceCall) {
@@ -31,7 +41,7 @@ namespace forge::x86 {
                 const auto &call = group.function(source.caller).calls.at(source.instruction);
                 if (!call.external() && !call.table()) {
                     return ExecutableUnresolvedCall{source.caller, source.instruction,
-                                                    call.guest().rva};
+                                                    call.guest().rva, writableCell(call)};
                 }
 
                 // A transfer inside an admitted target owns its failure. An unresolved
@@ -120,9 +130,11 @@ namespace forge::x86 {
                     }
                     const auto callee = group.functions().find(target);
                     if (callee == group.functions().end() || callee->second.graph.empty()) {
-                        readiness.unresolvedCalls.push_back({function.entry, instruction, target});
+                        readiness.unresolvedCalls.push_back(
+                            {function.entry, instruction, target, writableCell(call)});
                     } else {
-                        readiness.calls.push_back({function.entry, instruction, target});
+                        readiness.calls.push_back(
+                            {function.entry, instruction, target, writableCell(call)});
                     }
                 }
             }

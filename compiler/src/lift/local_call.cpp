@@ -513,8 +513,10 @@ namespace forge::x86 {
             prefix.reject("edge bypasses adjacent load", call.rva);
         }
 
-        // Nothing in the image writes or names a load-only cell, so no prefix can.
-        if (candidate.loadOnly) {
+        // The scan found nothing in the image that names the cell, so no prefix is walked.
+        // That does not show the cell keeps its value. The live target check is the only
+        // evidence at the call.
+        if (candidate.basis == CellAdmission::GuardedInitialTarget) {
             return;
         }
 
