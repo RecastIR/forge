@@ -20,8 +20,9 @@ This roadmap starts at Forge main `9e85c3480c8ee4b53716a939a7c674a3bffad593`.
 Use the [integration closeout](../int2/integration-readiness.md#acceptance-by-dimension)
 for publication evidence, the [handoff](../int2/int3-handoff.md) for the 132
 capability dispositions, and the [accepted owner amendments](../int2/architecture-amendments.md#amendment-map)
-for architectural authority. Architecture determines how Forge implements a capability.
-The first observed workload demand determines which implementation work to schedule.
+for architectural authority. Architecture owners determine how to implement a
+capability. Use the [initial release priorities](#initial-release-priorities)
+to schedule work against observed demand.
 
 ## Why Adler-32
 
@@ -133,6 +134,40 @@ evidence, runner and exclusions for the proposed slice.
 | A5 · Bounded graphical application | Select one window, input sequence and rendering path. RTP/HOST/EXEC own callback, thread affinity, event and buffer lifetimes. The chosen bridge needs qualification. | Repeat input on Windows and ARM64. Match state or frame checkpoints and shutdown/resource release. General graphics APIs and other backends are deferred. |
 | A6 · Open-source game | Pick a redistributable build and assets with a finite, repeatable scenario. Compose only observed CPU, service, graphics and resource requirements under their existing owners. Application-level evidence is outstanding. | Bind input replay, asset/build hashes and selected state/frame/save observations on Windows and ARM64. Limit admission to the named scenario and enabled features. |
 | A7 · More complex applications and games | Choose the next program or mode from observed load, compile cost or missing behavior. REC/BUILD and each demanded runtime owner bound dependency and resource growth. Feasibility awaits measurements. | Match late checkpoints and final effects on the declared reference/native runners within a measured budget. Release only the demonstrated scenarios, with explicit exclusions for unknown targets and executable mutation. |
+
+### Initial release priorities
+
+Across the ladder, protect correctness and safety in supported behavior first.
+Then complete the current real application scenario, expand useful coverage,
+optimize measured costs, address uncommon unsupported cases and finally prepare
+for future platforms.
+
+Move lower-priority work forward when evidence shows it blocks the named
+scenario, violates an existing limit or breaks a supported guarantee. Record
+the dependency and evidence in the plan. The [two-slot limit](#two-slot-execution)
+still applies. This order changes no active assignment, runner priority or
+allocation. Use the
+[blocker guidance](../../../../AGENTS.md#handling-the-next-blocker) for individual decisions.
+
+### Application progress
+
+For each scenario, link the evidence for the exact build and input. State its
+scope and the furthest stage demonstrated. Distinguish recovery, code emission,
+native build, execution and a match against all required reference effects.
+For A2 this includes both success and error paths under the
+[proposed comparison boundary](../../application-workloads/a2-1/handoff.md#proposed-a22-qualification-boundary).
+Retain failed observations and mark unknowns.
+
+A synthetic pass can establish a prerequisite. Only application evidence
+advances the scenario. For example, the
+[qrencode admission replay](../../application-workloads/a2-crt1/implementation.md#application-admission-and-predecessor-controls)
+showed a new service binding while recovery remained incomplete in both builds.
+
+Where evidence exists, report counts of distinct applications and scenarios
+that translate, run and match. Count build variants separately from applications.
+Include application-specific changes needed for each port and measured
+translation and runtime costs. Use existing reports without starting a new
+dashboard or measurement campaign.
 
 ## Two-slot execution
 
