@@ -70,6 +70,9 @@ classifies all 260 qrencode indirect calls, counts what each writable-cell proof
 and compares per-site proofs, shared proofs and checked target sets on the same evidence.
 It also records the maintainer's answer and the [scope of A2.REC.5](research/application-workloads/a2-rec4-independent/rec5-scope.md).
 
+[Load-only writable cells on a checked target (A2.REC.5)](research/application-workloads/a2-rec5-load-only/README.md)
+reports the admission rule, its synthetic evidence and the application checkpoint that has not run.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
