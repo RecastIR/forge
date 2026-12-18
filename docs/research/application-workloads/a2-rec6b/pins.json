@@ -1,0 +1,118 @@
+{
+  "commit": "1e8854cc04bb43bbf8135111134e9787d9ce0c73",
+  "records": "8236635f054a6370ea5e974d0b73daed7011bbd4adc7f7efc0bbeb3a7ee6a712",
+  "archive": "docs/research/application-workloads/a2-1/evidence/receipts.tar.xz",
+  "sha256": "24a433e35ccfd1cd05ab8beb6e6c666521bade90c1d1bc30090e6eec3d62b934",
+  "source": {
+    "signature": [
+      "runtime/include/forge/service_signature.h",
+      "c3e332799f8cff83de2291f80753eb5c85355f91a0fa6e66febf4a287d84edfc"
+    ],
+    "tables": [
+      "docs/research/application-workloads/a2-1/tables.tsv",
+      "b7409d3bd926ef4908db297fb61ce2afbff6dffd2010507735348b97c405bc2a"
+    ],
+    "images": [
+      "tests/differential/workloads/qrencode/images.json",
+      "f2e25a1d76829ea150becb8c0d34c6647c084824953188529b8e1d9b4886f3cd"
+    ],
+    "upstream": [
+      "tests/differential/workloads/qrencode/upstream.tsv",
+      "8b96c7a8f78b4ff0b0b05d8ef0fc56253ea724eb16120f37649235b147233f27"
+    ],
+    "qrspec": [
+      "tests/differential/workloads/qrencode/upstream/qrspec.c",
+      "68831e02ee1ba602b1937328abec000e616c4472d9dc40067dd45ab7072df172"
+    ],
+    "mask": [
+      "tests/differential/workloads/qrencode/upstream/mask.c",
+      "6046d347c6c564fc13a24dc0a15a09a83023e00a4e0d0f23029a81f86ac4d024"
+    ],
+    "qrencode": [
+      "tests/differential/workloads/qrencode/upstream/qrencode.c",
+      "a262b967868b1b87eb42f16def0884d12463f60398c82941c8aa43110cbeba79"
+    ],
+    "qrspec_h": [
+      "tests/differential/workloads/qrencode/upstream/qrspec.h",
+      "a2a9a5af4d62015e82b48b8316aea2b70031dcdc1ed2b829c0102ea5dc02aca2"
+    ],
+    "adapter": [
+      "runtime/src/compat/crt/msvcrt.cpp",
+      "de1b4c65b04e82afda87968e6c52746e4e53f85543d855b49e81f25c91a8eeea"
+    ],
+    "context": [
+      "compiler/src/lift/execution_context.cpp",
+      "28d5ee354b8509d82d82319cd2790b3a572db1312f5ab821aeb6f16fec6e0662"
+    ],
+    "lift": [
+      "compiler/src/lift/lift.cpp",
+      "f931de1111437b22db0f53b728b1cf63ca7d1d542598aba2efc3a41f17ac1c97"
+    ],
+    "memory": [
+      "compiler/src/lift/memory.cpp",
+      "c0ed7eaa701d7c17b9d0447b01a0c752348e0cd91f9d9b027875cefb42c00bec"
+    ],
+    "flow": [
+      "compiler/src/lift/call_flow.cpp",
+      "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f"
+    ],
+    "heap": [
+      "runtime/src/core/heap.cpp",
+      "539a326a7b2c39229323013b02141bd838960e47adb861474e2709cfbca6e404"
+    ],
+    "crtHeap": [
+      "runtime/src/compat/crt/process_heap.cpp",
+      "a667c22c7377a06da587fb41534934fbf8f560aa442a0bcf8daca75270cd5b4c"
+    ],
+    "observer": [
+      "tools/qr-inventory/main.go",
+      "6f76cd03fa4d998203b2769f2f28f3dcfaa3c1f9b911fda004691ea461a540c4"
+    ],
+    "outer": [
+      "docs/research/application-workloads/a2-1/evidence/SHA256SUMS",
+      "4f5b1a070183efbe1314a236c806c919a02bffe63087c0e9842413b79afc5e98"
+    ],
+    "executable": [
+      "compiler/src/lift/executable.cpp",
+      "456c7369580de7bbab3a949dcee8daf8e489c67313fa193d265a532e62515479"
+    ],
+    "integer": [
+      "compiler/src/lift/integer.cpp",
+      "7745ed0ba8d6960bc1d7035d937ae72338575230f7d922ec4bfb9dc52645f221"
+    ],
+    "operands": [
+      "compiler/src/lift/operands.cpp",
+      "203fcdcc673d1ac0decf547a42d0442d22a52f0f5dd7039cf38923a527ac5a09"
+    ],
+    "recognizer": [
+      "compiler/src/lift/bounded_table.cpp",
+      "2b36cdc819337742e236dda916c9373af94dcf3b6b96df57fabd72ea5fcebf46"
+    ],
+    "cfg": [
+      "compiler/src/lift/cfg.cpp",
+      "13a35d862db5a34d7e49b2c90e42a2849f47888576febda47a09b78aca7bfbca"
+    ],
+    "recovery": [
+      "compiler/src/lift/recovery.cpp",
+      "b9be425401fe047e7d8dc6f66337104789b01ab2c8d9332bd4e60999f5ef704c"
+    ],
+    "analysis": [
+      "compiler/src/lift/group_analysis.cpp",
+      "c1dd01ad9ce169c4aa577c28d6978daa065fc5255878a1544e6c36877f1f2530"
+    ]
+  },
+  "members": [
+    "analysis/Release/analyze.out",
+    "analysis/Release/gnu-image.txt",
+    "analysis/Release/inspect.out",
+    "analysis/Release/inventory.tsv",
+    "analysis/Release/llvm-image.txt",
+    "analysis/Release/symbols.txt",
+    "build/Release-1/qr.map",
+    "build/Release-1/inputs.sha256",
+    "build/Release-1/pe.sha256",
+    "build/Release-2/pe.sha256",
+    "build/Release-1/compile.txt",
+    "analysis/Release/status.txt"
+  ]
+}

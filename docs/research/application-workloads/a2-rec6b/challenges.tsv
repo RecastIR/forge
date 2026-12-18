@@ -1,0 +1,16 @@
+counterfactual	observed_gate
+32-bit source address	undefined rdx/64
+different saved register	unpaired restore
+unsaved table base write	unsaved write
+destination offset	pixel operands
+neighbor import slot	thunk 0x17300
+both users permuted	slot order
+partial comparison	operand 0x7f11
+lost increment	operand 0x7f08
+run array moved	operand 0x7aa6
+one-pixel width	format bounds
+RSI zero but R15 points to slot one	before-load/0
+retire live graph	retire before discard
+consume after discard	stale use
+resume old epoch	stale generation
+retain after refusal	stale settlement
