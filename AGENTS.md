@@ -99,13 +99,22 @@ Documentation is part of the change, not follow-up work.
 
 ## Task execution workflow
 
-1. **Inspect:** establish current behavior, conventions, and available tests.
+1. **Inspect:** establish current behavior, conventions, and available tests. In the plan, name the application scenario, next observable checkpoint, and smallest test that would show progress. For infrastructure or research, identify the blocked capability or decision and how the result would change the next action.
 2. **Design:** define scope, invariants, integration points, and failure modes; seek clarification for material ambiguities.
 3. **Implement:** make a minimal coherent change, using existing infrastructure.
 4. **Verify:** add/run focused tests, then broader checks; inspect failures rather than bypassing them.
 5. **Document:** update affected documentation and examples in the same change.
 6. **Self-review:** critically assess the final diff, not just the intended design.
-7. **Report:** summarize what changed, why, validation results, limitations, and follow-ups.
+7. **Report:** summarize what changed, why, validation results, limitations, and follow-ups. Briefly state what advanced, what still blocks progress, and what you deferred.
+
+### Handling the next blocker
+
+Use [INT.3](docs/research/architecture-integration/int3/README.md#initial-release-priorities) to prioritize work and assess application progress.
+
+- **Protect supported behavior.** Address credible correctness or safety defects even when the current scenario passes. If the fix exceeds scope, preserve the evidence, flag the affected claim, and identify its owner. Never weaken a test or redefine support to hide a defect.
+- **Unblock the scenario.** Choose the simplest correct path. Reuse an established general mechanism where practical and accept bounded inefficiency within existing limits. You may explicitly narrow a new capability if the agreed scenario still works and unsupported inputs have a defined outcome. Bring any proposed milestone change to maintainers for a decision.
+- **Defer isolated unsupported cases** unless they block the milestone, threaten a guarantee, or could reverse the decision. Record the limitation and a concrete trigger for revisiting it in the existing plan or final report.
+- **Reconsider the approach.** If successive investigations expose the same limitation without advancing the checkpoint, compare a shared fix, a narrower new capability, and a different approach before another follow-up. Continue research only if a named uncertainty could change the choice. State what evidence will end the investigation.
 
 ## Mandatory self-review
 
