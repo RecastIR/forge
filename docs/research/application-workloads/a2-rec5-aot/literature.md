@@ -24,7 +24,7 @@ A high weighted overlap can hide a single missing entry. Even perfect function b
 
 ## 2019 — isolation
 
-[BAR, §§II–IV, Figs. 1–3](https://rev.ng/downloads/bar-2019-paper.pdf) uses two stacks, entry trampolines and ELF/libgcc unwinding to discard host frames on surprises. It describes an exception on a function-dispatch miss and a check against the expected fallthrough on return. [The pinned source](dispatch.md#which-exits-actually-unwind) has a narrower helper path. The bare default and opaque return-address handling defeat a direct reading of that guarantee into current artifacts.
+[BAR, §§II–IV, Figs. 1–3](https://rev.ng/downloads/bar-2019-paper.pdf) uses two stacks, entry trampolines and ELF/libgcc unwinding to discard host frames on surprises. It describes an exception on a function-dispatch miss and a check against the expected fallthrough on return. [The pinned source](dispatch.md#which-exits-actually-unwind) has a narrower helper path. The [indirect tail jump](dispatch.md#an-indirect-tail-jump) illustrates another difference. The paper routes the jump through the function dispatcher. At the pin an unmarked, unnamed tail jump via `anypc` can return to the host caller without consulting that switch.
 
 - **Population.** SPECint 2006, twelve benchmarks, x86-64 GNU/Linux GCC 4.9.3, QEMU 2.5.0, LLVM 7.0, ELF section help. Three suite runs per configuration. Intel Xeon L5420 at 2.50 GHz, 6 MB L2, 24 GB RAM.
 - **Baseline.** Reported average time relative to native, QEMU 6.11×, root 3.20×, isolation 2.25×. The reported 1.42× is isolation over root. Only four benchmarks took exceptions, from two in omnetpp to 329,261 in gcc. No per-transfer denominator follows.
