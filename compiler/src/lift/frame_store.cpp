@@ -101,6 +101,12 @@ namespace forge::x86 {
                        follow(next);
             }
 
+            // A saved call must not supply its own frame witness, even via
+            // recursion through another recorded function.
+            if (proof.use == Use::SavedImport && step.isRegisterCall()) {
+                return true;
+            }
+
             if (proof.inputs.hasImportReturn(step.rva)) {
                 return follow(next);
             }
@@ -174,6 +180,13 @@ namespace forge::x86 {
             frame.rsp > -shadowSpace || (frame.rsp + word) % 16 != 0 ||
             !inFrame(frame.rsp - word)) {
             return false;
+        }
+
+        if (use == Use::SavedImport && step.isRegisterCall()) {
+            // Include every possible loop resumption in the RSP join. On a
+            // successful service return RSP is restored, but never borrow
+            // storage credit from this or any other register CALL.
+            return inputs.hasImportReturn(step.rva);
         }
 
         if (!inputs.hasImportReturn(step.rva)) {
@@ -404,6 +417,29 @@ namespace forge::x86 {
 
         Slice slice{*this, function, *cfg, settled};
         return slice.collect(store.rva) && slice.propagate();
+    }
+
+    int64_t FrameStores::savedOffset(uint32_t function, const Step &call, const Step &store,
+                                     int64_t displacement) {
+        if (!solve(function, store)) {
+            const auto reason = positions > maxPositions ? "frame position budget exhausted"
+                                : edges > maxEdges       ? "frame edge budget exhausted"
+                                                         : "unproved stack frame";
+            call.reject(FailureCode::UnsupportedControlFlow,
+                        llvm::Twine("unsupported register call: ") + reason + " at " +
+                            hex(store.rva));
+        }
+
+        const auto &frame = frames.at(function).at(store.rva);
+        // The requested displacement is a signed disp32. Both endpoints fit.
+        const auto start = frame.rsp + displacement;
+        if (displacement < 0 || start < frame.floor || start + word > 0) {
+            call.reject(FailureCode::UnsupportedControlFlow,
+                        "unsupported register call: save outside active frame at " +
+                            hex(store.rva));
+        }
+
+        return start;
     }
 
     std::optional<llvm::StringRef> FrameStores::check(uint32_t function, const Step &store,

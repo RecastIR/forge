@@ -241,7 +241,7 @@ namespace forge::x86 {
 
             const std::map<uint32_t, Step> &steps() const { return decoded; }
 
-            bool advance(CallFlow classify);
+            bool advance(CallFlow classify, SavedSlot savedSlot = nullptr);
             void resume(uint32_t instruction);
             void refreshCallInputs(uint32_t site);
             void validateInputPaths();
@@ -310,9 +310,9 @@ namespace forge::x86 {
             std::set<uint32_t> boundedCalls;
             void schedule(const Step &s, int64_t address, bool explicitEntry,
                           std::optional<unsigned> index = {});
-            std::optional<int64_t> registerTarget(Step &call);
-            void recordEdges(Step &s, CallFlow classify);
-            void trace(uint32_t start, CallFlow classify);
+            std::optional<int64_t> registerTarget(Step &call, SavedSlot savedSlot);
+            void recordEdges(Step &s, CallFlow classify, SavedSlot savedSlot);
+            void trace(uint32_t start, CallFlow classify, SavedSlot savedSlot);
             [[noreturn]] void rejectTableTarget(TableOrigin origin, const Twine &reason) const;
             std::optional<TableOrigin> overlapOrigin(std::optional<TableOrigin> origin,
                                                      uint32_t instruction) const;
@@ -413,7 +413,7 @@ namespace forge::x86 {
                           reason, target);
         }
 
-        std::optional<int64_t> Discovery::registerTarget(Step &call) {
+        std::optional<int64_t> Discovery::registerTarget(Step &call, SavedSlot savedSlot) {
             const auto &regs = *dis.getContext().getRegisterInfo();
             const InstructionOperands operands(regs, 0);
             // Only the current block can supply a direct LEA. Later branch or table
@@ -434,10 +434,19 @@ namespace forge::x86 {
 
             if (allowRegisterLoads && (!lea || producer->second.inst.getOperand(0).getReg() !=
                                                    call.inst.getOperand(0).getReg())) {
-                if (const auto slot =
-                        reachingRegisterSlot(decoded, branchPredecessors, call, info, regs)) {
-                    call.registerLoad = RegisterLoad{*slot};
+                const auto source =
+                    reachingRegisterSlot(decoded, branchPredecessors, call, info, regs);
+                if (source.slot) {
+                    call.registerLoad = RegisterLoad{*source.slot};
                     registerLoads.push_back(call.rva);
+                    return {};
+                }
+
+                // The group owns the frame and service evidence. Its ordered
+                // recheck runs while all the supplying bodies are still staged.
+                if (source.stackReload && savedSlot) {
+                    call.registerLoad =
+                        RegisterLoad{savedSlot(call), RegisterLoad::Source::SavedImport};
                     return {};
                 }
             }
@@ -602,9 +611,9 @@ namespace forge::x86 {
             provedBranches.erase(site);
         }
 
-        void Discovery::recordEdges(Step &s, CallFlow classify) {
+        void Discovery::recordEdges(Step &s, CallFlow classify, SavedSlot savedSlot) {
             if (s.isRegisterCall()) {
-                const auto target = registerTarget(s);
+                const auto target = registerTarget(s, savedSlot);
                 if (s.tableCandidate != Step::TableCandidate::None) {
                     boundedCalls.insert(s.rva);
                     s.flow = Flow::TerminalCall;
@@ -648,7 +657,7 @@ namespace forge::x86 {
             }
         }
 
-        void Discovery::trace(uint32_t start, CallFlow classify) try {
+        void Discovery::trace(uint32_t start, CallFlow classify, SavedSlot savedSlot) try {
             for (auto rva = start; rva < end;) {
                 auto after = decoded.lower_bound(rva);
                 if (after != decoded.end() && after->first == rva) {
@@ -683,7 +692,7 @@ namespace forge::x86 {
                 }
 
                 auto &step = decoded.emplace_hint(after, rva, std::move(s))->second;
-                recordEdges(step, classify);
+                recordEdges(step, classify, savedSlot);
 
                 if (step.flow != Flow::Fallthrough) {
                     return;
@@ -816,8 +825,8 @@ namespace forge::x86 {
             for (auto site : registerLoads) {
                 const auto &call = decoded.at(site);
                 if (reachingRegisterSlot(decoded, branchPredecessors, call, info,
-                                         *dis.getContext().getRegisterInfo()) !=
-                    call.requireRegisterLoad().slot) {
+                                         *dis.getContext().getRegisterInfo())
+                        .slot != call.requireRegisterLoad().slot) {
                     return site;
                 }
             }
@@ -845,7 +854,7 @@ namespace forge::x86 {
             if (auto site = unprovenRegisterLoad()) {
                 const auto &call = decoded.at(*site);
                 const auto &load = call.requireRegisterLoad();
-                if (load.localCandidate) {
+                if (load.source == RegisterLoad::Source::LocalCandidate) {
                     call.reject(FailureCode::UnsupportedControlFlow,
                                 "edge bypasses adjacent load of local pointer at " +
                                     hex(load.slot));
@@ -953,7 +962,7 @@ namespace forge::x86 {
             return graph;
         }
 
-        bool Discovery::advance(CallFlow classify) try {
+        bool Discovery::advance(CallFlow classify, SavedSlot savedSlot) try {
             if (bytes.size() > maxFunctionBytes) {
                 throw InspectionError(hex(begin) +
                                           ": experimental lift limit is 64 KiB per function",
@@ -985,7 +994,7 @@ namespace forge::x86 {
 
                 const auto start = pending.back();
                 pending.pop_back();
-                trace(start, classify);
+                trace(start, classify, savedSlot);
             }
 
             return returned;
@@ -1039,7 +1048,9 @@ namespace forge::x86 {
 
     RecordedCFG::~RecordedCFG() = default;
 
-    bool RecordedCFG::advance(CallFlow classify) { return state->advance(classify); }
+    bool RecordedCFG::advance(CallFlow classify, SavedSlot savedSlot) {
+        return state->advance(classify, savedSlot);
+    }
 
     void RecordedCFG::validateInputPaths() { state->validateInputPaths(); }
 

@@ -2,6 +2,8 @@
 
 #include "llvm/Support/Endian.h"
 
+#include <utility>
+
 namespace forge::x86 {
     using namespace llvm;
 
@@ -25,6 +27,10 @@ namespace forge::x86 {
             uint32_t tableAddress(const Step &lea, const InstructionOperands &ops) const;
             RelativeTable checkedBound(const Step &cmp, unsigned width, const Step &guard,
                                        const Step &load, uint32_t tableRva) const;
+            RelativeTable registerBound(const Step &beforeBase, const InstructionOperands &operands,
+                                        unsigned index, const Step &load, uint32_t tableRva);
+            RelativeTable byteBound(const Step &extend, const InstructionOperands &ops,
+                                    const Step &load);
             void checkFrameIndex(const Step &cmp, const Step &reload,
                                  const InstructionOperands &ops,
                                  JumpTableReader::ReachingLea reachingLea) const;
@@ -68,12 +74,12 @@ namespace forge::x86 {
             return {cmp.rva, guard.rva, load.rva, tableRva, static_cast<unsigned>(bound) + 1};
         }
 
-        RelativeTable boundedTable(Prefix &prefix, const Step &jump,
-                                   const InstructionOperands &operands, unsigned index,
-                                   const Step &load, uint32_t tableRva) {
+        RelativeTable Prefix::registerBound(const Step &beforeBase,
+                                            const InstructionOperands &operands, unsigned index,
+                                            const Step &load, uint32_t tableRva) {
             const auto unbounded =
                 "unproven jump-table index bounds for relative table at " + hex(tableRva);
-            auto *guard = &prefix.take(unbounded);
+            auto *guard = &beforeBase;
             unsigned width = 64;
 
             // A 32-bit CMP reads only the low half. A MOV on its in-range edge must
@@ -85,10 +91,10 @@ namespace forge::x86 {
 
                 index = operands.reg(*guard, guard->inst.getOperand(1), 32).index;
                 width = 32;
-                guard = &prefix.take(unbounded);
+                guard = &take(unbounded);
             }
 
-            const auto &cmp = prefix.take(unbounded);
+            const auto &cmp = take(unbounded);
             const auto op = integerInstruction(cmp.opcode);
 
             if (!above(*guard) || !op || op->op != Op::Cmp || op->width != width ||
@@ -97,7 +103,29 @@ namespace forge::x86 {
                 jump.reject(FailureCode::UnsupportedControlFlow, unbounded);
             }
 
-            return prefix.checkedBound(cmp, width, *guard, load, tableRva);
+            return checkedBound(cmp, width, *guard, load, tableRva);
+        }
+
+        // Only AL participated in CMP. LEA must preserve that byte and MOVZX
+        // must discard every other bit before the scaled address is evaluated.
+        RelativeTable Prefix::byteBound(const Step &extend, const InstructionOperands &ops,
+                                        const Step &load) {
+            const auto &lea = take(unknown);
+            const auto &guard = take(unknown);
+            const auto &cmp = take(unknown);
+            const auto byte = ops.reg(extend, extend.inst.getOperand(1), 8);
+            const auto &base = load.inst.getOperand(1);
+
+            if (cmp.opcode != "CMP8i8" || !above(guard) || lea.opcode != "LEA64r" ||
+                lea.inst.getOperand(0).getReg() != base.getReg() ||
+                ops.reg(load, base, 64).index == rspIndex || byte.index != 0 || byte.offset != 0 ||
+                ops.reg(extend, extend.inst.getOperand(0), 32).index != 0 ||
+                ops.reg(load, load.inst.getOperand(3), 64).index != 0 ||
+                load.inst.getOperand(0).getReg() != load.inst.getOperand(3).getReg()) {
+                jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+            }
+
+            return checkedBound(cmp, 8, guard, load, tableAddress(lea, ops));
         }
 
         // CMP bounds only the low dword. Its in-range edge must clear the upper
@@ -224,8 +252,44 @@ namespace forge::x86 {
         jump.reject(kind, describe() + ", entry " + Twine(index) + ": " + reason, target);
     }
 
+    const ImageInitialization &JumpTableReader::layout(const Step &jump, StringRef description) {
+        if (!initialization) {
+            try {
+                initialization = image.imageInitialization();
+            } catch (const InspectionError &error) {
+                jump.reject(error.kind, description + ": " + error.what());
+            }
+        }
+
+        return *initialization;
+    }
+
+    void JumpTableReader::checkLiveIndex(const Step &jump, uint32_t rva) {
+        constexpr StringLiteral failure = "unproven live jump-table index";
+        // A managed occurrence owns private backing, including zero-fill. Only
+        // JA runs between the checked reads. No byte or mapping can change here.
+        const RvaRange field{rva, uint64_t(rva) + 4};
+        const auto *section = image.sectionAtRva(rva);
+        if (!section || !section->writableData() || section->shared || section->noncached ||
+            field.end > uint64_t(section->rva) + section->virtualSize ||
+            field.end > image.module().sizeOfImage || image.overlapsDirectory(field)) {
+            jump.reject(FailureCode::UnsupportedControlFlow, failure);
+        }
+
+        const auto &init = layout(jump, failure);
+        try {
+            init.validateRelocations(field);
+        } catch (const InspectionError &error) {
+            jump.reject(error.kind, failure + ": " + error.what());
+        }
+
+        if (!init.exclusionsIn(field).empty() || !init.relocationsIn(field).empty()) {
+            jump.reject(FailureCode::UnsupportedControlFlow, failure);
+        }
+    }
+
     RelativeTable JumpTableReader::recognize(const std::map<uint32_t, Step> &decoded,
-                                             const Step &jump, ReachingLea reachingLea) const {
+                                             const Step &jump, ReachingLea reachingLea) {
         Prefix prefix(decoded, jump);
         const auto &add = prefix.take(unknown);
         const auto &load = prefix.take(unknown);
@@ -256,6 +320,10 @@ namespace forge::x86 {
         }
 
         const auto &lea = prefix.take(unknown);
+        if (lea.opcode == "MOVZX32rr8") {
+            return prefix.byteBound(lea, operands, load);
+        }
+
         if (lea.opcode != "LEA64r") {
             return heldTable(prefix, jump, load, lea, operands, reachingLea);
         }
@@ -264,8 +332,31 @@ namespace forge::x86 {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
-        return boundedTable(prefix, jump, operands, address.index->index, load,
-                            prefix.tableAddress(lea, operands));
+        const auto table = prefix.tableAddress(lea, operands);
+        const auto unbounded =
+            "unproven jump-table index bounds for relative table at " + hex(table);
+        const auto &beforeBase = prefix.take(unbounded);
+        if (beforeBase.opcode != "MOV32rm" || !managedEntry) {
+            return prefix.registerBound(beforeBase, operands, address.index->index, load, table);
+        }
+
+        const auto &guard = prefix.take(unbounded);
+        const auto &cmp = prefix.take(unbounded);
+        if (cmp.opcode != "CMP32mi8" || !above(guard) || address.base->index == rspIndex ||
+            address.index->index != 0 || load.inst.getOperand(3).getReg() != target ||
+            operands.reg(beforeBase, beforeBase.inst.getOperand(0), 32).index != 0) {
+            jump.reject(FailureCode::UnsupportedControlFlow, unbounded);
+        }
+
+        const auto slot = operands.ripRva(cmp, 0);
+        if (!slot || !std::in_range<uint32_t>(*slot) || operands.ripRva(beforeBase, 1) != slot) {
+            jump.reject(FailureCode::UnsupportedControlFlow, "unproven live jump-table index");
+        }
+
+        operands.decodeAddress(cmp, 0, true);
+        operands.decodeAddress(beforeBase, 1, true);
+        checkLiveIndex(jump, static_cast<uint32_t>(*slot));
+        return prefix.checkedBound(cmp, 32, guard, load, table);
     }
 
     SmallVector<uint32_t, 2> JumpTableReader::targets(const Step &jump, RelativeTable table,
@@ -283,18 +374,10 @@ namespace forge::x86 {
                         description + ": dynamic relocation write ranges are unknown");
         }
 
-        if (!initialization) {
-            try {
-                initialization = image.imageInitialization();
-            } catch (const InspectionError &error) {
-                jump.reject(error.kind, description + ": " + error.what());
-            }
-        }
-
+        const auto &init = layout(jump, description);
         const auto *codeSection = image.sectionAtRva(function.begin);
 
-        if (!codeSection || !codeSection->immutable() ||
-            !initialization->exclusionsIn(function).empty()) {
+        if (!codeSection || !codeSection->immutable() || !init.exclusionsIn(function).empty()) {
             jump.reject(FailureCode::UnsupportedControlFlow,
                         description + ": dispatch function bytes are not stable");
         }
@@ -313,13 +396,12 @@ namespace forge::x86 {
             }
 
             try {
-                initialization->validateRelocations(field);
+                init.validateRelocations(field);
             } catch (const InspectionError &error) {
                 table.rejectEntry(jump, i, error.kind, error.what());
             }
 
-            if (!initialization->exclusionsIn(field).empty() ||
-                !initialization->relocationsIn(field).empty()) {
+            if (!init.exclusionsIn(field).empty() || !init.relocationsIn(field).empty()) {
                 table.rejectEntry(jump, i, FailureCode::UnsupportedControlFlow,
                                   "loader-written or relocated table entry");
             }

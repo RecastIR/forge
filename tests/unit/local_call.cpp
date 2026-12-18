@@ -14,6 +14,7 @@
 #include "llvm/Support/raw_ostream.h"
 
 #include <optional>
+#include <set>
 
 namespace {
     using namespace forge;
@@ -67,8 +68,9 @@ namespace {
         check(control, "missing control fault");
     }
 
-    bool readsCell(const PHINode &source, uint64_t cell) {
-        bool image = false, managed = false;
+    bool readsCell(const PHINode &source, std::optional<uint64_t> cell, unsigned bytes,
+                   unsigned access) {
+        const Value *image = nullptr, *managed = nullptr;
         for (const auto &incoming : source.incoming_values()) {
             const auto *call = dyn_cast<CallBase>(incoming.get());
             if (!call || call->arg_size() != 4 || !call->getCalledFunction()) {
@@ -76,14 +78,35 @@ namespace {
             }
 
             const auto name = call->getCalledFunction()->getName();
-            image |= name == "forge_image_address" && number(call->getArgOperand(0), cell) &&
-                     number(call->getArgOperand(1), 8) && number(call->getArgOperand(2), 0);
-            managed |= name == "forge_rt_resolve_process_scalar" &&
-                       number(call->getArgOperand(1), cell) && number(call->getArgOperand(2), 8) &&
-                       number(call->getArgOperand(3), FORGE_RT_SCALAR_READ_SAVED);
+            if (name == "forge_image_address" && number(call->getArgOperand(1), bytes) &&
+                number(call->getArgOperand(2), 0)) {
+                image = call->getArgOperand(0);
+            }
+
+            if (name == "forge_rt_resolve_process_scalar" &&
+                number(call->getArgOperand(2), bytes) && number(call->getArgOperand(3), access)) {
+                managed = call->getArgOperand(1);
+            }
         }
 
-        return image && managed;
+        return image && managed == image && (cell ? number(image, *cell) : !isa<Constant>(image));
+    }
+
+    bool checkedRead(const LoadInst &load, std::optional<uint64_t> cell, unsigned bytes,
+                     unsigned access) {
+        const auto *location = dyn_cast<PHINode>(load.getPointerOperand());
+        if (!location || !load.getType()->isIntegerTy(8 * bytes)) {
+            return false;
+        }
+
+        for (const auto &address : location->incoming_values()) {
+            const auto *source = dyn_cast<PHINode>(address.get());
+            if (source && readsCell(*source, cell, bytes, access)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // In this fixture RAX is defined by exactly one checked qword read before the CALL.
@@ -101,18 +124,9 @@ namespace {
             }
         }
 
-        check(load && load->getType()->isIntegerTy(64), "missing qword load into RAX");
-        const auto *location = dyn_cast<PHINode>(load->getPointerOperand());
-        check(location, "missing checked address selection");
-
-        for (const auto &address : location->incoming_values()) {
-            const auto *source = dyn_cast<PHINode>(address.get());
-            if (source && readsCell(*source, cell)) {
-                return load;
-            }
-        }
-
-        throw std::runtime_error("load lost checked guest memory resolution");
+        check(load && checkedRead(*load, cell, 8, FORGE_RT_SCALAR_READ_SAVED),
+              "missing checked qword load into RAX");
+        return load;
     }
 
     // The loop fixture sets RCX for atoi before preparing the local call's ECX.
@@ -400,6 +414,202 @@ namespace {
 
     // Source recovery is base-independent. No executable can use the
     // disjointness fact with an image reservation covering the stack.
+    const Value *stackIndex(const Value *address, StringRef name) {
+        const auto *gep = dyn_cast<GetElementPtrInst>(address);
+        if (!gep || gep->getNumIndices() != 1) {
+            return nullptr;
+        }
+
+        const auto *storage = dyn_cast<LoadInst>(gep->getPointerOperand());
+        return storage && storage->getPointerOperand()->getName() == name ? gep->getOperand(1)
+                                                                          : nullptr;
+    }
+
+    void checkReload(const LoadInst &load) {
+        const auto *offset = stackIndex(load.getPointerOperand(), "stack.bytes");
+        const auto *before = load.getParent()->getSinglePredecessor();
+        check(offset && load.getType()->isIntegerTy(64) && before, "missing stack qword reload");
+        const auto *branch = dyn_cast<CondBrInst>(before->getTerminator());
+        check(branch && branch->getSuccessor(0) == load.getParent() &&
+                  isa<ReturnInst>(branch->getSuccessor(1)->getTerminator()),
+              "stack reload lost its mark check");
+
+        check(llvm::any_of(*before,
+                           [&](const Instruction &step) {
+                               const auto *marks = dyn_cast<LoadInst>(&step);
+                               return marks && marks->getType()->isIntegerTy(64) &&
+                                      stackIndex(marks->getPointerOperand(), "stack.valid") ==
+                                          offset;
+                           }),
+              "reload and checked marks have different offsets");
+    }
+
+    const CondBrInst *importGuard(const Instruction &step, const DominatorTree &tree, uint64_t slot,
+                                  bool seed) {
+        const auto *cmp = dyn_cast<ICmpInst>(&step);
+        if (!cmp || cmp->getPredicate() != ICmpInst::ICMP_EQ) {
+            return nullptr;
+        }
+
+        const auto *cell = dyn_cast<LoadInst>(cmp->getOperand(1));
+        if (!cell || !checkedRead(*cell, slot, 8, FORGE_RT_READ)) {
+            return nullptr;
+        }
+
+        const auto *source = dyn_cast<LoadInst>(registerSource(cmp->getOperand(0), 0, tree));
+        check(source, "live target did not come from a load");
+        if (seed) {
+            check(checkedRead(*source, slot, 8, FORGE_RT_SCALAR_READ_SAVED), "missing IAT load");
+        } else {
+            checkReload(*source);
+        }
+
+        const auto *guard = dyn_cast<CondBrInst>(cmp->getParent()->getTerminator());
+        check(guard && guard->getCondition() == cmp, "full-width live comparison lost its branch");
+        checkFault(*guard->getSuccessor(1));
+        return guard;
+    }
+
+    void checkImportChain(const Function &body, const DominatorTree &tree, uint64_t base,
+                          const x86::RecoveredFunction &fn, uint32_t seed) {
+        const auto *first = fn.calls.at(seed).external();
+        check(first && first->binding.name == "_stricmp", "missing initial binding");
+        const auto slot = base + first->slot;
+        std::set<uint64_t> continuations;
+        for (const auto &[pc, site] : fn.calls) {
+            const auto *target = site.external();
+            if (!target || target->binding.name != "_stricmp") {
+                continue;
+            }
+
+            if (!site.continuation || base + target->slot != slot ||
+                !continuations.insert(base + *site.continuation).second) {
+                throw std::runtime_error("wrong import or duplicate continuation");
+            }
+        }
+
+        // Each successive call in the fixture is dominated by the previous
+        // service. Match guards to pushes and services in this order.
+        std::vector<const CondBrInst *> guards;
+        std::vector<const StoreInst *> pushes;
+        std::vector<const CallBase *> services;
+        for (const auto &step : instructions(body)) {
+            if (const auto *guard = importGuard(step, tree, slot, guards.empty())) {
+                guards.push_back(guard);
+            }
+
+            const auto *write = dyn_cast<StoreInst>(&step);
+            const auto *pc = write ? dyn_cast<ConstantInt>(write->getValueOperand()) : nullptr;
+            if (pc && pc->getType()->isIntegerTy(64) &&
+                stackIndex(write->getPointerOperand(), "stack.bytes") &&
+                continuations.erase(pc->getZExtValue())) {
+                pushes.push_back(write);
+            }
+
+            const auto *call = dyn_cast<CallBase>(&step);
+            if (call && call->getCalledFunction() &&
+                call->getCalledFunction()->getName() == StringRef(win64::crtStricmp.nativeSymbol)) {
+                services.push_back(call);
+            }
+        }
+
+        check(continuations.empty() && guards.size() == 14 && pushes.size() == guards.size() &&
+                  services.size() == guards.size(),
+              "incomplete saved call chain");
+        for (size_t i = 0; i < guards.size(); ++i) {
+            const auto *push = pushes[i];
+            const auto *invoke = services[i];
+            check((!i || tree.dominates(services[i - 1], guards[i])) &&
+                      tree.dominates(guards[i]->getSuccessor(0), push->getParent()) &&
+                      tree.dominates(push, invoke),
+                  "wrong guard, push or service order");
+            check(llvm::any_of(*push->getParent(),
+                               [&](const Instruction &step) {
+                                   const auto *store = dyn_cast<StoreInst>(&step);
+                                   return store &&
+                                          field(store->getPointerOperand(), "registers",
+                                                x86::rspIndex) &&
+                                          tree.dominates(push, store) &&
+                                          tree.dominates(store, invoke);
+                               }),
+                  "missing RSP update between push and service");
+        }
+    }
+
+    void checkDispatch(const SwitchInst &jump, const DominatorTree &tree, uint64_t base,
+                       std::set<uint32_t> targets) {
+        const auto *sum = dyn_cast<BinaryOperator>(registerSource(jump.getCondition(), 0, tree));
+        check(sum && sum->getOpcode() == Instruction::Add && sum->getType()->isIntegerTy(64),
+              "switch does not read the live full-width ADD result");
+        checkFault(*jump.getDefaultDest());
+        for (const auto &arm : jump.cases()) {
+            const auto *destination = arm.getCaseSuccessor();
+            uint32_t rva = 0;
+            check(destination->getName().starts_with("rva_") &&
+                      !destination->getName().drop_front(4).getAsInteger(16, rva) &&
+                      number(arm.getCaseValue(), base + rva) && targets.erase(rva),
+                  "wrong guest switch VA or destination");
+
+            const auto &first = destination->front();
+            const auto *phi = dyn_cast<PHINode>(&first);
+            check(phi && phi->getBasicBlockIndex(jump.getParent()) >= 0, "missing switch flags");
+            const auto *carry = dyn_cast<ICmpInst>(phi->getIncomingValueForBlock(jump.getParent()));
+            check(carry && carry->getPredicate() == ICmpInst::ICMP_ULT &&
+                      carry->getOperand(0) == sum && carry->getOperand(1) == sum->getOperand(0),
+                  "case did not receive ADD carry");
+        }
+
+        check(targets.empty(), "missing switch case");
+    }
+
+    void checkSwitches(const Function &body, const DominatorTree &tree, uint64_t base,
+                       const x86::RecoveredFunction &fn, uint64_t selector) {
+        std::map<size_t, std::set<uint32_t>> destinations;
+        for (const auto &[leader, block] : fn.graph) {
+            if (block.table) {
+                std::set<uint32_t> targets(block.successors.begin(), block.successors.end());
+                check(destinations.emplace(targets.size(), targets).second,
+                      "ambiguous test switch");
+            }
+        }
+
+        const LoadInst *compare = nullptr, *reload = nullptr, *indexed = nullptr;
+        const SwitchInst *last = nullptr;
+        for (const auto &step : instructions(body)) {
+            if (const auto *jump = dyn_cast<SwitchInst>(&step)) {
+                const auto count = jump->getNumCases();
+                checkDispatch(*jump, tree, base, destinations.at(count));
+                destinations.erase(count);
+                last = count == 12 ? jump : last;
+            }
+
+            const auto *load = dyn_cast<LoadInst>(&step);
+            if (!load) {
+                continue;
+            }
+
+            if (checkedRead(*load, selector, 4, FORGE_RT_READ)) {
+                check(!compare, "duplicate selector compare");
+                compare = load;
+            } else if (checkedRead(*load, selector, 4, FORGE_RT_SCALAR_READ_SAVED)) {
+                check(!reload, "duplicate selector reload");
+                reload = load;
+            } else if (reload && tree.dominates(reload, load) &&
+                       checkedRead(*load, {}, 4, FORGE_RT_READ)) {
+                check(!indexed, "duplicate indexed load");
+                indexed = load;
+            }
+        }
+
+        check(destinations.empty() && compare && reload && indexed && last &&
+                  tree.dominates(compare, reload) && tree.dominates(indexed, last),
+              "missing or reordered selector, reload or indexed read");
+        const auto *guard = dyn_cast<CondBrInst>(compare->getParent()->getTerminator());
+        check(guard && tree.dominates(guard->getSuccessor(1), reload->getParent()) &&
+                  !tree.dominates(guard->getSuccessor(0), reload->getParent()),
+              "selector reload bypassed JA");
+    }
+
     void checkStackConflict(const AnalyzedImage &analysis) {
         LLVMContext context;
         ExecutableReadiness readiness;
@@ -429,11 +639,58 @@ namespace {
     void report(const x86::RecoveredFunctionGroup &group) {
         for (const auto &[rva, fn] : group.functions()) {
             outs() << "body " << rva << ' ' << fn.mayReturn << '\n';
+            for (const auto &[leader, block] : fn.graph) {
+                if (!block.table) {
+                    continue;
+                }
+
+                const auto &table = *block.table;
+                check(block.exit == x86::Flow::Indirect && block.successors.size() == table.count,
+                      "incomplete switch or fallthrough");
+                const auto *guard = fn.instructionContaining(table.guardRva);
+                check(guard && guard->flow == x86::Flow::Conditional && guard->admitsTaken() &&
+                          guard->admitsFallthrough(),
+                      "missing switch default");
+                outs() << "switch " << block.steps.back().rva << ' ' << table.compareRva << ' '
+                       << table.guardRva << ' ' << table.loadRva << ' ' << table.tableRva << ' '
+                       << guard->relativeTarget();
+
+                for (const auto target : block.successors) {
+                    check(fn.graph.contains(target), "unpartitioned switch target");
+                    outs() << ' ' << target;
+                }
+
+                outs() << '\n';
+            }
+
             for (const auto &[pc, site] : fn.calls) {
                 check(site.caller == rva && site.instruction == pc, "misindexed call");
                 reportCall(site);
             }
         }
+    }
+
+    std::vector<win64::ServiceBinding> testServices(StringRef mode) {
+        std::vector<win64::ServiceBinding> catalogue(std::begin(win64::services),
+                                                     std::end(win64::services));
+        if (mode == "unknown" || mode == "ambiguous" || mode == "stack-arguments") {
+            auto service = llvm::find_if(
+                catalogue, [](const auto &binding) { return binding.name == "_stricmp"; });
+            check(service != catalogue.end(), "missing test service");
+
+            if (mode == "unknown") {
+                service->returningEffects = win64::ReturningEffects::Unknown;
+            } else if (mode == "ambiguous") {
+                catalogue.push_back(*service);
+            } else {
+                static constexpr std::array arguments{win64::nullableString, win64::nullableString,
+                                                      win64::nullableString, win64::nullableString,
+                                                      win64::nullableString};
+                service->arguments = arguments;
+            }
+        }
+
+        return catalogue;
     }
 } // namespace
 
@@ -465,8 +722,25 @@ int main(int argc, char **argv) try {
 
     const auto recovery =
         mode == "function" ? x86::RecoveryMode::FunctionLift : x86::RecoveryMode::PeEntry;
-    const x86::RecoveredFunctionGroup group(entry, win64::services, partial, recovery, bound);
+    const auto catalogue = testServices(mode);
+    const x86::RecoveredFunctionGroup group(entry, catalogue, partial, recovery, bound);
     report(group);
+
+    if (mode == "saved" || mode == "saved-rebased") {
+        const uint64_t base = analysis.module().imageBase + (mode == "saved" ? 0 : 0x3210000);
+        LLVMContext context;
+        ExecutableReadiness readiness;
+        const auto module = generateExecutableIR(analysis, base, context, readiness);
+        verifyLiftedIR(*module, analysis.module().path, entry.rva);
+        const auto sample = symbol(analysis, "sample");
+        const auto &fn = group.functions().at(sample);
+        auto *body = module->getFunction("forge_guest_" + utohexstr(sample, true));
+        check(body, "missing saved call body");
+        const DominatorTree tree(*body);
+        checkImportChain(*body, tree, base, fn, symbol(analysis, "seed"));
+        checkSwitches(*body, tree, base, fn, base + symbol(analysis, "selector"));
+        outs() << "verified " << base << '\n';
+    }
 
     if (mode == "search") {
         const uint64_t base = analysis.module().imageBase;

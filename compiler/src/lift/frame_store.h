@@ -5,15 +5,24 @@
 #include <set>
 
 namespace forge::x86 {
-    // One synchronous writable-cell walk sees a fixed snapshot of the staging graphs.
-    // Only a demand for a register-based store populates these maps.
+    // One synchronous proof sees a fixed snapshot of the staging graphs. Only a
+    // demand for a frame address populates these maps.
     class FrameStores {
       public:
+        enum class Use : uint8_t { ImageDisjointness, SavedImport };
+
         FrameStores(const CallInputAnalysis &inputs, CallerCFG graph,
-                    const llvm::MCInstrInfo &instructions, const InstructionOperands &operands)
-            : inputs(inputs), graph(graph), instructions(instructions), operands(operands) {}
+                    const llvm::MCInstrInfo &instructions, const InstructionOperands &operands,
+                    Use use = Use::ImageDisjointness)
+            : inputs(inputs), graph(graph), instructions(instructions), operands(operands),
+              use(use) {}
 
         std::optional<llvm::StringRef> check(uint32_t function, const Step &store, unsigned bytes);
+
+        // A saved value must be in the current allocation, below the live return
+        // slot. Being somewhere in checked stack storage is insufficient.
+        int64_t savedOffset(uint32_t function, const Step &call, const Step &store,
+                            int64_t displacement);
 
       private:
         struct ReturnSearch;
@@ -37,6 +46,7 @@ namespace forge::x86 {
         CallerCFG graph;
         const llvm::MCInstrInfo &instructions;
         const InstructionOperands &operands;
+        Use use;
         std::map<uint32_t, std::map<uint32_t, Frame>> frames;
         std::set<uint32_t> returns;
 

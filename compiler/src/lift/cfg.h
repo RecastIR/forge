@@ -38,7 +38,8 @@ namespace forge::x86 {
     struct RegisterLoad {
         uint32_t slot;
         // Only recovery can establish that no part belongs to an IAT.
-        bool localCandidate = false;
+        enum class Source : uint8_t { Direct, LocalCandidate, SavedImport };
+        Source source = Source::Direct;
     };
 
     struct Step {
@@ -48,8 +49,8 @@ namespace forge::x86 {
         llvm::StringRef bytes;  // Borrows the analyzed image.
         Flow flow = Flow::Fallthrough;
         std::optional<GuardedPointerCall> guardedPointerCall = {};
-        // A full-width RIP-relative load reaches this register on every incoming path.
-        // Recovery establishes import ownership or proves an adjacent local pointer load.
+        // A full-width RIP-relative load reaches this register, directly or through
+        // a proven stack save. Only an adjacent direct load can name a local pointer.
         std::optional<RegisterLoad> registerLoad = {};
 
         // Provisional until the complete loop and every incoming edge validate.
@@ -128,6 +129,7 @@ namespace forge::x86 {
     // when the target acquires a reachable RET. The callback may classify a reaching load
     // as a local candidate and lives only during advance().
     using CallFlow = llvm::function_ref<Flow(Step &, std::optional<int64_t> guestTarget)>;
+    using SavedSlot = llvm::function_ref<uint32_t(const Step &)>;
     using BlockEdgeVisitor = llvm::function_ref<void(const Step &, uint32_t destination)>;
 
     ControlFlowGraph discoverCFG(llvm::StringRef bytes, uint32_t begin,
@@ -140,7 +142,7 @@ namespace forge::x86 {
                     const llvm::MCInstrInfo &info, JumpTableReader &tables, bool allowRegisterLoads,
                     BranchEvaluator &branches, CallInputAnalysis &inputs);
         ~RecordedCFG();
-        bool advance(CallFlow classify);
+        bool advance(CallFlow classify, SavedSlot savedSlot);
         void resume(uint32_t instruction);
         void refreshCallInputs(uint32_t site);
         void validateInputPaths();
