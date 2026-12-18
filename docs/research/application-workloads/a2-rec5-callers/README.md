@@ -446,6 +446,11 @@ was defined**, and the set stays at insufficient evidence
 * Register compatibility is the only one of the three questions answered.
   No member other than the initial target has evidence that it can occur
   at a cell site.
+* The table of entry reads for the other 30 members, the table for the
+  39 sites off the cell and the membership list were not checked by the
+  independent review, as its addendum says. For the corrections one
+  member, `__p__fmode`, was read again and matches its row. The rest
+  stand as first read.
 * Two builds of one C program. Both targets are the same eleven
   instructions from the same runtime.
 * Nothing here says what a set costs at run time.

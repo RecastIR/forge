@@ -335,6 +335,29 @@ pushed. It showed one more.
 * **The trees do not collide.** A trial merge of the two heads with
   `git merge-tree` produced a tree with no conflict.
 
+### Three drafts opened while the corrections were written
+
+Found on 2026-12-18 when the open pull requests were listed again. Only
+the metadata below was read. No file, description or comment of any of
+the three was opened, and nothing in this study comes from them.
+
+| Pull request | Branch and head | Base | Opened | Files, by directory |
+| --- | --- | --- | --- | --- |
+| [#157](https://github.com/RecastIR/forge/pull/157), "A2.REC.5-Release — Revalidate 13 saved imports across three switches" | `codex/a2-rec5-release` at `554f38bb` | `codex/a2-rec4-release-guard` | 16:20:06Z | 33: compiler, tests, `docs` and a new `a2-rec5-release` directory |
+| [#158](https://github.com/RecastIR/forge/pull/158), "Explain the Release memory call at 0x1749c and its writable pointer" | `codex/release-call-1749c-study` at `65b2edda` | `codex/a2-rec5-release` | 17:34:11Z | 10: `docs` and a new `release-call-1749c` directory |
+| [#159](https://github.com/RecastIR/forge/pull/159), "A2.REC.6 · Can guest-selected calls stay entirely ahead of time?" | `codex/a2-rec6-aot-call-coverage` at `3cab1da3` | `codex/qrencode-argv-lifetime` | 19:12:54Z | 25: a new `a2-rec6` directory |
+
+* **By their titles, two bear on this study's subject.** #157 names the
+  thirteen stack reloads and #158 a Release memory call. Either may hold
+  evidence on a row this study leaves at "retain" or "insufficient
+  evidence". They were left unread because this assignment forbids work
+  on other pull requests and fixes its evidence base, not because they
+  were judged irrelevant.
+* **A2.REC.6 is not begun here.** #159 carries that name. This study
+  proposes no follow-up of its own and takes nothing from it.
+* **None touches this study's two directories**, by the directory
+  listing above.
+
 ## Repeating the checks
 
 Each command is read-only.
@@ -357,6 +380,35 @@ git show 52036818671fa82b6c3c03a4326e0f5254681882:docs/research/application-work
 
 The third command was run for each upstream repository in the tables
 above, with that repository's default branch.
+
+Added for the corrections. The first prints `2 30`: commits only on
+`main`, then commits only on the evidence base. The second prints the
+merge base, `827e96d7`.
+
+```bash
+git rev-list --left-right --count 2c834e19...31ee52a3
+```
+
+```bash
+git merge-base 2c834e19 31ee52a3
+```
+
+The helper's transfers were read from the archive after extracting it
+into an empty directory. Its `edge` column is the eighth, and the label
+`initial-iob` marks 37 rows in `analysis/Debug/inventory.tsv` and 34 in
+`analysis/Release/inventory.tsv`.
+
+```bash
+tar -xJf docs/research/application-workloads/a2-1/evidence/receipts.tar.xz -C "$EMPTY_DIRECTORY"
+```
+
+```bash
+awk -F'\t' '$8 == "initial-iob"' "$EMPTY_DIRECTORY/analysis/Release/inventory.tsv" | wc -l
+```
+
+No script was added to the repository. The other counts in the
+[follow-up](../a2-rec5-callers/README.md#the-transfers-that-enter-the-helper)
+were made by reading those rows with throwaway queries of the same kind.
 
 [revng]: https://github.com/revng/revng/tree/bb735a4cc038168918d2d478d3e75d258bc669e2
 [x86]: https://github.com/Awis13/x86recomp/blob/1c90fe3a5dad37d0cca551fc9c8ab66a106ede1e/ARCHITECTURE.md

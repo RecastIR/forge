@@ -88,8 +88,8 @@ traces rev.ng's dispatch at a pinned revision and compares six ways to cover an 
 both frozen qrencode builds. Research only. No policy changes.
 
 [What an unknown caller would cost (A2.REC.5 follow-up)](research/application-workloads/a2-rec5-callers/README.md)
-counts, by reading, the caller-dependent facts in the two cell targets and how many entries could
-take each computed call. Research only. No policy changes.
+reads the transfers that enter the one helper both cell targets share and which set members are
+register-compatible at each computed call. A static inference. Research only. No policy changes.
 
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.

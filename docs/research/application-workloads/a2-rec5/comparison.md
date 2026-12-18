@@ -33,7 +33,7 @@ one indirect call in Forge. "Today" is the evidence base at `31ee52a3`.
 | Order of load, load fault, check, return write and frame change | T | T | Fixed by [`lowerCall`][lower]. |
 | The return reaches the caller's own continuation | T | T | The [protected return slot][calls]. It does not depend on which body ran. |
 | This caller's state meets this entry's requirements | T, if the pairs are tabulated at build time | E: callers are enumerated | Both sides of each pair are known when the module is emitted. |
-| Exact identity of the target | O | **E** | The check does not need it. Lowering uses it to emit one direct call. |
+| The exact target | O | **E** | The check does not need it. Lowering uses it to emit one direct call. |
 | Which non-volatile registers the callee modifies | O | **E** | Saving and checking all eight is always sound. |
 | Whether the callee can return | O for choosing a returning or a terminal arm. **E for decoding** the continuation. | **E** | Recovery resumes decoding after a call only when a return is possible ([contract][cell]). A continuation forced where no return is known would decode bytes that nothing shows to be code, which is the first row of this table *([corrected, D7](corrections.md#d-forge-facts-and-framing))*. |
 | Which registers and flags are defined after the return | O under machine semantics | **E** | The register always holds bits. Forge's [strict profile][regproofs] refuses a read it cannot prove defined. That is a Forge policy, not a guest requirement. |
@@ -438,7 +438,7 @@ No execution is claimed anywhere in this section.
 
 | | Debug `3c88` and its family of 37 | Release `17901` and twelve reloads |
 | --- | --- | --- |
-| K0 | Stops at `3c88` *(measured)*. | Stops at `17901` *(measured)*. No rule recognizes the producer. One more identity rule, the local stack proof #152 describes, would give thirteen conditional identities. `main` still could not publish. |
+| K0 | Stops at `3c88` *(measured)*. | Stops at `17901` *(measured)*. No rule recognizes the producer. One more rule for an exact target, the local stack proof #152 describes, would give thirteen conditional identities. `main` still could not publish. |
 | K1 | Stops at `3c88`. Sharing saves visits and adds no precision. The first obstacle is the unproved effect of one call. | As K0. There is nothing to share. |
 | K2 | The refusal disappears *in the model*. #153 infers that the next refusal is the guest's own `fprintf`, after 32 of the 37 calls. | Does not apply as written. The same guard against the published `_stricmp` address is the import analogue and the same decision. |
 | K0+K3 | The same edge. No decoded store with a known destination writes the cell, so the result is the same as K2 here *(observed in [#153's cell table][s153-cells])*. | The reload needs no stack proof to be safe. The live value is tested against published import addresses. |
@@ -456,7 +456,7 @@ Where each remaining obligation goes:
 | New under K2 | — | A build-time marking of every checked site. The scope note asks for it. At #156 the recovered call carries the flag and only a test executable prints it. No run-time attribution is specified. |
 | New under K0+K3 | — | An entry requirement for every set member that is read from its own body, a per-site filter that does not depend on discovery order, evidence that each listed member can occur, a located miss, and a readiness report that marks such sites as unproved |
 
-**P4 held.** Granting identity at both anchors leaves TLS, startup, switch
+**P4 held.** Granting the exact target at both anchors leaves TLS, startup, switch
 and service obligations open in both builds. The call question is
 necessary for the application and far from sufficient.
 

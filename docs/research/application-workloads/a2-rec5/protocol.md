@@ -312,4 +312,84 @@ following were recorded as the evidence required them.
     amendments were pushed and was not read.
     [Record](references.md#an-implementation-draft-opened-after-the-count)
 
+### Corrections after independent review
+
+13. **An independent review was answered on 2026-12-18.** It is three
+    comments on the pull request: sections A to D, an addendum on the
+    caller count and a note on the updated head. Every item was checked
+    against a primary source. Each corrected passage carries a marker
+    that links to its entry in the [dispositions](corrections.md). No
+    criterion, veto, candidate, table row, prediction or pin above the
+    departures heading was reworded. That text is byte-identical to the
+    published revision.
+
+14. **The evidence base's ancestry was misstated in the pin table.** It
+    says the base is "80 commits ahead of `main` at `2c834e19`, none
+    behind". Against `main` at `2c834e19` the base is **30 commits ahead
+    and 2 behind**, with merge base `827e96d7`. The two commits it lacks
+    are `837e2765` and the merge `2c834e19` itself. The printed figure
+    holds only against an older `main`, `b06c66cd`, which is an ancestor
+    of both. The pinned commit and tree are correct and unchanged. No
+    finding depends on the count
+    ([commands](references.md#repeating-the-checks)).
+
+15. **"Identity" has two senses, and the summaries used the narrower.**
+    The term above means the destination "or a finite set that contains
+    it". The study's headline, "yes for identity and no for coverage",
+    meant only which single destination is taken. The definition stands
+    as written. The results now say **exact target** for the one
+    destination and **target set** for the list, and the headline reads
+    "yes for the exact target and no for the target set". P4 uses "target
+    identity" in the narrower sense, and its result is unaffected.
+
+16. **V3 does not say which attribution it asks for.** It admits "one
+    defined and attributed guest fault". Forge's control fault is defined
+    and records its class. It records a call site only for a bounded
+    table, and never the live value. The veto is not reworded. The
+    comparison marks K2 as clearing V3 only if attribution to a class is
+    enough, and leaves that reading with the maintainer. The same holds
+    for the check K0 retains.
+
+17. **Later revisions were read, as subsequent work.** #153's scope note
+    at `9d8e0d56` and #156 at `c906f759` were read for the decision
+    record. Neither is a pin, and no figure comes from either. Items 8
+    and 12 above say this study did not rely on the first and had not
+    read the second. Both statements were true when written and are
+    superseded for the decision record only.
+
+18. **Three more drafts appeared: #157, #158 and #159.** They were found
+    when the open pull requests were listed again before the corrections
+    were pushed. None was read.
+    [Record](references.md#three-drafts-opened-while-the-corrections-were-written)
+
+19. **Four entries in the table under item 11 are superseded.** That
+    table is kept as written. Its "now" column says that no admitted fact
+    is lost per call site gained, that the cost in proofs is none at the
+    two cell targets, in two rows, and that the reversal condition was
+    met. Each is a statement about admissions that never occurred,
+    because both builds stop in recovery. The table below replaces them.
+    Item 11 also says "No verdict or recommendation changed". That was
+    true of the amendments it describes. It is not true of these
+    corrections.
+
+| Where | As published | Now |
+| --- | --- | --- |
+| Summary, the Debug cell shape | Revise, conditional on an open decision | Revise. Approved narrowly for a load-only cell per #153's scope note. Durable record owed. #156 synthetic only. |
+| Summary, the Release cell forms | Revise on the same condition, as one rule keyed on the checked live value | **Insufficient evidence.** Outside the approval, without lowering or ordering evidence, with no measured refusal. |
+| Summary, the headline | Yes for identity and no for coverage | Yes for the exact target and no for the target set |
+| Summary, the reversal condition for a set of entries | Met, so the set is put to the maintainer | **Not met as defined.** No admitted fact could be counted. The set stays at insufficient evidence. |
+| Summary and comparison, what a set costs | A table and a per-site filter, not proofs | Not established. Storage is bounded. Address facts, per-site eligibility, discovery order, code growth and run-time cost are open. |
+| Summary, K0+K3 | The only design studied that preserves a legally replaced pointer | One of three combinations that do. The other two have no consumer in these builds. |
+| Forge grounding and comparison, caller knowledge | A function reached through a lookup has an unknown caller | Withdrawn for a per-site set, which adds enumerated edges. Kept for an independent entry and a process-wide lookup. |
+| Follow-up, its result | 0 admitted facts lost per call site gained; 49 and 47 entering sites | A static inference for one helper; 49 and 48 transfers, with the Release tail jump |
+| Comparison, the K2 outcome column | Reported missing coverage | A guest fault attributed to its class only |
+| Comparison, the cost tables | 32 entries, 512 B, at most 74 and 73 | 31 entries, 496 B, at most 73 and 72, under stated assumptions |
+| Comparison and references, superset code size | 5.20 MiB and 4.58 MiB for the two builds | Withdrawn. The published ratio is to natively compiled code, not to the input. |
+| Trace, rev.ng's isolated path | The return address is not written; two defaults are `unreachable`; indirect calls are left alone | The slot is unspecified in the emitted IR; three exits are `unreachable`; an indirect tail jump is an unchecked host return; discovery covers indirect calls |
+| Trace and comparison, rev.ng's entry contract | Its published price is 3.20× against 2.25× | Not published. The paper credits LLVM's optimizations. |
+| References, P6 | Held by argument, with one published figure in support | Held by argument only |
+
+No verdict on the architecture changed. Two recommendations and one
+reversal condition did, as the first, second and fourth rows say.
+
 Prediction results are in [References](references.md#predictions).
