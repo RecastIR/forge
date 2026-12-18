@@ -1,0 +1,153 @@
+base	permission	operand	trial	site_eight	wider_nine
+0x140000000	R	memory	initial	read8 push A ret resume	read8 push A ret resume
+0x140000000	R	memory	swap	write write-fault	write write-fault
+0x140000000	R	memory	outside	write write-fault	write write-fault
+0x140000000	R	memory	high-only	write write-fault	write write-fault
+0x140000000	R	memory	null	write write-fault	write write-fault
+0x140000000	R	memory	data	write write-fault	write write-fault
+0x140000000	R	memory	swap-between	write write-fault	write write-fault
+0x140000000	R	memory	replace-between	write write-fault	write write-fault
+0x140000000	R	memory	earlier-argument-fault	argument-fault	argument-fault
+0x140000000	R	memory	outside-args	write write-fault	write write-fault
+0x140000000	R	memory	null-args	write write-fault	write write-fault
+0x140000000	R	memory	slot-before-stack	read8 denied@0x140008006 read-fault	read8 denied@0x140008006 read-fault
+0x140000000	R	memory	bad-frame	read8 frame-fault	read8 frame-fault
+0x140000000	R	memory	terminal	read8 push A terminal	read8 push A terminal
+0x140000000	R	memory	body-fault	read8 push A body-fault	read8 push A body-fault
+0x140000000	R	memory	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x140000000	R	memory	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x140000000	R	memory	mark	read8 push A bad-mark	read8 push A bad-mark
+0x140000000	R	memory	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x140000000	R	register	initial	read8 push A ret resume	read8 push A ret resume
+0x140000000	R	register	swap	write write-fault	write write-fault
+0x140000000	R	register	outside	write write-fault	write write-fault
+0x140000000	R	register	high-only	write write-fault	write write-fault
+0x140000000	R	register	null	write write-fault	write write-fault
+0x140000000	R	register	data	write write-fault	write write-fault
+0x140000000	R	register	swap-between	read8 write write-fault	read8 write write-fault
+0x140000000	R	register	replace-between	read8 write write-fault	read8 write write-fault
+0x140000000	R	register	earlier-argument-fault	read8 argument-fault	read8 argument-fault
+0x140000000	R	register	outside-args	write write-fault	write write-fault
+0x140000000	R	register	null-args	write write-fault	write write-fault
+0x140000000	R	register	slot-before-stack	read8 denied@0x140008006 read-fault	read8 denied@0x140008006 read-fault
+0x140000000	R	register	bad-frame	read8 frame-fault	read8 frame-fault
+0x140000000	R	register	terminal	read8 push A terminal	read8 push A terminal
+0x140000000	R	register	body-fault	read8 push A body-fault	read8 push A body-fault
+0x140000000	R	register	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x140000000	R	register	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x140000000	R	register	mark	read8 push A bad-mark	read8 push A bad-mark
+0x140000000	R	register	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x140000000	RW	memory	initial	read8 push A ret resume	read8 push A ret resume
+0x140000000	RW	memory	swap	write read8 push B ret resume	write read8 push B ret resume
+0x140000000	RW	memory	outside	write read8 uncovered-X	write read8 push X ret resume
+0x140000000	RW	memory	high-only	write read8 uncovered-Y	write read8 uncovered-Y
+0x140000000	RW	memory	null	write read8 invalid-destination	write read8 invalid-destination
+0x140000000	RW	memory	data	write read8 invalid-destination	write read8 invalid-destination
+0x140000000	RW	memory	swap-between	write read8 push B ret resume	write read8 push B ret resume
+0x140000000	RW	memory	replace-between	write read8 uncovered-X	write read8 push X ret resume
+0x140000000	RW	memory	earlier-argument-fault	argument-fault	argument-fault
+0x140000000	RW	memory	outside-args	write argument-fault	write argument-fault
+0x140000000	RW	memory	null-args	write argument-fault	write argument-fault
+0x140000000	RW	memory	slot-before-stack	read8 denied@0x140008006 read-fault	read8 denied@0x140008006 read-fault
+0x140000000	RW	memory	bad-frame	read8 frame-fault	read8 frame-fault
+0x140000000	RW	memory	terminal	read8 push A terminal	read8 push A terminal
+0x140000000	RW	memory	body-fault	read8 push A body-fault	read8 push A body-fault
+0x140000000	RW	memory	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x140000000	RW	memory	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x140000000	RW	memory	mark	read8 push A bad-mark	read8 push A bad-mark
+0x140000000	RW	memory	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x140000000	RW	register	initial	read8 push A ret resume	read8 push A ret resume
+0x140000000	RW	register	swap	write read8 push B ret resume	write read8 push B ret resume
+0x140000000	RW	register	outside	write read8 uncovered-X	write read8 push X ret resume
+0x140000000	RW	register	high-only	write read8 uncovered-Y	write read8 uncovered-Y
+0x140000000	RW	register	null	write read8 invalid-destination	write read8 invalid-destination
+0x140000000	RW	register	data	write read8 invalid-destination	write read8 invalid-destination
+0x140000000	RW	register	swap-between	read8 write push A ret resume	read8 write push A ret resume
+0x140000000	RW	register	replace-between	read8 write push A ret resume	read8 write push A ret resume
+0x140000000	RW	register	earlier-argument-fault	read8 argument-fault	read8 argument-fault
+0x140000000	RW	register	outside-args	write read8 argument-fault	write read8 argument-fault
+0x140000000	RW	register	null-args	write read8 argument-fault	write read8 argument-fault
+0x140000000	RW	register	slot-before-stack	read8 denied@0x140008006 read-fault	read8 denied@0x140008006 read-fault
+0x140000000	RW	register	bad-frame	read8 frame-fault	read8 frame-fault
+0x140000000	RW	register	terminal	read8 push A terminal	read8 push A terminal
+0x140000000	RW	register	body-fault	read8 push A body-fault	read8 push A body-fault
+0x140000000	RW	register	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x140000000	RW	register	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x140000000	RW	register	mark	read8 push A bad-mark	read8 push A bad-mark
+0x140000000	RW	register	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x143210000	R	memory	initial	read8 push A ret resume	read8 push A ret resume
+0x143210000	R	memory	swap	write write-fault	write write-fault
+0x143210000	R	memory	outside	write write-fault	write write-fault
+0x143210000	R	memory	high-only	write write-fault	write write-fault
+0x143210000	R	memory	null	write write-fault	write write-fault
+0x143210000	R	memory	data	write write-fault	write write-fault
+0x143210000	R	memory	swap-between	write write-fault	write write-fault
+0x143210000	R	memory	replace-between	write write-fault	write write-fault
+0x143210000	R	memory	earlier-argument-fault	argument-fault	argument-fault
+0x143210000	R	memory	outside-args	write write-fault	write write-fault
+0x143210000	R	memory	null-args	write write-fault	write write-fault
+0x143210000	R	memory	slot-before-stack	read8 denied@0x143218006 read-fault	read8 denied@0x143218006 read-fault
+0x143210000	R	memory	bad-frame	read8 frame-fault	read8 frame-fault
+0x143210000	R	memory	terminal	read8 push A terminal	read8 push A terminal
+0x143210000	R	memory	body-fault	read8 push A body-fault	read8 push A body-fault
+0x143210000	R	memory	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x143210000	R	memory	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x143210000	R	memory	mark	read8 push A bad-mark	read8 push A bad-mark
+0x143210000	R	memory	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x143210000	R	register	initial	read8 push A ret resume	read8 push A ret resume
+0x143210000	R	register	swap	write write-fault	write write-fault
+0x143210000	R	register	outside	write write-fault	write write-fault
+0x143210000	R	register	high-only	write write-fault	write write-fault
+0x143210000	R	register	null	write write-fault	write write-fault
+0x143210000	R	register	data	write write-fault	write write-fault
+0x143210000	R	register	swap-between	read8 write write-fault	read8 write write-fault
+0x143210000	R	register	replace-between	read8 write write-fault	read8 write write-fault
+0x143210000	R	register	earlier-argument-fault	read8 argument-fault	read8 argument-fault
+0x143210000	R	register	outside-args	write write-fault	write write-fault
+0x143210000	R	register	null-args	write write-fault	write write-fault
+0x143210000	R	register	slot-before-stack	read8 denied@0x143218006 read-fault	read8 denied@0x143218006 read-fault
+0x143210000	R	register	bad-frame	read8 frame-fault	read8 frame-fault
+0x143210000	R	register	terminal	read8 push A terminal	read8 push A terminal
+0x143210000	R	register	body-fault	read8 push A body-fault	read8 push A body-fault
+0x143210000	R	register	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x143210000	R	register	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x143210000	R	register	mark	read8 push A bad-mark	read8 push A bad-mark
+0x143210000	R	register	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x143210000	RW	memory	initial	read8 push A ret resume	read8 push A ret resume
+0x143210000	RW	memory	swap	write read8 push B ret resume	write read8 push B ret resume
+0x143210000	RW	memory	outside	write read8 uncovered-X	write read8 push X ret resume
+0x143210000	RW	memory	high-only	write read8 uncovered-Y	write read8 uncovered-Y
+0x143210000	RW	memory	null	write read8 invalid-destination	write read8 invalid-destination
+0x143210000	RW	memory	data	write read8 invalid-destination	write read8 invalid-destination
+0x143210000	RW	memory	swap-between	write read8 push B ret resume	write read8 push B ret resume
+0x143210000	RW	memory	replace-between	write read8 uncovered-X	write read8 push X ret resume
+0x143210000	RW	memory	earlier-argument-fault	argument-fault	argument-fault
+0x143210000	RW	memory	outside-args	write argument-fault	write argument-fault
+0x143210000	RW	memory	null-args	write argument-fault	write argument-fault
+0x143210000	RW	memory	slot-before-stack	read8 denied@0x143218006 read-fault	read8 denied@0x143218006 read-fault
+0x143210000	RW	memory	bad-frame	read8 frame-fault	read8 frame-fault
+0x143210000	RW	memory	terminal	read8 push A terminal	read8 push A terminal
+0x143210000	RW	memory	body-fault	read8 push A body-fault	read8 push A body-fault
+0x143210000	RW	memory	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x143210000	RW	memory	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x143210000	RW	memory	mark	read8 push A bad-mark	read8 push A bad-mark
+0x143210000	RW	memory	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile
+0x143210000	RW	register	initial	read8 push A ret resume	read8 push A ret resume
+0x143210000	RW	register	swap	write read8 push B ret resume	write read8 push B ret resume
+0x143210000	RW	register	outside	write read8 uncovered-X	write read8 push X ret resume
+0x143210000	RW	register	high-only	write read8 uncovered-Y	write read8 uncovered-Y
+0x143210000	RW	register	null	write read8 invalid-destination	write read8 invalid-destination
+0x143210000	RW	register	data	write read8 invalid-destination	write read8 invalid-destination
+0x143210000	RW	register	swap-between	read8 write push A ret resume	read8 write push A ret resume
+0x143210000	RW	register	replace-between	read8 write push A ret resume	read8 write push A ret resume
+0x143210000	RW	register	earlier-argument-fault	read8 argument-fault	read8 argument-fault
+0x143210000	RW	register	outside-args	write read8 argument-fault	write read8 argument-fault
+0x143210000	RW	register	null-args	write read8 argument-fault	write read8 argument-fault
+0x143210000	RW	register	slot-before-stack	read8 denied@0x143218006 read-fault	read8 denied@0x143218006 read-fault
+0x143210000	RW	register	bad-frame	read8 frame-fault	read8 frame-fault
+0x143210000	RW	register	terminal	read8 push A terminal	read8 push A terminal
+0x143210000	RW	register	body-fault	read8 push A body-fault	read8 push A body-fault
+0x143210000	RW	register	rsp	read8 push A bad-rsp	read8 push A bad-rsp
+0x143210000	RW	register	return-va	read8 push A bad-return-va	read8 push A bad-return-va
+0x143210000	RW	register	mark	read8 push A bad-mark	read8 push A bad-mark
+0x143210000	RW	register	nonvolatile	read8 push A bad-nonvolatile	read8 push A bad-nonvolatile

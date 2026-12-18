@@ -1,0 +1,19 @@
+build	mutation	rejection
+Release	missing	exact DIR64
+Release	partial-overlap	exact DIR64
+Release	tls-overlap	field overlap
+Release	interior	recorded entry
+Release	ledger-swap	secondary site ledger
+Release	narrow-argument	instruction
+Release	partial-result	EAX result
+Release	skip-result	branch past result
+Release	late-predecessor	incoming edges
+Debug	missing	exact DIR64
+Debug	partial-overlap	exact DIR64
+Debug	tls-overlap	field overlap
+Debug	interior	recorded entry
+Debug	ledger-swap	secondary site ledger
+Debug	narrow-argument	instruction
+Debug	partial-result	result producer
+Debug	skip-result	branch past result
+Debug	late-predecessor	incoming edges
