@@ -1,0 +1,44 @@
+Release bases 0x140000000 0x143210000
+Unresolved external jumps 8fa3,12c2f
+Direct RIP stores to index in caller 14
+RDI positions/inputs (15, 15) then (223, 260)
+Reachable positions/edges before and after 178e9 (557, 741) (623, 821)
+Forward from 12 arms 77 backward from saved calls 237 overlap 0
+Source frame inputs first and final (113, 135) (237, 273)
+17478 slots 119 destinations 20
+175d2 slots 42 destinations 5
+178e9 slots 14 destinations 12
+
+index  slot-RVA    rel32  target-RVA   preferred-VA    rebased-VA
+    0   0x1b104   -14062     0x17a16    0x140017a16   0x143227a16
+    1   0x1b108   -14062     0x17a16    0x140017a16   0x143227a16
+    2   0x1b10c   -14023     0x17a3d    0x140017a3d   0x143227a3d
+    3   0x1b110   -13956     0x17a80    0x140017a80   0x143227a80
+    4   0x1b114   -13969     0x17a73    0x140017a73   0x143227a73
+    5   0x1b118   -14086     0x179fe    0x1400179fe   0x1432279fe
+    6   0x1b11c   -14086     0x179fe    0x1400179fe   0x1432279fe
+    7   0x1b120   -13985     0x17a63    0x140017a63   0x143227a63
+    8   0x1b124   -13868     0x17ad8    0x140017ad8   0x143227ad8
+    9   0x1b128   -13890     0x17ac2    0x140017ac2   0x143227ac2
+   10   0x1b12c   -13915     0x17aa9    0x140017aa9   0x143227aa9
+   11   0x1b130   -13940     0x17a90    0x140017a90   0x143227a90
+   12   0x1b134   -13846     0x17aee    0x140017aee   0x143227aee
+   13   0x1b138   -14010     0x17a4a    0x140017a4a   0x143227a4a
+
+reload     call  states  edges  pre-call frame positions/edges
+0x178fc 0x17901      9      9           119   142
+0x17b49 0x17b4e     16     16           129   153
+0x17bac 0x17bb1     23     23           138   163
+0x17bf8 0x17bfd     30     30           147   173
+0x17c23 0x17c28     37     37           156   183
+0x17c4e 0x17c53     44     44           165   193
+0x17c9d 0x17ca2     51     51           174   203
+0x17e37 0x17e3c     58     58           183   213
+0x17e62 0x17e67     65     65           192   223
+0x17e8d 0x17e92     72     72           201   233
+0x17eb8 0x17ebd     79     79           210   243
+0x17ee3 0x17ee8     86     86           219   253
+0x17f0e 0x17f13     93     93           228   263
+
+13/13 conditional identities at each base, slot 0x253b0
+One final pass per base 663 states, 663 edges
