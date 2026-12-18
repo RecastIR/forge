@@ -126,6 +126,24 @@ namespace forge::x86 {
         }
     };
 
+    // Observer only. The application uses just the relocated initializer. A synthetic
+    // test may name a second *field* at one CALL, never an unchecked destination.
+    struct CheckedCallExperiment {
+        struct Alternative {
+            uint32_t instruction, field;
+        };
+
+        std::optional<Alternative> fixture = {};
+    };
+
+    // This is a partial set. The instruction itself reads cell. A miss is unsupported.
+    struct CheckedCellCall {
+        uint32_t cell;
+        llvm::SmallVector<uint32_t, 2> targets;
+
+        bool operator==(const CheckedCellCall &) const = default;
+    };
+
     struct InitializerTable {
         uint32_t first, last;
         // Sorted, unique RVAs admitted for this call. The runtime reads the live table.
@@ -161,7 +179,9 @@ namespace forge::x86 {
     struct ResolvedCallSite {
         uint32_t caller, block, instruction;
         std::optional<uint32_t> continuation; // Only CALL pushes a continuation.
-        std::variant<GuestCallTarget, ExternalCallTarget, BoundedTableCall> target;
+        std::variant<GuestCallTarget, ExternalCallTarget, BoundedTableCall, CheckedCellCall> target;
+
+        const CheckedCellCall *checkedCell() const { return std::get_if<CheckedCellCall>(&target); }
 
         const BoundedTableCall *table() const { return std::get_if<BoundedTableCall>(&target); }
 
@@ -169,9 +189,15 @@ namespace forge::x86 {
             if (const auto *single = std::get_if<GuestCallTarget>(&target)) {
                 return {&single->rva, 1};
             }
+
             if (const auto *bounded = table()) {
                 return bounded->targets;
             }
+
+            if (const auto *checked = checkedCell()) {
+                return checked->targets;
+            }
+
             return {};
         }
 
@@ -237,7 +263,8 @@ namespace forge::x86 {
             llvm::function_ref<void(const RecoveredFunctionGroup &, const InspectionError &)>
                 onFailure = nullptr,
             RecoveryMode mode = RecoveryMode::CompleteGroup,
-            ImportBindingObserver onImportBinding = nullptr);
+            ImportBindingObserver onImportBinding = nullptr,
+            std::optional<CheckedCallExperiment> experiment = {});
         ~RecoveredFunctionGroup();
         RecoveredFunctionGroup(const RecoveredFunctionGroup &) = delete;
         RecoveredFunctionGroup &operator=(const RecoveredFunctionGroup &) = delete;
@@ -245,6 +272,8 @@ namespace forge::x86 {
         const auto &revokedBranches() const & { return revoked; }
 
         uint32_t root() const { return entryRva; }
+
+        bool experimental() const { return observing; }
 
         const ParsedImage &image() const { return source; }
 
@@ -268,6 +297,7 @@ namespace forge::x86 {
         struct Decoder;
         const ParsedImage &source;
         uint32_t entryRva;
+        bool observing;
         // Destroy steps and call indices before the MC objects backing the decoded instructions.
         std::unique_ptr<Decoder> decoder;
         std::map<uint32_t, RecoveredFunction> recovered;

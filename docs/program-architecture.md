@@ -83,6 +83,28 @@ For example, the mapped errno write allowed on a managed `atoi` return is disjoi
 
 [Local proof](../compiler/src/lift/local_call.cpp) · [Recovery](../compiler/src/lift/recovery.cpp) · [Synthetic contract](../tests/integration/test_local_call.py)
 
+#### Observer-only memory CALL experiment
+
+An internal [observer](../compiler/src/lift/executable.h) can opt in at the original managed PE entry.
+Ordinary recovery, readiness, packaging and qualification have no such option. A decoded
+`CALL qword ptr [RIP + disp32]` supplies its own load. Import ownership and stable entry checks
+above still apply. A valid relocated initializer contributes one possible compiled entry. It proves
+nothing about the value at the CALL. A synthetic test can supply one other field at one site,
+subject to the same checks. The application observer supplies no extra field.
+
+Each candidate enters ordinary input, return and effect analysis. Recovery rechecks identities
+on the partitioned graph and rebuilds invalidated attempts. A later returning target can widen
+a result already used by a suspended caller. A hit grants no preservation fact for later proofs.
+The live cell stays writable. The generated code reads the checked guest qword once and checks
+the full guest VA before reserving the protected return. Each selected body must support this
+caller. Only a normal return through the existing frame checks reaches the next guest instruction.
+
+A failed read propagates the resolver result. A successful read outside this partial set stops
+as unsupported. The observer-only `forge_observe_uncovered_call` event carries the CALL RVA,
+cell RVA and sampled VA. Public result fields alone cannot distinguish this from a readable
+split scalar. The verified observation has no public artifact accessor. See the
+[synthetic checks](../tests/integration/checked_call.py).
+
 #### Frame stores during recovery
 
 For a scalar MOV store of 1, 2, 4 or 8 bytes with a single RSP or RBP base and a signed displacement, [frame analysis](../compiler/src/lift/frame_store.cpp) asks whether **every byte** lies in guest stack storage on every path that reaches the store. Executable mappings must keep the [stack](../runtime/include/forge/process.h) and private PE reservation disjoint at the selected base. This is a recovery fact only. Guest address calculation, access checks, data, marks and faults keep their existing semantics. No per-function address facts from later group analysis feed discovery.

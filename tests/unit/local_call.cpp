@@ -1,18 +1,22 @@
 #include "../support/switch_guard.h"
 #include "analysis/analysis.h"
 #include "forge/process.h"
+#include "lift/executable.h"
 #include "lift/lift.h"
 #include "lift/operands.h"
 #include "lift/recovery.h"
 #include "lift/service_location.h"
+#include "target/native_abi.h"
 
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/PatternMatch.h"
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 
 #include <optional>
 #include <set>
@@ -729,6 +733,13 @@ namespace {
         if (const auto *ext = site.external()) {
             outs() << "import " << site.instruction << ' ' << ext->binding.name << ' ' << ext->slot
                    << ' ' << ext->thunkRva.value_or(0) << '\n';
+        } else if (const auto *checked = site.checkedCell()) {
+            outs() << "cell " << site.caller << ' ' << site.instruction << ' ' << checked->cell
+                   << ' ' << site.continuation.value_or(0);
+            for (const auto target : checked->targets) {
+                outs() << ' ' << target;
+            }
+            outs() << '\n';
         } else if (!site.table() && site.guest().kind == x86::CallKind::RipRelativeRegister) {
             outs() << "register " << site.caller << ' ' << site.instruction << ' '
                    << site.guest().evidenceRva << ' ' << site.guest().rva << ' '
@@ -772,6 +783,478 @@ namespace {
         }
     }
 
+    // These fixtures have one checked CALL and no other guest calls. Match LLVM
+    // values and edges, independently of the recovery site's candidate list.
+    const BasicBlock *selected(const SwitchInst &jump, uint64_t address) {
+        const auto arm =
+            jump.findCaseValue(ConstantInt::get(Type::getInt64Ty(jump.getContext()), address));
+        return arm == jump.case_default() ? jump.getDefaultDest() : arm->getCaseSuccessor();
+    }
+
+    void bareFailure(const BasicBlock &block) {
+        const auto *ret = dyn_cast<ReturnInst>(block.getTerminator());
+        check(block.size() == 1 && ret && number(ret->getReturnValue(), 0),
+              "failure changed the result or continued");
+    }
+
+    const BasicBlock &onSuccess(const BasicBlock &block, const Value *condition) {
+        const auto *branch = dyn_cast<CondBrInst>(block.getTerminator());
+        check(branch && branch->getCondition() == condition, "wrong success condition");
+        bareFailure(*branch->getSuccessor(1));
+        return *branch->getSuccessor(0);
+    }
+
+    // Trace both mappings to the one scalar operation. No native address may
+    // escape the null checks, pointer PHIs and final load/store.
+    const Value *scalarAddress(const Value *pointer, bool write) {
+        const auto *location = dyn_cast<PHINode>(pointer);
+        check(location && location->hasOneUse() && location->getNumIncomingValues() == 2,
+              "wrong scalar borrow");
+        const PHINode *source = nullptr;
+        for (const auto &item : location->incoming_values()) {
+            if (const auto *phi = dyn_cast<PHINode>(item.get())) {
+                source = phi;
+            }
+        }
+
+        check(source && source->hasOneUse() && source->getNumIncomingValues() == 2 &&
+                  source->getParent()->getSingleSuccessor() == location->getParent() &&
+                  location->getIncomingValueForBlock(source->getParent()) == source,
+              "wrong process mapping");
+        const auto *image = dyn_cast<CallBase>(source->getIncomingValue(0));
+        const auto *resolver = dyn_cast<CallBase>(source->getIncomingValue(1));
+        check(image && resolver && image->hasNUses(2) && resolver->hasNUses(2) &&
+                  image->getCalledFunction() && resolver->getCalledFunction() &&
+                  image->getCalledFunction()->getName() == "forge_image_address" &&
+                  resolver->getCalledFunction()->getName() == "forge_rt_resolve_process_scalar" &&
+                  number(image->getArgOperand(1), 8) && number(image->getArgOperand(2), write) &&
+                  resolver->getArgOperand(1) == image->getArgOperand(0) &&
+                  number(resolver->getArgOperand(2), 8) &&
+                  number(resolver->getArgOperand(3), write ? FORGE_RT_WRITE : FORGE_RT_READ),
+              "wrong scalar address, width or access");
+        const auto *fallback = dyn_cast<CondBrInst>(image->getParent()->getTerminator());
+        const auto *valid = dyn_cast<CondBrInst>(resolver->getParent()->getTerminator());
+        using namespace PatternMatch;
+        check(fallback && valid &&
+                  match(fallback->getCondition(),
+                        m_SpecificICmp(ICmpInst::ICMP_EQ, m_Specific(image), m_Zero())) &&
+                  fallback->getSuccessor(0) == resolver->getParent() &&
+                  fallback->getSuccessor(1) == source->getParent() &&
+                  source->getIncomingBlock(0) == image->getParent() &&
+                  match(valid->getCondition(),
+                        m_SpecificICmp(ICmpInst::ICMP_NE, m_Specific(resolver), m_Zero())),
+              "wrong mapping guard");
+        const auto &success = onSuccess(*resolver->getParent(), valid->getCondition());
+        check(source->getIncomingBlock(1) == &success &&
+                  success.getSingleSuccessor() == source->getParent(),
+              "resolver result bypassed the borrow");
+        if (!write) {
+            // No call, push or result store between mapping and coverage.
+            for (const auto *block : {image->getParent(), resolver->getParent(), &success,
+                                      source->getParent(), location->getParent()}) {
+                for (const auto &step : *block) {
+                    check(&step == image || &step == resolver ||
+                              (!isa<CallBase>(step) && !step.mayWriteToMemory()),
+                          "mutation before coverage");
+                }
+            }
+
+            const auto *before = image->getParent()->getSinglePredecessor();
+            const auto *choice = before ? dyn_cast<CondBrInst>(before->getTerminator()) : nullptr;
+            check(choice && number(choice->getCondition(), 0) &&
+                      choice->getSuccessor(1) == image->getParent(),
+                  "cell read bypassed image memory");
+        }
+
+        return image->getArgOperand(0);
+    }
+
+    void checkMiss(const SwitchInst &coverage, const LoadInst &sample, uint32_t pc, uint32_t cell) {
+        const auto &trace = serviceCall(*coverage.getFunction(), "forge_observe_uncovered_call");
+        const auto &miss = *coverage.getDefaultDest();
+        check(trace.getParent() == &miss && trace.arg_size() == 3 &&
+                  number(trace.getArgOperand(0), pc) && number(trace.getArgOperand(1), cell) &&
+                  trace.getArgOperand(2) == &sample,
+              "unattributed coverage miss");
+        const auto *ret = dyn_cast<ReturnInst>(miss.getTerminator());
+        check(ret && number(ret->getReturnValue(), 0), "coverage miss resumed");
+        unsigned writes = 0;
+        for (const auto &step : miss) {
+            if (const auto *store = dyn_cast<StoreInst>(&step)) {
+                const auto *address = store->getPointerOperand();
+                check(field(address, "process.result", writes) &&
+                          number(store->getValueOperand(),
+                                 writes ? FORGE_RT_OK : FORGE_RT_UNSUPPORTED),
+                      "wrong coverage miss result");
+                ++writes;
+            } else {
+                check(&step == &trace || !step.mayWriteToMemory(), "side effect on coverage miss");
+            }
+        }
+        check(writes == 2, "incomplete coverage miss result");
+    }
+
+    // The address and data both pass through guest registers. Require the
+    // alias store to dominate the actual load, even when B is uncovered.
+    void checkBeforeCall(const LoadInst &sample, const SwitchInst &dispatch,
+                         const DominatorTree &tree, uint64_t cell, uint64_t second, bool alias) {
+        unsigned reads = 0, writes = 0, setup = 0, transfers = 0;
+        for (const auto &step : instructions(sample.getFunction())) {
+            check(!isa<IntToPtrInst, PtrToIntInst>(step), "guest/native pointer conversion");
+            if (const auto *call = dyn_cast<CallBase>(&step)) {
+                check(call->getCalledFunction(), "indirect native transfer");
+                if (call->getCalledFunction()->getName().starts_with("forge_guest_")) {
+                    check(tree.dominates(&dispatch, call), "guest call before selection");
+                    ++transfers;
+                }
+            }
+
+            if (const auto *load = dyn_cast<LoadInst>(&step)) {
+                reads += checkedRead(*load, cell, 8, FORGE_RT_READ);
+            }
+
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (!store || !store->getValueOperand()->getType()->isIntegerTy(64)) {
+                continue;
+            }
+
+            const auto *pointer = store->getPointerOperand();
+            if (isa<PHINode>(pointer)) {
+                const auto *sum = dyn_cast<BinaryOperator>(scalarAddress(pointer, true));
+                check(sum && sum->getOpcode() == Instruction::Add &&
+                          number(sum->getOperand(0), 8) &&
+                          number(registerSource(sum->getOperand(1), 2, tree), cell - 8) &&
+                          number(registerSource(store->getValueOperand(), 0, tree), second) &&
+                          tree.dominates(store, &sample),
+                      "lost alias write");
+                ++writes;
+            }
+
+            if (field(pointer, "registers", x86::rspIndex) && !tree.dominates(&sample, store)) {
+                check(tree.dominates(store, &sample) &&
+                          PatternMatch::match(store->getValueOperand(),
+                                              PatternMatch::m_Sub(PatternMatch::m_Value(),
+                                                                  PatternMatch::m_SpecificInt(40))),
+                      "CALL changed RSP before the read");
+                ++setup;
+            }
+
+            if (stackIndex(pointer, "stack.bytes") ||
+                (stackIndex(pointer, "stack.valid") &&
+                 !number(store->getValueOperand(), UINT64_MAX))) {
+                check(store->getParent() == dispatch.getParent(), "early return-slot change");
+            }
+        }
+        check(reads == 1 && writes == unsigned(alias) && setup == 1 &&
+                  transfers == dispatch.getNumCases(),
+              "wrong scalar access, RSP setup or transfer count");
+    }
+
+    struct Choice {
+        uint32_t rva;
+        uint64_t result;
+    };
+
+    const BasicBlock &checkArm(const SwitchInst &jump, uint64_t base, Choice expected) {
+        const auto [rva, result] = expected;
+        const auto *block = selected(jump, base + rva);
+        const auto *body = jump.getModule()->getFunction("forge_guest_" + utohexstr(rva, true));
+        check(body && !body->empty(), "missing selected body");
+        const auto &call = serviceCall(*jump.getFunction(), body->getName());
+        check(call.getParent() == block && call.getArgOperand(0) == jump.getFunction()->getArg(0),
+              "wrong selected body");
+        unsigned definitions = 0;
+        for (const auto &step : instructions(body)) {
+            if (const auto *store = dyn_cast<StoreInst>(&step);
+                store && field(store->getPointerOperand(), "registers", 0)) {
+                const auto *ret = dyn_cast<ReturnInst>(step.getParent()->getTerminator());
+                check(ret && number(ret->getReturnValue(), 1) &&
+                          number(store->getValueOperand(), result),
+                      "wrong returned constant");
+                ++definitions;
+            }
+        }
+        const auto *next = onSuccess(*block, &call).getSingleSuccessor();
+        check(definitions == 1 && next, "missing body result or continuation");
+        return *next;
+    }
+
+    constexpr uint64_t protectedWord = 0xfefefefefefefefeULL;
+
+    const Value *checkPush(const SwitchInst &dispatch, uint64_t resume) {
+        const Value *data = nullptr, *marks = nullptr, *rsp = nullptr;
+        unsigned stores = 0;
+        for (const auto &step : *dispatch.getParent()) {
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (!store || !store->getValueOperand()->getType()->isIntegerTy(64)) {
+                continue;
+            }
+
+            ++stores;
+            const auto *address = store->getPointerOperand();
+            const auto *value = store->getValueOperand();
+            if (number(value, resume)) {
+                data = stackIndex(address, "stack.bytes");
+            } else if (number(value, protectedWord)) {
+                marks = stackIndex(address, "stack.valid");
+            } else if (field(address, "registers", x86::rspIndex)) {
+                rsp = value;
+            }
+        }
+
+        using namespace PatternMatch;
+        const Value *current = nullptr;
+        check(stores == 3 && data && marks == data && rsp &&
+                  match(rsp, m_Sub(m_Load(m_Value(current)), m_SpecificInt(8))) &&
+                  field(current, "registers", x86::rspIndex) &&
+                  match(data, m_Sub(m_Specific(rsp), m_SpecificInt(FORGE_RT_STACK_BASE))),
+              "wrong protected return push");
+        return rsp;
+    }
+
+    void checkPop(const BasicBlock &join, const Value *rsp, uint64_t resume) {
+        using namespace PatternMatch;
+        const auto *frame = dyn_cast<CondBrInst>(join.getTerminator());
+        const Value *actual = nullptr;
+        check(frame &&
+                  match(frame->getCondition(),
+                        m_SpecificICmp(ICmpInst::ICMP_EQ, m_Value(actual), m_Specific(rsp))) &&
+                  isa<LoadInst>(actual) &&
+                  field(cast<LoadInst>(actual)->getPointerOperand(), "registers", x86::rspIndex),
+              "wrong return RSP check");
+        checkFault(*frame->getSuccessor(1));
+        const auto *slot = dyn_cast<CondBrInst>(frame->getSuccessor(0)->getTerminator());
+        const Value *bytes = nullptr, *marks = nullptr;
+        check(slot && match(slot->getCondition(),
+                            m_And(m_SpecificICmp(ICmpInst::ICMP_EQ, m_Load(m_Value(bytes)),
+                                                 m_SpecificInt(resume)),
+                                  m_SpecificICmp(ICmpInst::ICMP_EQ, m_Load(m_Value(marks)),
+                                                 m_SpecificInt(protectedWord)))),
+              "wrong return value or protection check");
+        checkFault(*slot->getSuccessor(1));
+        const auto *offset = stackIndex(bytes, "stack.bytes");
+        check(offset && stackIndex(marks, "stack.valid") == offset &&
+                  match(offset, m_Sub(m_Specific(rsp), m_SpecificInt(FORGE_RT_STACK_BASE))),
+              "wrong protected slot");
+
+        unsigned pops = 0, clears = 0, results = 0;
+        for (const auto &step : *slot->getSuccessor(0)) {
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (!store) {
+                continue;
+            }
+            const auto *address = store->getPointerOperand();
+            const auto *value = store->getValueOperand();
+            const Value *source = nullptr;
+            clears += stackIndex(address, "stack.valid") == offset && number(value, UINT64_MAX);
+            pops += clears == 1 && field(address, "registers", x86::rspIndex) &&
+                    match(value, m_Add(m_Specific(actual), m_SpecificInt(8)));
+            results +=
+                pops == 1 && field(address, "registers", 0) &&
+                match(value, m_ZExt(m_Add(m_Trunc(m_Load(m_Value(source))), m_SpecificInt(7)))) &&
+                field(source, "registers", 0);
+        }
+        check(clears == 1 && pops == 1 && results == 1, "wrong pop or continuation");
+    }
+
+    // In both small fixtures the only writable section has a single 32-byte
+    // fragment, with eight leading bytes before the first relocated pointer.
+    void checkInitialCells(const llvm::Module &module, uint64_t cell,
+                           std::array<uint64_t, 2> expected) {
+        const auto [a, b] = expected;
+        const auto *ranges = module.getNamedGlobal("image.ranges");
+        const auto *fragment = module.getNamedGlobal("image.fragment.bytes");
+        check(ranges && ranges->hasInitializer() && fragment && fragment->hasInitializer(),
+              "missing live cell mapping");
+        const auto *data = dyn_cast<ConstantDataSequential>(fragment->getInitializer());
+        check(data && data->getRawDataValues().size() == 32, "unexpected cell initializer");
+        const auto *bytes = data->getRawDataValues().data();
+        check(support::endian::read64le(bytes + 8) == a &&
+                  support::endian::read64le(bytes + 16) == b,
+              "wrong relocated fixture values");
+        const auto *row = ranges->getInitializer()->getAggregateElement(1U);
+        check(row && number(row->getAggregateElement(0U), cell - 8) &&
+                  number(row->getAggregateElement(1U), 32) &&
+                  number(row->getAggregateElement(4U), FORGE_RT_READ | FORGE_RT_WRITE),
+              "CALL cell lost writable storage");
+    }
+
+    void checkCellIR(const AnalyzedImage &analysis, const llvm::Module &module, uint64_t base,
+                     bool pair, bool alias) {
+        auto *root =
+            module.getFunction("forge_guest_" + utohexstr(symbol(analysis, "entry"), true));
+        check(root && !root->empty(), "missing caller");
+        const DominatorTree tree(*root);
+        SmallVector<const SwitchInst *, 2> switches;
+        for (const auto &step : instructions(*root)) {
+            if (const auto *jump = dyn_cast<SwitchInst>(&step)) {
+                switches.push_back(jump);
+            }
+        }
+        check(switches.size() == 2, "wrong selection count");
+        const auto &coverage = *switches[0];
+        const auto &dispatch = *switches[1];
+        const auto *sample = dyn_cast<LoadInst>(coverage.getCondition());
+        const auto cell = symbol(analysis, "cell");
+        const auto a = symbol(analysis, "first");
+        const auto b = symbol(analysis, "second");
+        const auto resume = base + symbol(analysis, "resume");
+        check(sample && sample->getType()->isIntegerTy(64) && sample->hasNUses(3) &&
+                  sample->getParent() == coverage.getParent() &&
+                  scalarAddress(sample->getPointerOperand(), false) ==
+                      ConstantInt::get(sample->getType(), base + cell) &&
+                  dispatch.getCondition() == sample && coverage.getNumCases() == 1U + pair &&
+                  dispatch.getNumCases() == coverage.getNumCases() &&
+                  isa<UnreachableInst>(dispatch.getDefaultDest()->getTerminator()),
+              "wrong checked load or selection");
+        checkInitialCells(module, base + cell, {base + a, base + b});
+        checkBeforeCall(*sample, dispatch, tree, base + cell, base + b, alias);
+        checkMiss(coverage, *sample, symbol(analysis, "invoke"), cell);
+        const auto *hit = selected(coverage, base + a);
+        check(hit != coverage.getDefaultDest() && tree.dominates(hit, dispatch.getParent()) &&
+                  selected(coverage, base + b) == (pair ? hit : coverage.getDefaultDest()),
+              "wrong set before frame mutation");
+        for (const uint64_t va : std::array<uint64_t, 4>{
+                 0, base + a + 1, (base + a) ^ (uint64_t{1} << 32U), uint32_t(base + b)}) {
+            check(selected(coverage, va) == coverage.getDefaultDest(),
+                  "uncovered VA selected a body");
+        }
+
+        const auto *rsp = checkPush(dispatch, resume);
+        const auto &join = checkArm(dispatch, base, {a, 101});
+        if (pair) {
+            check(&checkArm(dispatch, base, {b, 202}) == &join, "different continuations");
+        }
+        checkPop(join, rsp, resume);
+    }
+
+    // Dispose of each modified copy without passing it back to the compiler.
+    void corruptCellIR(const AnalyzedImage &analysis, const llvm::Module &module, uint64_t base,
+                       StringRef change) {
+        const auto copy = CloneModule(module);
+        auto *body = copy->getFunction("forge_guest_" + utohexstr(symbol(analysis, "entry"), true));
+        auto *other =
+            copy->getFunction("forge_guest_" + utohexstr(symbol(analysis, "second"), true));
+        check(body && other, "missing control body");
+        if (change == "body") {
+            other->deleteBody();
+        } else {
+            for (auto &step : instructions(body)) {
+                auto *store = dyn_cast<StoreInst>(&step);
+                if (change == "early" && store &&
+                    field(store->getPointerOperand(), "registers", x86::rspIndex)) {
+                    const auto &read = serviceCall(*body, "forge_observe_uncovered_call");
+                    auto *sample = cast<LoadInst>(read.getArgOperand(2));
+                    new StoreInst(store->getValueOperand(), store->getPointerOperand(),
+                                  sample->getIterator());
+                    break;
+                }
+
+                if (change == "alias" && store && isa<PHINode>(store->getPointerOperand())) {
+                    store->eraseFromParent();
+                    break;
+                }
+
+                if (change == "return" && store &&
+                    stackIndex(store->getPointerOperand(), "stack.bytes")) {
+                    store->setOperand(0, ConstantInt::get(store->getValueOperand()->getType(),
+                                                          base + symbol(analysis, "resume") + 1));
+                    break;
+                }
+
+                if (auto *jump = dyn_cast<SwitchInst>(&step); change == "upper" && jump) {
+                    const auto arm = *jump->case_begin();
+                    auto *value = arm.getCaseValue();
+                    arm.setValue(ConstantInt::get(Type::getInt64Ty(value->getContext()),
+                                                  value->getZExtValue() ^ (uint64_t{1} << 32U)));
+                    break;
+                }
+            }
+        }
+        checkCellIR(analysis, *copy, base, true, true);
+        throw std::runtime_error("negative control escaped the IR checks");
+    }
+
+    void checkIsolation(const x86::RecoveredFunctionGroup &group, const llvm::Module &module) {
+        ExecutableReadiness readiness;
+        try {
+            x86::recordExecutableRecovery(readiness, group);
+            throw std::runtime_error("experimental recovery established readiness");
+        } catch (const InspectionError &error) {
+            check(error.kind == FailureCode::ExecutableStartup && !readiness.recoveryComplete &&
+                      readiness.calls.empty(),
+                  "unexpected readiness failure");
+        }
+
+        try {
+            validateNativeABI(module, NativeArtifactRole::Process);
+            throw std::runtime_error("experimental module passed packaging checks");
+        } catch (const InspectionError &error) {
+            check(error.kind == FailureCode::VerificationFailed &&
+                      StringRef(error.what()).contains("external C artifact accessor") &&
+                      !module.getFunction("forge_lifted_artifact"),
+                  "unexpected packaging failure");
+        }
+    }
+
+    void checkedCalls(const AnalyzedImage &analysis, StringRef mode) {
+        const auto base =
+            analysis.module().imageBase + (mode.consume_back("-rebased") ? 0x3210000 : 0);
+        if (mode == "function" || mode == "other") {
+            const auto entry = x86::validateEntry(
+                analysis, symbol(analysis, mode == "function" ? "entry" : "first"));
+            const auto recovery =
+                mode == "function" ? x86::RecoveryMode::FunctionLift : x86::RecoveryMode::PeEntry;
+            const x86::RecoveredFunctionGroup group(entry, win64::services, nullptr, recovery,
+                                                    nullptr, x86::CheckedCallExperiment{});
+            throw std::runtime_error("unexpected admission outside managed PE entry");
+        }
+
+        if (mode == "off") {
+            LLVMContext context;
+            ExecutableReadiness readiness;
+            const auto module = generateExecutableIR(analysis, base, context, readiness);
+            check(readiness.recoveryComplete &&
+                      !module->getFunction("forge_observe_uncovered_call"),
+                  "experiment leaked into ordinary admission");
+            module->print(outs(), nullptr);
+            return;
+        }
+
+        x86::CheckedCallExperiment experiment;
+        if (mode.consume_front("pair")) {
+            experiment.fixture = {symbol(analysis, "invoke"), symbol(analysis, "alternate")};
+        } else {
+            check(mode.consume_front("one"), "expected one or pair");
+        }
+
+        check(mode.empty() || mode == "-dump" || mode == "-oracle" || mode == "-alias" ||
+                  mode.starts_with("-break-"),
+              "unknown checked call mode");
+        x86::observeCheckedCallIR(
+            analysis, base, experiment, [&](const auto &group, const auto &module) {
+                checkIsolation(group, module);
+                if (mode == "-dump") {
+                    module.print(outs(), nullptr);
+                    return;
+                }
+
+                if (mode.consume_front("-break-")) {
+                    corruptCellIR(analysis, module, base, mode);
+                }
+
+                if (!mode.empty()) {
+                    checkCellIR(analysis, module, base, experiment.fixture.has_value(),
+                                mode == "-alias");
+                }
+
+                report(group);
+                for (const auto &[pc, proof] : group.revokedBranches()) {
+                    outs() << "revoked " << pc << ' ' << proof.reason << '\n';
+                }
+            });
+    }
+
     std::vector<win64::ServiceBinding> testServices(StringRef mode) {
         std::vector<win64::ServiceBinding> catalogue(std::begin(win64::services),
                                                      std::end(win64::services));
@@ -804,6 +1287,12 @@ int main(int argc, char **argv) try {
                                                               ? ParsePolicy::FunctionAnalysis
                                                               : ParsePolicy::Inspection),
         DebugInfo::Omit);
+    auto checked = mode;
+    if (checked.consume_front("checked-")) {
+        checkedCalls(analysis, checked);
+        return 0;
+    }
+
     const auto root = mode == "other" ? symbol(analysis, "entry") : analysis.module().entryPoint;
     const auto entry = x86::validateEntry(analysis, root);
     for (const auto &item : analysis.module().exports) {

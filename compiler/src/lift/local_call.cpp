@@ -27,10 +27,9 @@ namespace forge::x86 {
         return producer;
     }
 
-    uint32_t localPointerTarget(const Step &call, const ParsedImage &image,
+    uint32_t localPointerTarget(const Step &call, uint32_t cell, const ParsedImage &image,
                                 const ImageInitialization &init,
                                 llvm::ArrayRef<RvaRange> functions) {
-        const auto cell = call.requireRegisterLoad().slot;
         const RvaRange field{cell, uint64_t(cell) + 8};
         const auto mapped = image.mapRva(cell, 8);
         if (!mapped || !mapped->section.writableData() || mapped->section.shared ||

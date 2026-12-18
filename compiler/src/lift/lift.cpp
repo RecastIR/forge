@@ -152,10 +152,12 @@ namespace forge {
             Function *initializerDispatcher(const Step &s, const x86::InitializerTable &table);
             void lowerService(const Step &s, const x86::ExternalCallTarget &external,
                               Value *calleeRsp);
-            Value *checkedTableTarget(const Step &step, const x86::BoundedTableCall &table);
+            Value *dispatchTarget(const Step &step, const x86::ResolvedCallSite &call);
+            void checkCoverage(Value *sample, const x86::ResolvedCallSite &call);
             void guardTableSlot(Value *address, RvaRange slots, bool cursorRead = false);
-            void callTableBodies(const Step &step, const x86::BoundedTableCall &table,
-                                 Value *target, Value *calleeRsp);
+            void guardRegisterCall(const Step &step, const x86::ResolvedCallSite &call);
+            void callBoundedBodies(const Step &step, Value *target,
+                                   std::span<const uint32_t> targets, Value *calleeRsp);
             void lowerCall(const Step &s, const x86::ResolvedCallSite &call);
             void lowerTailJump(const Step &step, const x86::ResolvedCallSite &site);
             void emitTerminalReturn();
@@ -761,39 +763,69 @@ namespace forge {
             }
         }
 
-        Value *Translator::checkedTableTarget(const Step &s, const x86::BoundedTableCall &table) {
-            const auto guestBase = analysis.image.guestBase();
-            Value *value;
+        Value *Translator::dispatchTarget(const Step &s, const x86::ResolvedCallSite &call) {
             if (s.isRegisterCall()) {
-                value = read(s, operands.reg(s, s.inst.getOperand(0), 64));
-            } else {
-                auto *address = effectiveAddress(s, 0, true);
-                guardTableSlot(address, {table.first, table.last});
-                value = memory.load(address, 64, false);
+                return read(s, operands.reg(s, s.inst.getOperand(0), 64));
             }
 
-            auto *fault = BasicBlock::Create(ir.getContext(), "table.invalid", impl);
-            auto *valid = BasicBlock::Create(ir.getContext(), "table.call", impl);
-            auto *select =
-                ir.CreateSwitch(value, fault, static_cast<unsigned>(table.targets.size()));
-            for (const auto target : table.targets) {
-                select->addCase(ir.getInt64(guestBase + target), valid);
+            auto *address = effectiveAddress(s, 0, true);
+            if (const auto *table = call.table()) {
+                guardTableSlot(address, {table->first, table->last});
             }
-            ir.SetInsertPoint(fault);
-            memory.checks.fail(FORGE_RT_FAULT_CONTROL);
-            ir.SetInsertPoint(valid);
-            return value;
+
+            return memory.load(address, 64, false);
         }
 
-        void Translator::callTableBodies(const Step &s, const x86::BoundedTableCall &table,
-                                         Value *target, Value *calleeRsp) {
+        void Translator::checkCoverage(Value *sample, const x86::ResolvedCallSite &call) {
+            const auto targets = call.guestTargets();
+            auto *miss = BasicBlock::Create(ir.getContext(), "table.invalid", impl);
+            auto *valid = BasicBlock::Create(ir.getContext(), "table.call", impl);
+            auto *select = ir.CreateSwitch(sample, miss, static_cast<unsigned>(targets.size()));
+            for (const auto target : targets) {
+                select->addCase(ir.getInt64(analysis.image.guestBase() + target), valid);
+            }
+
+            ir.SetInsertPoint(miss);
+            if (const auto *checked = call.checkedCell()) {
+                // An accessible split scalar can have the same public unsupported result.
+                // Only a completed read outside the partial set emits this observer event.
+                auto trace = impl->getParent()->getOrInsertFunction(
+                    "forge_observe_uncovered_call", ir.getVoidTy(), ir.getInt32Ty(),
+                    ir.getInt32Ty(), ir.getInt64Ty());
+                ir.CreateCall(trace,
+                              {ir.getInt32(call.instruction), ir.getInt32(checked->cell), sample});
+                memory.checks.unsupported(FORGE_RT_OK);
+            } else {
+                memory.checks.fail(FORGE_RT_FAULT_CONTROL);
+            }
+
+            ir.SetInsertPoint(valid);
+        }
+
+        void Translator::guardRegisterCall(const Step &s, const x86::ResolvedCallSite &call) {
+            const auto guestBase = analysis.image.guestBase();
+            if (const auto *external = call.external()) {
+                auto *target = value(s, s.inst.getOperand(0), 64);
+                auto *slotAddress = ir.getInt64(guestBase + external->slot);
+                auto *expected = memory.load(slotAddress, 64, false);
+                memory.checks.guard(ir.CreateICmpEQ(target, expected), FORGE_RT_FAULT_CONTROL);
+            } else if (call.guest().kind == x86::CallKind::RipRelativeRegister) {
+                auto *target = value(s, s.inst.getOperand(0), 64);
+                memory.checks.guard(
+                    ir.CreateICmpEQ(target, ir.getInt64(guestBase + call.guest().rva)),
+                    FORGE_RT_FAULT_CONTROL);
+            }
+        }
+
+        void Translator::callBoundedBodies(const Step &s, Value *target,
+                                           std::span<const uint32_t> targets, Value *calleeRsp) {
             auto *next = BasicBlock::Create(ir.getContext(), "table.return", impl);
             auto *invalid = BasicBlock::Create(ir.getContext(), "table.unreachable", impl);
             auto *dispatch =
-                ir.CreateSwitch(target, invalid, static_cast<unsigned>(table.targets.size()));
+                ir.CreateSwitch(target, invalid, static_cast<unsigned>(targets.size()));
             ir.SetInsertPoint(invalid);
             ir.CreateUnreachable();
-            for (const auto rva : table.targets) {
+            for (const auto rva : targets) {
                 auto *body = BasicBlock::Create(ir.getContext(), "table.target", impl);
                 dispatch->addCase(ir.getInt64(analysis.image.guestBase() + rva), body);
                 ir.SetInsertPoint(body);
@@ -817,42 +849,39 @@ namespace forge {
             Value *liveTarget = nullptr;
             if (const auto *table = call.table()) {
                 memory.checks.tableOrigin = (uint64_t(call.instruction) << 32) | table->originRva();
-                liveTarget = checkedTableTarget(s, *table);
-                if (table->targets.empty()) {
+            }
+
+            if (call.table() || call.checkedCell()) {
+                liveTarget = dispatchTarget(s, call);
+                checkCoverage(liveTarget, call);
+                if (call.guestTargets().empty()) {
                     memory.checks.fail(FORGE_RT_FAULT_CONTROL);
                     return;
                 }
-            }
-            const auto guestBase = analysis.image.guestBase();
-            if (const auto *external = call.external(); external && s.isRegisterCall()) {
-                auto *target = value(s, s.inst.getOperand(0), 64);
-                auto *slotAddress = ir.getInt64(guestBase + external->slot);
-                auto *expected = memory.load(slotAddress, 64, false);
-                memory.checks.guard(ir.CreateICmpEQ(target, expected), FORGE_RT_FAULT_CONTROL);
-            } else if (!call.external() && !call.table() &&
-                       call.guest().kind == x86::CallKind::RipRelativeRegister) {
-                auto *target = value(s, s.inst.getOperand(0), 64);
-                memory.checks.guard(
-                    ir.CreateICmpEQ(target, ir.getInt64(guestBase + call.guest().rva)),
-                    FORGE_RT_FAULT_CONTROL);
+            } else if (s.isRegisterCall()) {
+                guardRegisterCall(s, call);
             }
 
-            const uint64_t nextVA = guestBase + call.continuation.value();
+            if (!call.continuation) {
+                s.reject(FailureCode::LiftingInternal, "CALL lacks a return address");
+            }
+
+            const uint64_t nextVA = analysis.image.guestBase() + *call.continuation;
             auto *calleeRsp = memory.pushReturn(read(s, stackPointer), entryRsp, nextVA);
             write(stackPointer, calleeRsp);
             x86::SavedRegisters saved{};
             if (const auto *external = call.external()) {
                 lowerService(s, *external, calleeRsp);
-            } else if (const auto *table = call.table()) {
+            } else if (liveTarget) {
                 x86::RegisterSet modified;
-                for (const auto rva : table->targets) {
+                for (const auto rva : call.guestTargets()) {
                     if (analysis.flows.at(rva).mayReturn) {
                         modified |= analysis.functions.at(rva).modified;
                     }
                 }
                 saved = x86::captureNonvolatiles(ir, context, modified);
                 storeFlags();
-                callTableBodies(s, *table, liveTarget, calleeRsp);
+                callBoundedBodies(s, liveTarget, call.guestTargets(), calleeRsp);
             } else {
                 const auto target = call.guest().rva;
                 if (s.flow != x86::Flow::TerminalCall) {
@@ -1246,6 +1275,26 @@ namespace forge {
     }
 
     namespace {
+        x86::ValidatedEntry executableEntry(const AnalyzedImage &analysis,
+                                            ExecutableReadiness &readiness) {
+            const auto rva = analysis.module().entryPoint;
+            x86::recordExecutableRequirements(analysis, readiness);
+            if (!rva) {
+                throw InspectionError("PE header has no executable entry point",
+                                      FailureCode::InvalidEntry);
+            }
+
+            const auto &unwind = analysis.module().exceptions;
+
+            if (unwind && unwind->trailingBytes()) {
+                throw InspectionError(
+                    "partial PE runtime function record in the exception directory",
+                    FailureCode::ExecutableStartup);
+            }
+
+            return x86::validateEntry(analysis, rva);
+        }
+
         std::unique_ptr<llvm::Module> generateGroupIR(const x86::RecoveredFunctionGroup &group,
                                                       uint64_t guestBase, LiftRequest request,
                                                       llvm::LLVMContext &context,
@@ -1368,6 +1417,30 @@ namespace forge {
         return generateGroupIR(group, guestBase, request, context, profile, target);
     }
 
+    void x86::observeCheckedCallIR(
+        const AnalyzedImage &analysis, uint64_t base, CheckedCallExperiment experiment,
+        llvm::function_ref<void(const RecoveredFunctionGroup &, const llvm::Module &)> inspect) {
+        const auto target = resolveTarget(analysis.image(), {});
+        ExecutableReadiness requirements;
+        const auto entry = executableEntry(analysis, requirements);
+        const auto guestBase = validateGuestBase(entry, base);
+        const RecoveredFunctionGroup group(entry, win64::services, nullptr, RecoveryMode::PeEntry,
+                                           nullptr, experiment);
+        validateExecutableStartup(entry, group, guestBase, requirements);
+
+        llvm::LLVMContext context;
+        const LiftRequest request{entry.rva, EntryMode::PeEntry,         guestBase, true,
+                                  true,      LiftOutput::ProcessArtifact};
+        auto module = generateGroupIR(group, guestBase, request, context, nullptr, target);
+        // Verify the normal ABI first. Remove the public artifact accessor from the
+        // observation so a saved copy cannot pass the native packaging contract.
+        auto *accessor = module->getFunction("forge_lifted_artifact");
+        accessor->setName("forge_observed_artifact");
+        accessor->setLinkage(llvm::Function::InternalLinkage);
+        verifyLiftedIR(*module, analysis.module().path, entry.rva);
+        inspect(group, *module);
+    }
+
     std::unique_ptr<llvm::Module>
     generateExecutableIR(const AnalyzedImage &analysis, std::optional<uint64_t> guestLoadBase,
                          llvm::LLVMContext &context, ExecutableReadiness &readiness,
@@ -1380,21 +1453,7 @@ namespace forge {
 
         try {
             const auto target = resolveTarget(analysis.image(), targetRequest);
-            x86::recordExecutableRequirements(analysis, readiness);
-            if (!rva) {
-                throw InspectionError("PE header has no executable entry point",
-                                      FailureCode::InvalidEntry);
-            }
-
-            const auto &unwind = analysis.module().exceptions;
-
-            if (unwind && unwind->trailingBytes()) {
-                throw InspectionError(
-                    "partial PE runtime function record in the exception directory",
-                    FailureCode::ExecutableStartup);
-            }
-
-            const auto entry = x86::validateEntry(analysis, rva);
+            const auto entry = executableEntry(analysis, readiness);
             readiness.entryRecovered = true;
             const auto guestBase = x86::validateGuestBase(entry, guestLoadBase);
             const x86::RecoveredFunctionGroup group(

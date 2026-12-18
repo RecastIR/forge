@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 
+from checked_call import CheckedCalls
 from pe_layout import Layout
 from saved_import import SavedImports
 
@@ -14,7 +15,7 @@ SOURCE = (Path(__file__).parents[1] / "fixtures/executable-local-call.s").read_t
 LABELS = ("entry", "accessor", "cell", "load_cell", "invoke", "resume", "nested")
 
 
-class LocalCall(SavedImports, unittest.TestCase):
+class LocalCall(CheckedCalls, SavedImports, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         work = tempfile.TemporaryDirectory()
