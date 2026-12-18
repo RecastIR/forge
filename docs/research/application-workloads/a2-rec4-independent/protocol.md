@@ -136,3 +136,48 @@ incomplete and **UNCONFIRMED**.
 [#112](https://github.com/RecastIR/forge/pull/112) stays suspended. All
 holds, quarantines, evidence, resource claims and redistribution
 restrictions stand. No raw image bytes are committed.
+
+## Departures recorded after measurement
+
+Everything above this heading is as committed in `4f7a23cb`, before any
+measurement. This section was added with the report.
+
+1. **Finer tags.** G is reported as G0 (a rule the walk has) and G1 (a
+   form it does not accept). S is reported as S0, S1 and S2 by catalogue
+   and declaration status. Four composition tags were added: C for a guest
+   call whose cone must be clean, R for a dependence on another indirect
+   site, U for an indirect call whose candidate the census does not derive
+   and W for a store that overlaps the cell. A is unchanged. P appears as
+   the TLS restriction and as the remainder decision.
+2. **The table contract was misread, and the favoured strategy came
+   late.** S2a describes the bounded table contract as applying to
+   immutable tables with a completeness proof. The
+   [architecture document](../../../program-architecture.md#bounded-indirect-calls-through-pointer-tables)
+   says its walks also admit writable storage on initial contents and
+   fault on any other live value. The comparison therefore studies a
+   site-closed set with a checked remainder, which S2a did not name. This
+   is the strategy the report favours. The criteria were not written for
+   it, and a checked target passes K1 by construction. The report says so
+   where it gives the verdict.
+3. **Sweep end points.** "Shared prefix 0 and all" became 1 and 47 of 48
+   positions. The entry is always shared and each demand keeps its own
+   load. The sweep graph also carries one loop.
+4. **Transfer sample.** Every site of every shape was classified by the
+   census. Obligations were measured only for the cell and reload shapes.
+   The other shapes were not examined further, and "insufficient
+   evidence" for them means that.
+5. **Z3 was not needed.** No check in this directory calls a solver.
+6. **A third draft appeared.** [#152](https://github.com/RecastIR/forge/pull/152)
+   was opened during the study. Only its description was read.
+7. **A verdict the rules did not anticipate.** The reload shape has no
+   rule at the pin, so the baseline "as written" admits nothing and none
+   of the retain conditions applies literally. The report retains the
+   per-site strategy for it and says no rule exists.
+8. **Image-closed members.** The set leaves out recorded function entries
+   that no instruction or relocation names. Including them would make the
+   set the whole function inventory.
+9. **After a second-pass review.** The control model gained a degraded
+   variant and a second unsound proof. Its oracle was corrected for
+   addresses inside a body. The sweep began charging the invalidation
+   walk. Tables for services and cells were added. The verdicts did not
+   change. The claims made for the control model were narrowed.
