@@ -60,6 +60,54 @@ namespace forge::test {
         return status;
     }
 
+    extern "C" forge_rt_status abiWide(forge_rt_instance *instance, forge_rt_thread_token thread,
+                                       uint64_t name, uint64_t buffer, uint32_t capacity,
+                                       uint32_t *out, forge_rt_memory_fault *fault) noexcept {
+        ServiceInvocation call{instance, thread, *fault};
+        auto status = call.resolveCurrent();
+        if (status != FORGE_RT_OK) {
+            return status;
+        }
+
+        const auto args = std::tie(name, buffer, capacity);
+        const auto units = guestBuffer<wideProbe, 0>(call, args);
+        const auto output = guestBuffer<wideProbe, 1>(call, args);
+
+        // The declared limit bounds this scan: locate() refuses a read past it.
+        uint32_t length = 0;
+        for (;; ++length) {
+            uint16_t unit = 0;
+            status = units.readScalar(utf16Bytes(length), unit);
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
+
+            if (!unit) {
+                break;
+            }
+        }
+
+        if (!output.absent()) {
+            status = output.validate();
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
+        }
+
+        // Write every unit of the declared capacity, the widest output the extent allows.
+        for (uint32_t i = 0; i < capacity; ++i) {
+            status = output.writeScalar(utf16Bytes(i), uint16_t{'w'});
+            if (status != FORGE_RT_OK) {
+                return status;
+            }
+        }
+
+        std::fputc('U', stdout);
+        std::fflush(stdout);
+        *out = length;
+        return FORGE_RT_OK;
+    }
+
     extern "C" forge_rt_status abiWrite(forge_rt_instance *instance, forge_rt_thread_token thread,
                                         uint64_t file, uint64_t buffer, uint32_t count,
                                         uint64_t written, uint64_t state, int32_t *out,

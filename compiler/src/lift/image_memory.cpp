@@ -707,6 +707,8 @@ namespace forge::x86 {
         case win64::Extent::CountArgument:
         case win64::Extent::ElementProduct:
         case win64::Extent::CString:
+        case win64::Extent::Utf16String:
+        case win64::Extent::Utf16Capacity:
             break;
         default:
             return false;
@@ -739,6 +741,22 @@ namespace forge::x86 {
             size = contiguousInputExtent(rva, UINT64_MAX, InputScan::Bytes).size;
         } else if (!size && argument.extent == win64::Extent::CString && argument.size) {
             size = contiguousInputExtent(rva, argument.size, InputScan::CString).size;
+        } else if (argument.extent == win64::Extent::Utf16String) {
+            // A zero high byte is not a terminator. Leave the unit scan to checked reads.
+            size =
+                contiguousInputExtent(rva, win64::utf16Bytes(argument.size), InputScan::Bytes).size;
+        } else if (argument.extent == win64::Extent::Utf16Capacity) {
+            // Even a dynamic capacity cannot commit a write across a gap in writable data.
+            const auto limit = size.value_or(win64::utf16Bytes(UINT32_MAX));
+            auto next = rva;
+            while (next - rva < limit) {
+                const auto *part = source.sectionAtRva(next);
+                if (!part || !part->writableData()) {
+                    break;
+                }
+                next = uint64_t{part->rva} + part->virtualSize;
+            }
+            size = std::min(limit, next - rva);
         }
 
         if (rva < executableHeaders.size()) {

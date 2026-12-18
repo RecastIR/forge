@@ -22,6 +22,8 @@ namespace forge::test {
     forge_rt_status abiTailByte(forge_rt_instance *, forge_rt_thread_token, uint64_t, uint64_t,
                                 uint64_t, uint64_t, uint32_t, uint32_t *,
                                 forge_rt_memory_fault *) noexcept;
+    forge_rt_status abiWide(forge_rt_instance *, forge_rt_thread_token, uint64_t, uint64_t,
+                            uint32_t, uint32_t *, forge_rt_memory_fault *) noexcept;
     }
 
     inline constexpr Argument u32{Value::U32}, i32{Value::I32}, u64{Value::U64}, i64{Value::I64},
@@ -34,6 +36,13 @@ namespace forge::test {
     inline constexpr Argument stackCounted{Value::Address, Access::Input, Extent::CountArgument, 4};
     inline constexpr auto tailByte = bind<Value::U32, stackCounted, word, word, word, u32>(
         "forgeabi.dll", "TailByte", LastError::Preserve, FORGE_SERVICE_ADAPTER(abiTailByte));
+    // GetEnvironmentVariableW's argument shape. A three-unit name limit keeps the
+    // section-boundary fixtures small.
+    inline constexpr Argument wideName{Value::Address, Access::Input, Extent::Utf16String, 3};
+    inline constexpr Argument wideOut{Value::Address, Access::Output, Extent::Utf16Capacity, 2,
+                                      true};
+    inline constexpr auto wideProbe = bind<Value::U32, wideName, wideOut, u32>(
+        "forgeabi.dll", "WideProbe", LastError::Preserve, FORGE_SERVICE_ADAPTER(abiWide));
 
     constexpr bool rejected(Argument arg, Convention convention = Convention::WindowsX64) {
         const ServiceBinding binding{"test.dll",          "Test",    "test", {&arg, 1}, Value::Void,
@@ -78,5 +87,6 @@ namespace forge::test {
                                     FORGE_SERVICE_ADAPTER(abiEcho)),
         writeProbe,
         tailByte,
+        wideProbe,
         {"forgeabi.dll", "Bad", "abiBad", {}, Value::Vector, LastError::Preserve}};
 } // namespace forge::test

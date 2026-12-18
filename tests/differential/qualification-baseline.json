@@ -3,83 +3,83 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf"
+      "contract_sha256": "862d1dae85ef655aece9518494be43cf500c6d1c501dfc7dd082a7007db7a665"
     },
     {
       "id": "x86-64.and.m32-imm32",
-      "contract_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6"
+      "contract_sha256": "aaa27b361a326e3ee0e4d6b21c94630fedf0869992dab84ee452888d14090dea"
     },
     {
       "id": "x86-64.cmp.m32-imm32",
-      "contract_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959"
+      "contract_sha256": "494e6bf9d864b51fdb6e28cb7137238c237e528198d67105935f01c93bb7a7ac"
     },
     {
       "id": "x86-64.cmp.m32-r32",
-      "contract_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93"
+      "contract_sha256": "427e22d11d13055808fc23214c22a9c3aec9d3fad70cd8c0e5bf7a7df4b7ace4"
     },
     {
       "id": "x86-64.cmp.m64-imm32",
-      "contract_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea"
+      "contract_sha256": "a5e25df8ca3e86411631b27c154ba7664f438f795aaa746edfc60a70bbcbb722"
     },
     {
       "id": "x86-64.imul.r32-r32-imm32",
-      "contract_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108"
+      "contract_sha256": "e80b1ab2622570ae19a79d5f76692deedcd36048c036a05ec556a978bcbfd2ad"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc"
+      "contract_sha256": "7a4ecdef56c40c04618d50977c50734387fecddf38ba67120ecf2a1c53fb10d0"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92"
+      "contract_sha256": "64dc549d274aa2b1972baf0262ce657510339afecd38915881e642f6bf4373dd"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c"
+      "contract_sha256": "e8d36950d506c094a8f33f836504a3545812c846433d7004162a61eaaf728820"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376"
+      "contract_sha256": "9134dd80d112cfed208bb76951d4416e10cb207f88a18c6efa35f4be34fc6923"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936"
+      "contract_sha256": "f9aaf3a503ce00772f8891e287441941b76db9827a2fbff6778ad66c21fa21aa"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be"
+      "contract_sha256": "3f76e73e15896774d3251f10bb0cf2df278139dd46c61c60709738bbb127d5c8"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806"
+      "contract_sha256": "1729bd39eb1cd87191e70cc8cba935dda5630ec02b48c2dc907ebe85dac0f979"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a"
+      "contract_sha256": "f1c24355ade6b69e4e6d02020b04614234e4849816297358daa8c49846d8d9f1"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78"
+      "contract_sha256": "476507d51dc4d1ae598ec89824ffbfdf96c639b84519e0a15e86e4af9619103d"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e"
+      "contract_sha256": "1bbc0f17c03bb080330913325486bef260259c7aef469fe8091e9d73e64b87fb"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a"
+      "contract_sha256": "56a4396033f91da1bdcb349662f40721b8a225c075b070b852e63327a1e6150f"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00"
+      "contract_sha256": "0f262646259bf0dc7a116535c3e695297850f22600bc954dd7997d8933650a2d"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0"
+      "contract_sha256": "2e4c75d08cc18d7febc5fc185462681f7a0c2b02f076332a02d6babf805f7464"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a"
+      "contract_sha256": "7bdf3d2abaa701632b9f4a3e5b705ced38f8c8971e442fde23fb9e5d09f50716"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -87,7 +87,7 @@
     },
     {
       "id": "x86-64.or.r32-m32",
-      "contract_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c"
+      "contract_sha256": "92818de4752aa9063fe0d96b1c15be789c6619544e486a9536489e76d6a13bd2"
     },
     {
       "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
@@ -95,31 +95,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb"
+      "contract_sha256": "2c1b7d52b7c9bbd78b5700378cee0820bfe4ef40d5cf28ec25eaef96c251af28"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470"
+      "contract_sha256": "cd84b1207131af79da0b98cedd36c2784f186fb377f1affeacb79c099eb29f88"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9"
+      "contract_sha256": "72c338cfdd3d4462c3003184ad55431e5265feb119d500f4f5a1e37e27cc0d45"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896"
+      "contract_sha256": "36e384132b3736ec11aa96a8a0a805e797538541d6c594d9f5b03c6f56c93cf1"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be"
+      "contract_sha256": "9b02c3b78f6d73896265eb7d779d58c111f27fd3f45200e4f1ffd5e32e9be0f8"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618"
+      "contract_sha256": "af7f006abc98ba687911ceaa5d7b40f80cd6ce6ccfae95e1eea96bbf4d9f62b7"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7"
+      "contract_sha256": "43b377f2943a85cdfb9eadab4b1a914901cac4daeabc6c9caf0e932e06077b7f"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -127,7 +127,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
+      "contract_sha256": "ba7710f5568f7956f248e05578929262f7b7454d0fb64222d7b94ba693d40b6d"
     }
   ],
   "changes": [
@@ -5884,6 +5884,180 @@
       "id": "x86-64.shr.r32-cl.leaf",
       "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
       "to_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf",
+      "to_sha256": "862d1dae85ef655aece9518494be43cf500c6d1c501dfc7dd082a7007db7a665",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "from_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6",
+      "to_sha256": "aaa27b361a326e3ee0e4d6b21c94630fedf0869992dab84ee452888d14090dea",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "from_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959",
+      "to_sha256": "494e6bf9d864b51fdb6e28cb7137238c237e528198d67105935f01c93bb7a7ac",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "from_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93",
+      "to_sha256": "427e22d11d13055808fc23214c22a9c3aec9d3fad70cd8c0e5bf7a7df4b7ace4",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "from_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea",
+      "to_sha256": "a5e25df8ca3e86411631b27c154ba7664f438f795aaa746edfc60a70bbcbb722",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "from_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108",
+      "to_sha256": "e80b1ab2622570ae19a79d5f76692deedcd36048c036a05ec556a978bcbfd2ad",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc",
+      "to_sha256": "7a4ecdef56c40c04618d50977c50734387fecddf38ba67120ecf2a1c53fb10d0",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92",
+      "to_sha256": "64dc549d274aa2b1972baf0262ce657510339afecd38915881e642f6bf4373dd",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c",
+      "to_sha256": "e8d36950d506c094a8f33f836504a3545812c846433d7004162a61eaaf728820",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376",
+      "to_sha256": "9134dd80d112cfed208bb76951d4416e10cb207f88a18c6efa35f4be34fc6923",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936",
+      "to_sha256": "f9aaf3a503ce00772f8891e287441941b76db9827a2fbff6778ad66c21fa21aa",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be",
+      "to_sha256": "3f76e73e15896774d3251f10bb0cf2df278139dd46c61c60709738bbb127d5c8",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806",
+      "to_sha256": "1729bd39eb1cd87191e70cc8cba935dda5630ec02b48c2dc907ebe85dac0f979",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a",
+      "to_sha256": "f1c24355ade6b69e4e6d02020b04614234e4849816297358daa8c49846d8d9f1",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78",
+      "to_sha256": "476507d51dc4d1ae598ec89824ffbfdf96c639b84519e0a15e86e4af9619103d",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e",
+      "to_sha256": "1bbc0f17c03bb080330913325486bef260259c7aef469fe8091e9d73e64b87fb",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a",
+      "to_sha256": "56a4396033f91da1bdcb349662f40721b8a225c075b070b852e63327a1e6150f",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00",
+      "to_sha256": "0f262646259bf0dc7a116535c3e695297850f22600bc954dd7997d8933650a2d",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0",
+      "to_sha256": "2e4c75d08cc18d7febc5fc185462681f7a0c2b02f076332a02d6babf805f7464",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a",
+      "to_sha256": "7bdf3d2abaa701632b9f4a3e5b705ced38f8c8971e442fde23fb9e5d09f50716",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "from_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c",
+      "to_sha256": "92818de4752aa9063fe0d96b1c15be789c6619544e486a9536489e76d6a13bd2",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb",
+      "to_sha256": "2c1b7d52b7c9bbd78b5700378cee0820bfe4ef40d5cf28ec25eaef96c251af28",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470",
+      "to_sha256": "cd84b1207131af79da0b98cedd36c2784f186fb377f1affeacb79c099eb29f88",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9",
+      "to_sha256": "72c338cfdd3d4462c3003184ad55431e5265feb119d500f4f5a1e37e27cc0d45",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896",
+      "to_sha256": "36e384132b3736ec11aa96a8a0a805e797538541d6c594d9f5b03c6f56c93cf1",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be",
+      "to_sha256": "9b02c3b78f6d73896265eb7d779d58c111f27fd3f45200e4f1ffd5e32e9be0f8",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618",
+      "to_sha256": "af7f006abc98ba687911ceaa5d7b40f80cd6ce6ccfae95e1eea96bbf4d9f62b7",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7",
+      "to_sha256": "43b377f2943a85cdfb9eadab4b1a914901cac4daeabc6c9caf0e932e06077b7f",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0",
+      "to_sha256": "ba7710f5568f7956f248e05578929262f7b7454d0fb64222d7b94ba693d40b6d",
+      "reason": "A2.RTP.1 selects the a2rtp1.v1 successor observation contracts for changed bound shared sources: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). Form identity, admission, obligations, associations and configurations are otherwise unchanged. Proposed for maintainer review."
     }
   ],
   "observation_contracts": [
@@ -5918,6 +6092,12 @@
       "active": false
     },
     {
+      "id": "managed.crossing-rejection.a2rtp1.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "00b5a825b812214f19d5d751d5b327aeef359b47a005285c7b9b9914c373444a",
+      "active": true
+    },
+    {
       "id": "managed.crossing-rejection.ci4c1.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "267dbb550d713a7f7037555d97021b3ee33f8160adda3fe433eb9f02f6b4df24",
@@ -5939,7 +6119,7 @@
       "id": "managed.crossing-rejection.ci6c1.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.crossing-rejection.memg10.v1",
@@ -6032,6 +6212,12 @@
       "active": false
     },
     {
+      "id": "managed.exact-width.a2rtp1.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "15e2269ca05220797d0c969d6906712af7909a6c115705851f481ecfcb22d49f",
+      "active": true
+    },
+    {
       "id": "managed.exact-width.ci4c1.v1",
       "case": "managed/exact-width",
       "contract_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
@@ -6053,7 +6239,7 @@
       "id": "managed.exact-width.ci6c1.v1",
       "case": "managed/exact-width",
       "contract_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.exact-width.memg10.v1",
@@ -6134,6 +6320,12 @@
       "active": false
     },
     {
+      "id": "managed.memory-and32mi.a2rtp1.v1",
+      "case": "managed/memory-and32mi",
+      "contract_sha256": "4ea548a38ebddffc73003f1df79f780219a3a9a4247627c18539ce2343bd434c",
+      "active": true
+    },
+    {
       "id": "managed.memory-and32mi.ci6.v1",
       "case": "managed/memory-and32mi",
       "contract_sha256": "7c31b73ca71908a4d3f47270a1f5629cf40b33335f6f6ebc99a65cb118ee17c5",
@@ -6143,7 +6335,7 @@
       "id": "managed.memory-and32mi.ci6c1.v1",
       "case": "managed/memory-and32mi",
       "contract_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.memory-cmp32mi.a1cpu2.v1",
@@ -6164,6 +6356,12 @@
       "active": false
     },
     {
+      "id": "managed.memory-cmp32mi.a2rtp1.v1",
+      "case": "managed/memory-cmp32mi",
+      "contract_sha256": "140510e92ddc6513ccefcd6ad8dc0ac4abac63a2056e5be5bd6fb327a9888c21",
+      "active": true
+    },
+    {
       "id": "managed.memory-cmp32mi.ci6.v1",
       "case": "managed/memory-cmp32mi",
       "contract_sha256": "6198f33e26bc8562b43a3fbee65d6d551110131065c5009f69e12c5c287a0299",
@@ -6173,7 +6371,7 @@
       "id": "managed.memory-cmp32mi.ci6c1.v1",
       "case": "managed/memory-cmp32mi",
       "contract_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.memory-cmp32mr.a1cpu2.v1",
@@ -6194,6 +6392,12 @@
       "active": false
     },
     {
+      "id": "managed.memory-cmp32mr.a2rtp1.v1",
+      "case": "managed/memory-cmp32mr",
+      "contract_sha256": "fef6a6b26a64c823763309f2c7e26a8c3223070c8a936b299249728f14abd8d6",
+      "active": true
+    },
+    {
       "id": "managed.memory-cmp32mr.ci6.v1",
       "case": "managed/memory-cmp32mr",
       "contract_sha256": "6307e3aa0df77212957ca60251099a59018ee92dde38562af28764a0dcf0219b",
@@ -6203,7 +6407,7 @@
       "id": "managed.memory-cmp32mr.ci6c1.v1",
       "case": "managed/memory-cmp32mr",
       "contract_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.memory-cmp64mi32.a1cpu2.v1",
@@ -6224,6 +6428,12 @@
       "active": false
     },
     {
+      "id": "managed.memory-cmp64mi32.a2rtp1.v1",
+      "case": "managed/memory-cmp64mi32",
+      "contract_sha256": "3ddb238d0408c7fd6fc315d16ac553eaa6fc7fd70ebd9c30530e07932f4e9561",
+      "active": true
+    },
+    {
       "id": "managed.memory-cmp64mi32.ci6.v1",
       "case": "managed/memory-cmp64mi32",
       "contract_sha256": "dd97ce6bdc0b5f9805bc2ce7b0b40a1ffc4a3c138f5a37b0a5fd3d334da7a62b",
@@ -6233,7 +6443,7 @@
       "id": "managed.memory-cmp64mi32.ci6c1.v1",
       "case": "managed/memory-cmp64mi32",
       "contract_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.memory-or32rm.a1cpu2.v1",
@@ -6254,6 +6464,12 @@
       "active": false
     },
     {
+      "id": "managed.memory-or32rm.a2rtp1.v1",
+      "case": "managed/memory-or32rm",
+      "contract_sha256": "790283a73e4db5e2599b755d1a0434267c53220e5c51c5a02ecb0b0d5a58b61b",
+      "active": true
+    },
+    {
       "id": "managed.memory-or32rm.ci6.v1",
       "case": "managed/memory-or32rm",
       "contract_sha256": "80b18c37fa52e1bae147156056ed54c0397a0a7a968c682308774a8e40145af4",
@@ -6263,7 +6479,7 @@
       "id": "managed.memory-or32rm.ci6c1.v1",
       "case": "managed/memory-or32rm",
       "contract_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.prior-store.a1cpu1.v1",
@@ -6296,6 +6512,12 @@
       "active": false
     },
     {
+      "id": "managed.prior-store.a2rtp1.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "f5ac918398ec4be2537bf6b34da1023896f82905d3b0f7639d52945821103718",
+      "active": true
+    },
+    {
       "id": "managed.prior-store.ci4c1.v1",
       "case": "managed/prior-store",
       "contract_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
@@ -6317,7 +6539,7 @@
       "id": "managed.prior-store.ci6c1.v1",
       "case": "managed/prior-store",
       "contract_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.prior-store.memg10.v1",
@@ -6410,6 +6632,12 @@
       "active": false
     },
     {
+      "id": "managed.rep-progress.a2rtp1.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "1c1255eae868af49f16a1b9e5e34c78a5d664cac8c79a37d7c8eb1505de7a32c",
+      "active": true
+    },
+    {
       "id": "managed.rep-progress.ci4c1.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
@@ -6431,7 +6659,7 @@
       "id": "managed.rep-progress.ci6c1.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.rep-progress.memg10.v1",
@@ -6524,6 +6752,12 @@
       "active": false
     },
     {
+      "id": "managed.scalar-faults.a2rtp1.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "e0e94bd88056ccc537e9ac7ed5e1a5f4326d18e4bcad5e92deaa86e9c213fadb",
+      "active": true
+    },
+    {
       "id": "managed.scalar-faults.ci4c1.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
@@ -6545,7 +6779,7 @@
       "id": "managed.scalar-faults.ci6c1.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.scalar-faults.memg10.v1",
@@ -6632,6 +6866,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.flag_add.a2rtp1.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "056c21d1cd88a872163fecf999ef7f2e8c0c900f16515ab98ca0cd971cd77bb9",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.flag_add.build0d3.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "2c054738bbf59366b258bf748eded7aa122847427cfbe497731388adf8c6b399",
@@ -6671,7 +6911,7 @@
       "id": "ordinary.arithmetic.flag_add.ci6c1.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.flag_add.exec2b1.v1",
@@ -6800,6 +7040,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.imul_immediate.a2rtp1.v1",
+      "case": "differential/arithmetic/imul_immediate",
+      "contract_sha256": "c3490c965245c19b29bf45856babd79044981121b8fbf162813f7475c68bb5a0",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.imul_immediate.ci6.v1",
       "case": "differential/arithmetic/imul_immediate",
       "contract_sha256": "4ce3b14737d37597992e4aae70ae0b2f1fc72ad1da6ba6e5b558c95eae30413a",
@@ -6809,7 +7055,7 @@
       "id": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
       "case": "differential/arithmetic/imul_immediate",
       "contract_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
@@ -6824,6 +7070,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.memory_and32mi.a2rtp1.v1",
+      "case": "differential/arithmetic/memory_and32mi",
+      "contract_sha256": "ace90d0b5b208c9a4933829413b64307e78759dbb1caba0cb77c6d6b5fa71c5b",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.memory_and32mi.ci6.v1",
       "case": "differential/arithmetic/memory_and32mi",
       "contract_sha256": "6bf0c98b919eb1f886e452cf2947013e76fdd035304c283a7f48c1d6b5acf1f5",
@@ -6833,7 +7085,7 @@
       "id": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
       "case": "differential/arithmetic/memory_and32mi",
       "contract_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
@@ -6848,6 +7100,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.memory_cmp32mi.a2rtp1.v1",
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "contract_sha256": "9b39a8ed4c26828808d657077963ff468b913b82cc5da44039f3bd48a36c211f",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.memory_cmp32mi.ci6.v1",
       "case": "differential/arithmetic/memory_cmp32mi",
       "contract_sha256": "bff2b3d645fcdfe6f4e3a175d0dedb3b79278450cade8423d5e213378056d966",
@@ -6857,7 +7115,7 @@
       "id": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
       "case": "differential/arithmetic/memory_cmp32mi",
       "contract_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
@@ -6872,6 +7130,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.memory_cmp32mr.a2rtp1.v1",
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "contract_sha256": "c2d4a8988dad6019d01784de1f75b12910d7eb30fc15bb0ea9de5e640342eee5",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.memory_cmp32mr.ci6.v1",
       "case": "differential/arithmetic/memory_cmp32mr",
       "contract_sha256": "ef4943c3c1dce7cfd9c1953b9f9707b1ed61914c609923235c56247aeb57563c",
@@ -6881,7 +7145,7 @@
       "id": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
       "case": "differential/arithmetic/memory_cmp32mr",
       "contract_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
@@ -6896,6 +7160,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.memory_cmp64mi32.a2rtp1.v1",
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "contract_sha256": "13c22c87f58f4b6b99da3bf548450236726e17156097fc87e8c9dde84ab49b2f",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.memory_cmp64mi32.ci6.v1",
       "case": "differential/arithmetic/memory_cmp64mi32",
       "contract_sha256": "2d0336a1543e10d5459faf3d6415fca7992cba94008b606b65d6aea3de4929c8",
@@ -6905,7 +7175,7 @@
       "id": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
       "case": "differential/arithmetic/memory_cmp64mi32",
       "contract_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
@@ -6920,6 +7190,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.memory_or32rm.a2rtp1.v1",
+      "case": "differential/arithmetic/memory_or32rm",
+      "contract_sha256": "d3d70ff317dcce113696b487dd30268244bef31cf42ed80979296f4de5bb9f8f",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.memory_or32rm.ci6.v1",
       "case": "differential/arithmetic/memory_or32rm",
       "contract_sha256": "ceab52390e44ab90236740a326a42bcb4b459f9ad553c39139cddb7e3ca06c11",
@@ -6929,7 +7205,7 @@
       "id": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
       "case": "differential/arithmetic/memory_or32rm",
       "contract_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
@@ -6954,6 +7230,12 @@
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "b5abe1783bbd86703504ba109c220f40c92936fdcbcdb5689b61b84c817608c0",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.a2rtp1.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "4ac2e33bf89d12cf6a19126a72e545895ef1f3883eb494e27b8818786ed099db",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.build0d3.v1",
@@ -6995,7 +7277,7 @@
       "id": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
@@ -7106,6 +7388,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_ah.a2rtp1.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "c8624262c5dc3dc79763eb4b40066dbefecc6b318292d99660cc3d5dfc1f0402",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_ah.build0d3.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "e593b6c73850410e2ef44225d8fcbacd46aa9ca3d848bcd2123b611958c7cf49",
@@ -7145,7 +7433,7 @@
       "id": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
@@ -7256,6 +7544,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_ax.a2rtp1.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "043c442f09370915a01b37d98f2da6b662235cfbb3596193fdd3526ba60f660e",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_ax.build0d3.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "32784c35593823275df6cd202fab059030cf80e2436942f2e90f862e5b700d9a",
@@ -7295,7 +7589,7 @@
       "id": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
@@ -7406,6 +7700,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_eax.a2rtp1.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "afbf44a45fac46b6d72e03238aebe72128e33550a4ace02236b2896e567f1d18",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_eax.build0d3.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "30bb7a55ad813c2f4f6eb5bac4d0370b9cc43ac00a4bc40c01a86e93244297be",
@@ -7445,7 +7745,7 @@
       "id": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
@@ -7556,6 +7856,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_shr_dword.a2rtp1.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "bdfaca3be17c8d62eb6229440739baf28356e91fd61d1123a516832e4eeeeee7",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_shr_dword.build0d3.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "9f979ce494ccddf788f384ab2df73e070f25fb4026cd041d8b204b2bb39b0b2c",
@@ -7595,7 +7901,7 @@
       "id": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
@@ -7706,6 +8012,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_alias.a2rtp1.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "c7189c1d5e08cd10ec6a27ff10de5776164e330ae19baf9f008dc3dee4e66fd3",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_alias.build0d3.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "1daf725118bb006cf7d07aea467c5ea77847d609cbd43eb2e2ad48852826a546",
@@ -7745,7 +8057,7 @@
       "id": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
@@ -7838,6 +8150,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.a2rtp1.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "47d9491d90a7375bfae1879ada18ccf87bf862bc6c9f58d0332da7f0e03a33ae",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_carry_borrow.build0d3.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "5a8e32e7251188dd06a12db2191d5d313701121115b19a028fc655272e8da7dd",
@@ -7877,7 +8195,7 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
@@ -7970,6 +8288,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.a2rtp1.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "56427040cd15d32363f6e44b1c8482e5dd094fa7469ab9d8de85397945af2ec4",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_flag_preserve.build0d3.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "c18a6eb63812523086c7438f0ce18189af2b053788f97ae6dce4049f726ad5d2",
@@ -8009,7 +8333,7 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
@@ -8102,6 +8426,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_join.a2rtp1.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "6729d0a5c850abc8582b21f556a1b72993b34b520afcd4a109c5e1222f88a1d3",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_join.build0d3.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "18b7dcd02f7996776893b30d0a48b3096f2e053a5f85b190d80896eb2e83c570",
@@ -8141,7 +8471,7 @@
       "id": "ordinary.arithmetic.sequence_join.ci6c1.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
@@ -8234,6 +8564,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_shift.a2rtp1.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "52d8a43d23f5990fd023edf76ba7b7f0b185176da0fba51830f4c6221cd82fa5",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_shift.build0d3.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "d290bac3f47acca4888ba2d48ee18e8400564f5f67e8d73f66f6126d52c2841e",
@@ -8273,7 +8609,7 @@
       "id": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
@@ -8366,6 +8702,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_stack.a2rtp1.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "5fe9b9aa23bdf4edd6c5cede9118fa3a0dec4c9dfaac4a3c9428934dcbbe285b",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_stack.build0d3.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "99a809a7fb7c9a027afac339f556987ef5db79de375787256a132e825fc1b886",
@@ -8405,7 +8747,7 @@
       "id": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
@@ -8498,6 +8840,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.shift_dword.a2rtp1.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "6fd4d05f08f9a7f3c4093fe6071476c4c0006441c473634bd4949ff0b78e7985",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.shift_dword.build0d3.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "8231a5b16115b9408f991ed2770ce9d4d08f248bfa1324bc665f2dde546b663b",
@@ -8537,7 +8885,7 @@
       "id": "ordinary.arithmetic.shift_dword.ci6c1.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
@@ -14802,6 +15150,238 @@
       "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
       "to_id": "managed.scalar-faults.ci6c1.v1",
       "to_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c"
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.ci6c1.v1",
+      "from_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0",
+      "to_id": "managed.crossing-rejection.a2rtp1.v1",
+      "to_sha256": "00b5a825b812214f19d5d751d5b327aeef359b47a005285c7b9b9914c373444a",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.ci6c1.v1",
+      "from_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c",
+      "to_id": "managed.exact-width.a2rtp1.v1",
+      "to_sha256": "15e2269ca05220797d0c969d6906712af7909a6c115705851f481ecfcb22d49f",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": "managed.memory-and32mi.ci6c1.v1",
+      "from_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961",
+      "to_id": "managed.memory-and32mi.a2rtp1.v1",
+      "to_sha256": "4ea548a38ebddffc73003f1df79f780219a3a9a4247627c18539ce2343bd434c",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": "managed.memory-cmp32mi.ci6c1.v1",
+      "from_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72",
+      "to_id": "managed.memory-cmp32mi.a2rtp1.v1",
+      "to_sha256": "140510e92ddc6513ccefcd6ad8dc0ac4abac63a2056e5be5bd6fb327a9888c21",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": "managed.memory-cmp32mr.ci6c1.v1",
+      "from_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5",
+      "to_id": "managed.memory-cmp32mr.a2rtp1.v1",
+      "to_sha256": "fef6a6b26a64c823763309f2c7e26a8c3223070c8a936b299249728f14abd8d6",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": "managed.memory-cmp64mi32.ci6c1.v1",
+      "from_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67",
+      "to_id": "managed.memory-cmp64mi32.a2rtp1.v1",
+      "to_sha256": "3ddb238d0408c7fd6fc315d16ac553eaa6fc7fd70ebd9c30530e07932f4e9561",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": "managed.memory-or32rm.ci6c1.v1",
+      "from_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244",
+      "to_id": "managed.memory-or32rm.a2rtp1.v1",
+      "to_sha256": "790283a73e4db5e2599b755d1a0434267c53220e5c51c5a02ecb0b0d5a58b61b",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.ci6c1.v1",
+      "from_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617",
+      "to_id": "managed.prior-store.a2rtp1.v1",
+      "to_sha256": "f5ac918398ec4be2537bf6b34da1023896f82905d3b0f7639d52945821103718",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.ci6c1.v1",
+      "from_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8",
+      "to_id": "managed.rep-progress.a2rtp1.v1",
+      "to_sha256": "1c1255eae868af49f16a1b9e5e34c78a5d664cac8c79a37d7c8eb1505de7a32c",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.ci6c1.v1",
+      "from_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c",
+      "to_id": "managed.scalar-faults.a2rtp1.v1",
+      "to_sha256": "e0e94bd88056ccc537e9ac7ed5e1a5f4326d18e4bcad5e92deaa86e9c213fadb",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh managed execution evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.ci6c1.v1",
+      "from_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f",
+      "to_id": "ordinary.arithmetic.flag_add.a2rtp1.v1",
+      "to_sha256": "056c21d1cd88a872163fecf999ef7f2e8c0c900f16515ab98ca0cd971cd77bb9",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+      "from_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee",
+      "to_id": "ordinary.arithmetic.imul_immediate.a2rtp1.v1",
+      "to_sha256": "c3490c965245c19b29bf45856babd79044981121b8fbf162813f7475c68bb5a0",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/memory_and32mi",
+      "from_id": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+      "from_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9",
+      "to_id": "ordinary.arithmetic.memory_and32mi.a2rtp1.v1",
+      "to_sha256": "ace90d0b5b208c9a4933829413b64307e78759dbb1caba0cb77c6d6b5fa71c5b",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "from_id": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+      "from_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814",
+      "to_id": "ordinary.arithmetic.memory_cmp32mi.a2rtp1.v1",
+      "to_sha256": "9b39a8ed4c26828808d657077963ff468b913b82cc5da44039f3bd48a36c211f",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "from_id": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+      "from_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc",
+      "to_id": "ordinary.arithmetic.memory_cmp32mr.a2rtp1.v1",
+      "to_sha256": "c2d4a8988dad6019d01784de1f75b12910d7eb30fc15bb0ea9de5e640342eee5",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "from_id": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+      "from_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323",
+      "to_id": "ordinary.arithmetic.memory_cmp64mi32.a2rtp1.v1",
+      "to_sha256": "13c22c87f58f4b6b99da3bf548450236726e17156097fc87e8c9dde84ab49b2f",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/memory_or32rm",
+      "from_id": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+      "from_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427",
+      "to_id": "ordinary.arithmetic.memory_or32rm.a2rtp1.v1",
+      "to_sha256": "d3d70ff317dcce113696b487dd30268244bef31cf42ed80979296f4de5bb9f8f",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+      "from_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93",
+      "to_id": "ordinary.arithmetic.observe_add_byte.a2rtp1.v1",
+      "to_sha256": "4ac2e33bf89d12cf6a19126a72e545895ef1f3883eb494e27b8818786ed099db",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+      "from_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.a2rtp1.v1",
+      "to_sha256": "c8624262c5dc3dc79763eb4b40066dbefecc6b318292d99660cc3d5dfc1f0402",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+      "from_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.a2rtp1.v1",
+      "to_sha256": "043c442f09370915a01b37d98f2da6b662235cfbb3596193fdd3526ba60f660e",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+      "from_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.a2rtp1.v1",
+      "to_sha256": "afbf44a45fac46b6d72e03238aebe72128e33550a4ace02236b2896e567f1d18",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+      "from_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.a2rtp1.v1",
+      "to_sha256": "bdfaca3be17c8d62eb6229440739baf28356e91fd61d1123a516832e4eeeeee7",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+      "from_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73",
+      "to_id": "ordinary.arithmetic.sequence_alias.a2rtp1.v1",
+      "to_sha256": "c7189c1d5e08cd10ec6a27ff10de5776164e330ae19baf9f008dc3dee4e66fd3",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+      "from_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.a2rtp1.v1",
+      "to_sha256": "47d9491d90a7375bfae1879ada18ccf87bf862bc6c9f58d0332da7f0e03a33ae",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+      "from_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.a2rtp1.v1",
+      "to_sha256": "56427040cd15d32363f6e44b1c8482e5dd094fa7469ab9d8de85397945af2ec4",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+      "from_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972",
+      "to_id": "ordinary.arithmetic.sequence_join.a2rtp1.v1",
+      "to_sha256": "6729d0a5c850abc8582b21f556a1b72993b34b520afcd4a109c5e1222f88a1d3",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+      "from_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d",
+      "to_id": "ordinary.arithmetic.sequence_shift.a2rtp1.v1",
+      "to_sha256": "52d8a43d23f5990fd023edf76ba7b7f0b185176da0fba51830f4c6221cd82fa5",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+      "from_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77",
+      "to_id": "ordinary.arithmetic.sequence_stack.a2rtp1.v1",
+      "to_sha256": "5fe9b9aa23bdf4edd6c5cede9118fa3a0dec4c9dfaac4a3c9428934dcbbe285b",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+      "from_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866",
+      "to_id": "ordinary.arithmetic.shift_dword.a2rtp1.v1",
+      "to_sha256": "6fd4d05f08f9a7f3c4093fe6071476c4c0006441c473634bd4949ff0b78e7985",
+      "reason": "A2.RTP.1 changes bound shared sources without changing this observation: runtime/CMakeLists.txt adds the Win32 environment adapter (src/compat/win32/environment.cpp) to the runtime archive, and the guest_service_abi fixture gains a test-only UTF-16 probe with its entries (tests/fixtures/service-abi.s, tests/fixtures/generate.py, tests/support/abi_services.h, tests/support/abi_services.cpp). The case's manifest, definitions, inputs, observations, comparison policy and scope are unchanged, and the previous contract is retained unchanged. Fresh ordinary evidence is required for the successor contract. Proposed for maintainer review."
     }
   ]
 }

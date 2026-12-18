@@ -112,7 +112,8 @@ def generate(output, mc, link, dlltool, clang, readobj):
     definitions = {
         "Physics.DLL": ["Named=entry @1", "ByOrdinal=entry @7 NONAME", "Forward=KERNEL32.Sleep"],
         "Late.dll": ["Later=entry"],
-        "ForgeAbi.dll": ["Pair", "Triple", "Four", "Six", "WriteProbe", "Address", "Handle", "Bad", "TailByte"],
+        "ForgeAbi.dll": ["Pair", "Triple", "Four", "Six", "WriteProbe", "Address", "Handle", "Bad", "TailByte",
+                         "WideProbe"],
         "Bridge.dll": ["Bridge=entry"],
         "Middle.dll": ["Middle=entry"],
         "MissingLeaf.dll": ["Leaf"],
@@ -624,7 +625,9 @@ entry:
               exports=["pair", "triple", "four", "echo_bits", "six", "bad_stack", "bad_sig", "void_result", "repeat_after_void",
                        "write_call", "write_nested", "disjoint_record", "nested_disjoint", "nested_overlap", "nested_optional",
                        "unmapped", "stale_spill", "disjoint_spill", "image_output", "readonly_output",
-                       "counted_boundary", "counted_with_load", "fixed_boundary", "counted_gap", "stack_count", "tail_stack_count", "zero_count"])
+                       "counted_boundary", "counted_with_load", "fixed_boundary", "counted_gap", "stack_count", "tail_stack_count", "zero_count",
+                       "wide_stale_spill", "wide_disjoint_spill", "wide_boundary", "wide_readonly", "wide_name_boundary",
+                       "wide_dynamic", "wide_zero"])
         image("checked-memory.exe", (sources / "checked-memory.s").read_text(), [("KERNEL32.dll", "GetLastError")],
               exports=["entry", "guard_then_service", "bridge_value,data", "bridge_constant,data"])
         image("import-call.exe", (sources / "import-call.s").read_text(), [("Physics.DLL", "Named")])

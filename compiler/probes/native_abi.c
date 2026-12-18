@@ -56,6 +56,7 @@ FORGE_NATIVE_FUNCTION(forge_rt_get_startup_info_a);
 FORGE_NATIVE_FUNCTION(forge_rt_get_startup_info_w);
 FORGE_NATIVE_FUNCTION(forge_rt_get_command_line_a);
 FORGE_NATIVE_FUNCTION(forge_rt_get_command_line_w);
+FORGE_NATIVE_FUNCTION(forge_rt_get_environment_variable_w);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_malloc);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_calloc);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_free);

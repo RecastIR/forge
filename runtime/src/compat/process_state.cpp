@@ -4,9 +4,41 @@
 
 #include <algorithm>
 #include <bit>
+#include <cstring>
 
 namespace forge::runtime {
     namespace {
+        // Only registration borrows these views. Each selected consumer copies the entries.
+        forge_rt_status collectEnvironment(const forge_rt_process_startup &startup,
+                                           std::vector<std::string_view> &variables) {
+            constexpr size_t environmentLimit = size_t{1024} * 1024;
+            if ((startup.environmentCount && !startup.environment) ||
+                startup.environmentCount > environmentLimit / sizeof(uint64_t)) {
+                return FORGE_RT_INVALID_ARGUMENT;
+            }
+
+            size_t remaining = environmentLimit;
+            for (const auto *item : std::span(startup.environment, startup.environmentCount)) {
+                if (!item) {
+                    return FORGE_RT_INVALID_ARGUMENT;
+                }
+
+                const auto length = strnlen(item, remaining);
+                const std::string_view text(item, length);
+                const auto equal = text.find('=');
+
+                if (length == remaining || equal == 0 || equal == text.npos ||
+                    std::ranges::any_of(text, [](unsigned char c) { return c > 127; })) {
+                    return FORGE_RT_INVALID_ARGUMENT;
+                }
+
+                variables.push_back(text);
+                remaining -= length + 1;
+            }
+
+            return FORGE_RT_OK;
+        }
+
         // Each parameter row lends one whole Windows-state object.
         template <typename T, size_t Extent>
         BackingSource stateObject(std::span<T, Extent> storage, uint64_t *claim) {
@@ -50,12 +82,23 @@ namespace forge::runtime {
             parameters.wide.assign(parameters.narrow.begin(), parameters.narrow.end());
         }
 
-        if (imports.mainArgs || !imports.data.empty()) {
-            const auto status = crt.emplace().initialize(imports, parameters.narrow, startup);
-
+        std::vector<std::string_view> variables;
+        if (parameters.environment || imports.needsEnvironment()) {
+            const auto status = collectEnvironment(startup, variables);
             if (status != FORGE_RT_OK) {
                 return status;
             }
+        }
+
+        if (parameters.environment) {
+            for (const auto variable : variables) {
+                parameters.environment->append(variable.begin(), variable.end());
+                parameters.environment->push_back(u'\0');
+            }
+        }
+
+        if (imports.mainArgs || !imports.data.empty()) {
+            crt.emplace().initialize(imports, parameters.narrow, variables);
         }
 
         size_t payloadSize = 0;

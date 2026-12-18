@@ -55,6 +55,7 @@ typedef uint32_t forge_rt_status;
 #define FORGE_RT_CRITICAL_SECTION_UNOWNED (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(18))
 #define FORGE_RT_CRITICAL_SECTION_NONOWNER (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(19))
 #define FORGE_RT_CRITICAL_SECTION_OWNED (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(20))
+#define FORGE_RT_UNSUPPORTED_ENVIRONMENT_NAME (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(21))
 #define FORGE_RT_READ UINT32_C(1)
 #define FORGE_RT_WRITE UINT32_C(2)
 #define FORGE_RT_EXECUTE UINT32_C(4)
@@ -197,6 +198,13 @@ forge_rt_status forge_rt_get_command_line_a(forge_rt_instance *instance,
 forge_rt_status forge_rt_get_command_line_w(forge_rt_instance *instance,
                                             forge_rt_thread_token thread,
                                             uint64_t *outAddress) FORGE_RT_NOEXCEPT;
+
+/* Managed ASCII environment. Guest addresses refer to UTF-16LE units. Capacity
+ * includes the NUL. The result includes it only for sizing and short buffers. */
+forge_rt_status forge_rt_get_environment_variable_w(forge_rt_instance *, forge_rt_thread_token,
+                                                    uint64_t name, uint64_t buffer,
+                                                    uint32_t capacity, uint32_t *result,
+                                                    forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
 
 /* Caller-owned Win64 critical-section storage, scoped to the active managed process. */
 forge_rt_status

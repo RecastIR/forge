@@ -307,6 +307,53 @@ tail_count_wrapper:
     jmp TailByte
 .seh_endproc
 
+# WideProbe has GetEnvironmentVariableW's shape: name, output and capacity in UTF-16 units.
+.macro wide_spill name, capacity
+begin \name, 72
+    leaq message(%rip), %rax
+    movq %rax, 56(%rsp)
+    leaq wide_name(%rip), %rcx
+    leaq 48(%rsp), %rdx
+    movl $\capacity, %r8d
+    call *__imp_WideProbe(%rip)
+    movq 56(%rsp), %rcx
+    call *__imp_lstrlenA(%rip)
+finish 72
+.endm
+# Five units reach the saved pointer at 56 only when the capacity is counted in bytes.
+wide_spill wide_stale_spill, 5
+wide_spill wide_disjoint_spill, 4
+
+.macro wide_call name, input, output, capacity
+begin \name
+    leaq \input(%rip), %rcx
+    leaq \output(%rip), %rdx
+    movabsq $\capacity, %r8
+    call *__imp_WideProbe(%rip)
+finish
+.endm
+# One unit at output_head spans two writable sections. Only the low DWORD of R8 counts.
+wide_call wide_boundary, wide_name, output_head, 0x1234567800000001
+wide_call wide_readonly, wide_name, input_bytes, 1
+# The name's terminator lies in the next read-only section, within the three-unit limit.
+wide_call wide_name_boundary, wide_head, output_head, 0
+
+# The first argument supplies a capacity the compiler cannot bound.
+begin wide_dynamic
+    movl %ecx, %r8d
+    leaq wide_name(%rip), %rcx
+    leaq output_head(%rip), %rdx
+    call *__imp_WideProbe(%rip)
+finish
+
+# A zero capacity needs no output, so the first argument can be any address.
+begin wide_zero
+    movq %rcx, %rdx
+    leaq wide_name(%rip), %rcx
+    xorl %r8d, %r8d
+    call *__imp_WideProbe(%rip)
+finish
+
 .section .abia,"dr"
     .space 4095
 boundary_head:
@@ -323,6 +370,12 @@ output_head:
 .section .abie,"dr"
 gap_head:
     .ascii "A"
+.section .abif,"dr"
+    .space 4094
+wide_head:
+    .short 'A'
+.section .abig,"dr"
+    .short 'B', 0
 
 .data
 image_count:
@@ -330,6 +383,9 @@ image_count:
 .section .rdata,"dr"
 message:
     .asciz "saved"
+    .p2align 1
+wide_name:
+    .short 'A', 'B', 0
 .section .probe,"dr"
 input_bytes:
     .ascii "ABC"
