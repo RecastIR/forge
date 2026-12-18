@@ -187,3 +187,8 @@ measurement. This section was added with the report.
     prefix sizes fell by up to 18 positions. A table of every computed
     jump was added to bound what the reload argument borrows from the
     graph of `main`. No verdict changed.
+11. **The maintainer answered the policy question.** The answer was yes,
+    on 2026-12-18. The follow-up was scoped in a separate document. The
+    cell table gained three columns for that scope: operands that start
+    just below a cell, the cell's address as a literal, and code-section
+    bytes the ledger does not decode. The verdicts are as published.

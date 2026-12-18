@@ -99,16 +99,26 @@ def main():
     if mode == ["--cells"]:
         print("image\tcell\tsection\trelocated\tinitial_target\tcall_sites\tloads\t"
               "stores_with_known_destination\taddress_formed_by_lea\t"
-              "known_cells_pointing_at_it\tcells_with_unrecorded_value")
+              "known_cells_pointing_at_it\tcells_with_unrecorded_value\t"
+              "operands_starting_up_to_63_bytes_below\tliteral_rva_or_va_in_code\t"
+              "code_section_bytes_not_decoded")
         for name, image in images.items():
             _, known, _, unknown = closed(image)
             sites = [site for site in census.census(image) if site["shape"].startswith("cell-")]
             for cell in sorted({int(site["field"], 16) for site in sites}):
                 inside = range(cell, cell + 8)
-                loads = stores = leas = 0
+                loads = stores = leas = below = literal = 0
                 for pc in image.order:
                     at = image.rip(pc)
                     store = image.store(pc)
+                    # A wide access that starts below the cell can still cover it. So can an
+                    # operand that names the cell as a displacement from the image base.
+                    below += at is not None and cell - 63 <= at < cell
+                    text = image.rows[pc]["assembly"].split(" #")[0]
+                    numbers = {int(n, 0)
+                               for n in re.findall(r"(?<![\w.])(?:0x[0-9a-f]+|\d+)\b", text)}
+                    literal += at is None and any(n in inside or n - ledger.BASE in inside
+                                                  for n in numbers)
                     if store and store[0] == "image":
                         stores += store[1] < cell + 8 and cell < store[1] + store[2]
                     elif at in inside:
@@ -119,7 +129,8 @@ def main():
                       str(cell in image.relocations).lower(),
                       f"{known[cell]:#x}" if cell in known else "-",
                       sum(int(site["field"], 16) == cell for site in sites), loads, stores, leas,
-                      sum(value in inside for value in known.values()), len(unknown), sep="\t")
+                      sum(value in inside for value in known.values()), len(unknown), below,
+                      literal, len(image.undecoded), sep="\t")
         return
 
     if mode == ["--sets"]:

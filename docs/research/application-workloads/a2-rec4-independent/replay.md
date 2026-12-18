@@ -73,7 +73,7 @@ python3.12 -B -m tabnanny "$S"
 
 | Check built into the script | Fails when |
 | --- | --- |
-| `ledger.py` | The archive digest or size differs, a member exceeds 3 MB, or a row that no edge enters is anything but padding |
+| `ledger.py` | The archive digest or size differs, a member exceeds 3 MB, a row that no edge enters is anything but padding, or the inventory leaves a gap inside the code section |
 | `census.py` | The totals are not 134 and 126, or a site disagrees with its reviewed A2.1 edge label |
 | `obligations.py` | The modelled walk for Debug `3c88` does not stop at `42a3` after 24 positions and 23 edges, the settled walk through `main` is not 282 positions and 318 edge visits, or a computed jump has an edge list that differs from its guard bound plus one |
 | `targets.py` | A known candidate lies outside the image-closed set, or a table slot disagrees with its recorded value |

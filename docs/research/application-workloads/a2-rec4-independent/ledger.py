@@ -88,6 +88,16 @@ class Image:
         rows, functions, relocations = EXPECTED[name]
         require(len(self.rows) == rows and len(self.functions) == functions and
                 len(self.relocations) == relocations, f"{name} inventory shape")
+
+        # The inventory decodes the one executable section linearly from its start. Bytes it
+        # leaves at the end are data, and absence of a reference says nothing about them.
+        (_, at, end, _), = [section for section in self.sections if "x" in section[3]]
+        for pc in self.order:
+            require(pc == at, f"{name} inventory gap at {at:#x}")
+            at += int(self.rows[pc]["size"])
+
+        require(at <= end, f"{name} inventory overruns its section")
+        self.undecoded = range(at, end)
         self._index()
 
     def _index(self):

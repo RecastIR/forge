@@ -68,6 +68,7 @@ initialization and all 31 incoming edges to the option loop.
 [Can indirect-call recovery scale? Independent study (A2.REC.4)](research/application-workloads/a2-rec4-independent/README.md)
 classifies all 260 qrencode indirect calls, counts what each writable-cell proof still owes,
 and compares per-site proofs, shared proofs and checked target sets on the same evidence.
+It also records the maintainer's answer and the [scope of A2.REC.5](research/application-workloads/a2-rec4-independent/rec5-scope.md).
 
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.

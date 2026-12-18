@@ -11,6 +11,9 @@ never-stored, never-address-taken cell may be treated the same way is a
 policy question. This study recommends putting it to the maintainers and
 decides nothing.
 
+**Answered on 2026-12-18: yes.** The maintainer asked for the follow-up
+to be scoped. [Scope of A2.REC.5](rec5-scope.md) Nothing is implemented.
+
 [Application evidence](application.md) · [Strategy comparison](comparison.md) ·
 [Criteria fixed before measurement](protocol.md) · [Replay and checks](replay.md)
 
@@ -26,7 +29,7 @@ derived it from the recorded graph.
 | --- | ---: | --- |
 | Import slot: called from memory, an adjacent load or a held register | 84 / 65 | **Retain** |
 | Stack slot holding a saved import, reloaded before each call | 0 / 13 | **Retain** the per-site strategy. No rule exists at this pin. |
-| Writable local cell, adjacent load then register call | 37 / 0 | **Revise**, conditional on the maintainer decision below |
+| Writable local cell, adjacent load then register call | 37 / 0 | **Revise**, conditional on the maintainer decision below. The answer was yes. |
 | The same cell called from memory, held in a register or tail-jumped through | 0 / 36 | **Revise** on the same condition. These forms have no rule yet. |
 | Constructor list walked from memory | 1 / 1 | **Retain** |
 | Pointer table read by index | 4 / 4 | **Insufficient evidence**. The index bounds were not examined. |
@@ -62,6 +65,10 @@ One cell carries all 73 rows: MinGW's `__imp___acrt_iob_func`.
 * No relocated cell with a recorded value points at it. The archive does
   not record 42 Debug and 41 Release relocated values. The compiler can
   read them.
+* No operand starts within 63 bytes below it, and no instruction carries
+  its RVA or preferred address as a literal.
+* The ledger decodes the whole code section except its last 40 bytes,
+  which hold the constructor list.
 
 So only a store through a pointer that was computed from something else
 can change it. The whole-prefix proof exists to exclude that.
@@ -165,6 +172,12 @@ It changes guest-visible behaviour only where the live cell differs from
 its initial value: today no program is produced, and after a yes the
 program runs until that call and faults.
 
+**Answer.** Yes, given by the maintainer in the working session on
+2026-12-18 to a short form of this question. It is not yet recorded on a
+pull request. Scoping corrected the second point above: step 4 still has
+to confirm on the settled graph that no edge reaches the call around its
+load. [Scope](rec5-scope.md#what-was-approved)
+
 ## What a yes would buy
 
 [Counts by stage](comparison.md#application-progress) No edge has been
@@ -186,25 +199,26 @@ the proof, not on a count of applications.
 
 ## One follow-up
 
-**Proposed A2.REC.5 · Answer the question above, then measure it once on
-Debug.**
+**A2.REC.5 · Admit load-only cells on a checked target, then measure it
+once on Debug.** [Full scope](rec5-scope.md)
 
-If the answer is yes: on an isolated experimental branch, admit the
-adjacent-load form for cells that meet the condition. Keep steps 1 and 2
-and the live check. Run the walk as a diagnostic only. Add no service,
-operand form or limit.
+The answer was yes. On a draft branch, admit the adjacent-load form for
+cells that meet the condition. Keep steps 1 and 2 and the live check. Run
+the walk as a diagnostic in the observer only. Add no service, operand
+form or limit.
 
 * **Checkpoint.** The existing Debug observer records the edge
   `3c88 → 1aa50` after settle and partition, and reports a first refusal
   that is not the cell proof. Release is expected to stop at `17901`
   unchanged. Record both.
-* **Stop** at the first of: a fixture for a
-  [named control](named-controls.tsv) fails; the edge does not survive
-  publication on the first attempt; the new first refusal is recorded. Do
-  not pursue that refusal in the same assignment.
+* **Stop** at the first of: the image scan finds a reference that fails
+  the cell; a fixture for a [named control](named-controls.tsv) fails;
+  the edge does not survive publication on the first attempt; the new
+  first refusal is recorded. Do not pursue that refusal in the same
+  assignment.
 
-If the answer is no: record `3c88` as refused by policy and commission no
-further prefix lemmas for it.
+Had the answer been no, `3c88` would have been recorded as refused by
+policy, with no further prefix lemmas commissioned for it.
 
 ## Memory and Resource Safety
 
