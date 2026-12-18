@@ -83,7 +83,7 @@ question by translating everything.
 | --- | --- | --- | --- | --- |
 | **K0** Forge proofs and bounded tables | Decoded operands, relocated cells, table extents, per site | A proof that the site reaches one target or one bounded table | The proved targets only. Their facts were derived for the enumerated callers. | No build. A retained check faults if the proof was wrong. |
 | **K1** Shared static analysis | The same | The same premises, summarized once | The same | The same |
-| **K2** #153's guarded initial target | The relocated initial value of a cell that the image only loads. At #153's pin the condition was that "no decoded instruction stores to or takes the address of" the cell. The rule approved since replaces it with [L1 to L4](forge.md#what-was-approved-on-153-and-what-was-not), which read every executable byte and every relocation *([corrected, A3](corrections.md#a-decision-record))*. | Nothing. The initial value is a well-founded guess. | The one target, in the adjacent-load form | Control fault before the frame changes. Its record holds the fault class only. |
+| **K2** #153's guarded initial target | The relocated initial value of a cell that the image only loads. At #153's pin the condition was that "no decoded instruction stores to or takes the address of" the cell. The rule the scope note sets for its experiment replaces it with [L1 to L4](forge.md#what-was-approved-on-153-and-what-was-not), which read every executable byte and every relocation *([corrected, A3](corrections.md#a-decision-record))*. | Nothing. The initial value is a well-founded guess. | The one target, in the adjacent-load form | Control fault before the frame changes. Its record holds the fault class only. |
 | **K3** Function-level lookup | x86recomp: a disassembler's function list, exports and a per-game manifest ([L200–L202][x86-list]). N64Recomp: supplied symbols ([README][n64]). | The supplied list | Every listed function: one body per function over a context structure | x86recomp: fatal, with the address ([L28–L32][x86-goals]). N64Recomp: left to the runtime's lookup, n/s. |
 | **K4** rev.ng block dispatch | Constants in code and data that pass an executable-address test, plus fall-through and call-site successors. A value analysis also covers the program counter written before each exit, indirect calls included, and may enumerate that exit's targets ([trace](revng.md#what-decides-which-guest-addresses-receive-a-translation)) *([corrected, B3](corrections.md#b-revng-trace))*. | Nothing. Measured in 2016 at 89.56% to 95.37% of a reference (published). | `root`: every registered block start. Isolated: every function entry. | `root`: print and abort. Isolated, as emitted IR: `unreachable` at an indirect call, and a host return at an indirect tail jump. |
 | **K5** ElevatorII superset | No discovery. Every byte offset of the text is decoded. | Construction, for targets inside the translated text | Every offset: 33 pinned values are canonical at each boundary | n/s for an offset that is out of range or does not decode |
@@ -192,7 +192,9 @@ separate them on the miss path only. rev.ng makes exactly this test
 fault does not carry the live value, so such a test needs new emission as
 well. Whether Forge should locate the fault at all, and whether it should
 report the two cases differently, are decisions for the maintainer.
-Neither #153's scope note nor #156 raises the first.
+Neither #153's scope note nor #156 at `c906f759` raised the first. #156's
+later report lists it as an open need
+([dated note](forge.md#a-later-revision-of-156)).
 
 ## Combinations that change an outcome
 
@@ -429,8 +431,9 @@ None of the 49 Debug or 48 Release transfers is one.
 
 That is all the follow-up establishes for this helper. It is a **static
 inference** from the rules and the archived instruction rows. Both builds
-stop in recovery at the evidence base, so Forge admitted no fact, lost
-none and gained no call site.
+stop in recovery at the evidence base, so Forge admitted no fact and
+gained no call site. "Admitted facts lost per call site gained" is
+unmeasured, not zero.
 
 ## Application effect
 
@@ -453,7 +456,7 @@ Where each remaining obligation goes:
 | TLS callbacks | Reject the cell proof at the PE entry. Their dispatch is a separate contract. | Stop gating the call. The dispatch contract stays open. |
 | Startup stack probe at `c929` | Open | Open, unchanged |
 | Switch guards in Release `main` | Two of three match no documented form. Nothing in `main` can publish. | Open, unchanged. The frozen experiment on #129 staged all thirteen reloads and still stopped at the jump `175d2`. |
-| New under K2 | — | A build-time marking of every checked site. The scope note asks for it. At #156 the recovered call carries the flag and only a test executable prints it. No run-time attribution is specified. |
+| New under K2 | — | A build-time marking of every checked site. The scope note asks for it. At #156's `c906f759` the recovered call carried the flag and only a test executable printed it. Its later report says readiness prints the basis as static evidence and that run-time attribution is not built ([dated note](forge.md#a-later-revision-of-156)). |
 | New under K0+K3 | — | An entry requirement for every set member that is read from its own body, a per-site filter that does not depend on discovery order, evidence that each listed member can occur, a located miss, and a readiness report that marks such sites as unproved |
 
 **P4 held.** Granting the exact target at both anchors leaves TLS, startup, switch
@@ -649,10 +652,13 @@ it admits for refusals elsewhere.
 
 * **Seven rules consult a caller, not three groups.** Caller constants,
   registration wrappers and address facts were not listed.
-* **For one helper, the register side is settled by reading.** The two
-  cell targets are one function, `__acrt_iob_func`. One fact in it rests
-  on callers: ECX is defined at entry. All 49 Debug and 48 Release
-  transfers that enter it write ECX first. As published, this bullet read
+* **For one helper, the recorded transfers supply the one register it
+  reads.** The two cell targets are one function, `__acrt_iob_func`. One
+  fact in it rests on callers: ECX is defined at entry. All 49 Debug and
+  48 Release transfers that enter it write ECX first, the Release tail
+  jump at `1852` included, and all 72 call continuations read RAX. That
+  is read from the instruction rows. It is not an admission. As
+  published, this bullet read
   "No admitted fact is lost per call site gained" and counted 47 Release
   sites. Nothing was admitted or gained, because both builds stop in
   recovery, and the Release count left out the tail jump at `1852`
@@ -666,8 +672,10 @@ it admits for refusals elsewhere.
 
 As published, this section concluded: "So at the two cell targets K0+K3
 costs a table and a per-site filter, not proofs." That is withdrawn. The
-count settles the register side for one helper and
-[leaves the rest open](#what-a-checked-set-costs).
+count reads the register side for one helper. Whether another member can
+occur, whether a set covers every legal destination, whether it can be
+defined independently of discovery order and what it costs in total all
+[stay open](#what-a-checked-set-costs).
 
 **How it was defined.** One read-only pass per build, with no change
 to admission. For each member of the image-closed set, count the admitted
@@ -796,7 +804,7 @@ Nothing here is a reason to bring it forward.
 | Contract | K2 and K0+K3 |
 | --- | --- |
 | [REC §5.2][rec52], current contract text: "This investigation adds no dispatcher, interpreter, JIT, speculation or trap-based substitute for a missing destination." | **Conflict, narrower than first stated.** Both use a fault in place of a missing destination, and K0+K3 is also a dispatcher. The sentence is scoped to the REC.1 investigation, and the one before it lets existing bounded proofs "satisfy their own contracts". It does not forbid a later decision. |
-| [Cell contract][cell], current contract text: the live check "cannot supply missing recovery evidence" | **Conflict.** Under both, the check is all the evidence there is for values outside the set. This is the sentence the approval has to rewrite. |
+| [Cell contract][cell], current contract text: the live check "cannot supply missing recovery evidence" | **Conflict.** Under both, the check is all the evidence there is for values outside the set. This is the sentence that accepting the rule would have to rewrite. |
 | [REC-08][rec08], a historical assessment in the INT.1b capability matrix: prerequisite "Finite sound target set", exclusion "computed function-pointer targets" | **Not met, and not governing.** K2's set of one is finite and not shown sound. K0+K3's set is finite and not shown complete. The matrix is a review snapshot at baseline `9f292d08` and says the canonical architecture keeps authority *([corrected, A6](corrections.md#a-decision-record))*. |
 | CPU.0 [§4.4][cpu44]: do not "introduce arbitrary target execution to overcome a missing proof" | K2 runs one validated entry. K0+K3 runs validated entries only. Neither runs an arbitrary target. Whether a validated set counts is a reading for the maintainer. |
 | [REC D4][recd4]: typed edges with target-knowledge states and an explicit unknown remainder | **Fits.** A set edge whose remainder faults is already representable. |
@@ -805,8 +813,9 @@ Nothing here is a reason to bring it forward.
 | Runtime ownership | No new owner. The miss uses core's existing control fault. The table is module-owned, like a bounded table. |
 
 The conflict is one policy with two instances. It is the same decision
-both drafts name. One instance has since been answered on #153, for a
-load-only cell in the adjacent-load form. The general policy has not, and
+both drafts name. One instance has since been allowed as an experiment on
+#153, for a load-only cell in the adjacent-load form. That is not
+production acceptance. The general policy has not been answered, and
 neither older passage has been amended
 ([record](forge.md#the-policy-texts-the-approval-touches)).
 

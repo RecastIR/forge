@@ -1,8 +1,33 @@
 # What an unknown caller would cost on the two frozen builds
 
-Follow-up to [A2.REC.5](../a2-rec5/README.md#one-follow-up). It answers
-the question that study left as its
+Follow-up to [A2.REC.5](../a2-rec5/README.md#one-follow-up), on the
+question that study left as its
 [most consequential unknown](../a2-rec5/comparison.md#the-most-consequential-unknown).
+
+**It does not answer that question.** The follow-up was defined to report
+one figure: admitted facts lost per call site gained. Both builds stop in
+recovery, at `3c88` and `17901`, before any function counted here is
+admitted. Forge therefore held no admitted fact to lose and gained no call
+site. The figure was not measured. It is not zero.
+
+What the count could establish is narrower. It is read from the archived
+instruction rows and from the rules as written.
+
+* The two cell targets are one helper. One fact in its body rests on its
+  callers: ECX is defined at entry. ECX is written before every recorded
+  transfer into it: 49 in Debug and 48 in Release, counting the Release
+  tail jump at `0x1852`.
+* All 72 call continuations after a call through the cell read RAX.
+
+Four things stay open: whether any other member can occur at a cell site,
+whether a set covers every legal destination, whether the sets can be
+defined without depending on discovery order, and what a set costs in
+total. The reversal condition the study fixed in advance is not met.
+
+As first published, this lead said the note "answers" the question. The
+[summary](../a2-rec5/README.md) and the
+[dispositions](../a2-rec5/corrections.md#editorial-pass) say it does not,
+and the lead now agrees with them.
 
 **Research only. A read-only count.** Nothing was implemented, built or
 executed. No admission rule, limit, hold or quarantine changed. Every
@@ -26,10 +51,10 @@ The two cell targets are the same function in both builds:
 **This is a static inference about one helper**
 *([corrected, F1](../a2-rec5/corrections.md#f1-caller-knowledge))*. Both
 builds stop in recovery at the evidence base, at `3c88` and `17901`. Forge
-admitted no fact in either, so none was lost and no call site was gained.
-As published, this table had the row "Admitted facts lost per call site
-gained: 0 per 37, 0 per 35". That row named a measurement that was not
-made. It is withdrawn.
+admitted no fact in either, so there was nothing to lose and no call site
+to gain. As published, this table had the row "Admitted facts lost per
+call site gained: 0 per 37, 0 per 35". That row named a measurement that
+was not made. It is withdrawn, and the figure stays unmeasured.
 
 | Read from the archived instruction rows | Debug | Release |
 | --- | ---: | ---: |
@@ -252,10 +277,12 @@ entry fact. What a set adds is other members.
 
 ## The image-closed set, member by member
 
-#153 [counts][s153-sets] 32 members per build and says 31 are recorded
-entries. Deriving the list again from the archive gives the same counts,
-and names the odd one: `__CTOR_LIST__`, a data label inside `.text` that a
-`.refptr` cell points at. It is not code and cannot be a member.
+#153 [counts][s153-sets] 32 named addresses per build, calls them
+members, and says 31 are recorded entries. Deriving the list again from
+the archive gives the same counts, and names the odd one:
+`__CTOR_LIST__`, a data label inside `.text` that a `.refptr` cell points
+at. It is not code and cannot be a member. So the set has 31 entries, and
+32 is a count of addresses.
 
 The other 31 are functions. The nineteen that are not mask functions are
 identical in the two builds once addresses are masked.
@@ -412,7 +439,7 @@ marked, and its
 | "Its tables do not say which member is not a recorded entry." | It is `__CTOR_LIST__`, which is data. |
 | A per-site filter is a part of K0+K3 | It is needed. Three members leave RAX undefined, and at least six besides the target are register-compatible. Forge's table analysis has no filter today. It meets every target. Register compatibility is not evidence that a member can occur at a site, and the count has none for any member but the initial target. |
 | The count would show whether K0+K3 "costs a table" | It cannot. It reaches the register side for one helper. Address facts, the upper bound of each site's set, discovery order, code growth and run-time cost are all outside it. Filter design and experiments are later work. |
-| "What an unknown caller costs in Forge. Unmeasured. It decides between a single guarded target and a set." | A site that lists a member does not make its callers unknown, so the question was put wrongly. For the one helper the register side is settled by reading. What separates a single guarded target from a set is the filter, the evidence that a member can occur, and the policy for a replaced pointer. |
+| "What an unknown caller costs in Forge. Unmeasured. It decides between a single guarded target and a set." | A site that lists a member does not make its callers unknown, so the question was put wrongly. For the one helper the register side was read: every recorded transfer writes ECX, and every call continuation reads RAX. That is not an admission. What separates a single guarded target from a set is the filter, the evidence that a member can occur, and the policy for a replaced pointer. |
 
 The study's verdicts are not restated here. The rows marked
 **insufficient evidence** stay so: for the pointer tables and the cursor
@@ -471,7 +498,7 @@ filter. No owner, borrow or lifetime is involved, and none changes.
 | Check | Result |
 | --- | --- |
 | Archive hash against `SHA256SUMS` | Matches `24a433e3…` |
-| Member list against #153's `sets.tsv` | Same counts in both builds: 99 and 98 relocated cells, 25 known code cells, 4 addresses formed by LEA, 32 members, 31 recorded entries |
+| Member list against #153's `sets.tsv` | Same counts in both builds: 99 and 98 relocated cells, 25 known code cells, 4 addresses formed by LEA, 32 named addresses, 31 recorded entries |
 | Site list against #153's `sites.tsv` | 37 and 35 cell sites, 13 and 26 other sites |
 | Transfers into the helper, recounted for the corrections | 12 direct calls in each build, 37 and 35 calls through the cell, one Release tail jump: 49 and 48. The archive's `initial-iob` rows are 37 and 34. |
 | ECX before each of the 49 and 48 transfers | Written in the same straight-line run in every case, 1 to 5 rows earlier, with no branch target after the write |

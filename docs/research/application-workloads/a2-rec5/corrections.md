@@ -205,6 +205,32 @@ The full list, with the effect of each on the verdict, is in the
 None of them touches "do not adopt rev.ng's block dispatch": its raw use
 of guest addresses is read directly from source.
 
+## Editorial pass
+
+*Made on 2026-12-18, from `cdc5846d`.* No item above was reopened, and no
+disposition was reworded. Five passages were made to agree with them.
+
+| What | Before | Now | Where |
+| --- | --- | --- | --- |
+| The caller study's lead | It said the note "answers" the most consequential unknown. The summary and F1 said the requested measurement could not be made. | It says "admitted facts lost per call site gained" was not measured, because both builds stop in recovery. It lists what the count could establish: ECX written before each of the 49 and 48 recorded transfers into one helper, the Release tail jump at `0x1852` included, and RAX read on all 72 call continuations. | [Lead](../a2-rec5-callers/README.md), [result](../a2-rec5-callers/README.md#result) |
+| "Settled by reading" | The comparison and the count called the register side "settled" for one helper. | Read, not admitted. Occurrence, coverage, discovery order and total cost are named as open. The 32 named addresses, the 31 entries and the conditional bounds of 73 and 72 are unchanged. The reversal condition stays unmet. | [Comparison](comparison.md#the-most-consequential-unknown), [count](../a2-rec5-callers/README.md#what-this-changes-in-the-study) |
+| The #153 answer | "Approved narrowly", which could be read as acceptance of the rule. | A working-session yes to one experiment in the adjacent-load form: synthetic fixtures and one Debug measurement, in a draft that may not be described as supported. It is not production acceptance and gives no authority for the Release forms. The Debug row reads "revise, conditional on the open decisions". | [Summary](README.md#decisions-reserved-for-the-maintainer), [grounding](forge.md#what-was-approved-on-153-and-what-was-not) |
+| #156 | Statements in the present tense, pinned in some places only. | Every observation is marked as of `c906f759`. One dated note links the later report at `d7280ead` for the term **guarded initial target**, static reporting, the run-time attribution gap and its standing. | [Dated note](forge.md#a-later-revision-of-156), [record](references.md#an-implementation-draft-opened-after-the-count) |
+| Unknown 6, the effect of the V3 reading | "It does not change the recommendation, which the approval already covers." | If attribution to a class is not enough, the Debug revision first needs the fault to carry the call site and the live value. The reading stays with the maintainer. | [Unknowns](README.md#unresolved-evidence) |
+
+**How to read the dispositions above.** Where they say "approved" or
+"the approval", they mean the session answer as this section describes
+it. Where they speak of #156, they mean `c906f759`.
+
+**Not changed.** The protocol's criteria, predictions and pins. The dated
+amendments. Every disposition for F1 to F3, A to D and the addenda. Every
+figure. The architecture verdict and the recommendations for the other
+call shapes.
+
+**Remaining ambiguity.** Two points, both left with the maintainer:
+whether a fault attributed only to its class satisfies V3, and whether
+the experiment's one instance is acceptable in production.
+
 ## Checks
 
 | Check | Result |

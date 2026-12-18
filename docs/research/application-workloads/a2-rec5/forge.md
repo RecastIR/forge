@@ -77,7 +77,8 @@ decoded instruction stores to or takes the address of: admit the relocated
 initial target without step 3, keep the existing full-width comparison
 before the frame changes, and raise a control fault for any other value.
 That condition was later replaced by one defined on the image alone. The
-rule as approved is [below](#what-was-approved-on-153-and-what-was-not).
+rule as the scope note sets it for its experiment is
+[below](#what-was-approved-on-153-and-what-was-not).
 
 The guard is sound in one direction only. Every execution that continues
 past it took the admitted target, so no wrong body runs and every fact the
@@ -150,7 +151,19 @@ pull request". #153 had no comment or review when this section was
 corrected, so that record is still owed
 *([corrected, A1 to A4](corrections.md#a-decision-record))*.
 
-**The rule approved is narrower than the question.** A cell is
+**The yes is to an experiment.** The note opens: "This is the scope of
+the next assignment. Nothing in it is implemented." The assignment "adds
+one admission basis" to the cell contract, "proves it on synthetic
+fixtures and measures it once on the Debug image", and "ends at the first
+new refusal". Under the limits it carries forward, "the change stays a
+draft. Nothing in it may be described as supported." So the session
+answer allows that experiment, on the adjacent-load form. It is not
+acceptance of the rule for production. It authorizes nothing for the
+Release forms, which the note leaves out by name. This study writes "the
+approval" and "approved" in that sense only, after the note's own
+heading, "What was approved".
+
+**The rule the note scopes is narrower than the question.** A cell is
 *load-only* when four conditions hold, each a function of the image and
 the cell and none of what discovery has decoded:
 
@@ -174,12 +187,13 @@ Still with the maintainer, in the note's own list: the durable record on
 #153, clearance to read the two private images, the allocation, and how to
 amend the two accepted policy passages.
 
-**What stays open after the yes.** The approval is one instance of the
-decision this section describes. It settles a writable local cell that
-the image only loads, called in the adjacent-load form, with one admitted
-target. It does not settle whether a fault may stand in for a missing
-destination at any other transfer, for any larger set, or for the same
-cell reached through another operand form.
+**What stays open after the yes.** The answer covers one experiment on
+one instance of the decision this section describes: a writable local
+cell that the image only loads, called in the adjacent-load form, with
+one admitted target. It does not settle whether that instance is
+acceptable in production. It does not settle whether a fault may stand in
+for a missing destination at any other transfer, for any larger set, or
+for the same cell reached through another operand form.
 
 ### #156: experimental evidence that came later
 
@@ -187,7 +201,11 @@ cell reached through another operand form.
 branch. It was read for these corrections. It is not part of this study's
 evidence base, and nothing in the comparison depends on it.
 
-| | What #156 reports about itself |
+**Everything in this table is as of `c906f759`.** The branch has moved
+since. What changed is in the [dated note](#a-later-revision-of-156)
+below, and the table is kept as it was read.
+
+| | What #156 reported about itself at `c906f759` |
 | --- | --- |
 | Standing | "Synthetic evidence only. The application checkpoint has not run, and nothing here is supported." |
 | Built | The rule in recovery with its diagnostic, the contract text and a decision-log entry. 36 synthetic contract tests passed, plain and sanitized. |
@@ -198,10 +216,30 @@ evidence base, and nothing in the comparison depends on it.
 | TLS | Recovery no longer refuses a load-only cell because of TLS callbacks. Executable generation still refuses any image that has them, and both `qrencode` images have two. |
 | Waiting for the maintainer | Clearance for the private images, the form of the policy amendment, whether the strict literal rule stands, and the durable record. |
 
-So after #156 the Debug rule exists as code that has passed synthetic
-tests. Whether it admits `3c88` on the real image is not observed. Its
-miss has never executed. Its effect on Release is nil by scope, and the
+So at `c906f759` the Debug rule existed as code that had passed synthetic
+tests. Whether it admits `3c88` on the real image was not observed. Its
+miss had never executed. Its effect on Release was nil by scope, and the
 strict literal rule would work against extending it there.
+
+#### A later revision of #156
+
+*Noted on 2026-12-18. Not part of the evidence base. Nothing above was
+changed to match it.*
+
+#156's branch moved to `d7280ead` after the table above was written. Its
+[report at that revision][impl-later] was read for the points below and
+for nothing else.
+
+| Point | What the later report says |
+| --- | --- |
+| The term | It no longer calls the cell *load-only*: "That name claimed more than the scan shows." The basis is now a **guarded initial target**. The scan excludes only the references the image itself makes, so a store through a computed alias can still install another legal pointer. This study keeps "load-only" for the proposal as the scope note and the first report wrote it. Its own protocol already named the candidate K2 "#153's guarded initial target". |
+| Static reporting | Readiness output now carries the admission basis with the call, and both renderers print it. The report calls those rows static: "They say where a guard exists and what it expects. They are never a fault that a run observed." This replaces the *marking* row above, which is true of `c906f759` only. |
+| Run-time attribution | [Still a gap][impl-attr]. "The recorded fault holds neither the call site nor the live value." A run that stops there cannot tell a legal replacement from an invalid address, or this guard from another control check. Closing it "changes emission and the runtime ABI". The report lists it as an open need and has not started it. |
+| Standing | Unchanged in kind: experimental, synthetic evidence only, the application checkpoint pending clearance, no executed control for the fault side. It says the working-session answer "allowed this experiment" and "is not an approval of the basis". |
+
+None of this changes a figure or a recommendation here. Whether the
+class-only fault satisfies this study's veto V3 stays with the
+maintainer.
 
 ### The policy texts the approval touches
 
@@ -361,6 +399,8 @@ is taken. That split is the subject of the [comparison](comparison.md).
 
 [scope]: https://github.com/RecastIR/forge/blob/9d8e0d56012e747710d8d4a0a5078494d270cb84/docs/research/application-workloads/a2-rec4-independent/rec5-scope.md
 [impl]: https://github.com/RecastIR/forge/blob/c906f759b32bd573fe02e5bc39a8bbdb063e5d12/docs/research/application-workloads/a2-rec5-load-only/README.md
+[impl-later]: https://github.com/RecastIR/forge/blob/d7280ead3bb8963923148cbcbff038b5a6d4a3db/docs/research/application-workloads/a2-rec5-load-only/README.md
+[impl-attr]: https://github.com/RecastIR/forge/blob/d7280ead3bb8963923148cbcbff038b5a6d4a3db/docs/research/application-workloads/a2-rec5-load-only/README.md#runtime-attribution
 [s152-head]: https://github.com/RecastIR/forge/blob/1269f9182dd6345993101a90b4e0402c195eb122/docs/research/application-workloads/a2-rec4-guard/README.md?plain=1#L3-L16
 [s152-walk]: https://github.com/RecastIR/forge/blob/1269f9182dd6345993101a90b4e0402c195eb122/docs/research/application-workloads/a2-rec4-guard/README.md?plain=1#L128-L147
 [s153-readme]: https://github.com/RecastIR/forge/blob/52036818671fa82b6c3c03a4326e0f5254681882/docs/research/application-workloads/a2-rec4-independent/README.md?plain=1#L104-L111

@@ -250,8 +250,9 @@ How this study treats it:
 * **The answer is stated as the note records it.** As published, this
   study did not rely on the reported answer and wrote every decision as
   open. That left its Debug recommendation behind the record. It is
-  corrected: the yes is reported with the limits the note gives it, the
-  durable record is reported as owed, and the
+  corrected: the yes is reported with the limits the note gives it, as
+  an answer that allows one experiment and not as production acceptance,
+  the durable record is reported as owed, and the
   [reserved decisions](README.md#decisions-reserved-for-the-maintainer)
   are split into what was answered and what was not
   *([corrected, A1 and A2](corrections.md#a-decision-record))*. This study
@@ -264,8 +265,9 @@ How this study treats it:
   would call the new target.
 * **They did disagree on scope, and this study was the broader one.** It
   proposed one rule "keyed on the checked live value" that would also
-  cover the Release operand forms. The approved rule is keyed on the
-  adjacent producer and excludes those forms. That proposal is withdrawn
+  cover the Release operand forms. The rule the note scopes is keyed on
+  the adjacent producer, and the note leaves those forms out by name. The
+  session answer does not authorize them. That proposal is withdrawn
   *([corrected, A4](corrections.md#a-decision-record))*.
 * **One point in it improves on this study's reading.** The condition is
   made a function of the image and the cell alone, by reading every
@@ -326,9 +328,16 @@ pushed. It showed one more.
   evidence only. The application checkpoint has not run, and nothing here
   is supported."
 * **It is the implementation that #153's later commit scoped**, by its
-  title, base and report. The decision it implements is the narrow one
-  recorded in the scope note. This study no longer writes that instance
-  as open *([corrected, A1](corrections.md#a-decision-record))*.
+  title, base and report. What it implements is the experiment the scope
+  note records. This study no longer writes that instance as unanswered,
+  and does not write it as accepted
+  *([corrected, A1](corrections.md#a-decision-record))*.
+* **Its branch has moved since.** On 2026-12-18 its head was `d7280ead`,
+  three commits after `c906f759`, and its title had changed from "Admit
+  load-only writable cells on a checked target" to "Evaluate guarded
+  initial targets for writable cells". Every observation above is as of
+  `c906f759`. The later report was read for one
+  [dated note](forge.md#a-later-revision-of-156) and for nothing else.
 * **It changes two files the count cites by line**, `local_call.cpp` and
   `recovery.cpp`. The count's line ranges are for `31ee52a3`, the base of
   this branch, where they hold.
@@ -359,6 +368,11 @@ the three was opened, and nothing in this study comes from them.
   listing above. A trial merge of this branch with each of the three
   heads, and with the heads of #154 and #156, produced a tree with no
   conflict. `git merge-tree` reports that without any file being read.
+* **A fourth appeared later.** #160, "A2.REC.6a · Derive the sealed
+  eight-way call bound and test late arrivals", was open with base
+  `codex/a2-rec6-aot-call-coverage` when the list was read for the
+  editorial pass. Only that line of metadata was seen. Its files were not
+  listed, and it is outside this study.
 
 ## Repeating the checks
 

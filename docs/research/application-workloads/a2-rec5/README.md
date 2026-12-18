@@ -21,22 +21,38 @@ this study behind on the decision record, wrong on several rev.ng and
 ElevatorII facts, and in contradiction with itself on two points. Every
 item was checked against primary sources and is answered in the
 [dispositions](corrections.md). Corrected passages are marked where they
-stand.
+stand. An editorial pass the same day made the follow-up's lead agree with
+this summary, tied the #153 answer to its experiment and dated the #156
+observations ([record](corrections.md#editorial-pass)).
 
 | | After the corrections |
 | --- | --- |
 | **Survives** | The architecture verdict: retain, and do not adopt block dispatch or superset coverage. The recommendations for import slots, stack reloads, the constructor list, pointer tables and cursor walks. |
-| **Changes** | The Debug cell shape is no longer written as an open question: a narrow rule for it is approved in #153's scope note. The Release cell forms move from "revise on the same condition" to **insufficient evidence**. The reversal condition for a set of entries is **not met**, where the study had said it was. |
+| **Changes** | The Debug cell shape is no longer written as an open question: #153's scope note records a working-session yes to one experiment on it. That is not production acceptance. The Release cell forms move from "revise on the same condition" to **insufficient evidence**. The reversal condition for a set of entries is **not met**, where the study had said it was. |
 | **Withdrawn** | "A looked-up function has an unknown caller", for a per-site set. "No admitted fact is lost per call site gained." "A set costs a table and a filter, not proofs." K0+K3 as "the only design" that preserves a replaced pointer. The 5.20 MiB and 4.58 MiB superset estimates. The "price" of rev.ng's entry contract. |
 
 **The decision on #153.** #153's later commit `9d8e0d56` holds a
-[scope note][scope] that records one approval: a writable local cell that
-the image only loads may be admitted on its relocated initial target, in
-the adjacent-load form, without the prefix proof. The note says the answer
-was given in a working session and that a durable record on a pull request
-is still owed. [#156](https://github.com/RecastIR/forge/pull/156)
-implements that rule and reports synthetic evidence only. As first
-published, this study wrote the decision as open. That is corrected
+[scope note][scope] that records one answer, given in a working session:
+yes to an experiment. In it a writable local cell that the image only
+loads, called *load-only*, is admitted on its relocated initial target, in
+the adjacent-load form, without the prefix proof. The note scopes the
+experiment as an assignment: prove the rule on synthetic fixtures, measure
+it once on the Debug image, and end at the first new refusal. It says the
+change "stays a draft" and that "Nothing in it may be described as
+supported". It leaves the Release operand forms out by name, and says a
+durable record on a pull request is still owed.
+
+So the answer allows one experiment. **It does not accept the rule for
+production, and it does not authorize the Release forms.** Where this
+study writes "the approval" or "approved", after the note's own heading,
+it means that answer and no more.
+
+[#156](https://github.com/RecastIR/forge/pull/156) implements the
+experiment. Every statement about #156 in this study is about its
+revision `c906f759`, where it reports synthetic evidence only, unless it
+names a later one
+([dated note](forge.md#a-later-revision-of-156)). As first published,
+this study wrote the decision as open. That is corrected
 [below](#decisions-reserved-for-the-maintainer) and in
 [Forge grounding](forge.md#what-was-approved-on-153-and-what-was-not).
 
@@ -62,8 +78,8 @@ The shapes are the seven rows of #153's census. Sites are Debug / Release.
 | --- | ---: | --- | --- |
 | Import slot, called from memory, an adjacent load or a held register | 84 / 65 | **Retain** | The loader-published slot fixes the exact target. Every design studied tests imports first. Nothing is gained by changing it. |
 | Stack slot holding a saved import, reloaded before each call | 0 / 13 | **Retain** the proof of the exact target. A rule is missing, not a design. | The slot is fully redefined inside the activation, so the proof is local. Its length has two measures: 6 to 90 intervening instructions (#153) and 9 to 93 proof states (#152). #152 reports 13 conditional identities, 13 provisional bindings in a frozen run and no finalized reload. A guard would change no outcome, because `main` cannot publish until its switch guards are admitted *([corrected, D2](corrections.md#d-forge-facts-and-framing))*. |
-| Writable local cell, adjacent load then register call | 37 / 0 | **Revise.** Approved narrowly, for a load-only cell, per #153's scope note. | The stop is a proof of the exact target whose cost is the whole program prefix. The check that makes a wrong target impossible already exists. **Status:** the durable record is owed. #156 has synthetic tests only. No application checkpoint has run, and no fault from a replaced pointer has been executed *([corrected, A1 to A3](corrections.md#a-decision-record))*. |
-| The same cell called from memory or a held register | 0 / 35 | **Insufficient evidence** | Changed from "revise on the same condition". The approval is keyed on the adjacent producer and excludes these forms. Neither form has a comparison today, so each needs lowering and ordering evidence of its own. No refusal has been measured at these sites: Release stops at `17901` first. #156's literal rule would refuse this cell as archived. The one tail jump through the cell is not a call and needs the tail-call frame contract as well *([corrected, A4](corrections.md#a-decision-record))*. |
+| Writable local cell, adjacent load then register call | 37 / 0 | **Revise**, conditional on the [open decisions](#still-open). A working-session yes allows one experiment on a load-only cell in this form, per #153's scope note. It is not production acceptance. | The stop is a proof of the exact target whose cost is the whole program prefix. The check that makes a wrong target impossible already exists. **Status:** the durable record is owed. At `c906f759`, #156 has synthetic tests only. No application checkpoint has run, and no fault from a replaced pointer has been executed *([corrected, A1 to A3](corrections.md#a-decision-record))*. |
+| The same cell called from memory or a held register | 0 / 35 | **Insufficient evidence** | Changed from "revise on the same condition". The session answer is tied to the adjacent-load experiment, and its scope note leaves these forms out by name. Nothing authorizes them. Neither form has a comparison today, so each needs lowering and ordering evidence of its own. No refusal has been measured at these sites: Release stops at `17901` first. #156's literal rule, as of `c906f759`, would refuse this cell as archived. The one tail jump through the cell is not a call and needs the tail-call frame contract as well *([corrected, A4](corrections.md#a-decision-record))*. |
 | Constructor list walked from memory | 1 / 1 | **Retain** | It is already a proved table with a per-site dispatch on the full guest address. |
 | Pointer table read by index | 4 / 4 | **Insufficient evidence** | An index-bound proof or a set of entries would each admit it. Neither was examined or priced. |
 | Cursor walks, a mutable callback cell, a service result | 8 / 8 | **Insufficient evidence** | For a cell the program writes at run time, no proof of an exact target can exist. Only a set of entries can run it, and what a set costs in Forge is [not established](comparison.md#what-a-checked-set-costs). |
@@ -110,7 +126,7 @@ wrong code runs**, with mechanisms it already has. It can guarantee that
 **the legal call is preserved** only where it proves the exact target or a
 complete table, or where it has compiled every destination the guest
 could name. Between those lies a stop at run time. Whether that stop is
-acceptable has been answered for one case and is open in general
+acceptable has been allowed for one experiment and is open as policy
 ([decisions](#decisions-reserved-for-the-maintainer)).
 
 **What a run-time choice costs in caller knowledge.** A site that chooses
@@ -208,7 +224,7 @@ small C program has one cell that the program itself writes, and seven
 more sites with no nameable target. Retaining on that evidence may be
 optimizing for the wrong workload.
 
-**To the approved revision.** It replaces "no program" with "a program
+**To the revision the experiment tries.** It replaces "no program" with "a program
 that may stop partway, with its earlier effects committed". The fault that
 stops it names its class and no call site or value. The
 [cell contract](../../../program-architecture.md#writable-local-pointer-cells)
@@ -230,8 +246,9 @@ function B into the cell through a computed pointer. Windows calls B. The
 translation runs to the call and stops with a control fault. No decoded
 store with a known destination does this in either build, but 317 stores
 through computed pointers precede `3c88` in the model and are not shown to
-miss the cell. The scope note accepts this outcome for a load-only cell
-and calls it "the approved change in guest-visible behaviour".
+miss the cell. The scope note accepts this outcome for the experiment on
+a load-only cell and calls it "the approved change in guest-visible
+behaviour".
 
 | Recommendation | Reverses if |
 | --- | --- |
@@ -250,11 +267,11 @@ Each item says what its answer would do to the verdict.
 | # | Unknown | Effect on the verdict |
 | --- | --- | --- |
 | 1 | **What a checked set costs in Forge.** Address facts, per-site eligibility, discovery order, code growth and run-time cost are all unpriced. The follow-up read the register side for one helper. | Keeps "insufficient evidence" on a set of entries. It cannot move to adopt or reject until these are examined. It does not touch the retain verdict. |
-| 2 | **Whether any member but the initial target can occur at a cell site.** No store, relocation or address formation is seen to put one there. | If none can, a set preserves nothing over the approved guard at those sites, and the set's case rests on other shapes. |
+| 2 | **Whether any member but the initial target can occur at a cell site.** No store, relocation or address formation is seen to put one there. | If none can, a set preserves nothing over the guarded initial target at those sites, and the set's case rests on other shapes. |
 | 3 | **The true size of the image-closed set.** #153 names 32 addresses per build, of which 31 are function entries. 42 and 41 relocated cells have no recorded value, so the bound is 73 and 72 entries. | Bounds storage only. No verdict depends on it. |
 | 4 | **Whether a per-site filter can be defined independently of discovery order.** Not examined. | If it cannot, a set of entries fails V8 and "insufficient evidence" becomes "do not adopt" for that form. |
-| 5 | **Anything at run time.** No guest has run under any strategy. There is no profile, no hot-call count, no emitted code size and no timing for either build. No fault from a replaced pointer has been executed, in #156 or anywhere. | Every cost statement about Forge stays an estimate or an argument. The approved Debug rule is unobserved on its fault side. |
-| 6 | **How the stop is attributed at run time.** Forge's control fault carries its class only. The protocol's veto asks for an "attributed" fault and does not say which attribution. | Decides whether the approved guard clears V3 as written. Left with the maintainer. It does not change the recommendation, which the approval already covers. |
+| 5 | **Anything at run time.** No guest has run under any strategy. There is no profile, no hot-call count, no emitted code size and no timing for either build. No fault from a replaced pointer has been executed, in either revision of #156 read here or anywhere. | Every cost statement about Forge stays an estimate or an argument. The approved Debug rule is unobserved on its fault side. |
+| 6 | **How the stop is attributed at run time.** Forge's control fault carries its class only. The protocol's veto asks for an "attributed" fault and does not say which attribution. | Decides whether the guard clears V3 as written. If attribution to a class is not enough, the Debug revision would first need the fault to carry the call site and the live value. Left with the maintainer. |
 | 7 | **The Release operand forms.** No lowering, no ordering evidence and no measured refusal. | Keeps that row at insufficient evidence. |
 | 8 | **What rev.ng's compiled program does** at a store of `undef`, at `unreachable`, and after an indirect tail jump. It was not built. | None on the verdict. V2 alone removes K4 in both forms, and it is read from source without the back end. |
 | 9 | **ElevatorII's miss and memory model, input-relative size, and translation cost.** Not stated in the paper. | None on the verdict, which rests on its entry contract. It leaves K0+K5's rank on a fixed-width guest open. |
@@ -266,32 +283,43 @@ Each item says what its answer would do to the verdict.
 This study decides none of them. The list is split by what the record
 shows *([corrected, A1 and A2](corrections.md#a-decision-record))*.
 
-### Answered, narrowly, per #153's scope note
+### Answered for one experiment, per #153's scope note
 
-**A load-only writable cell in the adjacent-load form** may be admitted on
-its relocated initial target without the prefix proof. A value that
-differs at the call raises a control fault, including a legal replacement
-written through a computed pointer. Steps 1 and 2 of the cell contract
-stay, and step 4 keeps one test: the settled graph must show the same
-single producer
+**An experiment on a load-only writable cell in the adjacent-load form.**
+The working-session answer lets recovery admit such a cell on its
+relocated initial target without the prefix proof, in a draft that proves
+the rule on synthetic fixtures and measures it once on the Debug image. A
+value that differs at the call raises a control fault, including a legal
+replacement written through a computed pointer. Steps 1 and 2 of the cell
+contract stay, and step 4 keeps one test: the settled graph must show the
+same single producer
 ([what was approved](forge.md#what-was-approved-on-153-and-what-was-not)).
 
+The answer does not accept the rule for production. The note says the
+change "stays a draft" and that "Nothing in it may be described as
+supported". It does not authorize the Release operand forms, which the
+note leaves out by name.
+
 This is the case this study listed as its decision 2, and one instance of
-its decision 1. The note itself says the answer "is not yet recorded on a
-pull request". #153 has no comment and no review.
+its decision 1, answered as an experiment. The note itself says the
+answer "is not yet recorded on a pull request". #153 has no comment and no
+review.
 
 **The build-time marking.** The note asks that the basis be recorded with
 the call, "so that reports separate a proved cell from a checked one".
-That answers the first half of this study's decision 3. #156 carries the
-flag. No readiness output prints it yet.
+That answers the first half of this study's decision 3 in direction. At
+`c906f759`, #156 carried a flag that no readiness output printed. Its
+later report says readiness prints the basis, as static evidence
+([dated note](forge.md#a-later-revision-of-156)).
 
 ### Still open
 
 1. **The durable record of that answer**, on #153 or elsewhere.
 2. **The general policy.** May a translated program stop at run time when
    the live value at an indirect transfer is outside the set compiled for
-   the site, where today the build is refused? One instance is answered.
-   The policy is not, and this study does not read the instance as the
+   the site, where today the build is refused? One experiment is allowed.
+   The policy is not answered, and neither is production acceptance of
+   that one instance. This study does not read the experiment as the
    policy.
 3. **How the two accepted policy texts are amended.** The cell contract
    says the live check "cannot supply missing recovery evidence". REC §5.2
@@ -303,19 +331,22 @@ flag. No readiness output prints it yet.
 4. **Run-time attribution.** The fault names its class. Whether it must
    also name the call site and the live value, and whether valid code that
    was not compiled for the site must be told from an address that is not
-   code. Neither the scope note nor #156 raises the first. Emission would
-   have to change.
+   code. Neither the scope note nor #156 at `c906f759` raised the first.
+   #156's later report lists it as an open need and has not started it.
+   Emission and the runtime ABI would have to change. Whether the
+   class-only fault satisfies the protocol's veto V3 is the maintainer's
+   reading to make.
 5. **The Release operand forms**: 33 calls from memory, 2 through a held
-   register and 1 tail jump. They are outside the approval. This study no
-   longer proposes one rule for them.
-6. **What #156 lists as waiting**, which is its own to raise: clearance
-   for the two private images, and whether its strict literal rule
-   stands. That rule would refuse `18170` as archived. Its other two
-   items are 1 and 3 above
+   register and 1 tail jump. The session answer does not authorize them.
+   This study no longer proposes one rule for them.
+6. **What #156 listed as waiting at `c906f759`**, which is its own to
+   raise: clearance for the two private images, and whether its strict
+   literal rule stands. That rule would refuse `18170` as archived. Its
+   other two items are 1 and 3 above
    ([as reported](forge.md#156-experimental-evidence-that-came-later)).
 7. **The stack reloads in Release.** A local proof as #152 describes, or
-   a guard. The approval covers neither. This can wait for the switch
-   guards.
+   a guard. The session answer covers neither. This can wait for the
+   switch guards.
 8. **Whether a checked set of entries is worth examining further.** The
    condition this study fixed for putting it forward was not met. It is
    listed so that the question is not lost, not because the evidence
@@ -389,9 +420,10 @@ read-only count.
   its tree.
 * Every statement about what Forge would admit, lose or gain at the two
   anchors is a reading of the rules. Both builds stop in recovery.
-* #156 was read for what it reports and for which files it changes. Its
-  code was not reviewed for correctness, and none of its tests was run
-  here.
+* #156 was read at `c906f759` for what it reports and for which files it
+  changes. Its code was not reviewed for correctness, and none of its
+  tests was run here. Its later revision `d7280ead` was read only for the
+  [dated note](forge.md#a-later-revision-of-156).
 * ElevatorII, x86recomp and N64Recomp were read as documents.
 * The combinations in the comparison are analyses. None exists as code.
 * Two builds of one C program from one toolchain. They say nothing about
@@ -433,6 +465,7 @@ No sanitizer ran. No component was instrumented or exercised.
 | Other external links | Every pinned GitHub file and commit exists. Five of six other links loaded when the study was published. The 2016 DOI redirects to its publisher, which refused the automated request. They were not all fetched again for the corrections. |
 | The rev.ng diagram | **Not rendered.** No renderer was installed. Its syntax was read by eye. |
 | Trial merges with the heads of #154, #156, #157, #158 and #159 | No conflict in any. Only the result was read. |
+| The editorial pass, from `cdc5846d` | The pull request's head and base, `main`, #153 and #154 had not moved. #156 had moved to `d7280ead`, and #160 had appeared and was not read. Links and anchors were checked again, and the counts 49 and 48, 72, 32 and 31, and 73 and 72 were compared across the files. |
 | Scope of the diff | Only this directory, the follow-up's directory and two entries in `docs/README.md` |
 | Whitespace | `git diff --check` passed |
 | Build, tests, format, lint, sanitizers, guest execution, hosted jobs, native qualification | **Not run.** Markdown only, and the study's constraints forbid them. |

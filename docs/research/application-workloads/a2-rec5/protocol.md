@@ -392,4 +392,18 @@ following were recorded as the evidence required them.
 No verdict on the architecture changed. Two recommendations and one
 reversal condition did, as the first, second and fourth rows say.
 
+### Editorial pass
+
+20. **An editorial pass was made on 2026-12-18, from `cdc5846d`.** It
+    reopened no item and reworded nothing above this line. The
+    follow-up's lead now agrees with the summary: the figure the
+    follow-up was defined to report was not measured. The answer recorded
+    in #153's scope note is described as a yes to one experiment. It is
+    not production acceptance and does not reach the Release forms.
+    "Approved narrowly", in the first row of the table above, is to be
+    read in that sense. Observations of #156 are marked as of `c906f759`,
+    and one dated note links its later revision `d7280ead`. #160 had
+    appeared and was not read.
+    [Record](corrections.md#editorial-pass)
+
 Prediction results are in [References](references.md#predictions).
