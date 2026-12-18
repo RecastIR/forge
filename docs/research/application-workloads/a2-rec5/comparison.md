@@ -52,9 +52,11 @@ sources examined settle it in only three ways:
    proof grows with the program prefix.
 2. **Cover everything.** K5 translates every byte offset, so no legal
    destination inside the text can be missing.
-3. **Cover a stated set and report the rest.** K2, K3 and K4 do this. Done
+3. **Cover a stated set and stop on the rest.** K2, K3 and K4 do this. Done
    with checks, it guarantees that no wrong code runs. It does not
-   guarantee that a legal call is preserved.
+   guarantee that a legal call is preserved. How much the stop reports
+   differs: x86recomp and rev.ng's `root` name the address, and K2's fault
+   names only its class.
 
 No source examined proves coverage for a computed target without proving
 identity. rev.ng measures coverage and aborts on a miss
@@ -70,7 +72,7 @@ question by translating everything.
 | **K1** Shared static analysis | The same | The same premises, summarized once | The same | The same |
 | **K2** #153's guarded initial target | The relocated initial value of a cell that the image only loads. At #153's pin the condition was that "no decoded instruction stores to or takes the address of" the cell. The rule approved since replaces it with [L1 to L4](forge.md#what-was-approved-on-153-and-what-was-not), which read every executable byte and every relocation *([corrected, A3](corrections.md#a-decision-record))*. | Nothing. The initial value is a well-founded guess. | The one target, in the adjacent-load form | Control fault before the frame changes. Its record holds the fault class only. |
 | **K3** Function-level lookup | x86recomp: a disassembler's function list, exports and a per-game manifest ([L199–L201][x86-list]). N64Recomp: supplied symbols ([README][n64]). | The supplied list | Every listed function: one body per function over a context structure | x86recomp: fatal, with the address ([L28–L32][x86-goals]). N64Recomp: left to the runtime's lookup, n/s. |
-| **K4** rev.ng block dispatch | Constants in code and data that pass an executable-address test, plus fall-through and call-site successors ([trace](revng.md#what-decides-which-guest-addresses-receive-a-translation)) | Nothing. Measured in 2016 at 89.56% to 95.37% of a reference (published). | `root`: every registered block start. Isolated: every function entry. | `root`: print and abort. Isolated: `unreachable`. |
+| **K4** rev.ng block dispatch | Constants in code and data that pass an executable-address test, plus fall-through and call-site successors. A value analysis also covers the program counter written before each exit, indirect calls included, and may enumerate that exit's targets ([trace](revng.md#what-decides-which-guest-addresses-receive-a-translation)) *([corrected, B3](corrections.md#b-revng-trace))*. | Nothing. Measured in 2016 at 89.56% to 95.37% of a reference (published). | `root`: every registered block start. Isolated: every function entry. | `root`: print and abort. Isolated, as emitted IR: `unreachable` at an indirect call, and a host return at an indirect tail jump. |
 | **K5** ElevatorII superset | No discovery. Every byte offset of the text is decoded. | Construction, for targets inside the translated text | Every offset: 33 pinned values are canonical at each boundary | n/s for an offset that is out of range or does not decode |
 
 ### What Ghidra, manifests, symbols and profiles may do
@@ -99,7 +101,7 @@ A veto applies to a candidate as its source implements it.
 | K3, x86recomp, x64 mode | – | **✗** | – | – | ? | – | – | – | The document says lifted code adds the address to the base without masking and that a wild pointer would reach host memory ([L974–L978][x86-x64]). The mode is marked in progress. |
 | K3, N64Recomp | – | ? | ? | – | ? | – | – | – | The README leaves the lookup and its miss to the runtime. |
 | K4, `root` | – | **✗** | – | – | – | – | – | – | Guest memory is a raw host access at the guest's own address. On an x86-64 guest an address outside the guest's code is jumped to natively ([trace](revng.md#an-address-with-no-translation)). |
-| K4, isolated | **✗** | **✗** | **✗** | – | – | – | – | – | The return address is not written and the host return is unchecked. Two defaults are `unreachable` ([trace](revng.md#an-unexpected-entry-into-a-translated-block)). |
+| K4, isolated | **✗** | **✗** | **✗** | – | – | – | – | – | **V1.** The host return is unchecked. After a call, and after an indirect tail jump out of a host-called function, control continues at the host caller's fall-through whatever the guest program counter holds. **V3.** Three exits are a bare `unreachable`. Both are read from the emitted IR and neither was observed running ([trace](revng.md#an-unexpected-entry-into-a-translated-block)). As published, this cell said the return address "is not written". The IR keeps that store and follows it with a store of `undef`, so the slot's content is unspecified *([corrected, B1, B2 and B5](corrections.md#b-revng-trace))*. |
 | K5 | – | ? | ? | – | – | – | – | – | The paper describes a bounds check and a table load. It does not say what follows a failed check, nor how guest memory is mapped. |
 
 **K4 is removed from ranking in both forms.** K3 for a 64-bit guest and K5
@@ -122,13 +124,19 @@ in which that scenario can occur.
 | --- | --- | --- | --- | --- | --- | --- |
 | R1 unchanged A | EP when [step 3][cell] holds. RB otherwise, which is both builds today. | EP | EP | EP | EP | EP |
 | R2 legal B, entry independent of the caller | RB | GF, class only. A legal call is lost. | EP | EP | EP | EP |
-| R3 B translated only for another caller | RB | GF, class only | Cannot arise. One body per function, state in a context structure. | Cannot arise | Cannot arise for registers. The return address is absent from guest memory (V1). | Cannot arise |
+| R3 B translated only for another caller | RB | GF, class only | Cannot arise. One body per function, state in a context structure. | Cannot arise | Cannot arise for registers. The return slot's content is unspecified in the emitted IR, and the host return is unchecked (V1). | Cannot arise |
 | R4 valid B, no translation | RB | GF, class only | MC, fatal with the address | MC, print and abort | UB | Cannot arise inside the text. Outside it, n/s. |
 | R5 invalid address | RB. The retained check would fault. | GF, see below | MC, not told apart from R4 | x86-64 guest: native jump to the raw address (V2). Other guests: abort. | UB | n/s |
 | R6 pointer load faults | GF at the load | GF at the load | n/s | Host fault on a raw pointer (V2) | The same (V2) | n/s |
 | R7 import address | EP for an import slot, which is tested first. RB for a local cell that holds an import address. | The same, with GF in place of RB | EP through the thunk region | Native jump into a host library. Same-ISA only. | UB for a computed call. Where the call edge already names the symbol, the call raises through the host unwinder, and reading did not settle whether `root` resumes. | Native call, detail n/s |
 | R8 interior of a translated function | RB | GF, class only | MC | EP at a registered block start. MC elsewhere. | UB | EP |
 | R9 late predecessor | Re-proved on the settled graph. RB if the proof is lost. | RB if the edge bypasses the load. Otherwise the live check decides. | Live value decides | Live value decides | Live value decides | Live value decides |
+
+The "K4 isolated" column is for an indirect call, which is the scenario.
+An indirect tail jump out of an isolated function takes a different path:
+a host return, which is correct under `root`'s trampoline and resumes the
+wrong continuation under another isolated caller
+([trace](revng.md#the-indirect-tail-jump)).
 
 Against K0, K2 changes R1 from a refusal to preserved execution wherever
 step 3 cannot be proved. It turns every other refusal into a stop at run
@@ -149,7 +157,7 @@ each such site to be marked as checked and not proved
 | K0, K1, K2 | Yes. Compared against the selected base plus the target RVA. | Load, load fault, comparison, return write, frame change ([L825–L841][lower]) | Before any local rule ([step 1][cell]) | Yes. The caller's own activation checks RSP, the stored address and the slot's protection. |
 | K3, x86recomp | The guest is 32-bit. A dense table is indexed by the offset into the text. | n/s | By address region | The return address is pushed. No check is described. |
 | K4 `root` | Yes. The dispatcher switches on the whole program counter. | Unchecked load, store of the return address, then dispatch | By an executable-range test, then a native jump | Not applicable. A return is dispatched like any jump. |
-| K4 isolated | Yes, in the function dispatcher | Unchecked | Direct calls by symbol. Indirect ones leave through `root`. | None |
+| K4 isolated | Yes, in the function dispatcher | Unchecked | Only where the recovered call edge names the symbol: a call of `dynamic_<symbol>`. A computed call to an import address reaches the function dispatcher's default, as R7 says. | None. The host return address is the continuation, and the guest program counter is not compared with it. |
 | K5 | A bounds check and a table load, as published | n/s | n/s | None. Every return goes through the table. |
 
 ### First difference, frame and effects at each stop
@@ -477,6 +485,18 @@ register or to the top of the stack
 ([trace](revng.md#trace-1-one-indirect-call)). ElevatorII does not pair
 them and reports the misprediction cost above. No source read here
 measures an AArch64 guest.
+
+What rev.ng's own test shows is narrower than "written for both
+conventions" *([corrected, B7](corrections.md#b-revng-trace))*. Its
+end-to-end test translates six cross-built Linux guests and compares their
+standard output with QEMU's: ARM, MIPS in both byte orders, s390x, x86-64
+and i386. The first four keep the return address in a register. It builds
+an AArch64 guest and never translates it
+([which guests](revng.md#the-pipeline-that-produces-an-executable)). The path it tests is the
+isolated one, where a guest return is a host return that nothing checks.
+So the test is evidence that the recognition works on small programs for
+those guests. It is not evidence for a checked return on any of them, and
+it says nothing about AArch64 or about a PE guest.
 
 ### One stress case: ARM and Thumb
 
