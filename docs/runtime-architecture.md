@@ -92,11 +92,13 @@ outcomes supply no return proof. The only opt-ins are
 [`_stricmp`](research/application-workloads/a2-crt1/contract.md) and
 [`atoi`](#managed-msvcrt-integer-conversions), both with the errno exception.
 The [PE-entry local pointer proof](program-architecture.md#writable-local-pointer-cells)
-uses these declarations only for preservation of private image bytes.
-The process owns the mapped errno cell separately and places it outside
-the image and primary stack. A returning service with `Unknown` effects
-blocks this proof. No stack-reload or general input preservation follows
-from this use.
+uses these declarations to preserve private image bytes. The separate
+[saved import proof](program-architecture.md#stack-saved-ordinary-imports)
+requires them when a service separates a stack save and reload. That proof
+also checks activation ownership, aliases, the push, home and argument
+slots, and the order of returning calls. The process owns the mapped errno
+cell separately and places it outside the image and primary stack.
+`Unknown` supplies neither preservation guarantee.
 
 ### Runtime source ownership
 

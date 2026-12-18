@@ -7,13 +7,14 @@ import tempfile
 import unittest
 
 from pe_layout import Layout
+from saved_import import SavedImports
 
 
 SOURCE = (Path(__file__).parents[1] / "fixtures/executable-local-call.s").read_text()
 LABELS = ("entry", "accessor", "cell", "load_cell", "invoke", "resume", "nested")
 
 
-class LocalCall(unittest.TestCase):
+class LocalCall(SavedImports, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         work = tempfile.TemporaryDirectory()
@@ -48,21 +49,27 @@ root:
     retq
 .seh_endproc
 """
-        (self.folder / "case.s").write_text(code + extra + "\n")
+        entry = "root" if outer is not None else "entry"
+        return self.assemble(code + extra, entry, (*LABELS, *exports))
+
+    def assemble(self, code, entry, exports):
+        (self.folder / "case.s").write_text(code + "\n")
         subprocess.run([MC, "-triple=x86_64-pc-windows-msvc", "-filetype=obj", "case.s", "-o", "case.obj"],
                        cwd=self.folder, check=True, timeout=30)
-        entry = "root" if outer is not None else "entry"
         subprocess.run([LINK, "/threads:1", "/nodefaultlib", "/timestamp:0", f"/entry:{entry}",
                         "/subsystem:console", "/out:case.exe", "case.obj", "crt.lib", "kernel.lib",
-                        *("/export:" + label for label in (*LABELS, *exports))],
+                        *("/export:" + label for label in exports)],
                        cwd=self.folder, check=True, timeout=30)
         return bytearray((self.folder / "case.exe").read_bytes())
 
-    def probe(self, data, mode="inspect", reason=None, code="LIFT_UNSUPPORTED_CONTROL_FLOW"):
+    def run_probe(self, data, mode):
         pe = self.folder / "input.exe"
         pe.write_bytes(data)
-        result = subprocess.run([CONTRACT, mode, pe], cwd=self.folder, text=True,
-                                capture_output=True, timeout=30)
+        return subprocess.run([CONTRACT, mode, pe], cwd=self.folder, text=True,
+                              capture_output=True, timeout=30)
+
+    def probe(self, data, mode="inspect", reason=None, code="LIFT_UNSUPPORTED_CONTROL_FLOW"):
+        result = self.run_probe(data, mode)
         self.assertEqual(result.returncode, int(reason is not None), result.stderr + result.stdout)
         rows = result.stdout.splitlines()
         labels = {name: int(value) for name, value in

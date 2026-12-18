@@ -5,6 +5,7 @@
 #include "analysis/analysis.h"
 #include "forge/guest_range.h"
 #include "lift/asm_info.h"
+#include "lift/frame_store.h"
 #include "lift/guarded_call.h"
 #include "lift/initializer_table.h"
 #include "lift/jump_table.h"
@@ -188,11 +189,17 @@ namespace forge::x86 {
             }
         }
 
+        // No target was proved for this call. Its predecessor owns the failure and
+        // may be scanned later if the dependency crosses a backward edge.
+        struct BlockedImport {
+            std::exception_ptr cause;
+        };
+
         // A guest call needs an entry here only if its target failed admission. Replay that
         // error at publication so earlier call sites remain available to diagnostics.
         using CallResolutions =
-            std::map<uint32_t,
-                     std::variant<ExternalCallTarget, BoundedTableCall, std::exception_ptr>>;
+            std::map<uint32_t, std::variant<ExternalCallTarget, BoundedTableCall,
+                                            std::exception_ptr, BlockedImport>>;
 
         struct FunctionDiscovery {
             FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
@@ -205,10 +212,38 @@ namespace forge::x86 {
             MappedRange code;
             RecordedCFG cfg;
             CallResolutions resolutions;
+            // Register imports become available only after their own proof and binding.
+            std::map<uint32_t, size_t> registerOrder;
             // Keep the admitted table even when its current loop fails. A resumed call
             // can expose more of the graph before the ordered call scan replays the error.
             std::map<uint32_t, std::exception_ptr> loopFailures;
             std::set<uint32_t> inputSites;
+
+            const ExternalCallTarget *returningImport(const Step &step) const {
+                const auto it = resolutions.find(step.rva);
+                if (step.flow != Flow::Fallthrough || it == resolutions.end()) {
+                    return nullptr;
+                }
+
+                if (const auto *blocked = std::get_if<BlockedImport>(&it->second)) {
+                    std::rethrow_exception(blocked->cause);
+                }
+
+                if (const auto *error = std::get_if<std::exception_ptr>(&it->second)) {
+                    // Keep non-import failures on the ordinary unknown-effect path.
+                    try {
+                        std::rethrow_exception(*error);
+                    } catch (const InspectionError &failure) {
+                        if (failure.context.importSlot) {
+                            throw;
+                        }
+
+                        return nullptr;
+                    }
+                }
+
+                return std::get_if<ExternalCallTarget>(&it->second);
+            }
 
             void validateTableLoops(uint32_t entry, const InstructionOperands &ops) {
                 loopFailures.clear();
@@ -254,6 +289,18 @@ namespace forge::x86 {
             unsigned retries = 0;
         };
 
+        struct SavedSite {
+            uint32_t caller, instruction;
+            size_t earlierRegisters;
+            SavedImport evidence;
+        };
+
+        struct SavedRefusals {
+            std::map<uint32_t, std::exception_ptr> sites;
+            std::set<uint32_t> lateOrigins;
+            unsigned retries = 0;
+        };
+
         struct GroupDiscovery {
             GroupDiscovery(const ValidatedEntry &entry,
                            std::span<const win64::ServiceBinding> services,
@@ -261,12 +308,15 @@ namespace forge::x86 {
                            const MCDisassembler &dis, const MCInstrInfo &instructions,
                            const MCRegisterInfo &regs, RecoveryMode mode,
                            ImportBindingObserver onImportBinding, CallInputAnalysis &inputs,
-                           LocalRefusals &refusals)
+                           LocalRefusals &refusals, SavedRefusals &savedRefusals)
                 : entry(entry), services(services), functions(functions), dis(dis),
-                  instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
+                  instructions(instructions), regs(regs),
+                  tables(entry.analysis.image(), regs,
+                         mode == RecoveryMode::PeEntry &&
+                             entry.rva == entry.analysis.module().entryPoint),
                   branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
-                  mode(mode), onImportBinding(onImportBinding), inputs(inputs), refusals(refusals) {
-            }
+                  mode(mode), onImportBinding(onImportBinding), inputs(inputs), refusals(refusals),
+                  savedRefusals(savedRefusals) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -293,6 +343,10 @@ namespace forge::x86 {
             LocalRefusals &refusals;
             std::map<uint32_t, LocalCall> localCalls;
             bool lostLocalProof = false;
+            SavedRefusals &savedRefusals;
+            std::vector<SavedSite> savedSites;
+            std::map<uint32_t, std::pair<uint32_t, size_t>> savedOrigins;
+            bool lostSavedProof = false;
             std::optional<std::vector<RvaRange>> loaderWrites;
             std::optional<std::vector<RvaRange>> recordedRanges;
             std::set<uint32_t> thunkStarts;
@@ -307,6 +361,13 @@ namespace forge::x86 {
             void validateCallEvidence(uint32_t caller, const MappedRange &code, const Step &call,
                                       std::optional<int64_t> target);
             const ImportBindings &bindingsFor(const Step &step, uint32_t slot) const;
+            const RecordedCFG *graphAt(CallLocation point) const;
+            SavedImport savedImport(const FunctionDiscovery &body, const Step &call,
+                                    size_t earlierRegisters) const;
+            std::optional<RegisterLoad> stageSavedImport(uint32_t rva, FunctionDiscovery &active,
+                                                         const Step &call);
+            void recheckSavedCall(const SavedSite &site);
+            void recheckSavedCalls();
             void proveCell(LocalCall &candidate, const Step &call) const;
             std::optional<Flow> localFlow(uint32_t caller, FunctionDiscovery &active, Step &call);
             void recheckLocalCalls();
@@ -604,17 +665,74 @@ namespace forge::x86 {
                                                                        : Flow::Fallthrough;
         }
 
+        std::optional<RegisterLoad> GroupDiscovery::stageSavedImport(uint32_t rva,
+                                                                     FunctionDiscovery &active,
+                                                                     const Step &call) try {
+            if (entry.rva != entry.analysis.module().entryPoint) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "unsupported register call outside managed entry");
+            }
+
+            const auto refused = savedRefusals.sites.find(call.rva);
+            if (refused != savedRefusals.sites.end()) {
+                std::rethrow_exception(refused->second);
+            }
+
+            if (savedRefusals.lateOrigins.contains(call.rva)) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "late origin invalidates saved import frame");
+            }
+
+            if (savedRefusals.retries >= CallInputAnalysis::maxRetries) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "saved import replay budget exhausted");
+            }
+
+            const auto order = active.registerOrder.size();
+            const auto proof = savedImport(active, call, order);
+            savedSites.push_back({rva, call.rva, order, proof});
+            return RegisterLoad{proof.slot, RegisterLoad::Source::SavedImport};
+        } catch (const InspectionError &error) {
+            const auto source = error.context.instructionRva;
+            if (!source || !error.context.importSlot) {
+                throw;
+            }
+
+            // Only the original failure in this attempt can stand in for
+            // a missing proof. Never suppress a refusal at the saved call.
+            const auto prior = active.resolutions.find(*source);
+            if (prior == active.resolutions.end() ||
+                !std::holds_alternative<std::exception_ptr>(prior->second)) {
+                throw;
+            }
+
+            active.resolutions.emplace(call.rva, BlockedImport{std::current_exception()});
+            return {};
+        }
+
         bool GroupDiscovery::advance(uint32_t rva, FunctionDiscovery &active) try {
             const auto classify = [&](Step &step, std::optional<int64_t> target) {
+                if (const auto it = active.resolutions.find(step.rva);
+                    it != active.resolutions.end() &&
+                    std::holds_alternative<BlockedImport>(it->second)) {
+                    // The saved target depends on an earlier failed call. Keep decoding
+                    // for ordered diagnostics without binding a speculative target.
+                    return Flow::Fallthrough;
+                }
+
                 if (step.tableCandidate != Step::TableCandidate::None ||
                     (step.isMemoryCall() && !operands.ripRva(step, 0))) {
                     return tableFlow(rva, active, step);
                 }
+
                 return step.isMemoryCall() || step.isDirectImportJump() || step.registerLoad
                            ? indirectFlow(rva, active, step)
                            : guestCallFlow(rva, step, target);
             };
-            const bool returned = active.cfg.advance(classify);
+            const auto saved = [&](const Step &call) {
+                return stageSavedImport(rva, active, call);
+            };
+            const bool returned = active.cfg.advance(classify, saved);
             active.validateTableLoops(rva, operands);
             return returned;
         } catch (const InspectionError &) {
@@ -948,26 +1066,51 @@ namespace forge::x86 {
             }
         }
 
-        void GroupDiscovery::proveCell(LocalCall &candidate, const Step &call) const {
-            const auto graph = [&](CallLocation point) -> const RecordedCFG * {
-                const auto it = staging.find(point.caller);
-                if (it == staging.end() || it->second.failure ||
-                    !it->second.code.section.immutable()) {
+        const RecordedCFG *GroupDiscovery::graphAt(CallLocation point) const {
+            const auto it = staging.find(point.caller);
+            if (it == staging.end() || it->second.failure || !it->second.code.section.immutable()) {
+                return nullptr;
+            }
+
+            // Admission can record an origin before a later check fails.
+            // Its diagnostic continuation cannot witness a frame transition.
+            const auto &calls = it->second.resolutions;
+            const auto site = calls.find(point.instruction);
+            if (site != calls.end() && std::holds_alternative<std::exception_ptr>(site->second)) {
+                return nullptr;
+            }
+
+            return &it->second.cfg;
+        }
+
+        SavedImport GroupDiscovery::savedImport(const FunctionDiscovery &body, const Step &call,
+                                                size_t earlierRegisters) const {
+            const auto service = [&](const Step &step) -> const win64::ServiceBinding * {
+                const auto *target = body.returningImport(step);
+                if (!target) {
                     return nullptr;
                 }
 
-                // Admission can record an origin before a later check fails.
-                // Its diagnostic continuation cannot witness a frame transition.
-                const auto &calls = it->second.resolutions;
-                const auto site = calls.find(point.instruction);
-                if (site != calls.end() &&
-                    std::holds_alternative<std::exception_ptr>(site->second)) {
+                const auto order = body.registerOrder.find(step.rva);
+                if (step.isRegisterCall() &&
+                    (order == body.registerOrder.end() || order->second >= earlierRegisters)) {
                     return nullptr;
                 }
 
-                return &it->second.cfg;
+                const auto same = [&](const auto &item) {
+                    return item.dll == target->binding.dll && item.name == target->binding.name;
+                };
+                return llvm::count_if(services, same) == 1 ? &target->binding : nullptr;
             };
 
+            const auto graph = [&](CallLocation point) { return graphAt(point); };
+            FrameStores frames(inputs, graph, instructions, operands,
+                               FrameStores::Use::SavedImport);
+            return proveSavedImport(body.cfg, call, frames, service, instructions, regs);
+        }
+
+        void GroupDiscovery::proveCell(LocalCall &candidate, const Step &call) const {
+            const auto graph = [&](CallLocation point) { return graphAt(point); };
             proveLocalCall(candidate, call, entry.analysis.module(), inputs, graph, instructions,
                            operands);
         }
@@ -975,6 +1118,7 @@ namespace forge::x86 {
         std::optional<Flow> GroupDiscovery::localFlow(uint32_t caller, FunctionDiscovery &active,
                                                       Step &call) try {
             if (mode != RecoveryMode::PeEntry || !call.registerLoad ||
+                call.registerLoad->source != RegisterLoad::Source::Direct ||
                 entry.rva != entry.analysis.module().entryPoint) {
                 return {};
             }
@@ -992,7 +1136,7 @@ namespace forge::x86 {
                 return {};
             }
 
-            call.registerLoad->localCandidate = true;
+            call.registerLoad->source = RegisterLoad::Source::LocalCandidate;
             if (const auto found = refusals.sites.find(call.rva); found != refusals.sites.end()) {
                 call.reject(FailureCode::UnsupportedControlFlow, found->second);
             }
@@ -1045,6 +1189,22 @@ namespace forge::x86 {
                 body.validateInputs();
             }
 
+            // A callback or a new tail origin can invalidate a fresh activation
+            // even after the body moved into the partial group. Rebuild without it.
+            for (const auto &[rva, snapshot] : savedOrigins) {
+                const auto *origins = inputs.origins(rva);
+                const auto [site, count] = snapshot;
+                if (!origins || origins->size() != count) {
+                    savedRefusals.lateOrigins.insert(site);
+                    lostSavedProof = true;
+                }
+            }
+
+            if (lostSavedProof) {
+                ++savedRefusals.retries;
+                return false;
+            }
+
             // The only new origins after the initial return worklist come from
             // independent callbacks or their descendants. Neither has a known prefix.
             for (const auto &[site, candidate] : localCalls) {
@@ -1093,6 +1253,10 @@ namespace forge::x86 {
                 const auto imported =
                     bindImport(rva, caller.code, step, static_cast<uint32_t>(*slot));
                 caller.resolutions.emplace(step.rva, imported);
+                if (step.isRegisterCall()) {
+                    caller.registerOrder.emplace(step.rva, caller.registerOrder.size());
+                }
+
                 if (onImportBinding && (step.isDirectImportJump() || step.registerLoad)) {
                     onImportBinding(rva, step, imported);
                 }
@@ -1120,6 +1284,11 @@ namespace forge::x86 {
 
                 const auto *producer = std::exchange(previous, &step);
                 const auto found = resolutions.find(step.rva);
+                if (found != resolutions.end() &&
+                    std::holds_alternative<BlockedImport>(found->second)) {
+                    continue;
+                }
+
                 if (found != resolutions.end() &&
                     (step.isMemoryCall() || step.isDirectImportJump() ||
                      step.tableCandidate != Step::TableCandidate::None || step.registerLoad ||
@@ -1455,6 +1624,45 @@ namespace forge::x86 {
             }
         }
 
+        void GroupDiscovery::recheckSavedCall(const SavedSite &site) {
+            const auto &body = staging.at(site.caller);
+            // A failed ordinary binding has no certificate to recheck. A
+            // diagnostic fallthrough must not mask its original IAT error.
+            if (body.failure || !body.registerOrder.contains(site.instruction)) {
+                return;
+            }
+
+            const auto &call = body.cfg.steps().at(site.instruction);
+            if (savedImport(body, call, site.earlierRegisters) != site.evidence) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "saved import changed after discovery", {}, site.evidence.slot);
+            }
+
+            const auto *origins = inputs.origins(site.caller);
+            if (!origins) {
+                call.reject(FailureCode::UnsupportedControlFlow, "unproved saved import activation",
+                            {}, site.evidence.slot);
+            }
+
+            savedOrigins.try_emplace(site.caller, site.instruction, origins->size());
+        }
+
+        void GroupDiscovery::recheckSavedCalls() {
+            // Recompute on the settled graph in discovery order. No later
+            // register import can justify an earlier one through a backedge.
+            for (const auto &site : savedSites) {
+                try {
+                    recheckSavedCall(site);
+                } catch (const InspectionError &) {
+                    savedRefusals.sites.emplace(site.instruction, std::current_exception());
+                    lostSavedProof = true;
+                    break;
+                }
+            }
+
+            savedSites.clear();
+        }
+
         void GroupDiscovery::recheckLocalCalls() {
             // All ordinary predecessors are now known, including resumed calls,
             // table backedges and restored branches. Partition moves decoded Steps.
@@ -1472,9 +1680,10 @@ namespace forge::x86 {
             stage(entry.rva, entry.code);
             pending.insert(entry.rva);
             discoverReturns();
+            recheckSavedCalls();
             recheckLocalCalls();
 
-            if (lostLocalProof) {
+            if (lostLocalProof || lostSavedProof) {
                 return;
             }
 
@@ -1533,6 +1742,10 @@ namespace forge::x86 {
 
                 // Independent callbacks can stage additional bodies during publication.
                 discoverReturns();
+                recheckSavedCalls();
+                if (lostSavedProof) {
+                    return;
+                }
             }
 
             validateRegistrationOrigins();
@@ -1730,6 +1943,7 @@ namespace forge::x86 {
             bool notify = false;
             unsigned retries = 0;
             LocalRefusals localRefusals;
+            SavedRefusals savedRefusals;
             try {
                 for (;;) {
                     // Previous discovery indices die before the records they borrow.
@@ -1739,7 +1953,7 @@ namespace forge::x86 {
                     GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
                                              *decoder->instructions, *decoder->regs, mode,
                                              notify ? onImportBinding : nullptr, inputs,
-                                             localRefusals);
+                                             localRefusals, savedRefusals);
                     std::exception_ptr failure;
                     try {
                         discovery.run();

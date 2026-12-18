@@ -1,4 +1,5 @@
 #include "lift/guarded_call.h"
+#include "lift/frame_store.h"
 #include "lift/service_location.h"
 
 #include "llvm/ADT/DenseSet.h"
@@ -6,6 +7,7 @@
 #include "llvm/MC/MCRegisterInfo.h"
 
 #include <algorithm>
+#include <bit>
 #include <utility>
 
 namespace forge::x86 {
@@ -131,11 +133,10 @@ namespace forge::x86 {
                                    allowImageEnd);
     }
 
-    std::optional<uint32_t>
-    reachingRegisterSlot(const std::map<uint32_t, Step> &decoded,
-                         const std::multimap<uint32_t, uint32_t> &branchPredecessors,
-                         const Step &call, const MCInstrInfo &info,
-                         const MCRegisterInfo &registers) {
+    RegisterSource reachingRegisterSlot(const std::map<uint32_t, Step> &decoded,
+                                        const std::multimap<uint32_t, uint32_t> &branchPredecessors,
+                                        const Step &call, const MCInstrInfo &info,
+                                        const MCRegisterInfo &registers) {
         const InstructionOperands operands(registers, 0);
         const auto reg = call.inst.getOperand(0).getReg();
         const auto view = operands.reg(call, call.inst.getOperand(0), 64);
@@ -145,10 +146,12 @@ namespace forge::x86 {
 
         SmallDenseSet<uint32_t, 32> visited;
         SmallVector<uint32_t, 16> pending{call.rva};
-        std::optional<uint32_t> slot;
+        RegisterSource source;
         const auto visitPredecessor = [&](const Step &s) {
             if (s.opcode == "MOV64rm" && s.inst.getOperand(0).getReg() == reg) {
-                return mergeRegisterLoad(s, operands, slot);
+                const auto base = s.inst.getOperand(1).getReg();
+                source.stackReload = base && StringRef(registers.getName(base)) == "RSP";
+                return !source.stackReload && mergeRegisterLoad(s, operands, source.slot);
             }
 
             if (clobbersRegister(s, reg, view, info, registers)) {
@@ -170,11 +173,246 @@ namespace forge::x86 {
 
             if (visited.size() > maxProofInstructions ||
                 !visitPredecessors(decoded, branchPredecessors, rva, false, visitPredecessor)) {
-                return {};
+                return {{}, source.stackReload};
             }
         }
 
-        return slot;
+        return source;
+    }
+
+    namespace {
+        // One query follows a single live qword. All reloads must agree on
+        // its displacement, all exact stores on its activation coordinate.
+        enum class Need : uint8_t { Target, Bytes, Source };
+
+        struct Demand {
+            uint32_t before;
+            Need need;
+            unsigned reg;
+
+            auto operator<=>(const Demand &) const = default;
+        };
+
+        struct Dependency {
+            SmallVector<Demand, 2> users;
+            bool grounded = false;
+        };
+
+        struct SavedWalk {
+            static constexpr unsigned maxStates = 256;
+            static constexpr unsigned maxEdges = 256;
+
+            const RecordedCFG &cfg;
+            const Step &call;
+            FrameStores &frames;
+            ReturningService service;
+            const MCInstrInfo &info;
+            const MCRegisterInfo &regs;
+            InstructionOperands operands{regs, 0};
+            std::optional<int64_t> displacement = {}, offset = {};
+            std::optional<uint32_t> slot = {};
+            std::map<Demand, Dependency> states = {};
+            SmallVector<Demand, 16> pending = {}, grounded = {};
+            unsigned edges = 0;
+
+            [[noreturn]] void reject(StringRef reason, uint32_t pc) const {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "unsupported register call: " + reason + " at " + hex(pc), {}, slot);
+            }
+
+            void require(Demand demand, const Demand *user) {
+                if (states.size() == maxStates && !states.contains(demand)) {
+                    reject("saved import state budget exhausted", demand.before);
+                }
+
+                auto [it, inserted] = states.try_emplace(demand);
+                if (inserted) {
+                    pending.push_back(demand);
+                }
+
+                if (user) {
+                    it->second.users.push_back(*user);
+                }
+            }
+
+            int64_t stackAddress(const Step &step, unsigned first) const {
+                const auto address = operands.decodeAddress(step, first, true);
+                const auto disp = std::bit_cast<int64_t>(address.displacement);
+                if (!address.base || address.base->index != rspIndex || address.index ||
+                    address.scale != 1 || address.gsRelative || !std::in_range<int32_t>(disp)) {
+                    reject("unknown stack address", step.rva);
+                }
+
+                return disp;
+            }
+
+            void load(const Demand &demand, const Step &step) {
+                if (demand.need == Need::Source) {
+                    if (!mergeRegisterLoad(step, operands, slot)) {
+                        reject("missing or conflicting import load", step.rva);
+                    }
+
+                    grounded.push_back(demand);
+                    return;
+                }
+
+                const auto disp = stackAddress(step, 1);
+                if (disp < 0 || (displacement && *displacement != disp)) {
+                    reject("inconsistent stack reload", step.rva);
+                }
+
+                displacement = disp;
+                require({step.rva, Need::Bytes, step.inst.getOperand(1).getReg().id()}, &demand);
+            }
+
+            void store(const Demand &demand, const Step &step, unsigned bytes, int64_t reload) {
+                const auto start = stackAddress(step, 0);
+                // Both starts are signed disp32 values. A partial overlap
+                // invalidates the value, even if this store writes equal bits.
+                if (start + bytes <= reload || reload + 8 <= start) {
+                    require({step.rva, Need::Bytes, demand.reg}, &demand);
+                    return;
+                }
+
+                if (start != reload || step.opcode != "MOV64mr") {
+                    reject("overlapping write to saved import", step.rva);
+                }
+
+                const auto saved =
+                    frames.savedOffset(cfg.steps().begin()->first, call, step, start);
+                if (offset && *offset != saved) {
+                    reject("conflicting saved import depths", step.rva);
+                }
+
+                offset = saved;
+                const auto &source = step.inst.getOperand(5);
+                if (operands.reg(step, source, 64).index == rspIndex) {
+                    reject("stack pointer is not an import", step.rva);
+                }
+
+                require({step.rva, Need::Source, source.getReg().id()}, &demand);
+            }
+
+            bool preserves(const Step &step, uint64_t start) const {
+                const auto *binding = service(step);
+                if (!binding || !binding->error().empty() ||
+                    (binding->returningEffects != win64::ReturningEffects::ReadOnlyInputs &&
+                     binding->returningEffects !=
+                         win64::ReturningEffects::ReadOnlyInputsExceptErrno)) {
+                    return false;
+                }
+
+                // The checked push lies below RSP. The home area and stack
+                // arguments occupy consecutive slots above it. The only allowed
+                // service write is to managed errno, outside the primary stack.
+                return start >= ServiceLocation{4}.callerOffset() &&
+                       binding->arguments.size() <= start / 8;
+            }
+
+            void traceBytes(const Demand &demand, const Step &step) {
+                if (!displacement) {
+                    reject("missing stack reload", step.rva);
+                }
+
+                const auto &desc = info.get(step.inst.getOpcode());
+                if (desc.isCall()) {
+                    if (!preserves(step, static_cast<uint64_t>(*displacement))) {
+                        reject("unproved returning effects for saved import", step.rva);
+                    }
+                } else {
+                    if (stackInstruction(step.opcode) ||
+                        clobbersRegister(step, MCRegister(demand.reg), stackPointer, info, regs)) {
+                        reject("stack movement across saved import", step.rva);
+                    }
+
+                    const auto op = integerInstruction(step.opcode);
+                    if (op && op->op == Op::Mov && op->form == Form::Store) {
+                        store(demand, step, op->width / 8, *displacement);
+                        return;
+                    }
+
+                    if (desc.mayStore() || desc.hasUnmodeledSideEffects() ||
+                        step.isAtomicExchange() || step.isRepeatedQwordStore()) {
+                        reject("unknown write to saved import", step.rva);
+                    }
+                }
+
+                require({step.rva, Need::Bytes, demand.reg}, &demand);
+            }
+
+            void predecessor(const Demand &demand, const Step &step) {
+                if (edges == maxEdges) {
+                    reject("saved import predecessor budget exhausted", step.rva);
+                }
+
+                ++edges;
+                if (demand.need == Need::Bytes) {
+                    traceBytes(demand, step);
+                    return;
+                }
+
+                const MCRegister reg(demand.reg);
+                if (step.opcode == "MOV64rm" && step.inst.getOperand(0).getReg() == reg) {
+                    load(demand, step);
+                    return;
+                }
+
+                const auto &desc = info.get(step.inst.getOpcode());
+                const auto view = operands.reg(step, MCOperand::createReg(reg), 64);
+                if (desc.isCall() || desc.hasUnmodeledSideEffects() ||
+                    clobbersRegister(step, reg, view, info, regs)) {
+                    reject("clobbered import register", step.rva);
+                }
+
+                // Keep this allocation live through CALL. Admit the same
+                // independent register setup as the guarded-pointer path.
+                if (demand.need == Need::Target && step.flow == Flow::Fallthrough &&
+                    !isNoop(step) && !argumentSetup(step, view.index, operands)) {
+                    reject("unsupported instruction after saved import reload", step.rva);
+                }
+
+                require({step.rva, demand.need, demand.reg}, &demand);
+            }
+
+            SavedImport prove() {
+                require({call.rva, Need::Target, call.inst.getOperand(0).getReg().id()}, nullptr);
+                while (!pending.empty()) {
+                    const auto demand = pending.pop_back_val();
+                    const auto visit = [&](const Step &step) {
+                        predecessor(demand, step);
+                        return true;
+                    };
+
+                    if (demand.before == cfg.steps().begin()->first ||
+                        !cfg.predecessors(demand.before, visit)) {
+                        reject("no reaching saved import", demand.before);
+                    }
+                }
+
+                // A backedge can carry a value but cannot manufacture one. Every
+                // demand must depend on an actual load, including cycles at joins.
+                while (!grounded.empty()) {
+                    auto &node = states.at(grounded.pop_back_val());
+                    if (!node.grounded) {
+                        node.grounded = true;
+                        grounded.append(node.users);
+                    }
+                }
+
+                if (!slot || !offset ||
+                    !llvm::all_of(states, [](const auto &row) { return row.second.grounded; })) {
+                    reject("ungrounded saved import", call.rva);
+                }
+
+                return {*slot, *offset};
+            }
+        };
+    } // namespace
+
+    SavedImport proveSavedImport(const RecordedCFG &cfg, const Step &call, FrameStores &frames,
+                                 ReturningService service, const MCInstrInfo &info,
+                                 const MCRegisterInfo &regs) {
+        return SavedWalk{cfg, call, frames, service, info, regs}.prove();
     }
 
     std::optional<GuardedPointerCall>

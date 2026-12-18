@@ -1,0 +1,55 @@
+#152 at 0x140000000 settled pass 2 of 2 caller 0x17400
+bindings 0d3ed257a4a90385e57e11338b733fbb930e6c323c40ed2dfd07a1c9f2e162f5 group projection 1cc3fc86700ab0981674df1e626d86b713154eed09573de08825283070c40768
+first refusal 0x17901 CALL64r block 0x178eb slot 0x0
+0x17478 119/20 staged rel32 df656a346bd5e0fd3ee1eccfaec371299a03ffd4d42b87410c9bc45e90b9af57 VA 480e029a3ca7952f768a75658027bf84050c1446469991c8752cb0eb5f38ed72
+saved bound 0 final 0 published 0/13
+
+#152 at 0x143210000 settled pass 2 of 2 caller 0x17400
+bindings 0d3ed257a4a90385e57e11338b733fbb930e6c323c40ed2dfd07a1c9f2e162f5 group projection 1cc3fc86700ab0981674df1e626d86b713154eed09573de08825283070c40768
+first refusal 0x17901 CALL64r block 0x178eb slot 0x0
+0x17478 119/20 staged rel32 df656a346bd5e0fd3ee1eccfaec371299a03ffd4d42b87410c9bc45e90b9af57 VA 50ced55cbb9eac93ac282c375e97095bab848e0d66caa1ca7b9c23c08d28b254
+saved bound 0 final 0 published 0/13
+
+candidate at 0x140000000 settled pass 2 of 2 caller 0x17400
+bindings 422770feba0b2fdfca1064152f9785198e063556eb4ceaf8c41fda0e3f58d307 group projection 5d48ecee8ed955797705ebcc0da286c59995d77dcefe1b948ebb68249bb43afb
+first refusal 0x1749c CALL64m block 0x17493 slot 0x18170
+0x17478 119/20 checked+partitioned rel32 df656a346bd5e0fd3ee1eccfaec371299a03ffd4d42b87410c9bc45e90b9af57 VA 480e029a3ca7952f768a75658027bf84050c1446469991c8752cb0eb5f38ed72
+0x175d2 42/5 checked+partitioned rel32 f7305b4afb1effca42c0ebeb5cff6b041d9254509619f91714421ce530645c40 VA 7409407cf8db0b74a569dc7584ec2763ad454b7dac66983d950ab6efa8982fc3
+0x178e9 14/12 checked+partitioned rel32 7512ba703d5ec173c5414089389800d7c45c441fede74919783ece3224628f05 VA 063efb7e9aec47d59733162e38bbf0f3d06b3a348e5dc68991b4262a5c6d5e06
+reload   call     bound final published states/edges each   frame initial -> final
+0x178fc  0x17901  yes   yes   no         9/9                  92/147 -> 318/628
+0x17b49  0x17b4e  yes   yes   no        16/16                102/169 -> 318/628
+0x17bac  0x17bb1  yes   yes   no        23/23                111/189 -> 318/628
+0x17bf8  0x17bfd  yes   yes   no        30/30                120/209 -> 318/628
+0x17c23  0x17c28  yes   yes   no        37/37                129/229 -> 318/628
+0x17c4e  0x17c53  yes   yes   no        44/44                138/249 -> 318/628
+0x17c9d  0x17ca2  yes   yes   no        51/51                147/269 -> 318/628
+0x17e37  0x17e3c  yes   yes   no        58/58                156/289 -> 318/628
+0x17e62  0x17e67  yes   yes   no        65/65                165/309 -> 318/628
+0x17e8d  0x17e92  yes   yes   no        72/72                174/329 -> 318/628
+0x17eb8  0x17ebd  yes   yes   no        79/79                183/349 -> 318/628
+0x17ee3  0x17ee8  yes   yes   no        86/86                192/369 -> 318/628
+0x17f0e  0x17f13  yes   yes   no        93/93                201/389 -> 318/628
+saved bound 13 final 13 published 0/13
+
+candidate at 0x143210000 settled pass 2 of 2 caller 0x17400
+bindings 422770feba0b2fdfca1064152f9785198e063556eb4ceaf8c41fda0e3f58d307 group projection 5d48ecee8ed955797705ebcc0da286c59995d77dcefe1b948ebb68249bb43afb
+first refusal 0x1749c CALL64m block 0x17493 slot 0x18170
+0x17478 119/20 checked+partitioned rel32 df656a346bd5e0fd3ee1eccfaec371299a03ffd4d42b87410c9bc45e90b9af57 VA 50ced55cbb9eac93ac282c375e97095bab848e0d66caa1ca7b9c23c08d28b254
+0x175d2 42/5 checked+partitioned rel32 f7305b4afb1effca42c0ebeb5cff6b041d9254509619f91714421ce530645c40 VA ee88b0f7af3a8adfd83115b946e870b884fc05b806fd12c0c32315fd864686bd
+0x178e9 14/12 checked+partitioned rel32 7512ba703d5ec173c5414089389800d7c45c441fede74919783ece3224628f05 VA 67f2659ad6254fcd6b81472768e20e5785348dc32ecc75c0aba48b3233b0cddc
+reload   call     bound final published states/edges each   frame initial -> final
+0x178fc  0x17901  yes   yes   no         9/9                  92/147 -> 318/628
+0x17b49  0x17b4e  yes   yes   no        16/16                102/169 -> 318/628
+0x17bac  0x17bb1  yes   yes   no        23/23                111/189 -> 318/628
+0x17bf8  0x17bfd  yes   yes   no        30/30                120/209 -> 318/628
+0x17c23  0x17c28  yes   yes   no        37/37                129/229 -> 318/628
+0x17c4e  0x17c53  yes   yes   no        44/44                138/249 -> 318/628
+0x17c9d  0x17ca2  yes   yes   no        51/51                147/269 -> 318/628
+0x17e37  0x17e3c  yes   yes   no        58/58                156/289 -> 318/628
+0x17e62  0x17e67  yes   yes   no        65/65                165/309 -> 318/628
+0x17e8d  0x17e92  yes   yes   no        72/72                174/329 -> 318/628
+0x17eb8  0x17ebd  yes   yes   no        79/79                183/349 -> 318/628
+0x17ee3  0x17ee8  yes   yes   no        86/86                192/369 -> 318/628
+0x17f0e  0x17f13  yes   yes   no        93/93                201/389 -> 318/628
+saved bound 13 final 13 published 0/13
