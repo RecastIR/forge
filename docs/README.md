@@ -65,6 +65,10 @@ and separates new import bindings from the unchanged entry refusals.
 traces the two vectors, the saved count and pointer, and the null sentinel through
 initialization and all 31 incoming edges to the option loop.
 
+[AOT coverage and indirect calls in qrencode (A2.REC.5)](research/application-workloads/a2-rec5-aot/README.md)
+compares Forge’s two refusals with rev.ng’s dispatch paths and asks when a live
+guest target can run correctly using only ahead-of-time translations.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
