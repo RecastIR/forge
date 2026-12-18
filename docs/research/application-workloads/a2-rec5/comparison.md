@@ -92,7 +92,7 @@ A veto applies to a candidate as its source implements it.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | K0 | – | – | – | – | – | – | – | – | [Contracts][cell] at the evidence base. |
 | K1 | – | – | – | – | – | – | – | – | Same outcomes as K0. A summary must not use a fact that depends on the edge under review. Both drafts keep that rule. |
-| K2 | – | – | – | – if the lost call is reported as lost | – | – | – | – with the existing settle step | The condition "no decoded instruction stores to the cell" depends on what has been decoded. [Step 4][cell] already repeats such checks on the settled graph. |
+| K2 | – | – | – | – if the lost call is reported as lost | – | – | – | – with the existing settle step | The condition "no decoded instruction stores to the cell" depends on what has been decoded. [Step 4][cell] already repeats such checks on the settled graph. #153's [later scope note](references.md#work-that-appeared-during-the-study) removes the dependence by scanning every executable byte. |
 | K3, x86recomp, 32-bit guest | – | – | – | – | ? | – | – | – | One 4 GiB reservation makes `base + A` total ([L135–L141][x86-arena]). The return address is pushed and the host return is used. No return check is described. No completeness is claimed, so V7 is not triggered. |
 | K3, x86recomp, x64 mode | – | **✗** | – | – | ? | – | – | – | The document says lifted code adds the address to the base without masking and that a wild pointer would reach host memory ([L974–L978][x86-x64]). The mode is marked in progress. |
 | K3, N64Recomp | – | ? | ? | – | ? | – | – | – | The README leaves the lookup and its miss to the runtime. |
@@ -251,7 +251,7 @@ All observed, from the frozen inventories.
 | --- | --- | --- |
 | `.text` bytes | 106,952 | 94,120 |
 | Recorded function entries | 321 | 250 |
-| Instruction rows | 28,239 | 24,556 |
+| Instruction rows in the archived linear disassembly | 28,239 | 24,556 |
 | Indirect call sites | 134 | 126 |
 | Sites that do not call through an import slot | 50 | 61 |
 | Function imports | 69 | 69 |
@@ -288,7 +288,7 @@ Lookup storage is small under every design. It does not separate them.
 | K0, K2 | No added bodies | Observed by reading: the target body is already emitted. |
 | K0+K3 | No added bodies. Each member needs one body whose facts do not depend on callers. Whether today's body can serve is the unknown below. | Unknown |
 | K0+K5 | 51× the input's code, 43× to 57× by benchmark. Applied to Debug: 5,454,552 bytes, range 4,598,936 to 6,096,264. Release: 4,800,120 bytes, range 4,047,160 to 5,364,840. | Estimate from a published ratio. The ratio was measured on other programs. |
-| K0+K5, decode work | 106,952 decode starts against 28,239 recovered instructions: 3.79 times as many in Debug. 3.83 in Release. | Estimate |
+| K0+K5, decode work | 106,952 decode starts against 28,239 archived instruction rows: 3.79 times as many in Debug. 3.83 in Release. | Estimate |
 | Forge's own emitted size for either build | — | Unknown. No committed measurement. |
 
 ElevatorII reports that 96.9% of its emitted code was never reached, 1.8%
@@ -317,7 +317,11 @@ disables one loop optimization
 ([trace](revng.md#the-source-against-the-publications)).
 
 How often a miss would occur on `qrencode` is unknown. Which of its
-indirect calls are hot is unknown. The application does not run.
+indirect calls are hot is unknown. The application does not run. One
+static fact bears on it: the largest family, 37 Debug and 35 Release
+sites, calls the C runtime's stream accessor through MinGW's
+`__imp___acrt_iob_func` cell *(observed, #153)*. That is a call made
+before a formatted write, not one inside an inner loop.
 
 ### Build time and memory
 
@@ -498,9 +502,9 @@ on cost until its one unknown is measured.
   behavior on a miss is as their authors describe it.
 * Estimates that reuse a published ratio assume it transfers to two small
   C programs built by one toolchain. It may not.
-* The census has no C++ virtual call, no callback registered by the
-  program and no pointer that a decoded instruction rewrites. The rows R2
-  to R4 are argued, not observed on `qrencode`.
+* The census has no C++ virtual call and one program-written callback
+  cell per build, with one call through it. The rows R2 to R4 are argued,
+  not observed on `qrencode`.
 * The image-closed set rests on #153's reading of the archive. 42 Debug
   and 41 Release cells have no recorded value.
 

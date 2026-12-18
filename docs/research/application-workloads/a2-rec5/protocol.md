@@ -251,10 +251,11 @@ following were recorded as the evidence required them.
 5. **x86recomp had not moved.** On 2026-12-18 the head of its `main` was the
    pinned commit. "Upstream `main` has moved since" is wrong.
 6. **One census table sums to 127.** Both drafts' data files count 134 Debug
-   and 126 Release sites. The shape table in #153's README sums to 127 for
-   Release. One held-register site on the cell `23e40` appears in two rows.
-   This study uses 35 Release sites for the fourth shape, which is what
-   #153's own cell table gives.
+   and 126 Release call sites. The shape table in #153's README sums to 127
+   for Release. Its fourth row counts 36 uses of the cell `18170`: 35 calls
+   and one tail jump, which a census of calls does not hold. This study
+   counts call sites and uses 35 for the fourth shape.
+   [Reconciliation](references.md#one-census-table-that-does-not-sum)
 
 ### Corrections to the plan that preceded this file
 
@@ -262,5 +263,17 @@ following were recorded as the evidence required them.
    `getopt_long`. It stops at the call *to* `getopt_long` at `42a3` in
    `main` and never enters it. [Forge grounding](forge.md#the-stop) states
    it correctly.
+
+### Work that appeared during the study
+
+8. **#153 moved after its pin was verified.** The assignment names #153 at
+   `52036818`, and every citation here uses that revision. At
+   2026-12-18T12:54:58Z its branch gained `9d8e0d56`, which reports that the
+   maintainer answered yes to #153's question in a working session and
+   scopes an implementation under the name A2.REC.5. That commit was read
+   as subsequent work. This study does not rely on the reported answer,
+   and no verdict here was changed to agree with it. One fact from it is
+   used: the tail jump in item 6.
+   [What it says and what it changes here](references.md#work-that-appeared-during-the-study)
 
 Prediction results are in [References](references.md#predictions).

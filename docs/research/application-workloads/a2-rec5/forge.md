@@ -121,6 +121,15 @@ comparison is class T and already exists.
 It does not authorize a dispatcher, a second target or any Release operand
 form. Those need their own rules under either answer.
 
+**After this section was written,** #153's branch gained a commit that
+reports a yes to this question and scopes an implementation. Its table of
+what a yes waives and keeps agrees with points 3 and 4. It adds two
+things this section lacks: the condition should be a function of the image
+alone, not of what discovery has decoded so far, and step 4 keeps the test
+that no edge reaches the call around its load. This study does not rely on
+the reported answer.
+[What that commit says](references.md#work-that-appeared-during-the-study)
+
 ## Release `0x17901` and the twelve later reloads
 
 `174d1` loads the `_stricmp` import slot `253b0` into RAX. `174d8` saves RAX

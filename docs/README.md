@@ -83,6 +83,10 @@ traces the argv swaps, index pointer, option flags and nested calls against the 
 [Debug `argv` allocation and signed permutation bounds](research/application-workloads/a2-rec3/argv.md)
 checks all three `permute_args` callers and identifies the missing lifetime and return guarantees.
 
+[Coverage and identity at computed calls (A2.REC.5)](research/application-workloads/a2-rec5/README.md)
+traces rev.ng's dispatch at a pinned revision and compares six ways to cover an indirect call on
+both frozen qrencode builds. Research only. No policy changes.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
