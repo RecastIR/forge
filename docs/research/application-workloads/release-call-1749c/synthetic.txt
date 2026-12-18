@@ -1,0 +1,12 @@
+pair cell=0x3008 target=0x1021 resume=0x101c register=0x101a guest+nested-import memory=0x1016 missing-slot overlap=0 candidate-only both-bases
+redirect slot=0x20e8 import=__iob_func no-wrapper
+descriptor-only offsets=-4,+4,+8,+12 aggregate-only=cell+4 missing-slot overlap=1
+incomplete directory INVALID_PE
+unowned controls still-missing-slot probe-rejected=absent-DIR64,interior-target
+register prefix=atoi+disjoint-store guest
+register prefix=other-guest refused=unproved returning call effects
+register prefix=partial-path refused=overlapping write
+register prefix=unknown-alias refused=unknown store destination
+register prefix=replacement refused=overlapping write
+register prefix=TLS refused=pre-entry TLS callback effects
+earlier-guest inert-or-write initial=0x1026 both-missing-slot alternate=0x1045 direct-returning register=unproved-effects

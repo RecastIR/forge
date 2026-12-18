@@ -1,0 +1,19 @@
+public build pins=3 sha256=3eb8645c604d237ea41fe2b674798933a2b6ad5c599e8ac3cf2df648601365ca rows=24556 DIR64=98
+KERNEL32.dll descriptor=25000 lookup=25040 n=16 symbols=[252a0,25320) null=[25320,25328)
+msvcrt.dll descriptor=25014 lookup=250c8 n=58 symbols=[25328,254f8) null=[254f8,25500)
+directory=[252a0,25500) delay=none complete=0 overlap=0
+.data=[18000,18180) file=[17770,17778) DIR64=18170 initial-rva=16cc0 end=16cdf unwind=1fb84
+.pdata object contribution=1eb4c final=1eb34 index=239 unwind-bytes=8
+guest 16cc0 -> 16cc7 -> 17208 -> msvcrt.dll!__iob_func@25350 successful delta=2*3*16=96
+base=0x140000000 pc=0x14001749c next=0x1400174a2 read=0x140018170 projected-initial=0x140016cc0 ledger=3/3
+base=0x143210000 pc=0x14322749c next=0x1432274a2 read=0x143228170 projected-initial=0x143226cc0 ledger=3/3
+unique predecessors through guest call (17) 17498,17493,17491,1748f,17489,17484,17481,1747a,17478,17475,17471,1746f,17469,17466,17460,1745d,17458
+switch case=118 JNS=fallthrough earlier-guests=17458,17435 TLS=87b0,8780
+main model positions/edges/unique first-only=(43, 42, 42) all=(240, 276, 272) loop-head-arrivals=34 saved-sites-in-slice=13
+predecessor SHA-256 25f0cccae3197641c62726fa2f59627cdb8711c38bcb20ed364cd6293c71035b
+switch edges in slice ordered/distinct=[(17, 17), (8, 4), (0, 0)] own-continuation=absent
+listed writes pushes=8 stack=1743a,17448,17498,174d8 disjoint-RIP-dwords=28
+earlier call sites atoi=4 register=14 guest=17435,17458,17625,176c0
+reconstructed 0x140000000 lines=245 focus=san sha256=7756897d64dfbe80f7c0aceefe110923e68b02c573d0fef0db292685a7fb3355
+reconstructed 0x143210000 lines=245 focus=san sha256=75909600526349d3a8aecd7ba9cf3eac2551b196c0d7b9ad2ccf44c1f14f329b
+rejected mutations=6 next-PC target missing-fixup overlapping-fixup new-edge case-order
