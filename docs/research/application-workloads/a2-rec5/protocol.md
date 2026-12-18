@@ -307,4 +307,9 @@ following were recorded as the evidence required them.
 | Summary, the last row of the recommendation table | Its cost in Forge is unmeasured | Counted on the register side only |
 | References, P5 | The entry's cost is unmeasured | None at the two cell targets |
 
+12. **An implementation draft appeared.** #156 was opened at
+    2026-12-18T14:39:12Z on top of #153's branch. It was found before the
+    amendments were pushed and was not read.
+    [Record](references.md#an-implementation-draft-opened-after-the-count)
+
 Prediction results are in [References](references.md#predictions).

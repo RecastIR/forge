@@ -245,6 +245,27 @@ that did not exist when the pins were verified.
   repeated against its later head after the follow-up was added.
 * **Neither is merged or changed by the other.**
 
+### An implementation draft opened after the count
+
+The list of open pull requests was read again before the amendments were
+pushed. It showed one more.
+
+| | |
+| --- | --- |
+| Pull request | [#156](https://github.com/RecastIR/forge/pull/156), a draft titled as the implementation of A2.REC.5, opened 2026-12-18T14:39:12Z |
+| Branch and head | `claude/a2-rec5-load-only-cells` at `c906f759b32bd573fe02e5bc39a8bbdb063e5d12`, based on #153's branch at `9d8e0d56` |
+| Where it writes | Four files in `compiler/src/lift/`, two test files, four guides, `docs/research/application-workloads/a2-rec5-load-only/` and one entry in `docs/README.md` |
+
+* **It was not read.** Only its metadata and file list were examined.
+  Nothing in this study or in the count comes from it.
+* **It is the implementation that #153's later commit scoped**, by its
+  title and base. This study treats the decision it implements as open.
+* **It changes two files the count cites by line**, `local_call.cpp` and
+  `recovery.cpp`. The count's line ranges are for `31ee52a3`, the base of
+  this branch, where they hold.
+* **The trees do not collide.** A trial merge of the two heads with
+  `git merge-tree` produced a tree with no conflict.
+
 ## Repeating the checks
 
 Each command is read-only.
