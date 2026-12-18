@@ -24,6 +24,11 @@ report and writes every decision below as open. Its findings and that
 scope note do not disagree.
 [Details](references.md#work-that-appeared-during-the-study)
 
+**A second study.** [#154](https://github.com/RecastIR/forge/pull/154) is
+another draft for this assignment, opened while this one was being
+finished. It was not read, so the two are independent.
+[Details](references.md#a-second-study-of-the-same-assignment)
+
 ## Recommendation by call shape
 
 The shapes are the seven rows of #153's census. Sites are Debug / Release.
@@ -272,7 +277,7 @@ No sanitizer ran. No component was instrumented or exercised.
 
 | Check | Result |
 | --- | --- |
-| Pins and upstream heads, before the first commit and before publication | No upstream head moved. #153's branch gained one commit, which is recorded and was read. |
+| Pins and upstream heads, before the first commit and before publication | No upstream head moved. #153's branch gained one commit, which is recorded and was read. #154 appeared, which is recorded and was not read. |
 | Every cited upstream line range re-read at its pinned revision | Passed: 48 ranges in rev.ng, 6 in its QEMU fork, 4 in x86recomp, 12 in Forge. Paper figures come from the copies whose hashes are in the references. |
 | Relative links and their anchors resolve in the branch tree | Passed |
 | Links to the three drafts and their anchors, at the pinned revisions | Passed |

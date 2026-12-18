@@ -276,4 +276,9 @@ following were recorded as the evidence required them.
    used: the tail jump in item 6.
    [What it says and what it changes here](references.md#work-that-appeared-during-the-study)
 
+9. **A second draft of this assignment appeared.** #154 was opened at
+   2026-12-18T13:32:06Z from another branch. It was found after this study
+   was pushed and was not read.
+   [Record](references.md#a-second-study-of-the-same-assignment)
+
 Prediction results are in [References](references.md#predictions).

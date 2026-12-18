@@ -223,6 +223,26 @@ How this study treats it:
   A2.REC.5. This study is the research assignment of the same name. The
   follow-up proposed here is therefore left unnumbered.
 
+### A second study of the same assignment
+
+After this study was pushed, the list of open pull requests showed one
+that did not exist when the pins were verified.
+
+| | |
+| --- | --- |
+| Pull request | [#154](https://github.com/RecastIR/forge/pull/154), a draft with this assignment's title, opened 2026-12-18T13:32:06Z |
+| Branch and head | `codex/a2-rec5-aot-coverage` at `3370380fda8fe507f763b44b91a337b24d389d75`, on the same base `31ee52a3` |
+| Where it writes | `docs/research/application-workloads/a2-rec5-aot/` and one entry in `docs/README.md` |
+
+* **It was not read.** Only its metadata, its file list and the position
+  of its index entry were examined. Nothing in this study comes from it,
+  so where the two agree or disagree, that is independent evidence.
+* **The two do not collide in the tree.** They write to different
+  directories. Their index entries are at different places in
+  `docs/README.md`, and a trial merge of the two heads with
+  `git merge-tree` produced a tree with no conflict.
+* **Neither is merged or changed by the other.**
+
 ## Repeating the checks
 
 Each command is read-only.
