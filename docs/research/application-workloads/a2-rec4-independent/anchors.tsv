@@ -1,0 +1,79 @@
+image	site	function	call	tag	callee	cone_functions	cone_positions	G0	G1	S0	S1	S2	C	R	U	A	W
+Debug	0x3c88	-	-	instructions	walked prefix	0	450	44	0	0	0	0	0	0	0	10	0
+Debug	0x3c88	__tmainCRTStartup	0x11e6	S1	Sleep	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x124a	U	indirect call without a candidate	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x124c	C	_pei386_runtime_relocator	8	437	9	0	0	8	0	17	0	0	12	0
+Debug	0x3c88	__tmainCRTStartup	0x1258	S1	SetUnhandledExceptionFilter	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x126f	C	mingw_set_invalid_parameter_handler	1	3	0	1	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1274	C	fpreset	1	2	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1287	C	__p__acmdln	1	3	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1322	S1	malloc	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1344	S1	strlen	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1350	S1	malloc	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1368	S1	memcpy	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1383	C	__main	5	50	1	0	0	1	0	0	1	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x140c	S1	_amsg_exit	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x142a	S1	_initterm	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1453	S1	GetStartupInfoA	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	__tmainCRTStartup	0x1494	S1	_initterm	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3b90	C	__main	5	50	1	0	0	1	0	0	1	0	0	0
+Debug	0x3c88	main	0x3c5d	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3cb6	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3db5	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3e0e	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3e75	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3ea5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3ed5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3f05	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3f35	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3f65	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3f95	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3fc5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x3ff5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x4025	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x4055	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x4085	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x40b5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x40e5	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Debug	0x3c88	main	0x41a2	C	color_set	49	8536	522	50	0	92	72	215	0	0	293	0
+Debug	0x3c88	main	0x41f0	C	color_set	49	8536	522	50	0	92	72	215	0	0	293	0
+Debug	0x3c88	main	0x42a3	C	getopt_long	7	703	74	0	0	11	2	17	0	0	4	0
+Release	0x1749c	-	-	instructions	walked prefix	0	408	37	0	0	0	0	0	0	0	10	0
+Release	0x1749c	__tmainCRTStartup	0x11e6	S1	Sleep	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x124a	U	indirect call without a candidate	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x124c	C	_pei386_runtime_relocator	8	437	9	0	0	8	0	17	0	0	12	0
+Release	0x1749c	__tmainCRTStartup	0x1258	S1	SetUnhandledExceptionFilter	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x126f	C	mingw_set_invalid_parameter_handler	1	3	0	1	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1274	C	fpreset	1	2	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1287	C	__p__acmdln	1	3	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1322	S1	malloc	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1344	S1	strlen	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1350	S1	malloc	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1368	S1	memcpy	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1383	C	__main	5	50	1	0	0	1	0	0	1	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x140c	S1	_amsg_exit	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x142a	S1	_initterm	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1453	S1	GetStartupInfoA	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	__tmainCRTStartup	0x1494	S1	_initterm	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17435	C	__main	5	50	1	0	0	1	0	0	1	0	0	0
+Release	0x1749c	main	0x17458	C	getopt_long	7	703	74	0	0	11	2	17	0	0	4	0
+Release	0x1749c	main	0x17484	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x174dd	S0	_stricmp	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17500	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17568	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17625	C	color_set	49	8489	526	35	0	92	72	215	0	0	295	0
+Release	0x1749c	main	0x17660	S0	atoi	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x176c0	C	color_set	49	8489	526	35	0	92	72	215	0	0	295	0
+Release	0x1749c	main	0x17901	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17b4e	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17bb1	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17bfd	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17c28	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17c53	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17ca2	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17e3c	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17e67	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17e92	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17ebd	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17ee8	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0
+Release	0x1749c	main	0x17f13	R	indirect call admitted by its own site proof (frame-reload)	0	0	0	0	0	0	0	0	0	0	0	0

@@ -1,0 +1,31 @@
+varied	demands	shared_positions	late_batches	strategy	positions	edges	repeated	retained	invalidated	rechecks	admitted
+demands	1	24	1	per-site	100	101	48	0	1	1	1
+demands	1	24	1	shared	148	153	60	52	36	1	1
+demands	1	24	1	finite set	5	2	2	1	0	1	1
+demands	4	24	1	per-site	400	404	276	0	4	4	4
+demands	4	24	1	shared	364	369	132	124	108	4	4
+demands	4	24	1	finite set	17	8	8	1	0	4	4
+demands	16	24	1	per-site	1600	1616	1188	0	16	16	16
+demands	16	24	1	shared	1228	1233	420	412	396	16	16
+demands	16	24	1	finite set	65	32	32	1	0	16	16
+demands	64	24	1	per-site	6400	6464	4836	0	64	64	64
+demands	64	24	1	shared	4684	4689	1572	1564	1548	64	64
+demands	64	24	1	finite set	257	128	128	1	0	64	64
+shared	16	1	1	per-site	820	804	63	0	1	1	16
+shared	16	1	1	shared	805	804	24	757	24	16	16
+shared	16	1	1	finite set	65	32	32	1	0	16	16
+shared	16	24	1	per-site	1600	1616	1188	0	16	16	16
+shared	16	24	1	shared	1228	1233	420	412	396	16	16
+shared	16	24	1	finite set	65	32	32	1	0	16	16
+shared	16	47	1	per-site	1600	1616	1533	0	16	16	16
+shared	16	47	1	shared	195	200	88	67	40	16	16
+shared	16	47	1	finite set	65	32	32	1	0	16	16
+batches	16	24	0	per-site	768	768	360	0	0	0	16
+batches	16	24	0	shared	420	421	12	408	0	0	16
+batches	16	24	0	finite set	33	16	0	1	0	0	16
+batches	16	24	1	per-site	1600	1616	1188	0	16	16	16
+batches	16	24	1	shared	1228	1233	420	412	396	16	16
+batches	16	24	1	finite set	65	32	32	1	0	16	16
+batches	16	24	8	per-site	9216	9792	8776	0	128	128	16
+batches	16	24	8	shared	6884	6973	3276	440	3168	128	16
+batches	16	24	8	finite set	289	144	256	1	0	128	16

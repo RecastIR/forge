@@ -1,0 +1,101 @@
+image	measure	value
+Debug	cell sites	38
+Debug	sites on the most used cell	37
+Debug	as written: frame store through MOV RBP, RSP	9
+Debug	as written: independent or unknown caller	1
+Debug	as written: unproved returning call effects	28
+Debug	as written: admitted	0
+Debug	prefix over 256 positions	37
+Debug	prefix over 256 edges	37
+Debug	prefix positions min	2
+Debug	prefix positions max	1016
+Debug	reaches PE entry	37
+Debug	TLS callbacks before entry	2
+Debug	sites with an independent caller in the prefix	1
+Debug	sites with zero A premises	1
+Debug	A premises min	0
+Debug	A premises max	729
+Debug	spearman(prefix positions, A premises)	0.938
+Debug	spearman(premises, A premises)	0.957
+Debug	family: sum of per-site prefix positions	21872
+Debug	family: distinct prefix positions	1218
+Debug	family: sum of per-site tagged premises	96624
+Debug	family: distinct tagged premises	4389
+Debug	family: distinct G0	1071
+Debug	family: distinct G1	1325
+Debug	family: distinct S0	19
+Debug	family: distinct S1	266
+Debug	family: distinct S2	158
+Debug	family: distinct C	804
+Debug	family: distinct R	16
+Debug	family: distinct U	1
+Debug	family: distinct A	729
+Debug	family: distinct W	0
+Debug	family: catalogued services lacking a declaration	28
+Debug	family: services outside the catalogue	30
+Debug	entry-reachable call sites of services with a declared effect	19
+Debug	entry-reachable call sites of catalogued services without one	293
+Debug	entry-reachable call sites of services outside the catalogue	160
+Debug	intra-function: sites	37
+Debug	intra-function: positions summed	6070
+Debug	intra-function: edge visits summed	6920
+Debug	intra-function: distinct positions	882
+Debug	intra-function: sites over 256 positions or edge visits	18
+Debug	family: next call in address order is tagged C	33
+Debug	family: next call in address order is tagged R	1
+Debug	family: next call in address order is tagged S1	1
+Debug	family: next call in address order is tagged S2	2
+Debug	family: most common next callee	0x1573 fprintf
+Debug	family: sites calling it next	32
+Debug	family: functions behind it	49
+Debug	family: call sites of services outside the catalogue behind it	31
+Release	cell sites	37
+Release	sites on the most used cell	36
+Release	as written: independent or unknown caller	1
+Release	as written: unknown store destination	5
+Release	as written: unproved returning call effects	31
+Release	as written: admitted	0
+Release	prefix over 256 positions	36
+Release	prefix over 256 edges	36
+Release	prefix positions min	2
+Release	prefix positions max	892
+Release	reaches PE entry	36
+Release	TLS callbacks before entry	2
+Release	sites with an independent caller in the prefix	1
+Release	sites with zero A premises	1
+Release	A premises min	0
+Release	A premises max	718
+Release	spearman(prefix positions, A premises)	0.953
+Release	spearman(premises, A premises)	0.957
+Release	family: sum of per-site prefix positions	18575
+Release	family: distinct prefix positions	1037
+Release	family: sum of per-site tagged premises	69144
+Release	family: distinct tagged premises	3016
+Release	family: distinct G0	1044
+Release	family: distinct G1	89
+Release	family: distinct S0	6
+Release	family: distinct S1	292
+Release	family: distinct S2	153
+Release	family: distinct C	688
+Release	family: distinct R	25
+Release	family: distinct U	1
+Release	family: distinct A	718
+Release	family: distinct W	0
+Release	family: catalogued services lacking a declaration	28
+Release	family: services outside the catalogue	30
+Release	entry-reachable call sites of services with a declared effect	19
+Release	entry-reachable call sites of catalogued services without one	323
+Release	entry-reachable call sites of services outside the catalogue	155
+Release	intra-function: sites	35
+Release	intra-function: positions summed	6801
+Release	intra-function: edge visits summed	7899
+Release	intra-function: distinct positions	726
+Release	intra-function: sites over 256 positions or edge visits	22
+Release	family: next call in address order is tagged C	31
+Release	family: next call in address order is tagged R	1
+Release	family: next call in address order is tagged S1	2
+Release	family: next call in address order is tagged none	1
+Release	family: most common next callee	0x1650 fprintf
+Release	family: sites calling it next	30
+Release	family: functions behind it	49
+Release	family: call sites of services outside the catalogue behind it	31

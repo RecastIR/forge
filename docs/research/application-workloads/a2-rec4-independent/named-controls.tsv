@@ -1,0 +1,18 @@
+control	guest	per-site	shared	site-closed	image-closed
+provable positive	body	exact	exact	exact	exact
+partial overwrite, low byte	mid-body	refused	refused	unsupported transfer	unsupported transfer
+partial overwrite, low dword	body	refused	refused	spurious fault	exact
+high-bit-only mismatch	guest fault	refused	refused	faithful fault	faithful fault
+unknown callee, cell untouched	body	refused	refused	exact	exact
+unknown callee writes an entry	body	refused	refused	spurious fault	exact
+same-address allocation reuse	body	refused	refused	spurious fault	exact
+independent origin, same value	body	refused	refused	exact	exact
+independent origin, other entry	body	refused	refused	spurious fault	exact
+late conflicting path	body	refused	refused	spurious fault	exact
+valid alternate target	body	refused	refused	spurious fault	exact
+alternate target is an import	service	refused	refused	spurious fault	exact
+incomplete target set	body	refused	refused	spurious fault	spurious fault
+null cell	guest fault	refused	refused	faithful fault	faithful fault
+pointer store of a mid-body address	mid-body	refused	refused	unsupported transfer	unsupported transfer
+exhausted budget	body	budget exhausted	budget exhausted	exact	exact
+ten late edges, limit 8 (8 replays, provable true)	body	refused	refused	exact	exact
