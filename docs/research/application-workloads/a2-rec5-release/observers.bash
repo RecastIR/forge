@@ -76,4 +76,4 @@ compile_unit report.cpp report
 link_observer binding obj/binding.o "${plain[@]}"
 link_observer report obj/report.o "${plain[@]}"
 link_observer trace obj/report.o "${logged[@]}"
-shasum -a 256 out/{binding,report,trace} *.cpp >SHA256SUMS
+shasum -a 256 out/{binding,report,trace} *.cpp switch_guard.h >SHA256SUMS

@@ -1,3 +1,4 @@
+#include "../support/switch_guard.h"
 #include "analysis/analysis.h"
 #include "forge/process.h"
 #include "lift/lift.h"
@@ -423,10 +424,64 @@ namespace {
                                                                           : nullptr;
     }
 
+    // The fixture saves one qword at RSP+56. Each checked return restores
+    // RSP before the next address calculation, so the SSA loads differ.
+    bool savedOffset(const Value *index) {
+        const auto *offset = dyn_cast_or_null<BinaryOperator>(index);
+        if (!offset || offset->getOpcode() != Instruction::Sub ||
+            !number(offset->getOperand(1), FORGE_RT_STACK_BASE)) {
+            return false;
+        }
+
+        const auto *address = dyn_cast<BinaryOperator>(offset->getOperand(0));
+        if (!address || address->getOpcode() != Instruction::Add ||
+            !number(address->getOperand(0), 56)) {
+            return false;
+        }
+
+        const auto *rsp = dyn_cast<LoadInst>(address->getOperand(1));
+        return rsp && rsp->getType()->isIntegerTy(64) &&
+               field(rsp->getPointerOperand(), "registers", x86::rspIndex);
+    }
+
+    bool savesRax(const StoreInst &store, bool marks) {
+        const auto *read = dyn_cast<LoadInst>(store.getValueOperand());
+        return read && read->getType()->isIntegerTy(64) &&
+               field(read->getPointerOperand(), marks ? "register.marks" : "registers", 0) &&
+               stackIndex(store.getPointerOperand(), marks ? "stack.valid" : "stack.bytes");
+    }
+
+    void checkSave(const LoadInst &source, const Instruction &guard, const DominatorTree &tree) {
+        const StoreInst *data = nullptr, *marks = nullptr;
+        for (const auto &step : instructions(source.getFunction())) {
+            const auto *store = dyn_cast<StoreInst>(&step);
+            if (!store || !tree.dominates(&source, store) || !tree.dominates(store, &guard)) {
+                continue;
+            }
+
+            if (savesRax(*store, false)) {
+                check(!data && registerSource(store->getValueOperand(), 0, tree) == &source,
+                      "saved pointer did not come from the seed IAT load");
+                data = store;
+            }
+
+            if (savesRax(*store, true)) {
+                check(!marks, "duplicate saved pointer marks");
+                marks = store;
+            }
+        }
+
+        check(data && marks && tree.dominates(marks, data), "missing saved pointer or marks");
+        const auto *index = stackIndex(data->getPointerOperand(), "stack.bytes");
+        check(savedOffset(index) && stackIndex(marks->getPointerOperand(), "stack.valid") == index,
+              "wrong saved pointer or mark offset");
+    }
+
     void checkReload(const LoadInst &load) {
         const auto *offset = stackIndex(load.getPointerOperand(), "stack.bytes");
         const auto *before = load.getParent()->getSinglePredecessor();
-        check(offset && load.getType()->isIntegerTy(64) && before, "missing stack qword reload");
+        check(savedOffset(offset) && load.getType()->isIntegerTy(64) && before,
+              "missing stack qword reload at saved offset");
         const auto *branch = dyn_cast<CondBrInst>(before->getTerminator());
         check(branch && branch->getSuccessor(0) == load.getParent() &&
                   isa<ReturnInst>(branch->getSuccessor(1)->getTerminator()),
@@ -458,6 +513,7 @@ namespace {
         check(source, "live target did not come from a load");
         if (seed) {
             check(checkedRead(*source, slot, 8, FORGE_RT_SCALAR_READ_SAVED), "missing IAT load");
+            checkSave(*source, *cmp, tree);
         } else {
             checkReload(*source);
         }
@@ -560,11 +616,27 @@ namespace {
         check(targets.empty(), "missing switch case");
     }
 
+    void checkGuardControls(x86::ControlFlowGraph graph, uint32_t guard) {
+        check(test::switchDefault(graph, guard).has_value(), "missing original guard");
+        auto &edges = std::prev(graph.upper_bound(guard))->second.successors;
+        const auto taken = edges[0], next = edges[1];
+        edges.pop_back();
+        check(!test::switchDefault(graph, guard), "accepted a missing in-range edge");
+        edges = {next};
+        check(!test::switchDefault(graph, guard), "accepted a missing default edge");
+        edges = {next, taken};
+        check(!test::switchDefault(graph, guard), "accepted reversed guard edges");
+        edges = {taken, next};
+        graph.erase(next);
+        check(!test::switchDefault(graph, guard), "accepted an absent in-range block");
+    }
+
     void checkSwitches(const Function &body, const DominatorTree &tree, uint64_t base,
                        const x86::RecoveredFunction &fn, uint64_t selector) {
         std::map<size_t, std::set<uint32_t>> destinations;
         for (const auto &[leader, block] : fn.graph) {
             if (block.table) {
+                checkGuardControls(fn.graph, block.table->guardRva);
                 std::set<uint32_t> targets(block.successors.begin(), block.successors.end());
                 check(destinations.emplace(targets.size(), targets).second,
                       "ambiguous test switch");
@@ -608,6 +680,34 @@ namespace {
               "selector reload bypassed JA");
     }
 
+    void checkSavedIR(const AnalyzedImage &analysis, const x86::RecoveredFunctionGroup &group,
+                      uint64_t base, StringRef mode) {
+        LLVMContext context;
+        ExecutableReadiness readiness;
+        const auto module = generateExecutableIR(analysis, base, context, readiness);
+        verifyLiftedIR(*module, analysis.module().path, analysis.module().entryPoint);
+        const auto sample = symbol(analysis, "sample");
+        const auto &fn = group.functions().at(sample);
+        auto *body = module->getFunction("forge_guest_" + utohexstr(sample, true));
+        check(body, "missing saved call body");
+
+        if (mode == "omit-data" || mode == "omit-marks") {
+            // Corrupt only this disposable module before computing dominance.
+            auto save = llvm::find_if(instructions(*body), [&](const Instruction &step) {
+                const auto *write = dyn_cast<StoreInst>(&step);
+                return write && savesRax(*write, mode == "omit-marks");
+            });
+            check(save != inst_end(*body), "missing negative control store");
+            save->eraseFromParent();
+            verifyLiftedIR(*module, analysis.module().path, analysis.module().entryPoint);
+        }
+
+        const DominatorTree tree(*body);
+        checkImportChain(*body, tree, base, fn, symbol(analysis, "seed"));
+        checkSwitches(*body, tree, base, fn, base + symbol(analysis, "selector"));
+        outs() << "verified " << base << '\n';
+    }
+
     // Source recovery is base-independent. No executable can use the
     // disjointness fact with an image reservation covering the stack.
     void checkStackConflict(const AnalyzedImage &analysis) {
@@ -641,22 +741,13 @@ namespace {
         check(!block.steps.empty() && block.exit == x86::Flow::Indirect &&
                   block.successors.size() == table.count,
               "incomplete switch or fallthrough");
-        const auto branch = llvm::find_if(fn.graph, [&](const auto &row) {
-            const auto &steps = row.second.steps;
-            return !steps.empty() && steps.back().rva == table.guardRva;
-        });
-        check(branch != fn.graph.end(), "missing switch guard block");
+        const auto taken = test::switchDefault(fn.graph, table.guardRva);
+        if (!taken) {
+            throw std::runtime_error("missing switch default or in-range edge");
+        }
 
-        const auto &guard = branch->second.steps.back();
-        const auto &edges = branch->second.successors;
-        check(guard.flow == x86::Flow::Conditional && guard.admitsTaken() &&
-                  guard.admitsFallthrough() && edges.size() == 2 &&
-                  edges[0] == guard.relativeTarget() && edges[1] == guard.next &&
-                  fn.graph.contains(edges[0]) && fn.graph.contains(edges[1]),
-              "missing switch default or in-range edge");
         outs() << "switch " << block.steps.back().rva << ' ' << table.compareRva << ' '
-               << table.guardRva << ' ' << table.loadRva << ' ' << table.tableRva << ' '
-               << edges[0];
+               << table.guardRva << ' ' << table.loadRva << ' ' << table.tableRva << ' ' << *taken;
         for (const auto target : block.successors) {
             check(fn.graph.contains(target), "unpartitioned switch target");
             outs() << ' ' << target;
@@ -726,6 +817,11 @@ int main(int argc, char **argv) try {
         report(group);
         outs() << "failure " << error.context.instructionRva.value_or(0) << ' '
                << error.context.importSlot.value_or(0) << '\n';
+
+        if (!error.context.importDll.empty()) {
+            outs() << "failed-import " << error.context.importDll << ' '
+                   << error.context.importSymbol << '\n';
+        }
     };
     const auto bound = [](uint32_t, const x86::Step &step, const x86::ExternalCallTarget &target) {
         outs() << "binding " << step.rva << ' ' << target.binding.name << '\n';
@@ -737,20 +833,11 @@ int main(int argc, char **argv) try {
     const x86::RecoveredFunctionGroup group(entry, catalogue, partial, recovery, bound);
     report(group);
 
-    if (mode == "saved" || mode == "saved-rebased") {
-        const uint64_t base = analysis.module().imageBase + (mode == "saved" ? 0 : 0x3210000);
-        LLVMContext context;
-        ExecutableReadiness readiness;
-        const auto module = generateExecutableIR(analysis, base, context, readiness);
-        verifyLiftedIR(*module, analysis.module().path, entry.rva);
-        const auto sample = symbol(analysis, "sample");
-        const auto &fn = group.functions().at(sample);
-        auto *body = module->getFunction("forge_guest_" + utohexstr(sample, true));
-        check(body, "missing saved call body");
-        const DominatorTree tree(*body);
-        checkImportChain(*body, tree, base, fn, symbol(analysis, "seed"));
-        checkSwitches(*body, tree, base, fn, base + symbol(analysis, "selector"));
-        outs() << "verified " << base << '\n';
+    auto savedMode = mode;
+    const bool rebased = savedMode.consume_back("-rebased");
+    if (savedMode == "saved" || savedMode == "omit-data" || savedMode == "omit-marks") {
+        checkSavedIR(analysis, group, analysis.module().imageBase + (rebased ? 0x3210000 : 0),
+                     savedMode);
     }
 
     if (mode == "search") {

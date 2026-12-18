@@ -93,6 +93,15 @@ class SavedImports:
                     self.assertEqual(names["memory_jump"] + 2, names["setup0"])
                     self.check_switches(data, names, rows, base)
 
+    def test_saved_ir_requires_both_stores(self):
+        for reverse in (False, True):
+            data = self.saved_image(reverse=reverse)
+            for mode in ("omit-data", "omit-marks", "omit-data-rebased", "omit-marks-rebased"):
+                with self.subTest(reverse=reverse, mode=mode):
+                    result = self.run_probe(data, mode)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertEqual(result.stderr.strip(), "missing saved pointer or marks")
+
     def check_switches(self, data, names, rows, base):
         layout = Layout(data)
         switches_seen = [list(map(int, r.split()[1:])) for r in rows if r.startswith("switch ")]
@@ -198,6 +207,60 @@ class SavedImports:
         names, rows = self.saved_probe(data, failure="no complete validated IAT slot")
         self.assertIn(f"failure {names['invoke0']} {names['selector']}", rows)
         self.assertFalse(any(r.startswith(f"import {names['invoke0']} ") for r in rows))
+
+    def test_saved_binding_failure_order(self):
+        # The first saved CALL binds the slot. A dead thunk adds a second descriptor
+        # for the overlap case without requesting a binding on the executed path.
+        edits = [("seed:\n    callq *%rax", "seed:\n    xorl %eax, %eax"),
+                 ("marker_path:", "callq GetLastError\nmarker_path:")]
+        original = self.saved_image(edits, count=2)
+        names, _ = self.saved_probe(original)
+        layout = Layout(original)
+        slot = layout.imported_slots()["msvcrt.dll", "_stricmp"]
+        start = layout.file_offset(layout.directory(1)[0])
+        branch = layout.file_offset(names["invoke0"]) + 4
+        self.assertEqual(original[branch], 0x75)
+        for second in (False, True):
+            # Retarget JNE to its fallthrough. Keep both CALL RVAs fixed.
+            data = original.copy()
+            if not second:
+                data[branch + 1] = 0
+            _, rows = self.saved_probe(data, "raw")
+            self.assertEqual(sum("_stricmp" in r for r in rows if r.startswith("import ")),
+                             1 + second)
+
+            for reason in ("overlapping IAT slot ownership", "lookup and address table disagree"):
+                with self.subTest(reason=reason, second=second):
+                    bad = data.copy()
+                    if reason.startswith("overlapping"):
+                        bad[start + 20:start + 40] = data[start:start + 20]
+                    else:
+                        struct.pack_into("<Q", bad, layout.file_offset(slot), 0)
+                    failure = self.run_probe(bad, "raw")
+                    self.assertEqual(failure.returncode, 1, failure.stderr)
+                    self.assertTrue(failure.stderr.startswith("INVALID_PE "), failure.stderr)
+                    self.assertIn(reason, failure.stderr)
+                    self.assertIn(f"failure {names['invoke0']} {slot}", failure.stdout.splitlines())
+                    self.assertFalse(any(r.startswith("import ") for r in failure.stdout.splitlines()))
+
+    def test_saved_unknown_import_order(self):
+        # A valid direct thunk must survive the later refusal in the partial group.
+        edits = [("seed:\n    callq *%rax", "seed:\n    callq _stricmp"),
+                 ("__imp__stricmp(%rip)", "__imp_Unknown(%rip)")]
+        # Also place the dependent site first in address order.
+        first, second = chain(2).split("setup1:")
+        backward = [(chain(2), "setup1:" + second + first)]
+        for count, extra in ((1, []), (2, []), (3, []), (2, backward)):
+            with self.subTest(count=count, backward=bool(extra)):
+                data = self.saved_image(edits + extra, count=count)
+                names, rows = self.saved_probe(data, failure="unsupported import msvcrt.dll!Unknown")
+                slot = Layout(data).imported_slots()["msvcrt.dll", "Unknown"]
+                self.assertIn(f"failure {names['invoke0']} {slot}", rows)
+                self.assertIn("failed-import msvcrt.dll Unknown", rows)
+                if extra:
+                    self.assertLess(names["invoke1"], names["invoke0"])
+                self.assertEqual([r.split()[1:3] for r in rows if r.startswith("import ")],
+                                 [[str(names["seed"]), "_stricmp"]])
 
     def test_saved_late_paths(self):
         for suffix in ("", "callq delayed\n"):

@@ -129,7 +129,8 @@ namespace forge::x86 {
     // when the target acquires a reachable RET. The callback may classify a reaching load
     // as a local candidate and lives only during advance().
     using CallFlow = llvm::function_ref<Flow(Step &, std::optional<int64_t> guestTarget)>;
-    using SavedSlot = llvm::function_ref<uint32_t(const Step &)>;
+    // A failed predecessor can leave only a diagnostic continuation, with no slot.
+    using SavedLoad = llvm::function_ref<std::optional<RegisterLoad>(const Step &)>;
     using BlockEdgeVisitor = llvm::function_ref<void(const Step &, uint32_t destination)>;
 
     ControlFlowGraph discoverCFG(llvm::StringRef bytes, uint32_t begin,
@@ -142,7 +143,7 @@ namespace forge::x86 {
                     const llvm::MCInstrInfo &info, JumpTableReader &tables, bool allowRegisterLoads,
                     BranchEvaluator &branches, CallInputAnalysis &inputs);
         ~RecordedCFG();
-        bool advance(CallFlow classify, SavedSlot savedSlot);
+        bool advance(CallFlow classify, SavedLoad savedLoad);
         void resume(uint32_t instruction);
         void refreshCallInputs(uint32_t site);
         void validateInputPaths();

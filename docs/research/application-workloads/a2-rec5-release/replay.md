@@ -10,6 +10,30 @@ stream disagrees. Use local objects and existing tools. No provisioning,
 product build, guest execution or hosted job is needed. Keep all scratch
 private. Only the last observation section requires the application.
 
+## Review regression checks
+
+The historical source pins, digests and measurements below apply to
+[the original checkpoint](https://github.com/RecastIR/forge/blob/2884f0da361943aca0b51c1004eddfbb39d00ee7/docs/research/application-workloads/a2-rec5-release/replay.md).
+Use that revision for historical reproduction. To test the review fixes
+from a clean checkout of the updated PR, set `LLVM_CONFIG` as described in
+[Public compiler checks](#public-compiler-checks) and follow these steps.
+
+1. Use the first setup block through the line exporting `D`. Set
+   `export H=$(git rev-parse HEAD)` and check `git merge-base --is-ancestor "$BASE" "$H"`.
+   Resume at the LLVM version check through creation of `$O`. This selects
+   the current sources in place of the historical compiler and test pins.
+2. Run the complete focused build and test block. The saved-import suite
+   includes the malformed and unknown import controls, independent IR store
+   removals and mutations of the partitioned switch guards.
+3. In [Independent order and observer checks](#independent-order-and-observer-checks),
+   run the builds, checksum checks and `fresh.py` through the end of that
+   command. The observer now copies the [test helper](../../../../tests/support/switch_guard.h)
+   alongside its source and includes it in each manifest. Both revisions use
+   this reader. The historical combined digest applies only to the original
+   builds. Stop here for synthetic verification.
+
+## Historical revisions
+
 | Input | Commit | Tree |
 | --- | --- | --- |
 | #152 | `1269f9182dd6345993101a90b4e0402c195eb122` | `e5802d5976ceaf2ecffd3c3b6d1fb522d489069d` |

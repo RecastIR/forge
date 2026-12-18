@@ -11,6 +11,23 @@ This is the stopping point for this assignment.
 [Saved import contract](../../../program-architecture.md#stack-saved-ordinary-imports) ·
 [Branch contract](../../../program-architecture.md#bounded-indirect-branches)
 
+## Review corrections
+
+The tables and ledger below describe the [original checkpoint][checkpoint].
+Its observer checked the decoded JA and the partitioned JMP targets. The
+retained logs cannot establish that both JA edges survived partitioning.
+The revised [observer](group.inc) and [synthetic test][unit] share a
+[guard check](../../../../tests/support/switch_guard.h) that reads both
+successors in order and requires their destination blocks. The test removes
+each edge, swaps the pair and removes the in-range block on graph copies.
+
+The saved-call regressions also remove the RAX data and mark stores
+independently from disposable IR. The intact stores must precede the seed
+guard and use the same `[RSP+56]` location as the checked reloads. Separate
+PE controls keep the original import error visible through dependent calls,
+including a dependency that runs against address order. These checks use
+synthetic inputs only. They do not update the private observation.
+
 ## One settled attempt per base
 
 The private input was the [pinned Release PE][pin], 483,138 bytes, entry
@@ -176,6 +193,7 @@ separate study of the first ordered refusal at `1749c`.
 [pin]: ../../../../tests/differential/workloads/qrencode/images.json
 [base]: https://github.com/RecastIR/forge/commit/1269f9182dd6345993101a90b4e0402c195eb122
 [candidate]: https://github.com/RecastIR/forge/commit/d628e06b9d570751ed9340e0ee2153fd4b18a55c
+[checkpoint]: https://github.com/RecastIR/forge/tree/2884f0da361943aca0b51c1004eddfbb39d00ee7/docs/research/application-workloads/a2-rec5-release
 [f1]: https://github.com/RecastIR/forge/blob/7f29434e5780cad7e36ef69deb12dcde00f3ceba/docs/research/application-workloads/a2-rec2b1/application.md
 [byte]: https://github.com/RecastIR/forge/blob/828095c8554852159a90d307a2edf708375686f3/docs/research/application-workloads/a2-rec2c/README.md
 [csv]: https://github.com/RecastIR/forge/blob/828095c8554852159a90d307a2edf708375686f3/docs/research/application-workloads/a2-rec2c/tables.csv

@@ -9,17 +9,15 @@ const auto inspect = [&](const x86::RecoveredFunctionGroup &g) {
             }
 
             const auto &table = *block.table;
-            const auto *guard = fn.instructionContaining(table.guardRva);
-            if (!guard || guard->rva != table.guardRva || !guard->admitsTaken() ||
-                !guard->admitsFallthrough() || guard->flow != x86::Flow::Conditional ||
-                block.steps.empty() || block.exit != x86::Flow::Indirect ||
+            const auto taken = test::switchDefault(fn.graph, table.guardRva);
+            if (!taken || block.steps.empty() || block.exit != x86::Flow::Indirect ||
                 block.successors.size() != table.count) {
                 std::abort();
             }
 
             llvm::outs() << "switch " << rva << ' ' << block.steps.back().rva << ' '
                          << table.compareRva << ' ' << table.guardRva << ' ' << table.loadRva << ' '
-                         << table.tableRva << ' ' << guard->relativeTarget();
+                         << table.tableRva << ' ' << *taken;
             for (auto arm : block.successors) {
                 if (!fn.graph.contains(arm)) {
                     std::abort();

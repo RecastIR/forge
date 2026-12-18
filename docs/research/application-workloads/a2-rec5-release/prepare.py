@@ -20,7 +20,9 @@ def report():
     group = "const x86::RecoveredFunctionGroup group(entry, win64::services, nullptr,"
     text = once(binding, group, (HERE / "group.inc").read_text() + group.replace("nullptr", "failure"))
     text = once(text, "return 0;", "inspect(group);\n        return 0;")
-    Path("report.cpp").write_text("#include <cstdlib>\n" + text)
+    guard = HERE.parents[3] / "tests/support/switch_guard.h"
+    Path("switch_guard.h").write_bytes(guard.read_bytes())
+    Path("report.cpp").write_text('#include "switch_guard.h"\n#include <cstdlib>\n' + text)
 
 
 def log(tag, *fields):

@@ -161,6 +161,12 @@ import identity and service availability. An uninitialized path, partial
 definition or cycle without a reaching load fails the proof.
 [Value walk](../compiler/src/lift/guarded_call.cpp)
 
+If a predecessor failed import binding, its diagnostic fallthrough supplies
+no returning effect. Recovery leaves dependent saved calls unbound and
+unpublished. The ordered scan reports the original failure with its call
+address, slot and available import identity. A successfully bound service
+with unknown effects still fails the preservation proof at the dependent call.
+
 At the store, the [frame analysis](../compiler/src/lift/frame_store.cpp)
 must prove that every byte lies in checked storage at or above the current
 RSP and strictly below the activation's entry RSP. Every predecessor must

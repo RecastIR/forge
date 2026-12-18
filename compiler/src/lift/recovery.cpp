@@ -189,11 +189,17 @@ namespace forge::x86 {
             }
         }
 
+        // No target was proved for this call. Its predecessor owns the failure and
+        // may be scanned later if the dependency crosses a backward edge.
+        struct BlockedImport {
+            std::exception_ptr cause;
+        };
+
         // A guest call needs an entry here only if its target failed admission. Replay that
         // error at publication so earlier call sites remain available to diagnostics.
         using CallResolutions =
-            std::map<uint32_t,
-                     std::variant<ExternalCallTarget, BoundedTableCall, std::exception_ptr>>;
+            std::map<uint32_t, std::variant<ExternalCallTarget, BoundedTableCall,
+                                            std::exception_ptr, BlockedImport>>;
 
         struct FunctionDiscovery {
             FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
@@ -212,6 +218,32 @@ namespace forge::x86 {
             // can expose more of the graph before the ordered call scan replays the error.
             std::map<uint32_t, std::exception_ptr> loopFailures;
             std::set<uint32_t> inputSites;
+
+            const ExternalCallTarget *returningImport(const Step &step) const {
+                const auto it = resolutions.find(step.rva);
+                if (step.flow != Flow::Fallthrough || it == resolutions.end()) {
+                    return nullptr;
+                }
+
+                if (const auto *blocked = std::get_if<BlockedImport>(&it->second)) {
+                    std::rethrow_exception(blocked->cause);
+                }
+
+                if (const auto *error = std::get_if<std::exception_ptr>(&it->second)) {
+                    // Keep non-import failures on the ordinary unknown-effect path.
+                    try {
+                        std::rethrow_exception(*error);
+                    } catch (const InspectionError &failure) {
+                        if (failure.context.importSlot) {
+                            throw;
+                        }
+
+                        return nullptr;
+                    }
+                }
+
+                return std::get_if<ExternalCallTarget>(&it->second);
+            }
 
             void validateTableLoops(uint32_t entry, const InstructionOperands &ops) {
                 loopFailures.clear();
@@ -332,6 +364,8 @@ namespace forge::x86 {
             const RecordedCFG *graphAt(CallLocation point) const;
             SavedImport savedImport(const FunctionDiscovery &body, const Step &call,
                                     size_t earlierRegisters) const;
+            std::optional<RegisterLoad> stageSavedImport(uint32_t rva, FunctionDiscovery &active,
+                                                         const Step &call);
             void recheckSavedCall(const SavedSite &site);
             void recheckSavedCalls();
             void proveCell(LocalCall &candidate, const Step &call) const;
@@ -631,41 +665,72 @@ namespace forge::x86 {
                                                                        : Flow::Fallthrough;
         }
 
+        std::optional<RegisterLoad> GroupDiscovery::stageSavedImport(uint32_t rva,
+                                                                     FunctionDiscovery &active,
+                                                                     const Step &call) try {
+            if (entry.rva != entry.analysis.module().entryPoint) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "unsupported register call outside managed entry");
+            }
+
+            const auto refused = savedRefusals.sites.find(call.rva);
+            if (refused != savedRefusals.sites.end()) {
+                std::rethrow_exception(refused->second);
+            }
+
+            if (savedRefusals.lateOrigins.contains(call.rva)) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "late origin invalidates saved import frame");
+            }
+
+            if (savedRefusals.retries >= CallInputAnalysis::maxRetries) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "saved import replay budget exhausted");
+            }
+
+            const auto order = active.registerOrder.size();
+            const auto proof = savedImport(active, call, order);
+            savedSites.push_back({rva, call.rva, order, proof});
+            return RegisterLoad{proof.slot, RegisterLoad::Source::SavedImport};
+        } catch (const InspectionError &error) {
+            const auto source = error.context.instructionRva;
+            if (!source || !error.context.importSlot) {
+                throw;
+            }
+
+            // Only the original failure in this attempt can stand in for
+            // a missing proof. Never suppress a refusal at the saved call.
+            const auto prior = active.resolutions.find(*source);
+            if (prior == active.resolutions.end() ||
+                !std::holds_alternative<std::exception_ptr>(prior->second)) {
+                throw;
+            }
+
+            active.resolutions.emplace(call.rva, BlockedImport{std::current_exception()});
+            return {};
+        }
+
         bool GroupDiscovery::advance(uint32_t rva, FunctionDiscovery &active) try {
             const auto classify = [&](Step &step, std::optional<int64_t> target) {
+                if (const auto it = active.resolutions.find(step.rva);
+                    it != active.resolutions.end() &&
+                    std::holds_alternative<BlockedImport>(it->second)) {
+                    // The saved target depends on an earlier failed call. Keep decoding
+                    // for ordered diagnostics without binding a speculative target.
+                    return Flow::Fallthrough;
+                }
+
                 if (step.tableCandidate != Step::TableCandidate::None ||
                     (step.isMemoryCall() && !operands.ripRva(step, 0))) {
                     return tableFlow(rva, active, step);
                 }
+
                 return step.isMemoryCall() || step.isDirectImportJump() || step.registerLoad
                            ? indirectFlow(rva, active, step)
                            : guestCallFlow(rva, step, target);
             };
             const auto saved = [&](const Step &call) {
-                if (entry.rva != entry.analysis.module().entryPoint) {
-                    call.reject(FailureCode::UnsupportedControlFlow,
-                                "unsupported register call outside managed entry");
-                }
-
-                const auto refused = savedRefusals.sites.find(call.rva);
-                if (refused != savedRefusals.sites.end()) {
-                    std::rethrow_exception(refused->second);
-                }
-
-                if (savedRefusals.lateOrigins.contains(call.rva)) {
-                    call.reject(FailureCode::UnsupportedControlFlow,
-                                "late origin invalidates saved import frame");
-                }
-
-                if (savedRefusals.retries >= CallInputAnalysis::maxRetries) {
-                    call.reject(FailureCode::UnsupportedControlFlow,
-                                "saved import replay budget exhausted");
-                }
-
-                const auto order = active.registerOrder.size();
-                const auto proof = savedImport(active, call, order);
-                savedSites.push_back({rva, call.rva, order, proof});
-                return proof.slot;
+                return stageSavedImport(rva, active, call);
             };
             const bool returned = active.cfg.advance(classify, saved);
             active.validateTableLoops(rva, operands);
@@ -1021,12 +1086,7 @@ namespace forge::x86 {
         SavedImport GroupDiscovery::savedImport(const FunctionDiscovery &body, const Step &call,
                                                 size_t earlierRegisters) const {
             const auto service = [&](const Step &step) -> const win64::ServiceBinding * {
-                const auto it = body.resolutions.find(step.rva);
-                if (step.flow != Flow::Fallthrough || it == body.resolutions.end()) {
-                    return nullptr;
-                }
-
-                const auto *target = std::get_if<ExternalCallTarget>(&it->second);
+                const auto *target = body.returningImport(step);
                 if (!target) {
                     return nullptr;
                 }
@@ -1224,6 +1284,11 @@ namespace forge::x86 {
 
                 const auto *producer = std::exchange(previous, &step);
                 const auto found = resolutions.find(step.rva);
+                if (found != resolutions.end() &&
+                    std::holds_alternative<BlockedImport>(found->second)) {
+                    continue;
+                }
+
                 if (found != resolutions.end() &&
                     (step.isMemoryCall() || step.isDirectImportJump() ||
                      step.tableCandidate != Step::TableCandidate::None || step.registerLoad ||

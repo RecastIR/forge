@@ -241,7 +241,7 @@ namespace forge::x86 {
 
             const std::map<uint32_t, Step> &steps() const { return decoded; }
 
-            bool advance(CallFlow classify, SavedSlot savedSlot = nullptr);
+            bool advance(CallFlow classify, SavedLoad savedLoad = nullptr);
             void resume(uint32_t instruction);
             void refreshCallInputs(uint32_t site);
             void validateInputPaths();
@@ -310,9 +310,9 @@ namespace forge::x86 {
             std::set<uint32_t> boundedCalls;
             void schedule(const Step &s, int64_t address, bool explicitEntry,
                           std::optional<unsigned> index = {});
-            std::optional<int64_t> registerTarget(Step &call, SavedSlot savedSlot);
-            void recordEdges(Step &s, CallFlow classify, SavedSlot savedSlot);
-            void trace(uint32_t start, CallFlow classify, SavedSlot savedSlot);
+            std::optional<int64_t> registerTarget(Step &call, SavedLoad savedLoad);
+            void recordEdges(Step &s, CallFlow classify, SavedLoad savedLoad);
+            void trace(uint32_t start, CallFlow classify, SavedLoad savedLoad);
             [[noreturn]] void rejectTableTarget(TableOrigin origin, const Twine &reason) const;
             std::optional<TableOrigin> overlapOrigin(std::optional<TableOrigin> origin,
                                                      uint32_t instruction) const;
@@ -413,7 +413,7 @@ namespace forge::x86 {
                           reason, target);
         }
 
-        std::optional<int64_t> Discovery::registerTarget(Step &call, SavedSlot savedSlot) {
+        std::optional<int64_t> Discovery::registerTarget(Step &call, SavedLoad savedLoad) {
             const auto &regs = *dis.getContext().getRegisterInfo();
             const InstructionOperands operands(regs, 0);
             // Only the current block can supply a direct LEA. Later branch or table
@@ -444,9 +444,8 @@ namespace forge::x86 {
 
                 // The group owns the frame and service evidence. Its ordered
                 // recheck runs while all the supplying bodies are still staged.
-                if (source.stackReload && savedSlot) {
-                    call.registerLoad =
-                        RegisterLoad{savedSlot(call), RegisterLoad::Source::SavedImport};
+                if (source.stackReload && savedLoad) {
+                    call.registerLoad = savedLoad(call);
                     return {};
                 }
             }
@@ -611,9 +610,9 @@ namespace forge::x86 {
             provedBranches.erase(site);
         }
 
-        void Discovery::recordEdges(Step &s, CallFlow classify, SavedSlot savedSlot) {
+        void Discovery::recordEdges(Step &s, CallFlow classify, SavedLoad savedLoad) {
             if (s.isRegisterCall()) {
-                const auto target = registerTarget(s, savedSlot);
+                const auto target = registerTarget(s, savedLoad);
                 if (s.tableCandidate != Step::TableCandidate::None) {
                     boundedCalls.insert(s.rva);
                     s.flow = Flow::TerminalCall;
@@ -657,7 +656,7 @@ namespace forge::x86 {
             }
         }
 
-        void Discovery::trace(uint32_t start, CallFlow classify, SavedSlot savedSlot) try {
+        void Discovery::trace(uint32_t start, CallFlow classify, SavedLoad savedLoad) try {
             for (auto rva = start; rva < end;) {
                 auto after = decoded.lower_bound(rva);
                 if (after != decoded.end() && after->first == rva) {
@@ -692,7 +691,7 @@ namespace forge::x86 {
                 }
 
                 auto &step = decoded.emplace_hint(after, rva, std::move(s))->second;
-                recordEdges(step, classify, savedSlot);
+                recordEdges(step, classify, savedLoad);
 
                 if (step.flow != Flow::Fallthrough) {
                     return;
@@ -962,7 +961,7 @@ namespace forge::x86 {
             return graph;
         }
 
-        bool Discovery::advance(CallFlow classify, SavedSlot savedSlot) try {
+        bool Discovery::advance(CallFlow classify, SavedLoad savedLoad) try {
             if (bytes.size() > maxFunctionBytes) {
                 throw InspectionError(hex(begin) +
                                           ": experimental lift limit is 64 KiB per function",
@@ -994,7 +993,7 @@ namespace forge::x86 {
 
                 const auto start = pending.back();
                 pending.pop_back();
-                trace(start, classify, savedSlot);
+                trace(start, classify, savedLoad);
             }
 
             return returned;
@@ -1048,8 +1047,8 @@ namespace forge::x86 {
 
     RecordedCFG::~RecordedCFG() = default;
 
-    bool RecordedCFG::advance(CallFlow classify, SavedSlot savedSlot) {
-        return state->advance(classify, savedSlot);
+    bool RecordedCFG::advance(CallFlow classify, SavedLoad savedLoad) {
+        return state->advance(classify, savedLoad);
     }
 
     void RecordedCFG::validateInputPaths() { state->validateInputPaths(); }
