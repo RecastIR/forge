@@ -254,6 +254,10 @@ namespace forge::x86 {
             unsigned retries = 0;
         };
 
+        // The first reference to each examined writable pointer cell, or nothing for a
+        // load-only cell. The image decides each entry, so every replay reuses them.
+        using CellReferences = std::map<uint32_t, std::optional<CellReference>>;
+
         struct GroupDiscovery {
             GroupDiscovery(const ValidatedEntry &entry,
                            std::span<const win64::ServiceBinding> services,
@@ -261,12 +265,12 @@ namespace forge::x86 {
                            const MCDisassembler &dis, const MCInstrInfo &instructions,
                            const MCRegisterInfo &regs, RecoveryMode mode,
                            ImportBindingObserver onImportBinding, CallInputAnalysis &inputs,
-                           LocalRefusals &refusals)
+                           LocalRefusals &refusals, CellReferences &cellReferences)
                 : entry(entry), services(services), functions(functions), dis(dis),
                   instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
                   branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
-                  mode(mode), onImportBinding(onImportBinding), inputs(inputs), refusals(refusals) {
-            }
+                  mode(mode), onImportBinding(onImportBinding), inputs(inputs), refusals(refusals),
+                  cellReferences(cellReferences) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -291,6 +295,7 @@ namespace forge::x86 {
             ImportBindingObserver onImportBinding;
             CallInputAnalysis &inputs;
             LocalRefusals &refusals;
+            CellReferences &cellReferences;
             std::map<uint32_t, LocalCall> localCalls;
             bool lostLocalProof = false;
             std::optional<std::vector<RvaRange>> loaderWrites;
@@ -308,6 +313,8 @@ namespace forge::x86 {
                                       std::optional<int64_t> target);
             const ImportBindings &bindingsFor(const Step &step, uint32_t slot) const;
             void proveCell(LocalCall &candidate, const Step &call) const;
+            // Tells why the image evidence left a refused cell on the prefix proof.
+            std::string referenceNote(uint32_t cell) const;
             std::optional<Flow> localFlow(uint32_t caller, FunctionDiscovery &active, Step &call);
             void recheckLocalCalls();
             bool validateAttempt(unsigned &inputRetries);
@@ -972,6 +979,20 @@ namespace forge::x86 {
                            operands);
         }
 
+        std::string GroupDiscovery::referenceNote(uint32_t cell) const {
+            const auto found = cellReferences.find(cell);
+            if (found == cellReferences.end()) {
+                return {};
+            }
+
+            const auto &reference = found->second;
+            if (!reference) {
+                return {};
+            }
+
+            return "; the cell is not load-only: " + reference->describe();
+        }
+
         std::optional<Flow> GroupDiscovery::localFlow(uint32_t caller, FunctionDiscovery &active,
                                                       Step &call) try {
             if (mode != RecoveryMode::PeEntry || !call.registerLoad ||
@@ -994,7 +1015,8 @@ namespace forge::x86 {
 
             call.registerLoad->localCandidate = true;
             if (const auto found = refusals.sites.find(call.rva); found != refusals.sites.end()) {
-                call.reject(FailureCode::UnsupportedControlFlow, found->second);
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            found->second + referenceNote(slot));
             }
 
             if (refusals.retries >= CallInputAnalysis::maxRetries) {
@@ -1015,8 +1037,8 @@ namespace forge::x86 {
                 pointerInitialization = image.imageInitialization();
             }
 
-            const auto target =
-                localPointerTarget(call, image, *pointerInitialization, functionRanges());
+            const auto &init = *pointerInitialization;
+            const auto target = localPointerTarget(call, image, init, functionRanges());
             const auto code = calleeCode(target, call);
             if (!code || !code->code.section.immutable() ||
                 !StableMetadata{image, entry.relocations, loaderWrittenRanges()}
@@ -1025,8 +1047,24 @@ namespace forge::x86 {
                             "writable pointer requires a stable recorded guest entry", target);
             }
 
+            auto reference = cellReferences.find(slot);
+            if (reference == cellReferences.end()) {
+                reference = cellReferences
+                                .emplace(slot, findCellReference(image, init, slot, dis,
+                                                                 instructions, operands))
+                                .first;
+            }
+
             LocalCall candidate{caller, *producer, target};
-            proveCell(candidate, call);
+            candidate.loadOnly = !reference->second;
+            try {
+                proveCell(candidate, call);
+            } catch (const InspectionError &error) {
+                InspectionError noted(error.what() + referenceNote(slot), error.kind);
+                noted.context = error.context;
+                throw noted;
+            }
+
             const auto flow = stageGuestTarget(caller, call, target);
             localCalls.emplace(call.rva, std::move(candidate));
             return flow;
@@ -1186,6 +1224,7 @@ namespace forge::x86 {
                 CallKind kind;
                 int64_t target;
                 uint32_t evidence;
+                bool loadOnlyCell = false;
                 if (const auto direct = step.directCallTarget()) {
                     kind = CallKind::Direct;
                     target = *direct;
@@ -1195,6 +1234,7 @@ namespace forge::x86 {
                     target = local->second.target;
                     evidence = local->second.producer;
                     kind = CallKind::RipRelativeRegister;
+                    loadOnlyCell = local->second.loadOnly;
                 } else if (step.isRegisterCall()) {
                     const auto proof = step.guardedPointerCall
                                            ? pointerTarget(step, *step.guardedPointerCall)
@@ -1213,11 +1253,12 @@ namespace forge::x86 {
                 }
 
                 const auto address = static_cast<uint32_t>(target);
+                GuestCallTarget guest{address, kind, evidence};
+                guest.loadOnlyCell = loadOnlyCell;
                 const auto &site =
                     caller.calls
                         .emplace(step.rva,
-                                 ResolvedCallSite{caller.entry, leader, step.rva, step.next,
-                                                  GuestCallTarget{address, kind, evidence}})
+                                 ResolvedCallSite{caller.entry, leader, step.rva, step.next, guest})
                         .first->second;
 
                 if (!deferred.contains(address) && !schedule(address, step, resolutions)) {
@@ -1730,6 +1771,7 @@ namespace forge::x86 {
             bool notify = false;
             unsigned retries = 0;
             LocalRefusals localRefusals;
+            CellReferences cellReferences;
             try {
                 for (;;) {
                     // Previous discovery indices die before the records they borrow.
@@ -1739,7 +1781,7 @@ namespace forge::x86 {
                     GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
                                              *decoder->instructions, *decoder->regs, mode,
                                              notify ? onImportBinding : nullptr, inputs,
-                                             localRefusals);
+                                             localRefusals, cellReferences);
                     std::exception_ptr failure;
                     try {
                         discovery.run();

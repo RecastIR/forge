@@ -31,6 +31,14 @@ import with an unsummarized guest callee. The [IR checks](../tests/unit/local_ca
 cover the dword store and marks, the argument and live target guard at two
 bases, and rejection of an image overlapping the stack. Negative cases
 exercise stack bounds, joins, late edges, replay and separate proof budgets.
+Those cases run on a fixture whose cell address is formed by an unreached
+LEA, which keeps the call on the prefix proof. The unreferenced fixture
+covers [load-only cells](program-architecture.md#load-only-cells): one case
+per reference form and boundary, admission behind prefixes that the proof
+refuses, unchanged ownership, validation and producer checks, and a verdict
+that does not depend on function order or reachability. A refusal names
+the reference that kept the cell on the proof. The fault side of the target
+check is verified in IR only. No case executes it.
 
 The 27 ordinary and retirement
 methods run in `guest_process` with a 75 s target and 95 s timeout. The

@@ -44,6 +44,9 @@ namespace forge::x86 {
         CallKind kind;
         uint32_t evidenceRva;
         bool recursiveTail = false; // Rejected by recovery, retained for failure reporting.
+        // The target is the relocated initial value of a load-only writable cell. No proof
+        // shows that the cell keeps it. Only the live target check excludes another value.
+        bool loadOnlyCell = false;
     };
 
     struct ReverseTableProof {

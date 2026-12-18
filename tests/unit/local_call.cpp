@@ -423,6 +423,9 @@ namespace {
             outs() << "register " << site.caller << ' ' << site.instruction << ' '
                    << site.guest().evidenceRva << ' ' << site.guest().rva << ' '
                    << site.continuation.value_or(0) << '\n';
+            if (site.guest().loadOnlyCell) {
+                outs() << "load-only " << site.instruction << '\n';
+            }
         }
     }
 

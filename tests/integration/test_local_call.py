@@ -11,6 +11,16 @@ from pe_layout import Layout
 
 SOURCE = (Path(__file__).parents[1] / "fixtures/executable-local-call.s").read_text()
 LABELS = ("entry", "accessor", "cell", "load_cell", "invoke", "resume", "nested")
+# Forming the cell's address anywhere in the image keeps its call on the prefix proof.
+REFERENCE = """
+.text
+.globl reference
+reference:
+    leaq cell(%rip), %r11
+    retq
+"""
+NOTE = "; the cell is not load-only: "
+READ, WRITE, EXECUTE, DISCARDABLE = 0x40000000, 0x80000000, 0x20000000, 0x02000000
 
 
 class LocalCall(unittest.TestCase):
@@ -26,7 +36,8 @@ class LocalCall(unittest.TestCase):
             subprocess.run([DLLTOOL, "-m", "i386:x86-64", "-d", lib + ".def", "-l", lib + ".lib"],
                            cwd=cls.folder, check=True, timeout=30)
 
-    def image(self, *, prior="", between="", later="", outer=None, extra="", edits=(), exports=()):
+    def image(self, *, prior="", between="", later="", outer=None, extra="", edits=(), exports=(),
+              load_only=False, base=None):
         code = SOURCE.replace("# prior", prior).replace("# between", between).replace("# later", later)
         for marker in ("# prior", "# between", "# later"):
             self.assertEqual(SOURCE.count(marker), 1)
@@ -48,12 +59,16 @@ root:
     retq
 .seh_endproc
 """
+        if not load_only:
+            extra += REFERENCE
+            exports = (*exports, "reference")
         (self.folder / "case.s").write_text(code + extra + "\n")
         subprocess.run([MC, "-triple=x86_64-pc-windows-msvc", "-filetype=obj", "case.s", "-o", "case.obj"],
                        cwd=self.folder, check=True, timeout=30)
         entry = "root" if outer is not None else "entry"
         subprocess.run([LINK, "/threads:1", "/nodefaultlib", "/timestamp:0", f"/entry:{entry}",
                         "/subsystem:console", "/out:case.exe", "case.obj", "crt.lib", "kernel.lib",
+                        *(() if base is None else (f"/base:{base:#x}",)),
                         *("/export:" + label for label in (*LABELS, *exports))],
                        cwd=self.folder, check=True, timeout=30)
         return bytearray((self.folder / "case.exe").read_bytes())
@@ -67,9 +82,14 @@ root:
         rows = result.stdout.splitlines()
         labels = {name: int(value) for name, value in
                   (row.split()[1:] for row in rows if row.startswith("label "))}
+        self.refusal = result.stderr
         if reason is not None:
             self.assertTrue(result.stderr.startswith(code + " "), result.stderr)
             self.assertIn(reason, result.stderr)
+            # A refused proof says what kept the referenced cell from a checked admission.
+            if "reference" in labels and any(text in result.stderr for text in (
+                    "cannot prove writable pointer cell", "unproved callback origin")):
+                self.assertIn(NOTE, result.stderr)
             self.assertNotIn("register ", result.stdout, "provisional local target leaked into partial group")
             if labels:
                 self.assertIn(f"failure {labels['invoke']} ", result.stdout)
@@ -77,11 +97,14 @@ root:
             self.assertEqual(result.stderr, "")
         return labels, rows
 
-    def recovered(self, data, mode="inspect", returns=True):
+    def recovered(self, data, mode="inspect", returns=True, load_only=False):
         labels, rows = self.probe(data, mode)
         self.assertEqual([row for row in rows if row.startswith("register ")], [
             "register " + " ".join(str(labels[name]) for name in
                                    ("entry", "invoke", "load_cell", "accessor", "resume"))])
+        # The report separates a target proved by the prefix from one that is only checked.
+        self.assertEqual([row for row in rows if row.startswith("load-only ")],
+                         [f"load-only {labels['invoke']}"] if load_only else [])
         self.assertIn(f"body {labels['accessor']} {int(returns)}", rows)
         self.assertIn(f"body {labels['entry']} {int(returns)}", rows)
         self.assertFalse(any(row.startswith(f"binding {labels['invoke']} ") for row in rows))
@@ -116,6 +139,348 @@ root:
         # The production parse policy omits exports. Verify the same records without them.
         _, raw = self.probe(data, "raw")
         self.assertEqual(raw, [row for row in rows if not row.startswith("label ") and row != "verified"])
+
+    def test_load_only_recovery_and_checked_transfer(self):
+        data = self.image(load_only=True)
+        names, rows = self.recovered(data, "verify", load_only=True)
+        self.assertIn("verified", rows)
+        self.assertEqual(list(Layout(data).dir64_fields()), [names["cell"]])
+        _, raw = self.probe(data, "raw")
+        self.assertEqual(raw, [row for row in rows if not row.startswith("label ") and row != "verified"])
+        self.probe(data, "function", "unsupported register call")
+        # Only the recorded basis separates this from the proved admission of the same call.
+        _, proved = self.recovered(self.image(), "verify")
+        def transfers(rows):
+            return [row for row in rows if row.startswith(("body ", "register "))]
+        self.assertEqual(transfers(rows), transfers(proved))
+
+    def test_load_only_ignores_the_prefix(self):
+        opaque = """.text
+.seh_proc opaque
+opaque:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    {body}
+    addq $40, %rsp
+    retq
+.seh_endproc
+"""
+        register = "leaq entry(%rip), %rcx\ncallq _onexit"
+        for name, mode, reason, fixture in [
+            # The shape of the application call: an unsummarized guest body runs first.
+            ("guest call", "inspect", "unproved returning call effects", dict(prior="callq accessor")),
+            ("guest call", "verify", "unproved returning call effects",
+             dict(prior="callq opaque", extra=opaque.format(body="xorl %eax, %eax"))),
+            ("import", "inspect", "unproved returning call effects",
+             dict(prior="leaq number(%rip), %rcx\ncallq strlen", extra='number: .asciz "0"')),
+            ("computed store", "inspect", "unknown store destination", dict(prior="movb $1, (%rdx)")),
+            ("computed store", "verify", "unknown store destination",
+             dict(prior="leaq other(%rip), %rdx\nmovb $1, (%rdx)")),
+            ("exchange", "inspect", "unknown write extent", dict(prior="xchgq %rax, (%rdx)")),
+            ("string store", "inspect", "unknown write extent", dict(prior="rep stosq")),
+            ("system call", "inspect", "unknown write extent", dict(prior="syscall")),
+            ("positions", "verify", "position budget", dict(prior=".rept 300\nnop\n.endr")),
+            ("edges", "verify", "edge budget", dict(prior=".rept 300\njne 1f\n1:\n.endr")),
+            ("frame store", "inspect", "outside proven stack interval", dict(prior="movq %rax, 4096(%rsp)")),
+            ("origin", "inspect", "unproved callback origin", dict(later=register)),
+            ("origin", "inspect", "unproved returning call effects",
+             dict(prior="callq opaque", extra=opaque.format(body=register))),
+            ("late edges", "verify", "unproved returning call effects",
+             dict(prior="again:", later="\n".join(["jne again"] * 9))),
+        ]:
+            with self.subTest(name=name, mode=mode):
+                _, rows = self.recovered(self.image(load_only=True, **fixture), mode, load_only=True)
+                self.assertEqual("verified" in rows, mode == "verify")
+                self.probe(self.image(**fixture), reason=reason)
+
+        # A loader callback runs before the entry and has no prefix to prove.
+        tls = dict(extra=".quad 0, 0, 0, callbacks, 0\ncallbacks: .quad accessor, 0")
+        for load_only in (True, False):
+            data = self.image(load_only=load_only, **tls)
+            layout = Layout(data)
+            struct.pack_into("<II", data, layout.directories + 9 * 8, min(layout.dir64_fields()) + 16, 40)
+            if load_only:
+                self.recovered(data, load_only=True)
+            else:
+                self.probe(data, reason="pre-entry TLS callback effects")
+
+    def test_load_only_keeps_ownership_validation_and_the_producer(self):
+        def via(slot):
+            return self.image(load_only=True, edits=[("movq cell(%rip)", f"movq {slot}(%rip)")])
+
+        labels, rows = self.probe(via("__imp___iob_func"))
+        self.assertIn(f"binding {labels['invoke']} __iob_func", rows)
+        self.assertFalse(any(row.startswith(("register ", "load-only ")) for row in rows))
+        self.probe(via("__imp_Unknown"), reason="msvcrt.dll!Unknown")
+
+        original = self.image(load_only=True)
+        names, _ = self.recovered(original, load_only=True)
+        layout = Layout(original)
+        cell = names["cell"]
+        fixup = layout.dir64_fields()[cell]
+        section = layout.section_header(cell)
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        for offset, fmt, value, reason in [
+            (fixup, "H", 0, "exact DIR64"),
+            (section + 16, "I", 15, "invalid private"),
+            (section + 36, "I", layout.u32(section + 36) | 0x10000000, "invalid private"),
+            (layout.file_offset(cell), "Q", 0, "outside the image"),
+            (layout.file_offset(cell), "Q", base + names["accessor"] + 1, "stable recorded guest entry"),
+        ]:
+            with self.subTest(reason=reason, value=value):
+                data = original.copy()
+                struct.pack_into("<" + fmt, data, offset, value)
+                self.probe(data, reason=reason)
+                self.assertNotIn(NOTE, self.refusal)
+
+        data = self.image(load_only=True, extra=".quad 0, 0, 0, 0, 0")
+        layout = Layout(data)
+        tls = cell + 16
+        struct.pack_into("<II", data, layout.directories + 9 * 8, tls, 40)
+        struct.pack_into("<Q", data, layout.file_offset(tls) + 16, base + cell + 4)
+        self.probe(data, reason="loader write overlaps writable pointer cell")
+
+        # The settled graph must still show the one adjacent load on every edge.
+        for change, reason in [
+            (dict(prior="jne invoke"), "unsupported register call"),
+            (dict(between="movl %eax, %eax"), "unsupported register call"),
+            (dict(between="movq %rax, 56(%rsp)\nmovq 56(%rsp), %rax"), "unsupported register call"),
+            (dict(later="movq cell(%rip), %rax\njmp invoke"), "edge bypasses adjacent load"),
+            (dict(later="xor %eax, %eax\njmp invoke"), "edge bypasses adjacent load"),
+        ]:
+            with self.subTest(change=change):
+                names, rows = self.probe(self.image(load_only=True, **change), reason=reason)
+                self.assertIn(f"failure {names['invoke']} 0", rows)
+                self.assertNotIn(NOTE, self.refusal)
+
+    def judged(self, text, form=None, offset=0, section=".text", **fixture):
+        """Place one reference where recovery never goes, behind a call that the prefix proof refuses."""
+        extra = fixture.pop("extra", "") + f"\n{section}\n.globl spot\nspot:\n{text}\n"
+        data = self.image(prior="callq accessor", extra=extra, exports=("spot",), load_only=True, **fixture)
+        return self.verdict(data, form, offset)
+
+    def verdict(self, data, form=None, offset=0):
+        if form is None:
+            return self.recovered(data, load_only=True)
+        labels, rows = self.probe(data, reason="unproved returning call effects")
+        self.assertIn(f"{NOTE}{form} at {labels['spot'] + offset:#x}\n", self.refusal)
+        return labels, rows
+
+    def test_cell_evidence_store_extents(self):
+        stores = {1: "movb $1, {}(%rip)", 2: "movw %ax, {}(%rip)",
+                  4: "movl %eax, {}(%rip)", 8: "movq %rax, {}(%rip)"}
+        for width, store in stores.items():
+            for start in range(-width - 2, 9):
+                with self.subTest(width=width, start=start):
+                    overlaps = -width < start < 8
+                    # The same bytes without the operand-size prefix are a four-byte store.
+                    widened = width == 2 and -4 < start <= -2
+                    self.judged(store.format(f"cell{start:+}"),
+                                "store" if overlaps or widened else None, int(widened))
+
+    def test_cell_evidence_instruction_forms(self):
+        unknown = "write of unknown extent"
+        for text, form, offset in [
+            ("addl $1, cell+4(%rip)", "store", 0),
+            ("incq cell(%rip)", "store", 0),
+            ("incb cell-1(%rip)", None, 0),
+            # A read-modify-write that recovery does not model has no known extent.
+            ("notb cell-1(%rip)", unknown, 0),
+            ("xchgq %rax, cell(%rip)", unknown, 0),
+            # The decoder reports the lock prefix by itself.
+            ("lock cmpxchgq %rcx, cell(%rip)", unknown, 1),
+            ("btsq $1, cell(%rip)", unknown, 0),
+            ("setne cell+7(%rip)", unknown, 0),
+            ("popq cell(%rip)", unknown, 0),
+            # A push reads the cell. Its stack store is not separated from the operand.
+            ("pushq cell(%rip)", unknown, 0),
+            # The width of a vector store is not modeled. Any within reach refuses.
+            ("movups %xmm0, cell-63(%rip)", unknown, 0),
+            ("movups %xmm0, cell-16(%rip)", unknown, 0),
+            ("movups %xmm0, cell-64(%rip)", None, 0),
+            ("movups %xmm0, cell+8(%rip)", None, 0),
+            # The displacement of a store to the next object names the cell when it is read
+            # without the immediate. The whole instruction owns it.
+            ("movb $5, cell+8(%rip)", None, 0),
+            ("movw $5, cell+8(%rip)", None, 0),
+            ("movl $5, cell+8(%rip)", None, 0),
+            ("movq $5, cell+8(%rip)", None, 0),
+            ("leaq cell(%rip), %rax", "address formation", 0),
+            ("leaq cell+7(%rip), %rax", "address formation", 0),
+            ("leaq cell+8(%rip), %rax", None, 0),
+            ("leaq cell-1(%rip), %rax", None, 0),
+            ("cmpq $0, cell(%rip)", None, 0),
+            ("testq %rax, cell(%rip)", None, 0),
+            ("movq cell(%rip), %rcx", None, 0),
+            ("movl cell+4(%rip), %ecx", None, 0),
+            ("addq cell(%rip), %rax", None, 0),
+            ("callq *cell(%rip)", None, 0),
+            ("jmpq *cell(%rip)", None, 0),
+        ]:
+            with self.subTest(text=text):
+                self.judged(text, form, offset)
+
+    def test_cell_evidence_relocations_and_literals(self):
+        for byte in range(-1, 9):
+            with self.subTest(byte=byte):
+                self.judged(f".quad cell{byte:+}", "relocated pointer" if 0 <= byte < 8 else None,
+                            section='.section .rdata,"dr"')
+        # An immediate address carries its own fixup.
+        self.judged("movabsq $cell, %rax", "relocated pointer", 2)
+
+        # A fixup without one resolved 64-bit value leaves every cell on the proof.
+        data = self.image(prior="callq accessor", load_only=True, exports=("spot",),
+                          extra='\n.section .rdata,"dr"\n.globl spot\nspot: .quad accessor, accessor\n')
+        labels, _ = self.recovered(data, load_only=True)
+        fields = Layout(data).dir64_fields()
+        first, second = (fields[labels["spot"] + 8 * index] for index in range(2))
+        for at, change, form in [(first, -0x7000, "relocation of an unsupported type"),
+                                 (second, -4, "conflicting relocations")]:
+            with self.subTest(form=form):
+                patched = data.copy()
+                word, = struct.unpack_from("<H", patched, at)
+                struct.pack_into("<H", patched, at, word + change)
+                self.verdict(patched, form)
+
+        literal = "address literal"
+        for text, form, offset in [
+            ("movl $cell@IMGREL, %eax", literal, 1),
+            ("movl $cell@IMGREL+7, %eax", literal, 1),
+            ("movl $cell@IMGREL+8, %eax", None, 0),
+            ("movl $cell@IMGREL-1, %eax", None, 0),
+            ("movq cell@IMGREL(%rdx,%rax,8), %rcx", literal, 4),
+            # A table entry in code is still a value that names the cell.
+            (".long cell@IMGREL", literal, 0),
+        ]:
+            with self.subTest(text=text):
+                self.judged(text, form, offset)
+
+        # Values that exist only after linking. No instruction decodes across the placeholder.
+        filler = 0x7f7f7f7f7f7f7f7f
+        for base in (None, 0x10000000, 0xffffffff80000000):
+            data = self.image(prior="callq accessor", load_only=True, exports=("spot",), base=base,
+                              extra=f"\n.text\n.globl spot\nint3\nspot: .quad {filler:#x}\n")
+            labels, _ = self.recovered(data, load_only=True)
+            layout = Layout(data)
+            preferred, = struct.unpack_from("<Q", data, layout.opt + 24)
+            self.assertEqual(preferred, base or 0x140000000)
+            cell, spot = labels["cell"], labels["spot"]
+            at = layout.file_offset(spot)
+            unowned = "reference outside a decoded instruction"
+            for fmt, value, form in [
+                ("Q", preferred + cell, literal),
+                ("Q", preferred + cell + 7, literal),
+                ("Q", preferred + cell + 8, None),
+                ("Q", preferred + cell - 1, None),
+                # A 32-bit value is an address below 4 GiB, or in the top 2 GiB once an
+                # instruction sign-extends it.
+                ("I", (preferred + cell) & 0xffffffff, literal if base else None),
+                # As a RIP-relative displacement followed by no immediate or a four-byte one.
+                ("i", cell - (spot + 4), unowned),
+                ("i", cell + 7 - (spot + 4), unowned),
+                ("i", cell + 8 - (spot + 4), None),
+                ("i", cell - 4 - (spot + 4), unowned),
+                ("i", cell - 5 - (spot + 4), None),
+            ]:
+                with self.subTest(base=base, fmt=fmt, value=value):
+                    patched = data.copy()
+                    struct.pack_into("<" + fmt, patched, at, value)
+                    self.verdict(patched, form)
+
+    def test_cell_evidence_address_size_prefix(self):
+        # With the prefix the processor keeps the low half of the address. Code more than
+        # 2 GiB above the cell can then name it with a displacement that wraps.
+        filler = 0x7f7f7f7f7f7f7f7f
+        extra = f"""
+.bss
+.space 0x80000000
+.section .zcode,"xr"
+.globl spot
+int3
+spot: .quad {filler:#x}
+.quad {filler:#x}
+"""
+        data = self.image(prior="callq accessor", load_only=True, exports=("spot",), extra=extra)
+        labels, _ = self.recovered(data, load_only=True)
+        cell, spot = labels["cell"], labels["spot"]
+        self.assertGreater(spot - cell, 1 << 31)
+        at = Layout(data).file_offset(spot)
+        wrapped = cell + (1 << 32)
+        for code, form, offset in [
+            (struct.pack("<i", wrapped - (spot + 4)), "reference outside a decoded instruction", 0),
+            (struct.pack("<i", wrapped + 8 - (spot + 4)), None, 0),
+            # addr32 movb $1, cell+7(%eip). The same bytes without the prefix own the field.
+            (b"\x67\xc6\x05" + struct.pack("<i", wrapped + 7 - (spot + 8)) + b"\x01", "store", 1),
+            (b"\x67\xc6\x05" + struct.pack("<i", wrapped + 8 - (spot + 8)) + b"\x01", None, 0),
+            # addr32 movq cell(%eip), %rax
+            (b"\x67\x48\x8b\x05" + struct.pack("<i", wrapped - (spot + 8)), None, 0),
+            # addr32 leaq cell(%eip), %rax
+            (b"\x67\x48\x8d\x05" + struct.pack("<i", wrapped - (spot + 8)), "address formation", 1),
+        ]:
+            with self.subTest(code=code.hex()):
+                patched = data.copy()
+                patched[at:at + len(code)] = code
+                self.verdict(patched, form, offset)
+
+    def test_cell_evidence_covers_every_executable_section(self):
+        # Code above the cell names it with a negative displacement.
+        high = '.section .zcode,"xr"'
+        labels, _ = self.judged("movb $1, cell+7(%rip)", "store", section=high)
+        self.assertGreater(labels["spot"], labels["cell"])
+        self.judged("leaq cell+8(%rip), %rax", section=high)
+
+        data = self.image(prior="callq accessor", load_only=True)
+        names, _ = self.recovered(data, load_only=True)
+        for flags, form in [
+            (READ | EXECUTE, None),
+            (READ | WRITE, None),
+            (READ | WRITE | EXECUTE, "writable or discardable code"),
+            (READ | EXECUTE | DISCARDABLE, "writable or discardable code"),
+        ]:
+            with self.subTest(flags=flags):
+                patched = data.copy()
+                layout = Layout(patched)
+                added = layout.u32(layout.opt + 56)
+                # A section with no file bytes is all zero. It can be very large.
+                layout.add_unused_section(1 << 30, flags)
+                if form is None:
+                    self.recovered(patched, load_only=True)
+                else:
+                    self.probe(patched, reason="unproved returning call effects")
+                    self.assertIn(f"{NOTE}{form} at {added:#x}\n", self.refusal)
+
+        # The loader zero-fills the tail of the code section. Nothing in it reaches the cell.
+        patched = data.copy()
+        layout = Layout(patched)
+        text = layout.section_header(names["entry"])
+        self.assertLess(layout.u32(text + 8), 4096)
+        struct.pack_into("<I", patched, text + 8, 4096)
+        self.recovered(patched, load_only=True)
+
+    def test_cell_evidence_is_independent_of_discovery(self):
+        writer = """.text
+.globl spot
+.seh_proc writer
+writer:
+    .seh_endprologue
+spot:
+    movb $1, cell+7(%rip)
+    retq
+.seh_endproc
+"""
+        first = [(".seh_proc entry\nentry:", writer.replace(".text\n", "") + ".seh_proc entry\nentry:")]
+        for name, place in [("after", dict(extra=writer)), ("before", dict(edits=first))]:
+            with self.subTest(order=name):
+                options = dict(load_only=True, exports=("spot",), **place)
+                # Recovery never decodes the store, and its position does not matter.
+                labels, _ = self.recovered(self.image(**options))
+                self.assertEqual(labels["spot"] < labels["entry"], name == "before")
+                # The first attempt already knows what a late edge will reach.
+                late = self.image(later="callq writer\njmp load_cell", **options)
+                labels, rows = self.probe(late, reason="unproved returning call effects")
+                self.assertIn(f"{NOTE}store at {labels['spot']:#x}\n", self.refusal)
+                self.assertIn(f"failure {labels['invoke']} 0", rows)
 
     def test_other_register_and_stack_reload(self):
         self.recovered(self.image(edits=[("movq cell(%rip), %rax", "movq cell(%rip), %r12"),
