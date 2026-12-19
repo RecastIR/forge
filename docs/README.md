@@ -65,6 +65,10 @@ and separates new import bindings from the unchanged entry refusals.
 traces the two vectors, the saved count and pointer, and the null sentinel through
 initialization and all 31 incoming edges to the option loop.
 
+[Execution model for the first native qrencode run (A2.REC.8)](research/application-workloads/a2-rec8/README.md)
+chooses function bodies with a caller-independent entry and image-wide checked selection, and defers block execution.
+It records the emitted-IR check, the reuse table, rollback criteria and the next implementation Goal.
+
 [Indirect calls at application scale (A2.REC.4)](research/application-workloads/a2-rec4/README.md)
 compares per-site proofs, shared facts and finite target sets across both qrencode
 builds and explains which evidence could advance each refusal.

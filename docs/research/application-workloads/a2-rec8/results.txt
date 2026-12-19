@@ -1,0 +1,118 @@
+# A2.REC.8 offline check results
+# Evidence class: emitted (verified LLVM IR). Nothing here was executed.
+# Body digests are the first 16 hex digits of SHA-256 over the printed function.
+
+## Cases
+ret-A        pe=2bd9b05caca01061 lifted module=d7b443d68b587098 bytes=34806
+             helper=92cffe256fc7c6fe callerA=969145ce11d0585d root=c37937771d110c98
+ret-B        pe=0be473589b52112d lifted module=2cc7f38e9a3f0a38 bytes=67424
+             helper=77d30ffe345cdd85 callerB=7ec6cb93e919d3ea root=b19318b5c8db9692
+ret-AB       pe=b6a627fe12086766 lifted module=84dfddeb25cace00 bytes=86527
+             helper=77d30ffe345cdd85 callerA=eb0af69add53e53e callerB=7ec6cb93e919d3ea root=ec179ab016728702
+ret-BA       pe=ea2fcc91cd35ed97 lifted module=ab4183082ea2093b bytes=86527
+             helper=77d30ffe345cdd85 callerA=eb0af69add53e53e callerB=7ec6cb93e919d3ea root=80f83ce2ec15c2a0
+ptr-A        pe=bfcb1910ce1078ef lifted module=b621c60985391769 bytes=37856
+             helper=2a55cb0c291b0a4e callerA=06e06ca9fcce1ff2 root=f121453e67503a42
+ptr-B        pe=b8715587d900d514 lifted module=236784a44fa47151 bytes=71922
+             helper=5386f0aad2aa23d8 callerB=fdcb20b988911dbc root=758ea9da89a141ac
+ptr-AB       pe=8145095186220d65 lifted module=a431833dd2defeda bytes=92114
+             helper=5386f0aad2aa23d8 callerA=5b0adb538e402621 callerB=1acd84ac06e2efa4 root=6ca3ba849c7a41d4
+ptr-Bimage   pe=d871ce8196a2fcc7 lifted module=dba0317890ced8bb bytes=72940
+             helper=485e875d578d136c callerB=d1251cfe313c6564 root=cb74e8971eeda104
+ptr-ABimage  pe=d758f206cac5d761 lifted module=546f360c7fc89e17 bytes=93132
+             helper=485e875d578d136c callerA=5b0adb538e402621 callerB=e36257440242259b root=dd333a5576660422
+undef-A      pe=de499f7665c8f932 lifted module=938519b975458f75 bytes=35706
+             helper=93650ed229f3a7a0 callerA=202683da271b6e9a root=67a5372aea17d1ed
+undef-B      pe=345049b90f776dea refused status=1
+             LIFT_UNDEFINED_REGISTER 0x1015: ADD32rr [4401c0]: read of undefined incoming R8
+undef-AB     pe=5788becfb7114ef1 lifted module=ff0f94f358724ba9 bytes=89270
+             helper=2fc840dab96bb3d4 callerA=0f9cc65ffeccc603 callerB=c6f64c2b488c9a25 root=01dabec86b6fb324
+tail-0       pe=d91226db8f35e410 lifted module=6dfc442e43ae162b bytes=24314
+             root=670c489edf666310 leaf0=e3906e93b1e4ca7d
+tail-04      pe=a1362100e4bdc621 refused status=1
+             LIFT_UNSUPPORTED_CONTROL_FLOW 0x100e: CALL64pcrel32 [e811000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x1009
+tail-40      pe=4b6fa172aafbf78e refused status=1
+             LIFT_UNSUPPORTED_CONTROL_FLOW 0x1009: CALL64pcrel32 [e816000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x100e
+tail-own     pe=4155b3711bb730e1 lifted module=240391a10e2c452f bytes=31819
+             root=5b57f3ee19f24c8b leaf0=e3906e93b1e4ca7d leaf4=1ec4c41aa6f68a40
+ret-Arun     pe=917cb6e6a355fbf9 lifted module=02a7b964918541a3 bytes=40762
+             helper=193a5a90996b5291 callerA=626180726639be44 root=44ecaffab9bec216
+ret-ArunB    pe=6bcc6a45842480df lifted module=4dbd2a72de40a03c bytes=89990
+             helper=77d30ffe345cdd85 callerA=9de87a40fcf95318 callerB=6fa6846e750aed38 root=75cdcf362fde5d2b
+marks-A      pe=14a320616c01b7fa lifted module=8ab8f2b8fd5b4d73 bytes=56590
+             helper=66e2df58de3adabe callerA=eb0af69add53e53e root=38cedc440b812b70
+marks-Arun   pe=c36a4fb09ff0708e lifted module=dc2245ce96f1d31d bytes=63894
+             helper=77d30ffe345cdd85 callerA=9de87a40fcf95318 root=ae4ad8bb9dfffcfa
+marks-B      pe=dd92519e1469ba6f lifted module=a3fd5b5e1438821d bytes=75280
+             helper=77d30ffe345cdd85 callerB=7ec6cb93e919d3ea root=eac00d72ea3461a3
+marks-AB     pe=1a82329834bea055 lifted module=0cf65f0c486eb604 bytes=94382
+             helper=77d30ffe345cdd85 callerA=eb0af69add53e53e callerB=7ec6cb93e919d3ea root=196884e72e4f4887
+marks-BA     pe=4b83dfd4a1397781 lifted module=7c33317075f9db04 bytes=94382
+             helper=77d30ffe345cdd85 callerA=eb0af69add53e53e callerB=7ec6cb93e919d3ea root=be7cb6e3322b7f43
+marks-ArunB  pe=21b9d7375461d117 lifted module=953c1f5b3657a3fd bytes=97845
+             helper=77d30ffe345cdd85 callerA=9de87a40fcf95318 callerB=6fa6846e750aed38 root=e9a67ffebeb08a75
+undef-BA     pe=c783516eaefe5acd refused status=1
+             LIFT_UNDEFINED_REGISTER 0x1015: ADD32rr [4401c0]: read of undefined incoming R8
+
+## P1 return authority
+block at helper_done identical text in ret-A, ret-B, ret-AB, ret-BA: False
+block at helper_done present: {'ret-A': False, 'ret-B': True, 'ret-AB': True, 'ret-BA': True}
+helper  in ret-A    stack byte or mark addresses=0, comparisons with a guest VA=0, register-mark checks=0, native returns true/false=1/0
+helper  in ret-AB   stack byte or mark addresses=0, comparisons with a guest VA=0, register-mark checks=4, native returns true/false=1/4
+helper  in marks-AB stack byte or mark addresses=0, comparisons with a guest VA=0, register-mark checks=4, native returns true/false=1/4
+callerA in ret-AB   stack byte or mark addresses=5, comparisons with a guest VA=1, register-mark checks=4, native returns true/false=1/9
+callerA in ret-AB   guest VAs compared: ['5368713253']
+callerB in ret-AB   stack byte or mark addresses=11, comparisons with a guest VA=1, register-mark checks=8, native returns true/false=1/20
+callerB in ret-AB   guest VAs compared: ['5368713276']
+last five instructions of the helper in ret-A and ret-AB:
+    %77 = getelementptr inbounds i1, ptr %flags, i32 4 | store i1 %67, ptr %77, align 1 | %78 = getelementptr inbounds i1, ptr %flags, i32 5 | store i1 %62, ptr %78, align 1 | ret i1 true
+    %139 = getelementptr inbounds i1, ptr %flags, i32 4 | store i1 %128, ptr %139, align 1 | %140 = getelementptr inbounds i1, ptr %flags, i32 5 | store i1 %123, ptr %140, align 1 | ret i1 true
+
+## P2 coupling control: a caller constant prunes a helper edge
+ret-A     helper blocks: rva_1000 rva_1010                  conditional branches on the guest compare: 0
+ret-Arun  helper blocks: rva_1000 rva_1009 rva_1010 rva_1015 conditional branches on the guest compare: 1
+ret-B     helper blocks: rva_1000 rva_1009 rva_1010 rva_1015 conditional branches on the guest compare: 1
+ret-AB    helper blocks: rva_1000 rva_1009 rva_1010 rva_1015 conditional branches on the guest compare: 1
+ret-BA    helper blocks: rva_1000 rva_1009 rva_1010 rva_1015 conditional branches on the guest compare: 1
+helper ret-A -> ret-AB: differs, -78 +202 lines
+helper ret-A -> ret-Arun: differs, -36 +82 lines
+
+## P3 same helper bytes and CFG, different caller sets
+helper ret-B -> ret-AB: identical
+helper ret-AB -> ret-BA: identical
+helper ret-B -> ret-ArunB: identical
+helper ret-Arun -> ret-B: differs, -120 +198 lines
+with byte-origin tracking held on in every variant:
+helper marks-Arun -> marks-B: identical
+helper marks-Arun -> marks-AB: identical
+helper marks-Arun -> marks-BA: identical
+helper marks-Arun -> marks-ArunB: identical
+helper marks-A -> marks-AB: differs, -109 +180 lines
+helper ret-Arun -> marks-Arun: differs, -120 +198 lines
+helper ret-B -> marks-B: identical
+callers alone and beside the other caller:
+callerA ret-A -> ret-AB: differs, -137 +208 lines
+callerA marks-A -> marks-AB: identical
+callerB ret-B -> ret-AB: identical
+
+## P3 memory route: the helper stores through a caller-supplied pointer
+ptr-A       helper=2a55cb0c291b0a4e image resolver calls=0 process resolver calls=0
+ptr-B       helper=5386f0aad2aa23d8 image resolver calls=0 process resolver calls=0
+ptr-AB      helper=5386f0aad2aa23d8 image resolver calls=0 process resolver calls=0
+ptr-Bimage  helper=485e875d578d136c image resolver calls=1 process resolver calls=1
+ptr-ABimage helper=485e875d578d136c image resolver calls=1 process resolver calls=1
+helper ptr-B -> ptr-AB: identical
+helper ptr-Bimage -> ptr-ABimage: identical
+helper ptr-AB -> ptr-ABimage: differs, -87 +129 lines
+
+## P4 definedness: one caller leaves R8 undefined
+undef-A  lifted
+undef-B  LIFT_UNDEFINED_REGISTER 0x1015: ADD32rr [4401c0]: read of undefined incoming R8
+undef-AB lifted
+undef-BA LIFT_UNDEFINED_REGISTER 0x1015: ADD32rr [4401c0]: read of undefined incoming R8
+
+## P5 shared tail: REC.1 bytes as two inferred leaves
+tail-0   lifted, bodies: forge_guest_1000 forge_guest_1020
+tail-04  LIFT_UNSUPPORTED_CONTROL_FLOW 0x100e: CALL64pcrel32 [e811000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x1009
+tail-40  LIFT_UNSUPPORTED_CONTROL_FLOW 0x1009: CALL64pcrel32 [e816000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x100e
+tail-own lifted, bodies: forge_guest_1000 forge_guest_1020 forge_guest_1024
