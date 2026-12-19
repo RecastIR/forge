@@ -75,6 +75,10 @@ rechecks all three switches and the thirteen saved import identities on the reco
 [Saved imports and switch recovery (A2.REC.5-Release)](research/application-workloads/a2-rec5-release/README.md)
 traces thirteen bindings through compiler revalidation, partition and an earlier refusal during ordered publication.
 
+[Checked AOT selection at a memory CALL (A2.REC.7)](research/application-workloads/a2-rec7/README.md)
+checks two compiled destinations, ordered reads and protected returns in synthetic IR.
+The Release checkpoint remains pending.
+
 [Managed qrencode startup and option parsing (A2.INT.1)](research/application-workloads/a2-int1/README.md)
 checks S07 and S02 with synthetic guest data and records the remaining Windows questions.
 
