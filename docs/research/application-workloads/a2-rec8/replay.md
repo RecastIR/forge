@@ -72,7 +72,7 @@ the real `generateExecutableIR` and `verifyLiftedIR` and prints the verified mod
 | Check | Result |
 | --- | --- |
 | Focused build | Passed. Exit status 0 in both scratch directories. |
-| First run, the 16 predicted cases | Passed as a run. Exit status 0. SHA-256 of that output: `d46f2050d467eafdfd550fe1107aaa4b68185e03948c6faf24ef9585bf4cb57d`. It is not retained because it printed every diff in full (58.9 KB). |
+| First run, the 16 predicted cases | Passed as a run. Exit status 0. The raw output had SHA-256 `d46f2050d467eafdfd550fe1107aaa4b68185e03948c6faf24ef9585bf4cb57d`. [`first-run.txt`](first-run.txt) is that output with trailing spaces removed from five diff-context lines, SHA-256 `9dc1eed10357c766debaee4a5f648d34e69c1420324051ad758cd6b8bd8751da`. It prints every diff in full. |
 | Extended run, 25 cases | Passed as a run. Exit status 0. [`results.txt`](results.txt), SHA-256 `68c0fea17fc543de59fae7e58d7edbe3c8ee60932e87e913d356e3a3d1bc6a4e`. |
 | Replay in a second, clean scratch directory | Identical `results.txt`. The two probe binaries are also identical, SHA-256 `4cb27cf894a9de5838bf8275bc93eecf3a56e81af4053e009483563ab2c96e85`. |
 | Guest execution, full build, hosted run | Not run. Out of scope for this study. |
@@ -80,7 +80,8 @@ the real `generateExecutableIR` and `verifyLiftedIR` and prints the verified mod
 ## What was added after the first run
 
 The first 16 cases are the ones the predictions name. They ran from the committed
-state `6f5199b5`. Their digests are the same in the first and the extended run.
+state `6f5199b5`. Their PE, module and body digests are the same in
+[`first-run.txt`](first-run.txt) and in the extended run.
 
 The first run exposed one coupling the predictions did not name and one prediction
 that was wrong. Nine cases were added to isolate them. They are observations, not
@@ -102,7 +103,7 @@ passed `verifyLiftedIR`. No row is an observation of execution.
 
 | ID | Verdict | Observation |
 | --- | --- | --- |
-| P1 | **Holds in substance. Fails as worded.** | No helper variant addresses a stack byte or mark, and none compares anything with a guest VA. Each ends in six flag stores and `ret i1 true`. Caller A stores `0x140001025` with return marks, calls `@forge_guest_1000(ptr %context)`, then compares RSP, the slot and its marks. Caller B does the same with `0x14000103c`. The wording failed because `ret-A` has no block at the RET label at all (P2 pruned its only predecessor edge), and because the origin mode adds four register-mark checks, each with a failing return, to the helper. |
+| P1 | **Holds in substance. Fails as worded.** | The three helper variants that were counted (`ret-A`, `ret-AB`, `marks-AB`) address no stack byte or mark and compare nothing with a guest VA. The two retained ones end in six flag stores and `ret i1 true`. Caller A stores `0x140001025` with return marks, calls `@forge_guest_1000(ptr %context)`, then compares RSP, the slot and its marks. Caller B does the same with `0x14000103c`. The wording failed because `ret-A` has no block at the RET label at all (P2 pruned its only predecessor edge), and because the origin mode adds four register-mark checks, each with a failing return, to the helper. |
 | P2 | **Holds.** | With a constant zero argument the helper has two blocks and no conditional branch. With a run-time argument or a second caller it has four blocks and one. **The pruned body carries no run-time check of the constant it relied on.** Its only native return is `ret i1 true`. |
 | P3 | **Fails. One more coupling exists.** | `ret-B`, `ret-AB`, `ret-BA` and `ret-ArunB` give one helper digest, as predicted. But `ret-Arun` differs from `marks-Arun` by 120 removed and 198 added lines with identical helper bytes, CFG and callers. The difference is the group-wide byte-origin mode. Caller B's `PUSH RBX` turns it on for every body in the group. With that mode held on, the helper is one digest (`77d30ffe345cdd85`) across nine caller-set variants. The memory-route coupling appeared as predicted: zero resolver calls when every caller passes a stack pointer, one image and one process resolver call when any caller passes an image pointer. |
 | P4 | **Holds for `undef-B`. Wrong for `undef-AB`.** | `undef-B` and `undef-BA` are refused with `LIFT_UNDEFINED_REGISTER` at the helper's `ADD`. `undef-AB` lifts. Caller A runs first and leaves R8 defined, and nothing between the two calls clears it. Definedness is path-sensitive through call summaries. It is still decided at translation time. |
@@ -110,8 +111,9 @@ passed `verifyLiftedIR`. No row is an observation of execution.
 
 Applying the outcome mapping: **P3 failed, so every additional coupling is listed and
 priced.** The [decision record](README.md#what-couples-a-body-to-its-callers) does that.
-There is one addition. It is a compile-time mode switch, and the nine identical helper
-digests show that a body compiled with the mode on does not vary with its callers.
+The check itself found one addition, a compile-time mode switch. With that mode on,
+the helper has one digest in nine variants. A source read after the run found seven
+more couplings of the same kind that no case exercises. They are listed with the rest.
 
 ## Controls
 

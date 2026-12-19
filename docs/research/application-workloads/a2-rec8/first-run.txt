@@ -1,0 +1,1252 @@
+# A2.REC.8 offline check results
+# Evidence class: emitted (verified LLVM IR). Nothing here was executed.
+
+## Cases
+ret-A        pe=2bd9b05caca01061 lifted module=d7b443d68b587098 bytes=34806
+             helper=92cffe256fc7c6fe callerA=969145ce11d0585d root=c37937771d110c98
+ret-B        pe=0be473589b52112d lifted module=2cc7f38e9a3f0a38 bytes=67424
+             helper=77d30ffe345cdd85 callerB=7ec6cb93e919d3ea root=b19318b5c8db9692
+ret-AB       pe=b6a627fe12086766 lifted module=84dfddeb25cace00 bytes=86527
+             helper=77d30ffe345cdd85 callerA=eb0af69add53e53e callerB=7ec6cb93e919d3ea root=ec179ab016728702
+ret-BA       pe=ea2fcc91cd35ed97 lifted module=ab4183082ea2093b bytes=86527
+             helper=77d30ffe345cdd85 callerA=eb0af69add53e53e callerB=7ec6cb93e919d3ea root=80f83ce2ec15c2a0
+ptr-A        pe=bfcb1910ce1078ef lifted module=b621c60985391769 bytes=37856
+             helper=2a55cb0c291b0a4e callerA=06e06ca9fcce1ff2 root=f121453e67503a42
+ptr-B        pe=b8715587d900d514 lifted module=236784a44fa47151 bytes=71922
+             helper=5386f0aad2aa23d8 callerB=fdcb20b988911dbc root=758ea9da89a141ac
+ptr-AB       pe=8145095186220d65 lifted module=a431833dd2defeda bytes=92114
+             helper=5386f0aad2aa23d8 callerA=5b0adb538e402621 callerB=1acd84ac06e2efa4 root=6ca3ba849c7a41d4
+ptr-Bimage   pe=d871ce8196a2fcc7 lifted module=dba0317890ced8bb bytes=72940
+             helper=485e875d578d136c callerB=d1251cfe313c6564 root=cb74e8971eeda104
+ptr-ABimage  pe=d758f206cac5d761 lifted module=546f360c7fc89e17 bytes=93132
+             helper=485e875d578d136c callerA=5b0adb538e402621 callerB=e36257440242259b root=dd333a5576660422
+undef-A      pe=de499f7665c8f932 lifted module=938519b975458f75 bytes=35706
+             helper=93650ed229f3a7a0 callerA=202683da271b6e9a root=67a5372aea17d1ed
+undef-B      pe=345049b90f776dea refused status=1
+             LIFT_UNDEFINED_REGISTER 0x1015: ADD32rr [4401c0]: read of undefined incoming R8
+undef-AB     pe=5788becfb7114ef1 lifted module=ff0f94f358724ba9 bytes=89270
+             helper=2fc840dab96bb3d4 callerA=0f9cc65ffeccc603 callerB=c6f64c2b488c9a25 root=01dabec86b6fb324
+tail-0       pe=d91226db8f35e410 lifted module=6dfc442e43ae162b bytes=24314
+             root=670c489edf666310 leaf0=e3906e93b1e4ca7d
+tail-04      pe=a1362100e4bdc621 refused status=1
+             LIFT_UNSUPPORTED_CONTROL_FLOW 0x100e: CALL64pcrel32 [e811000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x1009
+tail-40      pe=4b6fa172aafbf78e refused status=1
+             LIFT_UNSUPPORTED_CONTROL_FLOW 0x1009: CALL64pcrel32 [e816000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x100e
+tail-own     pe=4155b3711bb730e1 lifted module=240391a10e2c452f bytes=31819
+             root=5b57f3ee19f24c8b leaf0=e3906e93b1e4ca7d leaf4=1ec4c41aa6f68a40
+
+## P1 return authority: the helper's block holding its RET
+identical in A, B, AB, BA: False
+helper RET block as emitted (ret-AB):
+    rva_1015:                                         ; preds = %rva_1010, %stack.ok10
+      %CF17 = phi i1 [ %96, %stack.ok10 ], [ %CF11, %rva_1010 ]
+      %PF18 = phi i1 [ %110, %stack.ok10 ], [ %PF12, %rva_1010 ]
+      %AF19 = phi i1 [ %104, %stack.ok10 ], [ %AF13, %rva_1010 ]
+      %ZF20 = phi i1 [ %105, %stack.ok10 ], [ %ZF14, %rva_1010 ]
+      %SF21 = phi i1 [ %106, %stack.ok10 ], [ %SF15, %rva_1010 ]
+      %OF22 = phi i1 [ %101, %stack.ok10 ], [ %OF16, %rva_1010 ]
+      %42 = getelementptr inbounds i64, ptr %registers, i32 7
+      %43 = load i64, ptr %42, align 4
+      %44 = getelementptr inbounds i64, ptr %register.marks, i32 7
+      %45 = load i64, ptr %44, align 4
+      %46 = icmp eq i64 %45, -1
+      br i1 %46, label %stack.ok24, label %stack.fault23
+
+callerA constants compared after the call (ret-AB): ['%97 = icmp eq i64 %95, 5368713253']
+callerB constants compared after the call (ret-AB): ['%179 = icmp eq i64 %177, 5368713276']
+
+## P2 coupling control: a caller constant prunes a helper edge
+ret-A  helper blocks: rva_1000 rva_1010
+ret-B  helper blocks: rva_1000 rva_1009 rva_1010 rva_1015
+ret-AB helper blocks: rva_1000 rva_1009 rva_1010 rva_1015
+ret-BA helper blocks: rva_1000 rva_1009 rva_1010 rva_1015
+helper differs between ret-A and ret-AB: True
+
+## P3 anything else: same helper bytes, same CFG, different caller sets
+helper identical in ret-B, ret-AB, ret-BA: True
+diff helper ret-B -> ret-AB:
+    (identical)
+diff helper ret-A -> ret-AB:
+    --- ret-A
+    +++ ret-AB
+    @@ -12,2 +12,3 @@
+       %registers = getelementptr inbounds nuw %forge.native.forge_rt_execution, ptr %context, i32 0, i32 8
+    +  %register.marks = getelementptr inbounds nuw %forge.native.forge_rt_execution, ptr %context, i32 0, i32 9
+       %flags = getelementptr inbounds nuw %forge.native.forge_rt_execution, ptr %context, i32 0, i32 10
+    @@ -39,80 +40,203 @@
+       %18 = load i64, ptr %17, align 4
+    -  %19 = sub i64 %18, 40
+    -  %20 = icmp ult i64 %18, 40
+    -  %21 = xor i64 %18, 40
+    -  %22 = xor i64 %18, %19
+    -  %23 = and i64 %21, %22
+    -  %24 = icmp slt i64 %23, 0
+    -  %25 = xor i64 %21, %19
+    -  %26 = and i64 %25, 16
+    -  %27 = icmp ne i64 %26, 0
+    -  %28 = icmp eq i64 %19, 0
+    -  %29 = icmp slt i64 %19, 0
+    -  %30 = trunc i64 %19 to i8
+    -  %31 = call i8 @llvm.ctpop.i8(i8 %30)
+    -  %32 = trunc i8 %31 to i1
+    -  %33 = xor i1 %32, true
+    -  %34 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  store i64 %19, ptr %34, align 4
+    -  %35 = getelementptr inbounds i64, ptr %registers, i32 1
+    -  %36 = load i64, ptr %35, align 4
+    -  %37 = trunc i64 %36 to i32
+    -  %38 = sub i32 %37, 0
+    -  %39 = icmp ult i32 %37, 0
+    -  %40 = xor i32 %37, 0
+    -  %41 = xor i32 %37, %38
+    -  %42 = and i32 %40, %41
+    -  %43 = icmp slt i32 %42, 0
+    -  %44 = xor i32 %40, %38
+    -  %45 = and i32 %44, 16
+    -  %46 = icmp ne i32 %45, 0
+    -  %47 = icmp eq i32 %38, 0
+    -  %48 = icmp slt i32 %38, 0
+    -  %49 = trunc i32 %38 to i8
+    -  %50 = call i8 @llvm.ctpop.i8(i8 %49)
+    -  %51 = trunc i8 %50 to i1
+    -  %52 = xor i1 %51, true
+    -  br label %rva_1010
+    -
+    -rva_1010:                                         ; preds = %rva_1000
+    -  %CF1 = phi i1 [ %39, %rva_1000 ]
+    -  %PF2 = phi i1 [ %52, %rva_1000 ]
+    -  %AF3 = phi i1 [ %46, %rva_1000 ]
+    -  %ZF4 = phi i1 [ %47, %rva_1000 ]
+    -  %SF5 = phi i1 [ %48, %rva_1000 ]
+    -  %OF6 = phi i1 [ %43, %rva_1000 ]
+    -  %53 = getelementptr inbounds i64, ptr %registers, i32 0
+    -  store i64 1, ptr %53, align 4
+    -  %54 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  %55 = load i64, ptr %54, align 4
+    -  %56 = add i64 %55, 40
+    -  %57 = icmp ult i64 %56, %55
+    -  %58 = xor i64 %55, 40
+    -  %59 = xor i64 %55, %56
+    -  %60 = xor i64 %58, -1
+    -  %61 = and i64 %60, %59
+    -  %62 = icmp slt i64 %61, 0
+    -  %63 = xor i64 %58, %56
+    -  %64 = and i64 %63, 16
+    -  %65 = icmp ne i64 %64, 0
+    -  %66 = icmp eq i64 %56, 0
+    -  %67 = icmp slt i64 %56, 0
+    -  %68 = trunc i64 %56 to i8
+    -  %69 = call i8 @llvm.ctpop.i8(i8 %68)
+    -  %70 = trunc i8 %69 to i1
+    -  %71 = xor i1 %70, true
+    -  %72 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  store i64 %56, ptr %72, align 4
+    -  %73 = getelementptr inbounds i1, ptr %flags, i32 0
+    -  store i1 %57, ptr %73, align 1
+    -  %74 = getelementptr inbounds i1, ptr %flags, i32 1
+    -  store i1 %71, ptr %74, align 1
+    -  %75 = getelementptr inbounds i1, ptr %flags, i32 2
+    -  store i1 %65, ptr %75, align 1
+    -  %76 = getelementptr inbounds i1, ptr %flags, i32 3
+    -  store i1 %66, ptr %76, align 1
+    -  %77 = getelementptr inbounds i1, ptr %flags, i32 4
+    -  store i1 %67, ptr %77, align 1
+    -  %78 = getelementptr inbounds i1, ptr %flags, i32 5
+    -  store i1 %62, ptr %78, align 1
+    +  %19 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  %20 = load i64, ptr %19, align 4
+    +  %21 = icmp eq i64 %20, -1
+    +  br i1 %21, label %stack.ok, label %stack.fault
+    +
+    +rva_1009:                                         ; preds = %stack.ok2
+    +  %CF3 = phi i1 [ %78, %stack.ok2 ]
+    +  %PF4 = phi i1 [ %91, %stack.ok2 ]
+    +  %AF5 = phi i1 [ %85, %stack.ok2 ]
+    +  %ZF6 = phi i1 [ %86, %stack.ok2 ]
+    +  %SF7 = phi i1 [ %87, %stack.ok2 ]
+    +  %OF8 = phi i1 [ %82, %stack.ok2 ]
+    +  %22 = getelementptr inbounds i64, ptr %registers, i32 1
+    +  %23 = load i64, ptr %22, align 4
+    +  %24 = trunc i64 %23 to i32
+    +  %25 = getelementptr inbounds i64, ptr %register.marks, i32 1
+    +  %26 = load i64, ptr %25, align 4
+    +  %27 = trunc i64 %26 to i32
+    +  %28 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %29 = zext i32 %24 to i64
+    +  store i64 %29, ptr %28, align 4
+    +  %30 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  %31 = zext i32 %27 to i64
+    +  %32 = or i64 %31, -4294967296
+    +  store i64 %32, ptr %30, align 4
+    +  %33 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %34 = load i64, ptr %33, align 4
+    +  %35 = trunc i64 %34 to i32
+    +  %36 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  %37 = load i64, ptr %36, align 4
+    +  %38 = trunc i64 %37 to i32
+    +  %39 = icmp eq i32 %38, -1
+    +  br i1 %39, label %stack.ok10, label %stack.fault9
+    +
+    +rva_1010:                                         ; preds = %stack.ok2
+    +  %CF11 = phi i1 [ %78, %stack.ok2 ]
+    +  %PF12 = phi i1 [ %91, %stack.ok2 ]
+    +  %AF13 = phi i1 [ %85, %stack.ok2 ]
+    +  %ZF14 = phi i1 [ %86, %stack.ok2 ]
+    +  %SF15 = phi i1 [ %87, %stack.ok2 ]
+    +  %OF16 = phi i1 [ %82, %stack.ok2 ]
+    +  %40 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  store i64 1, ptr %40, align 4
+    +  %41 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  store i64 -1, ptr %41, align 4
+    +  br label %rva_1015
+    +
+    +rva_1015:                                         ; preds = %rva_1010, %stack.ok10
+    +  %CF17 = phi i1 [ %96, %stack.ok10 ], [ %CF11, %rva_1010 ]
+    +  %PF18 = phi i1 [ %110, %stack.ok10 ], [ %PF12, %rva_1010 ]
+    +  %AF19 = phi i1 [ %104, %stack.ok10 ], [ %AF13, %rva_1010 ]
+    +  %ZF20 = phi i1 [ %105, %stack.ok10 ], [ %ZF14, %rva_1010 ]
+    +  %SF21 = phi i1 [ %106, %stack.ok10 ], [ %SF15, %rva_1010 ]
+    +  %OF22 = phi i1 [ %101, %stack.ok10 ], [ %OF16, %rva_1010 ]
+    +  %42 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  %43 = load i64, ptr %42, align 4
+    +  %44 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  %45 = load i64, ptr %44, align 4
+    +  %46 = icmp eq i64 %45, -1
+    +  br i1 %46, label %stack.ok24, label %stack.fault23
+    +
+    +stack.fault:                                      ; preds = %rva_1000
+    +  %47 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %47, align 4
+    +  %48 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %48, align 4
+    +  %49 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %49, align 4
+    +  ret i1 false
+    +
+    +stack.ok:                                         ; preds = %rva_1000
+    +  %50 = sub i64 %18, 40
+    +  %51 = icmp ult i64 %18, 40
+    +  %52 = xor i64 %18, 40
+    +  %53 = xor i64 %18, %50
+    +  %54 = and i64 %52, %53
+    +  %55 = icmp slt i64 %54, 0
+    +  %56 = xor i64 %52, %50
+    +  %57 = and i64 %56, 16
+    +  %58 = icmp ne i64 %57, 0
+    +  %59 = icmp eq i64 %50, 0
+    +  %60 = icmp slt i64 %50, 0
+    +  %61 = trunc i64 %50 to i8
+    +  %62 = call i8 @llvm.ctpop.i8(i8 %61)
+    +  %63 = trunc i8 %62 to i1
+    +  %64 = xor i1 %63, true
+    +  %65 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  store i64 %50, ptr %65, align 4
+    +  %66 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  store i64 -1, ptr %66, align 4
+    +  %67 = getelementptr inbounds i64, ptr %registers, i32 1
+    +  %68 = load i64, ptr %67, align 4
+    +  %69 = trunc i64 %68 to i32
+    +  %70 = getelementptr inbounds i64, ptr %register.marks, i32 1
+    +  %71 = load i64, ptr %70, align 4
+    +  %72 = trunc i64 %71 to i32
+    +  %73 = icmp eq i32 %72, -1
+    +  br i1 %73, label %stack.ok2, label %stack.fault1
+    +
+    +stack.fault1:                                     ; preds = %stack.ok
+    +  %74 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %74, align 4
+    +  %75 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %75, align 4
+    +  %76 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %76, align 4
+    +  ret i1 false
+    +
+    +stack.ok2:                                        ; preds = %stack.ok
+    +  %77 = sub i32 %69, 0
+    +  %78 = icmp ult i32 %69, 0
+    +  %79 = xor i32 %69, 0
+    +  %80 = xor i32 %69, %77
+    +  %81 = and i32 %79, %80
+    +  %82 = icmp slt i32 %81, 0
+    +  %83 = xor i32 %79, %77
+    +  %84 = and i32 %83, 16
+    +  %85 = icmp ne i32 %84, 0
+    +  %86 = icmp eq i32 %77, 0
+    +  %87 = icmp slt i32 %77, 0
+    +  %88 = trunc i32 %77 to i8
+    +  %89 = call i8 @llvm.ctpop.i8(i8 %88)
+    +  %90 = trunc i8 %89 to i1
+    +  %91 = xor i1 %90, true
+    +  br i1 %86, label %rva_1010, label %rva_1009
+    +
+    +stack.fault9:                                     ; preds = %rva_1009
+    +  %92 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %92, align 4
+    +  %93 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %93, align 4
+    +  %94 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %94, align 4
+    +  ret i1 false
+    +
+    +stack.ok10:                                       ; preds = %rva_1009
+    +  %95 = add i32 %35, 5
+    +  %96 = icmp ult i32 %95, %35
+    +  %97 = xor i32 %35, 5
+    +  %98 = xor i32 %35, %95
+    +  %99 = xor i32 %97, -1
+    +  %100 = and i32 %99, %98
+    +  %101 = icmp slt i32 %100, 0
+    +  %102 = xor i32 %97, %95
+    +  %103 = and i32 %102, 16
+    +  %104 = icmp ne i32 %103, 0
+    +  %105 = icmp eq i32 %95, 0
+    +  %106 = icmp slt i32 %95, 0
+    +  %107 = trunc i32 %95 to i8
+    +  %108 = call i8 @llvm.ctpop.i8(i8 %107)
+    +  %109 = trunc i8 %108 to i1
+    +  %110 = xor i1 %109, true
+    +  %111 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %112 = zext i32 %95 to i64
+    +  store i64 %112, ptr %111, align 4
+    +  %113 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  store i64 -1, ptr %113, align 4
+    +  br label %rva_1015
+    +
+    +stack.fault23:                                    ; preds = %rva_1015
+    +  %114 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %114, align 4
+    +  %115 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %115, align 4
+    +  %116 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %116, align 4
+    +  ret i1 false
+    +
+    +stack.ok24:                                       ; preds = %rva_1015
+    +  %117 = add i64 %43, 40
+    +  %118 = icmp ult i64 %117, %43
+    +  %119 = xor i64 %43, 40
+    +  %120 = xor i64 %43, %117
+    +  %121 = xor i64 %119, -1
+    +  %122 = and i64 %121, %120
+    +  %123 = icmp slt i64 %122, 0
+    +  %124 = xor i64 %119, %117
+    +  %125 = and i64 %124, 16
+    +  %126 = icmp ne i64 %125, 0
+    +  %127 = icmp eq i64 %117, 0
+    +  %128 = icmp slt i64 %117, 0
+    +  %129 = trunc i64 %117 to i8
+    +  %130 = call i8 @llvm.ctpop.i8(i8 %129)
+    +  %131 = trunc i8 %130 to i1
+    +  %132 = xor i1 %131, true
+    +  %133 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  store i64 %117, ptr %133, align 4
+    +  %134 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  store i64 -1, ptr %134, align 4
+    +  %135 = getelementptr inbounds i1, ptr %flags, i32 0
+    +  store i1 %118, ptr %135, align 1
+    +  %136 = getelementptr inbounds i1, ptr %flags, i32 1
+    +  store i1 %132, ptr %136, align 1
+    +  %137 = getelementptr inbounds i1, ptr %flags, i32 2
+    +  store i1 %126, ptr %137, align 1
+    +  %138 = getelementptr inbounds i1, ptr %flags, i32 3
+    +  store i1 %127, ptr %138, align 1
+    +  %139 = getelementptr inbounds i1, ptr %flags, i32 4
+    +  store i1 %128, ptr %139, align 1
+    +  %140 = getelementptr inbounds i1, ptr %flags, i32 5
+    +  store i1 %123, ptr %140, align 1
+       ret i1 true
+callerA identical alone and in ret-AB: False
+callerB identical alone and in ret-AB: True
+
+## P3 memory route: the helper stores through a caller-supplied pointer
+ptr-A        helper=2a55cb0c291b0a4e
+ptr-B        helper=5386f0aad2aa23d8
+ptr-AB       helper=5386f0aad2aa23d8
+ptr-Bimage   helper=485e875d578d136c
+ptr-ABimage  helper=485e875d578d136c
+diff helper ptr-A -> ptr-AB:
+    --- ptr-A
+    +++ ptr-AB
+    @@ -12,2 +12,3 @@
+       %registers = getelementptr inbounds nuw %forge.native.forge_rt_execution, ptr %context, i32 0, i32 8
+    +  %register.marks = getelementptr inbounds nuw %forge.native.forge_rt_execution, ptr %context, i32 0, i32 9
+       %flags = getelementptr inbounds nuw %forge.native.forge_rt_execution, ptr %context, i32 0, i32 10
+    @@ -39,133 +40,274 @@
+       %18 = load i64, ptr %17, align 4
+    -  %19 = sub i64 %18, 40
+    -  %20 = icmp ult i64 %18, 40
+    -  %21 = xor i64 %18, 40
+    -  %22 = xor i64 %18, %19
+    -  %23 = and i64 %21, %22
+    -  %24 = icmp slt i64 %23, 0
+    -  %25 = xor i64 %21, %19
+    -  %26 = and i64 %25, 16
+    -  %27 = icmp ne i64 %26, 0
+    -  %28 = icmp eq i64 %19, 0
+    -  %29 = icmp slt i64 %19, 0
+    -  %30 = trunc i64 %19 to i8
+    -  %31 = call i8 @llvm.ctpop.i8(i8 %30)
+    -  %32 = trunc i8 %31 to i1
+    -  %33 = xor i1 %32, true
+    -  %34 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  store i64 %19, ptr %34, align 4
+    -  %35 = getelementptr inbounds i64, ptr %registers, i32 1
+    -  %36 = load i64, ptr %35, align 4
+    -  %37 = trunc i64 %36 to i32
+    -  %38 = sub i32 %37, 0
+    -  %39 = icmp ult i32 %37, 0
+    -  %40 = xor i32 %37, 0
+    -  %41 = xor i32 %37, %38
+    -  %42 = and i32 %40, %41
+    -  %43 = icmp slt i32 %42, 0
+    -  %44 = xor i32 %40, %38
+    -  %45 = and i32 %44, 16
+    -  %46 = icmp ne i32 %45, 0
+    -  %47 = icmp eq i32 %38, 0
+    -  %48 = icmp slt i32 %38, 0
+    -  %49 = trunc i32 %38 to i8
+    -  %50 = call i8 @llvm.ctpop.i8(i8 %49)
+    -  %51 = trunc i8 %50 to i1
+    -  %52 = xor i1 %51, true
+    -  br label %rva_1010
+    -
+    -rva_1010:                                         ; preds = %rva_1000
+    -  %CF1 = phi i1 [ %39, %rva_1000 ]
+    -  %PF2 = phi i1 [ %52, %rva_1000 ]
+    -  %AF3 = phi i1 [ %46, %rva_1000 ]
+    -  %ZF4 = phi i1 [ %47, %rva_1000 ]
+    -  %SF5 = phi i1 [ %48, %rva_1000 ]
+    -  %OF6 = phi i1 [ %43, %rva_1000 ]
+    -  %53 = getelementptr inbounds i64, ptr %registers, i32 0
+    -  store i64 1, ptr %53, align 4
+    -  %54 = getelementptr inbounds i64, ptr %registers, i32 2
+    -  %55 = load i64, ptr %54, align 4
+    -  %56 = add i64 0, %55
+    -  %57 = getelementptr inbounds i64, ptr %registers, i32 0
+    -  %58 = load i64, ptr %57, align 4
+    -  %59 = trunc i64 %58 to i32
+    -  %60 = sub i64 %56, 1879048192
+    -  %61 = icmp ule i64 %60, 4092
+    -  %62 = icmp ule i64 %60, 4052
+    -  %63 = icmp uge i64 %60, 4064
+    -  %64 = or i1 %62, %63
+    -  %65 = and i1 %61, %64
+    -  br i1 %65, label %stack.ok, label %stack.fault
+    -
+    -stack.fault:                                      ; preds = %rva_1010
+    -  call void @forge_rt_report_scalar_boundary(ptr %context, i64 %56, i32 4, i32 2, i32 1)
+    -  ret i1 false
+    -
+    -stack.ok:                                         ; preds = %rva_1010
+    -  %66 = getelementptr inbounds i8, ptr %1, i64 %60
+    -  %67 = getelementptr inbounds i8, ptr %2, i64 %60
+    -  %68 = load i32, ptr %67, align 1
+    -  %69 = bitcast i32 %68 to <4 x i8>
+    -  %70 = icmp eq <4 x i8> %69, splat (i8 -2)
+    -  %71 = xor <4 x i1> %70, splat (i1 true)
+    -  %72 = call i1 @llvm.vector.reduce.and.v4i1(<4 x i1> %71)
+    -  br i1 %72, label %stack.ok8, label %stack.fault7
+    -
+    -stack.fault7:                                     ; preds = %stack.ok
+    -  %73 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    -  store i32 2, ptr %73, align 4
+    -  %74 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    -  store i32 9, ptr %74, align 4
+    -  %75 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    -  store i32 1, ptr %75, align 4
+    -  %76 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 3
+    -  %77 = xor <4 x i1> %71, splat (i1 true)
+    -  %78 = bitcast <4 x i1> %77 to i4
+    -  %79 = call i4 @llvm.cttz.i4(i4 %78, i1 true)
+    -  %80 = add i64 %60, 1879048192
+    -  %81 = zext i4 %79 to i64
+    -  %82 = add i64 %80, %81
+    -  %83 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %76, i32 0, i32 0
+    -  store i64 %82, ptr %83, align 8
+    -  %84 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %76, i32 0, i32 1
+    -  store i32 2, ptr %84, align 4
+    -  %85 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %76, i32 0, i32 2
+    -  store i32 4, ptr %85, align 4
+    -  ret i1 false
+    -
+    -stack.ok8:                                        ; preds = %stack.ok
+    -  store i32 -1, ptr %67, align 1
+    -  store i32 %59, ptr %66, align 1
+    -  %86 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  %87 = load i64, ptr %86, align 4
+    -  %88 = add i64 %87, 40
+    -  %89 = icmp ult i64 %88, %87
+    -  %90 = xor i64 %87, 40
+    -  %91 = xor i64 %87, %88
+    -  %92 = xor i64 %90, -1
+    -  %93 = and i64 %92, %91
+    -  %94 = icmp slt i64 %93, 0
+    -  %95 = xor i64 %90, %88
+    -  %96 = and i64 %95, 16
+    -  %97 = icmp ne i64 %96, 0
+    -  %98 = icmp eq i64 %88, 0
+    -  %99 = icmp slt i64 %88, 0
+    -  %100 = trunc i64 %88 to i8
+    -  %101 = call i8 @llvm.ctpop.i8(i8 %100)
+    -  %102 = trunc i8 %101 to i1
+    -  %103 = xor i1 %102, true
+    -  %104 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  store i64 %88, ptr %104, align 4
+    -  %105 = getelementptr inbounds i1, ptr %flags, i32 0
+    -  store i1 %89, ptr %105, align 1
+    -  %106 = getelementptr inbounds i1, ptr %flags, i32 1
+    -  store i1 %103, ptr %106, align 1
+    -  %107 = getelementptr inbounds i1, ptr %flags, i32 2
+    -  store i1 %97, ptr %107, align 1
+    -  %108 = getelementptr inbounds i1, ptr %flags, i32 3
+    -  store i1 %98, ptr %108, align 1
+    -  %109 = getelementptr inbounds i1, ptr %flags, i32 4
+    -  store i1 %99, ptr %109, align 1
+    -  %110 = getelementptr inbounds i1, ptr %flags, i32 5
+    -  store i1 %94, ptr %110, align 1
+    +  %19 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  %20 = load i64, ptr %19, align 4
+    +  %21 = icmp eq i64 %20, -1
+    +  br i1 %21, label %stack.ok, label %stack.fault
+    +
+    +rva_1009:                                         ; preds = %stack.ok2
+    +  %CF3 = phi i1 [ %78, %stack.ok2 ]
+    +  %PF4 = phi i1 [ %91, %stack.ok2 ]
+    +  %AF5 = phi i1 [ %85, %stack.ok2 ]
+    +  %ZF6 = phi i1 [ %86, %stack.ok2 ]
+    +  %SF7 = phi i1 [ %87, %stack.ok2 ]
+    +  %OF8 = phi i1 [ %82, %stack.ok2 ]
+    +  %22 = getelementptr inbounds i64, ptr %registers, i32 1
+    +  %23 = load i64, ptr %22, align 4
+    +  %24 = trunc i64 %23 to i32
+    +  %25 = getelementptr inbounds i64, ptr %register.marks, i32 1
+    +  %26 = load i64, ptr %25, align 4
+    +  %27 = trunc i64 %26 to i32
+    +  %28 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %29 = zext i32 %24 to i64
+    +  store i64 %29, ptr %28, align 4
+    +  %30 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  %31 = zext i32 %27 to i64
+    +  %32 = or i64 %31, -4294967296
+    +  store i64 %32, ptr %30, align 4
+    +  %33 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %34 = load i64, ptr %33, align 4
+    +  %35 = trunc i64 %34 to i32
+    +  %36 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  %37 = load i64, ptr %36, align 4
+    +  %38 = trunc i64 %37 to i32
+    +  %39 = icmp eq i32 %38, -1
+    +  br i1 %39, label %stack.ok10, label %stack.fault9
+    +
+    +rva_1010:                                         ; preds = %stack.ok2
+    +  %CF11 = phi i1 [ %78, %stack.ok2 ]
+    +  %PF12 = phi i1 [ %91, %stack.ok2 ]
+    +  %AF13 = phi i1 [ %85, %stack.ok2 ]
+    +  %ZF14 = phi i1 [ %86, %stack.ok2 ]
+    +  %SF15 = phi i1 [ %87, %stack.ok2 ]
+    +  %OF16 = phi i1 [ %82, %stack.ok2 ]
+    +  %40 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  store i64 1, ptr %40, align 4
+    +  %41 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  store i64 -1, ptr %41, align 4
+    +  br label %rva_1015
+    +
+    +rva_1015:                                         ; preds = %rva_1010, %stack.ok10
+    +  %CF17 = phi i1 [ %96, %stack.ok10 ], [ %CF11, %rva_1010 ]
+    +  %PF18 = phi i1 [ %110, %stack.ok10 ], [ %PF12, %rva_1010 ]
+    +  %AF19 = phi i1 [ %104, %stack.ok10 ], [ %AF13, %rva_1010 ]
+    +  %ZF20 = phi i1 [ %105, %stack.ok10 ], [ %ZF14, %rva_1010 ]
+    +  %SF21 = phi i1 [ %106, %stack.ok10 ], [ %SF15, %rva_1010 ]
+    +  %OF22 = phi i1 [ %101, %stack.ok10 ], [ %OF16, %rva_1010 ]
+    +  %42 = getelementptr inbounds i64, ptr %registers, i32 2
+    +  %43 = load i64, ptr %42, align 4
+    +  %44 = getelementptr inbounds i64, ptr %register.marks, i32 2
+    +  %45 = load i64, ptr %44, align 4
+    +  %46 = icmp eq i64 %45, -1
+    +  br i1 %46, label %stack.ok24, label %stack.fault23
+    +
+    +stack.fault:                                      ; preds = %rva_1000
+    +  %47 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %47, align 4
+    +  %48 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %48, align 4
+    +  %49 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %49, align 4
+    +  ret i1 false
+    +
+    +stack.ok:                                         ; preds = %rva_1000
+    +  %50 = sub i64 %18, 40
+    +  %51 = icmp ult i64 %18, 40
+    +  %52 = xor i64 %18, 40
+    +  %53 = xor i64 %18, %50
+    +  %54 = and i64 %52, %53
+    +  %55 = icmp slt i64 %54, 0
+    +  %56 = xor i64 %52, %50
+    +  %57 = and i64 %56, 16
+    +  %58 = icmp ne i64 %57, 0
+    +  %59 = icmp eq i64 %50, 0
+    +  %60 = icmp slt i64 %50, 0
+    +  %61 = trunc i64 %50 to i8
+    +  %62 = call i8 @llvm.ctpop.i8(i8 %61)
+    +  %63 = trunc i8 %62 to i1
+    +  %64 = xor i1 %63, true
+    +  %65 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  store i64 %50, ptr %65, align 4
+    +  %66 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  store i64 -1, ptr %66, align 4
+    +  %67 = getelementptr inbounds i64, ptr %registers, i32 1
+    +  %68 = load i64, ptr %67, align 4
+    +  %69 = trunc i64 %68 to i32
+    +  %70 = getelementptr inbounds i64, ptr %register.marks, i32 1
+    +  %71 = load i64, ptr %70, align 4
+    +  %72 = trunc i64 %71 to i32
+    +  %73 = icmp eq i32 %72, -1
+    +  br i1 %73, label %stack.ok2, label %stack.fault1
+    +
+    +stack.fault1:                                     ; preds = %stack.ok
+    +  %74 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %74, align 4
+    +  %75 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %75, align 4
+    +  %76 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %76, align 4
+    +  ret i1 false
+    +
+    +stack.ok2:                                        ; preds = %stack.ok
+    +  %77 = sub i32 %69, 0
+    +  %78 = icmp ult i32 %69, 0
+    +  %79 = xor i32 %69, 0
+    +  %80 = xor i32 %69, %77
+    +  %81 = and i32 %79, %80
+    +  %82 = icmp slt i32 %81, 0
+    +  %83 = xor i32 %79, %77
+    +  %84 = and i32 %83, 16
+    +  %85 = icmp ne i32 %84, 0
+    +  %86 = icmp eq i32 %77, 0
+    +  %87 = icmp slt i32 %77, 0
+    +  %88 = trunc i32 %77 to i8
+    +  %89 = call i8 @llvm.ctpop.i8(i8 %88)
+    +  %90 = trunc i8 %89 to i1
+    +  %91 = xor i1 %90, true
+    +  br i1 %86, label %rva_1010, label %rva_1009
+    +
+    +stack.fault9:                                     ; preds = %rva_1009
+    +  %92 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %92, align 4
+    +  %93 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %93, align 4
+    +  %94 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %94, align 4
+    +  ret i1 false
+    +
+    +stack.ok10:                                       ; preds = %rva_1009
+    +  %95 = add i32 %35, 5
+    +  %96 = icmp ult i32 %95, %35
+    +  %97 = xor i32 %35, 5
+    +  %98 = xor i32 %35, %95
+    +  %99 = xor i32 %97, -1
+    +  %100 = and i32 %99, %98
+    +  %101 = icmp slt i32 %100, 0
+    +  %102 = xor i32 %97, %95
+    +  %103 = and i32 %102, 16
+    +  %104 = icmp ne i32 %103, 0
+    +  %105 = icmp eq i32 %95, 0
+    +  %106 = icmp slt i32 %95, 0
+    +  %107 = trunc i32 %95 to i8
+    +  %108 = call i8 @llvm.ctpop.i8(i8 %107)
+    +  %109 = trunc i8 %108 to i1
+    +  %110 = xor i1 %109, true
+    +  %111 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %112 = zext i32 %95 to i64
+    +  store i64 %112, ptr %111, align 4
+    +  %113 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  store i64 -1, ptr %113, align 4
+    +  br label %rva_1015
+    +
+    +stack.fault23:                                    ; preds = %rva_1015
+    +  %114 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %114, align 4
+    +  %115 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %115, align 4
+    +  %116 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %116, align 4
+    +  ret i1 false
+    +
+    +stack.ok24:                                       ; preds = %rva_1015
+    +  %117 = add i64 0, %43
+    +  %118 = getelementptr inbounds i64, ptr %registers, i32 0
+    +  %119 = load i64, ptr %118, align 4
+    +  %120 = trunc i64 %119 to i32
+    +  %121 = getelementptr inbounds i64, ptr %register.marks, i32 0
+    +  %122 = load i64, ptr %121, align 4
+    +  %123 = trunc i64 %122 to i32
+    +  %124 = sub i64 %117, 1879048192
+    +  %125 = icmp ule i64 %124, 4092
+    +  %126 = icmp ule i64 %124, 4052
+    +  %127 = icmp uge i64 %124, 4064
+    +  %128 = or i1 %126, %127
+    +  %129 = and i1 %125, %128
+    +  br i1 %129, label %stack.ok26, label %stack.fault25
+    +
+    +stack.fault25:                                    ; preds = %stack.ok24
+    +  call void @forge_rt_report_scalar_boundary(ptr %context, i64 %117, i32 4, i32 2, i32 1)
+    +  ret i1 false
+    +
+    +stack.ok26:                                       ; preds = %stack.ok24
+    +  %130 = getelementptr inbounds i8, ptr %1, i64 %124
+    +  %131 = getelementptr inbounds i8, ptr %2, i64 %124
+    +  %132 = load i32, ptr %131, align 1
+    +  %133 = bitcast i32 %132 to <4 x i8>
+    +  %134 = icmp eq <4 x i8> %133, splat (i8 -2)
+    +  %135 = xor <4 x i1> %134, splat (i1 true)
+    +  %136 = call i1 @llvm.vector.reduce.and.v4i1(<4 x i1> %135)
+    +  br i1 %136, label %stack.ok28, label %stack.fault27
+    +
+    +stack.fault27:                                    ; preds = %stack.ok26
+    +  %137 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %137, align 4
+    +  %138 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %138, align 4
+    +  %139 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 1, ptr %139, align 4
+    +  %140 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 3
+    +  %141 = xor <4 x i1> %135, splat (i1 true)
+    +  %142 = bitcast <4 x i1> %141 to i4
+    +  %143 = call i4 @llvm.cttz.i4(i4 %142, i1 true)
+    +  %144 = add i64 %124, 1879048192
+    +  %145 = zext i4 %143 to i64
+    +  %146 = add i64 %144, %145
+    +  %147 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 0
+    +  store i64 %146, ptr %147, align 8
+    +  %148 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 1
+    +  store i32 2, ptr %148, align 4
+    +  %149 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 2
+    +  store i32 4, ptr %149, align 4
+    +  ret i1 false
+    +
+    +stack.ok28:                                       ; preds = %stack.ok26
+    +  store i32 %123, ptr %131, align 1
+    +  store i32 %120, ptr %130, align 1
+    +  %150 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  %151 = load i64, ptr %150, align 4
+    +  %152 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  %153 = load i64, ptr %152, align 4
+    +  %154 = icmp eq i64 %153, -1
+    +  br i1 %154, label %stack.ok30, label %stack.fault29
+    +
+    +stack.fault29:                                    ; preds = %stack.ok28
+    +  %155 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %155, align 4
+    +  %156 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %156, align 4
+    +  %157 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %157, align 4
+    +  ret i1 false
+    +
+    +stack.ok30:                                       ; preds = %stack.ok28
+    +  %158 = add i64 %151, 40
+    +  %159 = icmp ult i64 %158, %151
+    +  %160 = xor i64 %151, 40
+    +  %161 = xor i64 %151, %158
+    +  %162 = xor i64 %160, -1
+    +  %163 = and i64 %162, %161
+    +  %164 = icmp slt i64 %163, 0
+    +  %165 = xor i64 %160, %158
+    +  %166 = and i64 %165, 16
+    +  %167 = icmp ne i64 %166, 0
+    +  %168 = icmp eq i64 %158, 0
+    +  %169 = icmp slt i64 %158, 0
+    +  %170 = trunc i64 %158 to i8
+    +  %171 = call i8 @llvm.ctpop.i8(i8 %170)
+    +  %172 = trunc i8 %171 to i1
+    +  %173 = xor i1 %172, true
+    +  %174 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  store i64 %158, ptr %174, align 4
+    +  %175 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  store i64 -1, ptr %175, align 4
+    +  %176 = getelementptr inbounds i1, ptr %flags, i32 0
+    +  store i1 %159, ptr %176, align 1
+    +  %177 = getelementptr inbounds i1, ptr %flags, i32 1
+    +  store i1 %173, ptr %177, align 1
+    +  %178 = getelementptr inbounds i1, ptr %flags, i32 2
+    +  store i1 %167, ptr %178, align 1
+    +  %179 = getelementptr inbounds i1, ptr %flags, i32 3
+    +  store i1 %168, ptr %179, align 1
+    +  %180 = getelementptr inbounds i1, ptr %flags, i32 4
+    +  store i1 %169, ptr %180, align 1
+    +  %181 = getelementptr inbounds i1, ptr %flags, i32 5
+    +  store i1 %164, ptr %181, align 1
+       ret i1 true
+diff helper ptr-B -> ptr-AB:
+    (identical)
+diff helper ptr-B -> ptr-Bimage:
+    --- ptr-B
+    +++ ptr-Bimage
+    @@ -217,10 +217,30 @@
+       %124 = sub i64 %117, 1879048192
+    -  %125 = icmp ule i64 %124, 4092
+    -  %126 = icmp ule i64 %124, 4052
+    -  %127 = icmp uge i64 %124, 4064
+    -  %128 = or i1 %126, %127
+    -  %129 = and i1 %125, %128
+    -  br i1 %129, label %stack.ok26, label %stack.fault25
+    -
+    -stack.fault25:                                    ; preds = %stack.ok24
+    +  %125 = icmp ult i64 %124, 4096
+    +  br i1 %125, label %stack.access, label %image.access
+    +
+    +stack.access:                                     ; preds = %stack.ok24
+    +  %126 = sub i64 %117, 1879048192
+    +  %127 = icmp ule i64 %126, 4092
+    +  %128 = icmp ule i64 %126, 4052
+    +  %129 = icmp uge i64 %126, 4064
+    +  %130 = or i1 %128, %129
+    +  %131 = and i1 %127, %130
+    +  br i1 %131, label %stack.ok26, label %stack.fault25
+    +
+    +image.access:                                     ; preds = %stack.ok24
+    +  %132 = call ptr @forge_image_address(i64 %117, i64 4, i1 true, ptr %0)
+    +  %133 = icmp eq ptr %132, null
+    +  br i1 %133, label %process.mapping, label %process.scalar
+    +
+    +memory.ok:                                        ; preds = %stack.ok32, %stack.ok28
+    +  %134 = phi ptr [ %140, %stack.ok28 ], [ %162, %stack.ok32 ]
+    +  store i32 %120, ptr %134, align 1
+    +  %135 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  %136 = load i64, ptr %135, align 4
+    +  %137 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  %138 = load i64, ptr %137, align 4
+    +  %139 = icmp eq i64 %138, -1
+    +  br i1 %139, label %stack.ok34, label %stack.fault33
+    +
+    +stack.fault25:                                    ; preds = %stack.access
+       call void @forge_rt_report_scalar_boundary(ptr %context, i64 %117, i32 4, i32 2, i32 1)
+    @@ -228,32 +248,32 @@
+
+    -stack.ok26:                                       ; preds = %stack.ok24
+    -  %130 = getelementptr inbounds i8, ptr %1, i64 %124
+    -  %131 = getelementptr inbounds i8, ptr %2, i64 %124
+    -  %132 = load i32, ptr %131, align 1
+    -  %133 = bitcast i32 %132 to <4 x i8>
+    -  %134 = icmp eq <4 x i8> %133, splat (i8 -2)
+    -  %135 = xor <4 x i1> %134, splat (i1 true)
+    -  %136 = call i1 @llvm.vector.reduce.and.v4i1(<4 x i1> %135)
+    -  br i1 %136, label %stack.ok28, label %stack.fault27
+    +stack.ok26:                                       ; preds = %stack.access
+    +  %140 = getelementptr inbounds i8, ptr %1, i64 %126
+    +  %141 = getelementptr inbounds i8, ptr %2, i64 %126
+    +  %142 = load i32, ptr %141, align 1
+    +  %143 = bitcast i32 %142 to <4 x i8>
+    +  %144 = icmp eq <4 x i8> %143, splat (i8 -2)
+    +  %145 = xor <4 x i1> %144, splat (i1 true)
+    +  %146 = call i1 @llvm.vector.reduce.and.v4i1(<4 x i1> %145)
+    +  br i1 %146, label %stack.ok28, label %stack.fault27
+
+     stack.fault27:                                    ; preds = %stack.ok26
+    -  %137 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    -  store i32 2, ptr %137, align 4
+    -  %138 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    -  store i32 9, ptr %138, align 4
+    -  %139 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    -  store i32 1, ptr %139, align 4
+    -  %140 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 3
+    -  %141 = xor <4 x i1> %135, splat (i1 true)
+    -  %142 = bitcast <4 x i1> %141 to i4
+    -  %143 = call i4 @llvm.cttz.i4(i4 %142, i1 true)
+    -  %144 = add i64 %124, 1879048192
+    -  %145 = zext i4 %143 to i64
+    -  %146 = add i64 %144, %145
+    -  %147 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 0
+    -  store i64 %146, ptr %147, align 8
+    -  %148 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 1
+    -  store i32 2, ptr %148, align 4
+    -  %149 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 2
+    -  store i32 4, ptr %149, align 4
+    +  %147 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %147, align 4
+    +  %148 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %148, align 4
+    +  %149 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 1, ptr %149, align 4
+    +  %150 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 3
+    +  %151 = xor <4 x i1> %145, splat (i1 true)
+    +  %152 = bitcast <4 x i1> %151 to i4
+    +  %153 = call i4 @llvm.cttz.i4(i4 %152, i1 true)
+    +  %154 = add i64 %126, 1879048192
+    +  %155 = zext i4 %153 to i64
+    +  %156 = add i64 %154, %155
+    +  %157 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %150, i32 0, i32 0
+    +  store i64 %156, ptr %157, align 8
+    +  %158 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %150, i32 0, i32 1
+    +  store i32 2, ptr %158, align 4
+    +  %159 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %150, i32 0, i32 2
+    +  store i32 4, ptr %159, align 4
+       ret i1 false
+    @@ -261,53 +281,75 @@
+     stack.ok28:                                       ; preds = %stack.ok26
+    -  store i32 %123, ptr %131, align 1
+    -  store i32 %120, ptr %130, align 1
+    -  %150 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  %151 = load i64, ptr %150, align 4
+    -  %152 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    -  %153 = load i64, ptr %152, align 4
+    -  %154 = icmp eq i64 %153, -1
+    -  br i1 %154, label %stack.ok30, label %stack.fault29
+    -
+    -stack.fault29:                                    ; preds = %stack.ok28
+    -  %155 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    -  store i32 2, ptr %155, align 4
+    -  %156 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    -  store i32 9, ptr %156, align 4
+    -  %157 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    -  store i32 3, ptr %157, align 4
+    -  ret i1 false
+    -
+    -stack.ok30:                                       ; preds = %stack.ok28
+    -  %158 = add i64 %151, 40
+    -  %159 = icmp ult i64 %158, %151
+    -  %160 = xor i64 %151, 40
+    -  %161 = xor i64 %151, %158
+    -  %162 = xor i64 %160, -1
+    -  %163 = and i64 %162, %161
+    -  %164 = icmp slt i64 %163, 0
+    -  %165 = xor i64 %160, %158
+    -  %166 = and i64 %165, 16
+    -  %167 = icmp ne i64 %166, 0
+    -  %168 = icmp eq i64 %158, 0
+    -  %169 = icmp slt i64 %158, 0
+    -  %170 = trunc i64 %158 to i8
+    -  %171 = call i8 @llvm.ctpop.i8(i8 %170)
+    -  %172 = trunc i8 %171 to i1
+    -  %173 = xor i1 %172, true
+    -  %174 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  store i64 %158, ptr %174, align 4
+    -  %175 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    -  store i64 -1, ptr %175, align 4
+    -  %176 = getelementptr inbounds i1, ptr %flags, i32 0
+    -  store i1 %159, ptr %176, align 1
+    -  %177 = getelementptr inbounds i1, ptr %flags, i32 1
+    -  store i1 %173, ptr %177, align 1
+    -  %178 = getelementptr inbounds i1, ptr %flags, i32 2
+    -  store i1 %167, ptr %178, align 1
+    -  %179 = getelementptr inbounds i1, ptr %flags, i32 3
+    -  store i1 %168, ptr %179, align 1
+    -  %180 = getelementptr inbounds i1, ptr %flags, i32 4
+    -  store i1 %169, ptr %180, align 1
+    -  %181 = getelementptr inbounds i1, ptr %flags, i32 5
+    -  store i1 %164, ptr %181, align 1
+    +  store i32 %123, ptr %141, align 1
+    +  br label %memory.ok
+    +
+    +process.mapping:                                  ; preds = %image.access
+    +  %160 = call ptr @forge_rt_resolve_process_scalar(ptr %context, i64 %117, i32 4, i32 2)
+    +  %161 = icmp ne ptr %160, null
+    +  br i1 %161, label %stack.ok30, label %stack.fault29
+    +
+    +process.scalar:                                   ; preds = %stack.ok30, %image.access
+    +  %162 = phi ptr [ %132, %image.access ], [ %160, %stack.ok30 ]
+    +  %163 = icmp eq i32 %123, -1
+    +  br i1 %163, label %stack.ok32, label %stack.fault31
+    +
+    +stack.fault29:                                    ; preds = %process.mapping
+    +  ret i1 false
+    +
+    +stack.ok30:                                       ; preds = %process.mapping
+    +  br label %process.scalar
+    +
+    +stack.fault31:                                    ; preds = %process.scalar
+    +  %164 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %164, align 4
+    +  %165 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %165, align 4
+    +  %166 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %166, align 4
+    +  ret i1 false
+    +
+    +stack.ok32:                                       ; preds = %process.scalar
+    +  br label %memory.ok
+    +
+    +stack.fault33:                                    ; preds = %memory.ok
+    +  %167 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %167, align 4
+    +  %168 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %168, align 4
+    +  %169 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %169, align 4
+    +  ret i1 false
+    +
+    +stack.ok34:                                       ; preds = %memory.ok
+    +  %170 = add i64 %136, 40
+    +  %171 = icmp ult i64 %170, %136
+    +  %172 = xor i64 %136, 40
+    +  %173 = xor i64 %136, %170
+    +  %174 = xor i64 %172, -1
+    +  %175 = and i64 %174, %173
+    +  %176 = icmp slt i64 %175, 0
+    +  %177 = xor i64 %172, %170
+    +  %178 = and i64 %177, 16
+    +  %179 = icmp ne i64 %178, 0
+    +  %180 = icmp eq i64 %170, 0
+    +  %181 = icmp slt i64 %170, 0
+    +  %182 = trunc i64 %170 to i8
+    +  %183 = call i8 @llvm.ctpop.i8(i8 %182)
+    +  %184 = trunc i8 %183 to i1
+    +  %185 = xor i1 %184, true
+    +  %186 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  store i64 %170, ptr %186, align 4
+    +  %187 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  store i64 -1, ptr %187, align 4
+    +  %188 = getelementptr inbounds i1, ptr %flags, i32 0
+    +  store i1 %171, ptr %188, align 1
+    +  %189 = getelementptr inbounds i1, ptr %flags, i32 1
+    +  store i1 %185, ptr %189, align 1
+    +  %190 = getelementptr inbounds i1, ptr %flags, i32 2
+    +  store i1 %179, ptr %190, align 1
+    +  %191 = getelementptr inbounds i1, ptr %flags, i32 3
+    +  store i1 %180, ptr %191, align 1
+    +  %192 = getelementptr inbounds i1, ptr %flags, i32 4
+    +  store i1 %181, ptr %192, align 1
+    +  %193 = getelementptr inbounds i1, ptr %flags, i32 5
+    +  store i1 %176, ptr %193, align 1
+       ret i1 true
+diff helper ptr-AB -> ptr-ABimage:
+    --- ptr-AB
+    +++ ptr-ABimage
+    @@ -217,10 +217,30 @@
+       %124 = sub i64 %117, 1879048192
+    -  %125 = icmp ule i64 %124, 4092
+    -  %126 = icmp ule i64 %124, 4052
+    -  %127 = icmp uge i64 %124, 4064
+    -  %128 = or i1 %126, %127
+    -  %129 = and i1 %125, %128
+    -  br i1 %129, label %stack.ok26, label %stack.fault25
+    -
+    -stack.fault25:                                    ; preds = %stack.ok24
+    +  %125 = icmp ult i64 %124, 4096
+    +  br i1 %125, label %stack.access, label %image.access
+    +
+    +stack.access:                                     ; preds = %stack.ok24
+    +  %126 = sub i64 %117, 1879048192
+    +  %127 = icmp ule i64 %126, 4092
+    +  %128 = icmp ule i64 %126, 4052
+    +  %129 = icmp uge i64 %126, 4064
+    +  %130 = or i1 %128, %129
+    +  %131 = and i1 %127, %130
+    +  br i1 %131, label %stack.ok26, label %stack.fault25
+    +
+    +image.access:                                     ; preds = %stack.ok24
+    +  %132 = call ptr @forge_image_address(i64 %117, i64 4, i1 true, ptr %0)
+    +  %133 = icmp eq ptr %132, null
+    +  br i1 %133, label %process.mapping, label %process.scalar
+    +
+    +memory.ok:                                        ; preds = %stack.ok32, %stack.ok28
+    +  %134 = phi ptr [ %140, %stack.ok28 ], [ %162, %stack.ok32 ]
+    +  store i32 %120, ptr %134, align 1
+    +  %135 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  %136 = load i64, ptr %135, align 4
+    +  %137 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  %138 = load i64, ptr %137, align 4
+    +  %139 = icmp eq i64 %138, -1
+    +  br i1 %139, label %stack.ok34, label %stack.fault33
+    +
+    +stack.fault25:                                    ; preds = %stack.access
+       call void @forge_rt_report_scalar_boundary(ptr %context, i64 %117, i32 4, i32 2, i32 1)
+    @@ -228,32 +248,32 @@
+
+    -stack.ok26:                                       ; preds = %stack.ok24
+    -  %130 = getelementptr inbounds i8, ptr %1, i64 %124
+    -  %131 = getelementptr inbounds i8, ptr %2, i64 %124
+    -  %132 = load i32, ptr %131, align 1
+    -  %133 = bitcast i32 %132 to <4 x i8>
+    -  %134 = icmp eq <4 x i8> %133, splat (i8 -2)
+    -  %135 = xor <4 x i1> %134, splat (i1 true)
+    -  %136 = call i1 @llvm.vector.reduce.and.v4i1(<4 x i1> %135)
+    -  br i1 %136, label %stack.ok28, label %stack.fault27
+    +stack.ok26:                                       ; preds = %stack.access
+    +  %140 = getelementptr inbounds i8, ptr %1, i64 %126
+    +  %141 = getelementptr inbounds i8, ptr %2, i64 %126
+    +  %142 = load i32, ptr %141, align 1
+    +  %143 = bitcast i32 %142 to <4 x i8>
+    +  %144 = icmp eq <4 x i8> %143, splat (i8 -2)
+    +  %145 = xor <4 x i1> %144, splat (i1 true)
+    +  %146 = call i1 @llvm.vector.reduce.and.v4i1(<4 x i1> %145)
+    +  br i1 %146, label %stack.ok28, label %stack.fault27
+
+     stack.fault27:                                    ; preds = %stack.ok26
+    -  %137 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    -  store i32 2, ptr %137, align 4
+    -  %138 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    -  store i32 9, ptr %138, align 4
+    -  %139 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    -  store i32 1, ptr %139, align 4
+    -  %140 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 3
+    -  %141 = xor <4 x i1> %135, splat (i1 true)
+    -  %142 = bitcast <4 x i1> %141 to i4
+    -  %143 = call i4 @llvm.cttz.i4(i4 %142, i1 true)
+    -  %144 = add i64 %124, 1879048192
+    -  %145 = zext i4 %143 to i64
+    -  %146 = add i64 %144, %145
+    -  %147 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 0
+    -  store i64 %146, ptr %147, align 8
+    -  %148 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 1
+    -  store i32 2, ptr %148, align 4
+    -  %149 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %140, i32 0, i32 2
+    -  store i32 4, ptr %149, align 4
+    +  %147 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %147, align 4
+    +  %148 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %148, align 4
+    +  %149 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 1, ptr %149, align 4
+    +  %150 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 3
+    +  %151 = xor <4 x i1> %145, splat (i1 true)
+    +  %152 = bitcast <4 x i1> %151 to i4
+    +  %153 = call i4 @llvm.cttz.i4(i4 %152, i1 true)
+    +  %154 = add i64 %126, 1879048192
+    +  %155 = zext i4 %153 to i64
+    +  %156 = add i64 %154, %155
+    +  %157 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %150, i32 0, i32 0
+    +  store i64 %156, ptr %157, align 8
+    +  %158 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %150, i32 0, i32 1
+    +  store i32 2, ptr %158, align 4
+    +  %159 = getelementptr inbounds nuw %forge.native.forge_rt_memory_fault, ptr %150, i32 0, i32 2
+    +  store i32 4, ptr %159, align 4
+       ret i1 false
+    @@ -261,53 +281,75 @@
+     stack.ok28:                                       ; preds = %stack.ok26
+    -  store i32 %123, ptr %131, align 1
+    -  store i32 %120, ptr %130, align 1
+    -  %150 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  %151 = load i64, ptr %150, align 4
+    -  %152 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    -  %153 = load i64, ptr %152, align 4
+    -  %154 = icmp eq i64 %153, -1
+    -  br i1 %154, label %stack.ok30, label %stack.fault29
+    -
+    -stack.fault29:                                    ; preds = %stack.ok28
+    -  %155 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    -  store i32 2, ptr %155, align 4
+    -  %156 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    -  store i32 9, ptr %156, align 4
+    -  %157 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    -  store i32 3, ptr %157, align 4
+    -  ret i1 false
+    -
+    -stack.ok30:                                       ; preds = %stack.ok28
+    -  %158 = add i64 %151, 40
+    -  %159 = icmp ult i64 %158, %151
+    -  %160 = xor i64 %151, 40
+    -  %161 = xor i64 %151, %158
+    -  %162 = xor i64 %160, -1
+    -  %163 = and i64 %162, %161
+    -  %164 = icmp slt i64 %163, 0
+    -  %165 = xor i64 %160, %158
+    -  %166 = and i64 %165, 16
+    -  %167 = icmp ne i64 %166, 0
+    -  %168 = icmp eq i64 %158, 0
+    -  %169 = icmp slt i64 %158, 0
+    -  %170 = trunc i64 %158 to i8
+    -  %171 = call i8 @llvm.ctpop.i8(i8 %170)
+    -  %172 = trunc i8 %171 to i1
+    -  %173 = xor i1 %172, true
+    -  %174 = getelementptr inbounds i64, ptr %registers, i32 7
+    -  store i64 %158, ptr %174, align 4
+    -  %175 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    -  store i64 -1, ptr %175, align 4
+    -  %176 = getelementptr inbounds i1, ptr %flags, i32 0
+    -  store i1 %159, ptr %176, align 1
+    -  %177 = getelementptr inbounds i1, ptr %flags, i32 1
+    -  store i1 %173, ptr %177, align 1
+    -  %178 = getelementptr inbounds i1, ptr %flags, i32 2
+    -  store i1 %167, ptr %178, align 1
+    -  %179 = getelementptr inbounds i1, ptr %flags, i32 3
+    -  store i1 %168, ptr %179, align 1
+    -  %180 = getelementptr inbounds i1, ptr %flags, i32 4
+    -  store i1 %169, ptr %180, align 1
+    -  %181 = getelementptr inbounds i1, ptr %flags, i32 5
+    -  store i1 %164, ptr %181, align 1
+    +  store i32 %123, ptr %141, align 1
+    +  br label %memory.ok
+    +
+    +process.mapping:                                  ; preds = %image.access
+    +  %160 = call ptr @forge_rt_resolve_process_scalar(ptr %context, i64 %117, i32 4, i32 2)
+    +  %161 = icmp ne ptr %160, null
+    +  br i1 %161, label %stack.ok30, label %stack.fault29
+    +
+    +process.scalar:                                   ; preds = %stack.ok30, %image.access
+    +  %162 = phi ptr [ %132, %image.access ], [ %160, %stack.ok30 ]
+    +  %163 = icmp eq i32 %123, -1
+    +  br i1 %163, label %stack.ok32, label %stack.fault31
+    +
+    +stack.fault29:                                    ; preds = %process.mapping
+    +  ret i1 false
+    +
+    +stack.ok30:                                       ; preds = %process.mapping
+    +  br label %process.scalar
+    +
+    +stack.fault31:                                    ; preds = %process.scalar
+    +  %164 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %164, align 4
+    +  %165 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %165, align 4
+    +  %166 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %166, align 4
+    +  ret i1 false
+    +
+    +stack.ok32:                                       ; preds = %process.scalar
+    +  br label %memory.ok
+    +
+    +stack.fault33:                                    ; preds = %memory.ok
+    +  %167 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 0
+    +  store i32 2, ptr %167, align 4
+    +  %168 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 1
+    +  store i32 9, ptr %168, align 4
+    +  %169 = getelementptr inbounds nuw %forge.native.forge_rt_process_result, ptr %process.result, i32 0, i32 4
+    +  store i32 3, ptr %169, align 4
+    +  ret i1 false
+    +
+    +stack.ok34:                                       ; preds = %memory.ok
+    +  %170 = add i64 %136, 40
+    +  %171 = icmp ult i64 %170, %136
+    +  %172 = xor i64 %136, 40
+    +  %173 = xor i64 %136, %170
+    +  %174 = xor i64 %172, -1
+    +  %175 = and i64 %174, %173
+    +  %176 = icmp slt i64 %175, 0
+    +  %177 = xor i64 %172, %170
+    +  %178 = and i64 %177, 16
+    +  %179 = icmp ne i64 %178, 0
+    +  %180 = icmp eq i64 %170, 0
+    +  %181 = icmp slt i64 %170, 0
+    +  %182 = trunc i64 %170 to i8
+    +  %183 = call i8 @llvm.ctpop.i8(i8 %182)
+    +  %184 = trunc i8 %183 to i1
+    +  %185 = xor i1 %184, true
+    +  %186 = getelementptr inbounds i64, ptr %registers, i32 7
+    +  store i64 %170, ptr %186, align 4
+    +  %187 = getelementptr inbounds i64, ptr %register.marks, i32 7
+    +  store i64 -1, ptr %187, align 4
+    +  %188 = getelementptr inbounds i1, ptr %flags, i32 0
+    +  store i1 %171, ptr %188, align 1
+    +  %189 = getelementptr inbounds i1, ptr %flags, i32 1
+    +  store i1 %185, ptr %189, align 1
+    +  %190 = getelementptr inbounds i1, ptr %flags, i32 2
+    +  store i1 %179, ptr %190, align 1
+    +  %191 = getelementptr inbounds i1, ptr %flags, i32 3
+    +  store i1 %180, ptr %191, align 1
+    +  %192 = getelementptr inbounds i1, ptr %flags, i32 4
+    +  store i1 %181, ptr %192, align 1
+    +  %193 = getelementptr inbounds i1, ptr %flags, i32 5
+    +  store i1 %176, ptr %193, align 1
+       ret i1 true
+
+## P4 definedness: one caller leaves R8 undefined
+undef-A  lifted
+undef-B  LIFT_UNDEFINED_REGISTER 0x1015: ADD32rr [4401c0]: read of undefined incoming R8
+undef-AB lifted
+
+## P5 shared tail: REC.1 bytes as two inferred leaves
+tail-0   lifted, bodies: forge_guest_1000 forge_guest_1020
+tail-04  LIFT_UNSUPPORTED_CONTROL_FLOW 0x100e: CALL64pcrel32 [e811000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x1009
+tail-40  LIFT_UNSUPPORTED_CONTROL_FLOW 0x1009: CALL64pcrel32 [e816000000]: cannot recover leaf at 0x1024: 0x1028: RET64 [c3]: candidate overlaps decoded function 0x1020 called at 0x100e
+tail-own lifted, bodies: forge_guest_1000 forge_guest_1020 forge_guest_1024
