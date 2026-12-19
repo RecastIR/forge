@@ -22,14 +22,15 @@ helper_done:
     retq
 .seh_endproc
 
-# Caller A: 40-byte frame, constant argument, no nonvolatile register in use.
+# Caller A: 40-byte frame, no nonvolatile register in use. Its argument defaults to
+# the constant zero (`xorl %ecx, %ecx`). The `run` variants load it at run time.
 .seh_proc callerA
 callerA:
     subq $40, %rsp
     .seh_stackalloc 40
     .seh_endprologue
     # a_prepare
-    xorl %ecx, %ecx
+    # a_argument
     callq helper
     addq $40, %rsp
     retq
@@ -58,7 +59,9 @@ root:
     subq $40, %rsp
     .seh_stackalloc 40
     .seh_endprologue
+    # root_save
     # calls
+    # root_restore
     addq $40, %rsp
     retq
 .seh_endproc
