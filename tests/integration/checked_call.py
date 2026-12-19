@@ -225,12 +225,12 @@ alternate:
             names, _ = self.saved_probe(delayed, failure=NO_SLOT)
             for base in BASES:
                 with self.subTest(base=base, reverse=reverse):
-                    rows = self.dispatch(done, "pair", base).stdout.splitlines()
+                    rows = self.dispatch(done, "pair-terminal", base).stdout.splitlines()
                     self.assertEqual([r.split()[2] for r in rows if r.startswith("body ")], ["0"] * 3)
                     self.assertNotIn("add i32 ", self.dispatch(done, "pair-dump", base).stdout)
                     self.dispatch(trap, "one", base)
                     self.dispatch(trap, "pair", base, "HLT")
-                    rows = self.dispatch(delayed, "pair", base).stdout.splitlines()
+                    rows = self.dispatch(delayed, "pair-late", base).stdout.splitlines()
                     self.assertIn(f"body {names['entry']} 1", rows)
                     self.assertIn(f"body {names['first']} 0", rows)
                     self.assertIn(f"body {names['second']} 1", rows)
@@ -342,3 +342,13 @@ right: .long 202
         data = self.dispatch_image(after="movq cell(%rip), %rax\ncallq *%rax")
         for mode in ("one", "pair"):
             self.dispatch(data, mode, BASES[0], "unproved returning call effects")
+
+    def test_checked_nonvolatile_union(self):
+        for reverse in (False, True):
+            # B violates the Windows nonvolatile convention. Its normal RET
+            # still has to pass the caller's RBX bits and origin checks.
+            data = self.dispatch_image(reverse=reverse, second="movl $505, %ebx\nmovl $202, %eax\nretq")
+            for base in BASES:
+                with self.subTest(reverse=reverse, base=base):
+                    self.dispatch(data, "pair-nonvolatile", base)
+                    self.dispatch(data, "one-oracle", base)

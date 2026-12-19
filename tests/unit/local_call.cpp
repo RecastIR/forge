@@ -10,6 +10,7 @@
 
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/IR/Dominators.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
@@ -52,10 +53,10 @@ namespace {
                number(address->getOperand(address->getNumOperands() - 1), index);
     }
 
-    void checkFault(const BasicBlock &failure) {
+    void checkFault(const BasicBlock &failure, uint32_t expected = FORGE_RT_FAULT_CONTROL) {
         const auto *ret = dyn_cast<ReturnInst>(failure.getTerminator());
         check(ret && number(ret->getReturnValue(), 0), "mismatch did not stop the body");
-        bool control = false;
+        bool classified = false;
 
         for (const auto &step : failure) {
             if (const auto *store = dyn_cast<StoreInst>(&step)) {
@@ -63,14 +64,14 @@ namespace {
                 check(field(address, "process.result", 0) || field(address, "process.result", 1) ||
                           field(address, "process.result", 4),
                       "mismatch mutated the guest frame");
-                control |= field(address, "process.result", 4) &&
-                           number(store->getValueOperand(), FORGE_RT_FAULT_CONTROL);
+                classified |= field(address, "process.result", 4) &&
+                              number(store->getValueOperand(), expected);
             } else {
                 check(!step.mayWriteToMemory(), "unexpected side effect on control fault");
             }
         }
 
-        check(control, "missing control fault");
+        check(classified, "wrong or missing guest fault");
     }
 
     bool readsCell(const PHINode &source, std::optional<uint64_t> cell, unsigned bytes,
@@ -891,6 +892,7 @@ namespace {
                 check(&step == &trace || !step.mayWriteToMemory(), "side effect on coverage miss");
             }
         }
+
         check(writes == 2, "incomplete coverage miss result");
     }
 
@@ -945,6 +947,7 @@ namespace {
                 check(store->getParent() == dispatch.getParent(), "early return-slot change");
             }
         }
+
         check(reads == 1 && writes == unsigned(alias) && setup == 1 &&
                   transfers == dispatch.getNumCases(),
               "wrong scalar access, RSP setup or transfer count");
@@ -1054,6 +1057,7 @@ namespace {
                 match(value, m_ZExt(m_Add(m_Trunc(m_Load(m_Value(source))), m_SpecificInt(7)))) &&
                 field(source, "registers", 0);
         }
+
         check(clears == 1 && pops == 1 && results == 1, "wrong pop or continuation");
     }
 
@@ -1091,6 +1095,7 @@ namespace {
                 switches.push_back(jump);
             }
         }
+
         check(switches.size() == 2, "wrong selection count");
         const auto &coverage = *switches[0];
         const auto &dispatch = *switches[1];
@@ -1114,8 +1119,9 @@ namespace {
         check(hit != coverage.getDefaultDest() && tree.dominates(hit, dispatch.getParent()) &&
                   selected(coverage, base + b) == (pair ? hit : coverage.getDefaultDest()),
               "wrong set before frame mutation");
-        for (const uint64_t va : std::array<uint64_t, 4>{
-                 0, base + a + 1, (base + a) ^ (uint64_t{1} << 32U), uint32_t(base + b)}) {
+        for (const uint64_t va :
+             std::array<uint64_t, 5>{0, 0x12345678fedcba98ULL, base + a + 1,
+                                     (base + a) ^ (uint64_t{1} << 32U), uint32_t(base + b)}) {
             check(selected(coverage, va) == coverage.getDefaultDest(),
                   "uncovered VA selected a body");
         }
@@ -1145,8 +1151,8 @@ namespace {
                     field(store->getPointerOperand(), "registers", x86::rspIndex)) {
                     const auto &read = serviceCall(*body, "forge_observe_uncovered_call");
                     auto *sample = cast<LoadInst>(read.getArgOperand(2));
-                    new StoreInst(store->getValueOperand(), store->getPointerOperand(),
-                                  sample->getIterator());
+                    IRBuilder<> builder(sample);
+                    builder.CreateStore(store->getValueOperand(), store->getPointerOperand());
                     break;
                 }
 
@@ -1171,8 +1177,99 @@ namespace {
                 }
             }
         }
+
         checkCellIR(analysis, *copy, base, true, true);
         throw std::runtime_error("negative control escaped the IR checks");
+    }
+
+    // A terminal callee can physically return to propagate a fault or exit.
+    // Only the delayed RET in B may reach the protected pop in this fixture.
+    void checkTerminalArms(const AnalyzedImage &analysis, const llvm::Module &module, uint64_t base,
+                           bool late) {
+        const auto *body =
+            module.getFunction("forge_guest_" + utohexstr(symbol(analysis, "entry"), true));
+        check(body && !body->empty(), "missing terminal caller");
+        const auto a = symbol(analysis, "first");
+        const auto b = symbol(analysis, "second");
+        const auto &first = serviceCall(*body, "forge_guest_" + utohexstr(a, true));
+        const auto &second = serviceCall(*body, "forge_guest_" + utohexstr(b, true));
+        const auto *parent = first.getParent()->getSinglePredecessor();
+        const auto *dispatch = parent ? dyn_cast<SwitchInst>(parent->getTerminator()) : nullptr;
+        check(dispatch && dispatch->getNumCases() == 2 &&
+                  selected(*dispatch, base + a) == first.getParent() &&
+                  selected(*dispatch, base + b) == second.getParent(),
+              "wrong terminal arm");
+        const auto resume = base + symbol(analysis, "resume");
+        const auto *rsp = checkPush(*dispatch, resume);
+
+        const auto stops = [](const auto &call) {
+            const auto *ret = dyn_cast_or_null<ReturnInst>(call.getNextNode());
+            return call.getParent()->size() == 2 && ret && number(ret->getReturnValue(), 0);
+        };
+        check(stops(first), "terminal A resumed");
+        if (late) {
+            const auto *join = onSuccess(*second.getParent(), &second).getSingleSuccessor();
+            check(join, "missing delayed continuation");
+            checkPop(*join, rsp, resume);
+        } else {
+            check(stops(second), "terminal B resumed");
+        }
+    }
+
+    // Only B writes RBX. Capture both bits and marks before selection and
+    // compare both after either normal return, before the continuation.
+    void checkNonvolatileArm(const AnalyzedImage &analysis, const llvm::Module &module) {
+        auto *body =
+            module.getFunction("forge_guest_" + utohexstr(symbol(analysis, "entry"), true));
+        check(body && !body->empty(), "missing nonvolatile caller");
+        const DominatorTree tree(*body);
+        const auto &first =
+            serviceCall(*body, "forge_guest_" + utohexstr(symbol(analysis, "first"), true));
+        const auto &second =
+            serviceCall(*body, "forge_guest_" + utohexstr(symbol(analysis, "second"), true));
+
+        const auto *join = onSuccess(*first.getParent(), &first).getSingleSuccessor();
+        check(join && onSuccess(*second.getParent(), &second).getSingleSuccessor() == join,
+              "missing common RBX return path");
+
+        const auto sameSlot = [&](const Value *predicate, StringRef storage) {
+            const auto *eq = dyn_cast<ICmpInst>(predicate);
+            if (!eq || eq->getPredicate() != ICmpInst::ICMP_EQ) {
+                return false;
+            }
+
+            const auto *after = dyn_cast<LoadInst>(eq->getOperand(0));
+            const auto *before = dyn_cast<LoadInst>(eq->getOperand(1));
+            return before && after && before->getType()->isIntegerTy(64) &&
+                   field(before->getPointerOperand(), storage, 9) &&
+                   field(after->getPointerOperand(), storage, 9) &&
+                   tree.dominates(before, &first) && tree.dominates(before, &second) &&
+                   tree.dominates(join, after->getParent());
+        };
+
+        const CondBrInst *guard = nullptr;
+        const Instruction *resume = nullptr;
+        for (const auto &step : instructions(*body)) {
+            if (const auto *branch = dyn_cast<CondBrInst>(&step)) {
+                const auto *both = dyn_cast<BinaryOperator>(branch->getCondition());
+                if (both && both->getOpcode() == Instruction::And &&
+                    sameSlot(both->getOperand(0), "registers") &&
+                    sameSlot(both->getOperand(1), "register.marks")) {
+                    check(!guard, "duplicate RBX check");
+                    guard = branch;
+                }
+            }
+
+            if (step.getOpcode() == Instruction::Add && step.getType()->isIntegerTy(32) &&
+                number(step.getOperand(1), 7)) {
+                resume = &step;
+            }
+        }
+
+        check(guard && resume && tree.dominates(join, guard->getParent()) &&
+                  tree.dominates(guard->getSuccessor(0), resume->getParent()),
+              "RBX or its origins escaped verification");
+        checkFault(*guard->getSuccessor(1), FORGE_RT_FAULT_ABI);
     }
 
     void checkIsolation(const x86::RecoveredFunctionGroup &group, const llvm::Module &module) {
@@ -1229,6 +1326,7 @@ namespace {
         }
 
         check(mode.empty() || mode == "-dump" || mode == "-oracle" || mode == "-alias" ||
+                  mode == "-nonvolatile" || mode == "-late" || mode == "-terminal" ||
                   mode.starts_with("-break-"),
               "unknown checked call mode");
         x86::observeCheckedCallIR(
@@ -1243,7 +1341,11 @@ namespace {
                     corruptCellIR(analysis, module, base, mode);
                 }
 
-                if (!mode.empty()) {
+                if (mode == "-nonvolatile") {
+                    checkNonvolatileArm(analysis, module);
+                } else if (mode == "-late" || mode == "-terminal") {
+                    checkTerminalArms(analysis, module, base, mode == "-late");
+                } else if (!mode.empty()) {
                     checkCellIR(analysis, module, base, experiment.fixture.has_value(),
                                 mode == "-alias");
                 }
