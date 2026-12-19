@@ -14,7 +14,7 @@ namespace forge::x86 {
 
     std::optional<uint32_t> adjacentPointerLoad(const RecordedCFG &cfg, const Step &call);
 
-    uint32_t localPointerTarget(const Step &call, const ParsedImage &image,
+    uint32_t localPointerTarget(const Step &call, uint32_t cell, const ParsedImage &image,
                                 const ImageInitialization &init,
                                 llvm::ArrayRef<RvaRange> functions);
 

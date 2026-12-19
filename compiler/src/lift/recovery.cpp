@@ -195,10 +195,10 @@ namespace forge::x86 {
             std::exception_ptr cause;
         };
 
-        // A guest call needs an entry here only if its target failed admission. Replay that
-        // error at publication so earlier call sites remain available to diagnostics.
+        // Direct calls normally need no record here. Retain indirect choices and
+        // replay failures in publication order so earlier sites remain visible.
         using CallResolutions =
-            std::map<uint32_t, std::variant<ExternalCallTarget, BoundedTableCall,
+            std::map<uint32_t, std::variant<ExternalCallTarget, BoundedTableCall, CheckedCellCall,
                                             std::exception_ptr, BlockedImport>>;
 
         struct FunctionDiscovery {
@@ -308,7 +308,8 @@ namespace forge::x86 {
                            const MCDisassembler &dis, const MCInstrInfo &instructions,
                            const MCRegisterInfo &regs, RecoveryMode mode,
                            ImportBindingObserver onImportBinding, CallInputAnalysis &inputs,
-                           LocalRefusals &refusals, SavedRefusals &savedRefusals)
+                           LocalRefusals &refusals, SavedRefusals &savedRefusals,
+                           std::optional<CheckedCallExperiment> experiment)
                 : entry(entry), services(services), functions(functions), dis(dis),
                   instructions(instructions), regs(regs),
                   tables(entry.analysis.image(), regs,
@@ -316,7 +317,7 @@ namespace forge::x86 {
                              entry.rva == entry.analysis.module().entryPoint),
                   branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
                   mode(mode), onImportBinding(onImportBinding), inputs(inputs), refusals(refusals),
-                  savedRefusals(savedRefusals) {}
+                  savedRefusals(savedRefusals), experiment(experiment) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -347,6 +348,7 @@ namespace forge::x86 {
             std::vector<SavedSite> savedSites;
             std::map<uint32_t, std::pair<uint32_t, size_t>> savedOrigins;
             bool lostSavedProof = false;
+            const std::optional<CheckedCallExperiment> experiment;
             std::optional<std::vector<RvaRange>> loaderWrites;
             std::optional<std::vector<RvaRange>> recordedRanges;
             std::set<uint32_t> thunkStarts;
@@ -368,6 +370,14 @@ namespace forge::x86 {
                                                          const Step &call);
             void recheckSavedCall(const SavedSite &site);
             void recheckSavedCalls();
+            uint32_t initialTarget(const Step &call, uint32_t cell);
+            CheckedCellCall checkedTargets(uint32_t caller, const MappedRange &code,
+                                           const Step &call, uint32_t cell);
+            Flow checkedFlow(uint32_t caller, FunctionDiscovery &active, const Step &call,
+                             uint32_t cell);
+            void publishCheckedCall(RecoveredFunction &caller, uint32_t leader, const Step &step,
+                                    const CheckedCellCall &checked,
+                                    const CallResolutions &resolutions);
             void proveCell(LocalCall &candidate, const Step &call) const;
             std::optional<Flow> localFlow(uint32_t caller, FunctionDiscovery &active, Step &call);
             void recheckLocalCalls();
@@ -403,7 +413,7 @@ namespace forge::x86 {
                                            const ResolvedCallSite &incoming);
             void resolveForwardedRegistrations();
             void validateRegistrationOrigins() const;
-            void checkTableReturns() const;
+            void checkDispatchReturns() const;
             void run();
         };
 
@@ -1115,6 +1125,104 @@ namespace forge::x86 {
                            operands);
         }
 
+        uint32_t GroupDiscovery::initialTarget(const Step &call, uint32_t slot) {
+            const RvaRange field{slot, uint64_t(slot) + importSlotWidth};
+            if (!rangesIn(loaderWrittenRanges(), field).empty()) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "loader write overlaps writable pointer cell at " + hex(slot));
+            }
+
+            const auto &image = entry.analysis.image();
+            if (!pointerInitialization) {
+                pointerInitialization = image.imageInitialization();
+            }
+
+            const auto target =
+                localPointerTarget(call, slot, image, *pointerInitialization, functionRanges());
+            const auto code = calleeCode(target, call);
+            if (!code || !code->code.section.immutable() ||
+                !StableMetadata{image, entry.relocations, loaderWrittenRanges()}
+                     .containsUnwindRecord(code->range)) {
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            "writable pointer requires a stable recorded guest entry", target);
+            }
+
+            return target;
+        }
+
+        CheckedCellCall GroupDiscovery::checkedTargets(uint32_t caller, const MappedRange &code,
+                                                       const Step &call, uint32_t cell) try {
+            if (!experiment) {
+                call.reject(FailureCode::LiftingInternal, "checked call outside observer");
+            }
+
+            validateCallEvidence(caller, code, call, {});
+            CheckedCellCall result{cell, {initialTarget(call, cell)}};
+            const auto &other = experiment->fixture;
+            if (other && other->instruction == call.rva) {
+                const auto field = other->field;
+                if (bindingsFor(call, field)
+                        .overlapsIat({field, uint64_t(field) + importSlotWidth})) {
+                    call.reject(FailureCode::UnsupportedControlFlow,
+                                "alternative initializer overlaps import storage");
+                }
+
+                const auto target = initialTarget(call, field);
+                if (target != result.targets.front()) {
+                    result.targets.push_back(target);
+                }
+            }
+
+            return result;
+        } catch (const InspectionError &error) {
+            if (error.context.instructionRva == call.rva) {
+                throw;
+            }
+
+            throw call.errorAtInstruction(error.kind, error.what());
+        }
+
+        Flow GroupDiscovery::checkedFlow(uint32_t caller, FunctionDiscovery &active,
+                                         const Step &call, uint32_t cell) {
+            // Validate every entry before adding the first edge. Coverage is partial,
+            // but every possible hit must take part in input and return discovery.
+            auto checked = checkedTargets(caller, active.code, call, cell);
+            bool returns = false;
+            for (const auto target : checked.targets) {
+                returns |= stageGuestTarget(caller, call, target) == Flow::Fallthrough;
+            }
+
+            active.resolutions.emplace(call.rva, std::move(checked));
+            return returns ? Flow::Fallthrough : Flow::TerminalCall;
+        }
+
+        void GroupDiscovery::publishCheckedCall(RecoveredFunction &caller, uint32_t leader,
+                                                const Step &step, const CheckedCellCall &checked,
+                                                const CallResolutions &resolutions) {
+            // Partition follows the return worklist. Recheck the actual instruction and
+            // both entry identities before making this attempt's call visible.
+            if (!step.isMemoryCall() || operands.ripRva(step, 0) != checked.cell ||
+                checkedTargets(caller.entry, caller.code, step, checked.cell) != checked) {
+                step.reject(FailureCode::LiftingInternal,
+                            "checked memory call changed during recovery");
+            }
+
+            if (step.flow == Flow::Fallthrough && !caller.instructionContaining(step.next)) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "checked memory call has no in-function continuation");
+            }
+
+            for (const auto target : checked.targets) {
+                if (!schedule(target, step, resolutions)) {
+                    step.reject(FailureCode::LiftingInternal,
+                                "checked memory call lost its recorded target", target);
+                }
+            }
+
+            caller.calls.emplace(
+                step.rva, ResolvedCallSite{caller.entry, leader, step.rva, step.next, checked});
+        }
+
         std::optional<Flow> GroupDiscovery::localFlow(uint32_t caller, FunctionDiscovery &active,
                                                       Step &call) try {
             if (mode != RecoveryMode::PeEntry || !call.registerLoad ||
@@ -1149,26 +1257,7 @@ namespace forge::x86 {
             // Ordinary callees passed loader extent checks on admission. The root
             // is seeded independently and can be an ancestor of this site.
             validateCallEvidence(entry.rva, entry.code, call, {});
-            if (!rangesIn(loaderWrittenRanges(), field).empty()) {
-                call.reject(FailureCode::UnsupportedControlFlow,
-                            "loader write overlaps writable pointer cell at " + hex(slot));
-            }
-
-            const auto &image = entry.analysis.image();
-            if (!pointerInitialization) {
-                pointerInitialization = image.imageInitialization();
-            }
-
-            const auto target =
-                localPointerTarget(call, image, *pointerInitialization, functionRanges());
-            const auto code = calleeCode(target, call);
-            if (!code || !code->code.section.immutable() ||
-                !StableMetadata{image, entry.relocations, loaderWrittenRanges()}
-                     .containsUnwindRecord(code->range)) {
-                call.reject(FailureCode::UnsupportedControlFlow,
-                            "writable pointer requires a stable recorded guest entry", target);
-            }
-
+            const auto target = initialTarget(call, slot);
             LocalCall candidate{caller, *producer, target};
             proveCell(candidate, call);
             const auto flow = stageGuestTarget(caller, call, target);
@@ -1250,8 +1339,14 @@ namespace forge::x86 {
                     operands.decodeAddress(step, 0, true);
                 }
 
-                const auto imported =
-                    bindImport(rva, caller.code, step, static_cast<uint32_t>(*slot));
+                const auto cell = static_cast<uint32_t>(*slot);
+                if (experiment && step.isMemoryCall() &&
+                    !bindingsFor(step, cell)
+                         .overlapsIat({cell, uint64_t(cell) + importSlotWidth})) {
+                    return checkedFlow(rva, caller, step, cell);
+                }
+
+                const auto imported = bindImport(rva, caller.code, step, cell);
                 caller.resolutions.emplace(step.rva, imported);
                 if (step.isRegisterCall()) {
                     caller.registerOrder.emplace(step.rva, caller.registerOrder.size());
@@ -1297,6 +1392,11 @@ namespace forge::x86 {
 
                     if (const auto *error = std::get_if<std::exception_ptr>(&resolution)) {
                         std::rethrow_exception(*error);
+                    }
+
+                    if (const auto *checked = std::get_if<CheckedCellCall>(&resolution)) {
+                        publishCheckedCall(caller, leader, step, *checked, resolutions);
+                        continue;
                     }
 
                     if (auto *table = std::get_if<BoundedTableCall>(&resolution)) {
@@ -1410,7 +1510,8 @@ namespace forge::x86 {
 
             const auto &caller = functions.at(incoming.caller);
             const auto &step = *caller.instructionContaining(incoming.instruction);
-            if (incoming.table() || incoming.guest().kind == CallKind::RipRelativeRegister ||
+            if (incoming.table() || incoming.checkedCell() ||
+                incoming.guest().kind == CallKind::RipRelativeRegister ||
                 proof.targets.size() >= 4096) {
                 step.reject(FailureCode::UnsupportedControlFlow,
                             "unsupported CRT registration wrapper origin");
@@ -1588,15 +1689,49 @@ namespace forge::x86 {
             return first;
         }
 
-        // Lowering joins a returning table target to the CALL's continuation. A terminal CALL
-        // never decoded that continuation. Return gating should make this unreachable, so a
-        // violation is an internal recovery defect rather than a property of the input.
-        void GroupDiscovery::checkTableReturns() const {
+        void checkCellReturns(const std::map<uint32_t, RecoveredFunction> &functions,
+                              const RecoveredFunction &caller, const ResolvedCallSite &site) {
+            const auto *instruction = caller.instructionContaining(site.instruction);
+            if (!instruction || instruction->rva != site.instruction ||
+                site.guestTargets().empty()) {
+                throw atRva(FailureCode::LiftingInternal, site.instruction,
+                            "missing checked call instruction or targets");
+            }
+
+            const auto &step = *instruction;
+            bool returns = false;
+            for (const auto target : site.guestTargets()) {
+                const auto body = functions.find(target);
+                if (body == functions.end() ||
+                    body->second.origin != RecoveryOrigin::UnwindBacked ||
+                    !body->second.graph.contains(target) ||
+                    body->second.graph.at(target).steps.empty()) {
+                    step.reject(FailureCode::LiftingInternal, "missing checked call body", target);
+                }
+
+                returns |= body->second.mayReturn;
+            }
+
+            const auto *next = caller.instructionContaining(step.next);
+            if (site.continuation != step.next ||
+                step.flow != (returns ? Flow::Fallthrough : Flow::TerminalCall) ||
+                (returns && (!next || next->rva != step.next))) {
+                step.reject(FailureCode::LiftingInternal, "inconsistent checked call continuation");
+            }
+        }
+
+        // Every returning arm must reach a decoded continuation. A terminal
+        // CALL never resumed its next PC. Reaching it would be a recovery defect.
+        void GroupDiscovery::checkDispatchReturns() const {
             for (const auto &[rva, caller] : functions) {
                 for (const auto &[instruction, site] : caller.calls) {
+                    if (site.checkedCell()) {
+                        checkCellReturns(functions, caller, site);
+                        continue;
+                    }
+
                     const auto *table = site.table();
                     const auto *step = caller.instructionContaining(instruction);
-
                     if (!table || !step || step->flow != Flow::TerminalCall) {
                         continue;
                     }
@@ -1760,7 +1895,7 @@ namespace forge::x86 {
                               loaderWrittenRanges(), tableData, dis, instructions, regs);
             }
 
-            checkTableReturns();
+            checkDispatchReturns();
 
             for (const auto &[rva, site] : callbackSources) {
                 functions.at(rva).callbackSource = site;
@@ -1933,10 +2068,17 @@ namespace forge::x86 {
     RecoveredFunctionGroup::RecoveredFunctionGroup(
         const ValidatedEntry &entry, std::span<const win64::ServiceBinding> services,
         llvm::function_ref<void(const RecoveredFunctionGroup &, const InspectionError &)> onFailure,
-        RecoveryMode mode, ImportBindingObserver onImportBinding)
-        : source(entry.analysis.image()), entryRva(entry.rva) {
+        RecoveryMode mode, ImportBindingObserver onImportBinding,
+        std::optional<CheckedCallExperiment> experiment)
+        : source(entry.analysis.image()), entryRva(entry.rva), observing(experiment.has_value()) {
         const auto location = entryLocation(source, entryRva, entry.code);
         withLocation(source, location, FailureCode::LiftingInternal, [&] {
+            if (observing && (mode != RecoveryMode::PeEntry || !entryRva ||
+                              entryRva != source.module().entryPoint)) {
+                throw atRva(FailureCode::UnsupportedControlFlow, entryRva,
+                            "checked call experiment requires the managed PE entry");
+            }
+
             decoder = std::make_unique<Decoder>(entryRva);
             // The observer runs synchronously against the settled path. Only observational
             // clients need a final replay to avoid duplicate or superseded notifications.
@@ -1953,7 +2095,7 @@ namespace forge::x86 {
                     GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
                                              *decoder->instructions, *decoder->regs, mode,
                                              notify ? onImportBinding : nullptr, inputs,
-                                             localRefusals, savedRefusals);
+                                             localRefusals, savedRefusals, experiment);
                     std::exception_ptr failure;
                     try {
                         discovery.run();

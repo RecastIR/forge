@@ -199,6 +199,11 @@ namespace forge::x86 {
     void recordExecutableRecovery(ExecutableReadiness &readiness,
                                   const RecoveredFunctionGroup &group,
                                   const InspectionError *failure) {
+        if (group.experimental()) {
+            throw InspectionError("experimental recovery cannot establish executable readiness",
+                                  FailureCode::ExecutableStartup);
+        }
+
         readiness.recoveryComplete = !failure;
         for (const auto &[site, revoked] : group.revokedBranches()) {
             readiness.revokedBranches.push_back(revoked);

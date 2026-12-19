@@ -56,9 +56,10 @@ namespace forge::x86 {
     DefinitionEffect callEffect(const ResolvedCallSite &site, const FunctionFlows &flows) {
         const auto *external = site.external();
         if (!external) {
-            if (!site.table()) {
-                return flows.at(site.guest().rva).returns;
+            if (const auto *single = std::get_if<GuestCallTarget>(&site.target)) {
+                return flows.at(single->rva).returns;
             }
+
             DefinitionEffect result;
             result.writes.fill(UINT64_MAX);
             result.flags.generated.set();

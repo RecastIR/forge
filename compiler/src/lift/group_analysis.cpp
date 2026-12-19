@@ -138,8 +138,7 @@ namespace forge::x86 {
                     // Another alternative may already have resumed the caller past this
                     // site and suspended it at a later call in the same block.
                     for (const auto *site : sites) {
-                        if (site->table() && site->guestTargets().size() > 1 &&
-                            functions.contains(site->caller)) {
+                        if (site->guestTargets().size() > 1 && functions.contains(site->caller)) {
                             functions.at(site->caller).restart = true;
                             pending.insert(site->caller);
                         }
@@ -1038,6 +1037,14 @@ namespace forge::x86 {
                                  site->external()->binding.arguments.size() > 4)) {
                                 requireMemory(s);
                             }
+
+                            // Calls bypass ordinary operand tracing. Select the actual live
+                            // qword, even if no other instruction names the writable cell.
+                            if (site->checkedCell()) {
+                                const auto cell = operands.decodeAddress(s, 0, true);
+                                imageMemory.fixedAccess(s, cell.displacement, 64, false);
+                            }
+
                             if (const auto *service = site->external();
                                 service && service->initializers) {
                                 const auto &table = *service->initializers;
@@ -1098,6 +1105,12 @@ namespace forge::x86 {
 
     GroupAnalysis analyzeGroup(const RecoveredFunctionGroup &group, uint64_t guestBase,
                                EntryMode mode, bool checkedMemory, LiftOutput output) try {
+        if (group.experimental() && (mode != EntryMode::PeEntry || !checkedMemory ||
+                                     output != LiftOutput::ProcessArtifact)) {
+            throw InspectionError("checked calls require managed PE-entry memory",
+                                  FailureCode::UnsupportedControlFlow);
+        }
+
         GroupAnalysis result;
         ImageMemory image(group.image(), guestBase,
                           checkedMemory || output == LiftOutput::ProcessArtifact, mode);
