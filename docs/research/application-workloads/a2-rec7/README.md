@@ -96,9 +96,11 @@ the IR again. The packaging validator rejects the observation.
 The reference is [`554f38bb`][base], tree `5670efde67b480ff09dfd3601c94e8ab21b1bf91`.
 The [implementation][implementation] has compiler tree
 `2ef08f46ba810af9ce602b6961aa9218ea82519d`. The [additional assertions][assertions]
-change only tests. [Replay](replay.md) pins both and records the checked-out
-commit and tree. All compiler observations use the existing Windows x64 guest
-and macOS ARM64 LLVM AOT profile. Generated guest execution is **untested**.
+change only tests. The complete public [replay](replay.md) used
+[`b61a1dd6`][verified], tree `911ef06598e16911e9d82ac37beb3c1b46592c3e`.
+The follow-up corrects the byte deltas in this report only. All compiler
+observations use the existing Windows x64 guest and macOS ARM64 LLVM AOT
+profile. Generated guest execution is **untested**.
 
 | Check | Observed result |
 | --- | --- |
@@ -185,11 +187,12 @@ bytes change escaping. Repeated output for each fixed input had to match.
 | Alias, A | 1 | 1 | 472 | 33,851–33,855 | 2,515.5 | 13,811,712 |
 | Alias, A and B | 2 | 1 | 524 | 36,973–36,977 | 2,592.5 | 13,828,096 |
 
-Adding B to the same input costs 52 instructions and 3,120 text bytes in
-both cell fixtures, with one distinct qword load feeding both switches.
-The alias fixture adds a separate checked store. Direct and bounded inputs
-differ in guest code and loop structure. Timings are descriptive. No native
-code size, runtime speed, dynamic access frequency or Release cost was measured.
+Adding B to the same input costs 52 instructions in each fixture. LLVM
+text grows by 3,120 bytes for the plain cell and 3,122 bytes with aliasing.
+One qword load feeds both switches. The alias fixture adds a separate
+checked store. Direct and bounded inputs differ in guest code and loop
+structure. Timings are descriptive. No native code size, runtime speed,
+dynamic access frequency or Release cost was measured.
 
 [Separate traces](instrument.py) count work at the measured CALL in the final
 notifying attempt. The first pass is silent to the binding observer. The
@@ -260,3 +263,4 @@ All quarantines remain in place.
 [study]: https://github.com/RecastIR/forge/blob/65b2edda5abfeded3a5740a3edbf8ebd5064d439/docs/research/application-workloads/release-call-1749c/README.md
 [implementation]: https://github.com/RecastIR/forge/commit/073e1a4f32699d5d34b424c3a3402d6bc1a4a2fa
 [assertions]: https://github.com/RecastIR/forge/commit/44755c5dd398b0f9f916d59c10498cde2a244df8
+[verified]: https://github.com/RecastIR/forge/commit/b61a1dd672c573ef947501412e20031506ec7441
